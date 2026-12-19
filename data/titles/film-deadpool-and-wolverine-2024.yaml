@@ -27,6 +27,11 @@ segments:
     crossovers:
       - universe: universe-earth-10005
         note: Wade crosses over from his own universe and returns to it.
+    filming:
+      unknown: true
+      note: >-
+        Reported as a one-day shoot in Los Angeles to suit Jon Favreau. No source read names the building, and
+        MCU Location Scout lists it as unidentified.
 
   - id: film-deadpool-and-wolverine-2024/wades-world
     name: Wade's retirement, and the fight for his world
@@ -37,6 +42,15 @@ segments:
     note: >-
       No official year found. The film says "six years later" after its 2018 opening, which gives 2024.
       The Mary Sue reaches the same year.
+    filming:
+      - place: place-black-park
+        depicts: The North Dakota woods where Wade digs up Logan's grave
+        source: { ref: source-mcu-location-scout, locator: North Dakota Woods }
+        note: The guide says director Shawn Levy confirms this in the making-of documentary.
+      - place: place-pinewood-studios
+        depicts: The city street where the Deadpools fight
+        source: { ref: source-foundry-deadpool-wolverine }
+        note: A city block built on the backlot and extended digitally.
 
   - id: film-deadpool-and-wolverine-2024/tva
     name: Paradox makes Wade an offer
@@ -44,6 +58,11 @@ segments:
     when: { outside_time: true }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-deadpool-wolverine }
+    filming:
+      unknown: true
+      note: >-
+        The film was based at Pinewood Studios, but no source read ties the TVA sets to a place. One
+        architecture site says they were "presumably" built at Bovingdon, which is a guess.
 
   - id: film-deadpool-and-wolverine-2024/void
     name: Wade and Logan against Cassandra Nova
@@ -51,3 +70,21 @@ segments:
     when: { outside_time: true }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-deadpool-wolverine }
+    filming:
+      - place: place-pitstone-quarry
+        depicts: The Void, by the ruined 20th Century Fox logo
+        source: { ref: source-movie-locations-deadpool-wolverine }
+      - place: place-bovingdon-airfield-studios
+        depicts: Cassandra Nova's base in the Void
+        source: { ref: source-mcu-location-scout, locator: "Cassandra Nova's Base, The Void" }
+        note: From a presentation by the film's supervising art director, according to the guide.
+      - place: place-burnham-beeches
+        depicts: The borderlands of the Void
+        source: { ref: source-mcu-location-scout, locator: "Borderlands, The Void" }
+        note: The guide says director Shawn Levy confirms this in the making-of documentary.
+      - place: place-pitstone-hill
+        depicts: The hills in the Void where Wade and Logan meet Dogpool
+        source: { ref: source-mcu-location-scout, locator: "Country Hills, The Void" }
+        note: >-
+          Sources disagree. The Worldwide Guide to Movie Locations and Time Out say Holkham Beach, Norfolk.
+          Pitstone Hill is used because the guide matches the shot to a street-level photo of it.

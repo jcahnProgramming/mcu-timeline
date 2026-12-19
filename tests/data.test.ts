@@ -7,7 +7,8 @@ import { after, beforeEach, test } from 'node:test'
 import initSqlJs from 'sql.js'
 import { DataError, loadDataset } from '../scripts/lib/validate.ts'
 import { createDatabase } from '../scripts/lib/write-db.ts'
-import { listSegments, listWatchables } from '../src/data/queries.ts'
+import { verifyReport } from '../scripts/verify-report.ts'
+import { filmingForSegment, listSegments, listWatchables, segmentsFilmedAt } from '../src/data/queries.ts'
 
 const realData = join(import.meta.dirname, '..', 'data')
 const temp = mkdtempSync(join(tmpdir(), 'mcu-data-'))
@@ -22,6 +23,8 @@ after(() => {
 })
 
 const MARVEL = 'titles/film-captain-marvel-2019.yaml'
+const SHAVER_LAKE = 'place: place-shaver-lake'
+const BOOK = 'ref: source-official-timeline-book, locator: pp. 54–64, via: source-wikipedia-mcu-timeline'
 
 function edit(file: string, from: string, to: string) {
   const path = join(dir, file)
@@ -59,6 +62,20 @@ const breakages: [name: string, file: string, from: string, to: string, expected
   ['shared story order', MARVEL, 'key: 4000', 'key: 2000', /story_order\.key: 2000 is already used/],
   ['broken YAML', MARVEL, 'kind: film', 'kind: "film', /invalid YAML/],
   ['alias to a missing id', 'aliases.yaml', '[]', '[{ old: film-a, new: film-b, reason: test }]', /"film-b" does not exist/],
+  ['duplicate place id', 'places.yaml', 'id: place-black-park', 'id: place-pinewood-studios', /duplicate id "place-pinewood-studios"/],
+  ['the same spot listed as two places', 'places.yaml', 'latitude: 56.0554\n    longitude: -3.6293', 'latitude: 51.548611\n    longitude: -0.535', /same spot as "place-culross"/],
+  ['latitude out of range', 'places.yaml', 'latitude: 56.0554', 'latitude: 90.1', /latitude: must be between -90 and 90/],
+  ['longitude out of range', 'places.yaml', 'longitude: -3.6293', 'longitude: -180.5', /longitude: must be between -180 and 180/],
+  ['a place without coordinates', 'places.yaml', '    latitude: 56.0554\n', '', /coordinates\.latitude: Invalid input/],
+  ['coordinates without a known source', 'places.yaml', 'ref: source-wikipedia-coordinates', 'ref: source-nope', /coordinates\.source\.ref: unknown source/],
+  ['unknown place', MARVEL, SHAVER_LAKE, 'place: place-nope', /segments\[0\]\.filming\[1\]\.place: unknown place/],
+  ['the same place twice in one segment', MARVEL, SHAVER_LAKE, 'place: place-edwards-air-force-base', /filming\[1\]\.place: .* is listed twice/],
+  ['coordinates on a filming entry', MARVEL, SHAVER_LAKE, `${SHAVER_LAKE}\n        latitude: 37`, /filming\[1\]: Unrecognized key: "latitude"/],
+  ['a bare "unknown"', MARVEL, 'filming:\n      unknown: true\n      note: >-', 'filming: unknown\n    note: >-', /filming: must be a list of places, or \{unknown: true, note/],
+  ['unknown filming without a note', MARVEL, 'unknown: true\n      note: >-', 'unknown: true\n      reason: >-', /filming: must be a list of places, or \{unknown: true, note/],
+  ['first-hand with a via', MARVEL, BOOK, `${BOOK}, verification: first-hand`, /source\.via: contradicts first-hand/],
+  ['first-hand from a secondary source', MARVEL, 'ref: source-mcu-location-scout', 'ref: source-mcu-location-scout, verification: first-hand', /verification: .* is itself a secondary source/],
+  ['a verifier without first-hand', MARVEL, BOOK, `${BOOK}, verified_by: Someone`, /verified_by: is only allowed when verification is "first-hand"/],
 ]
 
 for (const [name, file, from, to, expected] of breakages) {
@@ -96,6 +113,50 @@ test('queries return every edge case in its own form', async () => {
     segments.get('film-deadpool-and-wolverine-2024/avengers-interview')?.crossovers.map((c) => c.universeName),
     ['Fox X-Men universe'],
   )
+})
+
+test('not researched, unknown and known filming stay three different answers', async () => {
+  // Every sample segment has been researched, so take one answer away to get the first state.
+  const path = join(dir, MARVEL)
+  const text = readFileSync(path, 'utf8')
+  const start = text.indexOf('    filming:')
+  writeFileSync(path, text.slice(0, start) + text.slice(text.indexOf('  - id: film-captain-marvel-2019/main')))
+  const db = await openDatabase()
+
+  assert.deepEqual(filmingForSegment(db, 'film-captain-marvel-2019/lawson-crash'), { status: 'not-researched' })
+  const unknown = filmingForSegment(db, 'film-captain-marvel-2019/pager')
+  assert.ok(unknown?.status === 'unknown')
+  assert.match(unknown.note, /Russo/)
+  const known = filmingForSegment(db, 'film-captain-america-the-first-avenger-2011/tonsberg')
+  assert.ok(known?.status === 'known')
+  assert.equal(known.locations[0]?.place.name, 'Culross')
+  assert.equal(known.locations[0]?.depicts, 'Tønsberg, Norway')
+  assert.equal(known.locations[0]?.verification, 'secondary')
+  assert.equal(filmingForSegment(db, 'no-such-segment'), null)
+})
+
+test('one place row serves every title filmed there, in story order', async () => {
+  const db = await openDatabase()
+  assert.deepEqual(
+    segmentsFilmedAt(db, 'place-black-park').map((s) => s.segmentId),
+    [
+      'film-captain-america-the-first-avenger-2011/wartime',
+      'film-eternals-2021/tenochtitlan',
+      'film-deadpool-and-wolverine-2024/wades-world',
+    ],
+  )
+  assert.deepEqual(segmentsFilmedAt(db, 'place-nope'), [])
+})
+
+test('a first-hand check reaches the page and leaves the report', async () => {
+  const id = 'film-captain-marvel-2019/main: 1995'
+  assert.ok(verifyReport(loadDataset(dir)).includes(id))
+  edit(MARVEL, BOOK, 'ref: source-official-timeline-book, locator: pp. 54–64, verification: first-hand, verified_by: Tester, verified_on: 2026-12-20')
+  assert.ok(!verifyReport(loadDataset(dir)).includes(id))
+  const segment = listSegments(await openDatabase()).find((s) => s.id === 'film-captain-marvel-2019/main')
+  assert.equal(segment?.verification, 'first-hand')
+  assert.equal(segment?.verifiedBy, 'Tester')
+  assert.equal(segment?.verifiedOn, '2026-12-20')
 })
 
 test('recaps attach to a title, a season or an episode', async () => {

@@ -83,3 +83,58 @@
   name: "When Does It Take Place (fan blog): Daredevil season one"
   authority: secondary
   url: https://whendoesittakeplace.blogspot.com/2024/10/when-does-tv-show-daredevil-season-one.html
+
+- id: source-mcu-location-scout
+  name: "MCU: Location Scout (fan guide, one page per scene)"
+  authority: secondary
+  url: https://mculocationscout.com/
+  note: The locator is the page title on the site. Read in December 2026.
+
+- id: source-movie-locations-first-avenger
+  name: "The Worldwide Guide to Movie Locations: Captain America: The First Avenger"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/c/Captain-America.php
+
+- id: source-movie-locations-captain-marvel
+  name: "The Worldwide Guide to Movie Locations: Captain Marvel"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/c/Captain-Marvel.php
+
+- id: source-movie-locations-homecoming
+  name: "The Worldwide Guide to Movie Locations: Spider-Man: Homecoming"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/s/Spider-Man-Homecoming.php
+
+- id: source-movie-locations-deadpool-wolverine
+  name: "The Worldwide Guide to Movie Locations: Deadpool & Wolverine"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/d/Deadpool-And-Wolverine.php
+
+- id: source-scmp-eternals
+  name: "South China Morning Post: Where Chloé Zhao filmed Marvel's Eternals (1 November 2021)"
+  authority: secondary
+  url: https://www.scmp.com/lifestyle/travel-leisure/article/3154190/where-chloe-zhao-filmed-marvels-eternals-locations-stood
+
+- id: source-foundry-deadpool-wolverine
+  name: "Foundry: Deadpool & Wolverine VFX, behind the scenes with Framestore"
+  authority: secondary
+  url: https://colorway.foundry.com/insights/film-tv/deadpool-wolverine-VFX
+
+- id: source-atlas-of-wonders-loki
+  name: "Atlas of Wonders: Loki filming locations"
+  authority: secondary
+  url: https://www.atlasofwonders.com/2021/06/loki-filming-locations.html
+
+- id: source-wikipedia-coordinates
+  name: "Wikipedia: article coordinates"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Geographical_coordinates
+  note: Used for place coordinates. The locator is the article title. Read in December 2026.
+
+- id: source-openstreetmap
+  name: "OpenStreetMap (© OpenStreetMap contributors, ODbL)"
+  authority: secondary
+  url: https://www.openstreetmap.org/copyright
+  note: >-
+    Used for place coordinates, found by looking up the name or address in its Nominatim geocoder. The locator
+    is the map object. Read in December 2026.

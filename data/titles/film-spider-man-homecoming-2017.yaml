@@ -16,6 +16,11 @@ segments:
     when: { start: 2012, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-homecoming }
+    filming:
+      unknown: true
+      note: >-
+        The wrecked Grand Central Terminal was mostly digital. The effects supervisor describes a live-action
+        plate, but no source read says where it was shot.
 
   - id: film-spider-man-homecoming-2017/main
     name: Peter Parker takes on the Vulture
@@ -26,3 +31,28 @@ segments:
     note: >-
       The film's own title card says "eight years later", which would mean 2020. Marvel's timeline book
       calls that incorrect and says four years passed, so the book's date is used.
+    filming:
+      - place: place-franklin-k-lane-high-school
+        depicts: Peter's school in Queens (exterior)
+        source: { ref: source-movie-locations-homecoming }
+      - place: place-midtown-high-school-atlanta
+        depicts: Peter's school in Queens (interior)
+        source: { ref: source-movie-locations-homecoming }
+      - place: place-peachtree-street-mlk-drive-atlanta
+        depicts: Delmar's deli and the bank opposite, Queens
+        source: { ref: source-movie-locations-homecoming }
+      - place: place-hindu-temple-of-atlanta
+        depicts: Where Tony Stark calls from in India
+        source: { ref: source-movie-locations-homecoming }
+      - place: place-georgia-world-congress-center
+        depicts: The Damage Control warehouse in Maryland (loading dock)
+        source: { ref: source-mcu-location-scout, locator: "Department of Damage Control Warehouse, Maryland" }
+      - place: place-washington-monument
+        source: { ref: source-mcu-location-scout, locator: Washington Monument }
+        note: Background footage only. Most of the action was shot at the studio near Atlanta.
+      - place: place-whitehall-terminal
+        source: { ref: source-movie-locations-homecoming }
+        note: The ferry leaves from here. The actors' ferry scenes used a mock-up at the studio.
+      - place: place-trilith-studios
+        depicts: The Staten Island Ferry, and the outside of the Washington Monument
+        source: { ref: source-mcu-location-scout, locator: "Staten Island Ferry, New York; Washington Monument" }

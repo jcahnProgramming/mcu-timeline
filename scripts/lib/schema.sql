@@ -10,6 +10,21 @@ CREATE TABLE sources (
   note      TEXT
 ) STRICT, WITHOUT ROWID;
 
+-- Real places where things were filmed. Coordinates live here and nowhere else.
+CREATE TABLE places (
+  id                         TEXT PRIMARY KEY,
+  name                       TEXT NOT NULL,
+  kind                       TEXT NOT NULL CHECK (kind IN ('studio', 'backlot', 'on-location')),
+  city                       TEXT NOT NULL,
+  region                     TEXT NOT NULL,
+  country                    TEXT NOT NULL,
+  latitude                   REAL NOT NULL CHECK (latitude BETWEEN -90 AND 90),
+  longitude                  REAL NOT NULL CHECK (longitude BETWEEN -180 AND 180),
+  coordinates_source_id      TEXT NOT NULL REFERENCES sources (id),
+  coordinates_source_locator TEXT,
+  note                       TEXT
+) STRICT, WITHOUT ROWID;
+
 CREATE TABLE universes (
   id          TEXT PRIMARY KEY,
   name        TEXT NOT NULL,
@@ -62,11 +77,16 @@ CREATE TABLE watchables (
   story_source_id      TEXT REFERENCES sources (id),
   story_source_locator TEXT,
   story_source_via_id  TEXT REFERENCES sources (id),
+  -- first-hand: checked in the source itself. secondary: not yet.
+  story_verification   TEXT CHECK (story_verification IN ('secondary', 'first-hand')),
+  story_verified_by    TEXT,
+  story_verified_on    TEXT,
   story_note           TEXT,
   UNIQUE (season_id, episode_number),
   CHECK ((season_id IS NULL) = (episode_number IS NULL)),
   CHECK ((story_order IS NULL) = (story_placement IS NULL)),
-  CHECK ((story_order IS NULL) = (story_source_id IS NULL))
+  CHECK ((story_order IS NULL) = (story_source_id IS NULL)),
+  CHECK ((story_order IS NULL) = (story_verification IS NULL))
 ) STRICT, WITHOUT ROWID;
 
 CREATE TABLE segments (
@@ -90,7 +110,14 @@ CREATE TABLE segments (
   source_id      TEXT NOT NULL REFERENCES sources (id),
   source_locator TEXT,
   source_via_id  TEXT REFERENCES sources (id),
+  verification   TEXT NOT NULL CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by    TEXT,
+  verified_on    TEXT,
   note           TEXT,
+  -- not-researched: nobody has looked. unknown: looked, found nothing reliable. known: see filming_locations.
+  filming_status TEXT NOT NULL CHECK (filming_status IN ('not-researched', 'unknown', 'known')),
+  filming_note   TEXT,
+  CHECK ((filming_status = 'unknown') = (filming_note IS NOT NULL)),
   CHECK (placement = 'official' OR note IS NOT NULL),
   CHECK ((time_kind = 'dated') = (start_year IS NOT NULL)),
   CHECK ((time_kind = 'dated') = (end_year IS NOT NULL)),
@@ -99,6 +126,22 @@ CREATE TABLE segments (
 ) STRICT, WITHOUT ROWID;
 CREATE INDEX segments_by_year ON segments (start_year, end_year);
 CREATE INDEX segments_by_watchable ON segments (watchable_id);
+
+CREATE TABLE filming_locations (
+  segment_id     TEXT NOT NULL REFERENCES segments (id),
+  place_id       TEXT NOT NULL REFERENCES places (id),
+  position       INTEGER NOT NULL, -- order in the source file; for display, never a key
+  depicts        TEXT, -- NULL = the place plays itself
+  source_id      TEXT NOT NULL REFERENCES sources (id),
+  source_locator TEXT,
+  source_via_id  TEXT REFERENCES sources (id),
+  verification   TEXT NOT NULL CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by    TEXT,
+  verified_on    TEXT,
+  note           TEXT,
+  PRIMARY KEY (segment_id, place_id)
+) STRICT, WITHOUT ROWID;
+CREATE INDEX filming_locations_by_place ON filming_locations (place_id);
 
 -- Other universes that a watchable, or one segment, touches beyond the segment's own.
 CREATE TABLE crossovers (

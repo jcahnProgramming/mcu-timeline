@@ -1,10 +1,16 @@
 // Plain proof that source files → database → browser works. 0.2.0 and later replace it.
 import type { Database } from 'sql.js'
 import { formatSegmentDate, formatYear } from '../data/formatDate.ts'
-import { listSegments, listWatchables, type Citation, type Crossover, type Segment, type Watchable } from '../data/queries.ts'
+import {
+  filmingForSegment, listSegments, listWatchables,
+  type Citation, type Crossover, type Filming, type Segment, type Watchable,
+} from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
 
-const loadPage = (db: Database) => ({ watchables: listWatchables(db), segments: listSegments(db) })
+const loadPage = (db: Database) => ({
+  watchables: listWatchables(db),
+  segments: listSegments(db).map((segment) => ({ ...segment, filming: filmingForSegment(db, segment.id)! })),
+})
 
 function displayName({ name, episode }: Watchable): string {
   return episode ? `${episode.title}, season ${episode.season} episode ${episode.number}: ${name}` : name
@@ -14,12 +20,19 @@ function groupHeading({ date }: Segment): string {
   return date.kind === 'dated' ? formatYear(date.start.year) : formatSegmentDate(date)
 }
 
+function verificationLabel({ verification, verifiedBy, verifiedOn }: Citation): string {
+  if (verification === 'secondary') return 'Not checked first-hand'
+  return ['Checked first-hand', verifiedBy && `by ${verifiedBy}`, verifiedOn && `on ${verifiedOn}`].filter(Boolean).join(' ')
+}
+
 function Source({ cite }: { cite: Citation }) {
   return (
     <>
       {cite.sourceUrl ? <a href={cite.sourceUrl}>{cite.source}</a> : cite.source}
       {cite.locator && `, ${cite.locator}`}
       {cite.via && <> (read via {cite.viaUrl ? <a href={cite.viaUrl}>{cite.via}</a> : cite.via})</>}
+      {' · '}
+      {verificationLabel(cite)}
     </>
   )
 }
@@ -32,7 +45,28 @@ function Crossovers({ crossovers }: { crossovers: Crossover[] }) {
   ))
 }
 
-function SegmentItem({ segment, from }: { segment: Segment; from: string }) {
+function FilmingDetails({ filming }: { filming: Filming }) {
+  if (filming.status === 'not-researched') return <p>Filming locations: not researched yet</p>
+  if (filming.status === 'unknown') return <p>Filming locations: unknown. {filming.note}</p>
+  return (
+    <>
+      <p>Filmed at:</p>
+      <ul>
+        {filming.locations.map(({ place, depicts, note, ...cite }) => (
+          <li key={place.id}>
+            {[...new Set([place.name, place.city, place.region, place.country])].join(', ')}
+            {depicts ? ` → ${depicts}` : ' (as itself)'}
+            <br />
+            Source: <Source cite={cite} />
+            {note && <p>Note: {note}</p>}
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+function SegmentItem({ segment, from }: { segment: Segment & { filming: Filming }; from: string }) {
   return (
     <li>
       <strong>{segment.name}</strong>
@@ -44,6 +78,7 @@ function SegmentItem({ segment, from }: { segment: Segment; from: string }) {
       Source: <Source cite={segment} />
       <Crossovers crossovers={segment.crossovers} />
       {segment.note && <p>Note: {segment.note}</p>}
+      <FilmingDetails filming={segment.filming} />
     </li>
   )
 }

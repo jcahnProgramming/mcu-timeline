@@ -15,7 +15,7 @@ type Watchable = {
   segments: Segment[]
 }
 
-type Place = {
+type Position = {
   title_id: string
   season_id?: string
   episode_number?: number
@@ -44,6 +44,9 @@ export async function createDatabase(data: Dataset): Promise<Uint8Array> {
     [`${prefix}source_id`]: citation?.ref,
     [`${prefix}source_locator`]: citation?.locator,
     [`${prefix}source_via_id`]: citation?.via,
+    [`${prefix}verification`]: citation?.verification,
+    [`${prefix}verified_by`]: citation?.verified_by,
+    [`${prefix}verified_on`]: citation?.verified_on,
   })
 
   const insertRecaps = (recaps: Recap[], owner: Record<string, string>) => {
@@ -72,16 +75,30 @@ export async function createDatabase(data: Dataset): Promise<Uint8Array> {
       placement: s.placement,
       ...cite('', s.source),
       note: s.note,
+      filming_status: !s.filming ? 'not-researched' : Array.isArray(s.filming) ? 'known' : 'unknown',
+      filming_note: s.filming && !Array.isArray(s.filming) ? s.filming.note : undefined,
     })
+    if (Array.isArray(s.filming)) {
+      s.filming.forEach((f, i) => {
+        insert('filming_locations', {
+          segment_id: s.id,
+          place_id: f.place,
+          position: i,
+          depicts: f.depicts,
+          ...cite('', f.source),
+          note: f.note,
+        })
+      })
+    }
     for (const c of s.crossovers) {
       insert('crossovers', { segment_id: s.id, universe_id: c.universe, note: c.note })
     }
   }
 
-  const insertWatchable = (w: Watchable, place: Place) => {
+  const insertWatchable = (w: Watchable, position: Position) => {
     insert('watchables', {
       id: w.id,
-      ...place,
+      ...position,
       name: w.name,
       release_date: w.release_date,
       runtime_minutes: w.runtime_minutes,
@@ -101,6 +118,15 @@ export async function createDatabase(data: Dataset): Promise<Uint8Array> {
     db.run('BEGIN')
 
     for (const source of data.sources) insert('sources', source)
+    for (const { coordinates, ...place } of data.places) {
+      insert('places', {
+        ...place,
+        latitude: coordinates.latitude,
+        longitude: coordinates.longitude,
+        coordinates_source_id: coordinates.source.ref,
+        coordinates_source_locator: coordinates.source.locator,
+      })
+    }
     for (const { parent, ...universe } of data.universes) insert('universes', { ...universe, parent_id: parent })
     for (const a of data.aliases) insert('id_aliases', { old_id: a.old, new_id: a.new, reason: a.reason })
 

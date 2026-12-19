@@ -10,6 +10,7 @@ const universeId = id(`universe-${SLUG}`, 'universe-earth-616')
 const sourceId = id(`source-${SLUG}`, 'source-official-timeline-book')
 const text = z.string().trim().min(1, 'must not be empty')
 const url = z.url({ protocol: /^https$/, error: 'must be an https URL' })
+const placeId = id(`place-${SLUG}`, 'place-pinewood-studios')
 const placement = z.enum(['official', 'fan-placed'])
 const releaseDate = z.iso.date('must be a real date, YYYY-MM-DD')
 
@@ -38,11 +39,47 @@ export const universeSchema = z
 
 export const aliasSchema = z.strictObject({ old: text, new: text, reason: text })
 
-/** ref = who says so. via = where we actually read it, when that isn't the source itself. */
-const citation = z.strictObject({
-  ref: sourceId,
-  locator: text.optional(),
-  via: sourceId.optional(),
+/**
+ * ref = who says so. via = where we actually read it, when that isn't the source itself.
+ * first-hand = someone checked it in the source itself. Anything else is secondary, the default.
+ */
+const citation = z
+  .strictObject({
+    ref: sourceId,
+    locator: text.optional(),
+    via: sourceId.optional(),
+    verification: z.enum(['secondary', 'first-hand']).default('secondary'),
+    verified_by: text.optional(),
+    verified_on: z.iso.date('must be a real date, YYYY-MM-DD').optional(),
+  })
+  .superRefine((c, ctx) => {
+    if (c.verification === 'first-hand') {
+      if (c.via !== undefined) {
+        ctx.addIssue({ code: 'custom', path: ['via'], message: 'contradicts first-hand: remove it once "ref" itself has been checked' })
+      }
+      return
+    }
+    for (const field of ['verified_by', 'verified_on'] as const) {
+      if (c[field] !== undefined) {
+        ctx.addIssue({ code: 'custom', path: [field], message: 'is only allowed when verification is "first-hand"' })
+      }
+    }
+  })
+
+/** One row per real place, however many titles used it. The only home for coordinates. */
+export const placeSchema = z.strictObject({
+  id: placeId,
+  name: text,
+  kind: z.enum(['studio', 'backlot', 'on-location']),
+  city: text,
+  region: text,
+  country: text,
+  coordinates: z.strictObject({
+    latitude: z.number().min(-90, 'must be between -90 and 90').max(90, 'must be between -90 and 90'),
+    longitude: z.number().min(-180, 'must be between -180 and 180').max(180, 'must be between -180 and 180'),
+    source: z.strictObject({ ref: sourceId, locator: text.optional() }),
+  }),
+  note: text.optional(),
 })
 
 const needsNote = {
@@ -109,6 +146,26 @@ const when = z.union(
 
 const crossover = z.strictObject({ universe: universeId, note: text })
 
+const filmingLocation = z.strictObject({
+  place: placeId,
+  depicts: text.optional(), // absent = the place plays itself
+  source: citation,
+  note: text.optional(),
+})
+
+/** Absent = not researched yet. {unknown: true} = researched, nothing reliable found. A list = known. */
+const filming = z.union([z.array(filmingLocation).min(1), z.strictObject({ unknown: z.literal(true), note: text })], {
+  error: (issue) => {
+    // A union only says "no match". Report the problems of the form that was meant.
+    const { input } = issue
+    if (Array.isArray(input) && input.length > 0) {
+      const list = z.array(filmingLocation).safeParse(input)
+      if (!list.success) return list.error.issues.map((i) => `${i.path.join('.')} ${i.message}`.trim()).join('; ')
+    }
+    return 'must be a list of places, or {unknown: true, note: what was searched}; leave it out if not researched yet'
+  },
+})
+
 const segmentSchema = z
   .strictObject({
     id: text,
@@ -119,6 +176,7 @@ const segmentSchema = z
     source: citation,
     note: text.optional(),
     crossovers: z.array(crossover).default([]),
+    filming: filming.optional(),
   })
   .refine((s) => s.placement === 'official' || s.note !== undefined, needsNote)
   .refine(
@@ -200,6 +258,7 @@ const seriesSchema = z.strictObject({
 export const titleSchema = z.discriminatedUnion('kind', [standaloneSchema, seriesSchema])
 
 export type Source = z.infer<typeof sourceSchema>
+export type Place = z.infer<typeof placeSchema>
 export type Universe = z.infer<typeof universeSchema>
 export type Alias = z.infer<typeof aliasSchema>
 export type Title = z.infer<typeof titleSchema>

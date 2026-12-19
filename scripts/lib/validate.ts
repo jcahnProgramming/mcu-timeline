@@ -4,12 +4,18 @@ import { join } from 'node:path'
 import { parseDocument } from 'yaml'
 import { z } from 'zod'
 import {
-  aliasSchema, sourceSchema, titleSchema, universeSchema,
-  type Alias, type Citation, type Crossover, type Recap, type Segment, type Source,
+  aliasSchema, placeSchema, sourceSchema, titleSchema, universeSchema,
+  type Alias, type Citation, type Crossover, type Place, type Recap, type Segment, type Source,
   type StoryOrder, type Title, type Universe,
 } from './schema.ts'
 
-export type Dataset = { sources: Source[]; universes: Universe[]; aliases: Alias[]; titles: Title[] }
+export type Dataset = {
+  sources: Source[]
+  places: Place[]
+  universes: Universe[]
+  aliases: Alias[]
+  titles: Title[]
+}
 
 /** Thrown with every problem found, not just the first. */
 export class DataError extends Error {
@@ -52,6 +58,7 @@ export function loadDataset(dir: string): Dataset {
   }
 
   const sources = read('sources.yaml', z.array(sourceSchema)) ?? []
+  const places = read('places.yaml', z.array(placeSchema)) ?? []
   const universes = read('universes.yaml', z.array(universeSchema)) ?? []
   const aliases = read('aliases.yaml', z.array(aliasSchema)) ?? []
 
@@ -82,6 +89,20 @@ export function loadDataset(dir: string): Dataset {
   const sourceById = new Map(sources.map((s) => [s.id, s]))
   const universeById = new Map(universes.map((u) => [u.id, u]))
 
+  const placeIds = new Set(places.map((p) => p.id))
+  const pins = new Map<string, string>()
+  places.forEach((p, i) => {
+    claim(p.id, 'places.yaml', `[${i}].id`)
+    const { latitude, longitude, source } = p.coordinates
+    if (!sourceById.has(source.ref)) {
+      fail('places.yaml', `[${i}].coordinates.source.ref`, `unknown source "${source.ref}"`)
+    }
+    const pin = `${latitude}, ${longitude}`
+    const twin = pins.get(pin)
+    if (twin) fail('places.yaml', `[${i}].coordinates`, `same spot as "${twin}"; reuse that place instead`)
+    pins.set(pin, p.id)
+  })
+
   const lanes = new Map<number, string>()
   universes.forEach((u, i) => {
     if (u.parent !== undefined && !universeById.has(u.parent)) {
@@ -103,7 +124,7 @@ export function loadDataset(dir: string): Dataset {
       claim(id, file, field)
     }
 
-    const checkCitation = (citation: Citation, placement: string, field: string) => {
+    const checkCitation = (citation: Citation, placement: string | null, field: string) => {
       const source = sourceById.get(citation.ref)
       if (!source) {
         fail(file, `${field}.ref`, `unknown source "${citation.ref}"`)
@@ -112,6 +133,9 @@ export function loadDataset(dir: string): Dataset {
       }
       if (citation.via !== undefined && !sourceById.has(citation.via)) {
         fail(file, `${field}.via`, `unknown source "${citation.via}"`)
+      }
+      if (citation.verification === 'first-hand' && source?.authority === 'secondary') {
+        fail(file, `${field}.verification`, `"${citation.ref}" is itself a secondary source; cite the original you checked`)
       }
     }
 
@@ -149,6 +173,16 @@ export function loadDataset(dir: string): Dataset {
         claimChild(s.id, w.id, '[a-z0-9]+(?:-[a-z0-9]+)*', 'some-name', `${at}.id`)
         checkCitation(s.source, s.placement, `${at}.source`)
         checkCrossovers(s.crossovers, s.universe, `${at}.crossovers`)
+        if (Array.isArray(s.filming)) {
+          const used = new Set<string>()
+          s.filming.forEach((f, fi) => {
+            const field = `${at}.filming[${fi}]`
+            if (!placeIds.has(f.place)) fail(file, `${field}.place`, `unknown place "${f.place}"`)
+            if (used.has(f.place)) fail(file, `${field}.place`, `"${f.place}" is listed twice; describe both uses in one entry`)
+            used.add(f.place)
+            checkCitation(f.source, null, `${field}.source`)
+          })
+        }
         const universe = universeById.get(s.universe)
         if (!universe) {
           fail(file, `${at}.universe`, `unknown universe "${s.universe}"`)
@@ -197,5 +231,5 @@ export function loadDataset(dir: string): Dataset {
   })
 
   if (problems.length > 0) throw new DataError(problems)
-  return { sources, universes, aliases, titles: titles.map((t) => t.title) }
+  return { sources, places, universes, aliases, titles: titles.map((t) => t.title) }
 }

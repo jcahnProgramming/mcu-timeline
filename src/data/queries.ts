@@ -6,6 +6,9 @@ export type Placement = 'official' | 'fan-placed'
 export type TitleKind = 'film' | 'series' | 'special' | 'short' | 'one-shot'
 export type Scope = 'marvel-studios' | 'marvel-tv' | 'sony-ssu' | 'fox'
 
+/** first-hand = checked in the source itself; secondary = read somewhere else, so far. */
+export type Verification = 'secondary' | 'first-hand'
+
 export type Citation = {
   source: string
   sourceUrl: string | null
@@ -13,6 +16,9 @@ export type Citation = {
   /** Where it was actually read, when that wasn't the source itself. */
   via: string | null
   viaUrl: string | null
+  verification: Verification
+  verifiedBy: string | null
+  verifiedOn: string | null
 }
 
 export type Crossover = { universeName: string; note: string }
@@ -47,10 +53,36 @@ export type Segment = {
   crossovers: Crossover[]
 } & Citation
 
+export type Place = {
+  id: string
+  name: string
+  kind: 'studio' | 'backlot' | 'on-location'
+  city: string
+  region: string
+  country: string
+  latitude: number
+  longitude: number
+}
+
+export type FilmingLocation = {
+  place: Place
+  /** What it stood in for on screen. Null when the place plays itself. */
+  depicts: string | null
+  note: string | null
+} & Citation
+
+/** "Nobody has looked" and "looked, found nothing reliable" are different answers. Keep them apart. */
+export type Filming =
+  | { status: 'not-researched' }
+  | { status: 'unknown'; note: string }
+  | { status: 'known'; locations: FilmingLocation[] }
+
+export type SegmentAtPlace = { segmentId: string; segmentName: string; watchableId: string; depicts: string | null }
+
 type Row = Record<string, SqlValue>
 
-function all(db: Database, sql: string): Row[] {
-  const statement = db.prepare(sql)
+function all(db: Database, sql: string, params: SqlValue[] = []): Row[] {
+  const statement = db.prepare(sql, params)
   try {
     const rows: Row[] = []
     while (statement.step()) rows.push(statement.getAsObject())
@@ -72,6 +104,9 @@ const citation = (row: Row): Citation => ({
   locator: textOrNull(row, 'source_locator'),
   via: textOrNull(row, 'via'),
   viaUrl: textOrNull(row, 'via_url'),
+  verification: text(row, 'verification') as Verification,
+  verifiedBy: textOrNull(row, 'verified_by'),
+  verifiedOn: textOrNull(row, 'verified_on'),
 })
 
 /** Crossovers grouped by the watchable or segment that owns them. */
@@ -102,7 +137,8 @@ export function listWatchables(db: Database): Watchable[] {
             w.episode_number, w.release_date, w.runtime_minutes, w.note, t.note AS title_note,
             w.story_order, w.story_placement, w.story_note,
             src.name AS source, src.url AS source_url, w.story_source_locator AS source_locator,
-            via.name AS via, via.url AS via_url,
+            via.name AS via, via.url AS via_url, w.story_verification AS verification,
+            w.story_verified_by AS verified_by, w.story_verified_on AS verified_on,
             (SELECT count(*) FROM recaps r
               WHERE r.watchable_id = w.id OR r.season_id = w.season_id OR r.title_id = t.id) AS recap_count
        FROM watchables w
@@ -166,7 +202,7 @@ export function listSegments(db: Database): Segment[] {
             g.time_kind, g.start_year, g.start_month, g.start_day, g.end_year, g.end_month, g.end_day,
             g.date_precision, g.as_stated, g.placement, g.note,
             src.name AS source, src.url AS source_url, g.source_locator,
-            via.name AS via, via.url AS via_url
+            via.name AS via, via.url AS via_url, g.verification, g.verified_by, g.verified_on
        FROM segments g
        JOIN universes u ON u.id = g.universe_id
        JOIN watchables w ON w.id = g.watchable_id
@@ -188,5 +224,66 @@ export function listSegments(db: Database): Segment[] {
     note: textOrNull(row, 'note'),
     crossovers: crossovers.get(text(row, 'id')) ?? [],
     ...citation(row),
+  }))
+}
+
+/** Where a segment was filmed. Null if there is no such segment. */
+export function filmingForSegment(db: Database, segmentId: string): Filming | null {
+  const [segment] = all(db, 'SELECT filming_status, filming_note FROM segments WHERE id = ?', [segmentId])
+  if (!segment) return null
+  const status = text(segment, 'filming_status') as Filming['status']
+  if (status === 'not-researched') return { status }
+  if (status === 'unknown') return { status, note: text(segment, 'filming_note') }
+
+  const rows = all(
+    db,
+    `SELECT p.id, p.name, p.kind, p.city, p.region, p.country, p.latitude, p.longitude, f.depicts, f.note,
+            src.name AS source, src.url AS source_url, f.source_locator,
+            via.name AS via, via.url AS via_url, f.verification, f.verified_by, f.verified_on
+       FROM filming_locations f
+       JOIN places p ON p.id = f.place_id
+       JOIN sources src ON src.id = f.source_id
+       LEFT JOIN sources via ON via.id = f.source_via_id
+      WHERE f.segment_id = ?
+      ORDER BY f.position`,
+    [segmentId],
+  )
+  return {
+    status,
+    locations: rows.map((row) => ({
+      place: {
+        id: text(row, 'id'),
+        name: text(row, 'name'),
+        kind: text(row, 'kind') as Place['kind'],
+        city: text(row, 'city'),
+        region: text(row, 'region'),
+        country: text(row, 'country'),
+        latitude: number(row, 'latitude'),
+        longitude: number(row, 'longitude'),
+      },
+      depicts: textOrNull(row, 'depicts'),
+      note: textOrNull(row, 'note'),
+      ...citation(row),
+    })),
+  }
+}
+
+/** Every segment filmed at a place, in story order. Empty if nothing was, or there is no such place. */
+export function segmentsFilmedAt(db: Database, placeId: string): SegmentAtPlace[] {
+  const rows = all(
+    db,
+    `SELECT g.id, g.name, g.watchable_id, f.depicts
+       FROM filming_locations f
+       JOIN segments g ON g.id = f.segment_id
+       JOIN watchables w ON w.id = g.watchable_id
+      WHERE f.place_id = ?
+      ORDER BY w.story_order IS NULL, w.story_order, g.position, g.id`,
+    [placeId],
+  )
+  return rows.map((row) => ({
+    segmentId: text(row, 'id'),
+    segmentName: text(row, 'name'),
+    watchableId: text(row, 'watchable_id'),
+    depicts: textOrNull(row, 'depicts'),
   }))
 }

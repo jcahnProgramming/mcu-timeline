@@ -16,6 +16,14 @@ segments:
     when: { start: -5000, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-eternals }
+    filming:
+      - place: place-playa-de-la-solapa
+        depicts: Mesopotamia, 5000 BC
+        source: { ref: source-mcu-location-scout, locator: "Beach, Mesopotamia, 5000 BC" }
+        note: >-
+          The guide says it "appears to be" the coast between this beach and Playa de Vigocho, and that some
+          shots may be from Lanzarote. The South China Morning Post confirms this beach is in the film, but not
+          for which scene.
 
   - id: film-eternals-2021/babylon
     name: Deviants attack Babylon
@@ -26,6 +34,13 @@ segments:
     note: >-
       Sources disagree and the film's caption was not checked directly. Collider gives 525 BC;
       other write-ups give 575 BC. The range covers both.
+    filming:
+      - place: place-barranco-de-las-penitas
+        depicts: Babylon
+        source: { ref: source-mcu-location-scout, locator: "Babylon, 575 BC" }
+        note: >-
+          Part of the city, including the Ishtar Gate, was built here; the rest is digital. The guide hedges
+          with "appears". Sources disagree: a list on Kino Afisha seems to put Babylon at Playa de la Solapa.
 
   - id: film-eternals-2021/gupta-wedding
     name: Sersi and Ikaris marry in Gupta-era India
@@ -34,6 +49,11 @@ segments:
     placement: fan-placed
     source: { ref: source-collider-eternals }
     note: No official source was readable for this date. It rests on Collider's breakdown of the film.
+    filming:
+      unknown: true
+      note: >-
+        No source read says where this scene was shot. The location guides and set reports cover the film's
+        other eras but not this one.
 
   - id: film-eternals-2021/tenochtitlan
     name: The last Deviants fall at Tenochtitlan and the team splits
@@ -41,6 +61,13 @@ segments:
     when: { start: 1521, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-eternals }
+    filming:
+      - place: place-black-park
+        depicts: The Aztec pyramid at Tenochtitlan
+        source: { ref: source-scmp-eternals }
+        note: >-
+          AlloCiné also says the pyramid was built here. Sources disagree: a list on Kino Afisha seems to put
+          this scene at Barranco de las Peñitas.
 
   - id: film-eternals-2021/hiroshima
     name: Phastos at Hiroshima
@@ -49,6 +76,9 @@ segments:
     placement: fan-placed
     source: { ref: source-collider-eternals }
     note: No official source was readable for this date. It rests on Collider's breakdown of the film and the date of the bombing.
+    filming:
+      unknown: true
+      note: Articles describe how the scene was researched and written. None read says where it was shot.
 
   - id: film-eternals-2021/emergence
     name: The Eternals reunite to stop the Emergence
@@ -56,3 +86,23 @@ segments:
     when: { start: 2024, precision: year, as_stated: Fall 2024 }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 268–272, via: source-wikipedia-mcu-timeline }
+    filming:
+      - place: place-piccadilly-circus
+        source: { ref: source-mcu-location-scout, locator: "Piccadilly Circus, London" }
+      - place: place-oxford-university-museum-of-natural-history
+        depicts: The Natural History Museum, London
+        source: { ref: source-mcu-location-scout, locator: Oxford University Museum of Natural History }
+        note: >-
+          Wikipedia also reports filming outside this museum. Sources disagree: MovieMaps lists London's own
+          Natural History Museum.
+      - place: place-camden-high-street
+        source: { ref: source-scmp-eternals }
+        note: The Deviant attack.
+      - place: place-parliament-hill
+        source: { ref: source-scmp-eternals }
+      - place: place-salisbury-plain
+        depicts: Ajak's ranch in South Dakota
+        source: { ref: source-scmp-eternals }
+      - place: place-swinley-forest
+        depicts: Alaska
+        source: { ref: source-scmp-eternals }

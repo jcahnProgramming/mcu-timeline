@@ -31,6 +31,10 @@ seasons:
             placement: fan-placed
             source: { ref: source-wdtp-daredevil-s01 }
             note: No year found in any source read. The cited fan breakdown calls these flashbacks unplaceable.
+            filming:
+              - place: place-samuel-marx-triangle
+                depicts: The New York street where young Matt is blinded
+                source: { ref: source-mcu-location-scout, locator: "Accident Intersection, New York" }
 
           - id: series-daredevil/s01/e01/nelson-and-murdock
             name: Nelson and Murdock take Karen Page's case
@@ -42,3 +46,13 @@ seasons:
               No official year found. Disney+ only gives an order: after Guardians of the Galaxy Vol. 2
               (fall 2014 in Marvel's book) and before Age of Ultron (spring 2015). The cited fan breakdown
               argues for 2014, from a line about two years having passed.
+            filming:
+              - place: place-hooper-street-south-4th-street
+                depicts: The outside of the Nelson and Murdock office
+                source: { ref: source-mcu-location-scout, locator: "Nelson & Murdock Offices, New York" }
+              - place: place-abe-lebewohl-park
+                source: { ref: source-mcu-location-scout, locator: Abe Lebewohl Park }
+                note: Wesley blackmails Officer Farnum here.
+              - place: place-555-west-21st-street
+                depicts: The Union Allied construction site
+                source: { ref: source-mcu-location-scout, locator: "Union Allied Construction Site, New York" }

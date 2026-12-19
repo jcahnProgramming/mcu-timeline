@@ -16,6 +16,13 @@ segments:
     when: { start: 1989, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-captain-marvel }
+    filming:
+      - place: place-edwards-air-force-base
+        depicts: The air base where Carol flies for Dr. Lawson
+        source: { ref: source-mcu-location-scout, locator: Edwards Air Force Base }
+      - place: place-shaver-lake
+        depicts: The lake where the test plane crashes
+        source: { ref: source-movie-locations-captain-marvel }
 
   - id: film-captain-marvel-2019/main
     name: Vers crash-lands on Earth and learns who she is
@@ -23,6 +30,26 @@ segments:
     when: { start: 1995, precision: year, as_stated: Summer 1995 }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 54–64, via: source-wikipedia-mcu-timeline }
+    filming:
+      - place: place-valley-plaza
+        depicts: The Blockbuster store Vers crashes into
+        source: { ref: source-movie-locations-captain-marvel }
+        note: >-
+          A mostly empty strip mall. Guides agree on the mall but not the address: 6321 or 6215 Laurel Canyon
+          Boulevard, or 6440 Bellingham Avenue.
+      - place: place-douglas-station
+        source: { ref: source-movie-locations-captain-marvel }
+        note: Vers chases a Skrull onto a train here.
+      - place: place-7th-street-metro-center-station
+        source: { ref: source-movie-locations-captain-marvel }
+        note: The train arrives here. Vers comes up to the street at a different station, Civic Center.
+      - place: place-edwards-air-force-base
+        depicts: The Project Pegasus base
+        source: { ref: source-movie-locations-captain-marvel }
+        note: MCU Location Scout narrows this to the hangar and places the gate and tunnel elsewhere in California.
+      - place: place-sony-pictures-studios
+        depicts: Lawson's laboratory in orbit
+        source: { ref: source-movie-locations-captain-marvel }
 
   - id: film-captain-marvel-2019/pager
     name: The Avengers monitor Fury's pager (mid-credits)
@@ -30,3 +57,8 @@ segments:
     when: { start: 2018, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-captain-marvel }
+    filming:
+      unknown: true
+      note: >-
+        Sources say only that the Russo brothers directed this scene around the making of Avengers Endgame. None
+        read says where it was shot.

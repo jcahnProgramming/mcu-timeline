@@ -23,19 +23,20 @@ timeline. Later versions add the timeline UI, filters, a watch-order checklist a
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Builds the database, then starts Vite. Rerun `npm run build-db` after editing data. |
-| `npm run build` | Checks the changelog, builds the database, builds the site. Same command on Vercel. |
+| `npm run build` | Checks the changelog, typechecks, builds the database, builds the site. Same command on Vercel. |
 | `npm test` | Validator, query, date and changelog tests. |
-| `npm run typecheck` | TypeScript. `npm run build` does **not** typecheck, so run this too. |
+| `npm run typecheck` | TypeScript. `npm run build` runs this too. |
+| `npm run verify-report` | Lists official placements and filming entries nobody has checked first-hand. |
 
 ## Ids are permanent
 
-Every universe, source, title, season, episode, segment and recap has a readable id, written by hand in its source
+Every universe, source, place, title, season, episode, segment and recap has a readable id, written by hand in its source
 file. Checklist progress and share links key on them.
 
 - Never rename, renumber or reuse an id. Never generate one from a row number, array index or hash.
 - If one truly must change, add the old id to `data/aliases.yaml`, pointing at the new one. The build cannot
   detect a rename, so this is on you.
-- Shapes: `film-iron-man-2008`, `series-loki`, `series-loki/s01`, `series-loki/s01/e01`. Segments and recaps add to
+- Shapes: `place-pinewood-studios`, `film-iron-man-2008`, `series-loki`, `series-loki/s01`, `series-loki/s01/e01`. Segments and recaps add to
   their owner's id: `film-eternals-2021/arrival`, `series-loki/s01/recap-some-name`.
 
 ## Data rules
@@ -62,6 +63,40 @@ file. Checklist progress and share links key on them.
 | Outside time | `{ outside_time: true }`, only in a universe of kind `outside-time` (TVA, the Void) |
 | Nobody knows | `{ undated: true }` |
 
+### Verification
+
+Every `source` on a placement or filming entry has a `verification`:
+
+- `secondary`, the default when left out: nobody has checked the original yet.
+- `first-hand`: someone checked it in the original, meaning the book, the title, Marvel.com or the production's
+  own account. `verified_by` and `verified_on` are optional.
+
+```yaml
+source: { ref: source-official-timeline-book, locator: pp. 54–64, verification: first-hand, verified_by: owner, verified_on: 2026-12-20 }
+```
+
+Never write `first-hand` for something you did not read in the original. The build rejects it alongside a `via`, and
+on a source whose `authority` is `secondary`: opening a fan guide is not checking the original. To clear a filming
+entry that cites a guide, find the production's own statement, add it to `sources.yaml` as `official`, and cite that.
+
+### Filming locations
+
+`filming` on a segment has three states. Never let the first two look the same.
+
+| Write | Means |
+| --- | --- |
+| Leave `filming` out | Nobody has researched it yet |
+| `filming: { unknown: true, note: … }` | Researched, no reliable source found. The note says what was found. |
+| `filming: [ … ]` | Known. Not a promise that the list is complete. |
+
+- Places live in `data/places.yaml`, one row each, however many titles use them. A studio and its backlot are one place.
+- Coordinates live on places only, always with a source. Never estimate them.
+- `depicts` is what the place stood in for. Leave it out when the place plays itself.
+- If sources disagree, use the better one and say so in the `note`.
+- No private homes, even when a guide gives the address. This repo is public.
+
+### Universes
+
 A segment has one home universe. List others it touches under `crossovers`. Never duplicate the segment.
 
 ## Honesty rules
@@ -78,7 +113,7 @@ A segment has one home universe. List others it touches under `crossovers`. Neve
 
 ## Testing before you call something done
 
-- `npm test`, `npm run typecheck` and `npm run build` all pass.
+- `npm test` and `npm run build` both pass.
 - Open it in a fresh browser profile, with no cache or saved progress.
 - Try the empty-data case. With `npm run dev` running, run `node scripts/build-db.ts <copy of data/ without titles/> public/data`.
   Reload the page, then run `npm run build-db` to restore the real data.
@@ -127,6 +162,33 @@ segments:
 
 New universes go in `data/universes.yaml` and new sources in `data/sources.yaml` first. Then run
 `npm run build-db`, which lists every problem by file and field.
+
+### A filming location
+
+1. Look in `data/places.yaml`. If the place is there, reuse its id.
+2. If not, add it. Take coordinates from its Wikipedia article or from OpenStreetMap, and name the article or object.
+
+   ```yaml
+   - id: place-shaver-lake               # permanent
+     name: Shaver Lake
+     kind: on-location                   # studio | backlot | on-location
+     city: Shaver Lake
+     region: California
+     country: United States
+     coordinates:
+       latitude: 37.12597
+       longitude: -119.29075
+       source: { ref: source-wikipedia-coordinates, locator: Shaver Lake }
+   ```
+
+3. Add it to the segment. The source must say which scene was shot there, not just that the title filmed there.
+
+   ```yaml
+   filming:
+     - place: place-shaver-lake
+       depicts: The lake where the test plane crashes
+       source: { ref: source-movie-locations-captain-marvel }
+   ```
 
 ### An episode
 

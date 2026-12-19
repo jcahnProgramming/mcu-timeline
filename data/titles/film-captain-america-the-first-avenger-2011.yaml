@@ -16,6 +16,11 @@ segments:
     when: { start: 1942-03, precision: month }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-first-avenger }
+    filming:
+      - place: place-culross
+        depicts: Tønsberg, Norway
+        source: { ref: source-mcu-location-scout, locator: "Tønsberg, Norway" }
+        note: Night exteriors, altered digitally afterwards. The guide cites Cinefex 127 for this.
 
   - id: film-captain-america-the-first-avenger-2011/wartime
     name: Steve Rogers becomes Captain America and fights Hydra
@@ -23,6 +28,35 @@ segments:
     when: { start: 1943-06, end: 1945-03, precision: month }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 31–35, via: source-wikipedia-mcu-timeline }
+    filming:
+      - place: place-hackney-empire
+        depicts: The Brooklyn cinema, and the theatres on the war-bond tour
+        source: { ref: source-mcu-location-scout, locator: "Movie Theater, Brooklyn" }
+      - place: place-pinewood-studios
+        depicts: The Brooklyn alley where Steve is beaten up
+        source: { ref: source-movie-locations-first-avenger }
+        note: Shot on the backlot.
+      - place: place-black-park
+        depicts: Camp Lehigh, New Jersey
+        source: { ref: source-mcu-location-scout, locator: "Camp Lehigh, New Jersey" }
+      - place: place-dale-street-manchester
+        depicts: "Brooklyn, New York: the street outside the antiques shop"
+        source: { ref: source-movie-locations-first-avenger }
+      - place: place-stanley-dock
+        depicts: The Brooklyn waterfront
+        source: { ref: source-movie-locations-first-avenger }
+      - place: place-bourne-wood
+        depicts: The Allied camp in Italy
+        source: { ref: source-mcu-location-scout, locator: Allied Camp and Italian Woods }
+      - place: place-caerwent-training-area
+        depicts: The Hydra factory at Krausberg, Austria
+        source: { ref: source-mcu-location-scout, locator: "HYDRA Camp, Krausberg" }
+      - place: place-king-charles-street
+        depicts: The street outside the Allied headquarters in London
+        source: { ref: source-movie-locations-first-avenger }
+      - place: place-crockers-folly
+        depicts: The Whip and Fiddle pub, London
+        source: { ref: source-mcu-location-scout, locator: "Whip and Fiddle Pub, London" }
 
   - id: film-captain-america-the-first-avenger-2011/awakening
     name: Found in the Arctic, Rogers wakes in modern New York
@@ -33,3 +67,7 @@ segments:
     note: >-
       No official year found. The film says only "the present day" and that Rogers slept almost 70 years.
       Popverse dates the waking to 2011, the release year; TIME's timeline instead has him found in 2012.
+    filming:
+      - place: place-times-square
+        source: { ref: source-movie-locations-first-avenger }
+        note: Covers the Times Square scene. No source was found for where the Arctic discovery was shot.

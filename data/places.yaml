@@ -1,0 +1,491 @@
+# Real places where things were filmed. One row per place, however many titles used it. Ids are permanent.
+# kind: studio      = a studio complex, including any backlot inside it
+#       backlot     = a standing outdoor set that is not part of a studio already listed
+#       on-location = anywhere else
+# city: the city, or for open country the municipality or nearest town.
+# coordinates.source: where the numbers came from. Its locator is the article, map object or page.
+# No private homes, even where a guide names one.
+- id: place-culross
+  name: Culross
+  kind: on-location
+  city: Culross
+  region: Scotland
+  country: United Kingdom
+  coordinates:
+    latitude: 56.0554
+    longitude: -3.6293
+    source: { ref: source-wikipedia-coordinates, locator: Culross }
+
+- id: place-pinewood-studios
+  name: Pinewood Studios
+  kind: studio
+  city: Iver Heath
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.548611
+    longitude: -0.535
+    source: { ref: source-wikipedia-coordinates, locator: Pinewood Studios }
+  note: Includes its backlot, which is part of the same complex.
+
+- id: place-black-park
+  name: Black Park
+  kind: on-location
+  city: Wexham
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.5427879
+    longitude: -0.5441517
+    source: { ref: source-openstreetmap, locator: way 1270661319 }
+  note: Country park next to Pinewood Studios. The pin is the middle of the park.
+
+- id: place-hackney-empire
+  name: Hackney Empire
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.5455
+    longitude: -0.0555
+    source: { ref: source-wikipedia-coordinates, locator: Hackney Empire }
+
+- id: place-dale-street-manchester
+  name: Dale Street, Northern Quarter
+  kind: on-location
+  city: Manchester
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 53.479713
+    longitude: -2.2319422
+    source: { ref: source-openstreetmap, locator: way 1447975303 }
+  note: The pin is the stretch near Lena Street.
+
+- id: place-stanley-dock
+  name: Stanley Dock
+  kind: on-location
+  city: Liverpool
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 53.4216032
+    longitude: -2.9986748
+    source: { ref: source-openstreetmap, locator: way 155283590 }
+  note: >-
+    Wikipedia's coordinates for the dock (53.4436, -3.0092) are about 2.5 km further north and clash with its
+    own article on the dock's tobacco warehouse, so they were not used.
+
+- id: place-bourne-wood
+  name: Bourne Wood
+  kind: on-location
+  city: Farnham
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.1922223
+    longitude: -0.7752963
+    source: { ref: source-openstreetmap, locator: relation 17870256 }
+
+- id: place-caerwent-training-area
+  name: Caerwent Training Area
+  kind: on-location
+  city: Caerwent
+  region: Wales
+  country: United Kingdom
+  coordinates:
+    latitude: 51.6195675
+    longitude: -2.7586711
+    source: { ref: source-openstreetmap, locator: way 195449917 }
+  note: Former Royal Navy Propellant Factory.
+
+- id: place-king-charles-street
+  name: King Charles Street
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.502221
+    longitude: -0.127659
+    source: { ref: source-wikipedia-coordinates, locator: King Charles Street }
+
+- id: place-crockers-folly
+  name: Crocker's Folly
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.5257728
+    longitude: -0.1749878
+    source: { ref: source-openstreetmap, locator: way 364962956 }
+
+- id: place-times-square
+  name: Times Square
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.7575
+    longitude: -73.9858
+    source: { ref: source-wikipedia-coordinates, locator: Times Square }
+
+- id: place-shaver-lake
+  name: Shaver Lake
+  kind: on-location
+  city: Shaver Lake
+  region: California
+  country: United States
+  coordinates:
+    latitude: 37.12597
+    longitude: -119.29075
+    source: { ref: source-wikipedia-coordinates, locator: Shaver Lake }
+
+- id: place-edwards-air-force-base
+  name: Edwards Air Force Base
+  kind: on-location
+  city: Edwards
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.905556
+    longitude: -117.883611
+    source: { ref: source-wikipedia-coordinates, locator: Edwards Air Force Base }
+
+- id: place-valley-plaza
+  name: Valley Plaza
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.18532
+    longitude: -118.3963452
+    source: { ref: source-openstreetmap, locator: way 402471855 (6321 Laurel Canyon Boulevard) }
+
+- id: place-douglas-station
+  name: Douglas station (Los Angeles Metro)
+  kind: on-location
+  city: El Segundo
+  region: California
+  country: United States
+  coordinates:
+    latitude: 33.9051265
+    longitude: -118.3829334
+    source: { ref: source-openstreetmap, locator: node 5360530767 }
+
+- id: place-7th-street-metro-center-station
+  name: 7th Street/Metro Center station
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.0487
+    longitude: -118.2587
+    source: { ref: source-wikipedia-coordinates, locator: 7th Street/Metro Center station }
+
+- id: place-sony-pictures-studios
+  name: Sony Pictures Studios
+  kind: studio
+  city: Culver City
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.0173595
+    longitude: -118.402155
+    source: { ref: source-openstreetmap, locator: way 24655474 }
+
+- id: place-trilith-studios
+  name: Trilith Studios
+  kind: studio
+  city: Fayetteville
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.4724084
+    longitude: -84.513209
+    source: { ref: source-wikipedia-coordinates, locator: Trilith Studios }
+  note: Formerly Pinewood Atlanta Studios.
+
+- id: place-franklin-k-lane-high-school
+  name: Franklin K. Lane High School
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.693
+    longitude: -73.869
+    source: { ref: source-wikipedia-coordinates, locator: Franklin K. Lane High School }
+
+- id: place-midtown-high-school-atlanta
+  name: Midtown High School
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.780633
+    longitude: -84.371613
+    source: { ref: source-wikipedia-coordinates, locator: Midtown High School (Atlanta) }
+  note: Formerly Henry W. Grady High School, the name guides to the film use.
+
+- id: place-peachtree-street-mlk-drive-atlanta
+  name: Peachtree Street SW at Martin Luther King Jr. Drive
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.752083
+    longitude: -84.392167
+    source: { ref: source-mcu-location-scout, locator: "map pin on Delmar's, New York" }
+
+- id: place-georgia-world-congress-center
+  name: Georgia World Congress Center
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.7607678
+    longitude: -84.4012549
+    source: { ref: source-openstreetmap, locator: relation 7692012 }
+
+- id: place-hindu-temple-of-atlanta
+  name: Hindu Temple of Atlanta
+  kind: on-location
+  city: Riverdale
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.5954
+    longitude: -84.4087
+    source: { ref: source-wikipedia-coordinates, locator: Hindu Temple of Atlanta }
+
+- id: place-whitehall-terminal
+  name: Staten Island Ferry Whitehall Terminal
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.701409
+    longitude: -74.013131
+    source: { ref: source-wikipedia-coordinates, locator: Staten Island Ferry Whitehall Terminal }
+
+- id: place-washington-monument
+  name: Washington Monument
+  kind: on-location
+  city: Washington
+  region: District of Columbia
+  country: United States
+  coordinates:
+    latitude: 38.889444
+    longitude: -77.035278
+    source: { ref: source-wikipedia-coordinates, locator: Washington Monument }
+
+- id: place-playa-de-la-solapa
+  name: Playa de la Solapa, Fuerteventura
+  kind: on-location
+  city: Pájara
+  region: Canary Islands
+  country: Spain
+  coordinates:
+    latitude: 28.364336
+    longitude: -14.1660458
+    source: { ref: source-openstreetmap, locator: relation 1543936 }
+
+- id: place-barranco-de-las-penitas
+  name: Barranco de las Peñitas, Fuerteventura
+  kind: on-location
+  city: Betancuria
+  region: Canary Islands
+  country: Spain
+  coordinates:
+    latitude: 28.387222
+    longitude: -14.106639
+    source: { ref: source-mcu-location-scout, locator: "map pin on Babylon, 575 BC" }
+
+- id: place-piccadilly-circus
+  name: Piccadilly Circus
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.51
+    longitude: -0.134444
+    source: { ref: source-wikipedia-coordinates, locator: Piccadilly Circus }
+
+- id: place-oxford-university-museum-of-natural-history
+  name: Oxford University Museum of Natural History
+  kind: on-location
+  city: Oxford
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.7586
+    longitude: -1.2557
+    source: { ref: source-wikipedia-coordinates, locator: Oxford University Museum of Natural History }
+
+- id: place-camden-high-street
+  name: Camden High Street, at Camden Lock
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.541325
+    longitude: -0.1450898
+    source: { ref: source-openstreetmap, locator: way 557947572 (Camden Lock Bridge) }
+
+- id: place-parliament-hill
+  name: Parliament Hill, Hampstead Heath
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.559722
+    longitude: -0.159722
+    source: { ref: source-wikipedia-coordinates, locator: "Parliament Hill, London" }
+
+- id: place-salisbury-plain
+  name: Salisbury Plain
+  kind: on-location
+  city: Salisbury
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.155
+    longitude: -1.809
+    source: { ref: source-wikipedia-coordinates, locator: Salisbury Plain }
+  note: A large plateau. The source does not say where on it, so the pin is only a centre point.
+
+- id: place-swinley-forest
+  name: Swinley Forest
+  kind: on-location
+  city: Bracknell
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.3719962
+    longitude: -0.7298896
+    source: { ref: source-openstreetmap, locator: relation 2136334 }
+  note: The source does not say where in the forest, so the pin is only a centre point.
+
+- id: place-pitstone-quarry
+  name: Pitstone Quarry
+  kind: on-location
+  city: Pitstone
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.822417
+    longitude: -0.625917
+    source: { ref: source-mcu-location-scout, locator: "map pin on Fox Logo Fight, The Void" }
+
+- id: place-pitstone-hill
+  name: Pitstone Hill
+  kind: on-location
+  city: Pitstone
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.8175317
+    longitude: -0.6230177
+    source: { ref: source-openstreetmap, locator: node 258051191 }
+  note: The pin is the summit.
+
+- id: place-bovingdon-airfield-studios
+  name: Bovingdon Airfield Studios
+  kind: studio
+  city: Bovingdon
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.7263157
+    longitude: -0.5431771
+    source: { ref: source-openstreetmap, locator: way 1138742768 }
+
+- id: place-burnham-beeches
+  name: Burnham Beeches
+  kind: on-location
+  city: Burnham
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.556515
+    longitude: -0.6314202
+    source: { ref: source-openstreetmap, locator: relation 17760711 }
+
+- id: place-the-proscenium
+  name: The Proscenium
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.786389
+    longitude: -84.383611
+    source: { ref: source-wikipedia-coordinates, locator: The Proscenium }
+
+- id: place-westview-cemetery-abbey
+  name: Westview Abbey, Westview Cemetery
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.7471603
+    longitude: -84.4547001
+    source: { ref: source-openstreetmap, locator: way 271032708 }
+
+- id: place-samuel-marx-triangle
+  name: Samuel Marx Triangle, St. Nicholas Avenue at West 115th Street
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.8025891
+    longitude: -73.9527509
+    source: { ref: source-openstreetmap, locator: way 954250919 }
+
+- id: place-abe-lebewohl-park
+  name: Abe Lebewohl Park
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.7299952
+    longitude: -73.9869768
+    source: { ref: source-openstreetmap, locator: way 672251427 }
+
+- id: place-555-west-21st-street
+  name: 555 West 21st Street (303 Gallery building)
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.7474873
+    longitude: -74.0074479
+    source: { ref: source-openstreetmap, locator: node 8702296741 }
+
+- id: place-hooper-street-south-4th-street
+  name: Hooper Street at South 4th Street, Williamsburg
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.7085852
+    longitude: -73.9533447
+    source: { ref: source-openstreetmap, locator: way 279661687 (363 South 4th Street) }

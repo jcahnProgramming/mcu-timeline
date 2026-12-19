@@ -30,6 +30,13 @@ seasons:
             crossovers:
               - universe: universe-earth-616
                 note: The branch splits off from the Battle of New York.
+            filming:
+              - place: place-the-proscenium
+                depicts: The lobby of Stark Tower, New York, in 2012
+                source: { ref: source-mcu-location-scout, locator: "Stark Industries Lobby, New York (2012)" }
+                note: >-
+                  Shot for Avengers Endgame and reused here, with some new material. The Gobi Desert half of the
+                  scene is not placed. Guides think it was a studio set but do not know.
 
           - id: series-loki/s01/e01/tva
             name: Loki is tried and recruited by the TVA
@@ -37,6 +44,13 @@ seasons:
             when: { outside_time: true }
             placement: official
             source: { ref: source-in-title, via: source-wikipedia-loki-s01e01 }
+            filming:
+              - place: place-trilith-studios
+                depicts: The Time Variance Authority
+                source: { ref: source-atlas-of-wonders-loki }
+                note: >-
+                  The Atlanta Marriott Marquis is often named as the TVA too. This source uses it only for the
+                  archive, in its account of episode 2.
 
           - id: series-loki/s01/e01/aix-en-provence
             name: Mobius investigates murdered Minutemen in Aix-en-Provence
@@ -47,6 +61,10 @@ seasons:
             note: >-
               The date is Marvel's, seen in a search-engine extract because the page blocks automated reading.
               Putting it in the Sacred Timeline lane is our reading; it may be a branch.
+            filming:
+              - place: place-westview-cemetery-abbey
+                depicts: The church in Aix-en-Provence, France
+                source: { ref: source-atlas-of-wonders-loki }
 
           - id: series-loki/s01/e01/salina
             name: Minutemen are ambushed in Salina, Oklahoma
@@ -57,6 +75,11 @@ seasons:
             note: >-
               The date is Marvel's, seen in a search-engine extract because the page blocks automated reading.
               Putting it in the Sacred Timeline lane is our reading; it may be a branch.
+            filming:
+              unknown: true
+              note: >-
+                MCU Location Scout could not tell whether this was a sound stage or a field near the studio. No
+                other source read covers it.
 
           - id: series-loki/s01/e01/db-cooper
             name: Loki as D. B. Cooper (flashback)
@@ -67,3 +90,6 @@ seasons:
             note: >-
               No official date found. The year is that of the real D. B. Cooper hijacking the scene recreates;
               the cited article confirms the scene and its 1970s setting, not the exact year.
+            filming:
+              unknown: true
+              note: Articles cover the story behind the scene. None read says where it was shot.

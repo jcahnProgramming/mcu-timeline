@@ -1,7 +1,7 @@
 // Contract between scripts/build-db.ts and the browser loader.
 
 /** Bump whenever scripts/lib/schema.sql changes a table or column. */
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 export type Manifest = {
   schemaVersion: number

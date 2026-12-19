@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "0.1.1",
+      "date": "2026-12-19",
+      "title": "Filming locations",
+      "sections": {
+        "New": [
+          "Each part of a title now says where it was filmed and what that place stood in for, such as Dale Street in Manchester playing Brooklyn. Scenes shot where they are set are marked as such.",
+          "17 of the 25 parts have filming locations, across 43 real places. The other 8 were researched without finding a reliable source, and each says so. Parts nobody has researched will say that instead.",
+          "Every placement and filming location says whether it has been checked first-hand, meaning in the book, the title, Marvel.com or the production's own account. Nothing has been yet.",
+          "For the owner: npm run verify-report lists everything still waiting for a first-hand check, title by title."
+        ],
+        "Improved": [
+          "Code with a type error can no longer reach the live site, because the build now stops on it."
+        ]
+      }
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-19",
       "title": "The skeleton",
