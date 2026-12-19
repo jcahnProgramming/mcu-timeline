@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checklist builder — MCU Timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens/themes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;left:-9999px}
+
+</style>
+</helmet>
+<div class="{{themeClass}}" style="min-height: 1290px; display: flex; flex-direction: column">
+<header style="border-bottom: 3px solid var(--rule); background: var(--panel)">
+<div style="max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="Main.dc.html" style="text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 10px"><span class="disp" style="font-size: 34px">MCU Timeline</span><span class="cap" style="color: var(--ink2)">fan-made</span></a>
+<nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Main.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Timeline</a>
+<a href="Checklist.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Checklist</a>
+<a href="Builder.dc.html" aria-current="page" style="padding: 10px 14px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 2px solid var(--rule); text-decoration: none">Build a list</a>
+<a href="Settings.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Settings</a>
+</nav>
+<div style="flex: 1"></div>
+<a href="Checklist.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); border: 2px solid var(--rule); padding: 6px 12px; background: var(--paper)"><span class="mono" style="font-size: 13px; font-weight: 600">38 / 112</span><span style="width: 80px; height: 10px; border: 2px solid var(--rule); background: var(--panel); display: block"><span style="display: block; height: 100%; width: 34%; background: var(--st-watched)"></span></span><span style="font-size: 13px; color: var(--ink2)">watched</span></a>
+</div>
+</header>
+<main style="flex: 1; max-width: 1440px; width: 100%; margin: 0 auto; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap">
+  <div style="flex: 1; min-width: 320px">
+    <span class="caption">Step 1 of 2 · choose what's in</span>
+    <h1 class="disp" style="font-size: 44px; margin: 10px 0 4px">Build a watch list</h1>
+    <p style="margin: 0; color: var(--ink2)">Include or exclude anything. Totals update as you go. Nothing is saved until you build the list.</p>
+  </div>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap" role="group" aria-label="Presets">
+    <span class="cap" style="align-self: center">Presets</span>
+    <button style="height: 40px; padding: 0 12px; font: inherit; font-weight: 700; font-size: 14px; border: 2px solid var(--rule); background: var(--panel); color: var(--ink)">Everything</button>
+    <button style="height: 40px; padding: 0 12px; font: inherit; font-weight: 700; font-size: 14px; border: 2px solid var(--rule); background: var(--panel); color: var(--ink)">Films only</button>
+    <button style="height: 40px; padding: 0 12px; font: inherit; font-weight: 700; font-size: 14px; border: 2px solid var(--rule); background: var(--ink); color: var(--on-ink)">Marvel Studios</button>
+    <button style="height: 40px; padding: 0 12px; font: inherit; font-weight: 700; font-size: 14px; border: 2px solid var(--rule); background: var(--panel); color: var(--ink)">Spider-Man, all universes</button>
+  </div>
+</div>
+
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start">
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+      <fieldset class="panel" style="margin: 0; padding: 0">
+        <legend class="sr">{{g.name}}</legend>
+        <div class="ht" style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 3px solid var(--rule)">
+          <span class="disp" style="font-size: 26px; flex: 1">{{g.name}}</span>
+          <span style="font-size: 13px; color: var(--ink2)">{{g.hint}}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; padding: 16px">
+          <sc-for list="{{g.chips}}" as="c" hint-placeholder-count="4">
+            <button aria-pressed="{{c.pressed}}" style="min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; font: inherit; font-weight: 700; font-size: 15px; border: 2px {{c.bs}} var(--rule); background: {{c.bg}}; color: {{c.fg}}; text-decoration: {{c.td}}">
+              <span aria-hidden="true" style="font-size: 14px">{{c.icon}}</span>{{c.n}}<span class="mono" style="font-size: 12px; font-weight: 400; opacity: .85">{{c.count}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </fieldset>
+    </sc-for>
+
+    <fieldset class="panel" style="margin: 0; padding: 0">
+      <legend class="sr">Shows and seasons</legend>
+      <div class="ht" style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 3px solid var(--rule)">
+        <span class="disp" style="font-size: 26px; flex: 1">Shows &amp; seasons</span>
+        <label style="display: flex; align-items: center; gap: 8px; border: 2px solid var(--rule); background: var(--paper); padding: 0 10px; height: 40px"><span class="sr">Find a show</span><input type="search" placeholder="Find a show" style="border: 0; background: transparent; font: inherit; color: var(--ink); width: 160px; outline: none"></label>
+      </div>
+      <sc-for list="{{shows}}" as="s" hint-placeholder-count="5">
+        <div style="border-bottom: 1px solid var(--sunk)">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 6px 16px">
+            <button aria-expanded="{{s.open}}" aria-label="Seasons of {{s.n}}" style="width: 36px; height: 36px; border: 2px solid var(--rule); background: var(--panel); color: var(--ink); font-weight: 700">{{s.chev}}</button>
+            <span class="mono" style="font-size: 11px; font-weight: 600; background: {{s.c}}; color: var(--on-lane); border: 2px solid var(--rule); padding: 1px 5px">{{s.code}}</span>
+            <span style="font-weight: 700; flex: 1">{{s.n}}</span>
+            <span class="mono" style="font-size: 13px; color: var(--ink2)">{{s.meta}}</span>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; min-height: 44px"><input type="checkbox" defaultChecked="{{s.on}}" style="width: 22px; height: 22px; accent-color: var(--accent)">Include</label>
+          </div>
+          <sc-if value="{{s.open}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; padding: 0 16px 12px 62px">
+              <sc-for list="{{s.seasons}}" as="se" hint-placeholder-count="3">
+                <label style="display: flex; align-items: center; gap: 6px; border: 2px solid var(--rule); padding: 0 10px; min-height: 40px; font-size: 14px; font-weight: 700; background: var(--paper)"><input type="checkbox" defaultChecked="{{se.on}}" style="width: 20px; height: 20px; accent-color: var(--accent)">{{se.n}} <span class="mono" style="font-weight: 400; color: var(--ink2); font-size: 12px">{{se.e}}</span></label>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </fieldset>
+  </div>
+
+  <aside aria-label="Totals" style="flex: 1 1 340px; min-width: 300px; display: flex; flex-direction: column; gap: 16px">
+    <div class="panel-reg" style="padding: 20px">
+      <span class="cap">Live totals</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 16px">
+        <div style="border: 2px solid var(--rule); padding: 10px; background: var(--paper)"><div class="disp" style="font-size: 40px">47</div><div style="font-size: 13px; color: var(--ink2)">titles</div></div>
+        <div style="border: 2px solid var(--rule); padding: 10px; background: var(--paper)"><div class="disp" style="font-size: 40px">212</div><div style="font-size: 13px; color: var(--ink2)">episodes</div></div>
+        <div style="border: 2px solid var(--rule); padding: 10px; background: var(--paper)"><div class="disp" style="font-size: 40px">187h</div><div style="font-size: 13px; color: var(--ink2)">watch time</div></div>
+      </div>
+      <div class="cap" style="margin-bottom: 8px">Order</div>
+      <div role="radiogroup" aria-label="Order" style="display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--rule)">
+        <button role="radio" aria-checked="true" style="min-height: 48px; font: inherit; font-weight: 700; background: var(--ink); color: var(--on-ink); border: 0">Story order</button>
+        <button role="radio" aria-checked="false" style="min-height: 48px; font: inherit; font-weight: 700; background: var(--panel); color: var(--ink); border: 0; border-left: 2px solid var(--rule)">Release order</button>
+      </div>
+      <p style="font-size: 13px; color: var(--ink2); margin: 8px 0 16px">Story order follows the in-universe year of each segment's start. Titles that jump around appear once, at their first segment.</p>
+      <a href="Checklist.dc.html" style="display: flex; justify-content: center; align-items: center; min-height: 52px; font-weight: 700; font-size: 17px; color: #151412; background: var(--reg); border: 3px solid var(--rule); box-shadow: 4px 4px 0 var(--rule); text-decoration: none">Build my checklist →</a>
+      <p style="font-size: 13px; color: var(--ink2); margin: 10px 0 0">Already have progress? It carries over to the new list.</p>
+    </div>
+    <div class="panel" style="padding: 16px">
+      <span class="cap">First up</span>
+      <ol style="margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+        <sc-for list="{{preview}}" as="p" hint-placeholder-count="5">
+          <li style="display: flex; gap: 8px; align-items: center"><span class="mono" style="width: 64px; font-size: 12px; color: var(--ink2)">{{p.y}}</span><span style="width: 10px; height: 10px; flex: none; background: {{p.c}}; border: 1px solid var(--rule)"></span><span class="lbl" style="font-weight: 700">{{p.n}}</span></li>
+        </sc-for>
+      </ol>
+    </div>
+  </aside>
+</div>
+</main>
+<footer style="border-top: 3px solid var(--rule); background: var(--panel); margin-top: 24px">
+<div style="max-width: 1440px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--ink2)">
+<span>Unofficial fan project. Not affiliated with or endorsed by Marvel or Disney.</span><span style="flex: 1"></span>
+<span class="mono">data 2026.12.12 · 412 segments</span><a href="Changelog.dc.html" class="mono" style="font-weight: 600">v0.4.0 · changelog</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "newsprint"}, "$preview": {"width": 1440, "height": 1290}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'newsprint';
+const chip = (n, count, st) => ({ n, count, pressed: st === 'in' ? 'true' : 'false', icon: st === 'in' ? '✓' : st === 'out' ? '✕' : '+', bg: st === 'in' ? 'var(--ink)' : 'var(--panel)', fg: st === 'in' ? 'var(--on-ink)' : st === 'out' ? 'var(--ink2)' : 'var(--ink)', bs: st === 'out' ? 'dashed' : 'solid', td: st === 'out' ? 'line-through' : 'none' });
+    const groups = [
+      { name: 'Type', hint: 'tap: include → exclude → any', chips: [chip('Films', '38', 'in'), chip('Series', '21', 'in'), chip('Specials', '4', 'in'), chip('Shorts', '9', 'out')] },
+      { name: 'Scope', hint: 'who made it', chips: [chip('Marvel Studios', '52', 'in'), chip('Marvel TV era', '17', 'any'), chip('Sony', '11', 'out'), chip('Fox', '22', 'any')] },
+      { name: 'Universes', hint: 'lanes on the timeline', chips: [chip('Sacred Timeline', '142', 'in'), chip('Loki’s branches', '18', 'in'), chip('What If…', '27', 'in'), chip('Earth-828', '5', 'any'), chip('Raimi', '9', 'any'), chip('Webb', '7', 'any'), chip('Outside time', '4', 'in'), chip('Date unknown', '6', 'out')] }
+    ];
+    const S = (n, code, v, meta, on, open, seasons) => ({ n, code, c: 'var(--lane-' + v + ')', meta, on: !!on, open: !!open, chev: open ? '▾' : '▸', seasons: (seasons || []).map(([sn, e, son]) => ({ n: sn, e, on: !!son })) });
+    const shows = [
+      S('Loki', 'LOKI', 'loki', '2 seasons · 12 ep', 1, 1, [['Season 1', '6 ep', 1], ['Season 2', '6 ep', 1]]),
+      S('What If…?', 'WHAT', 'whatif', '3 seasons · 26 ep', 1, 1, [['Season 1', '9 ep', 1], ['Season 2', '9 ep', 0], ['Season 3', '8 ep', 0]]),
+      S('Agents of S.H.I.E.L.D.', 'TV', 'tv', '7 seasons · 136 ep', 0, 0),
+      S('Daredevil', 'TV', 'tv', '3 seasons · 39 ep', 0, 0),
+      S('Hawkeye', '616', '616', '1 season · 6 ep', 1, 0)
+    ];
+    const preview = [['c. 5000 BCE', 'Eternals · prologue', '616'], ['1942', 'Captain America: The First Avenger', '616'], ['1943', 'What If…? S1 E1', 'whatif'], ['1995', 'Captain Marvel', '616'], ['2008', 'Iron Man', '616']].map(([y, n, v]) => ({ y, n, c: 'var(--lane-' + v + ')' }));
+    const extra = { groups, shows, preview };
+    return Object.assign({ themeClass: 'mt t-' + theme }, extra);
+  }
+}
+</script>
+</body>
+</html>

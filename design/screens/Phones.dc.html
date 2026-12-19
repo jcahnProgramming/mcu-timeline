@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timeline phone — MCU Timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens/themes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;left:-9999px}
+.ph{width:390px;height:844px;flex:none;border:3px solid var(--rule);box-shadow:var(--sh-pop);display:flex;flex-direction:column;overflow:hidden;position:relative;background:var(--paper);color:var(--ink)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--ink);text-decoration:none;min-height:56px}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="box-sizing: border-box; width: 1346px; height: 980px; padding: 40px; display: flex; gap: 48px; background: var(--sunk)">
+<sc-for list="{{phones}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 12px">
+  <div class="cap" style="color: var(--ink)">{{p.label}}</div>
+  <div class="ph {{p.cls}}">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 3px solid var(--rule); background: var(--panel)">
+      <span class="disp" style="font-size: 24px; flex: 1">MCU Timeline</span>
+      <button aria-label="Search" style="width: 44px; height: 44px; border: 2px solid var(--rule); background: var(--paper); color: var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+      <button aria-label="Filter lanes" style="width: 44px; height: 44px; border: 2px solid var(--rule); background: var(--paper); color: var(--ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"></path></svg></button>
+    </div>
+    <div style="display: flex; gap: 6px; padding: 8px 12px; border-bottom: 2px solid var(--rule); overflow: hidden; background: var(--paper)">
+      <span style="flex: none; font-size: 12px; font-weight: 700; padding: 6px 7px; border: 2px solid var(--rule)">Ancient</span>
+      <span style="flex: none; font-size: 12px; font-weight: 700; padding: 6px 7px; border: 2px solid var(--rule)">1900s</span>
+      <span style="flex: none; font-size: 12px; font-weight: 700; padding: 6px 7px; border: 2px solid var(--rule)">2000s</span>
+      <span style="flex: none; font-size: 12px; font-weight: 700; padding: 6px 7px; border: 2px solid var(--rule); background: var(--ink); color: var(--on-ink)">2008 → now</span>
+      <span style="flex: none; font-size: 12px; font-weight: 700; padding: 6px 7px; border: 2px dashed var(--rule)">No year</span>
+    </div>
+
+    <sc-if value="{{p.spine}}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 1; overflow: hidden; position: relative">
+        <div class="ht" style="position: absolute; left: 70px; top: 0; bottom: 0; width: 3px; background: var(--rule)"></div>
+        <sc-for list="{{years}}" as="y" hint-placeholder-count="10">
+          <button style="width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--sunk); background: {{y.bg}}; color: var(--ink); font: inherit; text-align: left">
+            <span class="mono" style="width: 46px; font-weight: 600; font-size: 15px">{{y.y}}</span>
+            <span style="width: 14px; height: 14px; flex: none; transform: rotate(45deg); background: var(--ink); border: 2px solid var(--paper); margin-left: 1px"></span>
+            <span style="flex: 1; display: flex; gap: 3px; flex-wrap: wrap">
+              <sc-for list="{{y.l}}" as="c" hint-placeholder-count="3"><span style="width: 18px; height: 18px; background: {{c}}; border: 2px solid var(--rule)"></span></sc-for>
+            </span>
+            <span class="mono" style="font-size: 13px; font-weight: 600">{{y.n}}</span>
+            <span aria-hidden="true" style="font-weight: 700">›</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{p.lanes}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; display: grid; grid-template-columns: 56px minmax(0, 1fr); overflow: hidden">
+        <div style="border-right: 3px solid var(--rule); background: var(--panel)">
+          <div style="height: 32px; border-bottom: 2px solid var(--rule)"></div>
+          <sc-for list="{{lanes}}" as="l" hint-placeholder-count="10">
+            <div style="height: 44px; display: grid; place-items: center; border-bottom: 1px solid var(--sunk)"><span class="mono" style="width: 46px; text-align: center; font-size: 10px; font-weight: 600; background: {{l.c}}; color: var(--on-lane); border: 2px solid var(--rule); padding: 3px 0">{{l.code}}</span></div>
+          </sc-for>
+        </div>
+        <div style="position: relative; overflow: hidden">
+          <div style="height: 32px; border-bottom: 2px solid var(--rule); position: relative">
+            <sc-for list="{{pt}}" as="t" hint-placeholder-count="5"><span class="mono" style="position: absolute; top: 7px; left: {{t.l}}px; font-size: 12px; font-weight: 600">{{t.y}}</span></sc-for>
+          </div>
+          <div style="position: absolute; top: 32px; bottom: 0; left: 252px; width: 36px; background: color-mix(in srgb, var(--focus) 22%, transparent); border-left: 2px solid var(--focus); border-right: 2px solid var(--focus)"></div>
+          <sc-for list="{{ps}}" as="s" hint-placeholder-count="8">
+            <span style="position: absolute; left: {{s.l}}px; top: {{s.t}}px; width: {{s.w}}px; height: 22px; border: 2px {{s.b}} {{s.c}}; background: {{s.bg}}; border-radius: {{s.r}}px"></span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="border-top: 3px solid var(--rule); padding: 8px 12px; background: var(--panel)">
+        <div class="cap" style="font-size: 11px; margin-bottom: 4px">Scrubber · drag the lens</div>
+        <div style="position: relative; height: 28px; border: 2px solid var(--rule); background: var(--paper)">
+          <span class="ht" style="position: absolute; left: 0; top: 0; bottom: 0; width: 60%"></span>
+          <span style="position: absolute; left: 70%; top: -4px; bottom: -4px; width: 26%; border: 3px solid var(--focus); background: color-mix(in srgb, var(--focus) 18%, transparent)"></span>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{p.sheet}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0 0 59px 0; background: color-mix(in srgb, #000 45%, transparent); z-index: 1"></div>
+      <div role="dialog" aria-label="2024" style="position: absolute; left: 0; right: 0; bottom: 59px; height: 560px; background: var(--panel); border-top: 3px solid var(--rule); display: flex; flex-direction: column; z-index: 2">
+        <div style="display: grid; place-items: center; padding: 8px"><span style="width: 56px; height: 5px; background: var(--ink2); display: block"></span></div>
+        <div class="ht" style="display: flex; align-items: center; gap: 10px; padding: 0 12px 10px; border-bottom: 3px solid var(--rule)">
+          <span class="disp" style="font-size: 36px">2024</span><span style="flex: 1; font-size: 13px; color: var(--ink2)">25 segments</span>
+          <button aria-label="Previous year" style="width: 44px; height: 44px; border: 2px solid var(--rule); background: var(--paper); color: var(--ink); font-weight: 700">←</button>
+          <button aria-label="Next year" style="width: 44px; height: 44px; border: 2px solid var(--rule); background: var(--paper); color: var(--ink); font-weight: 700">→</button>
+        </div>
+        <div style="flex: 1; overflow: hidden">
+          <sc-for list="{{sheet}}" as="r" hint-placeholder-count="7">
+            <sc-if value="{{r.head}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; gap: 8px; align-items: center; padding: 6px 12px; background: var(--paper); border-bottom: 2px solid var(--rule)"><span class="mono" style="font-size: 10px; font-weight: 600; background: {{r.c}}; color: var(--on-lane); border: 2px solid var(--rule); padding: 0 5px">{{r.code}}</span><span class="cap" style="font-size: 12px">{{r.n}}</span></div>
+            </sc-if>
+            <sc-if value="{{r.item}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; gap: 8px; align-items: center; padding: 4px 12px 4px 4px; border-bottom: 1px solid var(--sunk)">
+                <input type="checkbox" aria-label="Mark watched" style="width: 22px; height: 22px; margin: 11px; accent-color: var(--st-watched)">
+                <div style="flex: 1; min-width: 0"><div class="lbl" style="font-weight: 700; font-size: 14px">{{r.n}}</div><div class="lbl" style="font-size: 12px; color: var(--ink2)">{{r.p}}</div></div>
+                <sc-if value="{{r.fan}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; color: var(--st-fan); border: 2px dashed var(--st-fan); padding: 0 4px">FAN</span></sc-if>
+              </div>
+            </sc-if>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <nav aria-label="Main" style="display: flex; border-top: 3px solid var(--rule); background: var(--panel); position: relative">
+      <a href="Main.dc.html" aria-current="page" class="tab" style="background: var(--accent); color: var(--accent-ink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M7 8v8M12 6v12M17 9v6"></path></svg>Timeline</a>
+      <a href="Checklist.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"></path></svg>Checklist</a>
+      <a href="Builder.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M18 14v6M15 17h6"></path></svg>Build</a>
+      <a href="Settings.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg>Settings</a>
+    </nav>
+  </div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "newsprint"}, "$preview": {"width": 1346, "height": 980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'newsprint';
+const L = (v) => 'var(--lane-' + v + ')';
+    const years = [[2012, ['616', 'loki', 'webb', 'tv'], 22], [2013, ['616', 'tv', 'webb'], 14], [2014, ['616', 'tv', 'webb'], 16], [2015, ['616', 'tv'], 18], [2016, ['616', 'tv', 'foxother'], 24], [2017, ['616', 'tv', 'foxother'], 20], [2018, ['616', 'ssu', 'whatif', 'tv', 'foxother'], 34], [2019, ['616', 'tv'], 12], [2020, ['616', 'tv'], 9], [2021, ['616', 'x10005', 'ssu'], 11], [2022, ['616', 'x10005'], 14], [2023, ['616', 'x10005'], 28], [2024, ['616', 'ssu', 'raimi', 'webb', 'tv', 'foxother', 'whatif'], 25]].map(([y, l, n]) => ({ y: String(y), l: l.map(L), n: String(n), bg: y === 2024 ? 'color-mix(in srgb, var(--focus) 20%, var(--paper))' : 'var(--paper)' }));
+    const lanes = [['616', '616'], ['LOKI', 'loki'], ['10005', 'x10005'], ['SONY', 'ssu'], ['RAIMI', 'raimi'], ['WEBB', 'webb'], ['WHAT', 'whatif'], ['TV', 'tv'], ['828', 'e828'], ['FOX', 'foxother'], ['∞', 'outside'], ['?', 'unknown']].map(([code, v]) => ({ code, c: L(v) }));
+    const X = (y) => 4 + (y - 2017) * 36;
+    const pt = [2018, 2020, 2022, 2024].map((y) => ({ y: String(y), l: X(y) }));
+    const ps = [[0, 2018, 2024, '616', 1], [1, 2023, 2024, 'loki', 0], [2, 2021, 2025, 'x10005', 0], [3, 2018, 2022, 'ssu', 0], [6, 2018, 2019, 'whatif', 1], [7, 2017, 2020, 'tv', 1], [9, 2017, 2019, 'foxother', 1], [9, 2024, 2025, 'foxother', 0]].map(([li, a, b, v, solid]) => ({ l: X(a), w: X(b) - X(a), t: 32 + li * 44 + 11, c: L(v), b: solid ? 'solid' : 'dashed', bg: solid ? L(v) : 'transparent', r: solid ? 0 : 11 }));
+    const H = (code, n, v) => ({ head: true, item: false, code, n, c: L(v) });
+    const I = (n, p, fan) => ({ head: false, item: true, n, p, fan: !!fan });
+    const sheet = [H('616', 'Sacred Timeline', '616'), I('Five years later', 'Avengers: Endgame · 2023 → 2024'), I('Europe school trip', 'Spider-Man: Far From Home · summer 2024'), I('Identity revealed', 'Spider-Man: No Way Home · late 2024'), I('Christmas in New York', 'Hawkeye · Dec 2024'), I('Westview aftermath', 'Doctor Strange 2 · c. 2024', 1), H('SONY', 'Sony’s universe', 'ssu'), I('Bar scene', 'Venom 2 · 2024'), I('Mexico', 'Venom 3 · c. 2024', 1), H('FOX', 'Other Fox films', 'foxother'), I('TVA recruitment', 'Deadpool & Wolverine · c. 2024')];
+    const phones = [
+      { label: 'Year spine — the phone timeline', cls: themeClassOf(theme), spine: true, lanes: false, sheet: false },
+      { label: 'Tap a year → bottom sheet (Midnight Ink)', cls: 'mt t-midnight', spine: true, lanes: false, sheet: true },
+      { label: 'Lanes mode + lens scrubber (Neon Variant)', cls: 'mt t-neon', spine: false, lanes: true, sheet: false }
+    ];
+    function themeClassOf(t) { return 'mt t-' + t; }
+    const extra = { phones, years, lanes, pt, ps, sheet };
+    return Object.assign({ themeClass: 'mt t-' + theme }, extra);
+  }
+}
+</script>
+</body>
+</html>

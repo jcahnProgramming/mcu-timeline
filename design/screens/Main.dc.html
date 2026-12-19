@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timeline — MCU Timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens/themes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="min-height: 1040px; display: flex; flex-direction: column">
+
+<header style="border-bottom: 3px solid var(--rule); background: var(--panel)">
+  <div style="max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+    <a href="#" style="text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 10px">
+      <span class="disp" style="font-size: 34px">MCU Timeline</span>
+      <span class="cap" style="color: var(--ink2)">fan-made</span>
+    </a>
+    <nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap">
+      <a href="#" aria-current="page" style="padding: 10px 14px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 2px solid var(--rule); text-decoration: none">Timeline</a>
+      <a href="Checklist.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Checklist</a>
+      <a href="Builder.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Build a list</a>
+      <a href="Settings.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Settings</a>
+    </nav>
+    <div style="flex: 1"></div>
+    <label style="display: flex; align-items: center; gap: 8px; border: 2px solid var(--rule); background: var(--paper); padding: 0 12px; height: 44px; min-width: 260px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <span style="position: absolute; left: -9999px">Search titles</span>
+      <input type="search" placeholder="Search titles, places, years" style="border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px; flex: 1; outline: none">
+    </label>
+    <a href="Checklist.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); border: 2px solid var(--rule); padding: 6px 12px; background: var(--paper)">
+      <span class="mono" style="font-size: 13px; font-weight: 600">38 / 112</span>
+      <span style="width: 80px; height: 10px; border: 2px solid var(--rule); background: var(--panel); display: block"><span style="display: block; height: 100%; width: 34%; background: var(--st-watched)"></span></span>
+      <span style="font-size: 13px; color: var(--ink2)">watched</span>
+    </a>
+  </div>
+</header>
+
+<main style="flex: 1; max-width: 1440px; width: 100%; margin: 0 auto; padding: 20px 24px 0; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+    <div style="flex: 1; min-width: 320px">
+      <span class="caption">In-universe years · 5000 BCE → 2026</span>
+      <h1 class="disp" style="font-size: 44px; margin: 10px 0 0">Every universe, every year</h1>
+      <p style="margin: 6px 0 0; color: var(--ink2); max-width: 720px">Hover a year to see what's set then. Click or press Enter to pin the panel. Placements are official unless marked fan-placed.</p>
+    </div>
+    <div role="group" aria-label="Axis scale" style="display: flex; border: 2px solid var(--rule); background: var(--panel)">
+      <button style="height: 44px; padding: 0 14px; font: inherit; font-weight: 700; background: var(--ink); color: var(--on-ink); border: 0">Era breaks</button>
+      <button style="height: 44px; padding: 0 14px; font: inherit; font-weight: 700; background: transparent; color: var(--ink); border: 0; border-left: 2px solid var(--rule)">Log scale</button>
+      <button style="height: 44px; padding: 0 14px; font: inherit; font-weight: 700; background: transparent; color: var(--ink); border: 0; border-left: 2px solid var(--rule)">Focus lens</button>
+    </div>
+    <div role="group" aria-label="Zoom" style="display: flex; gap: 6px">
+      <button aria-label="Zoom out" style="width: 44px; height: 44px; font: inherit; font-size: 22px; font-weight: 700; background: var(--panel); color: var(--ink); border: 2px solid var(--rule)">−</button>
+      <button aria-label="Zoom in" style="width: 44px; height: 44px; font: inherit; font-size: 22px; font-weight: 700; background: var(--panel); color: var(--ink); border: 2px solid var(--rule)">+</button>
+    </div>
+    <a href="Builder.dc.html" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-weight: 700; color: var(--ink); background: var(--reg); border: 2px solid var(--rule); box-shadow: 3px 3px 0 var(--rule); text-decoration: none; color: #151412">Turn view into a checklist →</a>
+  </div>
+
+  <section aria-label="Timeline" class="panel" style="overflow-x: auto">
+    <div style="min-width: 1416px; display: grid; grid-template-columns: 228px 1060px 128px">
+      <div class="ht" style="border-right: 3px solid var(--rule); border-bottom: 3px solid var(--rule); height: 56px; display: flex; align-items: center; padding: 0 12px"><span class="cap">Universe</span></div>
+      <div style="position: relative; height: 56px; border-bottom: 3px solid var(--rule)">
+        <sc-for list="{{eras}}" as="e" hint-placeholder-count="5">
+          <div class="cap" style="position: absolute; top: 6px; left: {{e.left}}px; width: {{e.w}}px; text-align: center; font-size: 11px; color: var(--ink2)">{{e.name}}</div>
+        </sc-for>
+        <sc-for list="{{ticks}}" as="t" hint-placeholder-count="12">
+          <div class="mono" style="position: absolute; bottom: 4px; left: {{t.left}}px; transform: translateX({{t.tx}}); font-size: 12px; font-weight: 600; color: var(--ink)">{{t.label}}</div>
+          <div style="position: absolute; bottom: 0; left: {{t.left}}px; width: 2px; height: 6px; background: var(--rule)"></div>
+        </sc-for>
+        <div class="mono" style="position: absolute; left: {{hx}}px; top: 26px; transform: translateX(-30%); background: var(--ink); color: var(--on-ink); padding: 0 6px; font-size: 12px; font-weight: 600">2024</div>
+      </div>
+      <div class="ht" style="border-left: 3px solid var(--rule); border-bottom: 3px solid var(--rule); height: 56px; display: flex; flex-direction: column; justify-content: center; padding: 0 10px"><span class="cap" style="font-size: 11px">No year</span><span style="font-size: 12px; color: var(--ink2)">outside / unknown</span></div>
+
+      <div style="border-right: 3px solid var(--rule)">
+        <sc-for list="{{lanes}}" as="l" hint-placeholder-count="12">
+          <div style="height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-bottom: 1px solid var(--sunk)">
+            <span class="mono" style="width: 44px; height: 26px; flex: none; display: grid; place-items: center; font-size: 11px; font-weight: 600; background: {{l.c}}; color: var(--on-lane); border: 2px solid var(--rule)">{{l.code}}</span>
+            <span style="display: flex; flex-direction: column; min-width: 0"><span class="lbl" style="font-weight: 700; font-size: 14px">{{l.name}}</span><span style="font-size: 12px; color: var(--ink2)">{{l.count}}</span></span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="position: relative; height: 624px">
+        <div style="position: absolute; left: 0; top: 0; width: 110px; bottom: 0; background: var(--sunk)"></div>
+        <div class="ht" style="position: absolute; left: 0; top: 0; width: 110px; bottom: 0"></div>
+        <div style="position: absolute; left: 480px; top: 0; width: 520px; bottom: 0; background: color-mix(in srgb, var(--accent) 6%, transparent)"></div>
+        <sc-for list="{{breaks}}" as="b" hint-placeholder-count="4">
+          <div style="position: absolute; top: 0; bottom: 0; left: {{b}}px; width: 0; border-left: 2px dashed var(--ink2)"></div>
+        </sc-for>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+          <div style="position: absolute; left: 0; right: 0; top: {{r}}px; border-top: 1px solid var(--sunk)"></div>
+        </sc-for>
+        <div style="position: absolute; top: 0; bottom: 0; left: {{hx}}px; width: 27px; background: color-mix(in srgb, var(--focus) 22%, transparent); border-left: 2px solid var(--focus); border-right: 2px solid var(--focus)"></div>
+
+        <sc-for list="{{xs}}" as="x" hint-placeholder-count="4">
+          <div aria-hidden="true" style="position: absolute; left: {{x.left}}px; top: {{x.top}}px; height: {{x.h}}px; width: 0; border-left: 3px dotted var(--ink)"></div>
+          <div aria-hidden="true" style="position: absolute; left: {{x.dl}}px; top: {{x.dt}}px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 2px solid var(--panel)"></div>
+        </sc-for>
+
+        <sc-for list="{{segs}}" as="s" hint-placeholder-count="20">
+          <div style="position: absolute; left: {{s.left}}px; top: {{s.top}}px; display: flex; align-items: center; gap: 6px; white-space: nowrap">
+            <sc-if value="{{s.isRange}}" hint-placeholder-val="{{ true }}">
+              <span style="display: block; width: {{s.w}}px; height: 22px; background: {{s.c}}; color: var(--on-lane); border: 2px solid var(--rule); font-size: 12px; font-weight: 700; line-height: 18px; padding: 0 6px; overflow: hidden">{{s.inner}}</span>
+            </sc-if>
+            <sc-if value="{{s.isApprox}}" hint-placeholder-val="{{ false }}">
+              <span style="display: block; width: {{s.w}}px; height: 22px; border: 2px dashed {{s.c}}; background: color-mix(in srgb, {{s.c}} 16%, var(--panel)); color: var(--ink); font-size: 12px; font-weight: 700; line-height: 18px; padding: 0 6px; border-radius: 11px; overflow: hidden">{{s.inner}}</span>
+            </sc-if>
+            <sc-if value="{{s.isSingle}}" hint-placeholder-val="{{ false }}">
+              <span style="display: block; width: 14px; height: 14px; transform: rotate(45deg); background: {{s.c}}; border: 2px solid var(--rule); margin: 0 3px"></span>
+            </sc-if>
+            <sc-if value="{{s.isOff}}" hint-placeholder-val="{{ false }}">
+              <span class="mono" style="display: block; font-size: 11px; font-weight: 600; border: 2px solid {{s.c}}; padding: 0 4px; height: 22px; line-height: 18px; background: var(--panel)">{{s.label}} →</span>
+            </sc-if>
+            <sc-if value="{{s.out}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size: 12px; font-weight: 700; background: var(--panel); padding: 0 3px">{{s.label}}</span>
+            </sc-if>
+          </div>
+        </sc-for>
+
+        <button style="position: absolute; left: {{hx}}px; top: 560px; transform: translateX(-50%); height: 32px; padding: 0 10px; background: var(--ink); color: var(--on-ink); border: 2px solid var(--rule); font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 3px 3px 0 var(--reg)">2024 · 14 segments ▸</button>
+      </div>
+
+      <div style="border-left: 3px solid var(--rule); position: relative; background: var(--sunk)">
+        <div style="position: absolute; left: 8px; right: 8px; top: 528px; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 12px; font-weight: 700; border: 2px solid var(--lane-outside); background: var(--panel); padding: 1px 6px">TVA · 4</span>
+        </div>
+        <div style="position: absolute; left: 8px; right: 8px; top: 580px">
+          <span style="display: block; font-size: 12px; font-weight: 700; border: 2px dashed var(--lane-unknown); background: var(--panel); padding: 1px 6px">? · 6 unplaced</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center; padding: 4px 0 8px; font-size: 13px">
+    <span class="cap">Key</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 44px; height: 14px; background: var(--lane-616); border: 2px solid var(--rule)"></span>Year range</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; transform: rotate(45deg); background: var(--lane-616); border: 2px solid var(--rule)"></span>Single year</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 44px; height: 14px; border: 2px dashed var(--lane-616); border-radius: 7px"></span>Approximate (≈)</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 0; height: 18px; border-left: 3px dotted var(--ink)"></span>Crossover</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 14px; border-left: 2px dashed var(--ink2)"></span>Axis compressed</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="border: 2px solid var(--ink2); padding: 0 4px; font-size: 11px; font-weight: 700">Logan →</span>Beyond 2026</span>
+  </div>
+</main>
+
+<footer style="border-top: 3px solid var(--rule); background: var(--panel); margin-top: 16px">
+  <div style="max-width: 1440px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--ink2)">
+    <span>Unofficial fan project. Not affiliated with or endorsed by Marvel or Disney.</span>
+    <span style="flex: 1"></span>
+    <span class="mono">data 2026.12.12 · 412 segments</span>
+    <a href="Changelog.dc.html" class="mono" style="font-weight: 600">v0.4.0 · changelog</a>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["newsprint","midnight","golden","silver","neon"],"default":"newsprint"},"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'newsprint';
+    const X = (y) => y < 1 ? (y + 5000) / 5000 * 60 : y < 1900 ? 60 + (y - 1) / 1899 * 50 : y < 2000 ? 110 + (y - 1900) / 100 * 280 : y < 2008 ? 390 + (y - 2000) / 8 * 90 : 480 + (y - 2008) / 19 * 520;
+    const LH = 52;
+    const lanes = [
+      ['616', 'Sacred Timeline · 616', '--lane-616', '142 segments'],
+      ['LOKI', 'Loki’s branches', '--lane-loki', '18 segments'],
+      ['10005', 'Fox X-Men · 10005', '--lane-x10005', '31 segments'],
+      ['SONY', 'Sony’s universe', '--lane-ssu', '12 segments'],
+      ['RAIMI', 'Raimi Spider-Man', '--lane-raimi', '9 segments'],
+      ['WEBB', 'Webb Spider-Man', '--lane-webb', '7 segments'],
+      ['WHAT', 'What If…', '--lane-whatif', '27 segments'],
+      ['TV', 'Marvel TV era', '--lane-tv', '96 segments'],
+      ['828', 'Earth-828', '--lane-e828', '5 segments'],
+      ['FOX', 'Other Fox films', '--lane-foxother', '14 segments'],
+      ['∞', 'Outside time', '--lane-outside', 'TVA, the Void'],
+      ['?', 'Date unknown', '--lane-unknown', '6 not placed']
+    ].map(([code, name, v, count]) => ({ code, name, count, c: 'var(' + v + ')' }));
+    const S = [
+      [0, 'approx', -5000, -4700, 'Mesopotamia', 'c'],
+      [0, 'range', 1942, 1946, 'WWII', 'c'],
+      [0, 'single', 1995, 0, 'Captain Marvel', 'a'],
+      [0, 'single', 2008, 0, 'Iron Man', 'b'],
+      [0, 'single', 2012, 0, 'Avengers', 'a'],
+      [0, 'range', 2018, 2024, 'Snap → Blip', 'b'],
+      [1, 'single', 1985, 0, 'Alabama 1985', 'c'],
+      [1, 'single', 2012, 0, '2012 branch', 'c'],
+      [1, 'off', 0, 0, '2077', 'c'],
+      [2, 'single', 1962, 0, 'First Class', 'a'],
+      [2, 'single', 1973, 0, 'DOFP 1973', 'b'],
+      [2, 'approx', 2000, 2004, 'X-Men', 'a'],
+      [2, 'approx', 2021, 2024, 'DOFP future', 'b'],
+      [2, 'off', 0, 0, '2029', 'c'],
+      [3, 'approx', 2018, 2022, 'Venom', 'c'],
+      [4, 'range', 2002, 2008, 'Spider-Man 1–3', 'c'],
+      [5, 'range', 2012, 2015, 'Amazing 1–2', 'c'],
+      [6, 'single', 1943, 0, 'Captain Carter', 'c'],
+      [6, 'single', 2018, 0, 'Zombies', 'c'],
+      [7, 'range', 2013, 2020, 'Agents of S.H.I.E.L.D.', 'a'],
+      [7, 'range', 2015, 2019, 'Daredevil', 'b'],
+      [8, 'approx', 1960, 1970, 'First Steps (own calendar)', 'c'],
+      [9, 'range', 2016, 2019, 'Deadpool 1–2', 'c'],
+      [9, 'approx', 2024, 2025, 'D&W → TVA', 'c']
+    ];
+    const ROW = { a: 4, b: 27, c: 15 };
+    const segs = S.map(([li, kind, a, b, label, row]) => {
+      const x0 = X(a), x1 = X(b);
+      const w = Math.max(22, Math.round(x1 - x0));
+      const fits = kind !== 'single' && kind !== 'off' && w >= label.length * 7 + 16;
+      return { label, c: lanes[li].c, left: kind === 'off' ? 1004 : Math.round(kind === 'single' ? x0 + 4 : x0), w, top: li * LH + ROW[row] - (kind === 'single' ? -2 : 0), inner: fits ? label : '', out: kind !== 'off' && !fits, isRange: kind === 'range', isSingle: kind === 'single', isApprox: kind === 'approx', isOff: kind === 'off' };
+    });
+    const hx = Math.round(X(2024));
+    const cx = (from, to, dx) => { const a = Math.min(from, to), b = Math.max(from, to); return { left: hx + dx, top: a * LH + 26, h: (b - a) * LH, dl: hx + dx - 4, dt: from * LH + 21 }; };
+    const xs = [cx(4, 0, 6), cx(5, 0, 12), cx(3, 0, 18), { left: Math.round(X(2012)) + 13, top: 26, h: LH, dl: Math.round(X(2012)) + 9, dt: LH + 21 }];
+    const ticks = [-5000, 1900, 1950, 2000, 2008, 2012, 2016, 2020].map((y) => ({ left: Math.round(X(y)), tx: y < 0 ? '4px' : '-50%', label: y < 0 ? '5000 BCE' : String(y) }));
+    const eras = [{ name: 'Ancient', left: 0, w: 60 }, { name: '1–1899', left: 60, w: 50 }, { name: '20th century', left: 110, w: 280 }, { name: '2000s', left: 390, w: 90 }, { name: '2008 → now (dense)', left: 480, w: 520 }];
+    return { themeClass: 'mt t-' + theme, lanes, segs, xs, hx, ticks, eras, breaks: [60, 110, 390, 480], rows: lanes.map((_, i) => i * LH) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Changelog — MCU Timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens/themes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;left:-9999px}
+
+</style>
+</helmet>
+<div class="{{themeClass}}" style="min-height: 1000px; display: flex; flex-direction: column">
+<header style="border-bottom: 3px solid var(--rule); background: var(--panel)">
+<div style="max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="Main.dc.html" style="text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 10px"><span class="disp" style="font-size: 34px">MCU Timeline</span><span class="cap" style="color: var(--ink2)">fan-made</span></a>
+<nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Main.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Timeline</a>
+<a href="Checklist.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Checklist</a>
+<a href="Builder.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Build a list</a>
+<a href="Settings.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Settings</a>
+</nav>
+<div style="flex: 1"></div>
+<a href="Checklist.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); border: 2px solid var(--rule); padding: 6px 12px; background: var(--paper)"><span class="mono" style="font-size: 13px; font-weight: 600">38 / 112</span><span style="width: 80px; height: 10px; border: 2px solid var(--rule); background: var(--panel); display: block"><span style="display: block; height: 100%; width: 34%; background: var(--st-watched)"></span></span><span style="font-size: 13px; color: var(--ink2)">watched</span></a>
+</div>
+</header>
+<main style="flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 24px">
+<div>
+  <span class="caption">Reached from the footer version link</span>
+  <h1 class="disp" style="font-size: 44px; margin: 10px 0 4px">Changelog</h1>
+  <p style="margin: 0; color: var(--ink2)">App releases and data drops. Newest first.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px">
+  <sc-for list="{{rel}}" as="r" hint-placeholder-count="4">
+    <li class="{{r.panel}}" style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0">
+      <div class="ht" style="border-right: 3px solid var(--rule); padding: 16px; display: flex; flex-direction: column; gap: 4px">
+        <span class="disp" style="font-size: 40px">#{{r.issue}}</span>
+        <span class="mono" style="font-weight: 600">v{{r.v}}</span>
+        <span style="font-size: 13px; color: var(--ink2)">{{r.date}}</span>
+      </div>
+      <div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="font-weight: 700; font-size: 18px">{{r.title}}</span><sc-if value="{{r.latest}}" hint-placeholder-val="{{ false }}"><span class="caption">Latest</span></sc-if></div>
+        <sc-for list="{{r.items}}" as="i" hint-placeholder-count="2">
+          <div style="display: flex; gap: 10px; align-items: baseline"><span style="flex: none; width: 76px; text-align: center; font-size: 11px; font-weight: 700; border: 2px {{i.bs}} var(--rule); padding: 0 4px; background: {{i.bg}}; color: {{i.fg}}">{{i.k}}</span><span style="font-size: 15px">{{i.t}}</span></div>
+        </sc-for>
+      </div>
+    </li>
+  </sc-for>
+</ol>
+</main>
+<footer style="border-top: 3px solid var(--rule); background: var(--panel); margin-top: 24px">
+<div style="max-width: 1440px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--ink2)">
+<span>Unofficial fan project. Not affiliated with or endorsed by Marvel or Disney.</span><span style="flex: 1"></span>
+<span class="mono">data 2026.12.12 · 412 segments</span><a href="Changelog.dc.html" class="mono" style="font-weight: 600">v0.4.0 · changelog</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "golden"}, "$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'golden';
+const K = { ADDED: ['var(--ink)', 'var(--on-ink)', 'solid'], CHANGED: ['var(--panel)', 'var(--ink)', 'solid'], FIXED: ['var(--panel)', 'var(--ink)', 'dashed'], DATA: ['var(--reg)', '#151412', 'solid'] };
+    const it = (k, t) => ({ k, t, bg: K[k][0], fg: K[k][1], bs: K[k][2] });
+    const rel = [
+      { issue: 4, v: '0.4.0', date: '12 Dec 2026', title: 'Fox X-Men lane', latest: true, panel: 'panel-reg', items: [it('ADDED', 'Earth-10005 lane with 31 segments'), it('ADDED', 'Spoiler shield'), it('DATA', 'Fan placements for DOFP future scenes'), it('FIXED', 'Year panel no longer closes when scrolled on iPad')] },
+      { issue: 3, v: '0.3.0', date: '28 Nov 2026', title: 'Sony universe', latest: false, panel: 'panel', items: [it('ADDED', 'Sony’s universe lane and crossovers'), it('CHANGED', 'Era-break axis is now the default')] },
+      { issue: 2, v: '0.2.0', date: '14 Nov 2026', title: 'Marvel TV era', latest: false, panel: 'panel', items: [it('ADDED', 'Series → season → episode checklist rows'), it('DATA', '96 TV-era segments')] },
+      { issue: 1, v: '0.1.0', date: '1 Nov 2026', title: 'Skeleton', latest: false, panel: 'panel', items: [it('ADDED', 'Timeline, checklist and settings shells'), it('ADDED', 'Five themes')] }
+    ];
+    const extra = { rel };
+    return Object.assign({ themeClass: 'mt t-' + theme }, extra);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share — MCU Timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens/themes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;left:-9999px}
+
+</style>
+</helmet>
+<div class="{{themeClass}}" style="min-height: 1090px; display: flex; flex-direction: column">
+<header style="border-bottom: 3px solid var(--rule); background: var(--panel)">
+<div style="max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="Main.dc.html" style="text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 10px"><span class="disp" style="font-size: 34px">MCU Timeline</span><span class="cap" style="color: var(--ink2)">fan-made</span></a>
+<nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Main.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Timeline</a>
+<a href="Checklist.dc.html" aria-current="page" style="padding: 10px 14px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 2px solid var(--rule); text-decoration: none">Checklist</a>
+<a href="Builder.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Build a list</a>
+<a href="Settings.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Settings</a>
+</nav>
+<div style="flex: 1"></div>
+<a href="Checklist.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); border: 2px solid var(--rule); padding: 6px 12px; background: var(--paper)"><span class="mono" style="font-size: 13px; font-weight: 600">38 / 112</span><span style="width: 80px; height: 10px; border: 2px solid var(--rule); background: var(--panel); display: block"><span style="display: block; height: 100%; width: 34%; background: var(--st-watched)"></span></span><span style="font-size: 13px; color: var(--ink2)">watched</span></a>
+</div>
+</header>
+<main style="flex: 1; max-width: 1440px; width: 100%; margin: 0 auto; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 24px">
+<div>
+  <span class="caption">No accounts · everything lives in the link</span>
+  <h1 class="disp" style="font-size: 44px; margin: 10px 0 4px">Share</h1>
+  <p style="margin: 0; color: var(--ink2); max-width: 760px">The link carries your filters, order and watched ticks. Opening it never overwrites anyone's progress unless they choose to.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 32px; align-items: start">
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <span class="cap">A · Copy-a-link (modal)</span>
+    <div style="position: relative; border: 3px solid var(--rule); background: var(--sunk); padding: 48px 32px 96px; overflow: hidden">
+      <div class="ht" style="position: absolute; inset: 0"></div>
+      <div role="dialog" aria-labelledby="sh-t" class="panel-reg" style="position: relative; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <h2 id="sh-t" class="disp" style="font-size: 32px; margin: 0; flex: 1">Share this list</h2>
+          <button aria-label="Close" style="width: 44px; height: 44px; border: 2px solid var(--rule); background: var(--panel); color: var(--ink); font-weight: 700">✕</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <label for="sh-url" class="cap">Link</label>
+          <div style="display: flex; gap: 8px">
+            <input id="sh-url" readonly value="mcu-timeline.vercel.app/l#v1.f=ms.tv0.o=story.w=a3F9xQ…" class="mono" style="flex: 1; min-width: 0; height: 48px; border: 2px solid var(--rule); background: var(--paper); color: var(--ink); padding: 0 12px; font-size: 14px">
+            <button style="height: 48px; padding: 0 18px; font: inherit; font-weight: 700; border: 3px solid var(--rule); background: var(--st-ok); color: var(--on-lane)">✓ Copied</button>
+          </div>
+        </div>
+        <fieldset style="border: 2px solid var(--rule); margin: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+          <legend class="cap" style="padding: 0 6px">Include</legend>
+          <label style="display: flex; gap: 10px; align-items: center; font-weight: 700; min-height: 36px"><input type="checkbox" checked style="width: 22px; height: 22px; accent-color: var(--accent)">Filters and order <span style="font-weight: 400; color: var(--ink2)">· Marvel Studios, story order</span></label>
+          <label style="display: flex; gap: 10px; align-items: center; font-weight: 700; min-height: 36px"><input type="checkbox" checked style="width: 22px; height: 22px; accent-color: var(--accent)">My progress <span style="font-weight: 400; color: var(--ink2)">· 38 of 112 watched</span></label>
+        </fieldset>
+        <p style="margin: 0; font-size: 13px; color: var(--ink2)">Anyone with the link sees this. Nothing is stored on a server.</p>
+      </div>
+      <div role="status" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--ink); color: var(--on-ink); border: 2px solid var(--rule); box-shadow: 4px 4px 0 var(--reg); font-weight: 700; white-space: nowrap">✓ Link copied to clipboard</div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <span class="cap">B · What a friend sees</span>
+    <div style="border: 3px solid var(--rule); background: var(--paper)">
+      <div class="ht" style="padding: 20px; border-bottom: 3px solid var(--rule); background-color: var(--panel); display: flex; flex-direction: column; gap: 12px">
+        <span class="caption" style="align-self: flex-start">Shared list · read-only</span>
+        <div class="disp" style="font-size: 34px">Marvel Studios, story order</div>
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+          <span class="mono" style="font-weight: 600">38 / 112 watched by the sharer</span>
+          <span style="flex: 0 1 240px; height: 14px; border: 2px solid var(--rule); display: block; background: var(--paper)"><span style="display: block; height: 100%; width: 34%; background: var(--st-watched)"></span></span>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap">
+          <span class="tag" style="font-size: 12px; font-weight: 700; border: 2px solid var(--rule); padding: 1px 7px; background: var(--paper)">Films</span>
+          <span style="font-size: 12px; font-weight: 700; border: 2px solid var(--rule); padding: 1px 7px; background: var(--paper)">Series</span>
+          <span style="font-size: 12px; font-weight: 700; border: 2px solid var(--rule); padding: 1px 7px; background: var(--paper)">Specials</span>
+          <span style="font-size: 12px; font-weight: 700; border: 2px dashed var(--ink2); color: var(--ink2); padding: 1px 7px; text-decoration: line-through">Shorts</span>
+          <span style="font-size: 12px; font-weight: 700; border: 2px dashed var(--ink2); color: var(--ink2); padding: 1px 7px; text-decoration: line-through">Sony</span>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <button style="min-height: 52px; padding: 0 18px; font: inherit; font-weight: 700; font-size: 16px; color: #151412; background: var(--reg); border: 3px solid var(--rule); box-shadow: 4px 4px 0 var(--rule)">Make this my list</button>
+          <button style="min-height: 52px; padding: 0 18px; font: inherit; font-weight: 700; font-size: 16px; color: var(--ink); background: var(--panel); border: 3px solid var(--rule)">Just look around</button>
+        </div>
+      </div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div style="display: flex; gap: 12px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--sunk)">
+          <span style="width: 22px; height: 22px; border: 2px solid var(--rule); display: grid; place-items: center; font-weight: 700; font-size: 14px; background: {{r.bg}}; color: var(--on-lane)">{{r.mark}}</span>
+          <span class="mono" style="width: 92px; font-size: 13px; color: var(--ink2)">{{r.y}}</span>
+          <span style="font-weight: 700">{{r.n}}</span>
+        </div>
+      </sc-for>
+      <div style="margin: 16px 20px 20px; border: 3px solid var(--rule); padding: 14px 16px; background: var(--panel); display: flex; flex-direction: column; gap: 10px">
+        <div style="font-weight: 700">You already have progress on this device (12 watched).</div>
+        <div role="radiogroup" aria-label="When you take this list" style="display: flex; flex-direction: column; gap: 6px; font-size: 15px">
+          <label style="display: flex; gap: 10px; align-items: center; min-height: 36px"><input type="radio" name="m" checked style="width: 20px; height: 20px; accent-color: var(--accent)">Keep my ticks, use their filters</label>
+          <label style="display: flex; gap: 10px; align-items: center; min-height: 36px"><input type="radio" name="m" style="width: 20px; height: 20px; accent-color: var(--accent)">Merge: ticked in either list</label>
+          <label style="display: flex; gap: 10px; align-items: center; min-height: 36px"><input type="radio" name="m" style="width: 20px; height: 20px; accent-color: var(--accent)">Replace mine with theirs</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer style="border-top: 3px solid var(--rule); background: var(--panel); margin-top: 24px">
+<div style="max-width: 1440px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--ink2)">
+<span>Unofficial fan project. Not affiliated with or endorsed by Marvel or Disney.</span><span style="flex: 1"></span>
+<span class="mono">data 2026.12.12 · 412 segments</span><a href="Changelog.dc.html" class="mono" style="font-weight: 600">v0.4.0 · changelog</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "newsprint"}, "$preview": {"width": 1440, "height": 1090}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'newsprint';
+const rows = [['c. 5000 BCE', 'Eternals · prologue', 1], ['1942 → 1945', 'Captain America: The First Avenger', 1], ['1943', 'What If…? S1 E1', 1], ['1995', 'Captain Marvel', 0], ['2008', 'Iron Man', 0]].map(([y, n, w]) => ({ y, n, mark: w ? '✓' : '', bg: w ? 'var(--st-watched)' : 'var(--panel)' }));
+    const extra = { rows };
+    return Object.assign({ themeClass: 'mt t-' + theme }, extra);
+  }
+}
+</script>
+</body>
+</html>

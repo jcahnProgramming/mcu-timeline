@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Navigation options — MCU Timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens/themes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;left:-9999px}
+.mini{border:3px solid var(--rule);background:var(--paper);position:relative;overflow:hidden}
+.lnk{font-size:13px;font-weight:700;padding:6px 10px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:6px}
+.on{background:var(--accent);color:var(--accent-ink);border:2px solid var(--rule)}
+.ph-mini{width:200px;height:400px;flex:none;border:3px solid var(--rule);background:var(--paper);display:flex;flex-direction:column;overflow:hidden}
+.ghost{background:var(--sunk);border:2px solid var(--rule);display:block}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="box-sizing: border-box; min-height: 1740px; padding: 40px; display: flex; flex-direction: column; gap: 28px">
+<div><span class="caption">Pick one · the screens use A on desktop and B’s bottom tabs on phone</span><h1 class="disp" style="font-size: 56px; margin: 10px 0 4px">Navigation options</h1>
+<p style="margin: 0; color: var(--ink2); max-width: 900px">Four destinations: Timeline, Checklist, Build a list, Settings. Title, place and changelog pages are reached from content, not the nav. The footer always carries the disclaimer and the version link.</p></div>
+
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<section class="panel" style="padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) 200px 300px; gap: 24px; align-items: start">
+  <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+    <div style="display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap"><span class="disp" style="font-size: 32px">{{o.letter}} · {{o.name}}</span><sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}"><span class="caption">Recommended</span></sc-if></div>
+
+    <sc-if value="{{o.top}}" hint-placeholder-val="{{ true }}">
+      <div class="mini" style="height: 260px">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 3px solid var(--rule); background: var(--panel)"><span class="disp" style="font-size: 22px">MCU Timeline</span><span class="lnk on">Timeline</span><span class="lnk">Checklist</span><span class="lnk">Build a list</span><span class="lnk">Settings</span><span style="flex: 1"></span><span class="ghost" style="width: 140px; height: 30px"></span></div>
+        <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px"><span class="ghost" style="width: 60%; height: 22px"></span><span class="ghost" style="height: 140px"></span></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{o.rail}}" hint-placeholder-val="{{ false }}">
+      <div class="mini" style="height: 260px; display: grid; grid-template-columns: 150px minmax(0, 1fr)">
+        <div style="border-right: 3px solid var(--rule); background: var(--panel); display: flex; flex-direction: column; gap: 4px; padding: 10px 8px">
+          <span class="disp" style="font-size: 20px; padding: 0 4px 8px">MCU Timeline</span>
+          <span class="lnk on">Timeline</span><span class="lnk">Checklist</span><span class="lnk">Build a list</span><span style="flex: 1"></span><span class="lnk">Settings</span>
+        </div>
+        <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px"><span class="ghost" style="width: 60%; height: 22px"></span><span class="ghost" style="height: 180px"></span></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{o.dock}}" hint-placeholder-val="{{ false }}">
+      <div class="mini" style="height: 260px">
+        <div style="padding: 10px 14px; border-bottom: 3px solid var(--rule); background: var(--panel)"><span class="disp" style="font-size: 22px">MCU Timeline</span></div>
+        <div style="padding: 14px"><span class="ghost" style="height: 150px"></span></div>
+        <div style="position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; background: var(--panel); border: 3px solid var(--rule); box-shadow: var(--sh-reg)"><span class="lnk on">Timeline</span><span class="lnk">Checklist</span><span class="lnk">Build</span><span class="lnk">Settings</span></div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span class="cap">Phone</span>
+    <div class="ph-mini">
+      <div style="padding: 8px 10px; border-bottom: 3px solid var(--rule); background: var(--panel); display: flex; align-items: center"><span class="disp" style="font-size: 16px; flex: 1">MCU Timeline</span><sc-if value="{{o.burger}}" hint-placeholder-val="{{ false }}"><span style="width: 32px; height: 32px; border: 2px solid var(--rule); display: grid; place-items: center; font-weight: 700">≡</span></sc-if></div>
+      <div style="flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 6px"><span class="ghost" style="height: 18px"></span><span class="ghost" style="height: 18px"></span><span class="ghost" style="height: 18px"></span><span class="ghost" style="height: 18px"></span></div>
+      <sc-if value="{{o.tabs}}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--rule); background: var(--panel)"><span style="min-height: 44px; display: grid; place-items: center; font-size: 10px; font-weight: 700; background: var(--accent); color: var(--accent-ink)">Timeline</span><span style="min-height: 44px; display: grid; place-items: center; font-size: 10px; font-weight: 700">Checklist</span><span style="min-height: 44px; display: grid; place-items: center; font-size: 10px; font-weight: 700">Build</span><span style="min-height: 44px; display: grid; place-items: center; font-size: 10px; font-weight: 700">Settings</span></div>
+      </sc-if>
+      <sc-if value="{{o.pdock}}" hint-placeholder-val="{{ false }}">
+        <div style="margin: 0 10px 10px; display: grid; grid-template-columns: repeat(4, 1fr); border: 3px solid var(--rule); box-shadow: var(--sh-reg); background: var(--panel)"><span style="min-height: 40px; display: grid; place-items: center; font-size: 10px; font-weight: 700; background: var(--accent); color: var(--accent-ink)">Time</span><span style="min-height: 40px; display: grid; place-items: center; font-size: 10px; font-weight: 700">List</span><span style="min-height: 40px; display: grid; place-items: center; font-size: 10px; font-weight: 700">Build</span><span style="min-height: 40px; display: grid; place-items: center; font-size: 10px; font-weight: 700">Set</span></div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+    <p style="margin: 0">{{o.how}}</p>
+    <div><span class="cap" style="color: var(--st-ok)">+ Good</span><p style="margin: 2px 0 0">{{o.pro}}</p></div>
+    <div><span class="cap" style="color: var(--st-danger)">− Watch out</span><p style="margin: 2px 0 0">{{o.con}}</p></div>
+  </div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "newsprint"}, "$preview": {"width": 1440, "height": 1740}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'newsprint';
+const opts = [
+      { letter: 'A', name: 'Masthead top bar', rec: true, top: true, rail: false, dock: false, burger: false, tabs: true, pdock: false, how: 'A newspaper-style masthead with the four destinations inline, search and progress on the right. Tablet keeps it; phone swaps to bottom tabs.', pro: 'Gives the timeline the full width it needs. Feels like a comic masthead. Least code.', con: 'Search shrinks on tablet; at 834 px “Build a list” becomes “Build”.' },
+      { letter: 'B', name: 'Side rail', rec: false, top: false, rail: true, dock: false, burger: false, tabs: true, pdock: false, how: 'A left rail with labels, collapsible to icons. Settings pinned to the bottom. Phone: bottom tabs.', pro: 'Room to grow (Places, Changelog) without crowding. Good for a dense tool.', con: 'Takes 150–200 px from the timeline’s horizontal space, which is the scarcest thing on this app.' },
+      { letter: 'C', name: 'Floating dock', rec: false, top: false, rail: false, dock: true, burger: false, tabs: false, pdock: true, how: 'One floating caption-box dock at the bottom on every size, comic-panel styled with the off-register shadow.', pro: 'Same nav everywhere; strong personality; thumb-friendly on phones.', con: 'Covers the bottom lanes of the timeline; needs a hide-on-scroll and a keyboard shortcut.' }
+    ];
+    const extra = { opts };
+    return Object.assign({ themeClass: 'mt t-' + theme }, extra);
+  }
+}
+</script>
+</body>
+</html>

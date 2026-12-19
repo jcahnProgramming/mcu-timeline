@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Components — MCU Timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens/themes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;left:-9999px}
+.cb{width:26px;height:26px;border:3px solid var(--rule);background:var(--panel);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.sec{padding:20px;display:flex;flex-direction:column;gap:14px}
+.lab{font-size:12px;color:var(--ink2);font-family:var(--f-mono)}
+.chip{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;font:inherit;font-weight:700;font-size:15px;border:2px solid var(--rule);background:var(--panel);color:var(--ink)}
+.bt{min-height:48px;padding:0 18px;font:inherit;font-weight:700;font-size:16px;border:3px solid var(--rule);display:inline-flex;align-items:center;gap:8px}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="box-sizing: border-box; min-height: 1290px; padding: 40px; display: flex; flex-direction: column; gap: 28px">
+<div><span class="caption">Building blocks</span><h1 class="disp" style="font-size: 56px; margin: 10px 0 4px">Components</h1>
+<p style="margin: 0; color: var(--ink2); max-width: 900px">Every control is a real button, link, input or label. Focus is a 3 px ring in --focus with 2 px offset, shown here on the item marked “focus”. Minimum target 44 × 44.</p></div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; align-items: start">
+
+<section class="panel sec">
+  <h2 class="disp" style="font-size: 28px; margin: 0">Buttons</h2>
+  <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center">
+    <button class="bt" style="background: var(--reg); color: #151412; box-shadow: 4px 4px 0 var(--rule)">Call to action</button>
+    <button class="bt" style="background: var(--accent); color: var(--accent-ink)">Primary</button>
+    <button class="bt" style="background: var(--panel); color: var(--ink)">Secondary</button>
+    <button class="bt focus-demo" style="background: var(--panel); color: var(--ink)">Focus</button>
+    <button class="bt" style="background: var(--panel); color: var(--st-danger); border-color: var(--st-danger)">Danger</button>
+    <button class="bt" disabled style="background: var(--sunk); color: var(--ink2); border-style: dashed; border-color: var(--ink2)">Disabled</button>
+    <button aria-label="Close" style="width: 44px; height: 44px; border: 2px solid var(--rule); background: var(--ink); color: var(--on-ink); font-weight: 700">✕</button>
+  </div>
+  <span class="lab">pressed: translate(2px,2px) + shadow 2px · disabled: dashed, no shadow</span>
+</section>
+
+<section class="panel sec">
+  <h2 class="disp" style="font-size: 28px; margin: 0">Badges</h2>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+    <span style="font-size: 12px; font-weight: 700; background: var(--ink); color: var(--on-ink); padding: 2px 8px">OFFICIAL</span>
+    <span style="font-size: 12px; font-weight: 700; color: var(--st-fan); border: 2px dashed var(--st-fan); padding: 0 7px">FAN-PLACED</span>
+    <span style="font-size: 12px; font-weight: 700; border: 2px solid var(--ink); padding: 0 7px">OFFICIAL RECAP</span>
+    <span style="font-size: 12px; font-weight: 700; border: 2px dashed var(--accent); color: var(--accent); padding: 0 7px">CURATED</span>
+    <span class="mono" style="font-size: 11px; font-weight: 600; background: var(--lane-616); color: var(--on-lane); border: 2px solid var(--rule); padding: 1px 6px">616</span>
+    <span style="font-size: 12px; font-weight: 700; border: 2px solid var(--rule); padding: 1px 7px; background: var(--paper)">Disney+</span>
+  </div>
+  <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 700">
+    <span style="color: var(--st-verified)">✓ first-hand</span><span style="color: var(--st-secondary)">◐ secondary</span><span style="color: var(--st-filmKnown)">● filming known</span><span style="color: var(--st-filmUnknown)">◇ unknown</span><span style="color: var(--st-filmTodo)">○ not researched</span>
+  </div>
+  <span class="lab">Official = solid fill. Fan / curated = dashed outline. Never colour alone.</span>
+</section>
+
+<section class="panel sec">
+  <h2 class="disp" style="font-size: 28px; margin: 0">Filter chips · tri-state</h2>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap">
+    <button class="chip" aria-pressed="true" style="background: var(--ink); color: var(--on-ink)">✓ Included</button>
+    <button class="chip" aria-pressed="false" style="border-style: dashed; color: var(--ink2); text-decoration: line-through">✕ Excluded</button>
+    <button class="chip" aria-pressed="false">+ Any</button>
+    <button class="chip focus-demo" aria-pressed="false">+ Focus</button>
+  </div>
+  <span class="lab">Tap cycles include → exclude → any. Screen readers hear “Films, included”.</span>
+</section>
+
+<section class="panel sec">
+  <h2 class="disp" style="font-size: 28px; margin: 0">Checkboxes &amp; toggles</h2>
+  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 14px; font-weight: 700">
+    <label style="display: flex; gap: 8px; align-items: center; min-height: 44px"><span class="cb"></span>Unwatched</label>
+    <label style="display: flex; gap: 8px; align-items: center; min-height: 44px"><span class="cb" style="background: var(--st-watched); color: var(--on-lane)">✓</span>Watched</label>
+    <label style="display: flex; gap: 8px; align-items: center; min-height: 44px"><span class="cb" style="color: var(--ink)">–</span>Some episodes</label>
+    <label style="display: flex; gap: 8px; align-items: center; min-height: 44px"><span class="cb focus-demo"></span>Focus</label>
+  </div>
+  <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center; font-size: 14px; font-weight: 700">
+    <span style="display: flex; gap: 10px; align-items: center"><span style="width: 52px; height: 30px; border: 2px solid var(--rule); position: relative; display: block; background: var(--st-ok)"><span style="position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; background: var(--panel); border: 2px solid var(--rule)"></span></span>On</span>
+    <span style="display: flex; gap: 10px; align-items: center"><span style="width: 52px; height: 30px; border: 2px solid var(--rule); position: relative; display: block; background: var(--sunk)"><span style="position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; background: var(--panel); border: 2px solid var(--rule)"></span></span>Off</span>
+    <div role="radiogroup" aria-label="Order" style="display: inline-grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--rule)"><button role="radio" aria-checked="true" style="min-height: 44px; padding: 0 14px; font: inherit; font-weight: 700; background: var(--ink); color: var(--on-ink); border: 0">Story</button><button role="radio" aria-checked="false" style="min-height: 44px; padding: 0 14px; font: inherit; font-weight: 700; background: var(--panel); color: var(--ink); border: 0; border-left: 2px solid var(--rule)">Release</button></div>
+  </div>
+  <span class="lab">Built on native input type=checkbox / role=switch. Series rows use the mixed state.</span>
+</section>
+
+<section class="panel sec">
+  <h2 class="disp" style="font-size: 28px; margin: 0">Filter group</h2>
+  <fieldset style="margin: 0; padding: 0; border: 3px solid var(--rule)">
+    <legend class="sr">Type</legend>
+    <div class="ht" style="display: flex; align-items: center; padding: 8px 12px; border-bottom: 3px solid var(--rule)"><span class="disp" style="font-size: 22px; flex: 1">Type</span><button style="min-height: 36px; font: inherit; font-size: 13px; font-weight: 700; background: var(--panel); color: var(--ink); border: 2px solid var(--rule); padding: 0 10px">Clear</button></div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; padding: 12px"><button class="chip" style="background: var(--ink); color: var(--on-ink)">✓ Films</button><button class="chip" style="background: var(--ink); color: var(--on-ink)">✓ Series</button><button class="chip">+ Specials</button><button class="chip" style="border-style: dashed; color: var(--ink2); text-decoration: line-through">✕ Shorts</button></div>
+  </fieldset>
+</section>
+
+<section class="panel sec">
+  <h2 class="disp" style="font-size: 28px; margin: 0">Tooltip &amp; caption box</h2>
+  <div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start; padding-bottom: 8px">
+    <div style="position: relative; padding-top: 52px">
+      <div role="tooltip" style="position: absolute; top: 0; left: 0; white-space: nowrap; background: var(--ink); color: var(--on-ink); padding: 6px 10px; font-size: 13px; font-weight: 700; border: 2px solid var(--rule)">2024 · 14 segments · Enter to pin</div>
+      <span aria-hidden="true" style="position: absolute; top: 33px; left: 20px; width: 12px; height: 12px; background: var(--ink); transform: rotate(45deg)"></span>
+      <span style="display: block; width: 28px; height: 60px; background: color-mix(in srgb, var(--focus) 22%, transparent); border-left: 2px solid var(--focus); border-right: 2px solid var(--focus); margin-left: 12px"></span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px"><span class="caption">Caption box · section kicker</span><span class="lab">Off-register colour, ink border, bold caps.<br>Only for short labels, never sentences.</span></div>
+  </div>
+</section>
+
+<section class="panel sec">
+  <h2 class="disp" style="font-size: 28px; margin: 0">Panel &amp; modal</h2>
+  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; padding: 0 8px 12px 0">
+    <div class="panel" style="width: 180px; padding: 12px"><span class="cap">.panel</span><p style="margin: 4px 0 0; font-size: 13px">Cards, lists, sections.</p></div>
+    <div class="panel-reg" style="width: 240px; display: flex; flex-direction: column">
+      <div class="ht" style="padding: 10px 12px; border-bottom: 3px solid var(--rule); display: flex; align-items: center"><span class="disp" style="font-size: 22px; flex: 1">Modal title</span><span style="width: 32px; height: 32px; border: 2px solid var(--rule); display: grid; place-items: center; font-weight: 700">✕</span></div>
+      <p style="margin: 0; padding: 12px; font-size: 13px">Focus trapped inside; Esc closes; focus returns to the opener.</p>
+      <div style="display: flex; gap: 8px; padding: 0 12px 12px"><span style="flex: 1; min-height: 40px; display: grid; place-items: center; border: 2px solid var(--rule); font-weight: 700; font-size: 14px">Cancel</span><span style="flex: 1; min-height: 40px; display: grid; place-items: center; border: 2px solid var(--rule); font-weight: 700; font-size: 14px; background: var(--accent); color: var(--accent-ink)">Confirm</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel sec">
+  <h2 class="disp" style="font-size: 28px; margin: 0">Toast · and its reduced-motion variant</h2>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div role="status" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--ink); color: var(--on-ink); border: 2px solid var(--rule); box-shadow: 4px 4px 0 var(--reg); font-weight: 700; align-self: flex-start">✓ Link copied <span style="font-weight: 400; opacity: .85">· slides up 200 ms, pops</span></div>
+    <div role="status" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--ink); color: var(--on-ink); border: 2px solid var(--rule); box-shadow: 4px 4px 0 var(--reg); font-weight: 700; align-self: flex-start">✓ Link copied <span style="font-weight: 400; opacity: .85">· reduced motion: appears in place</span></div>
+    <div role="alert" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--panel); color: var(--st-danger); border: 3px solid var(--st-danger); font-weight: 700; align-self: flex-start">! Couldn’t copy. Select the link and copy it yourself.</div>
+  </div>
+  <span class="lab">Toasts stay 4 s, pause on hover/focus, and are announced via role=status.</span>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "newsprint"}, "$preview": {"width": 1440, "height": 1290}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'newsprint';
+const extra = {};
+    return Object.assign({ themeClass: 'mt t-' + theme }, extra);
+  }
+}
+</script>
+</body>
+</html>

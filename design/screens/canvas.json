@@ -1,0 +1,284 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-12-19T19:20:00Z"
+},
+"title": "MCU Timeline — design system",
+"launch": {
+"view": "canvas",
+"page": "tl"
+},
+"pages": [
+{
+"id": "tl",
+"name": "Timeline"
+},
+{
+"id": "ck",
+"name": "Checklist & share"
+},
+{
+"id": "dt",
+"name": "Details & settings"
+},
+{
+"id": "sys",
+"name": "System"
+}
+],
+"boards": {
+"Main.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 1100,
+"title": "1 · Timeline (home) — desktop",
+"page": "tl",
+"expand": "fill"
+},
+"Axis.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 1320,
+"title": "1b · Axis compression options",
+"page": "tl",
+"expand": "fill"
+},
+"YearPanel.dc.html": {
+"x": 0,
+"y": 1440,
+"w": 1440,
+"h": 1340,
+"title": "2 · Year panel — 1 item & 25 items",
+"page": "tl",
+"expand": "fill"
+},
+"Tablet.dc.html": {
+"x": 1520,
+"y": 1440,
+"w": 834,
+"h": 1240,
+"title": "1c · Timeline — tablet (834)",
+"page": "tl",
+"expand": "fill"
+},
+"Phones.dc.html": {
+"x": 2434,
+"y": 1440,
+"w": 1346,
+"h": 980,
+"title": "1d · Timeline + year sheet — phone (390)",
+"page": "tl"
+},
+"Builder.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 1290,
+"title": "3 · Checklist builder",
+"page": "ck",
+"expand": "fill"
+},
+"Checklist.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 1140,
+"title": "4 · Checklist + spoiler shield",
+"page": "ck",
+"expand": "fill"
+},
+"Share.dc.html": {
+"x": 0,
+"y": 1410,
+"w": 1440,
+"h": 1090,
+"title": "5 · Share — copy link & friend view",
+"page": "ck",
+"expand": "fill"
+},
+"ChecklistPhones.dc.html": {
+"x": 1520,
+"y": 1410,
+"w": 1346,
+"h": 980,
+"title": "3–5 · Phone (390)",
+"page": "ck"
+},
+"Title.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 1680,
+"title": "6 · Title detail",
+"page": "dt",
+"expand": "fill"
+},
+"Place.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 980,
+"title": "7 · Place detail",
+"page": "dt",
+"expand": "fill"
+},
+"Settings.dc.html": {
+"x": 0,
+"y": 1800,
+"w": 1440,
+"h": 1080,
+"title": "8 · Settings",
+"page": "dt",
+"expand": "fill"
+},
+"Changelog.dc.html": {
+"x": 1520,
+"y": 1800,
+"w": 1440,
+"h": 1000,
+"title": "9 · Changelog",
+"page": "dt",
+"expand": "fill"
+},
+"DetailPhones.dc.html": {
+"x": 3040,
+"y": 0,
+"w": 1346,
+"h": 980,
+"title": "6–8 · Phone (390)",
+"page": "dt"
+},
+"Tokens.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 1720,
+"title": "Tokens",
+"page": "sys",
+"expand": "fill"
+},
+"Themes.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 1320,
+"title": "Five themes + status colours",
+"page": "sys",
+"expand": "fill"
+},
+"Lanes.dc.html": {
+"x": 0,
+"y": 1840,
+"w": 1440,
+"h": 1100,
+"title": "12 universe lanes × 5 themes",
+"page": "sys",
+"expand": "fill"
+},
+"Components.dc.html": {
+"x": 1520,
+"y": 1840,
+"w": 1440,
+"h": 1290,
+"title": "Components, focus & motion",
+"page": "sys",
+"expand": "fill"
+},
+"Nav.dc.html": {
+"x": 0,
+"y": 3250,
+"w": 1440,
+"h": 1740,
+"title": "Navigation options A / B / C",
+"page": "sys",
+"expand": "fill"
+},
+"States.dc.html": {
+"x": 1520,
+"y": 3250,
+"w": 1440,
+"h": 1180,
+"title": "States (every screen)",
+"page": "sys",
+"expand": "fill"
+}
+},
+"order": [
+"Main.dc.html",
+"Axis.dc.html",
+"YearPanel.dc.html",
+"Tablet.dc.html",
+"Phones.dc.html",
+"Builder.dc.html",
+"Checklist.dc.html",
+"Share.dc.html",
+"ChecklistPhones.dc.html",
+"Title.dc.html",
+"Place.dc.html",
+"Settings.dc.html",
+"Changelog.dc.html",
+"DetailPhones.dc.html",
+"Tokens.dc.html",
+"Themes.dc.html",
+"Lanes.dc.html",
+"Components.dc.html",
+"Nav.dc.html",
+"States.dc.html"
+],
+"notes": {
+"tlTitle": {
+"x": 0,
+"y": -300,
+"text": "Timeline",
+"kind": "title1",
+"maxW": 2960,
+"page": "tl"
+},
+"ckTitle": {
+"x": 0,
+"y": -300,
+"text": "Checklist & share",
+"kind": "title1",
+"maxW": 2960,
+"page": "ck"
+},
+"dtTitle": {
+"x": 0,
+"y": -300,
+"text": "Details & settings",
+"kind": "title1",
+"maxW": 2960,
+"page": "dt"
+},
+"sysTitle": {
+"x": 0,
+"y": -300,
+"text": "System — tokens, themes, components, states",
+"kind": "title1",
+"maxW": 2960,
+"page": "sys"
+},
+"tlNote": {
+"x": 3040,
+"y": 0,
+"w": 420,
+"size": "m",
+"fill": "orange",
+"page": "tl",
+"text": "Every artboard has a Theme tweak (Tweaks button): switch it to see the screen in Newsprint, Midnight Ink, Golden Age, Silver Age or Neon Variant. All colours come from design/tokens/themes.css."
+},
+"sysNote": {
+"x": 3040,
+"y": 0,
+"w": 440,
+"size": "m",
+"fill": "orange",
+"page": "sys",
+"text": "Build order for Claude Code: 1) tokens + themes (themes.css) → 2) chrome: nav + footer + states → 3) timeline + year panel → 4) builder + checklist → 5) share → 6) title / place → 7) settings → 8) changelog. Specs live in design/README.md."
+}
+},
+"designSystems": []
+}
