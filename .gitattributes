@@ -1,0 +1,2 @@
+# Same line endings everywhere, so Windows and Vercel build a byte-identical database.
+* text=auto eol=lf
