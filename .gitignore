@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+.vercel/
+*.local
+.env*
+*.log
+.DS_Store
+Thumbs.db
+
+# Generated database (build artifact, never committed)
+*.db
+*.db-journal
+public/data/
