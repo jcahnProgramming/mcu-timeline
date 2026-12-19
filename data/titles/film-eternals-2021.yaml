@@ -1,0 +1,58 @@
+id: film-eternals-2021
+name: Eternals
+kind: film
+scope: marvel-studios
+release_date: 2021-11-05
+runtime_minutes: 156
+where_to_stream: [Disney+]
+story_order:
+  key: 52000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+segments:
+  - id: film-eternals-2021/arrival
+    name: The Eternals arrive in Mesopotamia
+    universe: universe-earth-616
+    when: { start: -5000, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-eternals }
+
+  - id: film-eternals-2021/babylon
+    name: Deviants attack Babylon
+    universe: universe-earth-616
+    when: { start: -575, end: -525, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-collider-eternals }
+    note: >-
+      Sources disagree and the film's caption was not checked directly. Collider gives 525 BC;
+      other write-ups give 575 BC. The range covers both.
+
+  - id: film-eternals-2021/gupta-wedding
+    name: Sersi and Ikaris marry in Gupta-era India
+    universe: universe-earth-616
+    when: { start: 400, precision: year }
+    placement: fan-placed
+    source: { ref: source-collider-eternals }
+    note: No official source was readable for this date. It rests on Collider's breakdown of the film.
+
+  - id: film-eternals-2021/tenochtitlan
+    name: The last Deviants fall at Tenochtitlan and the team splits
+    universe: universe-earth-616
+    when: { start: 1521, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-eternals }
+
+  - id: film-eternals-2021/hiroshima
+    name: Phastos at Hiroshima
+    universe: universe-earth-616
+    when: { start: 1945, precision: year }
+    placement: fan-placed
+    source: { ref: source-collider-eternals }
+    note: No official source was readable for this date. It rests on Collider's breakdown of the film and the date of the bombing.
+
+  - id: film-eternals-2021/emergence
+    name: The Eternals reunite to stop the Emergence
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 268–272, via: source-wikipedia-mcu-timeline }

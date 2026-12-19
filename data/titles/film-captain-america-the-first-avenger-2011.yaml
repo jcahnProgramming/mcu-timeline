@@ -1,0 +1,35 @@
+id: film-captain-america-the-first-avenger-2011
+name: "Captain America: The First Avenger"
+kind: film
+scope: marvel-studios
+release_date: 2011-07-22
+runtime_minutes: 124
+where_to_stream: [Disney+]
+story_order:
+  key: 2000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+segments:
+  - id: film-captain-america-the-first-avenger-2011/tonsberg
+    name: Schmidt takes the Tesseract from Tønsberg
+    universe: universe-earth-616
+    when: { start: 1942-03, precision: month }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-first-avenger }
+
+  - id: film-captain-america-the-first-avenger-2011/wartime
+    name: Steve Rogers becomes Captain America and fights Hydra
+    universe: universe-earth-616
+    when: { start: 1943-06, end: 1945-03, precision: month }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 31–35, via: source-wikipedia-mcu-timeline }
+
+  - id: film-captain-america-the-first-avenger-2011/awakening
+    name: Found in the Arctic, Rogers wakes in modern New York
+    universe: universe-earth-616
+    when: { start: 2011, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-popverse-mcu-timeline }
+    note: >-
+      No official year found. The film says only "the present day" and that Rogers slept almost 70 years.
+      Popverse dates the waking to 2011, the release year; TIME's timeline instead has him found in 2012.

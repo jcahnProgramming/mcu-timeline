@@ -1,0 +1,44 @@
+id: series-daredevil
+name: Daredevil
+kind: series
+scope: marvel-tv
+release_date: 2015-04-10
+where_to_stream: [Disney+]
+note: The Netflix series (2015–2018). Only season 1, episode 1 has been entered so far.
+seasons:
+  - id: series-daredevil/s01
+    number: 1
+    name: Season 1
+    release_date: 2015-04-10
+    episodes:
+      - id: series-daredevil/s01/e01
+        number: 1
+        name: Into the Ring
+        release_date: 2015-04-10
+        # runtime_minutes left out: sources disagree (53, 54 and 55 minutes).
+        story_order:
+          key: 21010
+          placement: official
+          source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+          note: >-
+            Disputed. Marvel's 2023 timeline book leaves out the Netflix series. Disney+ added them in
+            January 2024, placing this season after I Am Groot and before Avengers Age of Ultron.
+        segments:
+          - id: series-daredevil/s01/e01/accident
+            name: Young Matt Murdock loses his sight (flashback)
+            universe: universe-earth-616
+            when: { undated: true }
+            placement: fan-placed
+            source: { ref: source-wdtp-daredevil-s01 }
+            note: No year found in any source read. The cited fan breakdown calls these flashbacks unplaceable.
+
+          - id: series-daredevil/s01/e01/nelson-and-murdock
+            name: Nelson and Murdock take Karen Page's case
+            universe: universe-earth-616
+            when: { start: 2014, end: 2015, precision: approximate }
+            placement: fan-placed
+            source: { ref: source-wdtp-daredevil-s01 }
+            note: >-
+              No official year found. Disney+ only gives an order: after Guardians of the Galaxy Vol. 2
+              (fall 2014 in Marvel's book) and before Age of Ultron (spring 2015). The cited fan breakdown
+              argues for 2014, from a line about two years having passed.

@@ -1,0 +1,32 @@
+id: film-captain-marvel-2019
+name: Captain Marvel
+kind: film
+scope: marvel-studios
+release_date: 2019-03-08
+runtime_minutes: 124
+where_to_stream: [Disney+]
+story_order:
+  key: 4000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+segments:
+  - id: film-captain-marvel-2019/lawson-crash
+    name: Carol Danvers is lost testing Lawson's engine
+    universe: universe-earth-616
+    when: { start: 1989, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-captain-marvel }
+
+  - id: film-captain-marvel-2019/main
+    name: Vers crash-lands on Earth and learns who she is
+    universe: universe-earth-616
+    when: { start: 1995, precision: year, as_stated: Summer 1995 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 54–64, via: source-wikipedia-mcu-timeline }
+
+  - id: film-captain-marvel-2019/pager
+    name: The Avengers monitor Fury's pager (mid-credits)
+    universe: universe-earth-616
+    when: { start: 2018, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-captain-marvel }

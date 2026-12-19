@@ -1,0 +1,7 @@
+/* The only file allowed to name colours. 0.2.0's design system replaces these values. */
+:root {
+  color-scheme: light dark;
+  --color-background: Canvas;
+  --color-text: CanvasText;
+  --color-border: GrayText;
+}

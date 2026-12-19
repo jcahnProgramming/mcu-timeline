@@ -1,0 +1,38 @@
+# Every lane on the timeline. Ids are permanent: never rename one (see CLAUDE.md).
+# kind: universe | branch (needs `parent`) | outside-time (holds only outside-time segments)
+# designation is null when neither Marvel nor the title names one. Never invent a number.
+- id: universe-earth-616
+  name: Sacred Timeline
+  kind: universe
+  designation: Earth-616
+  lane_order: 10
+  description: The main Marvel Cinematic Universe reality.
+
+- id: universe-loki-2012-branch
+  name: Loki's 2012 branch
+  kind: branch
+  parent: universe-earth-616
+  designation: null
+  lane_order: 20
+  description: The branch created when Loki escapes with the Tesseract after the Battle of New York.
+
+- id: universe-earth-10005
+  name: Fox X-Men universe
+  kind: universe
+  designation: Earth-10005
+  lane_order: 30
+  description: The main reality of 20th Century Fox's X-Men films, and Wade Wilson's home. Named on screen in Deadpool & Wolverine.
+
+- id: universe-tva
+  name: Time Variance Authority
+  kind: outside-time
+  designation: null
+  lane_order: 90
+  description: TVA headquarters, an organization that exists outside of time.
+
+- id: universe-the-void
+  name: The Void
+  kind: outside-time
+  designation: null
+  lane_order: 91
+  description: The wasteland at the end of time where the TVA sends what it prunes.

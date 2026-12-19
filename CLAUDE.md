@@ -1,0 +1,148 @@
+# MCU Timeline
+
+A static webapp that places the Marvel Cinematic Universe and connected Marvel universes on a year-by-year
+timeline. Later versions add the timeline UI, filters, a watch-order checklist and share links.
+
+## Hard boundaries
+
+- **Fully static and public.** No backend, API routes, serverless functions or database service. No analytics or
+  tracking. No third-party requests at runtime, with one exception: YouTube embeds, through
+  `www.youtube-nocookie.com`. The SQLite `.wasm` is served from our own origin, never a CDN.
+- **No Marvel artwork.** No logos, posters, stills or official art anywhere in the repo or UI. Text titles only.
+  The look is original, comic-inspired design, never Marvel's branding.
+
+## How it fits together
+
+`data/*.yaml` → `scripts/build-db.ts` → `public/data/mcu.<hash>.db` + `manifest.json` → `src/data/db.ts` → `src/data/queries.ts`
+
+- `scripts/lib/schema.ts` defines the YAML fields, `validate.ts` the cross-file rules, `schema.sql` the tables.
+  Change a table or column and you must bump `SCHEMA_VERSION` in `src/data/manifest.ts`.
+- `src/data/queries.ts` is the only place in the app with SQL.
+- `src/tokens.css` is the only file that names colours.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Builds the database, then starts Vite. Rerun `npm run build-db` after editing data. |
+| `npm run build` | Checks the changelog, builds the database, builds the site. Same command on Vercel. |
+| `npm test` | Validator, query, date and changelog tests. |
+| `npm run typecheck` | TypeScript. `npm run build` does **not** typecheck, so run this too. |
+
+## Ids are permanent
+
+Every universe, source, title, season, episode, segment and recap has a readable id, written by hand in its source
+file. Checklist progress and share links key on them.
+
+- Never rename, renumber or reuse an id. Never generate one from a row number, array index or hash.
+- If one truly must change, add the old id to `data/aliases.yaml`, pointing at the new one. The build cannot
+  detect a rename, so this is on you.
+- Shapes: `film-iron-man-2008`, `series-loki`, `series-loki/s01`, `series-loki/s01/e01`. Segments and recaps add to
+  their owner's id: `film-eternals-2021/arrival`, `series-loki/s01/recap-some-name`.
+
+## Data rules
+
+- The YAML files are the truth. The `.db` is a build artifact and is never committed.
+- Every placement has a source. `ref` is who says so. `via` is where it was actually read, if not there.
+- **Official beats fan-placed.** Official means Marvel said it: the timeline book, Disney+ timeline order,
+  Marvel.com, or the title itself. The build rejects an official placement with a secondary source.
+- Fan-placed always has a note giving the reasoning. If no reliable source exists, the note says exactly that.
+- Disney+ gives an *order*, not dates. It can make `story_order` official without making a segment's date official.
+- `story_order.key` is written by hand, never derived from dates. Films use their position in the Disney+ list
+  × 1000. Episodes add episode number × 10 to their season's position × 1000. The gaps leave room to insert;
+  if Disney+ reorders, change only the keys that moved.
+
+### Dates (`when`)
+
+| Case | Write |
+| --- | --- |
+| A year, month or day | `{ start: 1942-03, precision: month }` |
+| It lasted across a span | `{ start: 1943-06, end: 1945-03, precision: month }` |
+| BCE | `{ start: -5000, precision: year }` is 5000 BCE. There is no year 0. |
+| The source names a season | `{ start: 1995, precision: year, as_stated: Summer 1995 }` |
+| Uncertain | `{ start: 2014, end: 2015, precision: approximate }` plus a note. It happened *somewhere in* this window. |
+| Outside time | `{ outside_time: true }`, only in a universe of kind `outside-time` (TVA, the Void) |
+| Nobody knows | `{ undated: true }` |
+
+A segment has one home universe. List others it touches under `crossovers`. Never duplicate the segment.
+
+## Honesty rules
+
+- Never invent data, titles, dates or recap links. Leave an optional field out instead.
+- "No data yet" and "not in this universe or filter" must look different.
+- Loading, failed (with the reason) and empty must look different.
+- Approximate dates must look approximate.
+
+## Code rules
+
+- Arrow functions passed to `useEffect` use block bodies, `() => { … }`, never concise ones. A concise body returns
+  its value, and React calls that as cleanup.
+
+## Testing before you call something done
+
+- `npm test`, `npm run typecheck` and `npm run build` all pass.
+- Open it in a fresh browser profile, with no cache or saved progress.
+- Try the empty-data case. With `npm run dev` running, run `node scripts/build-db.ts <copy of data/ without titles/> public/data`.
+  Reload the page, then run `npm run build-db` to restore the real data.
+- Check it at phone width (360px).
+- Once themes exist, look at it in at least two.
+
+## Versions and changelog
+
+`CHANGELOG.json` is the only source of the version. The UI reads it, and the build fails if `package.json` differs.
+
+- Patch (0.x.1), the default: fixes, small additions, refinements.
+- Minor (0.x.0): a genuinely new capability.
+- 1.0.0 is reserved for all four scopes (Marvel Studios, Marvel TV era, Sony SSU, Fox X-Men plus the older
+  Spider-Man films) placed through current releases. Don't approach it.
+
+For each release, add an entry at the top, then run `npm version <version> --no-git-tag-version`. Sections are
+`New`, `Improved`, `Fixed` and `Removed`. Write for the owner reading it in six months: what changed for someone
+using the app, not which files moved. The bottom bar's link is the only route to `/changelog`.
+
+## How to add things
+
+### A title
+
+Copy `data/titles/film-captain-marvel-2019.yaml`. The filename must match the id.
+
+```yaml
+id: film-captain-marvel-2019          # permanent
+name: Captain Marvel
+kind: film                            # film | series | special | short | one-shot
+scope: marvel-studios                 # marvel-studios | marvel-tv | sony-ssu | fox
+release_date: 2019-03-08
+runtime_minutes: 124                  # leave out if sources disagree
+where_to_stream: [Disney+]
+story_order:                          # leave out until placed
+  key: 4000                           # 4th in the Disney+ order
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+segments:
+  - id: film-captain-marvel-2019/main
+    name: Vers crash-lands on Earth and learns who she is
+    universe: universe-earth-616
+    when: { start: 1995, precision: year, as_stated: Summer 1995 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 54–64, via: source-wikipedia-mcu-timeline }
+```
+
+New universes go in `data/universes.yaml` and new sources in `data/sources.yaml` first. Then run
+`npm run build-db`, which lists every problem by file and field.
+
+### An episode
+
+Add to `episodes` under its season in the series file, as in `data/titles/series-loki.yaml`. The second episode of
+Loki would be `series-loki/s01/e02`, number `2`, story order key `45020`. Series have no segments of their own;
+episodes do. Update the series' `note` once it no longer describes what is missing.
+
+### A recap
+
+Add `recaps` to a title, season or episode. Open the link first and check which channel posted it: `official` means
+a Marvel channel, anything else is `curated` and is the owner's pick to make.
+
+```yaml
+recaps:
+  - id: series-loki/s01/recap-some-name
+    url: https://www.youtube.com/watch?v=…
+    kind: curated
+    label: What the viewer will see as the link text
+```

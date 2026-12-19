@@ -1,0 +1,28 @@
+id: film-spider-man-homecoming-2017
+name: "Spider-Man: Homecoming"
+kind: film
+scope: marvel-studios
+release_date: 2017-07-07
+runtime_minutes: 133
+where_to_stream: [Disney+]
+story_order:
+  key: 32000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+segments:
+  - id: film-spider-man-homecoming-2017/salvage
+    name: Toomes loses the Battle of New York clean-up contract
+    universe: universe-earth-616
+    when: { start: 2012, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-homecoming }
+
+  - id: film-spider-man-homecoming-2017/main
+    name: Peter Parker takes on the Vulture
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Fall 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 172–176, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The film's own title card says "eight years later", which would mean 2020. Marvel's timeline book
+      calls that incorrect and says four years passed, so the book's date is used.

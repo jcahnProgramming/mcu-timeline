@@ -1,0 +1,19 @@
+{
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-19",
+      "title": "The skeleton",
+      "sections": {
+        "New": [
+          "A first, plain page lists every entry and when each part of it happens, grouped by year and by universe. There is no timeline, filter or checklist yet.",
+          "Seven real titles are in: Captain America: The First Avenger, Captain Marvel, Spider-Man: Homecoming, Eternals, Deadpool & Wolverine, the first episode of Loki and the first episode of Netflix's Daredevil.",
+          "Films and episodes are split into dated parts, so one title can appear in several eras. Ancient dates, places outside time, approximate dates and unknown dates each have their own form.",
+          "Every date says where it came from and whether it is Marvel's official placement or a fan placement. Fan placements explain their reasoning.",
+          "The page says plainly whether the database is loading, failed to load and why, or has nothing in it.",
+          "The version at the bottom of every page links to this changelog."
+        ]
+      }
+    }
+  ]
+}

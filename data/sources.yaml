@@ -1,0 +1,85 @@
+# Everything a placement can cite. Ids are permanent.
+# authority: official  = Marvel said it (a Marvel publication, Marvel/Disney+, or the title itself)
+#            secondary = press, reference works, fan research
+# Only an official source can back an `official` placement; the build enforces this.
+- id: source-in-title
+  name: Stated in the title itself (caption, dialogue or plot)
+  authority: official
+  note: Titles were not rewatched. Each use names the plot summary it was read through.
+
+- id: source-official-timeline-book
+  name: "The Marvel Cinematic Universe: An Official Timeline (DK / Marvel Studios, 24 October 2023, ISBN 9780744081671)"
+  authority: official
+  note: Book not read directly. Dates and page numbers come from Wikipedia's table of its contents.
+
+- id: source-disney-plus-timeline
+  name: See the Complete MCU Timeline on Disney+ (Marvel.com)
+  authority: official
+  url: https://www.marvel.com/articles/movies/mcu-timeline-order-disney-plus
+  note: Page blocks automated reading. Order comes from Wikipedia's copy of the list, as of October 2026.
+
+- id: source-marvel-loki-e1-report
+  name: "Loki Episode 1 event report (Marvel.com)"
+  authority: official
+  url: https://www.marvel.com/articles/tv-shows/loki-episode-1-event-report-recap
+  note: Page blocks automated reading. Its dates (2012, 1549, 1858) were read in a search-engine extract of it.
+
+- id: source-wikipedia-mcu-timeline
+  name: "Wikipedia: Marvel Cinematic Universe timeline"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe_timeline
+
+- id: source-wikipedia-first-avenger
+  name: "Wikipedia: Captain America: The First Avenger"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Captain_America:_The_First_Avenger
+
+- id: source-wikipedia-captain-marvel
+  name: "Wikipedia: Captain Marvel (film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Captain_Marvel_(film)
+
+- id: source-wikipedia-eternals
+  name: "Wikipedia: Eternals (film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Eternals_(film)
+
+- id: source-wikipedia-homecoming
+  name: "Wikipedia: Spider-Man: Homecoming"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Spider-Man:_Homecoming
+
+- id: source-wikipedia-deadpool-wolverine
+  name: "Wikipedia: Deadpool & Wolverine"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine
+
+- id: source-wikipedia-loki-s01e01
+  name: "Wikipedia: Glorious Purpose (Loki season 1)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Glorious_Purpose_(Loki_season_1)
+
+- id: source-wikipedia-daredevil-s01
+  name: "Wikipedia: Daredevil season 1"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Daredevil_season_1
+
+- id: source-collider-eternals
+  name: "Collider: Eternals timeline explained (9 November 2021)"
+  authority: secondary
+  url: https://collider.com/eternals-timeline-explained/
+
+- id: source-popverse-mcu-timeline
+  name: "Popverse: Marvel MCU timeline (29 May 2024)"
+  authority: secondary
+  url: https://www.thepopverse.com/marvel-mcu-timeline-cinematic-universe-studios-order-phase-6-5-4-3-2-1-order/
+
+- id: source-mary-sue-deadpool-wolverine
+  name: "The Mary Sue: When does Deadpool & Wolverine take place? (25 July 2024)"
+  authority: secondary
+  url: https://www.themarysue.com/when-does-deadpool-wolverine-take-place/
+
+- id: source-wdtp-daredevil-s01
+  name: "When Does It Take Place (fan blog): Daredevil season one"
+  authority: secondary
+  url: https://whendoesittakeplace.blogspot.com/2024/10/when-does-tv-show-daredevil-season-one.html

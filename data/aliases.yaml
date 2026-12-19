@@ -1,0 +1,4 @@
+# Retired ids -> the live id that replaced them, so old checklists and share links keep working.
+# Ids should never change. If one truly must, add it here:
+#   - { old: film-old-id, new: film-new-id, reason: why it changed }
+[]

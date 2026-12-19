@@ -1,0 +1,201 @@
+// Reads the YAML source files and checks everything that spans more than one field or file.
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { parseDocument } from 'yaml'
+import { z } from 'zod'
+import {
+  aliasSchema, sourceSchema, titleSchema, universeSchema,
+  type Alias, type Citation, type Crossover, type Recap, type Segment, type Source,
+  type StoryOrder, type Title, type Universe,
+} from './schema.ts'
+
+export type Dataset = { sources: Source[]; universes: Universe[]; aliases: Alias[]; titles: Title[] }
+
+/** Thrown with every problem found, not just the first. */
+export class DataError extends Error {
+  readonly problems: string[]
+  constructor(problems: string[]) {
+    super(problems.join('\n'))
+    this.name = 'DataError'
+    this.problems = problems
+  }
+}
+
+function formatPath(path: readonly PropertyKey[]): string {
+  return path.reduce<string>((out, key) => {
+    if (typeof key === 'number') return `${out}[${key}]`
+    return out ? `${out}.${String(key)}` : String(key)
+  }, '')
+}
+
+export function loadDataset(dir: string): Dataset {
+  const problems: string[] = []
+  const fail = (file: string, field: string, message: string) => {
+    problems.push(`${file} → ${field || '(whole file)'}: ${message}`)
+  }
+
+  function read<T>(file: string, schema: z.ZodType<T>): T | null {
+    const path = join(dir, file)
+    if (!existsSync(path)) {
+      fail(file, '', 'file is missing')
+      return null
+    }
+    const doc = parseDocument(readFileSync(path, 'utf8'))
+    if (doc.errors.length > 0) {
+      for (const error of doc.errors) fail(file, '', `invalid YAML: ${error.message}`)
+      return null
+    }
+    const result = schema.safeParse(doc.toJS())
+    if (result.success) return result.data
+    for (const issue of result.error.issues) fail(file, formatPath(issue.path), issue.message)
+    return null
+  }
+
+  const sources = read('sources.yaml', z.array(sourceSchema)) ?? []
+  const universes = read('universes.yaml', z.array(universeSchema)) ?? []
+  const aliases = read('aliases.yaml', z.array(aliasSchema)) ?? []
+
+  const titlesDir = join(dir, 'titles')
+  const titles: { file: string; title: Title }[] = []
+  for (const name of existsSync(titlesDir) ? readdirSync(titlesDir).sort() : []) {
+    const file = `titles/${name}`
+    if (!name.endsWith('.yaml')) {
+      fail(file, '', 'only .yaml files belong here')
+      continue
+    }
+    const title = read(file, titleSchema)
+    if (title) titles.push({ file, title })
+  }
+
+  // With unreadable files, reference checks would only report knock-on errors.
+  if (problems.length > 0) throw new DataError(problems)
+
+  const ids = new Map<string, string>()
+  const claim = (id: string, file: string, field: string) => {
+    const owner = ids.get(id)
+    if (owner) fail(file, field, `duplicate id "${id}", already used at ${owner}`)
+    else ids.set(id, `${file} → ${field}`)
+  }
+
+  sources.forEach((s, i) => claim(s.id, 'sources.yaml', `[${i}].id`))
+  universes.forEach((u, i) => claim(u.id, 'universes.yaml', `[${i}].id`))
+  const sourceById = new Map(sources.map((s) => [s.id, s]))
+  const universeById = new Map(universes.map((u) => [u.id, u]))
+
+  const lanes = new Map<number, string>()
+  universes.forEach((u, i) => {
+    if (u.parent !== undefined && !universeById.has(u.parent)) {
+      fail('universes.yaml', `[${i}].parent`, `unknown universe "${u.parent}"`)
+    }
+    if (u.parent === u.id) fail('universes.yaml', `[${i}].parent`, 'a universe cannot branch from itself')
+    const taken = lanes.get(u.lane_order)
+    if (taken) fail('universes.yaml', `[${i}].lane_order`, `${u.lane_order} is already used by "${taken}"`)
+    lanes.set(u.lane_order, u.id)
+  })
+
+  const storyKeys = new Map<number, string>()
+
+  for (const { file, title } of titles) {
+    const claimChild = (id: string, parent: string, pattern: string, shape: string, field: string) => {
+      if (!new RegExp(`^${parent}/${pattern}$`).test(id)) {
+        fail(file, field, `"${id}" must look like "${parent}/${shape}"`)
+      }
+      claim(id, file, field)
+    }
+
+    const checkCitation = (citation: Citation, placement: string, field: string) => {
+      const source = sourceById.get(citation.ref)
+      if (!source) {
+        fail(file, `${field}.ref`, `unknown source "${citation.ref}"`)
+      } else if (placement === 'official' && source.authority !== 'official') {
+        fail(file, `${field}.ref`, `an official placement needs an official source; "${citation.ref}" is secondary`)
+      }
+      if (citation.via !== undefined && !sourceById.has(citation.via)) {
+        fail(file, `${field}.via`, `unknown source "${citation.via}"`)
+      }
+    }
+
+    const checkCrossovers = (crossovers: Crossover[], home: string | null, field: string) => {
+      const seen = new Set<string>()
+      crossovers.forEach((c, i) => {
+        const at = `${field}[${i}].universe`
+        if (!universeById.has(c.universe)) fail(file, at, `unknown universe "${c.universe}"`)
+        if (c.universe === home) fail(file, at, "is already the segment's own universe")
+        if (seen.has(c.universe)) fail(file, at, `"${c.universe}" is listed twice`)
+        seen.add(c.universe)
+      })
+    }
+
+    const checkRecaps = (recaps: Recap[], owner: string, prefix: string) => {
+      recaps.forEach((r, i) => {
+        claimChild(r.id, owner, 'recap-[a-z0-9-]+', 'recap-some-name', `${prefix}recaps[${i}].id`)
+      })
+    }
+
+    const checkWatchable = (
+      w: { id: string; story_order?: StoryOrder | undefined; crossovers: Crossover[]; segments: Segment[] },
+      prefix: string,
+    ) => {
+      if (w.story_order) {
+        const { key, placement, source } = w.story_order
+        const taken = storyKeys.get(key)
+        if (taken) fail(file, `${prefix}story_order.key`, `${key} is already used by "${taken}"`)
+        storyKeys.set(key, w.id)
+        checkCitation(source, placement, `${prefix}story_order.source`)
+      }
+      checkCrossovers(w.crossovers, null, `${prefix}crossovers`)
+      w.segments.forEach((s, i) => {
+        const at = `${prefix}segments[${i}]`
+        claimChild(s.id, w.id, '[a-z0-9]+(?:-[a-z0-9]+)*', 'some-name', `${at}.id`)
+        checkCitation(s.source, s.placement, `${at}.source`)
+        checkCrossovers(s.crossovers, s.universe, `${at}.crossovers`)
+        const universe = universeById.get(s.universe)
+        if (!universe) {
+          fail(file, `${at}.universe`, `unknown universe "${s.universe}"`)
+        } else if (universe.kind === 'outside-time' && !('outside_time' in s.when)) {
+          fail(file, `${at}.when`, `must be {outside_time: true}, because "${s.universe}" is outside time`)
+        } else if (universe.kind !== 'outside-time' && 'outside_time' in s.when) {
+          fail(file, `${at}.when`, `cannot be outside time, because "${s.universe}" is not an outside-time universe`)
+        }
+      })
+    }
+
+    claim(title.id, file, 'id')
+    if (file !== `titles/${title.id}.yaml`) fail(file, 'id', `file must be named "${title.id}.yaml"`)
+    checkRecaps(title.recaps, title.id, '')
+
+    if (title.kind !== 'series') {
+      if (!title.id.startsWith(`${title.kind}-`)) fail(file, 'id', `must start with "${title.kind}-"`)
+      checkWatchable(title, '')
+      continue
+    }
+
+    const seasonNumbers = new Set<number>()
+    title.seasons.forEach((season, si) => {
+      const sp = `seasons[${si}].`
+      claimChild(season.id, title.id, 's\\d{2,}', 's01', `${sp}id`)
+      if (seasonNumbers.has(season.number)) fail(file, `${sp}number`, `season ${season.number} is listed twice`)
+      seasonNumbers.add(season.number)
+      checkRecaps(season.recaps, season.id, sp)
+
+      const episodeNumbers = new Set<number>()
+      season.episodes.forEach((episode, ei) => {
+        const ep = `${sp}episodes[${ei}].`
+        claimChild(episode.id, season.id, 'e\\d{2,}', 'e01', `${ep}id`)
+        if (episodeNumbers.has(episode.number)) fail(file, `${ep}number`, `episode ${episode.number} is listed twice`)
+        episodeNumbers.add(episode.number)
+        checkRecaps(episode.recaps, episode.id, ep)
+        checkWatchable(episode, ep)
+      })
+    })
+  }
+
+  aliases.forEach((a, i) => {
+    if (ids.has(a.old)) fail('aliases.yaml', `[${i}].old`, `"${a.old}" is still a live id`)
+    if (!ids.has(a.new)) fail('aliases.yaml', `[${i}].new`, `"${a.new}" does not exist`)
+    if (aliases.findIndex((b) => b.old === a.old) !== i) fail('aliases.yaml', `[${i}].old`, `"${a.old}" is listed twice`)
+  })
+
+  if (problems.length > 0) throw new DataError(problems)
+  return { sources, universes, aliases, titles: titles.map((t) => t.title) }
+}

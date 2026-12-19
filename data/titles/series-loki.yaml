@@ -1,0 +1,69 @@
+id: series-loki
+name: Loki
+kind: series
+scope: marvel-studios
+release_date: 2021-06-09
+where_to_stream: [Disney+]
+note: Only season 1, episode 1 has been entered so far.
+seasons:
+  - id: series-loki/s01
+    number: 1
+    name: Season 1
+    release_date: 2021-06-09
+    episodes:
+      - id: series-loki/s01/e01
+        number: 1
+        name: Glorious Purpose
+        release_date: 2021-06-09
+        runtime_minutes: 52
+        story_order:
+          key: 45010
+          placement: official
+          source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+        segments:
+          - id: series-loki/s01/e01/tesseract-escape
+            name: Loki escapes with the Tesseract
+            universe: universe-loki-2012-branch
+            when: { start: 2012, precision: year }
+            placement: official
+            source: { ref: source-marvel-loki-e1-report, via: source-wikipedia-loki-s01e01 }
+            crossovers:
+              - universe: universe-earth-616
+                note: The branch splits off from the Battle of New York.
+
+          - id: series-loki/s01/e01/tva
+            name: Loki is tried and recruited by the TVA
+            universe: universe-tva
+            when: { outside_time: true }
+            placement: official
+            source: { ref: source-in-title, via: source-wikipedia-loki-s01e01 }
+
+          - id: series-loki/s01/e01/aix-en-provence
+            name: Mobius investigates murdered Minutemen in Aix-en-Provence
+            universe: universe-earth-616
+            when: { start: 1549, precision: year }
+            placement: official
+            source: { ref: source-marvel-loki-e1-report }
+            note: >-
+              The date is Marvel's, seen in a search-engine extract because the page blocks automated reading.
+              Putting it in the Sacred Timeline lane is our reading; it may be a branch.
+
+          - id: series-loki/s01/e01/salina
+            name: Minutemen are ambushed in Salina, Oklahoma
+            universe: universe-earth-616
+            when: { start: 1858, precision: year }
+            placement: official
+            source: { ref: source-marvel-loki-e1-report }
+            note: >-
+              The date is Marvel's, seen in a search-engine extract because the page blocks automated reading.
+              Putting it in the Sacred Timeline lane is our reading; it may be a branch.
+
+          - id: series-loki/s01/e01/db-cooper
+            name: Loki as D. B. Cooper (flashback)
+            universe: universe-earth-616
+            when: { start: 1971, precision: year }
+            placement: fan-placed
+            source: { ref: source-wikipedia-loki-s01e01 }
+            note: >-
+              No official date found. The year is that of the real D. B. Cooper hijacking the scene recreates;
+              the cited article confirms the scene and its 1970s setting, not the exact year.
