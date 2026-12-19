@@ -5,6 +5,7 @@ import {
   type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type Ref,
 } from 'react'
 import { formatYear } from '../data/formatDate.ts'
+import type { Screen } from '../useScreen.ts'
 import { erasOf, nextYear, ticksFor, yearAt, yearWidth, type Axis } from './axis.ts'
 import { LaneCode, laneColour } from './LaneCode.tsx'
 import { shortName, type Lane } from './lanes.ts'
@@ -12,10 +13,8 @@ import { labelLimits, layOut, rowTop, type LaneLayout, type Mark, type TimelineL
 import { measureLabel, useFontsReady } from './measureLabel.ts'
 import { countLabel, nearestYear, type Selection, type YearContents } from './years.ts'
 
-export type PlotMode = 'desktop' | 'tablet' | 'phone'
-
 /** timeline.css repeats these sizes as --label and --no-year. */
-const SIZES: Record<PlotMode, { label: number; lane: number }> = {
+const SIZES: Record<Screen, { label: number; lane: number }> = {
   desktop: { label: 228, lane: 52 },
   tablet: { label: 64, lane: 48 },
   phone: { label: 56, lane: 44 },
@@ -51,7 +50,7 @@ export type Point = { x: number; y: number }
 
 type Props = {
   ref: Ref<PlotHandle>
-  mode: PlotMode
+  mode: Screen
   lanes: Lane[]
   axis: Axis
   edges: number[]

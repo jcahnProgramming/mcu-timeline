@@ -25,20 +25,30 @@ export type Crossover = { universeId: string; universeName: string; note: string
 
 export type Universe = { id: string; name: string; kind: 'universe' | 'branch' | 'outside-time' }
 
+/** Something you can tick off: a film, special or short, or one episode. */
 export type Watchable = {
   id: string
   name: string
+  /** The film or series it belongs to. For anything but an episode, that is itself. */
+  titleId: string
+  titleName: string
   kind: TitleKind
   scope: Scope
   /** Null for anything that isn't an episode. */
-  episode: { title: string; season: number; number: number } | null
+  episode: { seasonId: string; seasonName: string; season: number; number: number } | null
   releaseDate: string
+  /** Null when sources disagree or nobody has entered it. Never guess one. */
   runtimeMinutes: number | null
   /** Null when nobody has placed it in story order yet. */
   storyOrder: ({ key: number; placement: Placement; note: string | null } & Citation) | null
-  recapCount: number
-  /** Caveats about the title or episode, such as what hasn't been entered yet. */
-  notes: string[]
+  /** Where the film or series can be watched. Empty when that hasn't been entered. */
+  streaming: string[]
+  /** Every universe one of its segments is set in, in lane order. */
+  universes: { id: string; name: string }[]
+  /** A caveat about the film or series, such as what hasn't been entered yet. */
+  titleNote: string | null
+  /** A caveat about this episode. */
+  note: string | null
   crossovers: Crossover[]
 }
 
@@ -129,12 +139,20 @@ function crossoversBy(db: Database, owner: 'watchable_id' | 'segment_id'): Map<s
       WHERE c.${owner} IS NOT NULL
       ORDER BY u.lane_order`,
   )
-  const groups = new Map<string, Crossover[]>()
+  return groupByOwner(rows, (row) => ({
+    universeId: text(row, 'id'),
+    universeName: text(row, 'name'),
+    note: text(row, 'note'),
+  }))
+}
+
+/** Rows grouped by their `owner` column. */
+function groupByOwner<T>(rows: Row[], read: (row: Row) => T): Map<string, T[]> {
+  const groups = new Map<string, T[]>()
   for (const row of rows) {
-    const crossover = { universeId: text(row, 'id'), universeName: text(row, 'name'), note: text(row, 'note') }
     const group = groups.get(text(row, 'owner'))
-    if (group) group.push(crossover)
-    else groups.set(text(row, 'owner'), [crossover])
+    if (group) group.push(read(row))
+    else groups.set(text(row, 'owner'), [read(row)])
   }
   return groups
 }
@@ -142,16 +160,28 @@ function crossoversBy(db: Database, owner: 'watchable_id' | 'segment_id'): Map<s
 /** Everything that can be ticked off, in story order, with unplaced entries last. */
 export function listWatchables(db: Database): Watchable[] {
   const crossovers = crossoversBy(db, 'watchable_id')
+  const streaming = groupByOwner(
+    all(db, 'SELECT title_id AS owner, service FROM title_streaming ORDER BY title_id, service'),
+    (row) => text(row, 'service'),
+  )
+  const universes = groupByOwner(
+    all(
+      db,
+      `SELECT DISTINCT g.watchable_id AS owner, u.id, u.name, u.lane_order
+         FROM segments g JOIN universes u ON u.id = g.universe_id
+        ORDER BY u.lane_order`,
+    ),
+    (row) => ({ id: text(row, 'id'), name: text(row, 'name') }),
+  )
   const rows = all(
     db,
-    `SELECT w.id, w.name, t.kind, t.scope, t.name AS title_name, s.number AS season_number,
+    `SELECT w.id, w.name, t.id AS title_id, t.name AS title_name, t.kind, t.scope,
+            s.id AS season_id, s.name AS season_name, s.number AS season_number,
             w.episode_number, w.release_date, w.runtime_minutes, w.note, t.note AS title_note,
             w.story_order, w.story_placement, w.story_note,
             src.name AS source, src.url AS source_url, w.story_source_locator AS source_locator,
             via.name AS via, via.url AS via_url, w.story_verification AS verification,
-            w.story_verified_by AS verified_by, w.story_verified_on AS verified_on,
-            (SELECT count(*) FROM recaps r
-              WHERE r.watchable_id = w.id OR r.season_id = w.season_id OR r.title_id = t.id) AS recap_count
+            w.story_verified_by AS verified_by, w.story_verified_on AS verified_on
        FROM watchables w
        JOIN titles t ON t.id = w.title_id
        LEFT JOIN seasons s ON s.id = w.season_id
@@ -160,15 +190,24 @@ export function listWatchables(db: Database): Watchable[] {
       ORDER BY w.story_order IS NULL, w.story_order, w.release_date, w.id`,
   )
   return rows.map((row) => {
-    const season = numberOrNull(row, 'season_number')
+    const seasonId = textOrNull(row, 'season_id')
     const key = numberOrNull(row, 'story_order')
     return {
       id: text(row, 'id'),
       name: text(row, 'name'),
+      titleId: text(row, 'title_id'),
+      titleName: text(row, 'title_name'),
       kind: text(row, 'kind') as TitleKind,
       scope: text(row, 'scope') as Scope,
       episode:
-        season === null ? null : { title: text(row, 'title_name'), season, number: number(row, 'episode_number') },
+        seasonId === null
+          ? null
+          : {
+              seasonId,
+              seasonName: text(row, 'season_name'),
+              season: number(row, 'season_number'),
+              number: number(row, 'episode_number'),
+            },
       releaseDate: text(row, 'release_date'),
       runtimeMinutes: numberOrNull(row, 'runtime_minutes'),
       storyOrder:
@@ -180,11 +219,75 @@ export function listWatchables(db: Database): Watchable[] {
               note: textOrNull(row, 'story_note'),
               ...citation(row),
             },
-      recapCount: number(row, 'recap_count'),
-      notes: [textOrNull(row, 'title_note'), textOrNull(row, 'note')].filter((note) => note !== null),
+      streaming: streaming.get(text(row, 'title_id')) ?? [],
+      universes: universes.get(text(row, 'id')) ?? [],
+      titleNote: textOrNull(row, 'title_note'),
+      note: textOrNull(row, 'note'),
       crossovers: crossovers.get(text(row, 'id')) ?? [],
     }
   })
+}
+
+/** Everything a saved list or saved progress is read against. */
+export type Catalog = {
+  watchables: Watchable[]
+  universes: Universe[]
+  /** Retired ids, each with the live id that replaced it. */
+  aliases: Map<string, string>
+}
+
+const catalogs = new WeakMap<Database, Catalog>()
+
+/** Read once per database, because the masthead, the year panel and the checklist all need it at the same time. */
+export function loadCatalog(db: Database): Catalog {
+  let catalog = catalogs.get(db)
+  if (!catalog) {
+    const aliases = all(db, 'SELECT old_id, new_id FROM id_aliases')
+    catalog = {
+      watchables: listWatchables(db),
+      universes: listUniverses(db),
+      aliases: new Map(aliases.map((row) => [text(row, 'old_id'), text(row, 'new_id')])),
+    }
+    catalogs.set(db, catalog)
+  }
+  return catalog
+}
+
+export type DataSummary = {
+  titles: number
+  episodes: number
+  segments: number
+  universes: number
+  places: number
+  sources: number
+  /** Segments by who placed them. The two add up to `segments`. */
+  official: number
+  fanPlaced: number
+}
+
+export function summarizeData(db: Database): DataSummary {
+  const [row] = all(
+    db,
+    `SELECT (SELECT count(*) FROM titles) AS titles,
+            (SELECT count(*) FROM watchables WHERE season_id IS NOT NULL) AS episodes,
+            (SELECT count(*) FROM segments) AS segments,
+            (SELECT count(*) FROM universes) AS universes,
+            (SELECT count(*) FROM places) AS places,
+            (SELECT count(*) FROM sources) AS sources,
+            (SELECT count(*) FROM segments WHERE placement = 'official') AS official,
+            (SELECT count(*) FROM segments WHERE placement = 'fan-placed') AS fan_placed`,
+  )
+  const count = (column: string) => number(row!, column)
+  return {
+    titles: count('titles'),
+    episodes: count('episodes'),
+    segments: count('segments'),
+    universes: count('universes'),
+    places: count('places'),
+    sources: count('sources'),
+    official: count('official'),
+    fanPlaced: count('fan_placed'),
+  }
 }
 
 function segmentDate(row: Row): SegmentDate {

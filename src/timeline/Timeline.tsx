@@ -1,15 +1,16 @@
 // Puts the timeline together for the size of the screen, and runs the year panel: hover to preview, click to pin.
 import {
-  useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore,
+  useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState,
   type CSSProperties, type ReactNode,
 } from 'react'
 import { formatYear } from '../data/formatDate.ts'
 import type { Segment, Universe } from '../data/queries.ts'
 import { useStored } from '../stored.ts'
+import { useScreen } from '../useScreen.ts'
 import { AXIS_KINDS, eraAxis, erasOf, lensAxis, logAxis, type AxisKind, type Lens } from './axis.ts'
 import { Key } from './Key.tsx'
 import { buildLanes } from './lanes.ts'
-import { Plot, type PlotHandle, type PlotMode, type Point, type View, type YearKey } from './Plot.tsx'
+import { Plot, type PlotHandle, type Point, type View, type YearKey } from './Plot.tsx'
 import { Scrubber } from './Scrubber.tsx'
 import { YearPanel } from './YearPanel.tsx'
 import { YearSpine } from './YearSpine.tsx'
@@ -24,19 +25,6 @@ const FIRST_YEAR = -5000
 
 const AXIS_NAMES: Record<AxisKind, string> = { eras: 'Era breaks', log: 'Log scale', lens: 'Focus lens' }
 const PHONE_VIEWS = ['spine', 'lanes'] as const
-
-const phone = matchMedia('(max-width: 640px)')
-const tablet = matchMedia('(max-width: 1023px)')
-const subscribeToSize = (onChange: () => void) => {
-  phone.addEventListener('change', onChange)
-  tablet.addEventListener('change', onChange)
-  return () => {
-    phone.removeEventListener('change', onChange)
-    tablet.removeEventListener('change', onChange)
-  }
-}
-const useMode = (): PlotMode =>
-  useSyncExternalStore(subscribeToSize, () => (phone.matches ? 'phone' : tablet.matches ? 'tablet' : 'desktop'))
 
 type Panel = { selection: Selection; pinned: boolean; point: Point }
 
@@ -97,7 +85,7 @@ function ModalSheet({ label, onClose, children }: { label: string; onClose: () =
 }
 
 export function Timeline({ segments, universes }: { segments: Segment[]; universes: Universe[] }) {
-  const mode = useMode()
+  const mode = useScreen()
   const [axisKind, setAxisKind] = useStored('axis', AXIS_KINDS)
   const [phoneView, setPhoneView] = useStored('phone-view', PHONE_VIEWS)
   const [lens, setLens] = useState<Lens>({ from: 0.62, to: 0.92 })

@@ -1,6 +1,9 @@
 import { useLayoutEffect, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 import { currentVersion } from '../changelog.ts'
+import { countOf } from '../checklist/outline.ts'
+import { SavedNotice } from '../checklist/SavedNotice.tsx'
+import { useWatchedCount } from '../checklist/store.ts'
 import { useManifest } from '../data/useDatabase.ts'
 import './layout.css'
 
@@ -34,12 +37,33 @@ function MainNav() {
   )
 }
 
+/** How much of the list is watched, or of everything entered until there is a list. Nothing while that isn't known. */
+function WatchedMeter() {
+  const state = useWatchedCount()
+  if (state.status !== 'ready' || state.data.total === 0) return null
+  const { watched, total, hasList } = state.data
+  const of = hasList ? 'in your list' : 'entered so far'
+  return (
+    <Link
+      to="/checklist"
+      className="watched-meter"
+      aria-label={`${countOf(watched, total)} ${of} watched. ${hasList ? 'Open your checklist' : 'Build a checklist'}`}
+    >
+      <span className="mono">{countOf(watched, total, '/')}</span>
+      <span className="watched-track">
+        <span style={{ width: `${(watched / total) * 100}%` }} />
+      </span>
+      <span className="watched-word">watched</span>
+    </Link>
+  )
+}
+
 /** The database's name is its content hash, so the start of that hash is the data's version. */
-function DataVersion() {
+export function DataVersion() {
   const state = useManifest()
-  if (state.status === 'loading') return 'data version loading…'
-  if (state.status === 'failed') return 'data version unavailable'
-  return `data ${state.manifest.file.split('.')[1]!.slice(0, 8)}`
+  if (state.status === 'loading') return 'version loading…'
+  if (state.status === 'failed') return 'version unavailable'
+  return state.manifest.file.split('.')[1]!.slice(0, 8)
 }
 
 function Footer() {
@@ -48,7 +72,7 @@ function Footer() {
       <div className="site-footer-inner">
         <span className="disclaimer">Unofficial fan project. Not affiliated with or endorsed by Marvel or Disney.</span>
         <span className="mono">
-          <DataVersion />
+          data <DataVersion />
         </span>
         <Link to="/changelog" className="mono changelog-link">v{currentVersion} · changelog</Link>
       </div>
@@ -75,9 +99,11 @@ export function Layout() {
             <span className="cap muted">fan-made</span>
           </Link>
           <MainNav />
+          <WatchedMeter />
         </div>
       </header>
       <main id="content" className="site-main" tabIndex={-1}>
+        <SavedNotice />
         <Outlet />
       </main>
       <Footer />

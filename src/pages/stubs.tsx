@@ -7,24 +7,6 @@ import { findPlace, findTitle } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
 import { usePageTitle } from '../usePageTitle.ts'
 
-export function BuilderPage() {
-  usePageTitle('Build a list')
-  return (
-    <ComingSoon title="Build a list" when="0.4.0" actions={<BackToTimeline />}>
-      Pick the films, series and universes you want, and get a watch list in story or release order.
-    </ComingSoon>
-  )
-}
-
-export function ChecklistPage() {
-  usePageTitle('Checklist')
-  return (
-    <ComingSoon title="Checklist" when="0.4.0" actions={<BackToTimeline />}>
-      Tick off what you’ve watched and see how much is left. Your progress will stay on your device.
-    </ComingSoon>
-  )
-}
-
 /** Looks the id up for real, so a wrong link says so instead of promising a page that will never come. */
 function DetailStub({ id, find, what, children }: {
   id: string

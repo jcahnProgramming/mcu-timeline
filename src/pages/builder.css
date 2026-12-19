@@ -1,0 +1,352 @@
+.builder-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+.builder-groups {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.builder-side {
+  flex: 0 0 380px;
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.builder-sent {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+}
+
+.builder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: var(--ink-panel) solid var(--rule);
+}
+.builder-head h2 {
+  font-size: 26px;
+}
+.builder-head .muted {
+  font-size: var(--fs-xs);
+}
+.builder-toggle {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--panel);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.builder-toggle .disp {
+  flex: 1;
+  font-size: 22px;
+}
+.builder-toggle .muted {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip .mono,
+.chip-none {
+  font-size: 12px;
+  font-weight: 400;
+}
+.chip-in {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.chip-out {
+  border-style: dashed;
+  color: var(--ink2);
+}
+.chip-out .chip-name {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.shows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.show {
+  padding: 8px 16px;
+}
+.show + .show {
+  border-top: 1px solid var(--sunk);
+}
+.show-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.show-name {
+  flex: 1;
+  min-width: 0;
+  padding-top: 10px;
+}
+.show-name .lane-code {
+  margin-left: 6px;
+}
+.show-name .mono {
+  display: block;
+  font-size: var(--fs-mono);
+}
+.show-name .lane-code.mono {
+  display: inline-grid;
+  font-size: 11px;
+}
+.show-name p {
+  font-size: var(--fs-sm);
+}
+.show-left-out {
+  font-weight: 700;
+}
+.square-button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+.check input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.check .mono {
+  font-size: 12px;
+  font-weight: 400;
+}
+.show-seasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0 8px 54px;
+}
+.season-check {
+  padding: 0 10px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+}
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+.totals-figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.totals-figures > div {
+  padding: 10px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+}
+.totals-figures b {
+  display: block;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.totals-figures span {
+  color: var(--ink2);
+  font-size: var(--fs-xs);
+}
+.totals-time {
+  grid-column: 1 / -1;
+}
+.totals-time b {
+  font-size: var(--fs-lg);
+}
+.order {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.order legend {
+  padding: 0 0 8px;
+}
+.order label {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+}
+.order input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+}
+.order span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  font-weight: 700;
+}
+.order label + label span {
+  border-left: 0;
+}
+.order :checked + span {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+/* Above the text's background, so the ring is whole. */
+.order input:focus-visible {
+  z-index: 1;
+}
+.totals-note {
+  font-size: var(--fs-xs);
+}
+
+.builder-conflicts .state {
+  min-height: 0;
+}
+.first-up {
+  padding: 16px;
+  font-size: var(--fs-sm);
+}
+.first-up ol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+.first-up li {
+  display: flex;
+  gap: 10px;
+}
+.first-up p {
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 1023px) {
+  .builder-side {
+    flex-basis: 300px;
+    top: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .builder-columns {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .builder-groups {
+    flex: none;
+    gap: 12px;
+  }
+  .builder-side {
+    flex: none;
+    z-index: 1;
+    top: auto;
+    bottom: calc(var(--tabs-height) + 12px);
+  }
+  .chips {
+    gap: 8px;
+    padding: 4px 14px 14px;
+  }
+  .chip {
+    padding: 0 12px;
+    font-size: var(--fs-sm);
+  }
+  .show-seasons {
+    padding-left: 0;
+  }
+  .totals {
+    gap: 10px;
+    padding: 12px;
+  }
+  .totals-cap,
+  .totals-note,
+  .totals-time span,
+  .order legend {
+    display: none;
+  }
+  .totals-figures {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+  }
+  .totals-figures > div {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .totals-figures b {
+    display: inline;
+    font-size: var(--fs-h);
+  }
+  .totals-time b {
+    font-size: var(--fs-md);
+  }
+  .order span {
+    min-height: 44px;
+  }
+}
+/* On a phone held sideways the card would cover the filters. */
+@media (max-height: 520px) {
+  .builder-side {
+    position: static;
+  }
+}

@@ -1,7 +1,7 @@
 # MCU Timeline
 
 A static webapp that places the Marvel Cinematic Universe and connected Marvel universes on a year-by-year
-timeline. The timeline and year panel are built; later versions add filters, a watch-order checklist and share links.
+timeline, with a list builder and a watch checklist. Later versions add share links, recaps and detail pages.
 
 ## Hard boundaries
 
@@ -37,6 +37,21 @@ timeline. The timeline and year panel are built; later versions add filters, a w
 - `layout.ts` and `Plot.tsx` repeat sizes from `timeline.css`. Change both together.
 - Made-up data is for tests only. `tests/fixtures/write-synthetic-data.ts` writes a large set outside the repo to measure with.
 
+## Checklist and saved data
+
+`src/checklist/`: `filters.ts` decides what matches, `outline.ts` orders and totals it, `progress.ts` reads ticks,
+`store.ts` shares all of it with every page and tab. `src/saved.ts` is the localStorage layer underneath.
+
+- Two keys, each `{ "version": 1, … }`: `mcu-timeline:filters` (`list`, `default`) and `mcu-timeline:progress`
+  (`watched`, a list of film and episode ids). Share links will encode the same shapes, so keep them plain JSON.
+- If a shape changes, raise its version and convert the old one in `saved.ts`. Anything unreadable is copied to
+  `<key>:set-aside:<n>` and reported. Never delete or overwrite it without a copy.
+- Ids that aren't in the data are followed through `aliases.yaml`, or else kept, counted and ignored. Never drop them.
+- Use `WatchedTick` or `useWatched` for a watched checkbox. Ticks belong to a film or episode, never to a segment.
+- A total with a missing runtime says how many are unknown. Use `formatRuntime`.
+- "Last updated" in Settings is the last commit to touch `data/`, read by `build-db.ts`. When git can't say, such as
+  in a shallow clone that doesn't go back that far, it says it isn't recorded.
+
 ## Design
 
 `design/` is the handoff record: `README.md` is the spec for the look. Never edit it, import from it or ship it. Where it
@@ -49,7 +64,6 @@ and this file conflict, this file wins.
   `src/components/States.tsx`. Use them; don't write new ones. `/dev/components` shows them all under `npm run dev`.
 - Text on halftone gets a solid backing (`.backed`). Off-register shadows go on frames, never text.
 - Focus outlines are never removed. Targets are at least 44 × 44 px, except links inside a sentence.
-- `/proof` is the plain list of all data. Nothing links to it, and it goes in 0.4.0.
 
 | Command | What it does |
 | --- | --- |

@@ -8,4 +8,6 @@ export type Manifest = {
   /** Database filename, relative to the manifest. Contains the content hash. */
   file: string
   bytes: number
+  /** The day data/ last changed, from git: YYYY-MM-DD. Null when the build couldn't tell. Never the day of the build. */
+  dataChanged: string | null
 }

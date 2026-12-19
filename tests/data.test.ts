@@ -9,7 +9,7 @@ import { DataError, loadDataset } from '../scripts/lib/validate.ts'
 import { createDatabase } from '../scripts/lib/write-db.ts'
 import { verifyReport } from '../scripts/verify-report.ts'
 import {
-  filmingForSegment, findPlace, findTitle, listSegments, listWatchables, segmentsFilmedAt,
+  filmingForSegment, findPlace, findTitle, listSegments, listWatchables, recapsForWatchable, segmentsFilmedAt,
 } from '../src/data/queries.ts'
 
 const realData = join(import.meta.dirname, '..', 'data')
@@ -168,8 +168,7 @@ test('recaps attach to a title, a season or an episode', async () => {
   edit('titles/series-loki.yaml', 'scope: marvel-studios', `scope: marvel-studios\n${recap('series-loki')}`)
   edit('titles/series-loki.yaml', 'name: Season 1', `name: Season 1\n    ${recap('series-loki/s01')}`)
   edit('titles/series-loki.yaml', 'name: Glorious Purpose', `name: Glorious Purpose\n        ${recap('series-loki/s01/e01')}`)
-  const loki = listWatchables(await openDatabase()).find((w) => w.id === 'series-loki/s01/e01')
-  assert.equal(loki?.recapCount, 3)
+  assert.equal(recapsForWatchable(await openDatabase(), 'series-loki/s01/e01').length, 3)
 })
 
 test('an id from a web address finds its name, or says why not', async () => {

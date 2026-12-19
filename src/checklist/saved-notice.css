@@ -1,0 +1,13 @@
+.saved-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: var(--ink-panel) solid var(--st-danger);
+  background: var(--panel);
+}
+.saved-notice > div {
+  flex: 1 1 320px;
+}

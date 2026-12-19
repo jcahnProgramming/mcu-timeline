@@ -1,6 +1,28 @@
 {
   "releases": [
     {
+      "version": "0.4.0",
+      "date": "2026-12-19",
+      "title": "The checklist",
+      "sections": {
+        "New": [
+          "Build a list: include or exclude films, series, specials, shorts, studios and universes, and pick seasons one by one. The number of titles, episodes and hours updates as you choose.",
+          "Put your list in story order or release order. Titles released on the same day are marked, and anything not yet placed in the story goes at the end under its own heading.",
+          "The checklist: tick off films and episodes, or a whole series or season at once. It shows how much you have watched, how much time is left and where each title streams.",
+          "A runtime nobody has confirmed is counted as unknown in every total, such as “11 h 57 m + 1 runtime unknown”. It is never guessed.",
+          "Tick things off from the timeline too: each entry in the year panel has a checkbox, which ticks the whole film or episode. The top of every page shows your progress, and all your open tabs keep up.",
+          "Your list and ticks stay on your device. If they can’t be read, the site says why, keeps a copy in Settings and carries on.",
+          "Settings can save the filters the list builder starts with, reset your progress, and show how much data there is and how much of it is officially placed."
+        ],
+        "Improved": [
+          "If the database fails to load, the page says your watched ticks are safe."
+        ],
+        "Removed": [
+          "The plain list of every entry at /proof. The timeline and checklist replace it. Who placed a title in the story, and any dispute about it, is under “Place in the story” on the checklist."
+        ]
+      }
+    },
+    {
       "version": "0.3.1",
       "date": "2026-12-19",
       "title": "Easier to read",

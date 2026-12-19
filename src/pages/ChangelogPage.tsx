@@ -1,9 +1,7 @@
 import { releases, SECTION_TAGS, type Release } from '../changelog.ts'
+import { formatDay } from '../data/formatDate.ts'
 import { usePageTitle } from '../usePageTitle.ts'
 import './changelog.css'
-
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
 /** One release, drawn as a comic issue. Issues count up from the first release. */
 function Issue({ release, number, latest }: { release: Release; number: number; latest: boolean }) {
@@ -13,7 +11,7 @@ function Issue({ release, number, latest }: { release: Release; number: number; 
         <div className="issue-number ht">
           <span className="disp backed">#{number}</span>
           <span className="mono backed">v{release.version}</span>
-          <time className="backed muted" dateTime={release.date}>{formatDate(release.date)}</time>
+          <time className="backed muted" dateTime={release.date}>{formatDay(release.date)}</time>
         </div>
         <div className="issue-body">
           <div className="issue-title">

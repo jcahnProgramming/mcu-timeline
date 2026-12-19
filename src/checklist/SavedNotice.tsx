@@ -1,0 +1,39 @@
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { savedFilters, savedProgress, useSaved } from './store.ts'
+import './saved-notice.css'
+
+/** Says on every page when something saved couldn't be read, or when this browser won't save anything. */
+export function SavedNotice() {
+  const filters = useSaved(savedFilters)
+  const progress = useSaved(savedProgress)
+  const [hidden, setHidden] = useState('')
+
+  const unreadable = [
+    progress.problem && `Your watched ticks couldn’t be read, because ${progress.problem}.`,
+    filters.problem && `Your saved filters couldn’t be read, because ${filters.problem}.`,
+  ].filter((message) => message !== null)
+  const unsaved = !filters.stored || !progress.stored
+  const now = [...unreadable, unsaved].join()
+  if ((unreadable.length === 0 && !unsaved) || hidden === now) return null
+
+  return (
+    <div className="saved-notice" role="alert">
+      <div>
+        {unreadable.map((message) => <p key={message}><b>{message}</b></p>)}
+        {unreadable.length > 0 && (
+          <p>
+            Nothing was deleted: what was there is kept as it was, in <Link to="/settings">Settings</Link>.
+          </p>
+        )}
+        {unsaved && (
+          <p>
+            This browser isn’t saving your list or ticks, because its storage is full or turned off. They will be
+            forgotten when you close this page.
+          </p>
+        )}
+      </div>
+      <button type="button" className="bt" onClick={() => setHidden(now)}>Hide</button>
+    </div>
+  )
+}

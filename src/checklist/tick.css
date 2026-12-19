@@ -1,0 +1,16 @@
+/* The box is 26px; the label around it is the 44px target. */
+.watched-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.watched-box input {
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  accent-color: var(--st-watched);
+  cursor: pointer;
+}

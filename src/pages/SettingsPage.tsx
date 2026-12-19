@@ -1,6 +1,21 @@
-import { ComingSoon } from '../components/States.tsx'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
+import { currentVersion } from '../changelog.ts'
+import { choiceOf, filterGroups, readFilters, sameFilters, type Filters } from '../checklist/filters.ts'
+import { NO_PROGRESS, readWatched } from '../checklist/progress.ts'
+import { savedFilters, savedProgress, useSaved, useSelection } from '../checklist/store.ts'
+import { DataVersion } from '../components/Layout.tsx'
+import { Modal } from '../components/Modal.tsx'
+import { ComingSoon, DatabaseResult } from '../components/States.tsx'
+import { useToast } from '../components/Toast.tsx'
+import { formatBytes } from '../data/formatBytes.ts'
+import { formatDay } from '../data/formatDate.ts'
+import { loadCatalog, summarizeData, type Catalog } from '../data/queries.ts'
+import { useDatabase, useManifest } from '../data/useDatabase.ts'
+import type { SetAside } from '../saved.ts'
 import { useTheme } from '../theme/ThemeProvider.tsx'
 import { THEMES, themeClass } from '../theme/theme.ts'
+import { countLabel } from '../timeline/years.ts'
 import { usePageTitle } from '../usePageTitle.ts'
 import './settings.css'
 
@@ -74,6 +89,201 @@ function ThemePicker() {
   )
 }
 
+/** A selection in words: "Films, Marvel Studios, not Shorts · story order". */
+function describe(saved: Filters, catalog: Catalog): string {
+  const { filters } = readFilters(saved, catalog)
+  const names = filterGroups(catalog).flatMap(({ id: group, options }) =>
+    options.flatMap(({ id, name }) => {
+      const choice = choiceOf(filters, group, id)
+      return choice === 'any' ? [] : choice === 'in' ? name : `not ${name}`
+    }),
+  )
+  const skipped = filters.skippedSeasons.length
+  if (skipped > 0) names.push(`${countLabel(skipped, 'season')} left out`)
+  return `${names.join(', ') || 'Everything'} · ${filters.order} order`
+}
+
+function DefaultFilters() {
+  const toast = useToast()
+  const state = useDatabase(loadCatalog)
+  const saved = useSaved(savedFilters).value.default
+  const { selection } = useSelection()
+  const same = saved !== null && sameFilters(saved, selection)
+  const words = (filters: Filters) => (state.status === 'ready' ? describe(filters, state.data) : '…')
+  const save = (next: Filters | null) => {
+    savedFilters.update((all) => ({ ...all, default: next }))
+    toast(next ? 'Saved as your default' : 'Default cleared')
+  }
+  return (
+    <section className="panel settings-card" aria-labelledby="filters-heading">
+      <h2 id="filters-heading" className="disp">Default filters</h2>
+      <p className="muted">What “Build a list” starts with. The checklist you have now doesn’t change.</p>
+      <dl>
+        <dt className="cap">Default</dt>
+        <dd>{saved ? words(saved) : 'Not set'}</dd>
+        <dt className="cap">In the builder now</dt>
+        <dd>{words(selection)}</dd>
+      </dl>
+      {/* aria-disabled, not disabled: these turn off when pressed, and a disabled button drops the keyboard's place. */}
+      <button type="button" className="bt" aria-disabled={same} onClick={() => same || save(selection)}>
+        {same ? 'The builder has your default' : 'Save what’s in the builder as default'}
+      </button>
+      <button type="button" className="bt" aria-disabled={saved === null} onClick={() => saved && save(null)}>Clear default</button>
+      <Link to="/build" className="settings-link">Change the selection in the builder</Link>
+    </section>
+  )
+}
+
+const CONFIRM_WORD = 'RESET'
+
+function ResetProgress({ ticks, onClose }: { ticks: number; onClose: () => void }) {
+  const toast = useToast()
+  const [typed, setTyped] = useState('')
+  const ready = typed.trim() === CONFIRM_WORD
+  const input = useRef<HTMLInputElement>(null)
+  // The dialog opens first and focuses its close button; this runs after it.
+  useLayoutEffect(() => {
+    input.current!.focus()
+  }, [])
+  return (
+    <Modal title="Reset all progress?" onClose={onClose}>
+      <form
+        className="reset-form"
+        onSubmit={(event) => {
+          event.preventDefault()
+          if (!ready) return
+          savedProgress.update(() => NO_PROGRESS)
+          toast(savedProgress.get().stored ? 'Progress reset' : 'Progress reset on this page only', savedProgress.get().stored ? 'ok' : 'error')
+          onClose()
+        }}
+      >
+        <p>Clears {countLabel(ticks, 'watched tick')} on this device. It can’t be undone. Your list and filters stay.</p>
+        <label>
+          <span>Type <b className="mono">{CONFIRM_WORD}</b> to confirm</span>
+          <input
+            ref={input} className="mono" value={typed} autoComplete="off" autoCapitalize="characters" spellCheck={false}
+            onChange={(event) => setTyped(event.target.value)}
+          />
+        </label>
+        <div className="reset-actions">
+          <button type="button" className="bt" onClick={onClose}>Cancel</button>
+          <button type="submit" className="bt bt-danger" disabled={!ready}>Reset</button>
+        </div>
+      </form>
+    </Modal>
+  )
+}
+
+/** A copy of something that couldn't be read, to take away or let go. */
+function SetAsideCopy({ copy, what, onDelete }: { copy: SetAside; what: string; onDelete: () => void }) {
+  const toast = useToast()
+  const copyText = async () => {
+    try {
+      await navigator.clipboard.writeText(copy.raw)
+      toast('Copied')
+    } catch {
+      toast('Couldn’t copy', 'error')
+    }
+  }
+  return (
+    <li>
+      <p>
+        <b>{what}</b> that couldn’t be read, because {copy.reason}.
+      </p>
+      <div className="settings-actions">
+        <button type="button" className="bt" onClick={copyText}>Copy it</button>
+        <button type="button" className="bt bt-danger" onClick={onDelete}>Delete it</button>
+      </div>
+    </li>
+  )
+}
+
+function ProgressTools() {
+  const state = useDatabase(loadCatalog)
+  const progress = useSaved(savedProgress)
+  const filters = useSaved(savedFilters)
+  const [resetting, setResetting] = useState(false)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const letGo = (document: { deleteSetAside: (copy: SetAside) => void }, copy: SetAside) => {
+    // The button goes with the copy, so focus moves somewhere that stays.
+    heading.current!.focus()
+    document.deleteSetAside(copy)
+  }
+  const ticks = progress.value.watched.length
+  const unknown = state.status === 'ready' ? readWatched(progress.value, state.data).unknown.length : 0
+  return (
+    <section className="panel settings-card" aria-labelledby="progress-heading">
+      <h2 ref={heading} id="progress-heading" className="disp" tabIndex={-1}>Progress</h2>
+      <p>
+        <b className="mono">{ticks === 0 ? 'Nothing' : ticks} watched</b>
+        {unknown > 0 && `, ${unknown} of them for something this data doesn’t have. ${unknown === 1 ? 'It is' : 'They are'} kept.`}
+      </p>
+      <button type="button" className="bt bt-danger" aria-disabled={ticks === 0} onClick={() => ticks > 0 && setResetting(true)}>
+        Reset progress…
+      </button>
+      {progress.setAside.length + filters.setAside.length > 0 && (
+        <>
+          <h3>Set aside</h3>
+          <ul className="set-aside">
+            {progress.setAside.map((copy) => (
+              <SetAsideCopy key={copy.key} copy={copy} what="Watched ticks" onDelete={() => letGo(savedProgress, copy)} />
+            ))}
+            {filters.setAside.map((copy) => (
+              <SetAsideCopy key={copy.key} copy={copy} what="Filters" onDelete={() => letGo(savedFilters, copy)} />
+            ))}
+          </ul>
+        </>
+      )}
+      {resetting && <ResetProgress ticks={ticks} onClose={() => setResetting(false)} />}
+    </section>
+  )
+}
+
+/** Whole numbers that add up to 100, and never 100% or 0% while there is any of the other. */
+function shares(official: number, total: number): [official: number, fanPlaced: number] {
+  const exact = (official / total) * 100
+  const rounded = exact > 0 && exact < 100 ? Math.min(99, Math.max(1, Math.round(exact))) : exact
+  return [rounded, 100 - rounded]
+}
+
+function DataFacts() {
+  const manifest = useManifest()
+  const facts = manifest.status === 'ready' ? manifest.manifest : null
+  return (
+    <section className="panel settings-card" aria-labelledby="data-heading">
+      <h2 id="data-heading" className="disp">Data</h2>
+      <DatabaseResult as="h2" state={useDatabase(summarizeData)}>
+        {({ titles, episodes, segments, universes, places, sources, official, fanPlaced }) => (
+          <dl>
+            <dt className="cap">App</dt>
+            <dd className="mono">v{currentVersion}</dd>
+            <dt className="cap">Data version</dt>
+            <dd className="mono"><DataVersion /></dd>
+            <dt className="cap">Last updated</dt>
+            <dd>{facts?.dataChanged ? formatDay(facts.dataChanged) : 'Not recorded in this build'}</dd>
+            <dt className="cap">Contents</dt>
+            <dd className="mono">
+              {[
+                countLabel(titles, 'title'), countLabel(episodes, 'episode'), countLabel(segments, 'segment'),
+                countLabel(universes, 'universe'), countLabel(places, 'place'), countLabel(sources, 'source'),
+              ].map((count) => count.replace(' ', '\u00a0')).join(' · ')}
+            </dd>
+            <dt className="cap">Placement</dt>
+            <dd className="mono">
+              {segments === 0
+                ? 'No segments to place'
+                : `${shares(official, segments)[0]}% official\u00a0(${official}) · ${shares(official, segments)[1]}%\u00a0fan\u2011placed\u00a0(${fanPlaced})`}
+            </dd>
+            <dt className="cap">Database</dt>
+            <dd>{facts && <span className="mono">{formatBytes(facts.bytes)}</span>}, read-only, in your browser</dd>
+          </dl>
+        )}
+      </DatabaseResult>
+      <Link to="/changelog" className="settings-link">What changed</Link>
+    </section>
+  )
+}
+
 export function SettingsPage() {
   usePageTitle('Settings')
   return (
@@ -83,14 +293,13 @@ export function SettingsPage() {
         <h1 className="disp page-title">Settings</h1>
       </div>
       <ThemePicker />
-      <div className="settings-stubs">
-        <ComingSoon as="h2" title="Default filters">
-          Choose which films, series and universes you see first, and in which order.
-        </ComingSoon>
-        <ComingSoon as="h2" title="Progress">
-          Share what you’ve watched, or reset it. There is nothing to share or reset yet.
-        </ComingSoon>
-        <ComingSoon as="h2" title="Data">How much is in the database, and how much of it is official.</ComingSoon>
+      <div className="settings-cards">
+        <DefaultFilters />
+        <div className="settings-column">
+          <ProgressTools />
+          <ComingSoon as="h2" title="Copy share link">A link that carries your list and what you’ve watched.</ComingSoon>
+        </div>
+        <DataFacts />
       </div>
     </div>
   )

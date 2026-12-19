@@ -81,7 +81,7 @@ export function LoadFailed({ error, as: Title = 'h1' }: { error: LoadError } & H
       </div>
       <div className="state-body">
         <Title className="disp state-title">Couldn’t load the data</Title>
-        <p>The page is working, but the database behind it didn’t open.</p>
+        <p>The page is working, but the database behind it didn’t open. Your watched ticks are safe on this device.</p>
         <div className="mono failure">
           Reason: {error.message}
           {error.request && (
@@ -101,9 +101,12 @@ export function LoadFailed({ error, as: Title = 'h1' }: { error: LoadError } & H
 }
 
 /** Shows the loading or failed state until the query has an answer, then hands it to `children`. */
-export function DatabaseResult<T>({ state, children }: { state: QueryState<T>; children: (data: T) => ReactNode }) {
+export function DatabaseResult<T>({ state, children, as }: {
+  state: QueryState<T>
+  children: (data: T) => ReactNode
+} & Heading) {
   if (state.status === 'loading') return <Loading progress={state.progress} />
-  if (state.status === 'failed') return <LoadFailed error={state.error} />
+  if (state.status === 'failed') return <LoadFailed error={state.error} as={as} />
   return children(state.data)
 }
 

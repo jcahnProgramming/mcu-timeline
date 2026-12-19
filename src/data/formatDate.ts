@@ -45,3 +45,7 @@ export function formatPrecision(date: SegmentDate): string | null {
   const single = start.year === end.year && start.month === end.month && start.day === end.day
   return single ? `to the ${unit}` : `${unit} range`
 }
+
+/** A real-world date: "2026-12-19" → "19 Dec 2026". */
+export const formatDay = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })

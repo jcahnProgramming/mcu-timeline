@@ -2,6 +2,7 @@
 import { useCallback, useId, useRef, useState, type KeyboardEvent, type Ref } from 'react'
 import { Link } from 'react-router'
 import type { Database } from 'sql.js'
+import { WatchedTick } from '../checklist/WatchedTick.tsx'
 import { Source } from '../components/Source.tsx'
 import { NothingHere } from '../components/States.tsx'
 import { formatPrecision, formatSegmentDate, formatYear } from '../data/formatDate.ts'
@@ -125,6 +126,8 @@ function Row({ segment, relation, startOpen }: { segment: Segment; relation: Rel
   return (
     <li className="yp-row">
       <div className="yp-summary">
+        {/* Ticks the whole film or episode, so every part of it, here and in other years, is ticked with it. */}
+        <WatchedTick id={segment.watchableId} name={segment.episode ? parentName(segment) : segment.titleName} />
         <div className="yp-what">
           <Link to={`/title/${segment.watchableId}`} className="yp-link">
             <b>{segment.name}</b>

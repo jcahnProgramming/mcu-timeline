@@ -73,6 +73,39 @@
   display: none;
 }
 
+.watched-meter,
+.watched-meter:hover {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--fs-mono);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.watched-meter .mono {
+  font-weight: 600;
+}
+.watched-track {
+  width: 80px;
+  height: 10px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+}
+.watched-track span {
+  display: block;
+  height: 100%;
+  background: var(--st-watched);
+}
+.watched-word {
+  color: var(--ink2);
+}
+
 .site-main {
   flex: 1;
   width: 100%;
@@ -124,6 +157,10 @@
   }
   .nav-short-name {
     display: inline;
+  }
+  .watched-track,
+  .watched-word {
+    display: none;
   }
   .site-main {
     padding: 16px 16px 0;
