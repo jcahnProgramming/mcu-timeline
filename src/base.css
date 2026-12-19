@@ -41,6 +41,14 @@ input {
   background: var(--panel);
   padding: 0 4px;
 }
+.verification-first-hand {
+  color: var(--st-verified);
+  font-weight: 700;
+}
+.verification-secondary {
+  color: var(--st-secondary);
+  font-weight: 700;
+}
 
 .page {
   display: flex;

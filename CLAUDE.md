@@ -1,8 +1,7 @@
 # MCU Timeline
 
 A static webapp that places the Marvel Cinematic Universe and connected Marvel universes on a year-by-year
-timeline. It has its design, themes and navigation; later versions add the timeline UI, filters, a watch-order
-checklist and share links.
+timeline. The timeline and year panel are built; later versions add filters, a watch-order checklist and share links.
 
 ## Hard boundaries
 
@@ -23,6 +22,16 @@ checklist and share links.
   additions below the marked line. A test compares the two.
 - `src/data/db.ts` holds the one shared database and its loading state. Pages read it with `useDatabase`.
 
+## Timeline
+
+`src/timeline/`: `axis.ts` places years, `lanes.ts` maps universes to lanes, `layout.ts` packs segments into rows,
+`Plot.tsx` draws, `Timeline.tsx` runs the year panel and picks the layout for the screen size.
+
+- A new universe also needs a lane: add its id to `DESIGN_LANES` in `lanes.ts`. A test fails until you do.
+- Marks never overlap. When a lane is full, labels go first, then segments are counted in a "+N". A test checks this.
+- `layout.ts` and `Plot.tsx` repeat sizes from `timeline.css`. Change both together.
+- Made-up data is for tests only. `tests/fixtures/write-synthetic-data.ts` writes a large set outside the repo to measure with.
+
 ## Design
 
 `design/` is the handoff record: `README.md` is the spec for the look. Never edit it, import from it or ship it. Where it
@@ -35,7 +44,7 @@ and this file conflict, this file wins.
   `src/components/States.tsx`. Use them; don't write new ones. `/dev/components` shows them all under `npm run dev`.
 - Text on halftone gets a solid backing (`.backed`). Off-register shadows go on frames, never text.
 - Focus outlines are never removed. Targets are at least 44 × 44 px, except links inside a sentence.
-- `/proof` is the plain list of all data. It goes when the timeline replaces it.
+- `/proof` is the plain list of all data. Nothing links to it, and it goes in 0.4.0.
 
 | Command | What it does |
 | --- | --- |
@@ -178,7 +187,7 @@ segments:
     source: { ref: source-official-timeline-book, locator: pp. 54–64, via: source-wikipedia-mcu-timeline }
 ```
 
-New universes go in `data/universes.yaml` and new sources in `data/sources.yaml` first. Then run
+New universes go in `data/universes.yaml` (and get a lane, see Timeline) and new sources in `data/sources.yaml` first. Then run
 `npm run build-db`, which lists every problem by file and field.
 
 ### A filming location

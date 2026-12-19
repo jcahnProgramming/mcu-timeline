@@ -16,7 +16,10 @@ export class LoadError extends Error {
   }
 }
 
-/** Bytes of the database file received so far. The total comes from the manifest. */
+/**
+ * Bytes of the SQLite engine and the database together, unpacked. Less than that travels, but the browser doesn't
+ * say how much. The engine's size is fixed at build time; the database's comes from the manifest.
+ */
 export type Progress = { received: number; total: number }
 
 export type DatabaseState =
@@ -57,18 +60,18 @@ async function fetchManifest(): Promise<Manifest> {
   return manifest
 }
 
-async function downloadBytes(url: string, what: string, report?: (received: number) => void): Promise<ArrayBuffer> {
+async function downloadBytes(url: string, what: string, report: (received: number) => void): Promise<ArrayBuffer> {
   const response = await download(url, what)
   const chunks: Uint8Array<ArrayBuffer>[] = []
   let received = 0
-  report?.(received)
+  report(received)
   try {
     for (const reader = response.body!.getReader(); ; ) {
       const { done, value } = await reader.read()
       if (done) break
       chunks.push(value)
       received += value.length
-      report?.(received)
+      report(received)
     }
   } catch (cause) {
     throw new LoadError(`The connection dropped while the ${what} was downloading.`, `GET ${url}`, cause)
@@ -76,17 +79,17 @@ async function downloadBytes(url: string, what: string, report?: (received: numb
   return new Blob(chunks).arrayBuffer()
 }
 
-async function fetchDatabase({ file, bytes: total }: Manifest, report: (progress: Progress) => void): Promise<Uint8Array> {
+async function fetchDatabase({ file }: Manifest, report: (received: number) => void): Promise<Uint8Array> {
   const url = DATA_URL + file
-  const bytes = new Uint8Array(await downloadBytes(url, 'database file', (received) => report({ received, total })))
+  const bytes = new Uint8Array(await downloadBytes(url, 'database file', report))
   const header = new TextDecoder().decode(bytes.subarray(0, SQLITE_HEADER.length))
   if (header !== SQLITE_HEADER) throw new LoadError('The downloaded file is not a SQLite database.', `GET ${url}`)
   return bytes
 }
 
-async function startEngine(): Promise<SqlJsStatic> {
+async function startEngine(report: (received: number) => void): Promise<SqlJsStatic> {
   // Downloaded here, not by sql.js: it remembers a failed start for good, so a retry could never work.
-  const wasmBinary = await downloadBytes(wasmUrl, 'SQLite engine')
+  const wasmBinary = await downloadBytes(wasmUrl, 'SQLite engine', report)
   try {
     return await initSqlJs({ wasmBinary })
   } catch (cause) {
@@ -95,9 +98,19 @@ async function startEngine(): Promise<SqlJsStatic> {
 }
 
 async function open(report: (progress: Progress) => void): Promise<Database> {
+  // Both download at once and share one bar. There is no total to show until the manifest gives the database's size.
+  const received = { engine: 0, database: 0 }
+  let total: number | null = null
+  const count = (part: keyof typeof received) => (bytes: number) => {
+    received[part] = bytes
+    if (total !== null) report({ received: received.engine + received.database, total })
+  }
   const [SQL, bytes] = await Promise.all([
-    startEngine(),
-    loadManifest().then((loaded) => fetchDatabase(loaded, report)),
+    startEngine(count('engine')),
+    loadManifest().then((loaded) => {
+      total = __ENGINE_BYTES__ + loaded.bytes
+      return fetchDatabase(loaded, count('database'))
+    }),
   ])
   return new SQL.Database(bytes)
 }
@@ -156,6 +169,7 @@ export function startDatabase() {
   }).then(
     (db) => {
       opening = null
+      performance.mark('mcu:database-ready')
       setDatabase({ status: 'ready', db })
     },
     (error: unknown) => {

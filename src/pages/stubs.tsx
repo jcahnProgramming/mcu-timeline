@@ -7,20 +7,6 @@ import { findPlace, findTitle } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
 import { usePageTitle } from '../usePageTitle.ts'
 
-export function TimelinePage() {
-  usePageTitle(null)
-  return (
-    <ComingSoon
-      title="The timeline"
-      when="0.3.0"
-      actions={<Link to="/proof" className="bt bt-primary">See the entries so far</Link>}
-    >
-      Every film and episode laid out year by year, with a lane for each universe. Until then, the entries so far are
-      on a plain list.
-    </ComingSoon>
-  )
-}
-
 export function BuilderPage() {
   usePageTitle('Build a list')
   return (

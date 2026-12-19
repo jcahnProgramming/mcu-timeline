@@ -1,10 +1,11 @@
-// Plain proof that source files → database → browser works. Reached from the home page until the timeline replaces it.
+// Plain proof that source files → database → browser works. Nothing links here; it goes in 0.4.0.
 import type { Database } from 'sql.js'
+import { Source } from '../components/Source.tsx'
 import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
 import { formatSegmentDate, formatYear } from '../data/formatDate.ts'
 import {
   filmingForSegment, listSegments, listWatchables,
-  type Citation, type Crossover, type Filming, type Segment, type Watchable,
+  type Crossover, type Filming, type Segment, type Watchable,
 } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
 import { usePageTitle } from '../usePageTitle.ts'
@@ -21,23 +22,6 @@ function displayName({ name, episode }: Watchable): string {
 
 function groupHeading({ date }: Segment): string {
   return date.kind === 'dated' ? formatYear(date.start.year) : formatSegmentDate(date)
-}
-
-function verificationLabel({ verification, verifiedBy, verifiedOn }: Citation): string {
-  if (verification === 'secondary') return 'Not checked first-hand'
-  return ['Checked first-hand', verifiedBy && `by ${verifiedBy}`, verifiedOn && `on ${verifiedOn}`].filter(Boolean).join(' ')
-}
-
-function Source({ cite }: { cite: Citation }) {
-  return (
-    <>
-      {cite.sourceUrl ? <a href={cite.sourceUrl}>{cite.source}</a> : cite.source}
-      {cite.locator && `, ${cite.locator}`}
-      {cite.via && <> (read via {cite.viaUrl ? <a href={cite.viaUrl}>{cite.via}</a> : cite.via})</>}
-      {' · '}
-      {verificationLabel(cite)}
-    </>
-  )
 }
 
 function Crossovers({ crossovers }: { crossovers: Crossover[] }) {
@@ -129,7 +113,7 @@ function Entries({ watchables, segments }: ReturnType<typeof loadPage>) {
   return (
     <div className="page proof">
       <div>
-        <span className="caption">Until the timeline is built</span>
+        <span className="caption">The plain list</span>
         <h1 className="disp page-title">Every entry so far</h1>
       </div>
       <section>

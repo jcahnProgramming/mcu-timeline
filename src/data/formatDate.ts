@@ -29,3 +29,13 @@ export function formatSegmentDate(date: SegmentDate): string {
   if (date.approximate) return start === end ? `Around ${start}` : `Sometime in ${range}`
   return date.asStated ?? range
 }
+
+/** How exact a date is: "to the year", "month range", "approximate". Null when there is no date to be exact about. */
+export function formatPrecision(date: SegmentDate): string | null {
+  if (date.kind !== 'dated') return null
+  if (date.approximate) return 'approximate'
+  const { start, end } = date
+  const unit = start.day !== null ? 'day' : start.month !== null ? 'month' : 'year'
+  const single = start.year === end.year && start.month === end.month && start.day === end.day
+  return single ? `to the ${unit}` : `${unit} range`
+}

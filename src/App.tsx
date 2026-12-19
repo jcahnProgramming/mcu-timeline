@@ -5,7 +5,8 @@ import { ToastProvider } from './components/Toast.tsx'
 import { ChangelogPage } from './pages/ChangelogPage.tsx'
 import { ProofPage } from './pages/ProofPage.tsx'
 import { SettingsPage } from './pages/SettingsPage.tsx'
-import { BuilderPage, ChecklistPage, NotFoundPage, PlacePage, TimelinePage, TitlePage } from './pages/stubs.tsx'
+import { TimelinePage } from './pages/TimelinePage.tsx'
+import { BuilderPage, ChecklistPage, NotFoundPage, PlacePage, TitlePage } from './pages/stubs.tsx'
 
 // Every state, toast and modal on one page, to look at while working. `npm run dev` only; builds leave it out.
 const ComponentsPage = import.meta.env.DEV ? lazy(() => import('./pages/ComponentsPage.tsx')) : null

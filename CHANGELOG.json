@@ -1,6 +1,31 @@
 {
   "releases": [
     {
+      "version": "0.3.0",
+      "date": "2026-12-19",
+      "title": "The timeline",
+      "sections": {
+        "New": [
+          "The home page is the timeline: every part of every title on a lane for its universe, from 5000 BCE to this year. A mark's shape says whether it is a single year, a range or an approximate date, and a pale, dashed mark is fan-placed.",
+          "Hover a year to see everything set in it, or click it to keep the panel open. Each entry opens up to show its source, whether that was checked first-hand, where it was filmed and any recap.",
+          "Three ways to fit 7,000 years on a screen: era breaks, a log scale, or a lens you drag to the years you want. Your choice is remembered. Zoom with the buttons, + and −, or a pinch.",
+          "Entries outside time (the TVA and the Void) and entries whose date nobody knows have their own No year column. They are never given a made-up year.",
+          "A dotted line joins two lanes where a story crosses universes.",
+          "On a phone the timeline is a list of years, with the lanes one tap away. On a tablet you swipe the lanes and jump between eras. On both, a year opens in a sheet at the bottom.",
+          "It all works from the keyboard: arrow keys move by year, Shift and an arrow jump to the next year where something starts, Enter opens the year and Esc closes it."
+        ],
+        "Improved": [
+          "A year with nothing in it says how many titles that is based on and offers the nearest year that has something."
+        ],
+        "Fixed": [
+          "The loading bar now counts the database engine as well as the database. On a slow connection it used to sit full while most of the download was still to come."
+        ],
+        "Removed": [
+          "The link from the home page to the plain list of entries. The list is still at /proof until 0.4.0."
+        ]
+      }
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-19",
       "title": "Ink and paper",

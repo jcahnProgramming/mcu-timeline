@@ -1,0 +1,19 @@
+import { laneColour } from './LaneCode.tsx'
+
+/** What each shape on the timeline means. */
+export function Key({ present }: { present: number }) {
+  return (
+    <div className="key" style={laneColour('--lane-616')}>
+      <span className="cap">Key</span>
+      <ul>
+        <li><span className="key-range" />Year range</li>
+        <li><span className="key-single" />Single year</li>
+        <li><span className="key-fan" /><span className="key-single key-single-fan" />Fan-placed (dashed, pale)</li>
+        <li><span className="key-approximate">≈</span>Approximate: somewhere in this window</li>
+        <li><span className="key-crossover" />Crossover, from the dot to the ring</li>
+        <li><span className="key-break mono">//</span>The scale changes</li>
+        <li><span className="key-beyond mono">{present + 1} →</span>Set after {present}</li>
+      </ul>
+    </div>
+  )
+}

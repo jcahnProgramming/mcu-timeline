@@ -15,8 +15,9 @@ const DATA_ON_GITHUB = 'https://github.com/jcahnProgramming/mcu-timeline/tree/ma
 type Heading = { as?: 'h1' | 'h2' }
 
 export function Loading({ progress }: { progress: Progress | null }) {
-  const percent = progress && Math.min(100, Math.round((progress.received / progress.total) * 100))
-  const label = percent === 100 ? 'Opening the database…' : 'Loading the database…'
+  // Rounded down, so it can't say 100% or "Opening" while anything is still downloading.
+  const percent = progress && Math.min(100, Math.floor((progress.received / progress.total) * 100))
+  const label = percent === 100 ? 'Opening the database…' : 'Loading the database and its engine…'
   return (
     <section className="state" aria-label="Loading the database">
       <div className="state-strip ht">
@@ -27,7 +28,7 @@ export function Loading({ progress }: { progress: Progress | null }) {
           <b role="status">{label}</b>
           {progress && (
             <span className="mono">
-              {formatBytes(progress.received)} / {formatBytes(progress.total)}
+              {formatBytes(progress.received)} / {formatBytes(progress.total)} unpacked
             </span>
           )}
         </div>
@@ -35,7 +36,7 @@ export function Loading({ progress }: { progress: Progress | null }) {
         <div
           className="loading-track"
           role="progressbar"
-          aria-label="Database download"
+          aria-label="Download of the database and its engine"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent ?? undefined}

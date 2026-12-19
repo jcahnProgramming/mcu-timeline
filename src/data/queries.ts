@@ -21,7 +21,9 @@ export type Citation = {
   verifiedOn: string | null
 }
 
-export type Crossover = { universeName: string; note: string }
+export type Crossover = { universeId: string; universeName: string; note: string }
+
+export type Universe = { id: string; name: string; kind: 'universe' | 'branch' | 'outside-time' }
 
 export type Watchable = {
   id: string
@@ -44,6 +46,12 @@ export type Segment = {
   id: string
   name: string
   watchableId: string
+  /** The film or series it belongs to. */
+  titleId: string
+  titleName: string
+  titleKind: TitleKind
+  /** Null for anything that isn't an episode. */
+  episode: { season: number; number: number; name: string } | null
   universeId: string
   universeName: string
   universeDesignation: string | null
@@ -76,6 +84,9 @@ export type Filming =
   | { status: 'not-researched' }
   | { status: 'unknown'; note: string }
   | { status: 'known'; locations: FilmingLocation[] }
+
+/** official = posted by a Marvel channel. curated = anyone else's, picked by the owner. */
+export type Recap = { id: string; url: string; kind: 'official' | 'curated'; label: string }
 
 export type SegmentAtPlace = { segmentId: string; segmentName: string; watchableId: string; depicts: string | null }
 
@@ -113,14 +124,14 @@ const citation = (row: Row): Citation => ({
 function crossoversBy(db: Database, owner: 'watchable_id' | 'segment_id'): Map<string, Crossover[]> {
   const rows = all(
     db,
-    `SELECT c.${owner} AS owner, u.name, c.note
+    `SELECT c.${owner} AS owner, u.id, u.name, c.note
        FROM crossovers c JOIN universes u ON u.id = c.universe_id
       WHERE c.${owner} IS NOT NULL
       ORDER BY u.lane_order`,
   )
   const groups = new Map<string, Crossover[]>()
   for (const row of rows) {
-    const crossover = { universeName: text(row, 'name'), note: text(row, 'note') }
+    const crossover = { universeId: text(row, 'id'), universeName: text(row, 'name'), note: text(row, 'note') }
     const group = groups.get(text(row, 'owner'))
     if (group) group.push(crossover)
     else groups.set(text(row, 'owner'), [crossover])
@@ -193,6 +204,15 @@ function segmentDate(row: Row): SegmentDate {
   }
 }
 
+/** Every universe in lane order, including any with no segments yet. */
+export function listUniverses(db: Database): Universe[] {
+  return all(db, 'SELECT id, name, kind FROM universes ORDER BY lane_order').map((row) => ({
+    id: text(row, 'id'),
+    name: text(row, 'name'),
+    kind: text(row, 'kind') as Universe['kind'],
+  }))
+}
+
 /** Every segment: dated ones by start date, then outside time, then undated; by lane within each. */
 export function listSegments(db: Database): Segment[] {
   const crossovers = crossoversBy(db, 'segment_id')
@@ -201,29 +221,60 @@ export function listSegments(db: Database): Segment[] {
     `SELECT g.id, g.name, g.watchable_id, g.universe_id, u.name AS universe_name, u.designation,
             g.time_kind, g.start_year, g.start_month, g.start_day, g.end_year, g.end_month, g.end_day,
             g.date_precision, g.as_stated, g.placement, g.note,
+            t.id AS title_id, t.name AS title_name, t.kind AS title_kind,
+            s.number AS season_number, w.episode_number, w.name AS watchable_name,
             src.name AS source, src.url AS source_url, g.source_locator,
             via.name AS via, via.url AS via_url, g.verification, g.verified_by, g.verified_on
        FROM segments g
        JOIN universes u ON u.id = g.universe_id
        JOIN watchables w ON w.id = g.watchable_id
+       JOIN titles t ON t.id = w.title_id
+       LEFT JOIN seasons s ON s.id = w.season_id
        JOIN sources src ON src.id = g.source_id
        LEFT JOIN sources via ON via.id = g.source_via_id
       ORDER BY CASE g.time_kind WHEN 'dated' THEN 0 WHEN 'outside-time' THEN 1 ELSE 2 END,
                g.start_year, u.lane_order, g.start_month, g.start_day,
                w.story_order IS NULL, w.story_order, g.position, g.id`,
   )
+  return rows.map((row) => {
+    const season = numberOrNull(row, 'season_number')
+    return {
+      id: text(row, 'id'),
+      name: text(row, 'name'),
+      watchableId: text(row, 'watchable_id'),
+      titleId: text(row, 'title_id'),
+      titleName: text(row, 'title_name'),
+      titleKind: text(row, 'title_kind') as TitleKind,
+      episode:
+        season === null ? null : { season, number: number(row, 'episode_number'), name: text(row, 'watchable_name') },
+      universeId: text(row, 'universe_id'),
+      universeName: text(row, 'universe_name'),
+      universeDesignation: textOrNull(row, 'designation'),
+      date: segmentDate(row),
+      placement: text(row, 'placement') as Placement,
+      note: textOrNull(row, 'note'),
+      crossovers: crossovers.get(text(row, 'id')) ?? [],
+      ...citation(row),
+    }
+  })
+}
+
+/** Recaps of a film or episode, then of the season and series it sits in. */
+export function recapsForWatchable(db: Database, watchableId: string): Recap[] {
+  const rows = all(
+    db,
+    `SELECT r.id, r.url, r.kind, r.label
+       FROM recaps r
+       JOIN watchables w ON r.watchable_id = w.id OR r.season_id = w.season_id OR r.title_id = w.title_id
+      WHERE w.id = ?
+      ORDER BY r.watchable_id IS NULL, r.season_id IS NULL, r.id`,
+    [watchableId],
+  )
   return rows.map((row) => ({
     id: text(row, 'id'),
-    name: text(row, 'name'),
-    watchableId: text(row, 'watchable_id'),
-    universeId: text(row, 'universe_id'),
-    universeName: text(row, 'universe_name'),
-    universeDesignation: textOrNull(row, 'designation'),
-    date: segmentDate(row),
-    placement: text(row, 'placement') as Placement,
-    note: textOrNull(row, 'note'),
-    crossovers: crossovers.get(text(row, 'id')) ?? [],
-    ...citation(row),
+    url: text(row, 'url'),
+    kind: text(row, 'kind') as Recap['kind'],
+    label: text(row, 'label'),
   }))
 }
 
