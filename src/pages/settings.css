@@ -1,0 +1,133 @@
+.theme-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.theme-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: var(--fs-sm);
+}
+.theme-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+.theme-option {
+  position: relative;
+  display: flex;
+}
+.theme-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+}
+.theme-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: var(--ink-panel) solid var(--rule);
+  box-shadow: var(--sh-panel);
+}
+:checked + .theme-card {
+  border-color: var(--focus);
+  /* The first shadow thickens the border to 4px without moving what is inside. */
+  box-shadow: 0 0 0 1px var(--focus), 6px 6px 0 var(--reg);
+}
+.theme-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: var(--ink-panel) solid var(--rule);
+  font-size: 24px;
+}
+.theme-name .backed {
+  background: var(--paper);
+}
+.theme-dot {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--rule);
+  border-radius: 50%;
+  background: var(--panel);
+}
+:checked + .theme-card .theme-dot {
+  background: radial-gradient(var(--ink) 0 5px, var(--panel) 5.5px);
+}
+.theme-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 12px 0;
+}
+.theme-lane,
+.theme-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.theme-lane .bar {
+  height: 14px;
+  border: 2px solid var(--rule);
+}
+.theme-lane .approximate {
+  border: 2px dashed var(--lane-ssu);
+  border-radius: 7px;
+}
+.theme-lane .diamond {
+  width: 10px;
+  height: 10px;
+  margin: 0 6px;
+  transform: rotate(45deg);
+  border: 2px solid var(--rule);
+  background: var(--lane-loki);
+}
+.theme-badges {
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.theme-badges .official {
+  padding: 1px 6px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.theme-badges .fan {
+  padding: 0 5px;
+  border: 2px dashed var(--st-fan);
+  color: var(--st-fan);
+}
+.theme-badges .button {
+  padding: 1px 6px;
+  border: 2px solid var(--rule);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.theme-description {
+  padding: 6px 12px 12px;
+  color: var(--ink2);
+  font-size: var(--fs-xs);
+}
+.theme-system {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.theme-system input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent);
+}
