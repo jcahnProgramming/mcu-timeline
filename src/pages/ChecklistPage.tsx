@@ -2,6 +2,7 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Link, Navigate } from 'react-router'
 import { Conflicts } from '../checklist/Conflicts.tsx'
+import { ExcludedNote } from '../checklist/ExcludedNote.tsx'
 import { conflictsIn, EVERYTHING, followAliases, matching, readFilters, type Filters } from '../checklist/filters.ts'
 import { countOf, formatLeft, formatMinutes, outline, type Row, type SeasonRow } from '../checklist/outline.ts'
 import { savedFilters, setDraft, useSaved, useWatched, type Watching } from '../checklist/store.ts'
@@ -95,8 +96,9 @@ function Why({ item }: { item: Watchable }) {
 
 const SameDay = () => <span className="row-same-day">Same day as the one above</span>
 
-function Leaf({ item, marker, watching, sameDay, children }: {
+function Leaf({ item, filters, marker, watching, sameDay, children }: {
   item: Watchable
+  filters: Filters
   marker: string
   watching: Watching
   sameDay?: boolean
@@ -120,6 +122,7 @@ function Leaf({ item, marker, watching, sameDay, children }: {
           {unbroken(`released ${formatDay(item.releaseDate)}`)}
         </p>
         {sameDay && <SameDay />}
+        <ExcludedNote items={[item]} filters={filters} />
         <Why item={item} />
       </div>
       {children}
@@ -173,7 +176,12 @@ function Branch({ id, name, shownAs, items, watching, startOpen, extra, aside, c
   )
 }
 
-function Season({ season, series, watching }: { season: SeasonRow; series: string; watching: Watching }) {
+function Season({ season, series, filters, watching }: {
+  season: SeasonRow
+  series: string
+  filters: Filters
+  watching: Watching
+}) {
   return (
     <li className="row row-season">
       <Branch
@@ -181,7 +189,7 @@ function Season({ season, series, watching }: { season: SeasonRow; series: strin
       >
         {season.items.map((item) => (
           <li key={item.id} className="row row-episode">
-            <Leaf item={item} marker={`E${item.episode!.number}`} watching={watching} />
+            <Leaf item={item} filters={filters} marker={`E${item.episode!.number}`} watching={watching} />
           </li>
         ))}
       </Branch>
@@ -189,13 +197,13 @@ function Season({ season, series, watching }: { season: SeasonRow; series: strin
   )
 }
 
-function Rows({ rows, first, watching }: { rows: Row[]; first: number; watching: Watching }) {
+function Rows({ rows, first, filters, watching }: { rows: Row[]; first: number; filters: Filters; watching: Watching }) {
   return (
     <ol className="rows panel" start={first}>
       {rows.map((row, i) =>
         row.kind === 'single' ? (
           <li key={row.item.id} className="row">
-            <Leaf item={row.item} marker={String(first + i)} watching={watching} sameDay={row.sameDay}>
+            <Leaf item={row.item} filters={filters} marker={String(first + i)} watching={watching} sameDay={row.sameDay}>
               <Streaming services={row.item.streaming} />
             </Leaf>
           </li>
@@ -216,10 +224,13 @@ function Rows({ rows, first, watching }: { rows: Row[]; first: number; watching:
                   )}
                   {row.items[0]!.titleNote && <p className="muted">{row.items[0]!.titleNote}</p>}
                   {row.sameDay && <SameDay />}
+                  <ExcludedNote items={row.items} filters={filters} />
                 </>
               }
             >
-              {row.seasons.map((season, s) => <Season key={s} season={season} series={row.name} watching={watching} />)}
+              {row.seasons.map((season, s) => (
+                <Season key={s} season={season} series={row.name} filters={filters} watching={watching} />
+              ))}
             </Branch>
           </li>
         ),
@@ -284,12 +295,12 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
           onClear={() => changeList(({ order }) => ({ ...EVERYTHING, order }))}
         />
       )}
-      {placed.length > 0 && <Rows rows={placed} first={1} watching={watching} />}
+      {placed.length > 0 && <Rows rows={placed} first={1} filters={filters} watching={watching} />}
       {unplaced.length > 0 && (
         <section className="checklist-unplaced">
           <h2 className="disp section-title">Not placed in the story yet</h2>
           <p>Nobody has worked out where these go, so they are listed by release date.</p>
-          <Rows rows={unplaced} first={placed.length + 1} watching={watching} />
+          <Rows rows={unplaced} first={placed.length + 1} filters={filters} watching={watching} />
         </section>
       )}
     </div>

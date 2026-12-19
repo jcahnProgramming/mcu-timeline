@@ -6,10 +6,10 @@ import { loadDataset } from '../scripts/lib/validate.ts'
 import { createDatabase } from '../scripts/lib/write-db.ts'
 import {
   conflictsIn, EVERYTHING, filterGroups, followAliases, hasOption, matching, nextChoice, readFilters, sameFilters,
-  withChoice, withSeasons, type Filters,
+  excludedUniverses, withChoice, withSeasons, type Filters,
 } from '../src/checklist/filters.ts'
 import { countOf, formatLeft, formatRuntime, inOrder, outline, totalsOf } from '../src/checklist/outline.ts'
-import { readWatched, setWatched } from '../src/checklist/progress.ts'
+import { readWatched, setWatched, watchedCount } from '../src/checklist/progress.ts'
 import { loadCatalog, summarizeData, type Catalog, type Watchable } from '../src/data/queries.ts'
 
 const SQL = await initSqlJs()
@@ -101,15 +101,84 @@ test('a chip goes include, exclude, any', () => {
   assert.ok(sameFilters(withChoice(included, 'types', 'film', 'any'), EVERYTHING))
 })
 
-test('includes add up within a group, groups narrow each other, and an exclusion wins', () => {
+test('includes add up within a group, and groups narrow each other', () => {
   const pick = (filters: Partial<Filters>) => ids(matching(watchables, { ...EVERYTHING, ...filters }))
   assert.equal(pick({}).length, 7)
   assert.deepEqual(pick({ types: { series: 'in' } }), [DAREDEVIL, LOKI])
   assert.equal(pick({ types: { series: 'in', film: 'in' } }).length, 7)
   assert.deepEqual(pick({ types: { series: 'in' }, scopes: { 'marvel-tv': 'in' } }), [DAREDEVIL])
   assert.deepEqual(pick({ universes: { 'universe-tva': 'in' } }), [LOKI, DEADPOOL])
-  assert.deepEqual(pick({ universes: { 'universe-tva': 'in', 'universe-earth-10005': 'out' } }), [LOKI])
+  assert.deepEqual(pick({ universes: { 'universe-tva': 'in', 'universe-earth-10005': 'out' } }), [LOKI, DEADPOOL])
   assert.deepEqual(pick({ types: { series: 'in' }, skippedSeasons: ['series-loki/s01'] }), [DAREDEVIL])
+})
+
+const SACRED = 'universe-earth-616'
+const FOX = 'universe-earth-10005'
+const TVA = 'universe-tva'
+const VOID = 'universe-the-void'
+const without = (...universes: string[]): Filters => ({
+  ...EVERYTHING, universes: Object.fromEntries(universes.map((id) => [id, 'out'])),
+})
+const setIn = (id: string, universes: string[], crossing: string[] = []): Watchable => ({
+  ...film(id, '2020-01-01', null),
+  universes: universes.map((universe) => ({ id: universe, name: universe })),
+  crossovers: crossing.map((universeId) => ({ universeId, universeName: universeId, note: 'Someone visits.' })),
+})
+
+/** What the builder totals, the checklist rows and the masthead each make of a list. They have to agree. */
+function listed(filters: Filters, from: Catalog): string[] {
+  const items = matching(from.watchables, filters)
+  const { placed, unplaced } = outline(items, filters.order)
+  const rows = [...placed, ...unplaced].flatMap((row) => (row.kind === 'single' ? [row.item] : row.items))
+  const { titles } = totalsOf(items)
+  const masthead = watchedCount({ watched: ids(from.watchables) }, filters, from)
+  assert.deepEqual([rows.length, titles, masthead.total, masthead.watched], Array(4).fill(items.length))
+  return ids(rows).sort()
+}
+
+test('an excluded universe leaves an entry out only when every part is set in excluded ones', () => {
+  const made: Catalog = {
+    ...catalog,
+    watchables: [
+      setIn('all-fox', [FOX]),
+      setIn('part-fox', [SACRED, FOX]),
+      setIn('fox-crossing-sacred', [FOX], [SACRED]),
+      setIn('sacred-crossing-fox', [SACRED], [FOX]),
+      setIn('no-segments', []),
+    ],
+  }
+  // A crossover into a universe that is kept doesn't keep an entry in, and one into an excluded universe changes nothing.
+  assert.deepEqual(listed(without(FOX), made), ['no-segments', 'part-fox', 'sacred-crossing-fox'])
+  assert.deepEqual(listed(without(SACRED), made), ['all-fox', 'fox-crossing-sacred', 'no-segments', 'part-fox'])
+  assert.deepEqual(listed(without(SACRED, FOX), made), ['no-segments'])
+  assert.deepEqual(listed({ ...EVERYTHING, universes: { [TVA]: 'in' } }, made), ['no-segments'])
+
+  const noted = matching(made.watchables, without(FOX)).map((item) => [item.id, excludedUniverses(item, without(FOX)).map(({ id }) => id)])
+  assert.deepEqual(noted, [['part-fox', [FOX]], ['sacred-crossing-fox', []], ['no-segments', []]])
+})
+
+test('what each universe leaves out on the real data', () => {
+  const result = (...universes: string[]) => {
+    const filters = without(...universes)
+    const kept = listed(filters, catalog)
+    return {
+      removed: ids(watchables).filter((id) => !kept.includes(id)).length,
+      noted: kept.filter((id) => excludedUniverses(find(id), filters).length > 0),
+    }
+  }
+  assert.deepEqual(result(SACRED), { removed: 5, noted: [DEADPOOL, LOKI] })
+  assert.deepEqual(result('universe-loki-2012-branch'), { removed: 0, noted: [LOKI] })
+  assert.deepEqual(result(FOX), { removed: 0, noted: [DEADPOOL] })
+  assert.deepEqual(result(TVA), { removed: 0, noted: [DEADPOOL, LOKI] })
+  assert.deepEqual(result(VOID), { removed: 0, noted: [DEADPOOL] })
+})
+
+test('no matches from universes alone: only the ones whose removal would help are named', () => {
+  const kept = { ...catalog, watchables: [setIn('a', [SACRED]), setIn('b', [SACRED, FOX])] }
+  assert.deepEqual(conflictsIn(kept.watchables, without(SACRED, FOX, VOID)), [
+    { group: 'universes', choice: 'out', options: [SACRED] },
+    { group: 'universes', choice: 'out', options: [FOX] },
+  ])
 })
 
 test('every type, scope and universe in the data has a chip', () => {

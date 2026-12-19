@@ -1,6 +1,7 @@
 // What has been watched. One list of watchable ids, for films and episodes alike; nothing else records it.
 import type { Catalog } from '../data/queries.ts'
 import { UnreadableError } from '../saved.ts'
+import { EVERYTHING, matching, readFilters, type Filters } from './filters.ts'
 
 /** Plain data, so a share link can carry it as it is. */
 export type Progress = { watched: string[] }
@@ -34,6 +35,15 @@ export function readWatched({ watched }: Progress, { watchables, aliases }: Cata
     else unknown.push(stored)
   }
   return { ids, unknown }
+}
+
+export type Counts = { watched: number; total: number; hasList: boolean }
+
+/** The masthead's count: of the saved list, or of everything entered until there is one. */
+export function watchedCount(progress: Progress, list: Filters | null, catalog: Catalog): Counts {
+  const { ids } = readWatched(progress, catalog)
+  const items = matching(catalog.watchables, readFilters(list ?? EVERYTHING, catalog).filters)
+  return { watched: items.filter(({ id }) => ids.has(id)).length, total: items.length, hasList: list !== null }
 }
 
 /** Ticks or clears some entries, including any stored under a retired id. Everything else is left alone. */

@@ -47,6 +47,8 @@ timeline, with a list builder and a watch checklist. Later versions add share li
 - If a shape changes, raise its version and convert the old one in `saved.ts`. Anything unreadable is copied to
   `<key>:set-aside:<n>` and reported. Never delete or overwrite it without a copy.
 - Ids that aren't in the data are followed through `aliases.yaml`, or else kept, counted and ignored. Never drop them.
+- `matching` in `filters.ts` is the only thing that decides what a list holds. An excluded universe leaves an entry out only
+  when every segment is set in excluded universes. Crossovers don't count; an entry with no segments ignores universe filters.
 - Use `WatchedTick` or `useWatched` for a watched checkbox. Ticks belong to a film or episode, never to a segment.
 - A total with a missing runtime says how many are unknown. Use `formatRuntime`.
 - "Last updated" in Settings is the last commit to touch `data/`, read by `build-db.ts`. When git can't say, such as
@@ -177,7 +179,7 @@ A segment has one home universe. List others it touches under `crossovers`. Neve
 For each release, add an entry at the top, then run `npm version <version> --no-git-tag-version`. Sections are
 `New`, `Improved`, `Fixed`, `Removed` and `Data`, shown as ADDED, CHANGED, FIXED, REMOVED and DATA. `Data` is for
 entries added or corrected, and may be a release's only section. Write for the owner reading it in six months: what changed for someone
-using the app, not which files moved. The bottom bar's link is the only route to `/changelog`.
+using the app, not which files moved. The bottom bar's link is the only route to `/changelog`; a test checks it.
 
 ## How to add things
 

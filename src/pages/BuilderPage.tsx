@@ -6,6 +6,7 @@ import {
   readFilters, withChoice, withSeasons, type Filters, type Group, type GroupId, type Order,
 } from '../checklist/filters.ts'
 import { Conflicts } from '../checklist/Conflicts.tsx'
+import { ExcludedNote } from '../checklist/ExcludedNote.tsx'
 import { formatRuntime, inOrder, totalsOf, type Totals } from '../checklist/outline.ts'
 import { savedFilters, setDraft, useSelection } from '../checklist/store.ts'
 import { MixedCheckbox } from '../checklist/Tick.tsx'
@@ -362,7 +363,10 @@ function Builder({ catalog }: { catalog: Catalog }) {
                 {ordered.slice(0, FIRST_UP).map((item) => (
                   <li key={item.id}>
                     <span className="mono muted">{item.releaseDate.slice(0, 4)}</span>
-                    <b>{item.episode ? `${item.titleName} S${item.episode.season} E${item.episode.number}` : item.name}</b>
+                    <div>
+                      <b>{item.episode ? `${item.titleName} S${item.episode.season} E${item.episode.number}` : item.name}</b>
+                      <ExcludedNote items={[item]} filters={filters} />
+                    </div>
                   </li>
                 ))}
               </ol>

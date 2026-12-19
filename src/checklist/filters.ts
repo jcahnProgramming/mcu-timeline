@@ -61,7 +61,7 @@ export const filterGroups = ({ universes }: Pick<Catalog, 'universes'>): Group[]
   {
     id: 'universes',
     name: 'Universes',
-    hint: 'any part set there counts',
+    hint: 'a title is left out only when every part of it is in an excluded universe',
     options: universes.map(({ id, name }) => ({ id, name })),
   },
 ]
@@ -89,51 +89,77 @@ export function withSeasons(filters: Filters, seasonIds: string[], included: boo
   return { ...filters, skippedSeasons: included ? others : [...others, ...seasonIds] }
 }
 
-/** One thing an entry has to satisfy. A group's included options are one condition; each exclusion is its own. */
-type Condition = { group: GroupId | 'seasons'; choice: Choice; options: string[]; allows: (item: Watchable) => boolean }
+const chosen = (filters: Filters, group: GroupId, choice: Choice) =>
+  Object.keys(filters[group]).filter((id) => filters[group][id] === choice)
 
-function conditionsOf(filters: Filters): Condition[] {
-  const chosen = GROUP_IDS.flatMap((group) => {
-    const pick = (choice: Choice) => Object.keys(filters[group]).filter((id) => filters[group][id] === choice)
-    const included = pick('in')
-    const conditions: Condition[] = pick('out').map((id) => ({
-      group, choice: 'out', options: [id], allows: (item) => !hasOption(item, group, id),
-    }))
-    if (included.length > 0) {
-      conditions.unshift({
-        group, choice: 'in', options: included, allows: (item) => included.some((id) => hasOption(item, group, id)),
-      })
-    }
-    return conditions
-  })
-  const skipped = filters.skippedSeasons.map((id): Condition => ({
-    group: 'seasons', choice: 'out', options: [id], allows: ({ episode }) => episode?.seasonId !== id,
-  }))
-  return [...chosen, ...skipped]
+/**
+ * The excluded universes an entry has parts set in. A part is in its home universe only. A crossover records someone
+ * or something from another universe, not where the part is set, so it doesn't count here or keep an entry in.
+ */
+export const excludedUniverses = ({ universes }: Pick<Watchable, 'universes'>, filters: Filters) =>
+  universes.filter(({ id }) => filters.universes[id] === 'out')
+
+/** Left out only when every part is in an excluded universe. With no parts entered there is nothing to judge it by. */
+function universesAllow(item: Watchable, filters: Filters): boolean {
+  if (item.universes.length === 0) return true
+  const included = chosen(filters, 'universes', 'in')
+  return (
+    excludedUniverses(item, filters).length < item.universes.length &&
+    (included.length === 0 || included.some((id) => hasOption(item, 'universes', id)))
+  )
 }
 
-/** Included options within a group add up, groups narrow each other down, and an exclusion always wins. */
+function optionsAllow(item: Watchable, filters: Filters, group: 'types' | 'scopes'): boolean {
+  const included = chosen(filters, group, 'in')
+  return (
+    !chosen(filters, group, 'out').some((id) => hasOption(item, group, id)) &&
+    (included.length === 0 || included.some((id) => hasOption(item, group, id)))
+  )
+}
+
+/**
+ * What a list holds. The only place that decides it: the totals, the checklist and the masthead all ask here.
+ * Included options within a group add up, and groups narrow each other down.
+ */
 export function matching(watchables: Watchable[], filters: Filters): Watchable[] {
-  const conditions = conditionsOf(filters)
-  return watchables.filter((item) => conditions.every(({ allows }) => allows(item)))
+  return watchables.filter(
+    (item) =>
+      optionsAllow(item, filters, 'types') &&
+      optionsAllow(item, filters, 'scopes') &&
+      universesAllow(item, filters) &&
+      !(item.episode && filters.skippedSeasons.includes(item.episode.seasonId)),
+  )
 }
 
 /** The same without the season checkboxes: what the chips alone let through. */
 export const matchingChips = (watchables: Watchable[], filters: Filters) =>
   matching(watchables, { ...filters, skippedSeasons: [] })
 
+/** A filter that can be taken off. A group's included options are one; each exclusion is its own. */
 export type Conflict = { group: GroupId | 'seasons'; choice: Choice; options: string[] }
 
+const without = (filters: Filters, { group, options }: Conflict): Filters =>
+  group === 'seasons'
+    ? withSeasons(filters, options, true)
+    : options.reduce((rest, id) => withChoice(rest, group, id, 'any'), filters)
+
 /**
- * For a selection that matches nothing: the conditions that would each, on their own, have to go for something to
- * match. When no single one is enough, all of them.
+ * For a selection that matches nothing: the filters that would each, on their own, let something through if taken
+ * off. When no single one is enough, all of them.
  */
 export function conflictsIn(watchables: Watchable[], filters: Filters): Conflict[] {
-  const conditions = conditionsOf(filters)
-  const enough = conditions.filter((removed) =>
-    watchables.some((item) => conditions.every((condition) => condition === removed || condition.allows(item))),
-  )
-  return (enough.length > 0 ? enough : conditions).map(({ group, choice, options }) => ({ group, choice, options }))
+  const all = [
+    ...GROUP_IDS.flatMap((group): Conflict[] => {
+      const included = chosen(filters, group, 'in')
+      return [
+        ...(included.length > 0 ? [{ group, choice: 'in' as const, options: included }] : []),
+        ...chosen(filters, group, 'out').map((id) => ({ group, choice: 'out' as const, options: [id] })),
+      ]
+    }),
+    ...filters.skippedSeasons.map((id): Conflict => ({ group: 'seasons', choice: 'out', options: [id] })),
+  ]
+  const enough = all.filter((conflict) => matching(watchables, without(filters, conflict)).length > 0)
+  return enough.length > 0 ? enough : all
 }
 
 /** Points retired ids at the entries that replaced them. Ids that name nothing stay, in case a later release knows them. */

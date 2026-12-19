@@ -279,7 +279,6 @@ function DataFacts() {
           </dl>
         )}
       </DatabaseResult>
-      <Link to="/changelog" className="settings-link">What changed</Link>
     </section>
   )
 }

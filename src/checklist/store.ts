@@ -3,10 +3,10 @@ import { useMemo, useSyncExternalStore } from 'react'
 import { loadCatalog, type Catalog } from '../data/queries.ts'
 import { useDatabase, type QueryState } from '../data/useDatabase.ts'
 import { createSaved, type SavedDocument } from '../saved.ts'
+import { EVERYTHING, FILTERS_VERSION, NO_FILTERS, parseSavedFilters, type Filters } from './filters.ts'
 import {
-  EVERYTHING, FILTERS_VERSION, matching, NO_FILTERS, parseSavedFilters, readFilters, type Filters,
-} from './filters.ts'
-import { NO_PROGRESS, parseProgress, PROGRESS_VERSION, readWatched, setWatched, type Watched } from './progress.ts'
+  NO_PROGRESS, parseProgress, PROGRESS_VERSION, readWatched, setWatched, watchedCount, type Counts, type Watched,
+} from './progress.ts'
 
 const storage = () => localStorage
 
@@ -68,19 +68,12 @@ export function useWatched(catalog: Catalog): Watching {
   )
 }
 
-export type Counts = { watched: number; total: number; hasList: boolean }
-
-/** The masthead's count: of the saved list, or of everything entered until there is one. */
 export function useWatchedCount(): QueryState<Counts> {
   const state = useDatabase(loadCatalog)
   const { value: progress } = useSaved(savedProgress)
   const { value: filters } = useSaved(savedFilters)
-  return useMemo(() => {
-    if (state.status !== 'ready') return state
-    const catalog = state.data
-    const { ids } = readWatched(progress, catalog)
-    const items = filters.list ? matching(catalog.watchables, readFilters(filters.list, catalog).filters) : catalog.watchables
-    const watched = items.filter(({ id }) => ids.has(id)).length
-    return { status: 'ready', data: { watched, total: items.length, hasList: filters.list !== null } }
-  }, [state, progress, filters])
+  return useMemo(
+    () => (state.status === 'ready' ? { status: 'ready', data: watchedCount(progress, filters.list, state.data) } : state),
+    [state, progress, filters],
+  )
 }

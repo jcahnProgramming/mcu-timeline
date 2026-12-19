@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.4.1",
+      "date": "2026-12-19",
+      "title": "Fairer universe filters",
+      "sections": {
+        "Improved": [
+          "Excluding a universe now leaves out a film or episode only when every part of it is set in universes you excluded. Before, one scene there was enough: excluding The Void dropped all of Deadpool & Wolverine.",
+          "If you already have a list or default filters that exclude a universe, they now include more than they did. Nothing you saved or ticked has changed.",
+          "When something stays in but has scenes in a universe you excluded, your checklist says so and names the universe. The list builder’s “First up” does too."
+        ],
+        "Fixed": [
+          "Settings no longer has its own link to the changelog. The version number at the bottom of every page is the way there."
+        ]
+      }
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-19",
       "title": "The checklist",
