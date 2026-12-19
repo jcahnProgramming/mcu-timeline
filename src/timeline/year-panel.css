@@ -191,6 +191,18 @@
 .yp-date {
   padding-bottom: 4px;
 }
+.yp-relation {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 0 6px;
+  border: 2px solid var(--ink2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.yp-possible {
+  border-style: dashed;
+}
 .placement {
   flex: none;
   padding: 2px 6px;

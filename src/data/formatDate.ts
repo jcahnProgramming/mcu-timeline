@@ -16,6 +16,12 @@ export function formatYear(year: number): string {
   return year < 1000 ? `${year} CE` : String(year)
 }
 
+/** "1943–1945", "575–525 BCE", "20 BCE–4 CE". A single year is written as just that year. */
+export function formatYears(from: number, to: number): string {
+  if (from === to) return formatYear(from)
+  return `${from < 0 && to < 0 ? -from : formatYear(from)}–${formatYear(to)}`
+}
+
 function formatParts({ year, month, day }: DateParts): string {
   return [day, month && MONTHS[month - 1], formatYear(year)].filter((part) => part !== null).join(' ')
 }

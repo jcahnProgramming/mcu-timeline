@@ -4,12 +4,12 @@ import { test } from 'node:test'
 import initSqlJs from 'sql.js'
 import { loadDataset } from '../scripts/lib/validate.ts'
 import { createDatabase } from '../scripts/lib/write-db.ts'
-import { formatPrecision, type SegmentDate } from '../src/data/formatDate.ts'
+import { formatPrecision, formatYears, type SegmentDate } from '../src/data/formatDate.ts'
 import { listSegments, listUniverses, recapsForWatchable, type Segment } from '../src/data/queries.ts'
 import { eraAxis, lensAxis, logAxis, nextYear, previousYear, ticksFor, yearAt, yearWidth } from '../src/timeline/axis.ts'
 import { buildLanes, DESIGN_LANES } from '../src/timeline/lanes.ts'
-import { layOut, longestLabel, rowTop } from '../src/timeline/layout.ts'
-import { edgeYears, nearestYear, segmentsFor, spineRows, stepYear } from '../src/timeline/years.ts'
+import { labelLimits, layOut, rowTop } from '../src/timeline/layout.ts'
+import { countLabel, edgeYears, nearestYear, relationTo, segmentsFor, spineRows, stepYear, yearContents } from '../src/timeline/years.ts'
 import { syntheticSegments } from './fixtures/synthetic-segments.ts'
 
 const SQL = await initSqlJs()
@@ -103,6 +103,59 @@ test('a year holds what covers it, and entries with no year are in none', () => 
   assert.equal(nearestYear(edgeYears(segments), 2021), 2018)
 })
 
+test('a count of nothing is a word, because a slashed zero reads as a 6', () => {
+  assert.equal(countLabel(0), 'No segments')
+  assert.equal(yearContents(segments, universes, 2023).summary, 'No segments')
+  assert.doesNotMatch(yearContents(segments, universes, 2023).summary, /\d/)
+  assert.equal(countLabel(1), '1 segment')
+})
+
+test('for every year, the count in the header is the number of rows in the list', () => {
+  for (const all of [segments, syntheticSegments(segments[0]!, universes, 300)]) {
+    const edges = edgeYears(all)
+    // Every year the panel can be stepped to, one at a time, as ← and → do it.
+    const years: number[] = []
+    for (let year: number | null = -5000; year !== null; year = stepYear(year, 1, -5000, 2026, edges)) years.push(year)
+    for (const selection of [...years, 'outside-time', 'undated'] as const) {
+      const { groups, total, summary } = yearContents(all, universes, selection)
+      const rows = groups.flatMap(({ items }) => items)
+      assert.equal(total, rows.length)
+      assert.equal(Number.parseInt(summary.replace(/^No /, '0 ')), rows.length, `${selection}: ${summary}`)
+      assert.deepEqual(rows.map(({ segment }) => segment.id).sort(), segmentsFor(all, selection).map(({ id }) => id).sort())
+    }
+  }
+})
+
+test('the phone’s rows count the same segments as the panel they open', () => {
+  for (const [from, to] of [[-5000, 1], [1, 1900], [1900, 2000], [2000, 2008], [2008, 2027]] as const) {
+    for (const row of spineRows(segments, from, to)) {
+      assert.equal(row.segments.length, yearContents(segments, universes, row.from).total, `${row.from}`)
+    }
+  }
+})
+
+test('a range is in every year it covers, marked as continuing after its first', () => {
+  const wartime = segments.find(({ id }) => id === 'film-captain-america-the-first-avenger-2011/wartime')!
+  for (const year of [1943, 1944, 1945]) assert.ok(segmentsFor(segments, year).includes(wartime), `${year}`)
+  for (const year of [1942, 1946]) assert.ok(!segmentsFor(segments, year).includes(wartime), `${year}`)
+  assert.deepEqual([1943, 1944, 1945].map((year) => relationTo(wartime, year)), ['here', 'continuing', 'continuing'])
+  assert.equal(yearContents(segments, universes, 1944).summary, '1 segment · 1 continuing')
+  assert.equal(yearContents(segments, universes, 1945).summary, '2 segments · 1 continuing')
+})
+
+test('an approximate window says possible, never continuing, in every year it spans', () => {
+  for (const year of [2014, 2015]) assert.equal(yearContents(segments, universes, year).summary, '1 segment · 1 possible')
+  // Approximate, but within one year.
+  assert.equal(yearContents(segments, universes, 2011).summary, '1 segment')
+})
+
+test('a span of years reads the same way everywhere', () => {
+  assert.deepEqual(
+    [formatYears(1943, 1945), formatYears(-575, -525), formatYears(-20, 4), formatYears(2012, 2012)],
+    ['1943–1945', '575–525 BCE', '20 BCE–4 CE', '2012'],
+  )
+})
+
 test('the year spine covers an era without gaps, and one long run is one row', () => {
   const rows = spineRows(segments, -5000, 1)
   assert.deepEqual(rows.map(({ from, to, segments }) => [from, to, segments.length]), [
@@ -133,15 +186,22 @@ test('the data has no recaps yet, and asking for one finds none', () => {
 /** Roughly what the label font measures, which is all the packing needs. */
 const measure = (text: string) => text.length * 6.6
 
-function checkLayout(all: Segment[], axis: typeof axes.eras, width: number) {
+function checkLayout(all: Segment[], axis: typeof axes.eras, width: number, roomy = true) {
   const lanes = buildLanes(universes, all)
-  const layout = layOut(lanes, axis, width, 52, measure)
+  const layout = layOut(lanes, axis, width, 52, measure, labelLimits(width, roomy))
   for (const lane of layout.lanes) {
     const rows = new Map<number, [number, number][]>()
     for (const mark of lane.marks) {
-      const size = mark.shape === 'single' ? 20 : Math.max(22, (mark.right - mark.left) * width)
-      const left = Math.max(0, Math.min(width - size, mark.left * width - (mark.shape === 'single' ? 10 : 0)))
-      const label = Math.min(measure(mark.text), longestLabel(width)) + 10
+      const span = (mark.right - mark.left) * width
+      const centred = mark.shape === 'single' || mark.shape === 'short-range'
+      const size = mark.shape === 'single' ? 20 : mark.shape === 'short-range' ? Math.max(5, span) + 3 : Math.max(22, span)
+      const wanted = centred ? ((mark.left + mark.right) * width - size) / 2 : mark.left * width
+      const left = Math.max(0, Math.min(width - size, wanted))
+      const label = mark.labelWidth + 10
+      if (mark.shape === 'range') assert.ok(span >= 44, `${mark.segment.id} is a bar too narrow to read as a range`)
+      if (mark.shape === 'short-range') {
+        assert.ok(mark.label !== 'none' && mark.text.startsWith(formatYears(mark.from, mark.to)), `${mark.segment.id} has lost its years`)
+      }
       const box: [number, number] = [
         left - (mark.label === 'left' ? label : 0), left + size + (mark.label === 'right' ? label : 0),
       ]
@@ -164,6 +224,8 @@ for (const [name, axis] of Object.entries(axes)) {
     test(`no overlaps: ${name} at ${width}px, with the real data and with 3,000 synthetic segments`, () => {
       checkLayout(segments, axis, width)
       checkLayout(syntheticSegments(segments[0]!, universes, 3000), axis, width)
+      checkLayout(segments, axis, width, false)
+      checkLayout(syntheticSegments(segments[0]!, universes, 3000), axis, width, false)
     })
   }
 }
@@ -171,5 +233,14 @@ for (const [name, axis] of Object.entries(axes)) {
 test('at desktop width every real segment is drawn, none hidden behind a "+N"', () => {
   for (const axis of [axes.eras, axes.log, axes.lens]) {
     assert.ok(checkLayout(segments, axis, 1030).lanes.every(({ more }) => more.length === 0))
+  }
+})
+
+test('at desktop width every real segment has its label, and none is cut short', () => {
+  const { lanes } = checkLayout(segments, axes.eras, 1030)
+  for (const { marks } of lanes) {
+    for (const { segment, label, text, labelWidth } of marks) {
+      assert.ok(label !== 'none' && measure(text) <= labelWidth, segment.id)
+    }
   }
 })

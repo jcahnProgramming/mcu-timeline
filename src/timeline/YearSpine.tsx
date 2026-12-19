@@ -1,21 +1,14 @@
 // The phone's timeline: one row per year in an era, top to bottom.
 import type { MouseEvent } from 'react'
 import { NothingHere } from '../components/States.tsx'
-import { formatYear } from '../data/formatDate.ts'
+import { formatYear, formatYears } from '../data/formatDate.ts'
 import type { Segment } from '../data/queries.ts'
 import type { Era } from './axis.ts'
-import { countLabel, LaneCode } from './LaneCode.tsx'
+import { LaneCode } from './LaneCode.tsx'
 import type { Lane } from './lanes.ts'
-import { nearestYear, segmentsFor, spineRows, type Selection } from './years.ts'
+import { countLabel, nearestYear, segmentsFor, spineRows, type Selection } from './years.ts'
 
 type Pick = (selection: Selection, event: MouseEvent<HTMLElement>) => void
-
-const yearsLabel = (from: number, to: number) =>
-  from === to
-    ? formatYear(from)
-    : to < 0
-      ? `${-from}–${formatYear(to)}`
-      : `${formatYear(from)}–${formatYear(to)}`
 
 function SpineButton({ label, lanes, segments, selected, range, onClick }: {
   label: string
@@ -84,7 +77,7 @@ export function YearSpine({ segments, lanes, era, edges, selection, onPick }: {
     const nearest = nearestYear(edges, era.from)
     return (
       <NothingHere title="Quiet stretch">
-        <p>Nothing entered so far is set from {yearsLabel(era.from, era.to - 1 || -1)}.</p>
+        <p>Nothing entered so far is set from {formatYears(era.from, era.to - 1 || -1)}.</p>
         {nearest !== null && (
           <button type="button" className="bt" onClick={(event) => onPick(nearest, event)}>
             Nearest: {formatYear(nearest)}
@@ -98,12 +91,12 @@ export function YearSpine({ segments, lanes, era, edges, selection, onPick }: {
       {rows.map(({ from, to, segments: inside }) =>
         inside.length === 0 ? (
           <p key={from} className="spine-gap">
-            <span className="mono">{yearsLabel(from, to)}</span> · nothing entered is set here
+            <span className="mono">{formatYears(from, to)}</span> · nothing entered is set here
           </p>
         ) : (
           <SpineButton
             key={from}
-            label={yearsLabel(from, to)}
+            label={formatYears(from, to)}
             lanes={lanes}
             segments={inside}
             selected={typeof selection === 'number' && from <= selection && selection <= to}

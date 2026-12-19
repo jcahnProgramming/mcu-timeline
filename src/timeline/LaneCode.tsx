@@ -12,5 +12,3 @@ export function LaneCode({ lane: { code, token }, className = '' }: { lane: Lane
     </span>
   )
 }
-
-export const countLabel = (count: number, noun = 'segment') => `${count} ${noun}${count === 1 ? '' : 's'}`

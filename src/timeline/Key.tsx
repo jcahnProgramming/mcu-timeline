@@ -7,6 +7,7 @@ export function Key({ present }: { present: number }) {
       <span className="cap">Key</span>
       <ul>
         <li><span className="key-range" />Year range</li>
+        <li><span className="key-short-range" />Short range, with its years</li>
         <li><span className="key-single" />Single year</li>
         <li><span className="key-fan" /><span className="key-single key-single-fan" />Fan-placed (dashed, pale)</li>
         <li><span className="key-approximate">≈</span>Approximate: somewhere in this window</li>

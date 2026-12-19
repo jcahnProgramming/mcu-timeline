@@ -6,11 +6,11 @@ import {
 } from 'react'
 import { formatYear } from '../data/formatDate.ts'
 import { erasOf, nextYear, ticksFor, yearAt, yearWidth, type Axis } from './axis.ts'
-import { countLabel, LaneCode, laneColour } from './LaneCode.tsx'
+import { LaneCode, laneColour } from './LaneCode.tsx'
 import { shortName, type Lane } from './lanes.ts'
-import { layOut, longestLabel, rowTop, type LaneLayout, type Mark, type TimelineLayout } from './layout.ts'
+import { labelLimits, layOut, rowTop, type LaneLayout, type Mark, type TimelineLayout } from './layout.ts'
 import { measureLabel, useFontsReady } from './measureLabel.ts'
-import { nearestYear, type Selection } from './years.ts'
+import { countLabel, nearestYear, type Selection, type YearContents } from './years.ts'
 
 export type PlotMode = 'desktop' | 'tablet' | 'phone'
 
@@ -55,7 +55,7 @@ type Props = {
   lanes: Lane[]
   axis: Axis
   edges: number[]
-  countIn: (year: number) => number
+  contentsOf: (selection: Selection) => YearContents
   /** The keyboard's year. */
   cursor: number
   /** The year to mark, if any, and a second one the pointer is on while the panel is pinned elsewhere. */
@@ -75,17 +75,20 @@ export type YearKey = 'back' | 'forward' | 'back-to-entry' | 'forward-to-entry' 
 const percent = (fraction: number) => `${fraction * 100}%`
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function MarkShape({ mark, top, limit }: { mark: Mark; top: number; limit: number }) {
+function MarkShape({ mark, top }: { mark: Mark; top: number }) {
   const { segment, shape, label, text } = mark
   const style: CSSProperties =
     shape === 'single'
       ? { top, left: `clamp(0px, calc(${percent(mark.left)} - 10px), calc(100% - 20px))` }
-      : { top, left: `min(${percent(mark.left)}, calc(100% - 22px))`, width: `max(22px, ${percent(mark.right - mark.left)})` }
+      : shape === 'short-range'
+        // To scale and centred on its real middle, down to the width where its two ends would meet.
+        ? { top, left: `calc(${percent((mark.left + mark.right) / 2)} - max(5px, ${percent(mark.right - mark.left)}) / 2)`, width: `max(5px, ${percent(mark.right - mark.left)})` }
+        : { top, left: `min(${percent(mark.left)}, calc(100% - 22px))`, width: `max(22px, ${percent(mark.right - mark.left)})` }
   return (
     <div className={`mark mark-${shape} mark-${segment.placement}`} data-from={mark.from} data-to={mark.to} style={style}>
       <span className="shape">{label === 'inside' ? text : shape === 'approximate' && '≈'}</span>
       {(label === 'left' || label === 'right') && (
-        <span className={`mark-label mark-label-${label}`} style={{ maxWidth: limit + 6 }}>{text}</span>
+        <span className={`mark-label mark-label-${label}`} style={{ maxWidth: mark.labelWidth + 6 }}>{text}</span>
       )}
     </div>
   )
@@ -98,9 +101,10 @@ const Lanes = memo(function Lanes({ layout, width, from, to }: {
   from: number
   to: number
 }) {
-  const limit = longestLabel(width)
-  const slack = (limit + 40) / width
-  const inView = (left: number, right: number) => right + slack >= from && left - slack <= to
+  const inView = (left: number, right: number, beside = 0) => {
+    const slack = (beside + 40) / width
+    return right + slack >= from && left - slack <= to
+  }
   return (
     <div className="lanes" aria-hidden="true">
       {layout.crossovers.filter(({ x }) => inView(x, x)).map((line) => (
@@ -112,8 +116,8 @@ const Lanes = memo(function Lanes({ layout, width, from, to }: {
       ))}
       {layout.lanes.map((lane) => (
         <div key={lane.lane.id} className="lane" style={{ ...laneColour(lane.lane.token), top: lane.top, height: lane.height }}>
-          {lane.marks.filter((mark) => inView(mark.left, mark.right)).map((mark) => (
-            <MarkShape key={mark.segment.id} mark={mark} top={rowTop(lane, mark.row)} limit={limit} />
+          {lane.marks.filter((mark) => inView(mark.left, mark.right, mark.labelWidth)).map((mark) => (
+            <MarkShape key={mark.segment.id} mark={mark} top={rowTop(lane, mark.row)} />
           ))}
           {lane.more.filter(({ x }) => inView(x, x)).map(({ from, to, count, x }) => (
             <span
@@ -152,7 +156,7 @@ function YearMarker({ year, axis, label, onOpen }: {
       {onOpen && label && (
         <button
           type="button"
-          className="year-open"
+          className="year-open mono"
           style={{ '--x': middle } as CSSProperties}
           aria-haspopup="dialog"
           onClick={(event) => {
@@ -212,7 +216,7 @@ const pointOf = (event: MouseEvent<HTMLElement>): Point => {
 }
 
 export function Plot({
-  ref, mode, lanes, axis, edges, countIn, cursor, marked, alsoMarked, pinned,
+  ref, mode, lanes, axis, edges, contentsOf, cursor, marked, alsoMarked, pinned,
   onHover, onLeave, onPin, onStep, onYearFocus, onView,
 }: Props) {
   const scroller = useRef<HTMLDivElement>(null)
@@ -238,10 +242,11 @@ export function Plot({
   const zoom = chosenZoom ?? startingZoom
   const width = Math.round(base * zoom)
 
+  const limits = useMemo(() => labelLimits(width, mode === 'desktop'), [width, mode])
   const layout = useMemo(
-    () => layOut(lanes, axis, width, laneHeight, measureLabel),
+    () => layOut(lanes, axis, width, laneHeight, measureLabel, limits),
     // fontsReady is here because measureLabel answers differently once the font arrives.
-    [lanes, axis, width, laneHeight, fontsReady],
+    [lanes, axis, width, laneHeight, limits, fontsReady],
   )
   const ticks = useMemo(() => ticksFor(axis, width), [axis, width])
 
@@ -448,7 +453,7 @@ export function Plot({
     event.preventDefault()
   }
 
-  const yearLabel = (year: number) => `${formatYear(year)} · ${countLabel(countIn(year))}`
+  const yearLabel = (year: number) => `${formatYear(year)} · ${contentsOf(year).summary}`
   const heights = { height: layout.height }
   const eras = erasOf(axis.start, axis.end)
   // A year's own tag replaces the tick labels it would sit on.
@@ -544,7 +549,7 @@ export function Plot({
               aria-valuemin={axis.start}
               aria-valuemax={Math.max(axis.end - 1, edges.at(-1) ?? 0)}
               aria-valuenow={cursor}
-              aria-valuetext={`${formatYear(cursor)}, ${countLabel(countIn(cursor))}`}
+              aria-valuetext={`${formatYear(cursor)}, ${contentsOf(cursor).summary}`}
               aria-haspopup="dialog"
               aria-describedby="timeline-keys"
               style={

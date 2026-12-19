@@ -28,7 +28,12 @@ timeline. The timeline and year panel are built; later versions add filters, a w
 `Plot.tsx` draws, `Timeline.tsx` runs the year panel and picks the layout for the screen size.
 
 - A new universe also needs a lane: add its id to `DESIGN_LANES` in `lanes.ts`. A test fails until you do.
-- Marks never overlap. When a lane is full, labels go first, then segments are counted in a "+N". A test checks this.
+- **A segment is in every year it covers**, not only the year it starts. After its first year it is marked "Continuing
+  since"; an approximate window of several years is marked "Possibly this year" throughout. (`/proof` lists by start year.)
+- Every count or list for a year comes from `yearContents` in `years.ts`. Don't count segments anywhere else.
+- A count of none is a word ("No segments"), and counts use `--f-mono`. The body font's slashed 0 reads as a 6.
+- A range under 44 px wide is drawn as end caps at its real dates and always keeps its years beside it.
+- Marks never overlap. When a lane is full, labels are cut short, then go, then segments are counted in a "+N". A test checks this.
 - `layout.ts` and `Plot.tsx` repeat sizes from `timeline.css`. Change both together.
 - Made-up data is for tests only. `tests/fixtures/write-synthetic-data.ts` writes a large set outside the repo to measure with.
 

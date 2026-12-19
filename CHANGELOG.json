@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "0.3.1",
+      "date": "2026-12-19",
+      "title": "Easier to read",
+      "sections": {
+        "Improved": [
+          "Names on the timeline are shown whole when there is room. On a wide screen none of today’s are cut short; before, almost all were. Point at one that is cut short to see all of it.",
+          "A year also shows what began earlier and is still going on, marked “Continuing since”. Something that happened at an unknown point in a span of years is marked “Possibly this year”. Both are counted at the top of the panel."
+        ],
+        "Fixed": [
+          "A year with nothing in it says “No segments”. It used to say “0 segments” in a font whose slashed zero looked like a 6.",
+          "A short range, such as 1943–1945, no longer looks like a single year. It is drawn as two end caps at its real start and end, with its years written beside it.",
+          "The year panel no longer covers the axis and zoom buttons."
+        ]
+      }
+    },
+    {
       "version": "0.3.0",
       "date": "2026-12-19",
       "title": "The timeline",

@@ -5,13 +5,11 @@ import type { Database } from 'sql.js'
 import { Source } from '../components/Source.tsx'
 import { NothingHere } from '../components/States.tsx'
 import { formatPrecision, formatSegmentDate, formatYear } from '../data/formatDate.ts'
-import {
-  filmingForSegment, recapsForWatchable, type Filming, type Recap, type Segment, type Universe,
-} from '../data/queries.ts'
+import { filmingForSegment, recapsForWatchable, type Filming, type Recap, type Segment } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
-import { countLabel, LaneCode } from './LaneCode.tsx'
+import { LaneCode } from './LaneCode.tsx'
 import { laneStyle, shortName } from './lanes.ts'
-import type { Selection } from './years.ts'
+import { countLabel, type Relation, type Selection, type YearContents } from './years.ts'
 import './year-panel.css'
 
 const KIND_NAMES = { film: 'film', series: 'series', special: 'special', short: 'short', 'one-shot': 'One-Shot' }
@@ -119,7 +117,7 @@ function Details({ segment, id }: { segment: Segment; id: string }) {
   )
 }
 
-function Row({ segment, startOpen }: { segment: Segment; startOpen: boolean }) {
+function Row({ segment, relation, startOpen }: { segment: Segment; relation: Relation; startOpen: boolean }) {
   const [open, setOpen] = useState(startOpen)
   const detailsId = useId()
   const precision = formatPrecision(segment.date)
@@ -136,6 +134,11 @@ function Row({ segment, startOpen }: { segment: Segment; startOpen: boolean }) {
             <span className="mono">{approximate && '≈ '}{formatSegmentDate(segment.date)}</span>
             {precision && ` · ${precision}`}
           </p>
+          {relation !== 'here' && segment.date.kind === 'dated' && (
+            <p className={`yp-relation yp-${relation}`}>
+              {relation === 'continuing' ? `Continuing since ${formatYear(segment.date.start.year)}` : 'Possibly this year'}
+            </p>
+          )}
         </div>
         <span className={`placement placement-${segment.placement}`}>
           {segment.placement === 'official' ? 'Official' : 'Fan-placed'}
@@ -159,8 +162,7 @@ function Row({ segment, startOpen }: { segment: Segment; startOpen: boolean }) {
 type Props = {
   ref?: Ref<HTMLElement>
   selection: Selection
-  segments: Segment[]
-  universes: Universe[]
+  contents: YearContents
   pinned: boolean
   /** Inside a native modal dialog, which already has the role and the Esc key. */
   inModal?: boolean
@@ -175,14 +177,11 @@ type Props = {
 }
 
 export function YearPanel({
-  ref, selection, segments, universes, pinned, inModal = false, titleCount, nearest, previous, next, onGo, onClose,
+  ref, selection, contents: { groups, total, summary }, pinned, inModal = false, titleCount, nearest, previous, next, onGo, onClose,
 }: Props) {
   const name = selectionName(selection)
   const isYear = typeof selection === 'number'
   const body = useRef<HTMLDivElement>(null)
-  const groups = universes
-    .map((universe) => ({ universe, items: segments.filter((segment) => segment.universeId === universe.id) }))
-    .filter(({ items }) => items.length > 0)
 
   const jump = (id: string) => {
     const heading = body.current!.querySelector<HTMLElement>(`[data-group="${id}"]`)!
@@ -209,17 +208,18 @@ export function YearPanel({
       ref={ref}
       className="year-panel"
       role={pinned && !inModal ? 'dialog' : undefined}
-      aria-label={segments.length === 0 ? `${name}, nothing` : `${name}, ${countLabel(segments.length)}`}
+      aria-label={`${name}, ${summary}`}
       tabIndex={-1}
       onKeyDown={onKeyDown}
     >
       <header className="yp-head ht">
         <h2 className="disp backed">{name}</h2>
-        <p className="yp-count" role={pinned ? 'status' : undefined}>
+        <p className="yp-count mono" role={pinned ? 'status' : undefined}>
           <span className="backed">
             {pinned && <span className="sr">{name}: </span>}
-            {countLabel(segments.length)}
-            {groups.length > 0 && ` · ${countLabel(groups.length, 'universe')}`}
+            {/* Breaks between counts, never inside one. */}
+            {summary.replace(/ (?=[a-z])/g, '\u00a0')}
+            {groups.length > 1 && ` · ${countLabel(groups.length, 'universe')}`}
           </span>
         </p>
         {pinned ? (
@@ -280,8 +280,8 @@ export function YearPanel({
               <span className="mono">{items.length}</span>
             </h3>
             <ul>
-              {items.map((segment) => (
-                <Row key={segment.id} segment={segment} startOpen={segments.length === 1} />
+              {items.map(({ segment, relation }) => (
+                <Row key={segment.id} segment={segment} relation={relation} startOpen={total === 1} />
               ))}
             </ul>
           </section>

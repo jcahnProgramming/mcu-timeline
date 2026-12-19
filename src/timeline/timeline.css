@@ -382,6 +382,25 @@
   background: var(--lane);
   color: var(--on-lane);
 }
+/* Heavier ends: a range starts and stops, where a single year is a point. */
+.mark-range .shape {
+  border-width: 2px 4px;
+}
+/* Too narrow for a bar: its two ends, where they really are, joined in the middle. 3px is CAP in layout.ts. */
+.mark-short-range .shape,
+.key-short-range {
+  position: relative;
+  margin: 0 -1.5px;
+  padding: 0;
+  border: solid var(--lane);
+  border-width: 0 3px;
+  background: linear-gradient(var(--lane), var(--lane)) center / 100% 8px no-repeat;
+}
+.mark-short-range.mark-fan-placed .shape {
+  border: dashed var(--lane);
+  border-width: 0 3px;
+  background: linear-gradient(var(--lane), var(--lane)) center / 100% 2px no-repeat;
+}
 .mark-approximate .shape {
   border: 2px dashed var(--rule);
   border-radius: 11px;
@@ -406,6 +425,13 @@
   padding: 0 3px;
   background: var(--panel);
   text-overflow: ellipsis;
+}
+/* The whole name of one that was cut short, over whatever is beside it. */
+.mark:has(.mark-label):hover {
+  z-index: 1;
+}
+.mark:hover .mark-label {
+  max-width: none !important;
 }
 .mark-label-right {
   left: calc(100% + 4px);
@@ -519,7 +545,7 @@
   pointer-events: none;
 }
 .year-open {
-  --half: 104px;
+  --half: 150px;
   bottom: 6px;
   z-index: 1;
   min-height: 44px;
@@ -623,6 +649,12 @@
   font-weight: 700;
   line-height: 14px;
   text-align: center;
+}
+/* Wide enough here to show its parts. */
+.key-short-range {
+  width: 14px;
+  height: 18px;
+  margin: 0;
 }
 .key-single {
   width: 14px;

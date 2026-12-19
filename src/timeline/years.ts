@@ -1,6 +1,6 @@
 // Questions about which segments fall in which year.
 import type { DateParts } from '../data/formatDate.ts'
-import type { Segment } from '../data/queries.ts'
+import type { Segment, Universe } from '../data/queries.ts'
 import { nextYear, previousYear } from './axis.ts'
 
 /** What the year panel is open on. */
@@ -10,6 +10,7 @@ type Span = { start: DateParts; end: DateParts }
 
 export const spanOf = ({ date }: Segment): Span | null => (date.kind === 'dated' ? date : null)
 
+/** A segment is in every year it covers, not only the year it starts. This is the one place that decides it. */
 const coversYear = (segment: Segment, year: number) => {
   const span = spanOf(segment)
   return span !== null && span.start.year <= year && year <= span.end.year
@@ -19,6 +20,42 @@ export const segmentsFor = (segments: Segment[], selection: Selection) =>
   segments.filter((segment) =>
     typeof selection === 'number' ? coversYear(segment, selection) : segment.date.kind === selection,
   )
+
+/**
+ * How a segment relates to a year it is in. `continuing` began in an earlier year. `possible` happened at some point in
+ * a window of several years, so this may not be the one.
+ */
+export type Relation = 'here' | 'continuing' | 'possible'
+
+export function relationTo({ date }: Segment, selection: Selection): Relation {
+  if (date.kind !== 'dated' || typeof selection !== 'number' || date.start.year === date.end.year) return 'here'
+  if (date.approximate) return 'possible'
+  return date.start.year < selection ? 'continuing' : 'here'
+}
+
+export type YearContents = {
+  groups: { universe: Universe; items: { segment: Segment; relation: Relation }[] }[]
+  /** How many rows the groups hold. Counted from them, so it can't say anything else. */
+  total: number
+  summary: string
+}
+
+/** None is a word, never a digit: the body font's slashed zero is easily read as a 6. */
+export const countLabel = (count: number, noun = 'segment') => `${count === 0 ? 'No' : count} ${noun}${count === 1 ? '' : 's'}`
+
+/** Everything the app says about a year: the panel's header and list, and the year's tag on the timeline. */
+export function yearContents(segments: Segment[], universes: Universe[], selection: Selection): YearContents {
+  const inside = segmentsFor(segments, selection).map((segment) => ({ segment, relation: relationTo(segment, selection) }))
+  const groups = universes
+    .map((universe) => ({ universe, items: inside.filter(({ segment }) => segment.universeId === universe.id) }))
+    .filter(({ items }) => items.length > 0)
+  const listed = groups.flatMap(({ items }) => items)
+  const also = (['continuing', 'possible'] as const).flatMap((relation) => {
+    const count = listed.filter((item) => item.relation === relation).length
+    return count > 0 ? `${count} ${relation}` : []
+  })
+  return { groups, total: listed.length, summary: [countLabel(listed.length), ...also].join(' · ') }
+}
 
 /** First and last year of every dated segment, sorted, once each. */
 export function edgeYears(segments: Segment[]): number[] {

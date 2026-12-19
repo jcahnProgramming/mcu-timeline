@@ -1,6 +1,6 @@
 // Turns each lane's segments into shapes and packs them into rows, so nothing is drawn on top of anything else.
 // Positions are fractions of the plot, so a zoom can stretch it without laying it out again.
-import type { DateParts } from '../data/formatDate.ts'
+import { formatYears, type DateParts } from '../data/formatDate.ts'
 import type { Placement, Segment } from '../data/queries.ts'
 import { nextYear, type Axis } from './axis.ts'
 import type { Lane } from './lanes.ts'
@@ -13,11 +13,21 @@ export const MARK_HEIGHT = 22
 const LANE_PADDING = 20
 /** Labels stop at the first; bare shapes may go on to the second before anything is counted in a "+N". */
 const LABEL_ROWS = 8
+/** Labels may use this many in a lane where every shape gets one. A fuller lane needs the rows for its shapes. */
+const ALL_LABELLED_ROWS = 10
 const MAX_ROWS = 12
 const DIAMOND_WIDTH = 20
 const MIN_WIDTH = 22
+/**
+ * A range narrower than this would look like a single year. It is drawn to scale as two end caps instead, always with
+ * its years beside it.
+ */
+const BAR_WIDTH = 44
+/** Between the middles of the end caps of the shortest ranges, so both can be seen. */
+const CAPS_WIDTH = 5
+const CAP = 3
 /** Border and padding either side of a label inside a shape. */
-const INSIDE_PADDING = 16
+const INSIDE_PADDING = 20
 /** Gap and padding of a label beside a shape. */
 const BESIDE_PADDING = 10
 /** Clear space between neighbours in a row. */
@@ -28,13 +38,15 @@ const LINE_END = 7
 
 export type Mark = {
   segment: Segment
-  shape: 'range' | 'single' | 'approximate'
+  shape: 'range' | 'short-range' | 'single' | 'approximate'
   /** Edges of a range or approximate window. For a single year, both are its centre. */
   left: number
   right: number
   row: number
   label: 'inside' | 'right' | 'left' | 'none'
   text: string
+  /** Width of a label beside the shape, in pixels. Narrower than the text when that is cut short. */
+  labelWidth: number
   from: number
   to: number
 }
@@ -67,8 +79,16 @@ function within(axis: Axis, { year, month }: DateParts, part: number): number {
   return left + (axis.at(nextYear(year)) - left) * share
 }
 
-/** Labels get longer as zooming in makes room. The full name is always in the year panel. */
-export const longestLabel = (width: number) => (width < 1600 ? 160 : width < 4000 ? 240 : 400)
+/**
+ * How long labels may get, longest first. A lane uses the first that leaves every shape with a label, so it only starts
+ * cutting names short when it runs out of rows. Those then grow into any space left beside them. A small screen can't
+ * show a long one whole, so it has one size. The full name is always in the year panel.
+ */
+export const labelLimits = (width: number, roomy: boolean): number[] =>
+  roomy ? [440, 240, 160] : [width < 1600 ? 160 : width < 4000 ? 240 : 400]
+
+/** One way to draw a segment, and the space it takes. */
+type Option = { label: Mark['label']; text: string; left: number; right: number }
 
 type Interval = [left: number, right: number]
 
@@ -76,17 +96,27 @@ type Interval = [left: number, right: number]
 type Lines = { down: Set<Segment>; through: number[] }
 
 function layOutLane(
-  lane: Lane, axis: Axis, width: number, measure: (text: string) => number, lines: Lines,
-): Omit<LaneLayout, 'top'> {
+  lane: Lane, axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number,
+): Omit<LaneLayout, 'top'>
+/** With `labelAll`, null as soon as one shape would have to go without its label. */
+function layOutLane(
+  lane: Lane, axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number, labelAll: boolean,
+): Omit<LaneLayout, 'top'> | null
+function layOutLane(
+  lane: Lane, axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number, labelAll = false,
+): Omit<LaneLayout, 'top'> | null {
   const rows: Interval[][] = Array.from({ length: MAX_ROWS }, () => [])
   const isFree = (row: number, left: number, right: number) =>
     !rows[row]!.some(([l, r]) => l < right + SPACING && left < r + SPACING)
+  /** Crossover lines that have been promised a clear way down from a row. */
+  const drops: { x: number; row: number }[] = []
   /** The first row with room. `line` is where a crossover drops from it, which needs the rows below clear too. */
   const claimRow = (left: number, right: number, line: number | null, last: number): number | null => {
     for (let row = 0; row < last; row++) {
       if (!isFree(row, left, right)) continue
       if (line !== null && rows.some((_, below) => below > row && !isFree(below, line, line))) continue
       rows[row]!.push([left, right])
+      if (line !== null) drops.push({ x: line, row })
       return row
     }
     return null
@@ -94,6 +124,7 @@ function layOutLane(
   const crossesLine = (left: number, right: number) => lines.through.some((x) => left < x + SPACING && x - SPACING < right)
 
   const marks: Mark[] = []
+  const cut: { mark: Mark; box: Interval; full: number }[] = []
   const leftOver: { from: number; to: number; x: number }[] = []
   let beyond = null as Beyond | null
 
@@ -118,47 +149,79 @@ function layOutLane(
     }
 
     const approximate = segment.date.kind === 'dated' && segment.date.approximate
-    const shape = approximate ? 'approximate' : start.year === end.year ? 'single' : 'range'
+    const single = !approximate && start.year === end.year
     const continues = end.year >= axis.end
-    const left = within(axis, start, shape === 'single' ? 0.5 : 0)
-    const right = shape === 'single' ? left : continues ? 1 : within(axis, end, 1)
+    const left = within(axis, start, single ? 0.5 : 0)
+    const right = single ? left : continues ? 1 : within(axis, end, 1)
+    const shape = approximate ? 'approximate' : single ? 'single' : (right - left) * width < BAR_WIDTH ? 'short-range' : 'range'
 
     // The shape's box in pixels. One too narrow to see is widened, and one at the right edge is pulled inside.
-    const size = shape === 'single' ? DIAMOND_WIDTH : Math.max(MIN_WIDTH, (right - left) * width)
-    const wanted = left * width - (shape === 'single' ? size / 2 : 0)
+    const size = shape === 'single' ? DIAMOND_WIDTH
+      : shape === 'short-range' ? Math.max(CAPS_WIDTH, (right - left) * width) + CAP
+      : Math.max(MIN_WIDTH, (right - left) * width)
+    const wanted = shape === 'single' || shape === 'short-range' ? ((left + right) * width - size) / 2 : left * width
     const boxLeft = Math.max(0, Math.min(width - size, wanted))
     const boxRight = boxLeft + size
 
-    const text = `${approximate ? '≈ ' : ''}${segment.name}${continues ? ' →' : ''}`
-    const full = measure(text)
-    const beside = Math.min(full, longestLabel(width)) + BESIDE_PADDING
+    const years = formatYears(start.year, end.year)
+    const text = `${shape === 'short-range' ? `${years} · ` : ''}${approximate ? '≈ ' : ''}${segment.name}${continues ? ' →' : ''}`
+    const whole = measure(text)
+    const beside = Math.min(whole, limit) + BESIDE_PADDING
 
     // With its label if a row has room, best of all clear of other lanes' crossover lines. Otherwise the bare shape.
-    const bare = { label: 'none' as Mark['label'], left: boxLeft, right: boxRight }
-    const labelled: (typeof bare)[] =
-      shape !== 'single' && full + INSIDE_PADDING <= size
-        ? [{ ...bare, label: 'inside' as const }]
-        : [
-            { label: 'right' as const, left: boxLeft, right: boxRight + beside },
-            { label: 'left' as const, left: boxLeft - beside, right: boxRight },
-          ].filter(({ left, right }) => left >= 0 && right <= width)
+    const box = { text, left: boxLeft, right: boxRight }
+    const besideBox = (text: string, room: number) =>
+      [
+        { text, label: 'right' as const, left: boxLeft, right: boxRight + room },
+        { text, label: 'left' as const, left: boxLeft - room, right: boxRight },
+      ].filter(({ left, right }) => left >= 0 && right <= width)
+    const labelled: Option[] =
+      (shape === 'range' || shape === 'approximate') && whole + INSIDE_PADDING <= size
+        ? [{ ...box, label: 'inside' }]
+        : besideBox(text, beside)
+    // A short range keeps its years whatever happens.
+    const bare: Option[] = shape === 'short-range' ? besideBox(years, measure(years) + BESIDE_PADDING) : [{ ...box, label: 'none' }]
     const options = [
       ...labelled.filter(({ left, right }) => !crossesLine(left, right)),
       ...labelled.filter(({ left, right }) => crossesLine(left, right)),
-      bare,
+      ...bare,
     ]
-    let label = bare.label
+    let chosen = options[0]!
     let row: number | null = null
     for (const line of lines.down.has(segment) ? [left * width, null] : [null]) {
       for (const option of options) {
-        row = claimRow(option.left, option.right, line, option === bare ? MAX_ROWS : LABEL_ROWS)
-        label = option.label
+        row = claimRow(option.left, option.right, line, bare.includes(option) ? MAX_ROWS : labelAll ? ALL_LABELLED_ROWS : LABEL_ROWS)
+        chosen = option
         if (row !== null) break
       }
       if (row !== null) break
     }
+    if (labelAll && (row === null || bare.includes(chosen))) return null
     if (row === null) leftOver.push({ from: start.year, to: end.year, x: (boxLeft + boxRight) / 2 })
-    else marks.push({ segment, shape, left, right, row, label, text, from: start.year, to: end.year })
+    else {
+      const { label, text } = chosen
+      const full = measure(text)
+      const mark: Mark = {
+        segment, shape, left, right, row, label, text, labelWidth: Math.min(full, limit), from: start.year, to: end.year,
+      }
+      marks.push(mark)
+      if ((label === 'left' || label === 'right') && full > limit) cut.push({ mark, box: rows[row]!.at(-1)!, full })
+    }
+  }
+
+  // Labels that were cut short take whatever is still free beside them, up to the next shape, label or crossover line.
+  for (const { mark, box, full } of cut) {
+    const walls: Interval[] = [
+      ...rows[mark.row]!.filter((other) => other !== box),
+      ...drops.filter(({ row }) => row < mark.row).map(({ x }): Interval => [x, x]),
+      ...lines.through.map((x): Interval => [x, x]),
+    ]
+    const room = mark.label === 'right'
+      ? Math.min(width, ...walls.filter(([left]) => left >= box[1]).map(([left]) => left - SPACING)) - box[1]
+      : box[0] - Math.max(0, ...walls.filter(([, right]) => right <= box[0]).map(([, right]) => right + SPACING))
+    const extra = Math.max(0, Math.min(full - mark.labelWidth, room))
+    mark.labelWidth += extra
+    box[mark.label === 'right' ? 1 : 0] += mark.label === 'right' ? extra : -extra
   }
 
   const more: (More & { edge: number })[] = []
@@ -191,7 +254,7 @@ export const rowTop = ({ rows, height }: { rows: number; height: number }, row: 
   (height - rows * ROW_HEIGHT) / 2 + row * ROW_HEIGHT + (ROW_HEIGHT - MARK_HEIGHT) / 2
 
 export function layOut(
-  lanes: Lane[], axis: Axis, width: number, minimumHeight: number, measure: (text: string) => number,
+  lanes: Lane[], axis: Axis, width: number, minimumHeight: number, measure: (text: string) => number, limits: number[],
 ): TimelineLayout {
   const indexOf = new Map(lanes.flatMap((lane, i) => lane.universes.map(({ id }) => [id, i] as const)))
   const lines: Lines[] = lanes.map(() => ({ down: new Set(), through: [] }))
@@ -210,7 +273,10 @@ export function layOut(
 
   let height = 0
   const laid = lanes.map((lane, i) => {
-    const layout = layOutLane(lane, axis, width, measure, lines[i]!)
+    const fits = (limit: number) => layOutLane(lane, axis, width, measure, lines[i]!, limit, true)
+    let layout: Omit<LaneLayout, 'top'> | null = null
+    for (const limit of limits) layout ??= fits(limit)
+    layout ??= layOutLane(lane, axis, width, measure, lines[i]!, limits.at(-1)!)
     const placed = { ...layout, top: height, height: Math.max(minimumHeight, layout.height) }
     height += placed.height
     return placed

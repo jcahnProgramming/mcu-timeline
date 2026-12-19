@@ -13,7 +13,7 @@ import { Plot, type PlotHandle, type PlotMode, type Point, type View, type YearK
 import { Scrubber } from './Scrubber.tsx'
 import { YearPanel } from './YearPanel.tsx'
 import { YearSpine } from './YearSpine.tsx'
-import { edgeYears, nearestYear, segmentsFor, spanOf, stepYear, type Selection } from './years.ts'
+import { edgeYears, nearestYear, spanOf, stepYear, yearContents, type Selection } from './years.ts'
 import './timeline.css'
 
 const HOVER_MS = 150
@@ -40,7 +40,13 @@ const useMode = (): PlotMode =>
 
 type Panel = { selection: Selection; pinned: boolean; point: Point }
 
-/** Floats under the pointer's row, or over it when there is more room above, so the row itself stays free to move along. */
+/** Less room than this on either side, and the panel goes below and runs past the bottom of the window. */
+const LEAST_ROOM = 240
+
+/**
+ * Floats under the pointer's row, or over it when there is more room above, so the row itself stays free to move along.
+ * It never rises above the stage, because the axis and zoom buttons are there.
+ */
 function Popover({ point, children }: { point: Point; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   // Unseen until it is placed, but not `visibility: hidden`, which would refuse the focus that pinning gives it.
@@ -50,12 +56,13 @@ function Popover({ point, children }: { point: Point; children: ReactNode }) {
     const gap = 30
     const edge = 12
     const below = innerHeight - point.y - gap - edge
-    const above = point.y - gap - edge
+    const above = point.y - gap - Math.max(edge, stage.top)
     const left = Math.max(0, Math.min(stage.width - box.current!.offsetWidth, point.x - stage.left - box.current!.offsetWidth / 2))
     setPlace(
-      below >= 360 || below >= above
-        ? { left, top: point.y + gap - stage.top, '--room': `${below}px` } as CSSProperties
-        : { left, bottom: stage.bottom - point.y + gap, '--room': `${above}px` } as CSSProperties,
+      below >= 360 || below >= above || above < LEAST_ROOM
+        ? { left, top: point.y + gap - stage.top, '--room': `${Math.max(LEAST_ROOM, below)}px` } as CSSProperties
+        // Measured from the top, which stays put when zooming changes the height of the lanes.
+        : { left, top: point.y - gap - stage.top, transform: 'translateY(-100%)', '--room': `${above}px` } as CSSProperties,
     )
   }, [point])
   return <div ref={box} className="popover" style={place}>{children}</div>
@@ -231,7 +238,7 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
     setPanel((open) => (open?.pinned ? { ...open, selection: year } : null))
   }
 
-  const countIn = useCallback((year: number) => segmentsFor(segments, year).length, [segments])
+  const contentsOf = useCallback((selection: Selection) => yearContents(segments, universes, selection), [segments, universes])
   const selection = panel?.selection ?? null
   const pinnedYear = panel?.pinned && typeof panel.selection === 'number' ? panel.selection : null
   const marked = pinnedYear ?? hovered ?? (yearFocused ? cursor : null)
@@ -240,8 +247,7 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
     <YearPanel
       ref={panelElement}
       selection={panel.selection}
-      segments={segmentsFor(segments, panel.selection)}
-      universes={universes}
+      contents={contentsOf(panel.selection)}
       pinned={panel.pinned}
       inModal={modal}
       titleCount={titleCount}
@@ -346,7 +352,7 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
             lanes={lanes}
             axis={axis}
             edges={edges}
-            countIn={countIn}
+            contentsOf={contentsOf}
             cursor={cursor}
             marked={marked}
             alsoMarked={pinnedYear !== null && hovered !== pinnedYear ? hovered : null}
