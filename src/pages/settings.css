@@ -131,3 +131,11 @@
   margin: 0;
   accent-color: var(--accent);
 }
+.settings-stubs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 24px;
+}
+.settings-stubs .state {
+  min-height: 260px;
+}

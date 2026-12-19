@@ -1,0 +1,131 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  min-height: 340px;
+  border: var(--ink-panel) solid var(--rule);
+  background: var(--panel);
+}
+.state-strip {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: var(--ink-panel) solid var(--rule);
+}
+.state-strip:not(.ht) {
+  background: var(--paper);
+}
+.state-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.state-body p {
+  max-width: 440px;
+}
+.state-title {
+  max-width: 100%;
+  font-size: 40px;
+}
+.state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.state-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.state-loading {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+.loading-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-sm);
+}
+.loading-track {
+  height: 18px;
+  box-sizing: border-box;
+  border: var(--ink-panel) solid var(--rule);
+  background: var(--paper);
+}
+.loading-fill {
+  height: 100%;
+  background-color: var(--accent);
+}
+.skeleton {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.skeleton .shimmer {
+  height: 28px;
+  border: 2px solid var(--sunk);
+}
+
+.state-failed {
+  border-color: var(--st-danger);
+}
+.state-failed .cap,
+.state-failed .state-title {
+  color: var(--st-danger);
+}
+.failure {
+  align-self: stretch;
+  padding: 8px 12px;
+  border: 2px dashed var(--ink2);
+  background: var(--paper);
+  font-size: var(--fs-mono);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.filter-chip {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--rule);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.state-open-task {
+  border-style: dashed;
+  background: var(--paper);
+}
+.state-open-task .state-strip {
+  border-bottom-style: dashed;
+}
+
+.state-fact {
+  background-color: var(--sunk);
+}
+.fact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 16px 20px;
+}
+.fact .id {
+  overflow-wrap: anywhere;
+}

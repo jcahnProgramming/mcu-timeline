@@ -1,5 +1,7 @@
+import { ComingSoon } from '../components/States.tsx'
 import { useTheme } from '../theme/ThemeProvider.tsx'
 import { THEMES, themeClass } from '../theme/theme.ts'
+import { usePageTitle } from '../usePageTitle.ts'
 import './settings.css'
 
 /** A scrap of the interface, drawn in the theme of the card around it. */
@@ -73,6 +75,7 @@ function ThemePicker() {
 }
 
 export function SettingsPage() {
+  usePageTitle('Settings')
   return (
     <div className="page">
       <div>
@@ -80,6 +83,15 @@ export function SettingsPage() {
         <h1 className="disp page-title">Settings</h1>
       </div>
       <ThemePicker />
+      <div className="settings-stubs">
+        <ComingSoon as="h2" title="Default filters">
+          Choose which films, series and universes you see first, and in which order.
+        </ComingSoon>
+        <ComingSoon as="h2" title="Progress">
+          Share what you’ve watched, or reset it. There is nothing to share or reset yet.
+        </ComingSoon>
+        <ComingSoon as="h2" title="Data">How much is in the database, and how much of it is official.</ComingSoon>
+      </div>
     </div>
   )
 }

@@ -8,7 +8,9 @@ import initSqlJs from 'sql.js'
 import { DataError, loadDataset } from '../scripts/lib/validate.ts'
 import { createDatabase } from '../scripts/lib/write-db.ts'
 import { verifyReport } from '../scripts/verify-report.ts'
-import { filmingForSegment, listSegments, listWatchables, segmentsFilmedAt } from '../src/data/queries.ts'
+import {
+  filmingForSegment, findPlace, findTitle, listSegments, listWatchables, segmentsFilmedAt,
+} from '../src/data/queries.ts'
 
 const realData = join(import.meta.dirname, '..', 'data')
 const temp = mkdtempSync(join(tmpdir(), 'mcu-data-'))
@@ -170,9 +172,24 @@ test('recaps attach to a title, a season or an episode', async () => {
   assert.equal(loki?.recapCount, 3)
 })
 
+test('an id from a web address finds its name, or says why not', async () => {
+  edit('aliases.yaml', '[]', '- { old: film-old-id, new: film-captain-marvel-2019, reason: test }')
+  const db = await openDatabase()
+  assert.deepEqual(findTitle(db, 'film-captain-marvel-2019'), { name: 'Captain Marvel', context: null })
+  assert.deepEqual(findTitle(db, 'film-old-id'), { name: 'Captain Marvel', context: null })
+  assert.deepEqual(findTitle(db, 'series-loki/s01'), { name: 'Season 1', context: 'Loki' })
+  assert.deepEqual(findTitle(db, 'series-loki/s01/e01'), { name: 'Glorious Purpose', context: 'Loki, season 1 episode 1' })
+  assert.equal(findTitle(db, 'film-nope'), 'not-found')
+  assert.deepEqual(findPlace(db, 'place-shaver-lake'), {
+    name: 'Shaver Lake', context: 'Shaver Lake, California, United States',
+  })
+  assert.equal(findPlace(db, 'film-captain-marvel-2019'), 'not-found')
+})
+
 test('an empty dataset still builds', async () => {
   rmSync(join(dir, 'titles'), { recursive: true })
   const db = await openDatabase()
   assert.deepEqual(listWatchables(db), [])
   assert.deepEqual(listSegments(db), [])
+  assert.equal(findTitle(db, 'film-nope'), 'nothing-entered')
 })

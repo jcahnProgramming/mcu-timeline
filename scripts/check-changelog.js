@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const SECTIONS = ['New', 'Improved', 'Fixed', 'Removed']
+const SECTIONS = ['New', 'Improved', 'Fixed', 'Removed', 'Data']
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value)

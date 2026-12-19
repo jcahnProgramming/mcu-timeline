@@ -287,3 +287,33 @@ export function segmentsFilmedAt(db: Database, placeId: string): SegmentAtPlace[
     depicts: textOrNull(row, 'depicts'),
   }))
 }
+
+/** 'not-found': there are entries, but not this one. 'nothing-entered': there are none of its kind at all. */
+export type Lookup = { name: string; context: string | null } | 'not-found' | 'nothing-entered'
+
+function lookUp(db: Database, table: 'titles' | 'places', select: string, id: string): Lookup {
+  // A retired id still finds the entry that replaced it.
+  const [alias] = all(db, 'SELECT new_id FROM id_aliases WHERE old_id = ?', [id])
+  const [row] = all(db, select, [alias ? text(alias, 'new_id') : id])
+  if (row) return { name: text(row, 'name'), context: textOrNull(row, 'context') }
+  return all(db, `SELECT 1 FROM ${table} LIMIT 1`).length === 0 ? 'nothing-entered' : 'not-found'
+}
+
+/** Names a title, season or episode. For the last two, `context` is the series. */
+export const findTitle = (db: Database, id: string): Lookup =>
+  lookUp(
+    db,
+    'titles',
+    `SELECT name, NULL AS context FROM titles WHERE id = ?1
+     UNION ALL
+     SELECT s.name, t.name FROM seasons s JOIN titles t ON t.id = s.title_id WHERE s.id = ?1
+     UNION ALL
+     SELECT w.name, t.name || ', season ' || s.number || ' episode ' || w.episode_number
+       FROM watchables w JOIN seasons s ON s.id = w.season_id JOIN titles t ON t.id = w.title_id
+      WHERE w.id = ?1`,
+    id,
+  )
+
+/** Names a filming place. `context` is where it is. */
+export const findPlace = (db: Database, id: string): Lookup =>
+  lookUp(db, 'places', `SELECT name, city || ', ' || region || ', ' || country AS context FROM places WHERE id = ?1`, id)

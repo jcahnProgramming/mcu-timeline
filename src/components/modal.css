@@ -1,0 +1,37 @@
+.modal {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  color: var(--ink);
+}
+.modal::backdrop {
+  background: color-mix(in srgb, var(--sunk) 80%, transparent);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: var(--ink-panel) solid var(--rule);
+}
+.modal-head h2 {
+  font-size: 28px;
+}
+.modal-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}

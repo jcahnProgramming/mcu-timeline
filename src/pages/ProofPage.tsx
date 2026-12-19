@@ -1,11 +1,14 @@
-// Plain proof that source files → database → browser works. 0.2.0 and later replace it.
+// Plain proof that source files → database → browser works. Reached from the home page until the timeline replaces it.
 import type { Database } from 'sql.js'
+import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
 import { formatSegmentDate, formatYear } from '../data/formatDate.ts'
 import {
   filmingForSegment, listSegments, listWatchables,
   type Citation, type Crossover, type Filming, type Segment, type Watchable,
 } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
+import { usePageTitle } from '../usePageTitle.ts'
+import './proof.css'
 
 const loadPage = (db: Database) => ({
   watchables: listWatchables(db),
@@ -111,48 +114,45 @@ function WatchableItem({ watchable }: { watchable: Watchable }) {
 }
 
 export function ProofPage() {
-  const state = useDatabase(loadPage)
+  usePageTitle('Every entry so far')
+  return <DatabaseResult state={useDatabase(loadPage)}>{(data) => <Entries {...data} />}</DatabaseResult>
+}
 
-  if (state.status === 'loading') return <p role="status">Loading the database…</p>
-  if (state.status === 'failed') {
-    return (
-      <div role="alert">
-        <h1>The database failed to load</h1>
-        <p>{state.reason}</p>
-      </div>
-    )
+function Entries({ watchables, segments }: ReturnType<typeof loadPage>) {
+  if (watchables.length === 0) {
+    return <NotEnteredYet as="h1">The database loaded, but nothing has been added to it.</NotEnteredYet>
   }
-
-  const { watchables, segments } = state.data
-  if (watchables.length === 0) return <p>No entries yet. The database loaded, but nothing has been added to it.</p>
 
   const names = new Map(watchables.map((w) => [w.id, displayName(w)]))
   const groups = [...Map.groupBy(segments, groupHeading)]
 
   return (
-    <>
-      <h1>Every entry so far</h1>
+    <div className="page proof">
+      <div>
+        <span className="caption">Until the timeline is built</span>
+        <h1 className="disp page-title">Every entry so far</h1>
+      </div>
       <section>
-        <h2>In story order</h2>
-        <ol>
+        <h2 className="disp section-title">In story order</h2>
+        <ol className="entries panel">
           {watchables.map((w) => (
             <WatchableItem key={w.id} watchable={w} />
           ))}
         </ol>
       </section>
       <section>
-        <h2>By year and universe</h2>
+        <h2 className="disp section-title">By year and universe</h2>
         <p>Each part is listed under the year it starts.</p>
         {groups.map(([heading, inYear]) => (
           <section key={heading}>
-            <h3>{heading}</h3>
+            <h3 className="mono">{heading}</h3>
             {[...Map.groupBy(inYear, (s) => s.universeId)].map(([universeId, inUniverse]) => (
               <section key={universeId}>
                 <h4>
                   {inUniverse[0]!.universeName}
                   {inUniverse[0]!.universeDesignation && ` (${inUniverse[0]!.universeDesignation})`}
                 </h4>
-                <ul>
+                <ul className="entries panel">
                   {inUniverse.map((s) => (
                     <SegmentItem key={s.id} segment={s} from={names.get(s.watchableId)!} />
                   ))}
@@ -162,6 +162,6 @@ export function ProofPage() {
           </section>
         ))}
       </section>
-    </>
+    </div>
   )
 }

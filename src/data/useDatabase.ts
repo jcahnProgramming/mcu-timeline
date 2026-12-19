@@ -1,33 +1,43 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useSyncExternalStore } from 'react'
 import type { Database } from 'sql.js'
-import { loadDatabase } from './db.ts'
+import {
+  getDatabaseState, getManifestState, LoadError, loadManifest, startDatabase, subscribe,
+  type ManifestState, type Progress,
+} from './db.ts'
 
 export type QueryState<T> =
-  | { status: 'loading' }
-  | { status: 'failed'; reason: string }
+  | { status: 'loading'; progress: Progress | null }
+  | { status: 'failed'; error: LoadError }
   | { status: 'ready'; data: T }
 
-/** Runs `query` once the database is open. Define `query` outside the component so it stays the same. */
+function run<T>(query: (db: Database) => T, db: Database): QueryState<T> {
+  try {
+    const data = query(db)
+    // Read with performance.getEntriesByName('mcu:first-query')[0].startTime (ms since page load).
+    if (performance.getEntriesByName('mcu:first-query').length === 0) performance.mark('mcu:first-query')
+    return { status: 'ready', data }
+  } catch (cause) {
+    console.error(cause)
+    return { status: 'failed', error: new LoadError(`The database could not be read: ${String(cause)}`, null, cause) }
+  }
+}
+
+/** Runs `query` once the database is open. Keep `query` the same between renders: define it outside, or useCallback. */
 export function useDatabase<T>(query: (db: Database) => T): QueryState<T> {
-  const [state, setState] = useState<QueryState<T>>({ status: 'loading' })
-
+  const state = useSyncExternalStore(subscribe, getDatabaseState)
   useEffect(() => {
-    let current = true
-    loadDatabase()
-      .then((db) => {
-        const data = query(db)
-        // Read with performance.getEntriesByName('mcu:first-query')[0].startTime (ms since page load).
-        if (performance.getEntriesByName('mcu:first-query').length === 0) performance.mark('mcu:first-query')
-        if (current) setState({ status: 'ready', data })
-      })
-      .catch((error: unknown) => {
-        console.error(error)
-        if (current) setState({ status: 'failed', reason: error instanceof Error ? error.message : String(error) })
-      })
-    return () => {
-      current = false
-    }
-  }, [query])
+    startDatabase()
+  }, [])
+  return useMemo(() => (state.status === 'ready' ? run(query, state.db) : state), [state, query])
+}
 
+/** The manifest alone is tiny, so the footer can show the data version without loading the database. */
+export function useManifest(): ManifestState {
+  const state = useSyncExternalStore(subscribe, getManifestState)
+  useEffect(() => {
+    loadManifest().catch((error: unknown) => {
+      console.error(error)
+    })
+  }, [])
   return state
 }

@@ -1,7 +1,8 @@
 # MCU Timeline
 
 A static webapp that places the Marvel Cinematic Universe and connected Marvel universes on a year-by-year
-timeline. Later versions add the timeline UI, filters, a watch-order checklist and share links.
+timeline. It has its design, themes and navigation; later versions add the timeline UI, filters, a watch-order
+checklist and share links.
 
 ## Hard boundaries
 
@@ -18,7 +19,23 @@ timeline. Later versions add the timeline UI, filters, a watch-order checklist a
 - `scripts/lib/schema.ts` defines the YAML fields, `validate.ts` the cross-file rules, `schema.sql` the tables.
   Change a table or column and you must bump `SCHEMA_VERSION` in `src/data/manifest.ts`.
 - `src/data/queries.ts` is the only place in the app with SQL.
-- `src/tokens.css` is the only file that names colours.
+- `src/tokens.css` is the only file that names colours. It is `design/tokens/themes.css` word for word, plus our
+  additions below the marked line. A test compares the two.
+- `src/data/db.ts` holds the one shared database and its loading state. Pages read it with `useDatabase`.
+
+## Design
+
+`design/` is the handoff record: `README.md` is the spec for the look. Never edit it, import from it or ship it. Where it
+and this file conflict, this file wins.
+
+- Themes are `.t-*` classes on `<html>`, listed in `src/theme/theme.ts`. The inline script in `index.html` sets the
+  class before first paint, so it repeats the storage key and ids. Change both together; a test compares them.
+- Fonts are self-hosted in `src/fonts/`, each with its licence.
+- Loading, failed, no matches, not entered yet, nothing here and coming soon are components in
+  `src/components/States.tsx`. Use them; don't write new ones. `/dev/components` shows them all under `npm run dev`.
+- Text on halftone gets a solid backing (`.backed`). Off-register shadows go on frames, never text.
+- Focus outlines are never removed. Targets are at least 44 × 44 px, except links inside a sentence.
+- `/proof` is the plain list of all data. It goes when the timeline replaces it.
 
 | Command | What it does |
 | --- | --- |
@@ -118,7 +135,7 @@ A segment has one home universe. List others it touches under `crossovers`. Neve
 - Try the empty-data case. With `npm run dev` running, run `node scripts/build-db.ts <copy of data/ without titles/> public/data`.
   Reload the page, then run `npm run build-db` to restore the real data.
 - Check it at phone width (360px).
-- Once themes exist, look at it in at least two.
+- Look at it in at least two themes, one light and one dark.
 
 ## Versions and changelog
 
@@ -130,7 +147,8 @@ A segment has one home universe. List others it touches under `crossovers`. Neve
   Spider-Man films) placed through current releases. Don't approach it.
 
 For each release, add an entry at the top, then run `npm version <version> --no-git-tag-version`. Sections are
-`New`, `Improved`, `Fixed` and `Removed`. Write for the owner reading it in six months: what changed for someone
+`New`, `Improved`, `Fixed`, `Removed` and `Data`, shown as ADDED, CHANGED, FIXED, REMOVED and DATA. `Data` is for
+entries added or corrected, and may be a release's only section. Write for the owner reading it in six months: what changed for someone
 using the app, not which files moved. The bottom bar's link is the only route to `/changelog`.
 
 ## How to add things

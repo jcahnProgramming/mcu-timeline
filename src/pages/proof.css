@@ -1,0 +1,29 @@
+.proof {
+  gap: 24px;
+}
+.proof .entries {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.proof .entries > li {
+  padding: 12px 16px;
+}
+.proof .entries > li + li {
+  border-top: var(--ink-hair) solid var(--ink2);
+}
+.proof h3 {
+  margin: 24px 0 12px;
+  font-size: var(--fs-d3);
+}
+.proof h4 {
+  margin: 16px 0 8px;
+}
+.proof li {
+  overflow-wrap: anywhere;
+}
+.proof h2 {
+  margin-bottom: 12px;
+}

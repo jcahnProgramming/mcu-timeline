@@ -10,6 +10,7 @@ const check = (...releases: object[]) => checkChangelog(JSON.stringify({ release
 test('accepts a valid changelog', () => {
   assert.equal(check(release()), '')
   assert.equal(check(release(), release({ version: '0.0.10' }), release({ version: '0.0.9' })), '')
+  assert.equal(check(release({ sections: { Data: ['x'] } })), '')
 })
 
 const breakages: [name: string, message: string, expected: RegExp][] = [

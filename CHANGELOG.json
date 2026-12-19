@@ -1,6 +1,26 @@
 {
   "releases": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-19",
+      "title": "Ink and paper",
+      "sections": {
+        "New": [
+          "The site has its real look: a comic-style masthead, ink borders and halftone, with a bottom tab bar on phones.",
+          "Five themes to pick from in Settings: Newsprint, Midnight Ink, Golden Age, Silver Age and Neon Variant. Each card previews its own theme, and your choice is remembered on your device.",
+          "Until you pick a theme, the site follows your device: Newsprint when it is light, Midnight Ink when it is dark. It switches when your device does.",
+          "The timeline, checklist and list builder have their own pages. For now each one says what is coming and in which version.",
+          "Every title and filming place has its own address. The page shows the real name and says its details are still to come. An address that matches nothing says so.",
+          "The bottom of every page says this is an unofficial fan project and shows which version of the data you are looking at."
+        ],
+        "Improved": [
+          "While the database loads you see how much has arrived. If it fails you see the reason and the request, and can try again or copy the details to report it.",
+          "This changelog is drawn as comic issues, each change tagged. Releases that only add data will use a new DATA tag.",
+          "The plain list of every entry moved off the home page, which links to it. It stays until the timeline replaces it."
+        ]
+      }
+    },
+    {
       "version": "0.1.1",
       "date": "2026-12-19",
       "title": "Filming locations",
