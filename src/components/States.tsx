@@ -265,6 +265,28 @@ export function NoAppearances({ name, mentions }: { name: string; mentions: numb
   )
 }
 
+/** Custody was entered, and no source says who had it. A finished answer, unlike a missing one. */
+export function CustodyUnknown({ name }: { name: string }) {
+  return (
+    <section className="state state-small">
+      <div className="state-strip"><span className="cap">Who had it is unknown</span></div>
+      <div className="state-body state-hatched">
+        <p className="backed">We looked. No source we read says who had {name}, so its band is hatched.</p>
+      </div>
+    </section>
+  )
+}
+
+/** The Timeline tab of something that isn't an event in time. The tab isn't there, so only a direct link gets this. */
+export function NothingToPlace({ name, to }: { name: string; to: string }) {
+  return (
+    <NothingHere title="Nothing to place" as="h3">
+      <p>{name} isn’t tied to any year or any part of a title, so it has no timeline.</p>
+      <Link to={to}>Go to the overview →</Link>
+    </NothingHere>
+  )
+}
+
 /** No such address. `id` is what was asked for, and `children` are the nearest entries, if any are close. */
 export function NoSuchEntry({ id, children }: { id: string; children?: ReactNode }) {
   return (

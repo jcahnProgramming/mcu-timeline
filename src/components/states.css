@@ -30,6 +30,9 @@
 .state-body p {
   max-width: 440px;
 }
+.state-hatched {
+  background: repeating-linear-gradient(135deg, var(--ink2) 0 1.5px, transparent 1.5px 8px);
+}
 .state-title {
   max-width: 100%;
   font-size: 40px;
@@ -96,7 +99,10 @@
   border-color: var(--st-danger);
 }
 .state-failed .cap,
-.state-failed .state-title {
+.state-failed .state-hatched {
+  background: repeating-linear-gradient(135deg, var(--ink2) 0 1.5px, transparent 1.5px 8px);
+}
+.state-title {
   color: var(--st-danger);
 }
 .failure {

@@ -3,11 +3,14 @@ import { lazy, useState } from 'react'
 import { Chunk } from '../components/Chunk.tsx'
 import { Modal } from '../components/Modal.tsx'
 import {
-  BackToTimeline, ComingSoon, LinkProblem, LoadFailed, Loading, NoAppearances, NoMatches, NoSuchEntry, NotEnteredYet, NothingFound, NothingHere, NotWrittenYet,
+  BackToTimeline, ComingSoon, CustodyUnknown, LinkProblem, LoadFailed, Loading, NoAppearances, NoMatches, NoSuchEntry, NotEnteredYet, NothingFound, NothingHere, NothingToPlace, NotWrittenYet,
 } from '../components/States.tsx'
 import { useToast } from '../components/Toast.tsx'
+import { FullKey } from '../entity/Key.tsx'
 import { LoadError } from '../data/db.ts'
 import { ShareError } from '../share/link.ts'
+import '../compendium/compendium.css'
+import '../entity/entity.css'
 
 const FILTERS = [{ id: 'shorts', name: 'Shorts' }, { id: 'loki', name: 'Loki’s 2012 branch' }]
 
@@ -52,10 +55,14 @@ export default function ComponentsPage() {
         <NotWrittenYet name="Example" />
         <NoAppearances name="Example" mentions={0} />
         <NoAppearances name="Example" mentions={2} />
+        <CustodyUnknown name="Example" />
+        <NothingToPlace name="Example" to="/dev/components" />
         <NothingFound query="exmaple" section="Groups" elsewhere="2 entries" onAllSections={() => {}} onClear={() => {}} />
         <NoSuchEntry id="character-exmaple" />
         <ComingSoon as="h2" title="Map view" actions={<BackToTimeline />}>Every filming location on one map.</ComingSoon>
       </div>
+      <h2 className="disp section-title">Compendium timelines: the key</h2>
+      <div className="panel" style={{ padding: 18 }}><FullKey /></div>
     </div>
   )
 }

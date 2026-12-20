@@ -1,6 +1,6 @@
 // One Compendium entry: a character, item, group, concept or place in the story, or a variant with a page of its own.
-import { useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import type { Database } from 'sql.js'
 import { appearancesOf, isThere, type ShownAppearance } from '../compendium/appearances.ts'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
@@ -10,14 +10,15 @@ import { Picture } from '../compendium/Picture.tsx'
 import { closest } from '../compendium/search.ts'
 import { Story } from '../compendium/Story.tsx'
 import { Variants } from '../compendium/Variants.tsx'
+import { late, whenIdle } from '../components/Chunk.tsx'
 import { Fold } from '../components/Fold.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Modal } from '../components/Modal.tsx'
 import { PageTabs, useTab } from '../components/PageTabs.tsx'
 import { Source } from '../components/Source.tsx'
-import { NoSuchEntry } from '../components/States.tsx'
+import { NoSuchEntry, NothingToPlace } from '../components/States.tsx'
 import { formatSegmentDate } from '../data/formatDate.ts'
-import { findEntry, listSegments, loadCompendium, type Compendium, type Entry, type Found } from '../data/queries.ts'
+import { findEntry, listSegments, loadCompendium, type Compendium, type Entry, type Found, type Segment } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
 import { hiddenIn, hidesSegment, shieldEntry, watchableName, type ShownEntry } from '../shield/shield.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
@@ -37,9 +38,14 @@ const load = (db: Database, { id }: Found) => {
 }
 type Loaded = ReturnType<typeof load>
 
+const { Late: EntityTimeline, fetchEarly: fetchTimeline } = late(async () => (await import('../entity/EntityTimeline.tsx')).EntityTimeline)
+
 const isGlossary = ({ type }: Pick<Entry, 'type'>) => type === 'concept' || type === 'place'
 
 export function EntryPage() {
+  useEffect(() => {
+    return whenIdle(fetchTimeline)
+  }, [])
   // A splat, because a variant's id contains a slash: character-deadpool/dogpool.
   const { '*': id = '' } = useParams()
   const { shield } = useShield()
@@ -72,21 +78,26 @@ function EntryView({ entry, compendium, segments }: Loaded) {
   const parent = entry.parentId === null ? null : compendium.byId.get(entry.parentId)!
   if (shown.hidden) return <HiddenVariant entry={shown} parent={parent!} unlocks={names.get(entry.introducedBy!)} />
 
-  return <ShownEntryView entry={entry} shown={shown} parent={parent} compendium={compendium} appearances={appearancesOf(shown, segments, shield)} />
+  return <ShownEntryView entry={entry} shown={shown} parent={parent} compendium={compendium} segments={segments} appearances={appearancesOf(shown, segments, shield)} />
 }
 
-function ShownEntryView({ entry, shown, parent, compendium, appearances: all }: {
+function ShownEntryView({ entry, shown, parent, compendium, segments, appearances: all }: {
   entry: Entry
   shown: ShownEntry
   parent: Entry | null
   compendium: Compendium
+  segments: Segment[]
   appearances: ShownAppearance[]
 }) {
   const names = compendium.watchableNames
   const present = all.filter(({ type }) => isThere(type))
   const hasVariantsTab = entry.type === 'character' && entry.variants.length > 0
+  // A concept nothing is set in has no place in time. Anyone else who is in nothing yet is an open task, and the tab says so.
+  const hasTimeline = entry.type !== 'concept' || all.length > 0
+  const [params] = useSearchParams()
   const tabs = [
     { id: 'overview', name: 'Overview', count: null },
+    ...(hasTimeline ? [{ id: 'timeline', name: 'Timeline', count: null }] : []),
     ...(hasVariantsTab ? [{ id: 'variants', name: 'Variants', count: entry.variants.length }] : []),
     { id: 'appearances', name: 'Appearances', count: present.length },
   ]
@@ -127,7 +138,9 @@ function ShownEntryView({ entry, shown, parent, compendium, appearances: all }: 
       </header>
 
       <PageTabs of={shown.name} tabs={tabs} tab={tab} actions={<RevealAll entry={entry} appearances={all} name={shown.name} />}>
-        {tab === 'overview' && <Overview entry={shown} raw={entry} parent={parent} compendium={compendium} appearances={all} />}
+        {!hasTimeline && params.get('tab') === 'timeline' && <NothingToPlace name={shown.name} to={`/compendium/${entry.id}`} />}
+        {tab === 'timeline' && <EntityTimeline key={entry.id} entry={entry} compendium={compendium} segments={segments} />}
+        {tab === 'overview' && (hasTimeline || params.get('tab') !== 'timeline') && <Overview entry={shown} raw={entry} parent={parent} compendium={compendium} appearances={all} />}
         {tab === 'variants' && (
           <>
             <Variants entry={shown} raw={entry} names={names} appearances={all} />
