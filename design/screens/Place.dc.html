@@ -22,7 +22,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
 </style>
 </helmet>
-<div class="{{themeClass}}" style="min-height: 980px; display: flex; flex-direction: column">
+<div class="{{themeClass}}" style="min-height: 1100px; display: flex; flex-direction: column">
 <header style="border-bottom: 3px solid var(--rule); background: var(--panel)">
 <div style="max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
 <a href="Main.dc.html" style="text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 10px"><span class="disp" style="font-size: 34px">MCU Timeline</span><span class="cap" style="color: var(--ink2)">fan-made</span></a>
@@ -30,6 +30,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 <a href="Main.dc.html" aria-current="page" style="padding: 10px 14px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 2px solid var(--rule); text-decoration: none">Timeline</a>
 <a href="Checklist.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Checklist</a>
 <a href="Builder.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Build a list</a>
+<a href="CompHome.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Compendium</a>
 <a href="Settings.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Settings</a>
 </nav>
 <div style="flex: 1"></div>
@@ -91,7 +92,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "silver"}, "$preview": {"width": 1440, "height": 980}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "silver"}, "$preview": {"width": 1440, "height": 1100}}'>
 class Component extends DCLogic {
   renderVals() {
     const theme = this.props.theme ?? 'silver';

@@ -3,7 +3,7 @@
 Source of truth for the look and behaviour of MCU Timeline. The live canvas is here:
 https://claude.ai/artifact/VSNP9uLRPdf7LwYzvcdGaX
 
-It has four pages: Timeline, Checklist & share, Details & settings, System. Every artboard has a **Theme** tweak that switches it between the five themes.
+It has five pages: Timeline, Checklist & share, Details & settings, Compendium, System. Every artboard has a **Theme** tweak that switches it between the five themes.
 
 > Unofficial fan project. No Marvel or Disney logos, wordmarks, characters, posters, stills, costume likenesses or trade dress anywhere. Titles are plain text. The footer disclaimer appears on every page.
 
@@ -89,10 +89,109 @@ Header (lane, type and scope badges, a watched toggle, stream tags), a mini time
 Real location, coordinates, a "Map view · coming later" area, a table of what the place stood in for across titles, and the filming-state key.
 
 ### 8 · Settings
-Theme radio cards that each render in their own theme class (live previews), plus "match system". Default filters. Progress: copy share link, and reset with a type-RESET confirmation. Data: app version, data version, last updated, counts, and the share of official vs fan-placed segments.
+Theme radio cards that each render in their own theme class (live previews), plus "match system". Default filters (the spoiler shield **starts off**). Progress: copy share link, and reset with a type-RESET confirmation. Data: app version, data version, last updated, counts, and the share of official vs fan-placed segments.
 
 ### 9 · Changelog
 Reached only from the footer version link. Entries look like comic issues (#4 · v0.4.0), each tagged ADDED, CHANGED, FIXED or DATA. Versions start at 0.1.0.
+
+## The Compendium (page "Compendium" on the canvas)
+
+An in-app encyclopedia of **characters, items & artifacts, groups, and concepts & places**. Every entry links to the segments it appears in.
+
+### Emblems (C1)
+Every entry gets an original emblem generated from data, never a likeness. It has five parts:
+
+| Part | Rule |
+|---|---|
+| Frame shape | Set by type. Character = circle, item = hexagon, group = notched square, concept/place = diamond. Polygons are `clip-path`; the ink outline is an ink layer under a 3 px inset, plus `drop-shadow(3px 3px 0 var(--rule))`. |
+| Fill | The universe lane colour (`--lane-*`), never a character's own colours. |
+| Pattern | The signature, in `--on-lane` at 45 %: `dots`, `stripes`, `rings`, `grid`, `hatch`, `checks` or `burst`. |
+| Monogram | 1–3 letters in Bangers on a solid lane-colour disc (56 % of the emblem) with a 2 px ink ring. Text never sits on pattern. |
+| Code chip | Universe or variant code (616, 2012, VAR, VOID, TVA, ∞) in mono on ink, overlapping the bottom edge. Drop it below 40 px. |
+
+Variants of one character keep the shape and change at least two of lane, pattern, monogram and code, so they can be told apart in greyscale. Sizes: 160–200 header · 112 variant card · 72 card · 56 preview · 32 list.
+
+**Never:** faces, silhouettes, horns, masks, helmets, costumes, film props or symbols (hammers, shields, stars, gems), logos.
+
+Data fields per entry or variant: `emblem: { mono, pattern, code? }`. Shape comes from type, fill from the primary lane.
+
+### Type icons (C2)
+Nine 24 × 24 stroke icons (2 px, round caps, `currentColor`): character, item, book, tool (a wrench), group, organisation, place, time (a rewind clock), universe (three circles). The SVG paths are in `screens/Icons.dc.html`.
+
+### Image slot (C3)
+- Optional, one per entry and one per variant.
+- **Default (no image):** the emblem fills the media box. That is the finished look, not a placeholder.
+- **With an image:** header box is 4:5 at the same width as the emblem box; card image is 16:9 across the top. The emblem moves to 44–56 px next to the name.
+- **Credit line is mandatory:** creator, source link and licence. If any of the three is missing, the image is not shown and the emblem returns.
+- Alt text comes from data. Files live in the repo, never hotlinked. No posters, stills, promo shots or actor photos.
+
+### Screens
+- **C4 · Home** (`/compendium`): search, type tabs with counts, an A–Z strip (letters with no entries are dashed and disabled), and letter sections in a 3-column flow. Each card shows the emblem, name, type icon and label, a one-line plain description and universe chips.
+- **C5 · Character · Overview:** the header (media box, type, name, one-line plain description, chips, "also called / played by"), then tabs **Overview · Variants · Appearances**.
+  - The bio is a list of **chunks**. Each chunk has its title, its in-universe year, and its text.
+  - A chunk opens by itself when its title is ticked as watched, or when the shield is off. Otherwise it shows the standard hidden treatment ("Story hidden · tap to reveal" / "Unlocks with …").
+  - A progress strip reads "2 of 6 parts unlocked".
+  - Sidebar: Quick facts, Related (as linked terms), See them.
+- **C6 · Variants:** one card per variant.
+  - Each card has the emblem, lane chip, name, lane name, a spoiler-aware bio, "Played by" in plain text, an appearance count, and a button that filters Appearances to that variant.
+  - **Promoted** variants (Sylvie) get the off-register frame, an "Own page" caption and an "Open Sylvie's page" call to action.
+- **C7 · Appearances:** variant filter chips with mini emblems, a mini timeline (lanes plus a No-year column), and a table of year, segment, title, variant emblem, lane and placement. Shielded rows keep their year and title.
+- **C8 · Promoted variant page:** the same frame with an "← Variant of Loki" link, a "Variant of" card linking back, and tabs Overview · Appearances. The board shows the image-present state.
+- **C9 · Item:** the same frame. Items can have **versions** (Tesseract · 616 vs · 2012 branch) as small cards above the History chunks.
+- **C10 · Concept / place = glossary:** a definition block comes first: one sentence, then "in plain words". After that, an on-screen example (shielded) and Related terms.
+- **Groups** use the same frame, with tabs Overview · Members · Appearances (phone board C16).
+
+### See them
+Every entry page has a plain-text link list labelled with where each link goes (e.g. "Official character page · Marvel.com ↗", "Wikipedia article · wikipedia.org ↗", "Where to watch · Disney+ ↗"), plus the note "Links open other sites. Nothing from them is shown here." No embeds, previews, favicons or images from those sites.
+
+### Linked terms (C11)
+- A Compendium name in any label or sentence becomes `<a class="term">`: a 2 px dotted underline in `--accent` (on lane bars, in `--on-lane`), with a light accent tint on hover.
+- This applies in timeline labels, year-panel rows, checklist rows and title-page tables.
+- Only the first mention per row is linked, and never inside another control.
+- **Pointer:** the preview card (emblem 56, name, type, one-line definition, "Open in Compendium →") appears after 300 ms and closes 200 ms after the pointer leaves.
+- **Keyboard:** focus shows the preview (a non-modal dialog via `aria-describedby`). Enter opens the entry. Esc closes the preview. Tab moves to the next link, not into the card.
+- **Touch:** the first tap opens a bottom sheet with "Open in Compendium" and Close. A second tap on the term navigates.
+- **Spoiler shield:** names always show. A definition flagged as a spoiler waits for its title ("Hidden until Loki · S1 E2").
+- **Reduced motion:** the card and sheet appear in place.
+
+### Compendium states (C13)
+| State | Look |
+|---|---|
+| Loading | Skeleton cards with circular emblem placeholders (static halftone under reduced motion). |
+| Entry not found | Danger border, "Did you mean …" card, search link. |
+| Bio not written yet | **Open task:** dashed, pencil, "Help write it" link. The header and appearances still work. |
+| Variant with no appearances | Two cases. Dashed = "not entered yet" (open task); solid on heavy halftone = "Mentioned only, never on screen" (a fact). |
+| Spoiler-shielded overview | Every chunk hidden, with a "Reveal all on this page…" button that asks first. The header line and quick facts are spoiler-free by rule. |
+| Nothing matches | Names the type and query; "Search all types" and "Clear search" buttons; nearest match as a linked term. |
+| Type with no entries yet | Dashed open task with an "Add one" link. |
+| Database failed | Danger border, reason, Try again, Copy details. |
+
+### Phone, 360 px (C14–C16)
+Every Compendium screen is drawn at 360 × 760 with five bottom tabs:
+- **Home** (search, type chips, A–Z rail on the right edge)
+- **Character:** overview, variants, appearances
+- **Promoted variant** (image present)
+- **Item**
+- **Concept / glossary**
+- **Group**
+- **Term preview sheet**
+- **Bio not written yet**
+
+### Data model (suggested, for the SQLite build)
+- `entries(id, slug, type, subtype, name, plain_line, aliases, primary_lane, emblem_mono, emblem_pattern, emblem_code, image_path?, image_credit_creator?, image_credit_source?, image_credit_licence?, image_alt?, see_links_json)`
+- `variants(id, entry_id, slug, name, lane, played_by, promoted_entry_id?, emblem_*, image_*, bio_chunk_ids)`
+- `bio_chunks(id, entry_id | variant_id, title_id, in_universe_year, text, is_spoiler)`
+- `appearances(segment_id, entry_id, variant_id?)`
+- `terms(entry_id, match_text)`: the strings that get linked inline.
+
+### Compendium build order
+1. Emblem and icon components (pure functions of the data above)
+2. Data tables and their build step
+3. Home and search
+4. Entry frame and tabs
+5. Variants and promoted pages
+6. Linked terms and previews across the app
+7. States and phone layouts
 
 ## States (all screens; board "States")
 1. Loading the database (byte progress plus a skeleton that keeps the lane layout)
@@ -103,7 +202,7 @@ Reached only from the footer version link. Entries look like comic issues (#4 ·
 6. Coming soon stub (caption box, short description, links back)
 
 ## Navigation
-Three options are on board "Navigation options". **Recommended: A, the masthead top bar** on desktop and tablet, switching to bottom tabs on phone. The footer always carries the disclaimer, data version and the `vX.Y.Z · changelog` link.
+Three options are on board "Navigation options" (drawn before the Compendium existed). **Recommended: A, the masthead top bar** on desktop and tablet, switching to bottom tabs on phone. Board **C12 · Nav with Compendium** is the current version: five destinations (Timeline, Checklist, Build a list, Compendium, Settings), with five bottom tabs on phone at 72 px each and 10 px labels. Every screen now uses it. The footer always carries the disclaimer, data version and the `vX.Y.Z · changelog` link.
 
 ## Accessibility
 - Real `button`, `a`, `input` and `label` everywhere. Tri-state chips use `aria-pressed` and announce "included / excluded / any".

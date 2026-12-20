@@ -17,13 +17,13 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr{position:absolute;left:-9999px}
 .ph{width:390px;height:844px;flex:none;border:3px solid var(--rule);box-shadow:var(--sh-pop);display:flex;flex-direction:column;overflow:hidden;position:relative;background:var(--paper);color:var(--ink)}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--ink);text-decoration:none;min-height:56px}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;letter-spacing:-.01em;font-weight:700;color:var(--ink);text-decoration:none;min-height:56px}
 </style>
 </helmet>
 <div class="{{themeClass}}" style="box-sizing: border-box; width: 1346px; height: 980px; padding: 40px; display: flex; gap: 48px; background: var(--sunk)">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div class="cap" style="color: var(--ink)">Title detail</div>
-<div class="ph {{themeClass}}">
+<div class="ph {{themeClass}}" style="width: 390px">
 <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 3px solid var(--rule); background: var(--panel); min-height: 60px">
 <span class="disp" style="font-size: 26px; flex: 1">Title</span>
 </div>
@@ -56,13 +56,14 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 <a href="Main.dc.html" class="tab" aria-current="page" style="background: var(--accent); color: var(--accent-ink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M7 8v8M12 6v12M17 9v6"></path></svg>Timeline</a>
 <a href="Checklist.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"></path></svg>Checklist</a>
 <a href="Builder.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M18 14v6M15 17h6"></path></svg>Build</a>
+<a href="CompHome.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"></path></svg>Compendium</a>
 <a href="Settings.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path></svg>Settings</a>
 </nav>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div class="cap" style="color: var(--ink)">Place detail (Golden Age)</div>
-<div class="ph mt t-golden">
+<div class="ph mt t-golden" style="width: 390px">
 <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 3px solid var(--rule); background: var(--panel); min-height: 60px">
 <span class="disp" style="font-size: 26px; flex: 1">Place</span>
 </div>
@@ -77,13 +78,14 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 <a href="Main.dc.html" class="tab" aria-current="page" style="background: var(--accent); color: var(--accent-ink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M7 8v8M12 6v12M17 9v6"></path></svg>Timeline</a>
 <a href="Checklist.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"></path></svg>Checklist</a>
 <a href="Builder.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M18 14v6M15 17h6"></path></svg>Build</a>
+<a href="CompHome.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"></path></svg>Compendium</a>
 <a href="Settings.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path></svg>Settings</a>
 </nav>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div class="cap" style="color: var(--ink)">Settings (Neon Variant)</div>
-<div class="ph mt t-neon">
+<div class="ph mt t-neon" style="width: 390px">
 <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 3px solid var(--rule); background: var(--panel); min-height: 60px">
 <span class="disp" style="font-size: 26px; flex: 1">Settings</span>
 </div>
@@ -91,7 +93,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 <div style="padding: 14px; display: flex; flex-direction: column; gap: 10px; border-bottom: 2px solid var(--rule)"><span class="cap">Theme</span>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><button role="radio" aria-checked="false" class="mt t-newsprint" style="min-height: 64px; padding: 8px; text-align: left; font: inherit; background: var(--paper); color: var(--ink); border: 3px solid var(--rule); display: flex; flex-direction: column; gap: 6px"><span class="disp" style="font-size: 18px">Newsprint</span><span style="display: flex; gap: 3px"><span style="width: 30px; height: 10px; background: var(--lane-616)"></span><span style="width: 20px; height: 10px; background: var(--lane-ssu)"></span><span style="width: 24px; height: 10px; background: var(--lane-loki)"></span></span></button><button role="radio" aria-checked="false" class="mt t-midnight" style="min-height: 64px; padding: 8px; text-align: left; font: inherit; background: var(--paper); color: var(--ink); border: 3px solid var(--rule); display: flex; flex-direction: column; gap: 6px"><span class="disp" style="font-size: 18px">Midnight Ink</span><span style="display: flex; gap: 3px"><span style="width: 30px; height: 10px; background: var(--lane-616)"></span><span style="width: 20px; height: 10px; background: var(--lane-ssu)"></span><span style="width: 24px; height: 10px; background: var(--lane-loki)"></span></span></button><button role="radio" aria-checked="false" class="mt t-golden" style="min-height: 64px; padding: 8px; text-align: left; font: inherit; background: var(--paper); color: var(--ink); border: 3px solid var(--rule); display: flex; flex-direction: column; gap: 6px"><span class="disp" style="font-size: 18px">Golden Age</span><span style="display: flex; gap: 3px"><span style="width: 30px; height: 10px; background: var(--lane-616)"></span><span style="width: 20px; height: 10px; background: var(--lane-ssu)"></span><span style="width: 24px; height: 10px; background: var(--lane-loki)"></span></span></button><button role="radio" aria-checked="false" class="mt t-silver" style="min-height: 64px; padding: 8px; text-align: left; font: inherit; background: var(--paper); color: var(--ink); border: 3px solid var(--rule); display: flex; flex-direction: column; gap: 6px"><span class="disp" style="font-size: 18px">Silver Age</span><span style="display: flex; gap: 3px"><span style="width: 30px; height: 10px; background: var(--lane-616)"></span><span style="width: 20px; height: 10px; background: var(--lane-ssu)"></span><span style="width: 24px; height: 10px; background: var(--lane-loki)"></span></span></button><button role="radio" aria-checked="true" class="mt t-neon" style="min-height: 64px; padding: 8px; text-align: left; font: inherit; background: var(--paper); color: var(--ink); border: 4px solid var(--focus); display: flex; flex-direction: column; gap: 6px"><span class="disp" style="font-size: 18px">Neon Variant</span><span style="display: flex; gap: 3px"><span style="width: 30px; height: 10px; background: var(--lane-616)"></span><span style="width: 20px; height: 10px; background: var(--lane-ssu)"></span><span style="width: 24px; height: 10px; background: var(--lane-loki)"></span></span></button></div></div>
 <div style="padding: 14px; display: flex; flex-direction: column; gap: 10px; border-bottom: 2px solid var(--rule)"><span class="cap">Defaults</span>
-<label style="display: flex; gap: 12px; align-items: center; min-height: 44px; font-weight: 700"><span style="width: 48px; height: 28px; border: 2px solid var(--rule); position: relative; display: block; background: var(--st-ok)"><span style="position: absolute; right: 2px; top: 2px; width: 20px; height: 20px; background: var(--panel); border: 2px solid var(--rule)"></span></span>Spoiler shield</label>
+<label style="display: flex; gap: 12px; align-items: center; min-height: 44px; font-weight: 700"><span style="width: 48px; height: 28px; border: 2px solid var(--rule); position: relative; display: block; background: var(--sunk)"><span style="position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; background: var(--panel); border: 2px solid var(--rule)"></span></span>Spoiler shield · starts off</label>
 <label style="display: flex; gap: 12px; align-items: center; min-height: 44px; font-weight: 700"><span style="width: 48px; height: 28px; border: 2px solid var(--rule); position: relative; display: block; background: var(--sunk)"><span style="position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; background: var(--panel); border: 2px solid var(--rule)"></span></span>Fan-placed segments</label></div>
 <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px"><span class="cap">Progress &amp; data</span><button style="min-height: 48px; font: inherit; font-weight: 700; background: var(--panel); color: var(--ink); border: 2px solid var(--rule)">Copy share link</button><button style="min-height: 48px; font: inherit; font-weight: 700; background: var(--panel); color: var(--st-danger); border: 2px solid var(--st-danger)">Reset progress…</button><div class="mono" style="font-size: 12px; color: var(--ink2)">v0.4.0 · data 2026.12.12</div></div>
 </div>
@@ -99,6 +101,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 <a href="Main.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M7 8v8M12 6v12M17 9v6"></path></svg>Timeline</a>
 <a href="Checklist.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"></path></svg>Checklist</a>
 <a href="Builder.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M18 14v6M15 17h6"></path></svg>Build</a>
+<a href="CompHome.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"></path></svg>Compendium</a>
 <a href="Settings.dc.html" class="tab" aria-current="page" style="background: var(--accent); color: var(--accent-ink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path></svg>Settings</a>
 </nav>
 </div>

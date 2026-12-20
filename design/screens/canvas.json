@@ -23,6 +23,10 @@
 "name": "Details & settings"
 },
 {
+"id": "cp",
+"name": "Compendium"
+},
+{
 "id": "sys",
 "name": "System"
 }
@@ -120,7 +124,7 @@
 "x": 1520,
 "y": 0,
 "w": 1440,
-"h": 980,
+"h": 1100,
 "title": "7 · Place detail",
 "page": "dt",
 "expand": "fill"
@@ -204,6 +208,147 @@
 "title": "States (every screen)",
 "page": "sys",
 "expand": "fill"
+},
+"Emblems.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 1920,
+"title": "C1 · Emblem system",
+"page": "cp",
+"expand": "fill"
+},
+"Icons.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 860,
+"title": "C2 · Type icons",
+"page": "cp",
+"expand": "fill"
+},
+"ImageSlot.dc.html": {
+"x": 3040,
+"y": 0,
+"w": 1440,
+"h": 1200,
+"title": "C3 · Optional image slot",
+"page": "cp",
+"expand": "fill"
+},
+"CompHome.dc.html": {
+"x": 0,
+"y": 2040,
+"w": 1440,
+"h": 1500,
+"title": "C4 · Compendium home",
+"page": "cp",
+"expand": "fill"
+},
+"Character.dc.html": {
+"x": 1520,
+"y": 2040,
+"w": 1440,
+"h": 1500,
+"title": "C5 · Character · Overview (partly unlocked)",
+"page": "cp",
+"expand": "fill"
+},
+"Variants.dc.html": {
+"x": 3040,
+"y": 2040,
+"w": 1440,
+"h": 1420,
+"title": "C6 · Character · Variants",
+"page": "cp",
+"expand": "fill"
+},
+"Appearances.dc.html": {
+"x": 0,
+"y": 3660,
+"w": 1440,
+"h": 1340,
+"title": "C7 · Character · Appearances",
+"page": "cp",
+"expand": "fill"
+},
+"Sylvie.dc.html": {
+"x": 1520,
+"y": 3660,
+"w": 1440,
+"h": 1200,
+"title": "C8 · Promoted variant page",
+"page": "cp",
+"expand": "fill"
+},
+"Item.dc.html": {
+"x": 3040,
+"y": 3660,
+"w": 1440,
+"h": 1420,
+"title": "C9 · Item page (with variants)",
+"page": "cp",
+"expand": "fill"
+},
+"Concept.dc.html": {
+"x": 4560,
+"y": 3660,
+"w": 1440,
+"h": 1400,
+"title": "C10 · Concept page = glossary",
+"page": "cp",
+"expand": "fill"
+},
+"Linking.dc.html": {
+"x": 0,
+"y": 5200,
+"w": 1440,
+"h": 1560,
+"title": "C11 · Linked terms + previews",
+"page": "cp",
+"expand": "fill"
+},
+"NavPlus.dc.html": {
+"x": 1520,
+"y": 5200,
+"w": 1440,
+"h": 760,
+"title": "C12 · Nav with Compendium",
+"page": "cp",
+"expand": "fill"
+},
+"CompStates.dc.html": {
+"x": 3040,
+"y": 5200,
+"w": 1440,
+"h": 1460,
+"title": "C13 · Compendium states",
+"page": "cp",
+"expand": "fill"
+},
+"CompPhonesA.dc.html": {
+"x": 0,
+"y": 6880,
+"w": 1664,
+"h": 896,
+"title": "C14 · Phone 360 · home, overview, variants, appearances",
+"page": "cp"
+},
+"CompPhonesB.dc.html": {
+"x": 1744,
+"y": 6880,
+"w": 1256,
+"h": 896,
+"title": "C15 · Phone 360 · variant page, item, concept",
+"page": "cp"
+},
+"CompPhonesC.dc.html": {
+"x": 3080,
+"y": 6880,
+"w": 1256,
+"h": 896,
+"title": "C16 · Phone 360 · group, term sheet, bio not written",
+"page": "cp"
 }
 },
 "order": [
@@ -226,7 +371,23 @@
 "Lanes.dc.html",
 "Components.dc.html",
 "Nav.dc.html",
-"States.dc.html"
+"States.dc.html",
+"Emblems.dc.html",
+"Icons.dc.html",
+"ImageSlot.dc.html",
+"CompHome.dc.html",
+"Character.dc.html",
+"Variants.dc.html",
+"Appearances.dc.html",
+"Sylvie.dc.html",
+"Item.dc.html",
+"Concept.dc.html",
+"Linking.dc.html",
+"NavPlus.dc.html",
+"CompStates.dc.html",
+"CompPhonesA.dc.html",
+"CompPhonesB.dc.html",
+"CompPhonesC.dc.html"
 ],
 "notes": {
 "tlTitle": {
@@ -278,6 +439,23 @@
 "fill": "orange",
 "page": "sys",
 "text": "Build order for Claude Code: 1) tokens + themes (themes.css) → 2) chrome: nav + footer + states → 3) timeline + year panel → 4) builder + checklist → 5) share → 6) title / place → 7) settings → 8) changelog. Specs live in design/README.md."
+},
+"cpTitle": {
+"x": 0,
+"y": -300,
+"text": "Compendium",
+"kind": "title1",
+"maxW": 4400,
+"page": "cp"
+},
+"cpNote": {
+"x": 4640,
+"y": 0,
+"w": 440,
+"size": "m",
+"fill": "orange",
+"page": "cp",
+"text": "Compendium build order: 1) emblem + icon components → 2) data model (entries, variants, bio chunks, appearances, links, image + credit) → 3) home + search → 4) entry frame with tabs → 5) variants + promoted pages → 6) linked terms + previews across the app → 7) states + phone layouts. Spec: design/README.md, Compendium section."
 }
 },
 "designSystems": []

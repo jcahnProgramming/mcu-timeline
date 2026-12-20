@@ -17,7 +17,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr{position:absolute;left:-9999px}
 .ph{width:390px;height:844px;flex:none;border:3px solid var(--rule);box-shadow:var(--sh-pop);display:flex;flex-direction:column;overflow:hidden;position:relative;background:var(--paper);color:var(--ink)}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--ink);text-decoration:none;min-height:56px}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:700;color:var(--ink);text-decoration:none;min-height:56px}
 </style>
 </helmet>
 <div class="{{themeClass}}" style="box-sizing: border-box; width: 1346px; height: 980px; padding: 40px; display: flex; gap: 48px; background: var(--sunk)">
@@ -112,6 +112,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
       <a href="Main.dc.html" aria-current="page" class="tab" style="background: var(--accent); color: var(--accent-ink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M7 8v8M12 6v12M17 9v6"></path></svg>Timeline</a>
       <a href="Checklist.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"></path></svg>Checklist</a>
       <a href="Builder.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M18 14v6M15 17h6"></path></svg>Build</a>
+      <a href="CompHome.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"></path></svg>Compendium</a>
       <a href="Settings.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg>Settings</a>
     </nav>
   </div>
@@ -131,7 +132,7 @@ const L = (v) => 'var(--lane-' + v + ')';
     const ps = [[0, 2018, 2024, '616', 1], [1, 2023, 2024, 'loki', 0], [2, 2021, 2025, 'x10005', 0], [3, 2018, 2022, 'ssu', 0], [6, 2018, 2019, 'whatif', 1], [7, 2017, 2020, 'tv', 1], [9, 2017, 2019, 'foxother', 1], [9, 2024, 2025, 'foxother', 0]].map(([li, a, b, v, solid]) => ({ l: X(a), w: X(b) - X(a), t: 32 + li * 44 + 11, c: L(v), b: solid ? 'solid' : 'dashed', bg: solid ? L(v) : 'transparent', r: solid ? 0 : 11 }));
     const H = (code, n, v) => ({ head: true, item: false, code, n, c: L(v) });
     const I = (n, p, fan) => ({ head: false, item: true, n, p, fan: !!fan });
-    const sheet = [H('616', 'Sacred Timeline', '616'), I('Five years later', 'Avengers: Endgame · 2023 → 2024'), I('Europe school trip', 'Spider-Man: Far From Home · summer 2024'), I('Identity revealed', 'Spider-Man: No Way Home · late 2024'), I('Christmas in New York', 'Hawkeye · Dec 2024'), I('Westview aftermath', 'Doctor Strange 2 · c. 2024', 1), H('SONY', 'Sony’s universe', 'ssu'), I('Bar scene', 'Venom 2 · 2024'), I('Mexico', 'Venom 3 · c. 2024', 1), H('FOX', 'Other Fox films', 'foxother'), I('TVA recruitment', 'Deadpool & Wolverine · c. 2024')];
+    const sheet = [H('616', 'Sacred Timeline', '616'), I('Five years later', 'Avengers: Endgame · 2023 → 2024'), I('Europe school trip', 'Spider-Man: Far From Home · summer 2024'), I('Identity revealed', 'Spider-Man: No Way Home · late 2024'), I('Christmas in New York', 'Hawkeye · Dec 2024'), I('Westview aftermath', 'Doctor Strange 2 · c. 2024', 1), H('SONY', 'Sony’s universe', 'ssu'), I('Bar scene', 'Venom 2 · 2024'), I('Mexico', 'Venom 3 · c. 2024', 1)];
     const phones = [
       { label: 'Year spine — the phone timeline', cls: themeClassOf(theme), spine: true, lanes: false, sheet: false },
       { label: 'Tap a year → bottom sheet (Midnight Ink)', cls: 'mt t-midnight', spine: true, lanes: false, sheet: true },

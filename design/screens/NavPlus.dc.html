@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nav with Compendium — MCU Timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens/themes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;left:-9999px}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;letter-spacing:-.01em;font-weight:700;color:var(--ink);text-decoration:none;min-height:56px}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="box-sizing: border-box; min-height: 760px; padding: 40px; display: flex; flex-direction: column; gap: 28px">
+<div><span class="caption">One more destination</span><h1 class="disp" style="font-size: 56px; margin: 10px 0 4px">Nav with Compendium</h1>
+<p style="margin: 0; color: var(--ink2); max-width: 980px">Compendium sits between Build and Settings. Desktop keeps full labels. At 834 px “Build a list” shortens to “Build” and Settings becomes an icon button with a label for screen readers. On phones, five bottom tabs at 360 px give 72 px each; labels drop to 10 px and “Compendium” still fits on one line.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="cap">Desktop · 1440</span><div style="border: 3px solid var(--rule)"><header style="border-bottom: 3px solid var(--rule); background: var(--panel)">
+<div style="max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="Main.dc.html" style="text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 10px"><span class="disp" style="font-size: 34px">MCU Timeline</span><span class="cap" style="color: var(--ink2)">fan-made</span></a>
+<nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Main.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Timeline</a>
+<a href="Checklist.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Checklist</a>
+<a href="Builder.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Build a list</a>
+<a href="CompHome.dc.html" aria-current="page" style="padding: 10px 14px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 2px solid var(--rule); text-decoration: none">Compendium</a>
+<a href="Settings.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Settings</a>
+</nav>
+<div style="flex: 1"></div>
+<a href="Checklist.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); border: 2px solid var(--rule); padding: 6px 12px; background: var(--paper)"><span class="mono" style="font-size: 13px; font-weight: 600">38 / 112</span><span style="width: 80px; height: 10px; border: 2px solid var(--rule); background: var(--panel); display: block"><span style="display: block; height: 100%; width: 34%; background: var(--st-watched)"></span></span><span style="font-size: 13px; color: var(--ink2)">watched</span></a>
+</div>
+</header>
+</div></div>
+<div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="cap">Tablet · 834</span><div style="width: 834px; border: 3px solid var(--rule); background: var(--paper)"><header style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 3px solid var(--rule); background: var(--panel)"><span class="disp" style="font-size: 26px; flex: 1">MCU Timeline</span>
+<nav aria-label="Main" style="display: flex; gap: 2px"><a href="Main.dc.html" style="padding: 10px; font-weight: 700; color: var(--ink); text-decoration: none">Timeline</a><a href="Checklist.dc.html" style="padding: 10px; font-weight: 700; color: var(--ink); text-decoration: none">Checklist</a><a href="Builder.dc.html" style="padding: 10px; font-weight: 700; color: var(--ink); text-decoration: none">Build</a><a href="CompHome.dc.html" aria-current="page" style="padding: 10px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 2px solid var(--rule); text-decoration: none">Compendium</a><a href="Settings.dc.html" aria-label="Settings" style="width: 44px; display: grid; place-items: center; color: var(--ink); border: 2px solid var(--rule)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg></a></nav></header><div style="height: 60px"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="cap">Phone · 360, five tabs</span><div style="width: 360px; border: 3px solid var(--rule); background: var(--paper)"><div style="height: 120px"></div><nav aria-label="Main" style="display: flex; border-top: 3px solid var(--rule); background: var(--panel)"><a href="Main.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h18M7 8v8M12 6v12M17 9v6"></path></svg>Timeline</a><a href="Checklist.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"></path></svg>Checklist</a><a href="Builder.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6M18 14v6M15 17h6"></path></svg>Build</a><a href="CompHome.dc.html" class="tab" aria-current="page" style="background: var(--accent); color: var(--accent-ink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"></path></svg>Compendium</a><a href="Settings.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path></svg>Settings</a></nav></div></div>
+<section class="panel" style="flex: 1; min-width: 300px; padding: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 8px"><span class="cap">If a sixth item ever comes</span><p style="margin: 0">Don’t add a sixth tab. Move Settings into a “More” sheet on phones (Settings, Changelog, About) and keep the desktop masthead as is.</p></section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "newsprint"}, "$preview": {"width": 1440, "height": 760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'newsprint';
+const extra = {};
+    return Object.assign({ themeClass: 'mt t-' + theme }, extra);
+  }
+}
+</script>
+</body>
+</html>
