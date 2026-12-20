@@ -1,0 +1,40 @@
+/* What the year panel sits in on each size of screen. Apart from the panel itself, which is fetched on its own. */
+.popover {
+  position: absolute;
+  z-index: 2;
+  width: min(480px, 100%);
+}
+.popover .year-panel {
+  max-height: min(640px, var(--room, 640px));
+  box-shadow: var(--sh-reg);
+}
+.sheet {
+  z-index: 2;
+}
+.sheet .year-panel {
+  max-height: 55dvh;
+}
+.sheet-docked {
+  position: sticky;
+  bottom: 16px;
+}
+.sheet-docked .year-panel {
+  box-shadow: var(--sh-reg);
+}
+.sheet-modal {
+  width: 100%;
+  max-width: none;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.sheet-modal .year-panel {
+  max-height: 80dvh;
+  border-width: var(--ink-panel) 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.sheet-modal::backdrop {
+  background: color-mix(in srgb, var(--sunk) 70%, transparent);
+}

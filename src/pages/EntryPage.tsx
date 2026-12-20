@@ -1,6 +1,6 @@
 // One Compendium entry: a character, item, group, concept or place in the story, or a variant with a page of its own.
 import { useState } from 'react'
-import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router'
+import { Link, Navigate, useParams } from 'react-router'
 import type { Database } from 'sql.js'
 import { appearancesOf, type ShownAppearance } from '../compendium/appearances.ts'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
@@ -8,10 +8,12 @@ import { SECTIONS, sectionOf, typeName, TypeIcon } from '../compendium/kinds.tsx
 import { hrefOf, lanesOf } from '../compendium/links.ts'
 import { Picture } from '../compendium/Picture.tsx'
 import { closest } from '../compendium/search.ts'
-import { Chunks, Story } from '../compendium/Story.tsx'
+import { Story } from '../compendium/Story.tsx'
 import { Variants } from '../compendium/Variants.tsx'
+import { Fold } from '../components/Fold.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Modal } from '../components/Modal.tsx'
+import { PageTabs, useTab } from '../components/PageTabs.tsx'
 import { Source } from '../components/Source.tsx'
 import { NoSuchEntry } from '../components/States.tsx'
 import { formatSegmentDate } from '../data/formatDate.ts'
@@ -62,8 +64,6 @@ function NotFound({ id }: { id: string }) {
 
 function EntryView({ entry, compendium, segments }: Loaded) {
   const { shield } = useShield()
-  const { pathname } = useLocation()
-  const [params] = useSearchParams()
   const names = compendium.watchableNames
   // Only a promoted variant has a page. The others are a card on their entry's.
   if (entry.parentId !== null && !entry.promoted) return <Navigate replace to={hrefOf({ ...entry, hidden: false })} />
@@ -72,7 +72,17 @@ function EntryView({ entry, compendium, segments }: Loaded) {
   const parent = entry.parentId === null ? null : compendium.byId.get(entry.parentId)!
   if (shown.hidden) return <HiddenVariant entry={shown} parent={parent!} unlocks={names.get(entry.introducedBy!)} />
 
-  const all = appearancesOf(shown, segments, shield)
+  return <ShownEntryView entry={entry} shown={shown} parent={parent} compendium={compendium} appearances={appearancesOf(shown, segments, shield)} />
+}
+
+function ShownEntryView({ entry, shown, parent, compendium, appearances: all }: {
+  entry: Entry
+  shown: ShownEntry
+  parent: Entry | null
+  compendium: Compendium
+  appearances: ShownAppearance[]
+}) {
+  const names = compendium.watchableNames
   const present = all.filter(({ kind }) => kind !== 'mentioned')
   const hasVariantsTab = entry.type === 'character' && entry.variants.length > 0
   const tabs = [
@@ -80,13 +90,8 @@ function EntryView({ entry, compendium, segments }: Loaded) {
     ...(hasVariantsTab ? [{ id: 'variants', name: 'Variants', count: entry.variants.length }] : []),
     { id: 'appearances', name: 'Appearances', count: present.length },
   ]
-  const tab = tabs.find(({ id }) => id === params.get('tab'))?.id ?? 'overview'
+  const tab = useTab(tabs)
   const section = sectionOf(entry.type)
-  const lanes = lanesOf(shown)
-  const facts = [
-    shown.aliases.length > 0 && `Also called ${shown.aliases.join(', ')}`,
-    shown.playedBy && `Played by ${shown.playedBy}`,
-  ].filter(Boolean)
 
   return (
     <div className="page compendium">
@@ -101,7 +106,7 @@ function EntryView({ entry, compendium, segments }: Loaded) {
         {shown.image ? (
           <Picture image={shown.image} className="entry-picture" />
         ) : (
-          <div className="entry-emblem ht"><EmblemMark of={shown} size={160} /></div>
+          <div className="entry-emblem ht"><EmblemMark of={shown} size={104} /></div>
         )}
         <RevealArea className="entry-intro">
           <p className="comp-type cap"><TypeIcon of={shown} size={18} /> {typeName(shown)}</p>
@@ -117,35 +122,20 @@ function EntryView({ entry, compendium, segments }: Loaded) {
           ) : (
             <p className={isGlossary(entry) ? 'entry-definition' : 'entry-line'}>{shown.description}</p>
           )}
-          {lanes.length > 0 && (
-            <ul className="badges" aria-label="Universes">
-              {lanes.map((universe) => <li key={universe.id}><LaneCode lane={laneStyle(universe)} /> {universe.name}</li>)}
-            </ul>
-          )}
-          {facts.length > 0 && <p className="muted">{facts.join(' · ')}</p>}
           {parent && <p><Link to={`/compendium/${parent.id}?tab=variants`}>← Variant of {parent.name} · all variants</Link></p>}
         </RevealArea>
       </header>
 
-      <div className="entry-tabs">
-        <nav aria-label={`Sections of ${shown.name}`}>
-          {tabs.map(({ id, name, count }) => (
-            <Link key={id} to={id === 'overview' ? pathname : `${pathname}?tab=${id}`} aria-current={tab === id ? 'page' : undefined}>
-              {name} {count !== null && <span className="mono">{count === 0 ? 'none' : count}</span>}
-            </Link>
-          ))}
-        </nav>
-        <RevealAll entry={entry} appearances={all} name={shown.name} />
-      </div>
-
-      {tab === 'overview' && <Overview entry={shown} raw={entry} parent={parent} compendium={compendium} appearances={all} />}
-      {tab === 'variants' && (
-        <>
-          <Variants entry={shown} raw={entry} names={names} appearances={all} />
-          <Meanings terms={['variant', 'universe', 'segment']} />
-        </>
-      )}
-      {tab === 'appearances' && <EntryAppearances entry={shown} appearances={all} />}
+      <PageTabs of={shown.name} tabs={tabs} tab={tab} actions={<RevealAll entry={entry} appearances={all} name={shown.name} />}>
+        {tab === 'overview' && <Overview entry={shown} raw={entry} parent={parent} compendium={compendium} appearances={all} />}
+        {tab === 'variants' && (
+          <>
+            <Variants entry={shown} raw={entry} names={names} appearances={all} />
+            <Meanings terms={['variant', 'universe', 'segment']} />
+          </>
+        )}
+        {tab === 'appearances' && <EntryAppearances entry={shown} appearances={all} />}
+      </PageTabs>
     </div>
   )
 }
@@ -215,20 +205,26 @@ function Overview({ entry, raw, parent, compendium, appearances }: {
   const present = appearances.filter(({ kind }) => kind !== 'mentioned')
   const earliest = present.find(({ segment }) => segment.date.kind === 'dated')?.segment
   const related = entry.related.map((id) => shieldEntry(compendium.byId.get(id)!, shield, names))
+  const lanes = lanesOf(entry)
   return (
     <>
-      <div className="entry-columns">
-        <Story entry={entry}><Chunks entry={entry} names={names} /></Story>
-        <div className="entry-side">
-          {parent && (
-            <section className="panel detail-card" aria-labelledby="variant-of">
-              <h2 id="variant-of" className="cap">Variant of</h2>
-              <RelatedList entries={[shieldEntry(parent, shield, names)]} />
-            </section>
-          )}
-          <section className="panel detail-card" aria-labelledby="facts">
-            <h2 id="facts" className="cap">Quick facts</h2>
+      <div className="entry-read">
+        <Story entry={entry} names={names} />
+        <div className="entry-folds">
+          <Fold name="Quick facts">
             <dl className="entry-facts">
+              {entry.aliases.length > 0 && <><dt>Also called</dt><dd>{entry.aliases.join(', ')}</dd></>}
+              {entry.playedBy && <><dt>Played by</dt><dd>{entry.playedBy}</dd></>}
+              {lanes.length > 0 && (
+                <>
+                  <dt>{lanes.length === 1 ? 'Universe' : 'Universes'}</dt>
+                  <dd>
+                    <ul className="badges">
+                      {lanes.map((universe) => <li key={universe.id}><LaneCode lane={laneStyle(universe)} /> {universe.name}</li>)}
+                    </ul>
+                  </dd>
+                </>
+              )}
               <dt>Earliest on the timeline</dt>
               <dd>
                 {earliest ? (
@@ -243,13 +239,11 @@ function Overview({ entry, raw, parent, compendium, appearances }: {
               <dt>Source</dt>
               <dd><Source cite={entry} /></dd>
             </dl>
-          </section>
+          </Fold>
           <SeeThem entry={entry} />
+          {parent && <Fold name="Variant of" summary={parent.name}><RelatedList entries={[shieldEntry(parent, shield, names)]} /></Fold>}
           {related.length > 0 && !isGlossary(entry) && (
-            <section className="panel detail-card" aria-labelledby="related">
-              <h2 id="related" className="cap">Related</h2>
-              <RelatedList entries={related} />
-            </section>
+            <Fold name="Related" summary={countLabel(related.length, 'entry', 'entries')}><RelatedList entries={related} /></Fold>
           )}
         </div>
       </div>
@@ -291,8 +285,10 @@ const SITES = { marvel: 'Marvel.com', wikipedia: 'Wikipedia', 'disney-plus': 'Di
 /** Plain links. Nothing about the other page is fetched, so nothing from it can be shown. */
 function SeeThem({ entry }: { entry: ShownEntry }) {
   return (
-    <section className="panel detail-card" aria-labelledby="see">
-      <h2 id="see" className="cap">{entry.type === 'character' ? 'See them' : 'See it'}</h2>
+    <Fold
+      name={entry.type === 'character' ? 'See them elsewhere' : 'See it elsewhere'}
+      summary={entry.links.length === 0 ? 'No links yet' : countLabel(entry.links.length, 'link')}
+    >
       {entry.links.length === 0 ? (
         <p className="muted">No links entered yet.</p>
       ) : (
@@ -307,6 +303,6 @@ function SeeThem({ entry }: { entry: ShownEntry }) {
           <p className="muted">These open other sites. Nothing from them is shown here, and they don’t hide spoilers.</p>
         </>
       )}
-    </section>
+    </Fold>
   )
 }

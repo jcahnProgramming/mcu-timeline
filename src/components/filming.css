@@ -1,0 +1,25 @@
+.yp-places {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.yp-places small {
+  display: block;
+  color: var(--ink2);
+  font-size: var(--fs-xs);
+}
+.film-known {
+  color: var(--st-filmKnown);
+  font-weight: 700;
+}
+.film-unknown {
+  color: var(--st-filmUnknown);
+  font-weight: 700;
+}
+.film-todo {
+  color: var(--st-filmTodo);
+  font-weight: 700;
+}

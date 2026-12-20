@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import type { Filming } from '../data/queries.ts'
 import { shieldFilming } from '../shield/shield.ts'
 import { Source } from './Source.tsx'
+import './filming.css'
 
 /** Where a segment was filmed. With `hidden`, the real places stay and everything about the scene goes. */
 export function FilmingDetails({ filming, hidden }: { filming: Filming; hidden: boolean }) {

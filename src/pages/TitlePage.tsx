@@ -1,24 +1,26 @@
 // A film, series, season or episode: every part of it, where each was filmed, who says so, and how to catch up.
 import { Link, useParams } from 'react-router'
 import type { Database } from 'sql.js'
-import { formatMinutes, formatRuntime, runtimeOf } from '../checklist/outline.ts'
+import { formatMinutes, formatRuntime, inOrder, runtimeOf } from '../checklist/outline.ts'
 import { useWatched, type Watching } from '../checklist/store.ts'
 import { StoryPlace } from '../checklist/StoryPlace.tsx'
-import { MixedCheckbox, Tick } from '../checklist/Tick.tsx'
+import { Tick } from '../checklist/Tick.tsx'
 import { InSegment } from '../compendium/InSegment.tsx'
-import { Linked } from '../compendium/Term.tsx'
+import { Linked, Term } from '../compendium/Term.tsx'
 import { FilmingDetails } from '../components/Filming.tsx'
 import { Meanings } from '../components/Meanings.tsx'
+import { PageTabs, useTab, type Tab } from '../components/PageTabs.tsx'
 import { Source } from '../components/Source.tsx'
 import { NotEnteredYet } from '../components/States.tsx'
 import { formatDay, formatPrecision, formatSegmentDate, formatYears } from '../data/formatDate.ts'
 import { fullName, KIND_NAMES, SCOPE_NAMES } from '../data/names.ts'
 import {
-  filmingForSegment, findTitle, listSegments, loadCatalog, type Citation, type Filming, type Found, type Segment, type Watchable,
+  filmingForSegment, findTitle, listSegments, loadCatalog, loadCompendium, type Citation, type Filming, type Found, type Segment, type Watchable,
 } from '../data/queries.ts'
 import { RecapList } from '../recaps/RecapList.tsx'
 import { recapsForAll } from '../recaps/recaps.ts'
-import { hidesSegment, shieldSegments, watchableName } from '../shield/shield.ts'
+import { useDatabase } from '../data/useDatabase.ts'
+import { hidesSegment, shieldSegments, shownInSegment, watchableName } from '../shield/shield.ts'
 import { Reveal, RevealArea, ShieldedNote } from '../shield/Reveal.tsx'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { LaneCode } from '../timeline/LaneCode.tsx'
@@ -38,7 +40,8 @@ function load(db: Database, { id }: Found) {
     .filter(({ watchableId }) => order.has(watchableId))
     .sort((a, b) => order.get(a.watchableId)! - order.get(b.watchableId)! || a.part - b.part)
   const filming = new Map(segments.map((segment) => [segment.id, filmingForSegment(db, segment.id)!]))
-  return { id, catalog, items, segments, filming }
+  const story = inOrder(catalog.watchables.filter(({ storyOrder }) => storyOrder), 'story')
+  return { id, catalog, items, segments, filming, story }
 }
 type Loaded = ReturnType<typeof load>
 
@@ -59,7 +62,7 @@ function setIn(segments: Segment[]): string | null {
   return `Set ${formatYears(Math.min(...spans.map(({ start }) => start.year)), Math.max(...spans.map(({ end }) => end.year)))}`
 }
 
-function TitleView({ id, catalog, items, segments, filming }: Loaded) {
+function TitleView({ id, catalog, items, segments, filming, story }: Loaded) {
   const { shield } = useShield()
   const watching = useWatched(catalog)
   const first = items[0]!
@@ -72,11 +75,25 @@ function TitleView({ id, catalog, items, segments, filming }: Loaded) {
   const watched = ids.filter((one) => watching.ids.has(one)).length
   const lanes = [...new Map(items.flatMap(({ universes }) => universes).map((universe) => [universe.id, universe])).values()]
   const recaps = recapsForAll(catalog.recaps, items)
+  const place = single ? story.findIndex((item) => item.id === first.id) : -1
+  const sources = sourcesUsed(items, segments, filming)
+  const places = new Set([...filming.values()].flatMap((where) => (where.status === 'known' ? where.locations.map((one) => one.place.id) : [])))
+  const tabs: Tab[] = [
+    { id: 'overview', name: 'Overview', count: null },
+    ...(single ? [] : [{ id: 'episodes', name: 'Episodes', count: items.length }]),
+    { id: 'segments', name: 'Segments', count: segments.length },
+    { id: 'recaps', name: 'Recaps', count: recaps.length },
+    { id: 'filming', name: 'Filming places', count: places.size },
+    { id: 'sources', name: 'Sources', count: sources.length },
+  ]
+  const tab = useTab(tabs)
+  const all = watched === ids.length
   const facts = [
+    place >= 0 && `#${place + 1} of ${story.length} in story order so far`,
     single ? `Released ${formatDay(first.releaseDate)}` : `${countLabel(items.length, 'episode')} entered`,
     single ? (first.runtimeMinutes === null ? 'Runtime unknown' : formatMinutes(first.runtimeMinutes)) : formatRuntime(runtimeOf(items)),
     setIn(segments),
-  ].filter((fact) => fact !== null)
+  ].filter(Boolean)
 
   return (
     <div className="page">
@@ -99,17 +116,17 @@ function TitleView({ id, catalog, items, segments, filming }: Loaded) {
           )}
           <h1 className="disp">{name}</h1>
           <p className="mono title-facts">{facts.join(' · ')}</p>
-          {!single && <ShieldedNote id={titleId} covers={ids} of={titleName} note={titleNote} />}
         </div>
         <div className="title-side">
-          <label className={watched === ids.length ? 'title-watched title-watched-all' : 'title-watched'}>
-            <MixedCheckbox
-              label={single ? `Mark ${fullName(first)} watched` : `Mark all of ${level === 'season' ? `${titleName} ${name}` : name} watched`}
-              state={watched === 0 ? 'none' : watched === ids.length ? 'all' : 'some'}
-              onChange={(on) => watching.mark(ids, on)}
-            />
-            <span aria-hidden="true">{single ? 'Watched' : `${watched === 0 ? 'None' : watched} of ${ids.length} watched`}</span>
-          </label>
+          <button
+            type="button" className={all ? 'bt title-watched' : 'bt bt-primary title-watched'}
+            aria-pressed={all || (watched > 0 && 'mixed')}
+            aria-label={single ? `Mark ${fullName(first)} watched` : `Mark all of ${level === 'season' ? `${titleName} ${name}` : name} watched`}
+            onClick={() => watching.mark(ids, !all)}
+          >
+            <span aria-hidden="true">✓ {all ? (single ? 'Watched' : 'All watched') : single ? 'Mark watched' : 'Mark all watched'}</span>
+          </button>
+          {!single && <p className="title-count mono muted">{watched === 0 ? 'None' : watched} of {ids.length} watched</p>}
           <p className="title-stream">
             <span className="cap">Stream</span>{' '}
             {streaming.length === 0 ? <span className="stream stream-none">Not entered</span> : streaming.map((service) => <span key={service} className="stream">{service}</span>)}
@@ -117,62 +134,135 @@ function TitleView({ id, catalog, items, segments, filming }: Loaded) {
         </div>
       </header>
 
-      {!single && <Episodes items={items} level={level} watching={watching} />}
-
-      <section className="detail-section" aria-labelledby="parts">
-        <h2 id="parts" className="disp section-title">Parts on the timeline</h2>
-        {segments.length === 0 ? (
-          <NotEnteredYet>Nobody has entered when any part of {name} is set.</NotEnteredYet>
-        ) : (
-          <>
-            <MiniTimeline segments={shown} />
-            <table className="detail-table panel" role="table">
-              <thead role="rowgroup">
-                <tr role="row">
-                  <th role="columnheader" scope="col">Part</th>
-                  <th role="columnheader" scope="col">Date</th>
-                  <th role="columnheader" scope="col">Placement</th>
-                  <th role="columnheader" scope="col">Filmed at</th>
-                  <th role="columnheader" scope="col">Source</th>
-                </tr>
-              </thead>
-              <tbody role="rowgroup">
-                {shown.map((segment) => (
-                  <Part
-                    key={segment.id} segment={segment} filming={filming.get(segment.id)!}
-                    hidden={hidesSegment(shield, segment)} ofMany={!single}
-                  />
-                ))}
-              </tbody>
-            </table>
-            <Meanings
-              terms={['segment', 'universe', 'official', 'fan-placed', 'approximate', 'crossover', 'outside-time', 'undated', 'unchecked']}
-              universes={catalog.universes.filter(({ id }) => lanes.some((lane) => lane.id === id))}
-            />
-          </>
-        )}
-      </section>
-
-      <div className="detail-columns">
-        <section className="detail-section" aria-labelledby="recaps">
-          <h2 id="recaps" className="disp section-title">Recaps</h2>
-          {recaps.length === 0 ? (
-            <NotEnteredYet as="h3">Nobody has added a recap of {name}.</NotEnteredYet>
-          ) : (
-            <div className="panel detail-card"><RecapList roomy recaps={recaps} watchables={catalog.watchables} /></div>
-          )}
-        </section>
-        <div className="detail-side">
-          {single && (
-            <section className="detail-section" aria-labelledby="story">
-              <h2 id="story" className="disp section-title">Place in the story</h2>
-              <div className="panel detail-card"><StoryPlace item={first} /></div>
+      <PageTabs of={name} tabs={tabs} tab={tab}>
+        {tab === 'overview' && (
+          <div className="title-overview">
+            <section className="panel detail-card" aria-labelledby="where">
+              <h2 id="where" className="disp section-title">Where it sits</h2>
+              {segments.length === 0 ? (
+                <p>Nobody has entered when any part of {name} is set.</p>
+              ) : (
+                <>
+                  <MiniTimeline segments={shown} />
+                  <ul className="sr">
+                    {shown.map((segment) => <li key={segment.id}>{segment.name}: {formatSegmentDate(segment.date)}, {segment.universeName}</li>)}
+                  </ul>
+                </>
+              )}
+              {single ? <div><h3 className="cap">Place in the story</h3><StoryPlace item={first} /></div> : <ShieldedNote id={titleId} covers={ids} of={titleName} note={titleNote} />}
+              {place >= 0 && <Neighbours before={story[place - 1]} next={story[place + 1]} />}
             </section>
-          )}
-          <Sources items={items} segments={segments} filming={filming} />
-        </div>
-      </div>
+            <InThisStory id={id} name={name} segments={segments} recaps={recaps.length} />
+          </div>
+        )}
+        {tab === 'episodes' && <Episodes items={items} level={level} watching={watching} />}
+        {tab === 'segments' && (
+          <section className="detail-section" aria-labelledby="parts">
+            <h2 id="parts" className="disp section-title">Parts on the timeline</h2>
+            {segments.length === 0 ? (
+              <NotEnteredYet as="h3">Nobody has entered when any part of {name} is set.</NotEnteredYet>
+            ) : (
+              <table className="detail-table parts-table panel" role="table">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader" scope="col">Part</th>
+                    <th role="columnheader" scope="col">Date</th>
+                    <th role="columnheader" scope="col">Placement</th>
+                    <th role="columnheader" scope="col">Source</th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  {shown.map((segment) => (
+                    <Part key={segment.id} segment={segment} hidden={hidesSegment(shield, segment)} ofMany={!single} />
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </section>
+        )}
+        {tab === 'recaps' && (
+          <section className="detail-section title-narrow" aria-labelledby="recaps">
+            <h2 id="recaps" className="disp section-title">Recaps</h2>
+            {recaps.length === 0 ? (
+              <NotEnteredYet as="h3">Nobody has added a recap of {name}.</NotEnteredYet>
+            ) : (
+              <div className="panel detail-card"><RecapList roomy recaps={recaps} watchables={catalog.watchables} /></div>
+            )}
+          </section>
+        )}
+        {tab === 'filming' && (
+          <section className="detail-section title-narrow" aria-labelledby="filming">
+            <h2 id="filming" className="disp section-title">Where it was filmed</h2>
+            {segments.length === 0 ? (
+              <NotEnteredYet as="h3">Filming places belong to a part of the story, and nobody has entered one for {name}.</NotEnteredYet>
+            ) : (
+              <ul className="panel detail-rows">
+                {shown.map((segment) => (
+                  <li key={segment.id}>
+                    <RevealArea>
+                      <h3><Linked text={segment.linkedName} /></h3>
+                      {!single && <p className="cell-sub">{watchableName(segment)}</p>}
+                      <FilmingDetails filming={filming.get(segment.id)!} hidden={hidesSegment(shield, segment)} />
+                      {hidesSegment(shield, segment) && <Reveal id={segment.id} what="Story" of={segment.name} />}
+                    </RevealArea>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+        {tab === 'sources' && <Sources used={sources} />}
+      </PageTabs>
+      {segments.length > 0 && (
+        <Meanings
+          terms={['segment', 'universe', 'official', 'fan-placed', 'approximate', 'crossover', 'outside-time', 'undated', 'unchecked']}
+          universes={catalog.universes.filter(({ id }) => lanes.some((lane) => lane.id === id))}
+        />
+      )}
     </div>
+  )
+}
+
+function Neighbours({ before, next }: { before: Watchable | undefined; next: Watchable | undefined }) {
+  return (
+    <nav className="title-neighbours" aria-label="In story order, of what has been entered">
+      {before ? <Link to={`/title/${before.id}`}>← Before: {fullName(before)}</Link> : <span className="muted">First in the story so far</span>}
+      {next ? <Link to={`/title/${next.id}`}>Next: {fullName(next)} →</Link> : <span className="muted">Last in the story so far</span>}
+    </nav>
+  )
+}
+
+/** Everyone and everything in its parts, once each. Who is in a hidden part is hidden with it. */
+function InThisStory({ id, name, segments, recaps }: { id: string; name: string; segments: Segment[]; recaps: number }) {
+  const { shield } = useShield()
+  const state = useDatabase(loadCompendium)
+  const compendium = state.status === 'ready' ? state.data : null
+  const there = new Map(
+    compendium === null
+      ? []
+      : segments
+          .flatMap((segment) => shownInSegment(segment, compendium, shield))
+          .filter(({ kind }) => kind === 'appears')
+          // Two variants can go by one name. The Segments tab tells them apart.
+          .map((one) => [one.name, one]),
+  )
+  const hidden = segments.filter((segment) => hidesSegment(shield, segment)).map((segment) => segment.id)
+  return (
+    <section className="panel detail-card title-in" aria-labelledby="in-it">
+      <h2 id="in-it" className="disp section-title">In this story</h2>
+      <RevealArea>
+        {compendium !== null && there.size > 0 && (
+          <p className="in-segment">
+            {[...there.values()].map((one, i) => (
+              <span key={one.id}>{i > 0 && ', '}<Term entry={compendium.byId.get(one.id)!} compendium={compendium}>{one.name}</Term></span>
+            ))}
+          </p>
+        )}
+        {there.size === 0 && hidden.length === 0 && <p className="muted">Nobody has been entered yet.</p>}
+        {hidden.length > 0 && <Reveal id={hidden} what={there.size > 0 ? 'More' : 'Story'} of={name} />}
+      </RevealArea>
+      {recaps > 0 ? <Link to={`/title/${id}?tab=recaps`} className="bt">Watch {recaps === 1 ? 'the recap' : 'a recap'}</Link> : <p className="muted">No recap added yet.</p>}
+    </section>
   )
 }
 
@@ -224,7 +314,7 @@ function Episodes({ items, level, watching }: { items: Watchable[]; level: 'titl
 }
 
 /** `segment` has been through the shield already, so a hidden one has its stand-in name and no notes. */
-function Part({ segment, filming, hidden, ofMany }: { segment: Segment; filming: Filming; hidden: boolean; ofMany: boolean }) {
+function Part({ segment, hidden, ofMany }: { segment: Segment; hidden: boolean; ofMany: boolean }) {
   const precision = formatPrecision(segment.date)
   const approximate = segment.date.kind === 'dated' && segment.date.approximate
   return (
@@ -254,10 +344,6 @@ function Part({ segment, filming, hidden, ofMany }: { segment: Segment; filming:
         ))}
       </td>
       <td role="cell">
-        <span className="cell-label" aria-hidden="true">Filmed at</span>
-        <FilmingDetails filming={filming} hidden={hidden} />
-      </td>
-      <td role="cell">
         <span className="cell-label" aria-hidden="true">Source</span>
         <Source cite={segment} />
       </td>
@@ -266,7 +352,7 @@ function Part({ segment, filming, hidden, ofMany }: { segment: Segment; filming:
 }
 
 /** Each source once, with what it is used for. No locators: the table has them, and they can name a scene. */
-function Sources({ items, segments, filming }: Pick<Loaded, 'items' | 'segments' | 'filming'>) {
+function sourcesUsed(items: Watchable[], segments: Segment[], filming: Map<string, Filming>) {
   const used = new Map<string, { cite: Citation; dates: number; places: number; story: number }>()
   const add = (cite: Citation, what: 'dates' | 'places' | 'story') => {
     const key = [cite.source, cite.via, cite.verification, cite.verifiedBy, cite.verifiedOn].join('|')
@@ -280,14 +366,18 @@ function Sources({ items, segments, filming }: Pick<Loaded, 'items' | 'segments'
     const where = filming.get(segment.id)!
     if (where.status === 'known') for (const location of where.locations) add(location, 'places')
   }
+  return [...used]
+}
+
+function Sources({ used }: { used: ReturnType<typeof sourcesUsed> }) {
   return (
-    <section className="detail-section" aria-labelledby="sources">
+    <section className="detail-section title-narrow" aria-labelledby="sources">
       <h2 id="sources" className="disp section-title">Sources</h2>
-      {used.size === 0 ? (
+      {used.length === 0 ? (
         <p>None yet, because no dates, places or story order have been entered.</p>
       ) : (
         <ul className="panel detail-sources">
-          {[...used].map(([key, { cite, dates, places, story }]) => (
+          {used.map(([key, { cite, dates, places, story }]) => (
             <li key={key}>
               <Source cite={cite} />
               <span className="cell-sub">

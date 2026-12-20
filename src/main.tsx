@@ -5,7 +5,10 @@ import './fonts.css'
 import './tokens.css'
 import './base.css'
 import { App } from './App.tsx'
+import { reloadForNewVersion } from './components/Chunk.tsx'
 import { ThemeProvider } from './theme/ThemeProvider.tsx'
+
+reloadForNewVersion()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

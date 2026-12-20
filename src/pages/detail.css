@@ -66,28 +66,75 @@
   min-width: 240px;
 }
 .title-watched {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   min-height: 52px;
-  padding: 0 16px;
-  border: var(--ink-panel) solid var(--rule);
   font-size: 17px;
-  font-weight: 700;
-  cursor: pointer;
 }
-.title-watched-all {
+.title-watched[aria-pressed='true'],
+.title-watched[aria-pressed='true']:hover {
   background: var(--st-watched);
   color: var(--on-lane);
 }
-.title-watched input {
-  width: 24px;
-  height: 24px;
-  margin: 0;
-  accent-color: var(--st-watched);
+.title-count {
+  font-size: var(--fs-sm);
+  text-align: center;
 }
-.title-watched-all input {
-  accent-color: var(--ink);
+.title-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.title-overview > section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+.title-overview .mini {
+  padding: 14px 0 0;
+  border: 0;
+  box-shadow: none;
+}
+.title-in .bt {
+  align-self: flex-start;
+}
+.title-in .reveal {
+  margin-top: 10px;
+}
+.title-neighbours {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  border-top: 2px solid var(--rule);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.title-neighbours > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.title-narrow {
+  max-width: 860px;
+}
+.detail-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+.detail-rows > li {
+  padding: 14px 16px;
+}
+.detail-rows > li + li {
+  border-top: 1px solid var(--sunk);
+}
+.detail-table.parts-table th:first-child {
+  width: 34%;
+}
+.detail-table.parts-table th:nth-child(3) {
+  width: 31%;
 }
 .title-stream {
   display: flex;
@@ -96,24 +143,11 @@
   gap: 6px;
 }
 
-.detail-section,
-.detail-side {
+.detail-section {
   display: flex;
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-}
-.detail-side {
-  gap: 24px;
-}
-.detail-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
-  align-items: start;
-  gap: 24px;
-}
-.detail-columns .state {
-  min-height: 0;
 }
 .detail-card {
   padding: 16px;
@@ -350,7 +384,7 @@
 }
 
 @media (max-width: 1023px) {
-  .detail-columns,
+  .title-overview,
   .place-top {
     grid-template-columns: minmax(0, 1fr);
   }

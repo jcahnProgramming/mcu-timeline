@@ -31,8 +31,29 @@ Compendium entry in the same change, or else a line in [docs/compendium-terms.md
 
 ## Timeline
 
-`src/timeline/`: `axis.ts` places years, `lanes.ts` maps universes to lanes, `layout.ts` packs segments into rows,
-`Plot.tsx` draws, `Timeline.tsx` runs the year panel and picks the layout for the screen size.
+`src/timeline/`: `Timeline.tsx` picks between two densities. Both share `years.ts`, `lanes.ts` and the year panel (`yearPanelState.tsx`).
+
+- **Calm** is the default: `calm.ts` has the rules (eras, columns, the year it opens on), `Calm.tsx` runs it, `CalmPlot.tsx` draws. On a phone it is a list of years.
+- **Everything view** (`Everything.tsx`, fetched only when chosen): `axis.ts` places years, `layout.ts` packs segments into rows, `Plot.tsx` draws.
+
+### Calm rules
+
+- The home page opens on **one lane, the Sacred Timeline, one era and one open year**: the first year from 2008 on with something in it.
+  Anything new must earn its place there. If it can wait, it goes behind a control that is already there.
+- Power tools live in **View options** and nowhere else: density, year scale, zoom, the key and the meanings. It starts closed.
+  More lanes come from "Show other universes".
+- Never remove a feature to make a screen calmer. Put it in a `Menu`, `PopPanel`, `Fold` or tab. One primary button a screen.
+- A column without bars still says "nothing entered yet", and so does an era. When the hidden lanes have something, say that instead.
+- What is in focus, by pointer **or** keyboard, stays full strength with its year, and the rest dims. No fade under reduced motion.
+- Shown lanes and density are saved in `mcu-timeline:timeline`. They are never part of a share link.
+
+### First visit
+
+`src/firstVisit.ts` decides, `StartCard.tsx` shows. The card is on `/` alone, with no query, for someone with no saved list or ticks. Any
+choice, a skip, or going to another page ends it for good. Someone who arrived at any other address, such as a share link or a title,
+doesn't get it for as long as the app stays open. It never covers anything or takes focus. When storage can't be read, it stays away. Settings can bring it back.
+
+### Everywhere on the timeline
 
 - A new universe also needs a lane: add its id to `DESIGN_LANES` in `lanes.ts`. A test fails until you do.
 - **A segment is in every year it covers**, not only the year it starts. After its first year it is marked "Continuing
@@ -66,13 +87,15 @@ Compendium entry in the same change, or else a line in [docs/compendium-terms.md
 `src/checklist/`: `filters.ts` decides what matches, `outline.ts` orders and totals it, `progress.ts` reads ticks,
 `store.ts` shares all of it with every page and tab. `src/saved.ts` is the localStorage layer underneath.
 
-- Three keys, each `{ "version": 1, … }`: `mcu-timeline:filters` (`list`, `default`), `mcu-timeline:progress`
-  (`watched`, a list of film and episode ids) and `mcu-timeline:preferences` (`shield`, `hideWatched`). Share links
+- Five keys, each `{ "version": 1, … }`: `mcu-timeline:filters` (`list`, `default`), `mcu-timeline:progress`
+  (`watched`, a list of film and episode ids), `mcu-timeline:preferences` (`shield`, `hideWatched`),
+  `mcu-timeline:timeline` (`universes`, `everything`) and `mcu-timeline:first-visit` (`card`). Share links
   carry the first two, so a change there needs a new share version too.
 - If a shape changes, raise its version and convert the old one in `saved.ts`. Anything unreadable is copied to
   `<key>:set-aside:<n>` and reported. Never delete or overwrite it without a copy.
 - Ids that aren't in the data are followed through `aliases.yaml`, or else kept, counted and ignored. Never drop them.
   The one exception is a share link, which holds only hashes: what this data can't name is counted and reported, not kept.
+- The checklist leads with Up next. The full list is in the fold "The whole list", and tools are in "List options".
 - "Hide watched" only hides rows. Counts and totals always cover the whole list.
 - `matching` in `filters.ts` is the only thing that decides what a list holds. An excluded universe leaves an entry out only
   when every segment is set in excluded universes. Crossovers don't count; an entry with no segments ignores universe filters.
@@ -105,8 +128,19 @@ Compendium entry in the same change, or else a line in [docs/compendium-terms.md
 - **A variant whose `introduced_by` is unwatched is hidden whole**: "A variant from <title>" and the count are all that is left.
   Its name must not be in a link's address, a tab title or an attribute either. `hrefOf` sees to the address.
 - Who is in a segment is hidden with the segment.
-- Reveals follow the path, so tabs and filters go in the query (`?tab=`).
+- Reveals follow the path, so tabs and filters go in the query (`?tab=`, see `PageTabs`).
+- Hidden parts of a Compendium story wait together in one fold. A revealed one moves to its place in the story, and focus goes with it:
+  that is what `RevealArea`'s `name` is for.
 - A season's or series' recap shows once everything *entered* under it is ticked, which can be less than the whole season.
+
+## Menus, pages and chunks
+
+- The masthead has three places (Timeline, Watch list, Compendium) and the tools. Checklist and Build are in the Watch list menu, and phones have the
+  same groups in the bottom tabs. It changes by its own width (container queries) and never wraps: check 360, 834, 1024, 1280, 1440 and 1920 px.
+- The timeline is in the first download. Every other page, the Everything view and the year panel are fetched when first needed: `lazy` inside
+  `<Chunk>`, which says when it is loading or failed. Nothing the timeline draws at first may import from `src/compendium/`, `src/recaps/` or `src/pages/`.
+- **A class used by two pages goes in `base.css` or in its component's own CSS file.** A page only loads its own CSS, so a rule
+  borrowed from another page's file works only for someone who went there first.
 
 ## Design
 

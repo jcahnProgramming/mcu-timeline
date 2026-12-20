@@ -1,0 +1,7 @@
+.story-place {
+  max-width: 760px;
+  color: var(--ink);
+}
+.story-place p {
+  margin-bottom: 8px;
+}

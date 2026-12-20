@@ -1,9 +1,10 @@
 // Opening, pinning and closing the year panel, and where it sits on each size of screen. Both densities use it.
 import {
-  useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode,
+  useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode,
 } from 'react'
 import type { Screen } from '../useScreen.ts'
 import type { Selection } from './years.ts'
+import './panel-frame.css'
 
 /** A place in the window, for putting the year panel near what was pointed at. */
 export type Point = { x: number; y: number }
@@ -25,7 +26,14 @@ export function usePanel({ mode, onYear, restore }: {
   restore: (opener: HTMLElement | null) => void
 }) {
   const [panel, setPanel] = useState<Panel | null>(null)
-  const element = useRef<HTMLElement>(null)
+  const shown = useRef<HTMLElement>(null)
+  // The panel is fetched on its own, so the first one can arrive after it was opened. It still gets the focus then.
+  const owedFocus = useRef(false)
+  const element = useCallback((node: HTMLElement | null) => {
+    shown.current = node
+    if (node && owedFocus.current) node.focus({ preventScroll: true })
+    if (node) owedFocus.current = false
+  }, [])
   const timer = useRef(0)
   const opener = useRef<HTMLElement | null>(null)
 
@@ -56,6 +64,7 @@ export function usePanel({ mode, onYear, restore }: {
   const close = () => {
     settle()
     const wasPinned = panel?.pinned
+    owedFocus.current = false
     setPanel(null)
     if (wasPinned) setReturnFocus((count) => count + 1)
   }
@@ -70,7 +79,9 @@ export function usePanel({ mode, onYear, restore }: {
   // Pinning moves focus into the panel, even from one pinned year to another. The preview never takes it.
   const [takeFocus, setTakeFocus] = useState(0)
   useEffect(() => {
-    if (takeFocus > 0) element.current?.focus({ preventScroll: true })
+    if (takeFocus === 0) return
+    if (shown.current) shown.current.focus({ preventScroll: true })
+    else owedFocus.current = true
   }, [takeFocus])
 
   const onEscape = useEffectEvent((event: KeyboardEvent) => {

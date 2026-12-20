@@ -1,5 +1,6 @@
 // Development only (see App.tsx). The filters and ids here are examples, not data.
-import { useState } from 'react'
+import { lazy, useState } from 'react'
+import { Chunk } from '../components/Chunk.tsx'
 import { Modal } from '../components/Modal.tsx'
 import {
   BackToTimeline, ComingSoon, LinkProblem, LoadFailed, Loading, NoAppearances, NoMatches, NoSuchEntry, NotEnteredYet, NothingFound, NothingHere, NotWrittenYet,
@@ -9,6 +10,9 @@ import { LoadError } from '../data/db.ts'
 import { ShareError } from '../share/link.ts'
 
 const FILTERS = [{ id: 'shorts', name: 'Shorts' }, { id: 'loki', name: 'Loki’s 2012 branch' }]
+
+const StillComing = lazy(() => new Promise<never>(() => {}))
+const NotComing = lazy(() => Promise.reject<never>(new Error('Failed to fetch dynamically imported module: example.js')))
 
 export default function ComponentsPage() {
   const toast = useToast()
@@ -43,6 +47,8 @@ export default function ComponentsPage() {
         <NotEnteredYet>Nobody has added anything here.</NotEnteredYet>
         <NothingHere title="Quiet year"><p>No story in any universe is set this year.</p></NothingHere>
         <Loading progress={null} shape="entries" />
+        <Chunk><StillComing /></Chunk>
+        <Chunk><NotComing /></Chunk>
         <NotWrittenYet name="Example" />
         <NoAppearances name="Example" mentions={0} />
         <NoAppearances name="Example" mentions={2} />

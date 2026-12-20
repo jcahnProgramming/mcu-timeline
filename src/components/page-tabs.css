@@ -1,0 +1,62 @@
+.page-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: var(--ink-panel) solid var(--rule);
+}
+.page-tabs nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.page-tabs nav a,
+.page-tabs nav a:hover {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: var(--ink-panel) solid var(--rule);
+  border-bottom: 0;
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.page-tabs nav a[aria-current],
+.page-tabs nav a[aria-current]:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.page-tabs > .bt {
+  margin-bottom: 6px;
+}
+.page-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.page-tab:focus {
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .page-tabs {
+    border-bottom: 0;
+  }
+  .page-tabs nav {
+    flex: 1 0 100%;
+    border-bottom: var(--ink-panel) solid var(--rule);
+  }
+  .page-tabs nav a {
+    flex: 1;
+    justify-content: center;
+  }
+  .page-tabs nav a,
+  .page-tabs nav a:hover {
+    padding: 0 8px;
+  }
+}

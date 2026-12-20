@@ -4,6 +4,7 @@ import type { Watchable } from '../data/queries.ts'
 import { isHidden } from '../shield/shield.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
 import { useShield } from '../shield/ShieldProvider.tsx'
+import './story-place.css'
 
 /** Who says a film or episode goes where it does in the story, and anything the data warns about. */
 export function StoryPlace({ item }: { item: Watchable }) {

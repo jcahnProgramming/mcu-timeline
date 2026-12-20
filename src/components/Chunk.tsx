@@ -4,6 +4,19 @@ import './states.css'
 
 const RELOADED = 'mcu-timeline:reloaded-for'
 
+let ahead = 0
+/** Fetches something before anyone asks for it. If that fails, nobody needs to know: asking for it tries again. */
+export async function fetchAhead(fetch: () => Promise<unknown>) {
+  ahead++
+  try {
+    await fetch()
+  } catch {
+    // See above.
+  } finally {
+    ahead--
+  }
+}
+
 /**
  * A new version of the site replaces the files of the old one, so a page that was open before then can't fetch the rest of
  * itself. Reloading fixes that, once for each file, so a connection that is down can't make it go round in circles.
@@ -11,7 +24,7 @@ const RELOADED = 'mcu-timeline:reloaded-for'
 export function reloadForNewVersion() {
   addEventListener('vite:preloadError', (event) => {
     // Offline, a reload would lose the page that is still working.
-    if (!navigator.onLine) return
+    if (!navigator.onLine || ahead > 0) return
     const file = event.payload.message
     try {
       if (sessionStorage.getItem(RELOADED) === file) return
@@ -37,7 +50,7 @@ class Boundary extends Component<{ children: ReactNode }, { error: Error | null 
       <section className="state state-failed" role="alert">
         <div className="state-strip"><span className="cap">Part of the app didn’t load</span></div>
         <div className="state-body">
-          <h1 className="disp state-title">Couldn’t load this page</h1>
+          <h1 className="disp state-title">Couldn’t load this part</h1>
           <p>The rest of it is working, and your list and ticks are safe on this device. Check your connection, then reload.</p>
           <div className="mono failure">Reason: {error.message}</div>
           <div className="state-actions">

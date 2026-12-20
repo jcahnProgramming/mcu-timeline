@@ -1,5 +1,5 @@
 // The home page's timeline. Calm by default: one lane, one era, one open year. The Everything view is the full one.
-import { lazy, useMemo, useRef, useState } from 'react'
+import { lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { savedTimeline, useSaved } from '../checklist/store.ts'
 import { Chunk } from '../components/Chunk.tsx'
@@ -11,6 +11,7 @@ import { useScreen } from '../useScreen.ts'
 import { AXIS_KINDS } from './axis.ts'
 import { Calm, CalmTitle, useCalmYears } from './Calm.tsx'
 import { canZoom, zoomed } from './CalmPlot.tsx'
+import { fetchYearPanelSoon } from './LazyYearPanel.tsx'
 import type { PlotHandle, View } from './Plot.tsx'
 import { UniverseChips, UniversePicker } from './Universes.tsx'
 import { pickableLanes, shownLanes } from './view.ts'
@@ -33,6 +34,10 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
   const shown = useMemo(() => shownLanes(lanes, view), [lanes, view])
   const start = useMemo(() => Math.min(FIRST_YEAR, edgeYears(segments)[0] ?? FIRST_YEAR), [segments])
   const calm = useCalmYears({ segments, universes, shown, start, present })
+
+  useEffect(() => {
+    return fetchYearPanelSoon()
+  }, [])
 
   const plot = useRef<PlotHandle>(null)
   const [plotView, setPlotView] = useState<View | null>(null)

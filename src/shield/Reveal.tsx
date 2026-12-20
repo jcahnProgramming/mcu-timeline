@@ -13,7 +13,7 @@ const ShieldIcon = () => (
 
 /**
  * Stands where something is hidden. The button goes once it is pressed, so focus moves to the nearest RevealArea, which
- * then holds what was hidden.
+ * then holds what was hidden. An area with a `name` can be drawn somewhere else once it is open, and focus follows it there.
  */
 export function Reveal({ id, what, of, unlocks }: {
   /** Several when one button opens them together. */
@@ -31,7 +31,8 @@ export function Reveal({ id, what, of, unlocks }: {
       onClick={(event) => {
         const area = event.currentTarget.closest<HTMLElement>('[data-reveal]')
         flushSync(() => reveal(...[id].flat()))
-        area?.focus({ preventScroll: true })
+        if (area?.isConnected) area.focus({ preventScroll: true })
+        else if (area?.dataset['reveal']) document.querySelector<HTMLElement>(`[data-reveal="${CSS.escape(area.dataset['reveal'])}"]`)?.focus()
       }}
     >
       <ShieldIcon />
@@ -43,8 +44,8 @@ export function Reveal({ id, what, of, unlocks }: {
   )
 }
 
-export const RevealArea = ({ className, children }: { className?: string; children: ReactNode }) => (
-  <div data-reveal tabIndex={-1} className={className}>{children}</div>
+export const RevealArea = ({ name = '', className, children }: { name?: string; className?: string; children: ReactNode }) => (
+  <div data-reveal={name} tabIndex={-1} className={className}>{children}</div>
 )
 
 /** A caveat about a title. Notes are free text and often give the plot away, so the shield hides all of them alike. */

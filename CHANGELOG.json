@@ -1,6 +1,29 @@
 {
   "releases": [
     {
+      "version": "0.7.0",
+      "date": "2026-12-19",
+      "title": "One thing at a time",
+      "sections": {
+        "New": [
+          "The timeline opens calm: one universe, one era and one open year, instead of everything at once. Pick an era from the tabs, and a year to open it. Years with nothing entered yet say so.",
+          "“Show other universes” adds the others, one at a time or all together. Your choice is remembered on this device.",
+          "Point at something on the timeline, or reach it with the keyboard, and it and its year stay bright while the rest steps back.",
+          "“View options” holds the year scale, zoom, the key and what the words mean. Press V to open it.",
+          "The full timeline from before, with every universe and every label, is still here. In View options it is called the Everything view, and the site remembers if you prefer it.",
+          "On a first visit, a small card asks where you want to start: browse the story, build a watch list, or look someone up. Skip it and it stays away. It never appears on a shared link or any page but the timeline. Settings can bring it back."
+        ],
+        "Improved": [
+          "The menu at the top has three things in it: Timeline, Watch list and Compendium. Your checklist and the list builder are both under Watch list, and nothing wraps onto a second line any more. Search, the spoiler shield and Settings sit on the right. Phones have the same groups along the bottom.",
+          "The checklist leads with what is up next, with one button to mark it watched, and the five after that. The whole list, with every series and season, and what you have watched fold out below. Sharing and the other list tools are under “List options”.",
+          "The list builder starts with ready-made lists. The separate choices for types, universes and seasons are under “Fine-tune”.",
+          "A title’s page is in tabs: an overview, then episodes, segments, recaps, filming places and sources. The overview says where the title sits, what comes before and after it, and who is in it.",
+          "A Compendium page is one column to read. Parts you haven’t unlocked wait together in one fold-out, which says what to watch next to open more. Quick facts, links to other sites and related entries fold out below.",
+          "The timeline has less to download before it appears. Other pages are fetched when you first open them."
+        ]
+      }
+    },
+    {
       "version": "0.6.0",
       "date": "2026-12-19",
       "title": "The Compendium",

@@ -313,8 +313,8 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 200px;
-  height: 200px;
+  width: 136px;
+  height: 136px;
   border: var(--ink-panel) solid var(--rule);
   background-color: var(--sunk);
 }
@@ -353,54 +353,21 @@
   min-width: 44px;
   min-height: 44px;
 }
-.entry-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
-  border-bottom: var(--ink-panel) solid var(--rule);
-}
-.entry-tabs nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.entry-tabs nav a,
-.entry-tabs nav a:hover {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 0 18px;
-  border: var(--ink-panel) solid var(--rule);
-  border-bottom: 0;
-  background: var(--panel);
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: none;
-}
-.entry-tabs nav a[aria-current],
-.entry-tabs nav a[aria-current]:hover {
-  background: var(--ink);
-  color: var(--on-ink);
-}
-.entry-tabs > .bt {
-  margin-bottom: 6px;
-}
-.entry-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-  align-items: start;
-  gap: 24px;
-}
-.entry-side {
+/* One column to read, with the rest folded away under it. */
+.entry-read {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
+  max-width: 760px;
 }
-.entry-side h2 {
-  margin-bottom: 8px;
+.entry-folds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.entry-folds .fold-body {
+  padding: 14px 16px;
 }
 .entry-facts {
   display: grid;
@@ -503,6 +470,18 @@
   margin: -8px 0;
   font-weight: 700;
 }
+.story .fold {
+  border-style: dashed;
+}
+.story .fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+}
+.story-next {
+  font-size: var(--fs-sm);
+}
 .story-sources {
   font-size: var(--fs-sm);
 }
@@ -602,11 +581,6 @@
   width: 28%;
 }
 
-@media (max-width: 1023px) {
-  .entry-columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (max-width: 640px) {
   .comp-types {
     flex-wrap: nowrap;
@@ -632,11 +606,11 @@
     padding: 16px;
   }
   .entry-emblem {
-    width: 132px;
-    height: 132px;
+    width: 104px;
+    height: 104px;
   }
   .entry-emblem .emblem {
-    --size: 100px !important;
+    --size: 80px !important;
   }
   .entry-intro {
     flex-basis: 100%;
@@ -646,21 +620,6 @@
   }
   .entry-definition {
     font-size: 19px;
-  }
-  .entry-tabs {
-    border-bottom: 0;
-  }
-  .entry-tabs nav {
-    flex: 1 0 100%;
-    border-bottom: var(--ink-panel) solid var(--rule);
-  }
-  .entry-tabs nav a {
-    flex: 1;
-    justify-content: center;
-  }
-  .entry-tabs nav a,
-  .entry-tabs nav a:hover {
-    padding: 0 8px;
   }
   .story {
     padding: 14px;

@@ -14,6 +14,7 @@ import { LaneCode } from '../timeline/LaneCode.tsx'
 import { laneStyle } from '../timeline/lanes.ts'
 import { countLabel } from '../timeline/years.ts'
 import { DetailPage } from './DetailPage.tsx'
+import '../components/filming.css'
 import './detail.css'
 
 const PLACE_KINDS: Record<Place['kind'], string> = {
