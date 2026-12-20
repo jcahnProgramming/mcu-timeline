@@ -1,0 +1,6 @@
+id: item-tempad
+type: item
+name: The TemPad
+description: The handheld device TVA staff use to open doors through time.
+source: { ref: source-mcu-wiki, locator: TemPad }
+related: [group-tva, item-timedoor]

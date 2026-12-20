@@ -1,0 +1,6 @@
+id: item-starforce-uniform
+type: item
+name: The Starforce uniform
+description: A green Kree combat suit that can change colour.
+source: { ref: source-mcu-wiki, locator: Starforce Uniform }
+related: [group-starforce, character-captain-marvel]

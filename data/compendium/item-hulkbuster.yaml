@@ -1,0 +1,6 @@
+id: item-hulkbuster
+type: item
+name: The Hulkbuster
+description: A giant suit of armour built to hold back the Hulk.
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLIV" }
+related: [character-iron-man, character-hulk]

@@ -1,0 +1,8 @@
+id: character-father-lantom
+type: character
+name: Father Lantom
+aliases: [Paul Lantom]
+description: The priest at Matt Murdock’s church.
+played_by: Peter McRobbie
+source: { ref: source-mcu-wiki, locator: Paul Lantom }
+related: [character-daredevil]

@@ -1,0 +1,8 @@
+id: character-ronan
+type: character
+name: Ronan
+aliases: [Ronan the Accuser]
+description: The Kree commander who leads the Accusers.
+played_by: Lee Pace
+source: { ref: source-mcu-wiki, locator: Ronan the Accuser }
+related: [group-accusers, group-kree]

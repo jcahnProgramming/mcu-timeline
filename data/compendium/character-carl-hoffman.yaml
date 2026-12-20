@@ -1,0 +1,7 @@
+id: character-carl-hoffman
+type: character
+name: Carl Hoffman
+description: A New York police detective, Christian Blake’s partner.
+played_by: Daryl Edwards
+source: { ref: source-mcu-wiki, locator: Carl Hoffman }
+related: [character-christian-blake]

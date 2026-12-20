@@ -1,0 +1,8 @@
+id: character-arclight
+type: character
+name: Arclight
+aliases: [Philippa Sontag]
+description: A mutant who lives in the Void.
+played_by: Jessica Walker
+source: { ref: source-mcu-wiki, locator: Arclight }
+related: [group-cassandras-gang]

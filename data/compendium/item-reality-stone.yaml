@@ -1,0 +1,6 @@
+id: item-reality-stone
+type: item
+name: The Reality Stone
+description: The red Infinity Stone, which can change what is real.
+source: { ref: source-mcu-wiki, locator: Reality Stone }
+related: [item-infinity-stones]

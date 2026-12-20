@@ -1,0 +1,6 @@
+id: character-rance
+type: character
+name: Rance
+description: A killer for hire.
+played_by: Craig Henningsen
+source: { ref: source-mcu-wiki, locator: Rance }

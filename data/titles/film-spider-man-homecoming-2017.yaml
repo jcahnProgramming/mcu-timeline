@@ -21,8 +21,20 @@ segments:
       after {the Battle of New York|concept-battle-of-new-york}. The job goes to
       {Damage Control|group-damage-control}, a department set up by the US government and
       {Tony Stark|character-iron-man}, who is Iron Man.
-    appears: [character-vulture, group-damage-control]
-    mentions: [concept-battle-of-new-york, character-iron-man]
+    facts_source: { ref: source-mcu-wiki, locator: "Spider-Man: Homecoming" }
+    appears:
+      - { id: character-vulture, type: lead }
+      - { id: group-toomes-crew, type: supporting }
+      - { id: group-damage-control, type: supporting }
+      - { id: character-anne-marie-hoag, type: guest }
+      - { id: character-agent-foster, type: guest }
+      - { id: concept-battle-of-new-york, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+      - { id: group-chitauri, type: unknown }
+    membership:
+      - { who: character-vulture, group: group-toomes-crew, how: member }
+      - { who: character-anne-marie-hoag, group: group-damage-control, how: member }
+      - { who: character-agent-foster, group: group-damage-control, how: member }
     filming:
       unknown: true
       note: >-
@@ -39,8 +51,130 @@ segments:
       Spider-Man is Peter Parker, a teenager. The Vulture is Adrian Toomes, a former salvage boss who sells
       weapons and has a suit that flies. The film's own title card says "eight years later", which would mean
       2020. Marvel's timeline book calls that a mistake and says four years passed, so we use the book's date.
-    appears: [character-spider-man, character-vulture, character-iron-man, group-damage-control]
-    mentions: [group-avengers, story-place-stark-tower]
+    facts_source: { ref: source-mcu-wiki, locator: "Spider-Man: Homecoming" }
+    appears:
+      - { id: character-spider-man, type: lead }
+      - { id: character-vulture, type: lead }
+      - { id: item-spider-man-suit, type: lead }
+      - { id: character-iron-man, type: supporting }
+      - { id: character-may-parker, type: supporting }
+      - { id: character-happy-hogan, type: supporting }
+      - { id: character-ned-leeds, type: supporting }
+      - { id: character-mj, type: supporting }
+      - { id: character-liz, type: supporting }
+      - { id: character-flash-thompson, type: supporting }
+      - { id: character-aaron-davis, type: supporting }
+      - { id: character-herman-schultz, type: supporting }
+      - { id: character-jackson-brice, type: supporting }
+      - { id: character-phineas-mason, type: supporting }
+      - { id: character-mac-gargan, type: supporting }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: group-toomes-crew, type: supporting }
+      - { id: group-damage-control, type: supporting }
+      - { id: item-vulture-suit, type: supporting }
+      - { id: item-homemade-spider-suit, type: supporting }
+      - { id: item-shocker-gauntlet, type: supporting }
+      - { id: item-alien-energy-core, type: supporting }
+      - { id: item-iron-spider, type: supporting }
+      - { id: item-stark-cargo-plane, type: supporting }
+      - { id: item-iron-man-armour, type: supporting }
+      - { id: character-doris-toomes, type: guest }
+      - { id: character-randy-vale, type: guest }
+      - { id: character-abe-brown, type: guest }
+      - { id: character-charles-murphy, type: guest }
+      - { id: character-cindy-moon, type: guest }
+      - { id: character-sally-avril, type: guest }
+      - { id: character-betty-brant, type: guest }
+      - { id: character-jason-ionello, type: guest }
+      - { id: character-seymour-oreilly, type: guest }
+      - { id: character-tiny-mckeever, type: guest }
+      - { id: character-coach-wilson, type: guest }
+      - { id: character-principal-morita, type: guest }
+      - { id: character-ms-warren, type: guest }
+      - { id: character-mr-harrington, type: guest }
+      - { id: character-mr-cobbwell, type: guest }
+      - { id: character-mr-hapgood, type: guest }
+      - { id: character-delmar, type: guest }
+      - { id: character-klev, type: guest }
+      - { id: character-marjorie, type: guest }
+      - { id: character-crimson, type: guest }
+      - { id: character-anne-marie-hoag, type: guest }
+      - { id: character-agent-foster, type: guest }
+      - { id: character-captain-america, type: cameo }
+      - { id: character-gary, type: cameo }
+      - { id: character-karen, type: voice }
+      - { id: character-friday, type: voice }
+      - { id: group-avengers, type: mentioned }
+      - { id: story-place-stark-tower, type: mentioned }
+      - { id: character-vision, type: mentioned }
+      - { id: character-annie, type: mentioned }
+      - { id: character-war-machine, type: mentioned }
+      - { id: character-black-widow, type: mentioned }
+      - { id: character-black-panther, type: mentioned }
+      - { id: character-ant-man, type: mentioned }
+      - { id: character-hulk, type: mentioned }
+      - { id: character-howard-stark, type: mentioned }
+      - { id: character-abraham-erskine, type: mentioned }
+      - { id: character-bucky-barnes, type: mentioned }
+      - { id: character-jim-morita, type: mentioned }
+      - { id: character-dum-dum-dugan, type: mentioned }
+      - { id: character-jacques-dernier, type: mentioned }
+      - { id: character-montgomery-falsworth, type: mentioned }
+      - { id: character-gabe-jones, type: mentioned }
+      - { id: character-hawkeye, type: mentioned }
+      - { id: character-thor, type: mentioned }
+      - { id: character-odin, type: mentioned }
+      - { id: group-howling-commandos, type: mentioned }
+      - { id: item-hulkbuster, type: mentioned }
+      - { id: item-thors-belt, type: mentioned }
+      - { id: character-murph, type: unknown }
+      - { id: character-kramer, type: unknown }
+      - { id: character-douglas, type: unknown }
+      - { id: character-ultron, type: unknown }
+      - { id: group-stark-industries, type: unknown }
+      - { id: item-web-shooters, type: unknown }
+      - { id: item-web-fluid, type: unknown }
+      - { id: item-spider-drone, type: unknown }
+      - { id: item-spider-tracer, type: unknown }
+      - { id: item-anti-gravity-gun, type: unknown }
+      - { id: item-ultron-gun, type: unknown }
+      - { id: item-phase-shifter, type: unknown }
+      - { id: item-cutting-torch, type: unknown }
+      - { id: item-ferry-gun, type: unknown }
+      - { id: item-dum-e, type: unknown }
+      - { id: item-stark-robot-u, type: unknown }
+      - { id: item-quinjet, type: unknown }
+      - { id: item-arc-reactor, type: unknown }
+      - { id: story-place-avengers-compound, type: unknown }
+    events:
+      - { who: character-jackson-brice, kind: dies, text: Toomes fires the wrong weapon at him. }
+    custody:
+      - { item: item-spider-man-suit, holder: character-spider-man, how: held, text: Tony Stark made it for him. }
+      - { item: item-spider-man-suit, holder: character-iron-man, how: taken, from: character-spider-man, text: Tony takes it back after the disaster on the ferry. }
+      - { item: item-spider-man-suit, holder: character-spider-man, how: given, from: character-iron-man, text: Peter finds it waiting on his bed. }
+      - { item: item-homemade-spider-suit, holder: character-spider-man, how: held, text: He goes back to it when he loses the Stark-made one. }
+      - { item: item-shocker-gauntlet, holder: character-jackson-brice, how: held }
+      - { item: item-shocker-gauntlet, holder: character-vulture, how: taken, from: character-jackson-brice }
+      - { item: item-shocker-gauntlet, holder: character-herman-schultz, how: given, from: character-vulture, text: Toomes hands Schultz a dead man’s weapon and his nickname. }
+      - { item: item-shocker-gauntlet, holder: character-tiny-mckeever, how: found, text: He picks it up after the fight outside the school. }
+      - { item: item-alien-energy-core, holder: character-spider-man, how: found, text: He and Ned pry it out of a weapon the sellers left behind. }
+      - { item: item-alien-energy-core, holder: character-ned-leeds, how: given, from: character-spider-man, text: Ned is still carrying it at the Washington Monument. }
+      - { item: item-alien-energy-core, holder: nobody, how: destroyed, from: character-ned-leeds, text: It blows up with the school team in the lift. }
+      - { item: item-vulture-suit, holder: character-vulture, how: held }
+      - { item: item-vulture-suit, holder: nobody, how: destroyed, from: character-vulture, text: It breaks down and explodes on the beach. }
+      - { item: item-iron-spider, holder: character-iron-man, how: created, text: "He offers it to Peter, who turns it down." }
+    locations:
+      - { who: character-spider-man, place: story-place-avengers-compound }
+      - { who: character-iron-man, place: story-place-avengers-compound }
+      - { who: character-happy-hogan, place: story-place-avengers-compound }
+      - { who: character-pepper-potts, place: story-place-avengers-compound }
+      - { who: item-iron-spider, place: story-place-avengers-compound }
+    membership:
+      - { who: character-vulture, group: group-toomes-crew, how: member }
+      - { who: character-herman-schultz, group: group-toomes-crew, how: member }
+      - { who: character-jackson-brice, group: group-toomes-crew, how: member }
+      - { who: character-phineas-mason, group: group-toomes-crew, how: member }
+      - { who: character-randy-vale, group: group-toomes-crew, how: member }
     filming:
       - place: place-franklin-k-lane-high-school
         depicts: Peter's school in Queens (exterior)

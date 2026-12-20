@@ -1,4 +1,5 @@
-// Lists every official placement and every filming entry nobody has checked first-hand yet.
+// Lists every official placement and every filming entry nobody has checked first-hand yet, and counts the facts about who is in
+// a segment and what happens to them by the source to check.
 // Usage: node scripts/verify-report.ts [dataDir]
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -14,7 +15,7 @@ function describeWhen(when: Segment['when']): string {
 export function verifyReport({ titles, sources, places }: Dataset): string {
   const sourceNames = new Map(sources.map((s) => [s.id, s.name]))
   const placeNames = new Map(places.map((p) => [p.id, p.name]))
-  const total = { placements: 0, filming: 0 }
+  const total = { placements: 0, filming: 0, facts: 0 }
   const lines: string[] = []
 
   const entry = (what: string, { ref, locator, via }: Citation) => [
@@ -26,6 +27,7 @@ export function verifyReport({ titles, sources, places }: Dataset): string {
   for (const title of titles) {
     const placements: string[][] = []
     const filming: string[][] = []
+    const facts = new Map<string, number>()
     const watchables: { id: string; story_order?: StoryOrder | undefined; segments: Segment[] }[] =
       title.kind === 'series' ? title.seasons.flatMap((season) => season.episodes) : [title]
 
@@ -41,19 +43,30 @@ export function verifyReport({ titles, sources, places }: Dataset): string {
           if (f.source.verification === 'first-hand') continue
           filming.push(entry(`${s.id}: ${placeNames.get(f.place)} → ${f.depicts ?? 'itself'}`, f.source))
         }
+        for (const { source } of [...s.appears, ...s.events, ...s.custody, ...s.locations, ...s.membership]) {
+          const cited = source ?? s.facts_source!
+          if (cited.verification === 'first-hand') continue
+          const name = `${s.id}: ${sourceNames.get(cited.ref)}${cited.locator ? `, ${cited.locator}` : ''}`
+          facts.set(name, (facts.get(name) ?? 0) + 1)
+        }
       }
     }
 
     total.placements += placements.length
     total.filming += filming.length
-    if (placements.length + filming.length === 0) continue
+    const factCount = [...facts.values()].reduce((sum, n) => sum + n, 0)
+    total.facts += factCount
+    if (placements.length + filming.length + factCount === 0) continue
     lines.push(title.name)
     if (placements.length > 0) lines.push(`  Official placements (${placements.length})`, ...placements.flat())
     if (filming.length > 0) lines.push(`  Filming locations (${filming.length})`, ...filming.flat())
+    if (factCount > 0) {
+      lines.push(`  Who is there and what happens to them (${factCount})`, ...[...facts].map(([name, n]) => `    [ ] ${name} (${n})`))
+    }
     lines.push('')
   }
 
-  lines.push(`Waiting for a first-hand check: ${total.placements} official placements, ${total.filming} filming entries.`)
+  lines.push(`Waiting for a first-hand check: ${total.placements} official placements, ${total.filming} filming entries, ${total.facts} facts about who is there.`)
   return lines.join('\n')
 }
 

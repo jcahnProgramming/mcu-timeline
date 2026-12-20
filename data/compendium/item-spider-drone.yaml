@@ -1,0 +1,7 @@
+id: item-spider-drone
+type: item
+name: The spider drone
+aliases: [Droney]
+description: A small flying robot that sits on the chest of Spider-Man’s suit.
+source: { ref: source-mcu-wiki, locator: Spider-Drone }
+related: [item-spider-man-suit]

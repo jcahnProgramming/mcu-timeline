@@ -1,0 +1,5 @@
+id: character-kramer
+type: character
+name: Kramer
+description: An art teacher at Peter Parker’s school.
+source: { ref: source-mcu-wiki, locator: Kramer }

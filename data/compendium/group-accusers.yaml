@@ -1,0 +1,6 @@
+id: group-accusers
+type: group
+name: The Accusers
+description: The part of the Kree army that hands out punishment, led by Ronan.
+source: { ref: source-mcu-wiki, locator: Accusers }
+related: [group-kree, character-ronan]

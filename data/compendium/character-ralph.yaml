@@ -1,0 +1,7 @@
+id: character-ralph
+type: character
+name: Ralph
+description: An office worker at the TVA.
+played_by: James Dryden
+source: { ref: source-mcu-wiki, locator: Ralph (TVA) }
+related: [group-tva]

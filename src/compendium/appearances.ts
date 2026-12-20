@@ -1,19 +1,29 @@
-import type { AppearanceKind, Segment } from '../data/queries.ts'
+import type { AppearanceType, Segment } from '../data/queries.ts'
 import { shieldSegment, type Shield, type ShownEntry } from '../shield/shield.ts'
 import { spanOf } from '../timeline/years.ts'
 
 export type ShownAppearance = {
   /** Through the shield already: a hidden one keeps its title, date and universe. */
   segment: Segment
-  /** "mentioned" only when nothing of the entry is really there. */
-  kind: AppearanceKind
+  /** The largest part any of the entry plays. "mentioned" only when nothing of it is really there. */
+  type: AppearanceType
   /** Which of the entry's variants are in it. Hidden ones are in here as their stand-ins. */
   variants: ShownEntry[]
-  /** How each of those is in it, by variant id. */
-  kinds: ReadonlyMap<string, AppearanceKind>
+  /** The part each of those plays, by variant id. */
+  types: ReadonlyMap<string, AppearanceType>
 }
 
-const STRENGTH: Record<AppearanceKind, number> = { appears: 0, setting: 1, mentioned: 2 }
+/** From the largest part to the smallest. */
+export const TYPE_NAMES: Record<AppearanceType, string> = {
+  lead: 'Lead / main', supporting: 'Supporting', guest: 'Guest', cameo: 'Cameo', voice: 'Voice only', flashback: 'Flashback',
+  unknown: 'Part unknown', setting: 'Set here', mentioned: 'Mentioned / photo',
+}
+const ORDER = Object.keys(TYPE_NAMES) as AppearanceType[]
+export const byPart = (a: { type: AppearanceType }, b: { type: AppearanceType }) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type)
+const larger = (a: AppearanceType, b: AppearanceType) => (ORDER.indexOf(a) <= ORDER.indexOf(b) ? a : b)
+
+/** Whether it is really there, and isn't only talked about. */
+export const isThere = (type: AppearanceType) => type !== 'mentioned'
 
 /** Dated parts first, in order, then those outside time, then those nobody can date. */
 const position = (segment: Segment): [number, number, number] => {
@@ -34,9 +44,9 @@ export function appearancesOf(entry: ShownEntry, segments: Segment[], shield: Sh
       const variants = here.filter(({ owner }) => owner !== entry)
       return {
         segment: shieldSegment(segment, shield),
-        kind: here.reduce((best, { kind }) => (STRENGTH[kind] < STRENGTH[best] ? kind : best), here[0]!.kind),
+        type: here.map(({ type }) => type).reduce(larger),
         variants: variants.map(({ owner }) => owner),
-        kinds: new Map(variants.map(({ owner, kind }) => [owner.id, kind])),
+        types: new Map(variants.map(({ owner, type }) => [owner.id, type])),
       }
     })
     .sort((a, b) => {

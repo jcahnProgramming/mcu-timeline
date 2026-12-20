@@ -1,0 +1,6 @@
+id: character-elliot-chipman
+type: character
+name: Elliot Chipman
+description: One of the Chipmans’ two sons.
+played_by: Nanak Phlora
+source: { ref: source-mcu-wiki, locator: Elliot Chipman }

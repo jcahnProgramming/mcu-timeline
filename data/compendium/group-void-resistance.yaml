@@ -1,0 +1,6 @@
+id: group-void-resistance
+type: group
+name: The resistance in the Void
+description: Heroes stranded in the Void who hold out against its ruler.
+source: { ref: source-mcu-wiki, locator: Resistance }
+related: [story-place-the-void, character-cassandra-nova]

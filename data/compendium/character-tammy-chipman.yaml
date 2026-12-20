@@ -1,0 +1,6 @@
+id: character-tammy-chipman
+type: character
+name: Tammy Chipman
+description: A customer at the car lot, with her husband and two sons.
+played_by: Sonita Henry
+source: { ref: source-mcu-wiki, locator: Tammy Chipman }

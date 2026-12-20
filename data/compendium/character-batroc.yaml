@@ -1,0 +1,7 @@
+id: character-batroc
+type: character
+name: Batroc
+aliases: [Georges Batroc, Batroc the Leaper]
+description: A pirate for hire who is known for his kicks.
+played_by: Georges St-Pierre
+source: { ref: source-mcu-wiki, locator: Batroc the Leaper }

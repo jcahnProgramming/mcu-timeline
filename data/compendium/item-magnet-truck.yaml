@@ -1,0 +1,6 @@
+id: item-magnet-truck
+type: item
+name: The magnet truck
+description: A truck with a giant magnet, driven by Cassandra Nova’s gang.
+source: { ref: source-mcu-wiki, locator: Mag Truck }
+related: [group-cassandras-gang]

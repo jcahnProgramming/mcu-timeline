@@ -1,0 +1,8 @@
+id: character-montgomery-falsworth
+type: character
+name: James Montgomery Falsworth
+aliases: [Monty]
+description: A British officer, one of the Howling Commandos.
+played_by: JJ Feild
+source: { ref: source-mcu-wiki, locator: James Montgomery Falsworth }
+related: [group-howling-commandos]

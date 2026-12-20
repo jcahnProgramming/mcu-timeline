@@ -1,0 +1,7 @@
+id: character-jan
+type: character
+name: Jan
+description: A man who helps guard a church tower in Tønsberg, Norway.
+played_by: Marek Oravec
+source: { ref: source-mcu-wiki, locator: Jan (Guard) }
+related: [story-place-tonsberg-tower]

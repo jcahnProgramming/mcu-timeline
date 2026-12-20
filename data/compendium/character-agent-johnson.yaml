@@ -1,0 +1,6 @@
+id: character-agent-johnson
+type: character
+name: Agent Johnson
+description: A S.H.I.E.L.D. agent who guards Project Pegasus.
+source: { ref: source-mcu-wiki, locator: Johnson (Project P.E.G.A.S.U.S.) }
+related: [group-shield]

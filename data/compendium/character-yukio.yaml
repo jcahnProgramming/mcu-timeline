@@ -1,0 +1,7 @@
+id: character-yukio
+type: character
+name: Yukio
+description: A cheerful member of the X-Men, and Negasonic Teenage Warhead’s girlfriend.
+played_by: Shioli Kutsuna
+source: { ref: source-mcu-wiki, locator: Yukio }
+related: [group-x-men]

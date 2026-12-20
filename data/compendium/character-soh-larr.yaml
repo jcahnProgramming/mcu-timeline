@@ -1,0 +1,7 @@
+id: character-soh-larr
+type: character
+name: Soh-Larr
+description: A Kree spy whom Starforce is sent to rescue.
+played_by: Chuku Modu
+source: { ref: source-mcu-wiki, locator: Soh-Larr }
+related: [group-kree]

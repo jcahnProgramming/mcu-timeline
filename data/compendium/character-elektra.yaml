@@ -1,0 +1,8 @@
+id: character-elektra
+type: character
+name: Elektra
+aliases: [Elektra Natchios]
+description: A fighter who uses a pair of short, three-pointed blades.
+played_by: Jennifer Garner
+source: { ref: source-mcu-wiki, locator: Elektra/Forgotten Elektra }
+related: [group-void-resistance]

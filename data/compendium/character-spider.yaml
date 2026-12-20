@@ -1,0 +1,6 @@
+id: character-spider
+type: character
+name: Spider
+description: A fighter pilot in the US Air Force.
+played_by: Matthew “Spider” Kimmel
+source: { ref: source-mcu-wiki, locator: Spider }

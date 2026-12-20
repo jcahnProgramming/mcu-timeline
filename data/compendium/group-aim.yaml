@@ -1,0 +1,7 @@
+id: group-aim
+type: group
+subtype: organisation
+name: A.I.M.
+aliases: [Advanced Idea Mechanics]
+description: A science company that makes advanced weapons and tools.
+source: { ref: source-mcu-wiki, locator: A.I.M. }

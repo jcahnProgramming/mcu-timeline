@@ -1,0 +1,7 @@
+id: character-druig
+type: character
+name: Druig
+description: One of the Eternals, who can control people’s minds.
+played_by: Barry Keoghan
+source: { ref: source-mcu-wiki, locator: Druig }
+related: [group-eternals, character-makkari]

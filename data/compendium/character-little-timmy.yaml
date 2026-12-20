@@ -1,0 +1,5 @@
+id: character-little-timmy
+type: character
+name: Little Timmy
+description: A boy shown in a wartime newsreel.
+source: { ref: source-mcu-wiki, locator: Little Timmy }

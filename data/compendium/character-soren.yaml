@@ -1,0 +1,7 @@
+id: character-soren
+type: character
+name: Soren
+description: A Skrull refugee, and the wife of Talos.
+played_by: Sharon Blynn
+source: { ref: source-mcu-wiki, locator: Soren }
+related: [character-talos, character-giah]

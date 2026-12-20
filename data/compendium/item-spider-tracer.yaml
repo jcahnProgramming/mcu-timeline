@@ -1,0 +1,6 @@
+id: item-spider-tracer
+type: item
+name: The spider tracer
+description: A tiny crawling tracker from Spider-Man’s suit.
+source: { ref: source-mcu-wiki, locator: Spider-Tracer }
+related: [item-spider-man-suit]

@@ -1,0 +1,6 @@
+id: group-frost-giants
+type: group
+name: The Frost Giants
+description: Giants from a frozen world, and old enemies of Asgard.
+source: { ref: source-mcu-wiki, locator: Frost Giants }
+related: [character-laufey]

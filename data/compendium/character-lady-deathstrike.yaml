@@ -1,0 +1,8 @@
+id: character-lady-deathstrike
+type: character
+name: Lady Deathstrike
+aliases: [Yuriko Oyama]
+description: A mutant with long metal claws in place of fingernails.
+played_by: Jade Lye
+source: { ref: source-mcu-wiki, locator: Lady Deathstrike }
+related: [group-cassandras-gang]

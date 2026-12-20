@@ -1,0 +1,6 @@
+id: character-charley
+type: character
+name: Charley
+description: A businessman in Los Angeles.
+played_by: Scott Rhima
+source: { ref: source-mcu-wiki, locator: Charley }

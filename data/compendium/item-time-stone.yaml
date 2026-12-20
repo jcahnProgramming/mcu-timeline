@@ -1,0 +1,6 @@
+id: item-time-stone
+type: item
+name: The Time Stone
+description: The green Infinity Stone, which controls time.
+source: { ref: source-mcu-wiki, locator: Time Stone }
+related: [item-infinity-stones]

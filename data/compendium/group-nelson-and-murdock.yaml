@@ -1,0 +1,7 @@
+id: group-nelson-and-murdock
+type: group
+subtype: organisation
+name: Nelson and Murdock
+description: The small law firm run by Foggy Nelson and Matt Murdock.
+source: { ref: source-mcu-wiki, locator: Nelson and Murdock }
+related: [character-daredevil, character-foggy-nelson]

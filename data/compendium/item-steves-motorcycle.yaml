@@ -1,0 +1,6 @@
+id: item-steves-motorcycle
+type: item
+name: Steve Rogers’s motorcycle
+description: The army motorcycle Captain America rides in World War II.
+source: { ref: source-mcu-wiki, locator: Steve Rogers' Motorcycle }
+related: [character-captain-america]

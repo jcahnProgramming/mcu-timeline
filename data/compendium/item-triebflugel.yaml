@@ -1,0 +1,6 @@
+id: item-triebflugel
+type: item
+name: The Triebflügel
+description: A Hydra aircraft that takes off straight up.
+source: { ref: source-mcu-wiki, locator: Focke-Wulf Triebflügel }
+related: [group-hydra]

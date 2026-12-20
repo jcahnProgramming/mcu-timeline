@@ -1,0 +1,6 @@
+id: item-stark-transponder
+type: item
+name: The Stark transponder
+description: A pocket radio beacon for calling Howard Stark’s plane.
+source: { ref: source-mcu-wiki, locator: Stark Transponder }
+related: [character-howard-stark]

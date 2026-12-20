@@ -1,0 +1,8 @@
+id: character-karen
+type: character
+name: Karen
+aliases: [Suit Lady]
+description: The talking computer built into Spider-Man’s suit.
+played_by: Jennifer Connelly
+source: { ref: source-mcu-wiki, locator: Karen }
+related: [item-spider-man-suit, character-spider-man]

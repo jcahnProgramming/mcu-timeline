@@ -1,0 +1,6 @@
+id: item-gambits-cards
+type: item
+name: Gambit’s cards
+description: Playing cards that Gambit charges with energy and throws.
+source: { ref: source-mcu-wiki, locator: Gambit's Playing Cards }
+related: [character-gambit]

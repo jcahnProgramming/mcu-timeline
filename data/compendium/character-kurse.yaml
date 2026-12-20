@@ -1,0 +1,7 @@
+id: character-kurse
+type: character
+name: Kurse
+aliases: [Algrim]
+description: A huge warrior of the Dark Elves, enemies of Asgard.
+played_by: Adewale Akinnuoye-Agbaje
+source: { ref: source-mcu-wiki, locator: Kurse }

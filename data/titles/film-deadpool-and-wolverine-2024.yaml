@@ -27,8 +27,26 @@ segments:
     note: >-
       He comes from another universe, {the one in Fox's X-Men films|concept-fox-x-men-universe}, and goes home
       when the Avengers turn him down.
-    appears: [character-deadpool/10005]
-    mentions: [group-avengers, concept-fox-x-men-universe]
+    facts_source: { ref: source-mcu-wiki, locator: Deadpool & Wolverine }
+    appears:
+      - { id: character-deadpool/10005, type: lead }
+      - { id: character-happy-hogan, type: supporting }
+      - { id: group-avengers, type: mentioned }
+      - { id: concept-fox-x-men-universe, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+      - { id: character-pepper-potts, type: mentioned }
+      - { id: character-spider-man, type: mentioned }
+      - { id: group-stark-industries, type: unknown }
+      - { id: item-cables-time-device, type: unknown }
+      - { id: story-place-avengers-compound, type: unknown }
+    events:
+      - { who: character-deadpool/10005, kind: crosses, to: universe-earth-616, text: He comes from his own universe to apply to the Avengers. }
+      - { who: character-deadpool/10005, kind: crosses, to: universe-earth-10005, text: "Turned down, he goes home." }
+    custody:
+      - { item: item-cables-time-device, holder: character-deadpool/10005, how: held, text: He uses it to travel between universes. }
+    locations:
+      - { who: character-deadpool/10005, place: story-place-avengers-compound }
+      - { who: character-happy-hogan, place: story-place-avengers-compound }
     crossovers:
       - universe: universe-earth-10005
         note: Deadpool comes from this universe and goes back to it.
@@ -48,15 +66,86 @@ segments:
       Deadpool is Wade Wilson, who has given up being a masked mercenary to sell used cars. No official year
       was found. The film opens in 2018 and then says "six years later", which gives 2024. The Mary Sue, a
       pop-culture site, reaches the same year.
+    facts_source: { ref: source-mcu-wiki, locator: Deadpool & Wolverine }
     appears:
-      - character-deadpool/10005
-      - character-wolverine/10005
-      - character-wolverine/worst
-      - character-deadpool/dogpool
-      - character-deadpool/nicepool
-      - character-cassandra-nova
-      - character-mr-paradox
-      - group-tva
+      - { id: character-deadpool/10005, type: lead }
+      - { id: character-wolverine/worst, type: lead }
+      - { id: item-time-ripper, type: lead }
+      - { id: character-cassandra-nova, type: supporting }
+      - { id: character-mr-paradox, type: supporting }
+      - { id: character-vanessa, type: supporting }
+      - { id: character-peter-w, type: supporting }
+      - { id: character-blind-al, type: supporting }
+      - { id: character-laura, type: supporting }
+      - { id: character-deadpool/dogpool, type: supporting }
+      - { id: character-deadpool/nicepool, type: supporting }
+      - { id: group-tva, type: supporting }
+      - { id: group-deadpool-corps, type: supporting }
+      - { id: item-tempad, type: supporting }
+      - { id: character-b-15, type: guest }
+      - { id: character-pyro, type: guest }
+      - { id: character-dopinder, type: guest }
+      - { id: character-negasonic-teenage-warhead, type: guest }
+      - { id: character-yukio, type: guest }
+      - { id: character-colossus, type: guest }
+      - { id: character-buck, type: guest }
+      - { id: character-shatterstar, type: guest }
+      - { id: character-tammy-chipman, type: guest }
+      - { id: character-mr-chipman, type: guest }
+      - { id: character-elliot-chipman, type: guest }
+      - { id: character-kevin-chipman, type: guest }
+      - { id: character-deadpool/ladypool, type: guest }
+      - { id: character-deadpool/kidpool, type: guest }
+      - { id: character-deadpool/headpool, type: guest }
+      - { id: character-deadpool/cowboypool, type: guest }
+      - { id: character-deadpool/babypool, type: guest }
+      - { id: character-deadpool/welshpool, type: guest }
+      - { id: character-deadpool/canadapool, type: guest }
+      - { id: character-wolverine/10005, type: mentioned }
+      - { id: character-dermot, type: mentioned }
+      - { id: character-ajax, type: mentioned }
+      - { id: character-sergei-valishnikov, type: mentioned }
+      - { id: character-deadpool/haroldpool, type: unknown }
+      - { id: character-deadpool/zenpool, type: unknown }
+      - { id: character-deadpool/samuraipool, type: unknown }
+      - { id: character-deadpool/scottishpool, type: unknown }
+      - { id: character-deadpool/2099, type: unknown }
+      - { id: character-deadpool/golden-age, type: unknown }
+      - { id: character-deadpool/richpool, type: unknown }
+      - { id: character-deadpool/kingpool, type: unknown }
+      - { id: character-deadpool/shortpool, type: unknown }
+      - { id: character-deadpool/foolpool, type: unknown }
+      - { id: group-minutemen, type: unknown }
+      - { id: group-paradoxs-crew, type: unknown }
+      - { id: item-deadpools-suit, type: unknown }
+      - { id: item-deadpools-swords, type: unknown }
+      - { id: item-deadpools-guns, type: unknown }
+      - { id: item-wolverines-suit, type: unknown }
+      - { id: item-adamantium, type: unknown }
+      - { id: item-sling-ring, type: unknown }
+      - { id: item-timedoor, type: unknown }
+      - { id: item-time-stick, type: unknown }
+    events:
+      - { who: character-wolverine/worst, kind: crosses, to: universe-earth-10005, text: "He comes out of the Void into Wade’s universe, and stays there." }
+      - { who: character-deadpool/dogpool, kind: crosses, to: universe-earth-10005, text: "She follows the Deadpools out of the Void, and Wade takes her home." }
+      - { who: character-laura, kind: crosses, to: universe-earth-10005, text: "She is brought out of the Void, and joins Wade’s friends for dinner." }
+      - { who: character-cassandra-nova, kind: crosses, to: universe-earth-10005, text: She follows Deadpool and Wolverine out of the Void to take the Time Ripper. }
+      - { who: character-deadpool/nicepool, kind: dies, text: Another Deadpool uses him as a shield against gunfire. }
+      - { who: character-pyro, kind: dies, text: Cassandra Nova kills him once he admits working against her. }
+      - { who: character-cassandra-nova, kind: dies, text: She is killed when the Time Ripper blows up. }
+    custody:
+      - { item: item-tempad, holder: character-deadpool/10005, how: held, text: He uses it to look for a living Wolverine. }
+      - { item: item-time-ripper, holder: character-mr-paradox, how: created, text: He has it built to end Wade’s universe quickly. }
+      - { item: item-time-ripper, holder: character-cassandra-nova, how: taken, from: character-mr-paradox, text: She means to use it on every universe. }
+      - { item: item-time-ripper, holder: nobody, how: destroyed, from: character-cassandra-nova, text: Deadpool and Wolverine short-circuit it together. }
+    membership:
+      - { who: character-deadpool/ladypool, group: group-deadpool-corps, how: member }
+      - { who: character-deadpool/kidpool, group: group-deadpool-corps, how: member }
+      - { who: character-deadpool/headpool, group: group-deadpool-corps, how: member }
+      - { who: character-deadpool/cowboypool, group: group-deadpool-corps, how: member }
+      - { who: character-deadpool/babypool, group: group-deadpool-corps, how: member }
+      - { who: character-deadpool/welshpool, group: group-deadpool-corps, how: member }
+      - { who: character-deadpool/canadapool, group: group-deadpool-corps, how: member }
     filming:
       - place: place-black-park
         depicts: The North Dakota woods where Wade digs up Logan's grave
@@ -76,8 +165,47 @@ segments:
     note: >-
       The offer comes from an official called {Mr. Paradox|character-mr-paradox}: a future in
       {the main Marvel universe|concept-the-sacred-timeline}.
-    appears: [character-deadpool/10005, character-mr-paradox, character-wolverine/worst]
-    mentions: [concept-the-sacred-timeline]
+    facts_source: { ref: source-mcu-wiki, locator: Deadpool & Wolverine }
+    appears:
+      - { id: character-deadpool/10005, type: lead }
+      - { id: character-mr-paradox, type: lead }
+      - { id: character-wolverine/worst, type: supporting }
+      - { id: item-time-ripper, type: supporting }
+      - { id: item-tempad, type: supporting }
+      - { id: character-ralph, type: guest }
+      - { id: concept-the-sacred-timeline, type: mentioned }
+      - { id: character-wolverine/10005, type: mentioned }
+      - { id: character-thor, type: mentioned }
+      - { id: character-captain-america, type: mentioned }
+      - { id: character-loki/616, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+      - { id: character-hulk, type: mentioned }
+      - { id: character-black-widow, type: mentioned }
+      - { id: character-hawkeye, type: mentioned }
+      - { id: character-scarlet-witch, type: mentioned }
+      - { id: character-ant-man, type: mentioned }
+      - { id: character-black-panther, type: mentioned }
+      - { id: character-falcon, type: mentioned }
+      - { id: character-bucky-barnes, type: mentioned }
+      - { id: character-dum-dum-dugan, type: mentioned }
+      - { id: character-jim-morita, type: mentioned }
+      - { id: character-montgomery-falsworth, type: mentioned }
+      - { id: character-batroc, type: mentioned }
+      - { id: character-miss-minutes, type: mentioned }
+      - { id: group-avengers, type: mentioned }
+      - { id: group-howling-commandos, type: mentioned }
+      - { id: group-minutemen, type: unknown }
+      - { id: group-paradoxs-crew, type: unknown }
+      - { id: item-timeline-monitor, type: unknown }
+      - { id: item-deadpools-suit, type: unknown }
+      - { id: item-time-stick, type: unknown }
+      - { id: item-baby-knife, type: unknown }
+    events:
+      - { who: character-deadpool/10005, kind: crosses, to: universe-tva, text: The TVA’s officers bring him in from his birthday party. }
+      - { who: character-wolverine/worst, kind: crosses, to: universe-tva, text: "Deadpool carries him in, unconscious." }
+    custody:
+      - { item: item-tempad, holder: character-mr-paradox, how: held }
+      - { item: item-tempad, holder: character-deadpool/10005, how: taken, from: character-mr-paradox, text: Deadpool steals it to look for another Wolverine. }
     filming:
       unknown: true
       note: >-
@@ -94,13 +222,115 @@ segments:
       The ruler is {Cassandra Nova|character-cassandra-nova}, twin sister of
       {Charles Xavier|character-charles-xavier}, who leads {the X-Men|group-x-men}. This Wolverine isn't the
       one from the X-Men films. He comes from another universe, and is also called Logan.
+    facts_source: { ref: source-mcu-wiki, locator: Deadpool & Wolverine }
     appears:
-      - character-deadpool/10005
-      - character-wolverine/worst
-      - character-cassandra-nova
-      - character-deadpool/dogpool
-      - character-deadpool/nicepool
-    mentions: [character-charles-xavier, group-x-men, group-tva]
+      - { id: character-deadpool/10005, type: lead }
+      - { id: character-wolverine/worst, type: lead }
+      - { id: character-cassandra-nova, type: lead }
+      - { id: character-laura, type: supporting }
+      - { id: character-johnny-storm, type: supporting }
+      - { id: character-elektra, type: supporting }
+      - { id: character-blade/resistance, type: supporting }
+      - { id: character-gambit, type: supporting }
+      - { id: character-pyro, type: supporting }
+      - { id: character-sabretooth, type: supporting }
+      - { id: character-deadpool/dogpool, type: supporting }
+      - { id: character-deadpool/nicepool, type: supporting }
+      - { id: character-alioth, type: supporting }
+      - { id: character-mr-paradox, type: supporting }
+      - { id: group-void-resistance, type: supporting }
+      - { id: group-cassandras-gang, type: supporting }
+      - { id: item-juggernauts-helmet, type: supporting }
+      - { id: item-sling-ring, type: supporting }
+      - { id: item-ol-betsy, type: supporting }
+      - { id: story-place-cassandras-lair, type: supporting }
+      - { id: character-juggernaut, type: guest }
+      - { id: character-toad, type: guest }
+      - { id: character-blob, type: guest }
+      - { id: character-charles-xavier, type: mentioned }
+      - { id: group-x-men, type: mentioned }
+      - { id: group-tva, type: mentioned }
+      - { id: character-magneto, type: mentioned }
+      - { id: character-punisher, type: mentioned }
+      - { id: character-quicksilver, type: mentioned }
+      - { id: character-mister-fantastic, type: mentioned }
+      - { id: character-cyclops, type: mentioned }
+      - { id: character-jean-grey, type: mentioned }
+      - { id: character-storm, type: mentioned }
+      - { id: character-beast, type: mentioned }
+      - { id: character-doctor-strange, type: mentioned }
+      - { id: item-magnetos-helmet, type: mentioned }
+      - { id: character-lady-deathstrike, type: unknown }
+      - { id: character-bullseye, type: unknown }
+      - { id: character-psylocke, type: unknown }
+      - { id: character-quill, type: unknown }
+      - { id: character-callisto, type: unknown }
+      - { id: character-arclight, type: unknown }
+      - { id: character-azazel, type: unknown }
+      - { id: character-the-russian, type: unknown }
+      - { id: group-fantastic-four, type: unknown }
+      - { id: item-deadpools-swords, type: unknown }
+      - { id: item-deadpools-guns, type: unknown }
+      - { id: item-wolverines-suit, type: unknown }
+      - { id: item-adamantium, type: unknown }
+      - { id: item-blades-sword, type: unknown }
+      - { id: item-blades-glaive, type: unknown }
+      - { id: item-gambits-cards, type: unknown }
+      - { id: item-gambits-staff, type: unknown }
+      - { id: item-elektras-sai, type: unknown }
+      - { id: item-punishers-weapons, type: unknown }
+      - { id: item-fantasticar, type: unknown }
+      - { id: item-magnet-truck, type: unknown }
+      - { id: item-prison-ball, type: unknown }
+      - { id: item-xaviers-wheelchair, type: unknown }
+      - { id: item-time-stone, type: unknown }
+      - { id: item-reality-stone, type: unknown }
+      - { id: item-infinity-stones, type: unknown }
+    events:
+      - { who: character-deadpool/10005, kind: crosses, to: universe-the-void, text: Mr. Paradox has him thrown into the Void. }
+      - { who: character-wolverine/worst, kind: crosses, to: universe-the-void, text: "Mr. Paradox has him thrown into the Void, along with Deadpool." }
+      - { who: character-sabretooth, kind: dies, text: Wolverine beats him in a very short fight. }
+      - { who: character-johnny-storm, kind: dies, text: Cassandra Nova kills him for what Deadpool says he said about her. }
+      - { who: character-juggernaut, kind: dies, text: Laura kills him for his helmet. }
+      - { who: character-toad, kind: dies, text: Blade kills him in the battle at the base. }
+      - { who: character-blob, kind: dies, text: Blade kills him in the battle at the base. }
+      - { who: character-azazel, kind: dies, text: Blade kills him in the battle at the base. }
+      - { who: character-quill, kind: dies, text: Elektra kills her in the battle at the base. }
+      - { who: character-callisto, kind: dies, text: The resistance kill her in the battle at the base. }
+      - { who: story-place-cassandras-lair, kind: destroyed, text: Alioth swallows the whole base. }
+    custody:
+      - { item: item-juggernauts-helmet, holder: character-juggernaut, how: held }
+      - { item: item-juggernauts-helmet, holder: character-laura, how: taken, from: character-juggernaut, text: She takes it from him in the battle. }
+      - { item: item-juggernauts-helmet, holder: character-deadpool/10005, how: given, from: character-laura }
+      - { item: item-juggernauts-helmet, holder: character-cassandra-nova, how: given, from: character-deadpool/10005, text: He jams it on her head to shut off her powers. }
+      - { item: item-juggernauts-helmet, holder: character-deadpool/10005, how: taken, from: character-cassandra-nova, text: He pulls it off again so that she can save herself. }
+      - { item: item-sling-ring, holder: character-cassandra-nova, how: held, text: It belonged to a Doctor Strange. She opens the way out of the Void with it. }
+      - { item: item-ol-betsy, holder: character-deadpool/nicepool, how: held }
+      - { item: item-ol-betsy, holder: character-deadpool/10005, how: given, from: character-deadpool/nicepool, text: Nicepool lends it for the drive to the borderlands. }
+    locations:
+      - { who: character-cassandra-nova, place: story-place-cassandras-lair }
+      - { who: character-deadpool/10005, place: story-place-cassandras-lair }
+      - { who: character-wolverine/worst, place: story-place-cassandras-lair }
+      - { who: character-johnny-storm, place: story-place-cassandras-lair }
+      - { who: character-laura, place: story-place-cassandras-lair }
+      - { who: character-elektra, place: story-place-cassandras-lair }
+      - { who: character-blade/resistance, place: story-place-cassandras-lair }
+      - { who: character-gambit, place: story-place-cassandras-lair }
+      - { who: character-juggernaut, place: story-place-cassandras-lair }
+      - { who: character-pyro, place: story-place-cassandras-lair }
+      - { who: item-juggernauts-helmet, place: story-place-cassandras-lair }
+    membership:
+      - { who: character-johnny-storm, group: group-void-resistance, how: member }
+      - { who: character-laura, group: group-void-resistance, how: member }
+      - { who: character-elektra, group: group-void-resistance, how: member }
+      - { who: character-blade/resistance, group: group-void-resistance, how: member }
+      - { who: character-gambit, group: group-void-resistance, how: member }
+      - { who: character-pyro, group: group-cassandras-gang, how: member }
+      - { who: character-sabretooth, group: group-cassandras-gang, how: member }
+      - { who: character-juggernaut, group: group-cassandras-gang, how: member }
+      - { who: character-toad, group: group-cassandras-gang, how: member }
+      - { who: character-blob, group: group-cassandras-gang, how: member }
+      - { who: character-azazel, group: group-cassandras-gang, how: member }
     filming:
       - place: place-pitstone-quarry
         depicts: The Void, by the ruined 20th Century Fox logo

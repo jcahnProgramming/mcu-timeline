@@ -1,0 +1,7 @@
+id: character-thanos
+type: character
+name: Thanos
+description: A warlord who set out to wipe out half of all life.
+played_by: Josh Brolin
+source: { ref: source-mcu-wiki, locator: Thanos }
+related: [character-eros, item-infinity-gauntlet]

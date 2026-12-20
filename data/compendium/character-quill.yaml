@@ -1,0 +1,7 @@
+id: character-quill
+type: character
+name: Quill
+description: A mutant who lives in the Void.
+played_by: Nilly Cetin
+source: { ref: source-mcu-wiki, locator: Quill }
+related: [group-cassandras-gang]

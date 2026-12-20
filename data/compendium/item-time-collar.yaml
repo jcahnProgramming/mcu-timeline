@@ -1,0 +1,6 @@
+id: item-time-collar
+type: item
+name: The Time Collar
+description: A collar the TVA puts on prisoners so that it can rewind them.
+source: { ref: source-mcu-wiki, locator: Time Collar }
+related: [group-tva, item-time-twister]

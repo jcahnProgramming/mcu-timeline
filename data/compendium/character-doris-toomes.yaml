@@ -1,0 +1,7 @@
+id: character-doris-toomes
+type: character
+name: Doris Toomes
+description: Adrian Toomes’s wife.
+played_by: Garcelle Beauvais
+source: { ref: source-mcu-wiki, locator: Doris Toomes }
+related: [character-vulture]

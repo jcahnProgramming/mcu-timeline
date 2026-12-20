@@ -1,0 +1,8 @@
+id: character-happy-hogan
+type: character
+name: Happy Hogan
+aliases: [Harold Hogan]
+description: Tony Stark’s driver, bodyguard and friend.
+played_by: Jon Favreau
+source: { ref: source-mcu-wiki, locator: Happy Hogan }
+related: [character-iron-man, group-stark-industries]

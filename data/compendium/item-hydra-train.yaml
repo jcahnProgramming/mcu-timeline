@@ -1,0 +1,6 @@
+id: item-hydra-train
+type: item
+name: The Hydra train
+description: An armoured express train that carries Hydra’s weapons and people.
+source: { ref: source-mcu-wiki, locator: Schnellzug EB912 }
+related: [group-hydra]

@@ -1,0 +1,6 @@
+id: story-place-tonsberg-tower
+type: place
+name: The church tower at Tønsberg
+description: An old stone church in Norway, where something has been hidden for centuries.
+source: { ref: source-mcu-wiki, locator: Castle Rock Tower }
+related: [item-tesseract, character-church-keeper]

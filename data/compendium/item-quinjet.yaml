@@ -1,0 +1,6 @@
+id: item-quinjet
+type: item
+name: The Quinjet
+description: The jet the Avengers travel in.
+source: { ref: source-mcu-wiki, locator: Quinjet }
+related: [group-avengers]

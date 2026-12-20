@@ -1,0 +1,7 @@
+id: character-erik-selvig
+type: character
+name: Erik Selvig
+description: A physicist who studies the stars, and a friend of Thor’s.
+played_by: Stellan Skarsgård
+source: { ref: source-mcu-wiki, locator: Erik Selvig }
+related: [character-thor]

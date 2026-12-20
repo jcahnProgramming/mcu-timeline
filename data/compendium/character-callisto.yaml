@@ -1,0 +1,7 @@
+id: character-callisto
+type: character
+name: Callisto
+description: A mutant who lives in the Void.
+played_by: Chloe Kibble
+source: { ref: source-mcu-wiki, locator: Callisto }
+related: [group-cassandras-gang]

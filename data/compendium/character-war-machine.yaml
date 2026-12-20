@@ -1,0 +1,8 @@
+id: character-war-machine
+type: character
+name: War Machine
+aliases: [James Rhodes, Rhodey]
+description: A US Air Force officer who fights in armour built by Tony Stark.
+played_by: Don Cheadle
+source: { ref: source-mcu-wiki, locator: James Rhodes }
+related: [character-iron-man, group-avengers]

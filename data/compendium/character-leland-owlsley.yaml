@@ -1,0 +1,7 @@
+id: character-leland-owlsley
+type: character
+name: Leland Owlsley
+description: The accountant who hides a crime boss’s money.
+played_by: Bob Gunton
+source: { ref: source-mcu-wiki, locator: Leland Owlsley }
+related: [character-wilson-fisk]

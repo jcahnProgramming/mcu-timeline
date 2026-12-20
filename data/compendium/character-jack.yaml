@@ -1,0 +1,7 @@
+id: character-jack
+type: character
+name: Jack
+description: The young son of Phastos and Ben.
+played_by: Esai Daniel Cross
+source: { ref: source-mcu-wiki, locator: Jack (Son) }
+related: [character-phastos, character-ben]

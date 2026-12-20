@@ -1,0 +1,6 @@
+id: group-starforce
+type: group
+name: Starforce
+description: The Kree’s small team of elite soldiers.
+source: { ref: source-mcu-wiki, locator: Starforce }
+related: [group-kree, character-yon-rogg]

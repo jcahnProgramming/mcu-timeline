@@ -1,0 +1,6 @@
+id: group-asgardians
+type: group
+name: The Asgardians
+description: The people of Asgard, whom the Vikings took for gods.
+source: { ref: source-mcu-wiki, locator: Asgardians }
+related: [character-thor, character-odin]

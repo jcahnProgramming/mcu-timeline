@@ -1,0 +1,8 @@
+id: character-brock-rumlow
+type: character
+name: Brock Rumlow
+aliases: [Crossbones]
+description: The leader of a S.H.I.E.L.D. combat team.
+played_by: Frank Grillo
+source: { ref: source-mcu-wiki, locator: Brock Rumlow/New York Time Heist }
+related: [group-strike]

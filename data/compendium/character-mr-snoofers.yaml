@@ -1,0 +1,6 @@
+id: character-mr-snoofers
+type: character
+name: Mr. Snoofers
+description: A cat Nick Fury once had.
+source: { ref: source-mcu-wiki, locator: Mr. Snoofers }
+related: [character-nick-fury]

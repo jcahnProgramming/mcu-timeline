@@ -1,0 +1,6 @@
+id: group-the-hand
+type: group
+name: The Hand
+description: An ancient secret society of ninja.
+source: { ref: source-mcu-wiki, locator: Hand }
+related: [character-nobu, character-madame-gao]

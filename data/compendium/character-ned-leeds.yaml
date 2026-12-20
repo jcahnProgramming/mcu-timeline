@@ -1,0 +1,7 @@
+id: character-ned-leeds
+type: character
+name: Ned Leeds
+description: Peter Parker’s best friend.
+played_by: Jacob Batalon
+source: { ref: source-mcu-wiki, locator: Ned Leeds }
+related: [character-spider-man]

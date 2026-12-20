@@ -1,0 +1,6 @@
+id: group-deadpool-corps
+type: group
+name: The Deadpool Corps
+description: An army of Deadpools from many different universes.
+source: { ref: source-mcu-wiki, locator: Deadpool Corps }
+related: [character-deadpool]

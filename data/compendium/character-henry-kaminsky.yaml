@@ -1,0 +1,5 @@
+id: character-henry-kaminsky
+type: character
+name: Henry Kaminsky
+description: A young man waiting to join the US Army.
+source: { ref: source-mcu-wiki, locator: Henry Kaminsky }

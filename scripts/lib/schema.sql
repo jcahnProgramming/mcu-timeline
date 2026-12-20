@@ -248,16 +248,117 @@ CREATE TABLE related_entries (
   PRIMARY KEY (entry_id, related_id)
 ) STRICT, WITHOUT ROWID;
 
--- Who and what is in a segment. For an entry with variants, the row names the variant.
+-- Where one variant turns into, or splits off from, another.
+CREATE TABLE variant_origins (
+  entry_id       TEXT PRIMARY KEY REFERENCES entries (id),
+  from_id        TEXT NOT NULL REFERENCES entries (id),
+  segment_id     TEXT NOT NULL REFERENCES segments (id),
+  kind           TEXT NOT NULL CHECK (kind IN ('branch', 'copy', 'becomes')),
+  source_id      TEXT NOT NULL REFERENCES sources (id),
+  source_locator TEXT,
+  source_via_id  TEXT REFERENCES sources (id),
+  verification   TEXT NOT NULL CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by    TEXT,
+  verified_on    TEXT
+) STRICT, WITHOUT ROWID;
+
+-- Who and what is in a segment, and the part it plays. For an entry with variants, the row names the variant.
+-- unknown: it is there, and no source says what part it has.
 -- setting: the segment is set in the universe this entry is about. Worked out by the build, never written by hand.
 CREATE TABLE appearances (
   segment_id TEXT NOT NULL REFERENCES segments (id),
   entry_id   TEXT NOT NULL REFERENCES entries (id),
   position   INTEGER NOT NULL,
-  kind       TEXT NOT NULL CHECK (kind IN ('appears', 'mentioned', 'setting')),
-  PRIMARY KEY (segment_id, entry_id)
+  type       TEXT NOT NULL CHECK (type IN ('lead', 'supporting', 'guest', 'cameo', 'voice', 'flashback', 'mentioned', 'unknown', 'setting')),
+  -- All NULL for a setting: nobody wrote it down.
+  source_id      TEXT REFERENCES sources (id),
+  source_locator TEXT,
+  source_via_id  TEXT REFERENCES sources (id),
+  verification   TEXT CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by    TEXT,
+  verified_on    TEXT,
+  PRIMARY KEY (segment_id, entry_id),
+  CHECK ((type = 'setting') = (source_id IS NULL)),
+  CHECK ((type = 'setting') = (verification IS NULL))
 ) STRICT, WITHOUT ROWID;
 CREATE INDEX appearances_by_entry ON appearances (entry_id);
+
+-- What happens to a character, group or place. The first appearance is not here: the app works it out from the dates.
+CREATE TABLE life_events (
+  segment_id     TEXT NOT NULL REFERENCES segments (id),
+  position       INTEGER NOT NULL, -- the order things happen within the segment
+  entry_id       TEXT NOT NULL REFERENCES entries (id),
+  kind           TEXT NOT NULL CHECK (kind IN (
+    'dies', 'returns', 'missing', 'blip', 'unblip', 'crosses', 'becomes', 'formed', 'disbanded', 'reformed', 'built', 'destroyed', 'restored')),
+  to_universe_id TEXT REFERENCES universes (id),
+  text           TEXT NOT NULL,
+  source_id      TEXT NOT NULL REFERENCES sources (id),
+  source_locator TEXT,
+  source_via_id  TEXT REFERENCES sources (id),
+  verification   TEXT NOT NULL CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by    TEXT,
+  verified_on    TEXT,
+  PRIMARY KEY (segment_id, position),
+  CHECK ((kind = 'crosses') = (to_universe_id IS NOT NULL))
+) STRICT, WITHOUT ROWID;
+CREATE INDEX life_events_by_entry ON life_events (entry_id);
+
+-- Who has an item, one row each time that changes or is said again. What lies between two rows is not known unless the
+-- second says so, with the same "from" or with how = 'kept'. The app never fills a gap in.
+CREATE TABLE custody (
+  item_id        TEXT NOT NULL REFERENCES entries (id),
+  position       INTEGER NOT NULL, -- in the order it happened, across every title
+  segment_id     TEXT NOT NULL REFERENCES segments (id),
+  holder_kind    TEXT NOT NULL CHECK (holder_kind IN ('entry', 'nobody', 'unknown')),
+  holder_id      TEXT REFERENCES entries (id),
+  how            TEXT NOT NULL CHECK (how IN (
+    'held', 'kept', 'found', 'given', 'taken', 'traded', 'created', 'copied', 'split', 'destroyed', 'restored', 'lost', 'unknown')),
+  from_kind      TEXT CHECK (from_kind IN ('entry', 'nobody', 'unknown')), -- NULL = no source says
+  from_id        TEXT REFERENCES entries (id),
+  text           TEXT,
+  order_note     TEXT, -- set when nobody knows whether this came before or after the row next to it
+  source_id      TEXT NOT NULL REFERENCES sources (id),
+  source_locator TEXT,
+  source_via_id  TEXT REFERENCES sources (id),
+  verification   TEXT NOT NULL CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by    TEXT,
+  verified_on    TEXT,
+  PRIMARY KEY (item_id, position),
+  CHECK ((holder_kind = 'entry') = (holder_id IS NOT NULL)),
+  CHECK ((from_kind IS 'entry') = (from_id IS NOT NULL))
+) STRICT, WITHOUT ROWID;
+
+-- Where someone or something is, as a place in the Compendium. Where it was filmed is filming_locations.
+CREATE TABLE story_locations (
+  segment_id     TEXT NOT NULL REFERENCES segments (id),
+  position       INTEGER NOT NULL,
+  entry_id       TEXT NOT NULL REFERENCES entries (id),
+  place_id       TEXT NOT NULL REFERENCES entries (id),
+  source_id      TEXT NOT NULL REFERENCES sources (id),
+  source_locator TEXT,
+  source_via_id  TEXT REFERENCES sources (id),
+  verification   TEXT NOT NULL CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by    TEXT,
+  verified_on    TEXT,
+  PRIMARY KEY (segment_id, position)
+) STRICT, WITHOUT ROWID;
+
+-- Who is in a group. member: here, and that is all a source says. still and left: ever since the row before.
+CREATE TABLE memberships (
+  segment_id     TEXT NOT NULL REFERENCES segments (id),
+  position       INTEGER NOT NULL,
+  entry_id       TEXT NOT NULL REFERENCES entries (id),
+  group_id       TEXT NOT NULL REFERENCES entries (id),
+  how            TEXT NOT NULL CHECK (how IN ('joined', 'member', 'still', 'left')),
+  source_id      TEXT NOT NULL REFERENCES sources (id),
+  source_locator TEXT,
+  source_via_id  TEXT REFERENCES sources (id),
+  verification   TEXT NOT NULL CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by    TEXT,
+  verified_on    TEXT,
+  PRIMARY KEY (segment_id, position)
+) STRICT, WITHOUT ROWID;
+CREATE INDEX memberships_by_group ON memberships (group_id);
 
 CREATE TABLE id_aliases (
   old_id TEXT PRIMARY KEY,

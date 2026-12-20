@@ -1,0 +1,8 @@
+id: character-thena
+type: character
+name: Thena
+description: One of the Eternals, who makes weapons out of pure energy.
+played_by: Angelina Jolie
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Thena }
+related: [group-eternals, character-gilgamesh]

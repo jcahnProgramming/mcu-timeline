@@ -1,0 +1,6 @@
+id: story-place-lawsons-laboratory
+type: place
+name: Dr. Lawson’s laboratory
+description: A spaceship that Dr. Lawson used as a laboratory, hidden in orbit around Earth.
+source: { ref: source-mcu-wiki, locator: Mar-Vell's Laboratory }
+related: [character-wendy-lawson]

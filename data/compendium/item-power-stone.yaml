@@ -1,0 +1,6 @@
+id: item-power-stone
+type: item
+name: The Power Stone
+description: The purple Infinity Stone, a source of destructive power.
+source: { ref: source-mcu-wiki, locator: Power Stone }
+related: [item-infinity-stones]

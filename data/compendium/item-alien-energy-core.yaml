@@ -1,0 +1,7 @@
+id: item-alien-energy-core
+type: item
+name: The alien energy core
+aliases: [Chitauri energy core]
+description: A glowing purple power cell from a Chitauri weapon.
+source: { ref: source-mcu-wiki, locator: Chitauri Energy Core }
+related: [group-chitauri]

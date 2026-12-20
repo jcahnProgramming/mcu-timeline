@@ -1,0 +1,6 @@
+id: item-time-twister
+type: item
+name: The Time Twister
+description: A remote control that rewinds whoever wears the matching collar.
+source: { ref: source-mcu-wiki, locator: Time Twister }
+related: [group-tva, item-time-collar]

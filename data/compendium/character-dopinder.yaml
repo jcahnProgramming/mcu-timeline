@@ -1,0 +1,7 @@
+id: character-dopinder
+type: character
+name: Dopinder
+description: A taxi driver who is friends with Wade Wilson.
+played_by: Karan Soni
+source: { ref: source-mcu-wiki, locator: Dopinder }
+related: [character-deadpool]

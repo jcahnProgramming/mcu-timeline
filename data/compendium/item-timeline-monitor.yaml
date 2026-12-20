@@ -1,0 +1,6 @@
+id: item-timeline-monitor
+type: item
+name: The TVA’s timeline monitor
+description: The screen on which the TVA watches time flow and spots new branches.
+source: { ref: source-mcu-wiki, locator: Chrono Monitor }
+related: [group-tva, concept-the-sacred-timeline]

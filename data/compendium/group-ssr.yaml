@@ -1,0 +1,8 @@
+id: group-ssr
+type: group
+subtype: organisation
+name: The SSR
+aliases: [Strategic Scientific Reserve]
+description: An Allied spy agency set up in World War II to fight Hydra.
+source: { ref: source-mcu-wiki, locator: Strategic Scientific Reserve }
+related: [character-chester-phillips, group-hydra]

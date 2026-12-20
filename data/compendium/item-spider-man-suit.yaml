@@ -1,0 +1,6 @@
+id: item-spider-man-suit
+type: item
+name: The Stark-made Spider-Man suit
+description: A high-tech Spider-Man suit that Tony Stark lends Peter Parker.
+source: { ref: source-mcu-wiki, locator: Spider-Man Suit }
+related: [character-spider-man, character-iron-man, character-karen]

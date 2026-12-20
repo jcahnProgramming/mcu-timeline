@@ -1,0 +1,6 @@
+id: character-abe-brown
+type: character
+name: Abe Brown
+description: A member of the school quiz team.
+played_by: Abraham Attah
+source: { ref: source-mcu-wiki, locator: Abe Brown }

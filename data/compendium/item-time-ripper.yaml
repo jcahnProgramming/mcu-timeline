@@ -1,0 +1,6 @@
+id: item-time-ripper
+type: item
+name: The Time Ripper
+description: A machine that can destroy a whole timeline in one go.
+source: { ref: source-mcu-wiki, locator: Time Ripper }
+related: [character-mr-paradox, group-tva]

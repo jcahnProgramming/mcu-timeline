@@ -1,0 +1,7 @@
+id: character-ebony-maw
+type: character
+name: Ebony Maw
+description: One of the fighters Thanos calls his children, who moves things by thought.
+played_by: Tom Vaughan-Lawlor
+source: { ref: source-mcu-wiki, locator: Ebony Maw }
+related: [group-black-order, character-thanos]

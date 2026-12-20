@@ -1,0 +1,7 @@
+id: character-cyclops
+type: character
+name: Cyclops
+aliases: [Scott Summers]
+description: A leader of the X-Men who fires beams from his eyes.
+source: { ref: source-mcu-wiki, locator: Cyclops/Mutant Genocide }
+related: [group-x-men]

@@ -1,0 +1,7 @@
+id: character-alioth
+type: character
+name: Alioth
+description: A vast, living storm cloud that eats whatever it finds in the Void.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Alioth }
+related: [story-place-the-void]

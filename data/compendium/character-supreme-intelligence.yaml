@@ -1,0 +1,7 @@
+id: character-supreme-intelligence
+type: character
+name: The Supreme Intelligence
+description: The artificial mind that rules the Kree. Everyone sees it as someone they admire.
+played_by: Annette Bening
+source: { ref: source-mcu-wiki, locator: Supreme Intelligence }
+related: [group-kree]

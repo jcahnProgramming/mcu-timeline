@@ -1,0 +1,7 @@
+id: character-destroyer
+type: character
+name: The Destroyer
+description: A suit of armour that moves by itself and guards Asgard’s vault.
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Destroyer }
+related: [character-odin]

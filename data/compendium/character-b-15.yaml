@@ -1,0 +1,7 @@
+id: character-b-15
+type: character
+name: Hunter B-15
+description: A senior officer of the TVA’s Minutemen.
+played_by: Wunmi Mosaku
+source: { ref: source-mcu-wiki, locator: B-15 }
+related: [group-tva, group-minutemen]

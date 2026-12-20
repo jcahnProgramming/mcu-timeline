@@ -1,0 +1,6 @@
+id: item-xaviers-wheelchair
+type: item
+name: Charles Xavier’s wheelchair
+description: The wheelchair of the X-Men’s leader.
+source: { ref: source-mcu-wiki, locator: Charles Xavier's Wheelchair }
+related: [character-charles-xavier]

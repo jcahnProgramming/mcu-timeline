@@ -1,0 +1,6 @@
+id: item-fantasticar
+type: item
+name: The Fantasticar
+description: The Fantastic Four’s flying car.
+source: { ref: source-mcu-wiki, locator: Fantasti-Car }
+related: [group-fantastic-four]

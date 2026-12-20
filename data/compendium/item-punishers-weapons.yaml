@@ -1,0 +1,6 @@
+id: item-punishers-weapons
+type: item
+name: The Punisher’s weapons
+description: A store of heavy guns left behind in the Void.
+source: { ref: source-mcu-wiki, locator: Punisher's Arsenal }
+related: [character-punisher]

@@ -1,0 +1,7 @@
+id: group-new-york-bulletin
+type: group
+subtype: organisation
+name: The New York Bulletin
+description: A New York newspaper.
+source: { ref: source-mcu-wiki, locator: New York Bulletin }
+related: [character-ben-urich]

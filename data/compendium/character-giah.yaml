@@ -1,0 +1,7 @@
+id: character-giah
+type: character
+name: G’iah
+description: The daughter of Talos and Soren.
+played_by: Auden L. Ophuls and Harriet L. Ophuls
+source: { ref: source-mcu-wiki, locator: G'iah }
+related: [character-talos, character-soren]

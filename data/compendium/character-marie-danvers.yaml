@@ -1,0 +1,6 @@
+id: character-marie-danvers
+type: character
+name: Marie Danvers
+description: Carol Danvers’s mother.
+source: { ref: source-mcu-wiki, locator: Marie Danvers }
+related: [character-captain-marvel]

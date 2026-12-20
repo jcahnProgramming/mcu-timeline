@@ -1,0 +1,7 @@
+id: character-joseph-danvers
+type: character
+name: Joseph Danvers
+description: Carol Danvers’s father.
+played_by: Kenneth Mitchell
+source: { ref: source-mcu-wiki, locator: Joseph Danvers }
+related: [character-captain-marvel]

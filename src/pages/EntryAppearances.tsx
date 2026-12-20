@@ -1,7 +1,7 @@
 // Every part of a title an entry is in, on a small timeline and in a table.
 import type { ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import type { ShownAppearance } from '../compendium/appearances.ts'
+import { isThere, TYPE_NAMES, type ShownAppearance } from '../compendium/appearances.ts'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
 import { Linked } from '../compendium/Term.tsx'
 import { Meanings } from '../components/Meanings.tsx'
@@ -15,12 +15,14 @@ import { laneStyle } from '../timeline/lanes.ts'
 import { countLabel } from '../timeline/years.ts'
 import { MiniTimeline } from './MiniTimeline.tsx'
 
+const typeIn = ({ type, types }: ShownAppearance, only: ShownEntry | null) => (only && types.get(only.id)) ?? type
+
 export function EntryAppearances({ entry, appearances }: { entry: ShownEntry; appearances: ShownAppearance[] }) {
   const [params, setParams] = useSearchParams()
   const choices = entry.variants.filter(({ hidden }) => !hidden)
   const only = choices.find(({ id }) => id === `${entry.id}/${params.get('v')}`) ?? null
-  const shown = only === null ? appearances : appearances.filter(({ kinds }) => kinds.has(only.id))
-  const isMention = ({ kind, kinds }: ShownAppearance) => (only ? kinds.get(only.id) : kind) === 'mentioned'
+  const shown = only === null ? appearances : appearances.filter(({ types }) => types.has(only.id))
+  const isMention = (one: ShownAppearance) => !isThere(typeIn(one, only))
   const present = shown.filter((one) => !isMention(one))
   const mentions = shown.filter(isMention)
   const choose = (variant: ShownEntry | null) =>
@@ -47,14 +49,14 @@ export function EntryAppearances({ entry, appearances }: { entry: ShownEntry; ap
       ) : (
         <>
           <MiniTimeline segments={present.map(({ segment }) => segment)} />
-          <Table rows={present} withVariants={entry.variants.length > 0} label="Appears in" />
+          <Table rows={present} only={only} withVariants={entry.variants.length > 0} label="Appears in" />
         </>
       )}
       {mentions.length > 0 && (
         <>
           <h3>Mentioned in</h3>
           <p className="muted">These parts talk about {(only ?? entry).name}, or show what came of it.</p>
-          <Table rows={mentions} withVariants={entry.variants.length > 0} label="Mentioned in" />
+          <Table rows={mentions} only={only} withVariants={entry.variants.length > 0} label="Mentioned in" />
         </>
       )}
       {shown.length > 0 && (
@@ -64,8 +66,8 @@ export function EntryAppearances({ entry, appearances }: { entry: ShownEntry; ap
   )
 }
 
-function Table({ rows, withVariants, label }: { rows: ShownAppearance[]; withVariants: boolean; label: string }) {
-  const columns = ['Part', 'Set in', 'Title', ...(withVariants ? ['Variant'] : []), 'Lane', 'Placement']
+function Table({ rows, only, withVariants, label }: { rows: ShownAppearance[]; only: ShownEntry | null; withVariants: boolean; label: string }) {
+  const columns = ['Segment', 'Part played', 'Set in', 'Title', ...(withVariants ? ['Variant'] : []), 'Lane', 'Placement']
   return (
     <table className="detail-table appearance-table panel" role="table" aria-label={label}>
       <thead role="rowgroup">
@@ -74,7 +76,7 @@ function Table({ rows, withVariants, label }: { rows: ShownAppearance[]; withVar
         </tr>
       </thead>
       <tbody role="rowgroup">
-        {rows.map((row) => <Row key={row.segment.id} row={row} withVariants={withVariants} />)}
+        {rows.map((row) => <Row key={row.segment.id} row={row} only={only} withVariants={withVariants} />)}
       </tbody>
     </table>
   )
@@ -84,27 +86,33 @@ const Cell = ({ label, children }: { label: string; children: ReactNode }) => (
   <td role="cell"><span className="cell-label" aria-hidden="true">{label}</span>{children}</td>
 )
 
-function Row({ row: { segment, variants, kind }, withVariants }: { row: ShownAppearance; withVariants: boolean }) {
+/** Deadpool brings twenty. The Variants tab has them all. */
+const MOST_VARIANTS = 4
+
+function Row({ row, only, withVariants }: { row: ShownAppearance; only: ShownEntry | null; withVariants: boolean }) {
+  const { segment, variants } = row
   const { shield } = useShield()
+  const hidden = hidesSegment(shield, segment)
   const approximate = segment.date.kind === 'dated' && segment.date.approximate
   return (
     <tr role="row">
       <th role="rowheader" scope="row">
         <RevealArea>
           <Linked text={segment.linkedName} />
-          {kind === 'setting' && <span className="cell-sub">Set here</span>}
-          {hidesSegment(shield, segment) && <Reveal id={segment.id} what="Story" of={segment.name} />}
+          {hidden && <Reveal id={segment.id} what="Story" of={segment.name} />}
         </RevealArea>
       </th>
+      <Cell label="Part played">{hidden ? <span className="muted">Hidden</span> : TYPE_NAMES[typeIn(row, only)]}</Cell>
       <Cell label="Set in"><span className="mono">{approximate && '≈ '}{formatSegmentDate(segment.date)}</span></Cell>
       <Cell label="Title"><Link to={`/title/${segment.watchableId}`}>{watchableName(segment)}</Link></Cell>
       {withVariants && (
         <Cell label="Variant">
-          {variants.map((variant) => (
+          {variants.slice(0, variants.length > MOST_VARIANTS + 1 ? MOST_VARIANTS : undefined).map((variant) => (
             <span key={variant.id} className="row-variant">
               {variant.hidden ? <span className="muted">Hidden</span> : <><EmblemMark of={variant} size={28} /> {variant.name}</>}
             </span>
           ))}
+          {variants.length > MOST_VARIANTS + 1 && <span className="cell-sub">and {variants.length - MOST_VARIANTS} more</span>}
         </Cell>
       )}
       <Cell label="Lane"><LaneCode lane={laneStyle({ id: segment.universeId, name: segment.universeName })} /> {segment.universeName}</Cell>

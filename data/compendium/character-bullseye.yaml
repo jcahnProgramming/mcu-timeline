@@ -1,0 +1,8 @@
+id: character-bullseye
+type: character
+name: Bullseye
+aliases: [Lester]
+description: A criminal who never misses with anything he throws.
+played_by: Curtis Rowland Small
+source: { ref: source-mcu-wiki, locator: Bullseye/Forehead Scar Bullseye }
+related: [group-cassandras-gang]

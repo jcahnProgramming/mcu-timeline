@@ -1,0 +1,8 @@
+id: character-mj
+type: character
+name: Michelle Jones
+aliases: [MJ]
+description: A sharp-tongued loner at Peter Parker’s school.
+played_by: Zendaya
+source: { ref: source-mcu-wiki, locator: Michelle Jones }
+related: [character-spider-man]

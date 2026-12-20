@@ -1,0 +1,21 @@
+id: character-blade
+type: character
+name: Blade
+description: A hunter of vampires who is half vampire himself.
+source: { ref: source-mcu-wiki, locator: Blade }
+variants:
+  - id: character-blade/616
+    universe: universe-earth-616
+    introduced_by: film-eternals-2021
+    name: Blade of the Sacred Timeline
+    description: The vampire hunter of the main Marvel universe.
+    played_by: Mahershala Ali
+    emblem: { monogram: BL }
+    source: { ref: source-mcu-wiki, locator: Blade }
+  - id: character-blade/resistance
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Blade of the resistance
+    description: A vampire hunter from another universe, stranded in the Void.
+    played_by: Wesley Snipes
+    emblem: { monogram: BR }
+    source: { ref: source-mcu-wiki, locator: Blade/Universe Defender Blade }

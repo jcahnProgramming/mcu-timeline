@@ -1,0 +1,7 @@
+id: character-storm
+type: character
+name: Storm
+aliases: [Ororo Munroe]
+description: One of the X-Men, who controls the weather.
+source: { ref: source-mcu-wiki, locator: Storm/Mutant Genocide }
+related: [group-x-men]

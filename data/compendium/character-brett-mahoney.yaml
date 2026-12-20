@@ -1,0 +1,7 @@
+id: character-brett-mahoney
+type: character
+name: Brett Mahoney
+description: An honest New York police officer, and an old friend of Foggy Nelson’s.
+played_by: Royce Johnson
+source: { ref: source-mcu-wiki, locator: Brett Mahoney }
+related: [character-foggy-nelson]

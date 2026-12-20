@@ -1,0 +1,5 @@
+id: item-kablooie
+type: item
+name: Kablooie
+description: A brand of chewing gum from the future.
+source: { ref: source-mcu-wiki, locator: Kablooie }

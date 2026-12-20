@@ -1,0 +1,8 @@
+id: character-valkyrie
+type: character
+name: Valkyrie
+aliases: [Brunnhilde]
+description: The last of Asgard’s elite women warriors.
+played_by: Tessa Thompson
+source: { ref: source-mcu-wiki, locator: Valkyrie }
+related: [character-thor]

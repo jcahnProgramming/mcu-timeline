@@ -1,0 +1,6 @@
+id: item-shocker-gauntlet
+type: item
+name: The Shocker’s gauntlet
+description: A metal glove that punches with a blast of electricity.
+source: { ref: source-mcu-wiki, locator: Shocker's Gauntlet }
+related: [character-jackson-brice, character-herman-schultz]

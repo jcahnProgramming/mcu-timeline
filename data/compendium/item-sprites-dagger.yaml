@@ -1,0 +1,6 @@
+id: item-sprites-dagger
+type: item
+name: Sprite’s dagger
+description: A dagger that belongs to Sprite.
+source: { ref: source-mcu-wiki, locator: Sprite's Dagger }
+related: [character-sprite]

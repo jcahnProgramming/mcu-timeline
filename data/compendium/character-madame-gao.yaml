@@ -1,0 +1,7 @@
+id: character-madame-gao
+type: character
+name: Madame Gao
+description: An old woman who runs New York’s heroin trade.
+played_by: Wai Ching Ho
+source: { ref: source-mcu-wiki, locator: Madame Gao }
+related: [group-the-hand, item-steel-serpent]

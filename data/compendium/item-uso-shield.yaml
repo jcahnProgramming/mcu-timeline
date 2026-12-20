@@ -1,0 +1,6 @@
+id: item-uso-shield
+type: item
+name: The stage shield
+description: The painted metal shield Steve Rogers carries in his stage show.
+source: { ref: source-mcu-wiki, locator: Captain America's USO Shield }
+related: [character-captain-america]

@@ -1,0 +1,6 @@
+id: group-howling-commandos
+type: group
+name: The Howling Commandos
+description: The handful of soldiers who fight beside Captain America in World War II.
+source: { ref: source-mcu-wiki, locator: Howling Commandos }
+related: [character-captain-america, character-bucky-barnes]

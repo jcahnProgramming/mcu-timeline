@@ -1,0 +1,6 @@
+id: item-deadpools-suit
+type: item
+name: Deadpool’s suit
+description: The red and black suit and mask Wade Wilson fights in.
+source: { ref: source-mcu-wiki, locator: Deadpool Suit }
+related: [character-deadpool]

@@ -1,0 +1,7 @@
+id: character-talos
+type: character
+name: Talos
+description: The general who leads the last of the Skrulls.
+played_by: Ben Mendelsohn
+source: { ref: source-mcu-wiki, locator: Talos }
+related: [group-skrulls, character-soren]

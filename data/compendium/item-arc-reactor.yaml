@@ -1,0 +1,6 @@
+id: item-arc-reactor
+type: item
+name: The arc reactor
+description: The glowing power source Tony Stark wears in his chest.
+source: { ref: source-mcu-wiki, locator: Arc Reactor }
+related: [character-iron-man]

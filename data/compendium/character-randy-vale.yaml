@@ -1,0 +1,7 @@
+id: character-randy-vale
+type: character
+name: Randy Vale
+description: One of Adrian Toomes’s men.
+played_by: Christopher Berry
+source: { ref: source-mcu-wiki, locator: Randy Vale }
+related: [group-toomes-crew]

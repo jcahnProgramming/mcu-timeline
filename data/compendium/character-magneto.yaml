@@ -1,0 +1,6 @@
+id: character-magneto
+type: character
+name: Magneto
+description: A mutant who can move metal with his mind.
+source: { ref: source-mcu-wiki, locator: Magneto }
+related: [group-x-men]

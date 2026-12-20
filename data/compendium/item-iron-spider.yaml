@@ -1,0 +1,6 @@
+id: item-iron-spider
+type: item
+name: The Iron Spider suit
+description: An armoured Spider-Man suit built by Tony Stark.
+source: { ref: source-mcu-wiki, locator: Iron Spider Armor }
+related: [character-spider-man, character-iron-man]

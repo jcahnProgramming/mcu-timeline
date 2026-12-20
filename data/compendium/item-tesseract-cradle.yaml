@@ -1,0 +1,6 @@
+id: item-tesseract-cradle
+type: item
+name: Zola’s Tesseract machine
+description: The machine Arnim Zola builds to draw energy from the Tesseract.
+source: { ref: source-mcu-wiki, locator: Tesseract Cradle }
+related: [item-tesseract, character-arnim-zola]

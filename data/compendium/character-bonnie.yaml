@@ -1,0 +1,7 @@
+id: character-bonnie
+type: character
+name: Bonnie
+description: A young woman who makes up a foursome with Bucky, Connie and Steve.
+played_by: Sophie Colquhoun
+source: { ref: source-mcu-wiki, locator: Bonnie (Date) }
+related: [character-bucky-barnes]

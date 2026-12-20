@@ -1,0 +1,6 @@
+id: item-iron-man-armour
+type: item
+name: Iron Man’s armour
+description: The flying suit of armour Tony Stark fights in.
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLVII" }
+related: [character-iron-man]

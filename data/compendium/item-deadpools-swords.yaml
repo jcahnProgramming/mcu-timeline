@@ -1,0 +1,6 @@
+id: item-deadpools-swords
+type: item
+name: Deadpool’s swords
+description: The pair of long swords Deadpool carries on his back.
+source: { ref: source-mcu-wiki, locator: Deadpool's Katanas }
+related: [character-deadpool]

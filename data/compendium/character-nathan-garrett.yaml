@@ -1,0 +1,6 @@
+id: character-nathan-garrett
+type: character
+name: Nathan Garrett
+description: Dane Whitman’s uncle, with whom he has fallen out.
+source: { ref: source-mcu-wiki, locator: Nathan Garrett }
+related: [character-dane-whitman]

@@ -1,0 +1,7 @@
+id: item-lawsons-test-jet
+type: item
+name: Dr. Lawson’s test jet
+aliases: [Asis]
+description: The plane built to try out the light-speed engine.
+source: { ref: source-mcu-wiki, locator: Asis }
+related: [character-wendy-lawson, item-light-speed-engine]

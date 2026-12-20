@@ -1,0 +1,7 @@
+id: character-goose
+type: character
+name: Goose
+description: Dr. Lawson’s cat, who takes to Nick Fury.
+played_by: "Four cats: Reggie, Archie, Rizzo and Gonzo"
+source: { ref: source-mcu-wiki, locator: Goose }
+related: [character-wendy-lawson, character-nick-fury, group-flerkens]

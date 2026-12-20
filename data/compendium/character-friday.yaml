@@ -1,0 +1,7 @@
+id: character-friday
+type: character
+name: F.R.I.D.A.Y.
+description: The talking computer that runs Tony Stark’s armour.
+played_by: Kerry Condon
+source: { ref: source-mcu-wiki, locator: F.R.I.D.A.Y. }
+related: [character-iron-man]

@@ -1,0 +1,5 @@
+id: character-annie
+type: character
+name: Annie
+description: A guest at Liz’s party.
+source: { ref: source-mcu-wiki, locator: Annie (Partygoer) }

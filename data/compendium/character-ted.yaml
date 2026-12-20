@@ -1,0 +1,5 @@
+id: character-ted
+type: character
+name: Ted
+description: A man in London who sees something enormous in the sky.
+source: { ref: source-mcu-wiki, locator: Ted (London) }

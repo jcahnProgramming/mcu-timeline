@@ -15,7 +15,7 @@ import { defaultMonogram } from '../src/compendium/emblem.ts'
 import { hrefOf } from '../src/compendium/links.ts'
 import { hasStrayBrace, linkedIds, parseLinked, plainText } from '../src/compendium/markup.ts'
 import { closest, search } from '../src/compendium/search.ts'
-import { findEntry, listSegments, loadCompendium, sortingName, type Entry } from '../src/data/queries.ts'
+import { findEntry, listSegments, loadCompendium, loadLives, sortingName, type Entry } from '../src/data/queries.ts'
 import { hiddenIn, shieldEntry, shownInSegment, type Shield } from '../src/shield/shield.ts'
 
 const realData = join(import.meta.dirname, '..', 'data')
@@ -58,13 +58,18 @@ function problems(): string {
 
 const LOKI = 'compendium/character-loki.yaml'
 const AVENGER = 'titles/film-captain-america-the-first-avenger-2011.yaml'
-const APPEARS = 'appears: [character-johann-schmidt, group-hydra, item-tesseract/616]'
+const SCHMIDT = '- { id: character-johann-schmidt, type: lead }'
+const CUBE = '- { id: item-tesseract/616, type: lead }'
+const HYDRA = '- { id: group-hydra, type: supporting }'
+const DIES = '- { who: character-church-keeper, kind: dies, text: Johann Schmidt has him killed once he has found the Tesseract. }'
+const TAKEN = 'holder: character-johann-schmidt, how: taken, from: character-church-keeper'
+const PLACED = '- { who: character-church-keeper, place: story-place-tonsberg-tower }'
 
 const breakages: [name: string, file: string, from: string, to: string, expected: RegExp][] = [
-  ['an appearance of nobody', AVENGER, APPEARS, APPEARS.replace('group-hydra', 'group-nope'), /segments\[0\]\.appears\[1\]: "group-nope" is not in the Compendium/],
-  ['an appearance that doesn’t say which variant', AVENGER, APPEARS, APPEARS.replace('/616', ''), /"item-tesseract" has variants; name one of them: item-tesseract\/616, item-tesseract\/2012/],
-  ['the same appearance twice', AVENGER, APPEARS, APPEARS.replace('group-hydra', 'character-johann-schmidt'), /appears\[1\]: .* is listed twice/],
-  ['a linked thing that isn’t listed', AVENGER, APPEARS, APPEARS.replace('group-hydra, ', ''), /"group-hydra" is linked in the name or note; list it here/],
+  ['an appearance of nobody', AVENGER, HYDRA, HYDRA.replace('group-hydra', 'group-nope'), /segments\[0\]\.appears\[2\][^:]*: "group-nope" is not in the Compendium/],
+  ['an appearance that doesn’t say which variant', AVENGER, CUBE, CUBE.replace('/616', ''), /"item-tesseract" has variants; name one of them: item-tesseract\/616, item-tesseract\/2012/],
+  ['the same appearance twice', AVENGER, HYDRA, SCHMIDT, /appears\[2\][^:]*: .* is listed twice/],
+  ['a linked thing that isn’t listed', AVENGER, `      ${HYDRA}\n`, '', /"group-hydra" is linked in the name or note; list it here/],
   ['a link to nothing', AVENGER, '{the Tesseract|item-tesseract/616}', '{the Tesseract|item-cube}', /links to "item-cube", which is not in the Compendium/],
   ['a broken link', AVENGER, '{the Tesseract|item-tesseract/616}', '{the Tesseract}', /segments\[0\]\.name: has a \{ or \} that isn't part of a link/],
   ['a link in plain text', LOKI, 'description: "The Norse', 'description: "{The|group-tva} Norse', /description: has a \{link\|like-this\}/],
@@ -78,6 +83,20 @@ const breakages: [name: string, file: string, from: string, to: string, expected
   ['an unknown related entry', LOKI, 'related: [item-tesseract', 'related: [item-nope', /related\[0\]: "item-nope" is not in the Compendium/],
   ['a description that is too long', LOKI, 'description: "The Norse', `description: "${'The Norse '.repeat(15)}`, /description: must be 140 characters or fewer/],
   ['an unknown source', LOKI, 'source: { ref: source-wikipedia-mcu-loki }', 'source: { ref: source-nope }', /source\.ref: unknown source/],
+  ['a part nobody plays', AVENGER, HYDRA, HYDRA.replace('supporting', 'villain'), /segments\[0\]\.appears\[2\]\.type/],
+  ['an appearance without its part', AVENGER, HYDRA, '- { id: group-hydra }', /segments\[0\]\.appears\[2\]\.type/],
+  ['facts without a source', AVENGER, '    facts_source: { ref: source-mcu-wiki, locator: "Captain America: The First Avenger" }\n', '', /source/],
+  ['an event for someone who isn’t there', AVENGER, DIES, DIES.replace('church-keeper', 'loki/2012'), /events\[0\]\.who: "character-loki\/2012" is not in this segment/],
+  ['an event for nobody', AVENGER, DIES, DIES.replace('church-keeper', 'nope'), /events\[0\]\.who: "character-nope" is not in the Compendium/],
+  ['an event that can’t happen to them', AVENGER, DIES, DIES.replace('kind: dies', 'kind: disbanded'), /events\[0\]\.kind/],
+  ['crossing over to nowhere', AVENGER, DIES, DIES.replace('kind: dies', 'kind: crosses'), /events\[0\]\.to/],
+  ['a holder who isn’t there', AVENGER, TAKEN, TAKEN.replace('character-johann-schmidt', 'character-nick-fury'), /custody\[1\]\.holder: "character-nick-fury" is not in this segment/],
+  ['a place as a holder', AVENGER, TAKEN, TAKEN.replace('character-johann-schmidt', 'story-place-tonsberg-tower'), /only a character or a group can hold something/],
+  ['taking it from someone who didn’t have it', AVENGER, TAKEN, TAKEN.replace('from: character-church-keeper', 'from: group-hydra'), /custody\[1\]\.from: contradicts the record before/],
+  ['keeping what someone else has', AVENGER, TAKEN, 'holder: character-johann-schmidt, how: kept', /can't have "kept" it/],
+  ['losing it and still having it', AVENGER, TAKEN, TAKEN.replace('how: taken', 'how: lost'), /custody\[1\]\.holder/],
+  ['custody of someone', AVENGER, 'item: item-tesseract/616, holder: character-johann-schmidt', 'item: character-church-keeper, holder: character-johann-schmidt', /custody\[1\]\.item: "character-church-keeper" is not an item/],
+  ['being somewhere that isn’t a place', AVENGER, PLACED, PLACED.replace('story-place-tonsberg-tower', 'group-hydra'), /locations\[1\]\.place: "group-hydra" is not a place/],
 ]
 for (const [name, file, from, to, expected] of breakages) {
   test(`rejects ${name}`, () => {
@@ -87,6 +106,23 @@ for (const [name, file, from, to, expected] of breakages) {
     assert.ok(message.includes(file), 'names the file')
   })
 }
+
+test('custody that two titles could both come first in has to say which, or say that nobody knows', () => {
+  const MARVEL = 'titles/film-captain-marvel-2019.yaml'
+  edit(MARVEL, 'when: { start: 1989, precision: year }', 'when: { start: 1944, precision: year }')
+  assert.match(problems(), /"item-tesseract\/616" also changes hands in .*, and the dates don't say which came first; add "after: /)
+})
+
+test('who had the Tesseract is in the order it happened, and what no film shows stays unknown', () => {
+  const held = loadLives(db).custody.filter(({ itemId }) => itemId === 'item-tesseract/616')
+  assert.deepEqual(held.map(({ holder, how }) => [holder.kind === 'entry' ? holder.id : holder.kind, how]), [
+    ['character-church-keeper', 'held'], ['character-johann-schmidt', 'taken'], ['character-johann-schmidt', 'kept'],
+    ['nobody', 'lost'], ['character-howard-stark', 'found'], ['character-wendy-lawson', 'held'], ['nobody', 'lost'], ['nobody', 'kept'],
+    ['character-captain-marvel', 'found'], ['character-goose', 'taken'], ['character-nick-fury', 'given'],
+  ])
+  // Between Howard Stark and Wendy Lawson nobody says who had it, and the record doesn't pretend to know.
+  assert.equal(held[5]!.from, null)
+})
 
 test('links are read as their words, and everything around them stays', () => {
   const source = 'A {Nazi officer|character-johann-schmidt} steals {the Tesseract|item-tesseract/616}.'
@@ -126,7 +162,7 @@ test('a name is enough for a monogram', () => {
 
 test('search finds other names, punctuation and typing slips', () => {
   const all = compendium.entries.map((one) => shieldEntry(one, shield({ on: false }), names))
-  assert.deepEqual(search(all, 'shield').map(({ entry: { id } }) => id), ['group-shield'])
+  assert.deepEqual(search(all, 'shield').map(({ entry: { id } }) => id), ['group-shield', 'item-captain-americas-shield', 'item-uso-shield'])
   assert.deepEqual(search(all, 'red skull').map(({ entry: { id }, alias }) => [id, alias]), [['character-johann-schmidt', 'Red Skull']])
   assert.equal(search(all, '').length, all.length)
   assert.equal(search(all, '?!').length, 0)
@@ -140,9 +176,10 @@ test('a variant with its own page is counted, but never as an entry', () => {
   const listed = [...compendium.entries, ...compendium.entries.flatMap(({ variants }) => variants.filter(({ promoted }) => promoted))]
   const count = countCompendium(listed)
   assert.deepEqual(count, countCompendium(everyone), 'the list and the whole Compendium')
-  assert.deepEqual(count, { entries: 49, variantPages: 1 })
-  assert.equal(compendiumLabel(count), '49 entries · 1 variant page')
-  assert.equal(compendiumChip(count), '49 · 1 variant page')
+  const { length } = compendium.entries
+  assert.deepEqual(count, { entries: length, variantPages: 1 })
+  assert.equal(compendiumLabel(count), `${length} entries · 1 variant page`)
+  assert.equal(compendiumChip(count), `${length} · 1 variant page`)
   // Search results, with the shield's copies.
   const found = search(listed.map((one) => shieldEntry(one, shield({ on: false }), names)), 'dogpool').map((match) => match.entry)
   assert.equal(compendiumLabel(countCompendium(found)), '1 variant page')
@@ -227,15 +264,16 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
   const rows = (id: string) => appearancesOf(shieldEntry(entry(id), shield({ on: false }), names), segments, shield({ on: false }))
   assert.deepEqual(rows('item-tesseract').map(({ segment }) => segment.id), [
     'film-captain-america-the-first-avenger-2011/tonsberg', 'film-captain-america-the-first-avenger-2011/wartime',
-    'film-captain-marvel-2019/main', 'series-loki/s01/e01/tesseract-escape',
+    'film-captain-marvel-2019/lawson-crash', 'film-captain-marvel-2019/main', 'series-loki/s01/e01/tesseract-escape',
+    'series-loki/s01/e01/tva',
   ])
   const tva = rows('group-tva')
-  assert.equal(tva.find(({ segment }) => segment.id === 'series-loki/s01/e01/tva')!.kind, 'setting')
+  assert.equal(tva.find(({ segment }) => segment.id === 'series-loki/s01/e01/tva')!.type, 'setting')
   const deadpool = rows('character-deadpool').filter(({ segment }) => segment.id === 'film-deadpool-and-wolverine-2024/wades-world')
   assert.equal(deadpool.length, 1)
-  assert.equal(deadpool[0]!.variants.length, 3)
+  assert.equal(deadpool[0]!.variants.length, 20)
   const hidden = appearancesOf(shieldEntry(entry('item-tesseract'), shield(), names), segments, shield())
-  assert.equal(hidden.length, 4)
+  assert.equal(hidden.length, 6)
   assert.ok(hidden.every(({ segment }) => segment.note === null && /part \d of \d/.test(segment.name)))
 })
 

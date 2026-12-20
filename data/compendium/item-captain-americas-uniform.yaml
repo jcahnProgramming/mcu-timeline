@@ -1,0 +1,6 @@
+id: item-captain-americas-uniform
+type: item
+name: Captain America’s uniform
+description: The red, white and blue combat suit Captain America wears.
+source: { ref: source-mcu-wiki, locator: Captain America's Uniform }
+related: [character-captain-america]

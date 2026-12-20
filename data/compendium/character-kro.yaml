@@ -1,0 +1,7 @@
+id: character-kro
+type: character
+name: Kro
+description: The leader of the Deviants.
+played_by: Bill Skarsgård
+source: { ref: source-mcu-wiki, locator: Kro }
+related: [group-deviants]

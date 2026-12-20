@@ -1,0 +1,5 @@
+id: group-torfans
+type: group
+name: The Torfans
+description: The people of Torfa, a planet on the edge of the Kree’s territory.
+source: { ref: source-mcu-wiki, locator: Torfans }

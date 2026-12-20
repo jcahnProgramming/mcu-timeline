@@ -1,0 +1,8 @@
+id: character-marjorie
+type: character
+name: Marjorie
+description: A neighbour who shouts from her window.
+played_by: Sondra James
+emblem: { pattern: rings }
+source: { ref: source-mcu-wiki, locator: Marjorie }
+related: [character-gary]

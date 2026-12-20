@@ -1,0 +1,6 @@
+id: character-ms-warren
+type: character
+name: Ms. Warren
+description: The physics teacher at Peter Parker’s school.
+played_by: Selenis Leyva
+source: { ref: source-mcu-wiki, locator: Warren }

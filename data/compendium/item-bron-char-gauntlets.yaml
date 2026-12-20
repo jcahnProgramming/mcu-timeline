@@ -1,0 +1,6 @@
+id: item-bron-char-gauntlets
+type: item
+name: Bron-Char’s gauntlets
+description: Gloves that add energy to a punch.
+source: { ref: source-mcu-wiki, locator: Kree Energy Gauntlets }
+related: [character-bron-char]

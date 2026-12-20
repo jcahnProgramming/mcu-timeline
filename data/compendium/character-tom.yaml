@@ -1,0 +1,7 @@
+id: character-tom
+type: character
+name: Tom
+description: A neighbour of Maria and Monica Rambeau.
+played_by: Richard Zeringue
+source: { ref: source-mcu-wiki, locator: Tom (Neighbor) }
+related: [character-maria-rambeau]

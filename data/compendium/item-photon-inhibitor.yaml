@@ -1,0 +1,6 @@
+id: item-photon-inhibitor
+type: item
+name: The inhibitor
+description: A small disc on Vers’s neck that the Kree say gives her powers.
+source: { ref: source-mcu-wiki, locator: Photon Inhibitor }
+related: [character-captain-marvel, group-kree]

@@ -1,0 +1,7 @@
+id: character-casey
+type: character
+name: Casey
+description: A desk clerk at the TVA who has never seen a fish.
+played_by: Eugene Cordero
+source: { ref: source-mcu-wiki, locator: Casey }
+related: [group-tva]

@@ -1,0 +1,7 @@
+id: character-azazel
+type: character
+name: Azazel
+description: A mutant who lives in the Void.
+played_by: Eduardo Gago Muñoz
+source: { ref: source-mcu-wiki, locator: Azazel }
+related: [group-cassandras-gang]

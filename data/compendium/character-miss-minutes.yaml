@@ -1,0 +1,7 @@
+id: character-miss-minutes
+type: character
+name: Miss Minutes
+description: A cartoon clock who explains the TVA’s rules.
+played_by: Tara Strong
+source: { ref: source-mcu-wiki, locator: Miss Minutes }
+related: [group-tva]

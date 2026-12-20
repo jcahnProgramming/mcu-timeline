@@ -1,0 +1,7 @@
+id: character-sandra
+type: character
+name: Sandra
+description: A woman whose looks Sprite borrows.
+played_by: Hannah Dodd
+source: { ref: source-mcu-wiki, locator: Sandra (Patron) }
+related: [character-sprite]

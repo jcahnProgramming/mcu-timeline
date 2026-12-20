@@ -1,0 +1,7 @@
+id: character-buck
+type: character
+name: Buck
+description: A friend of Wade Wilson’s.
+played_by: Randal Reeder
+source: { ref: source-mcu-wiki, locator: Buck }
+related: [character-deadpool]

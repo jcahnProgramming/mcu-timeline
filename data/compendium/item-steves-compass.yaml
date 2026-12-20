@@ -1,0 +1,6 @@
+id: item-steves-compass
+type: item
+name: Steve Rogers’s compass
+description: A compass with a photo of Peggy Carter inside the lid.
+source: { ref: source-mcu-wiki, locator: Steve Rogers' Compass }
+related: [character-captain-america, character-peggy-carter]

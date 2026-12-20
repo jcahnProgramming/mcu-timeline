@@ -1,0 +1,6 @@
+id: item-ol-betsy
+type: item
+name: Ol’ Betsy
+description: An ordinary family minivan that has ended up in the Void.
+source: { ref: source-mcu-wiki, locator: Ol' Betsy }
+related: [character-deadpool]

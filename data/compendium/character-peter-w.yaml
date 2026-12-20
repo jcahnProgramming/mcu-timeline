@@ -1,0 +1,7 @@
+id: character-peter-w
+type: character
+name: Peter W.
+description: A cheerful ordinary man who sells cars with Wade Wilson.
+played_by: Rob Delaney
+source: { ref: source-mcu-wiki, locator: Peter W. }
+related: [character-deadpool]

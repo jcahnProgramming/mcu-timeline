@@ -1,0 +1,6 @@
+id: item-infinity-gauntlet
+type: item
+name: The Infinity Gauntlet
+description: A metal glove made to hold all six Infinity Stones at once.
+source: { ref: source-mcu-wiki, locator: Infinity Gauntlet }
+related: [item-infinity-stones, character-thanos]

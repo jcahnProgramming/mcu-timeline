@@ -1,0 +1,6 @@
+id: character-aaron-davis
+type: character
+name: Aaron Davis
+description: A small-time criminal in Queens who is shopping for a gun.
+played_by: Donald Glover
+source: { ref: source-mcu-wiki, locator: Aaron Davis }

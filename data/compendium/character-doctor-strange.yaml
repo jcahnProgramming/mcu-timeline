@@ -1,0 +1,6 @@
+id: character-doctor-strange
+type: character
+name: Doctor Strange
+aliases: [Stephen Strange]
+description: A surgeon who became one of Earth’s most powerful sorcerers.
+source: { ref: source-mcu-wiki, locator: Doctor Strange }

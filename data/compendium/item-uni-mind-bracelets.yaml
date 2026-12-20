@@ -1,0 +1,6 @@
+id: item-uni-mind-bracelets
+type: item
+name: Phastos’s bracelets
+description: Bracelets made to join the Eternals’ powers together.
+source: { ref: source-mcu-wiki, locator: Celestial Communication Sphere }
+related: [character-phastos, group-eternals]

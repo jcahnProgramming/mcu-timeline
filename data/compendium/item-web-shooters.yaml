@@ -1,0 +1,6 @@
+id: item-web-shooters
+type: item
+name: The web-shooters
+description: The wrist devices Spider-Man’s webs come out of.
+source: { ref: source-mcu-wiki, locator: Web-Shooters }
+related: [character-spider-man]

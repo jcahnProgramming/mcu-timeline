@@ -1,0 +1,8 @@
+id: character-chester-phillips
+type: character
+name: Chester Phillips
+aliases: [Colonel Phillips]
+description: The gruff US Army colonel in charge of the hunt for Hydra.
+played_by: Tommy Lee Jones
+source: { ref: source-mcu-wiki, locator: Chester Phillips }
+related: [group-ssr]

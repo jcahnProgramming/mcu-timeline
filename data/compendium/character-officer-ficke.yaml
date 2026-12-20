@@ -1,0 +1,7 @@
+id: character-officer-ficke
+type: character
+name: Ficke
+description: A guard at Project Pegasus.
+played_by: Mel Powell
+source: { ref: source-mcu-wiki, locator: Ficke }
+related: [story-place-project-pegasus]

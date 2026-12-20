@@ -1,0 +1,6 @@
+id: group-toomes-crew
+type: group
+name: Toomes’s crew
+description: A salvage company that turns to selling weapons made from alien scrap.
+source: { ref: source-mcu-wiki, locator: Adrian Toomes' Crew }
+related: [character-vulture]

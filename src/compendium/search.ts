@@ -11,11 +11,14 @@ export type Match = { entry: ShownEntry; /** The other name that matched, when i
 export function search(entries: ShownEntry[], query: string): Match[] {
   const wanted = bare(query)
   if (wanted === '' && query.trim() !== '') return []
-  return entries.flatMap((entry): Match[] => {
+  const matches = entries.flatMap((entry): Match[] => {
     if (bare(entry.name).includes(wanted)) return [{ entry, alias: null }]
     const alias = entry.aliases.find((one) => bare(one).includes(wanted))
     return alias === undefined ? [] : [{ entry, alias }]
   })
+  // "shield" is S.H.I.E.L.D. before it is anyone's shield.
+  const exact = ({ entry }: Match) => bare(entry.name) === wanted
+  return [...matches.filter(exact), ...matches.filter((match) => !exact(match))]
 }
 
 function distance(a: string, b: string): number {

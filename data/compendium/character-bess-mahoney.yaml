@@ -1,0 +1,6 @@
+id: character-bess-mahoney
+type: character
+name: Bess Mahoney
+description: Brett Mahoney’s mother, who likes cigars.
+source: { ref: source-mcu-wiki, locator: Bess Mahoney }
+related: [character-brett-mahoney]

@@ -1,0 +1,7 @@
+id: character-alexander-pierce
+type: character
+name: Alexander Pierce
+description: A powerful American official who oversees S.H.I.E.L.D.
+played_by: Robert Redford
+source: { ref: source-mcu-wiki, locator: Alexander Pierce/New York Time Heist }
+related: [group-shield]

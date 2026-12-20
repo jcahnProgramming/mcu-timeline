@@ -1,0 +1,6 @@
+id: group-project-rebirth
+type: group
+name: Project Rebirth
+description: The US government’s wartime plan to make super-soldiers.
+source: { ref: source-mcu-wiki, locator: Project Rebirth }
+related: [character-abraham-erskine, group-ssr]

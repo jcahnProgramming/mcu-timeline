@@ -1,0 +1,6 @@
+id: story-place-hydra-headquarters
+type: place
+name: Hydra’s headquarters
+description: Johann Schmidt’s fortress in the Alps.
+source: { ref: source-mcu-wiki, locator: Hydra Headquarters }
+related: [group-hydra, character-johann-schmidt]

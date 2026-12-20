@@ -1,0 +1,6 @@
+id: character-phineas-horton
+type: character
+name: Dr. Phineas Horton
+description: The scientist who made the Synthetic Man.
+source: { ref: source-mcu-wiki, locator: Phineas Horton }
+related: [character-synthetic-man]

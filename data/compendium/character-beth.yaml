@@ -1,0 +1,6 @@
+id: character-beth
+type: character
+name: Beth
+description: A waitress in New York.
+played_by: Ashley Johnson
+source: { ref: source-mcu-wiki, locator: Beth }

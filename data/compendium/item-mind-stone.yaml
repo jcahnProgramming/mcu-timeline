@@ -1,0 +1,6 @@
+id: item-mind-stone
+type: item
+name: The Mind Stone
+description: The yellow Infinity Stone, which can control minds.
+source: { ref: source-mcu-wiki, locator: Mind Stone }
+related: [item-infinity-stones, item-lokis-sceptre]

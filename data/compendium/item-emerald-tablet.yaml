@@ -1,0 +1,6 @@
+id: item-emerald-tablet
+type: item
+name: The Emerald Tablet
+description: An ancient green stone tablet that Makkari has been looking for.
+source: { ref: source-mcu-wiki, locator: Emerald Tablet }
+related: [character-makkari]

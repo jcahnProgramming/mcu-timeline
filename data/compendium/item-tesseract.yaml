@@ -47,6 +47,11 @@ variants:
   - id: item-tesseract/2012
     universe: universe-loki-2012-branch
     introduced_by: series-loki/s01/e01
+    comes_from:
+      variant: item-tesseract/616
+      segment: series-loki/s01/e01/tesseract-escape
+      kind: branch
+      source: { ref: source-wikipedia-loki-s01e01 }
     name: The Tesseract Loki took in 2012
     description: The same cube, in a timeline where it went missing in 2012.
     emblem: { monogram: T12 }

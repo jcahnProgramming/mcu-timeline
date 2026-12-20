@@ -1,0 +1,6 @@
+id: item-cutting-torch
+type: item
+name: The alien cutting torch
+description: A cutting tool made from alien scrap that slices through steel.
+source: { ref: source-mcu-wiki, locator: Chitauri Blowtorch }
+related: [group-toomes-crew]

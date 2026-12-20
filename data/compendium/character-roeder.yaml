@@ -1,0 +1,7 @@
+id: character-roeder
+type: character
+name: Roeder
+description: An SS officer Hitler sends to inspect Schmidt’s work.
+played_by: Anatole Taubman
+source: { ref: source-mcu-wiki, locator: Roeder }
+related: [character-johann-schmidt]

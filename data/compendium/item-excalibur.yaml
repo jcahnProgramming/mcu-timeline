@@ -1,0 +1,6 @@
+id: item-excalibur
+type: item
+name: Excalibur
+description: The sword of King Arthur, from the old legend.
+source: { ref: source-mcu-wiki, locator: Excalibur }
+related: [character-makkari]

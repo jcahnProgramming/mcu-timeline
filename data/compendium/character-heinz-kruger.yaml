@@ -1,0 +1,8 @@
+id: character-heinz-kruger
+type: character
+name: Heinz Kruger
+aliases: [{ name: Fred Clemson, revealed_by: film-captain-america-the-first-avenger-2011 }]
+description: A man in the US State Department who takes an interest in the super-soldier project.
+played_by: Richard Armitage
+source: { ref: source-mcu-wiki, locator: Heinz Kruger }
+related: [group-hydra]

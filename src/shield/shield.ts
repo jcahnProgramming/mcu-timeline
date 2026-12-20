@@ -1,7 +1,7 @@
 // The spoiler shield's rules. Hidden text is taken out here, before anything is drawn, so it is never in the page: not for
 // a screen reader, not in a label or tooltip, not for "find in page". Never hide text with CSS instead.
 import type { Emblem } from '../compendium/emblem.ts'
-import type { AppearanceKind, Compendium, Entry, Filming, Recap, Segment, Watchable } from '../data/queries.ts'
+import type { AppearanceType, Compendium, Entry, Filming, Recap, Segment, Watchable } from '../data/queries.ts'
 
 export type Shield = {
   on: boolean
@@ -136,23 +136,23 @@ export function hiddenIn(entry: Entry, shield: Shield): string[] {
  */
 export function shownInSegment(
   segment: Pick<Segment, 'id' | 'watchableId'>, compendium: Compendium, shield: Shield,
-): { id: string; name: string; kind: AppearanceKind }[] {
+): { id: string; name: string; type: AppearanceType }[] {
   if (hidesSegment(shield, segment)) return []
-  const shown: { id: string; name: string; kind: AppearanceKind }[] = []
+  const shown: { id: string; name: string; type: AppearanceType }[] = []
   const named = new Set<string>()
-  for (const { id, kind } of compendium.inSegment.get(segment.id) ?? []) {
-    if (kind === 'setting') continue
+  for (const { id, type } of compendium.inSegment.get(segment.id) ?? []) {
+    if (type === 'setting') continue
     const entry = compendium.byId.get(id)!
     const parent = entry.parentId === null ? null : compendium.byId.get(entry.parentId)!
     if (parent && hidesVariant(shield, entry)) {
-      if (!named.has(parent.id)) shown.push({ id: parent.id, name: parent.name, kind })
+      if (!named.has(parent.id)) shown.push({ id: parent.id, name: parent.name, type })
       named.add(parent.id)
       continue
     }
     // "Loki", not "Loki who got away in 2012". The link goes to the right one. A second variant needs its own name.
     const own = parent === null || entry.promoted || named.has(parent.id)
     if (parent && !own) named.add(parent.id)
-    shown.push({ id, name: own ? entry.name : parent.name, kind })
+    shown.push({ id, name: own ? entry.name : parent.name, type })
   }
   return shown
 }

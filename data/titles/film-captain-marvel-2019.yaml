@@ -19,7 +19,29 @@ segments:
     note: >-
       She flies for the US Air Force, and is testing an experimental engine designed by
       {Dr. Wendy Lawson|character-wendy-lawson}.
-    appears: [character-captain-marvel, character-wendy-lawson, group-kree, story-place-project-pegasus]
+    facts_source: { ref: source-mcu-wiki, locator: Captain Marvel (film) }
+    appears:
+      - { id: character-captain-marvel, type: lead }
+      - { id: character-wendy-lawson, type: lead }
+      - { id: character-yon-rogg, type: supporting }
+      - { id: item-light-speed-engine, type: supporting }
+      - { id: item-lawsons-test-jet, type: supporting }
+      - { id: group-kree, type: supporting }
+      - { id: item-tesseract/616, type: mentioned }
+      - { id: story-place-lawsons-laboratory, type: mentioned }
+      - { id: story-place-project-pegasus, type: unknown }
+    events:
+      - { who: character-wendy-lawson, kind: dies, text: Yon-Rogg shoots her after the crash. }
+      - { who: character-captain-marvel, kind: missing, text: "She blows up the engine, soaks up its power, and is taken away by the Kree. On Earth she is thought dead." }
+    custody:
+      - { item: item-light-speed-engine, holder: character-wendy-lawson, how: created, text: "She designed it, drawing on the Tesseract’s energy." }
+      - { item: item-light-speed-engine, holder: nobody, how: destroyed, from: character-wendy-lawson, text: Carol shoots it so that the Kree can’t have it. }
+      - { item: item-tesseract/616, holder: character-wendy-lawson, how: held, text: She uses its energy for her engine. This film doesn’t show how she came to have it. }
+      - { item: item-tesseract/616, holder: nobody, how: lost, from: character-wendy-lawson, text: "She is killed, and the cube stays behind in her hidden laboratory." }
+    locations:
+      - { who: item-tesseract/616, place: story-place-lawsons-laboratory }
+      - { who: character-wendy-lawson, place: story-place-project-pegasus }
+      - { who: character-captain-marvel, place: story-place-project-pegasus }
     filming:
       - place: place-edwards-air-force-base
         depicts: The air base where Carol flies for Dr. Lawson
@@ -38,16 +60,113 @@ segments:
       The soldier is called {Vers|character-captain-marvel}. She fights for {the Kree|group-kree}, who are at
       war with {the Skrulls|group-skrulls}. She has lost her memory, and on Earth she learns who she used to
       be.
+    facts_source: { ref: source-mcu-wiki, locator: Captain Marvel (film) }
     appears:
-      - character-captain-marvel
-      - group-kree
-      - group-skrulls
-      - character-nick-fury
-      - group-shield
-      - character-wendy-lawson
-      - item-tesseract/616
-      - story-place-project-pegasus
-    mentions: [group-avengers]
+      - { id: character-captain-marvel, type: lead }
+      - { id: character-nick-fury, type: lead }
+      - { id: group-skrulls, type: lead }
+      - { id: group-kree, type: lead }
+      - { id: item-tesseract/616, type: lead }
+      - { id: character-talos, type: supporting }
+      - { id: character-yon-rogg, type: supporting }
+      - { id: character-supreme-intelligence, type: supporting }
+      - { id: character-korath, type: supporting }
+      - { id: character-ronan, type: supporting }
+      - { id: character-maria-rambeau, type: supporting }
+      - { id: character-minn-erva, type: supporting }
+      - { id: character-phil-coulson, type: supporting }
+      - { id: character-keller, type: supporting }
+      - { id: character-goose, type: supporting }
+      - { id: character-monica-rambeau, type: supporting }
+      - { id: character-norex, type: supporting }
+      - { id: group-starforce, type: supporting }
+      - { id: group-accusers, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: item-photon-inhibitor, type: supporting }
+      - { id: item-quadjet, type: supporting }
+      - { id: item-furys-pager, type: supporting }
+      - { id: item-skrull-memory-machine, type: supporting }
+      - { id: item-skrull-memory-crystal, type: supporting }
+      - { id: item-kree-missiles, type: supporting }
+      - { id: story-place-project-pegasus, type: supporting }
+      - { id: story-place-lawsons-laboratory, type: supporting }
+      - { id: character-bron-char, type: guest }
+      - { id: character-att-lass, type: guest }
+      - { id: character-soh-larr, type: guest }
+      - { id: character-soren, type: guest }
+      - { id: character-giah, type: guest }
+      - { id: character-the-don, type: guest }
+      - { id: character-agent-whitcher, type: guest }
+      - { id: character-tom, type: guest }
+      - { id: character-wendy-lawson, type: flashback }
+      - { id: character-steve-danvers, type: flashback }
+      - { id: character-joseph-danvers, type: flashback }
+      - { id: character-cadet-cook, type: flashback }
+      - { id: character-cadet-livanson, type: flashback }
+      - { id: character-bret-johnson, type: flashback }
+      - { id: item-light-speed-engine, type: flashback }
+      - { id: item-lawsons-test-jet, type: flashback }
+      - { id: group-avengers, type: mentioned }
+      - { id: character-marie-danvers, type: mentioned }
+      - { id: character-katherine-fury, type: mentioned }
+      - { id: character-mr-snoofers, type: mentioned }
+      - { id: character-spider, type: unknown }
+      - { id: character-cajun, type: unknown }
+      - { id: character-charley, type: unknown }
+      - { id: character-agent-johnson, type: unknown }
+      - { id: character-officer-ficke, type: unknown }
+      - { id: character-officer-good, type: unknown }
+      - { id: group-torfans, type: unknown }
+      - { id: group-flerkens, type: unknown }
+      - { id: item-starforce-uniform, type: unknown }
+      - { id: item-korath-swords, type: unknown }
+      - { id: item-yon-rogg-gauntlets, type: unknown }
+      - { id: item-bron-char-gauntlets, type: unknown }
+      - { id: item-accusers-hammer, type: unknown }
+      - { id: item-kree-translator, type: unknown }
+      - { id: item-starforce-ship, type: unknown }
+      - { id: item-skrull-battleship, type: unknown }
+    events:
+      - { who: character-captain-marvel, kind: returns, text: She comes back to the friends who thought she was dead. }
+      - { who: character-captain-marvel, kind: becomes, text: "She remembers who she is, breaks free of the Kree and uses her full power." }
+      - { who: character-norex, kind: dies, text: Yon-Rogg kills him for taking part in a trick. }
+      - { who: character-minn-erva, kind: dies, text: Maria Rambeau shoots down her ship. }
+    custody:
+      - { item: item-tesseract/616, holder: nobody, how: kept, text: "It is still in the hidden laboratory, six years on." }
+      - { item: item-tesseract/616, holder: character-captain-marvel, how: found, from: nobody, text: Carol finds it aboard the laboratory. }
+      - { item: item-tesseract/616, holder: character-goose, how: taken, from: character-captain-marvel, text: Goose swallows it whole to keep it from the Kree. }
+      - { item: item-tesseract/616, holder: character-nick-fury, how: given, from: character-goose, text: Goose coughs it up on Fury’s desk while he is out (post-credits). }
+      - { item: item-photon-inhibitor, holder: character-captain-marvel, how: held, text: The Kree fitted it to her neck. }
+      - { item: item-photon-inhibitor, holder: nobody, how: destroyed, from: character-captain-marvel, text: "She pulls it off, and finds it was holding her power back." }
+      - { item: item-skrull-memory-crystal, holder: character-talos, how: held, text: It holds what the Skrulls took from her memory. }
+      - { item: item-skrull-memory-crystal, holder: character-captain-marvel, how: taken, from: character-talos, text: She gets it from a Skrull during a fight on a train. }
+      - { item: item-furys-pager, holder: character-captain-marvel, how: created, text: She rebuilds an ordinary pager so that its signal can reach her in space. }
+      - { item: item-furys-pager, holder: character-nick-fury, how: given, from: character-captain-marvel, text: It is for emergencies only. }
+    locations:
+      - { who: item-tesseract/616, place: story-place-lawsons-laboratory }
+      - { who: character-captain-marvel, place: story-place-project-pegasus }
+      - { who: character-nick-fury, place: story-place-project-pegasus }
+      - { who: character-goose, place: story-place-project-pegasus }
+      - { who: character-phil-coulson, place: story-place-project-pegasus }
+      - { who: character-captain-marvel, place: story-place-lawsons-laboratory }
+      - { who: character-nick-fury, place: story-place-lawsons-laboratory }
+      - { who: character-maria-rambeau, place: story-place-lawsons-laboratory }
+      - { who: character-talos, place: story-place-lawsons-laboratory }
+      - { who: character-goose, place: story-place-lawsons-laboratory }
+      - { who: character-soren, place: story-place-lawsons-laboratory }
+      - { who: character-yon-rogg, place: story-place-lawsons-laboratory }
+    membership:
+      - { who: character-captain-marvel, group: group-starforce, how: joined }
+      - { who: character-captain-marvel, group: group-starforce, how: left }
+      - { who: character-yon-rogg, group: group-starforce, how: member }
+      - { who: character-korath, group: group-starforce, how: member }
+      - { who: character-minn-erva, group: group-starforce, how: member }
+      - { who: character-att-lass, group: group-starforce, how: member }
+      - { who: character-bron-char, group: group-starforce, how: member }
+      - { who: character-ronan, group: group-accusers, how: member }
+      - { who: character-nick-fury, group: group-shield, how: member }
+      - { who: character-phil-coulson, group: group-shield, how: member }
+      - { who: character-keller, group: group-shield, how: member }
     filming:
       - place: place-valley-plaza
         depicts: The Blockbuster store Vers crashes into
@@ -78,8 +197,34 @@ segments:
     note: >-
       {Captain Marvel|character-captain-marvel} gave him the pager so he could call her in an emergency. The
       scene plays partway through the credits.
-    appears: [group-avengers, character-captain-marvel]
-    mentions: [character-nick-fury]
+    facts_source: { ref: source-mcu-wiki, locator: Captain Marvel (film) }
+    appears:
+      - { id: group-avengers, type: lead }
+      - { id: item-furys-pager, type: lead }
+      - { id: character-captain-marvel, type: lead }
+      - { id: character-captain-america, type: cameo }
+      - { id: character-black-widow, type: cameo }
+      - { id: character-hulk, type: cameo }
+      - { id: character-war-machine, type: cameo }
+      - { id: character-nick-fury, type: mentioned }
+      - { id: story-place-avengers-compound, type: unknown }
+      - { id: item-rhodes-leg-braces, type: unknown }
+    events:
+      - { who: character-nick-fury, kind: blip, text: "He is one of those who vanished, which is why the Avengers have his pager." }
+    custody:
+      - { item: item-furys-pager, holder: group-avengers, how: found, text: "They found it after Fury vanished, and wait to see who it is calling." }
+    locations:
+      - { who: item-furys-pager, place: story-place-avengers-compound }
+      - { who: character-captain-america, place: story-place-avengers-compound }
+      - { who: character-black-widow, place: story-place-avengers-compound }
+      - { who: character-hulk, place: story-place-avengers-compound }
+      - { who: character-war-machine, place: story-place-avengers-compound }
+      - { who: character-captain-marvel, place: story-place-avengers-compound }
+    membership:
+      - { who: character-captain-america, group: group-avengers, how: member }
+      - { who: character-black-widow, group: group-avengers, how: member }
+      - { who: character-hulk, group: group-avengers, how: member }
+      - { who: character-war-machine, group: group-avengers, how: member }
     filming:
       unknown: true
       note: >-

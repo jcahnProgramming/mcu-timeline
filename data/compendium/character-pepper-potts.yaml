@@ -1,0 +1,8 @@
+id: character-pepper-potts
+type: character
+name: Pepper Potts
+aliases: [Virginia Potts]
+description: The head of Stark Industries, and the love of Tony Stark’s life.
+played_by: Gwyneth Paltrow
+source: { ref: source-mcu-wiki, locator: Pepper Potts }
+related: [character-iron-man, group-stark-industries]

@@ -1,0 +1,6 @@
+id: item-steel-serpent
+type: item
+name: Steel Serpent
+description: A brand of heroin sold in New York.
+source: { ref: source-mcu-wiki, locator: Steel Serpent }
+related: [character-madame-gao]

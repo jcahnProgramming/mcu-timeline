@@ -1,0 +1,7 @@
+id: character-att-lass
+type: character
+name: Att-Lass
+description: A member of Starforce, and its expert in sneaking up on people.
+played_by: Algenis Perez Soto
+source: { ref: source-mcu-wiki, locator: Att-Lass }
+related: [group-starforce]

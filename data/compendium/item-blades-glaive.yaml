@@ -1,0 +1,6 @@
+id: item-blades-glaive
+type: item
+name: Blade’s glaive
+description: A folding throwing blade that comes back to its owner.
+source: { ref: source-mcu-wiki, locator: Blade's Glaive }
+related: [character-blade]

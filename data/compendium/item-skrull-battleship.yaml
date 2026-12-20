@@ -1,0 +1,6 @@
+id: item-skrull-battleship
+type: item
+name: The Skrull battleship
+description: The large ship from which Talos commands.
+source: { ref: source-mcu-wiki, locator: Skrull Battleship }
+related: [group-skrulls, character-talos]

@@ -1,0 +1,6 @@
+id: item-hydra-parasit
+type: item
+name: The Parasit
+description: A small piloted bomb carried inside Hydra’s giant bomber.
+source: { ref: source-mcu-wiki, locator: Hydra Parasit }
+related: [group-hydra, item-hydra-bomber]

@@ -1,0 +1,6 @@
+id: group-fantastic-four
+type: group
+name: The Fantastic Four
+description: A family of four heroes who got their powers in space.
+source: { ref: source-mcu-wiki, locator: Fantastic Four/Void-Analyzing Fantastic Four }
+related: [character-johnny-storm, character-mister-fantastic]

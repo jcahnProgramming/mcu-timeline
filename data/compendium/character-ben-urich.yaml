@@ -1,0 +1,6 @@
+id: character-ben-urich
+type: character
+name: Ben Urich
+description: A reporter at the New York Bulletin who writes about organised crime.
+source: { ref: source-mcu-wiki, locator: Ben Urich }
+related: [group-new-york-bulletin]

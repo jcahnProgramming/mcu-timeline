@@ -1,0 +1,7 @@
+id: character-frigga
+type: character
+name: Frigga
+description: The queen of Asgard, and the mother of Thor and Loki.
+played_by: Rene Russo
+source: { ref: source-mcu-wiki, locator: Frigga }
+related: [character-thor, character-loki, character-odin]

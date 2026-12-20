@@ -1,0 +1,6 @@
+id: item-thors-belt
+type: item
+name: Thor’s magic belt
+description: A belt that belongs to Thor. Its old Norse name is Megingjord.
+source: { ref: source-mcu-wiki, locator: Megingjörð }
+related: [character-thor]

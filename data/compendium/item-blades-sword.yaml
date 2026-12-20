@@ -1,0 +1,6 @@
+id: item-blades-sword
+type: item
+name: Blade’s sword
+description: The long sword Blade uses to hunt vampires.
+source: { ref: source-mcu-wiki, locator: Blade's Sword }
+related: [character-blade]

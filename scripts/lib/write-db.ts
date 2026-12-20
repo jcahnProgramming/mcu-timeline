@@ -4,6 +4,7 @@ import initSqlJs, { type SqlValue } from 'sql.js'
 import { emblemsOf, type Emblem } from '../../src/compendium/emblem.ts'
 import { plainText } from '../../src/compendium/markup.ts'
 import { parseDate } from './dates.ts'
+import { custodyByItem } from './facts.ts'
 import type { ReadyImage } from './images.ts'
 import type { Citation, Crossover, Entry, Recap, Segment, StoryOrder, Title } from './schema.ts'
 import type { Dataset } from './validate.ts'
@@ -98,11 +99,22 @@ export async function createDatabase(data: Dataset, images: ReadonlyMap<string, 
       insert('crossovers', { segment_id: s.id, universe_id: c.universe, note: c.note })
     }
     const setting = data.entries.find((entry) => entry.universe === s.universe)
-    const inIt = [
-      ...s.appears.map((id) => ({ id, kind: 'appears' })), ...s.mentions.map((id) => ({ id, kind: 'mentioned' })),
-      ...(setting ? [{ id: setting.id, kind: 'setting' }] : []),
-    ]
-    inIt.forEach(({ id, kind }, i) => insert('appearances', { segment_id: s.id, entry_id: id, position: i, kind }))
+    const cited = (line: { source?: Citation | undefined }) => cite('', line.source ?? s.facts_source)
+    s.appears.forEach((line, i) => {
+      insert('appearances', { segment_id: s.id, entry_id: line.id, position: i, type: line.type, ...cited(line) })
+    })
+    if (setting) insert('appearances', { segment_id: s.id, entry_id: setting.id, position: s.appears.length, type: 'setting' })
+    s.events.forEach((line, i) => {
+      insert('life_events', {
+        segment_id: s.id, position: i, entry_id: line.who, kind: line.kind, to_universe_id: line.to, text: line.text, ...cited(line),
+      })
+    })
+    s.locations.forEach((line, i) => {
+      insert('story_locations', { segment_id: s.id, position: i, entry_id: line.who, place_id: line.place, ...cited(line) })
+    })
+    s.membership.forEach((line, i) => {
+      insert('memberships', { segment_id: s.id, position: i, entry_id: line.who, group_id: line.group, how: line.how, ...cited(line) })
+    })
   }
 
   const insertWatchable = (w: Watchable, position: Position) => {
@@ -239,6 +251,27 @@ export async function createDatabase(data: Dataset, images: ReadonlyMap<string, 
           })
           insertRecaps(episode.recaps, { watchable_id: episode.id })
         }
+      }
+    }
+
+    const party = (prefix: 'holder' | 'from', id: string | undefined) => {
+      const kind = id === undefined || id === 'nobody' || id === 'unknown' ? id : 'entry'
+      return { [`${prefix}_kind`]: kind, [`${prefix}_id`]: kind === 'entry' ? id : undefined }
+    }
+    const segments = data.titles.flatMap((title) =>
+      (title.kind === 'series' ? title.seasons.flatMap((season) => season.episodes) : [title])
+        .flatMap((watchable) => watchable.segments.map((segment) => ({ titleId: title.id, segment }))))
+    for (const [item, records] of custodyByItem(segments)) {
+      records.forEach(({ segment, record }, position) => {
+        insert('custody', {
+          item_id: item, position, segment_id: segment.id, ...party('holder', record.holder), how: record.how, ...party('from', record.from),
+          text: record.text, order_note: record.order_unknown, ...cite('', record.source ?? segment.facts_source),
+        })
+      })
+    }
+    for (const { variants } of data.entries) {
+      for (const { id, comes_from: link } of variants) {
+        if (link) insert('variant_origins', { entry_id: id, from_id: link.variant, segment_id: link.segment, kind: link.kind, ...cite('', link.source) })
       }
     }
 

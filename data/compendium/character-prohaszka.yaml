@@ -1,0 +1,5 @@
+id: character-prohaszka
+type: character
+name: Prohaszka
+description: A mobster in Hell’s Kitchen, a part of New York.
+source: { ref: source-mcu-wiki, locator: Prohaszka }

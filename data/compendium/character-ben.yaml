@@ -1,0 +1,7 @@
+id: character-ben
+type: character
+name: Ben
+description: Phastos’s husband.
+played_by: Haaz Sleiman
+source: { ref: source-mcu-wiki, locator: Ben (Husband) }
+related: [character-phastos, character-jack]

@@ -1,0 +1,8 @@
+id: character-gilgamesh
+type: character
+name: Gilgamesh
+description: The strongest of the Eternals.
+played_by: Don Lee
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Gilgamesh }
+related: [group-eternals, character-thena]

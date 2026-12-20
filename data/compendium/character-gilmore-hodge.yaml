@@ -1,0 +1,7 @@
+id: character-gilmore-hodge
+type: character
+name: Gilmore Hodge
+description: A strong and unpleasant recruit who trains alongside Steve Rogers.
+played_by: Lex Shrapnel
+source: { ref: source-mcu-wiki, locator: Gilmore Hodge }
+related: [group-ssr]

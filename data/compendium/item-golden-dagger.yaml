@@ -1,0 +1,6 @@
+id: item-golden-dagger
+type: item
+name: The golden dagger
+description: An ancient stone dagger that Sersi turned to gold.
+source: { ref: source-mcu-wiki, locator: Golden Dagger }
+related: [character-sersi]

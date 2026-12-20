@@ -1,0 +1,8 @@
+id: character-shatterstar
+type: character
+name: Shatterstar
+aliases: [Rusty]
+description: A boastful warrior from another planet, and a friend of Wade Wilson’s.
+played_by: Lewis Tan
+source: { ref: source-mcu-wiki, locator: Shatterstar }
+related: [character-deadpool]

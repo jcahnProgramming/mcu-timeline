@@ -1,0 +1,6 @@
+id: item-prison-ball
+type: item
+name: The prison ball
+description: A rolling cage Cassandra Nova’s gang use for prisoners.
+source: { ref: source-mcu-wiki, locator: Prison Ball }
+related: [group-cassandras-gang]

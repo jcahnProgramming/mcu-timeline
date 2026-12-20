@@ -1,0 +1,7 @@
+id: character-gary
+type: character
+name: Gary
+description: A neighbour who shouts from his window.
+played_by: Stan Lee
+source: { ref: source-mcu-wiki, locator: Watcher Informant }
+related: [character-marjorie]

@@ -1,0 +1,7 @@
+id: character-beast
+type: character
+name: Beast
+aliases: [Hank McCoy]
+description: One of the X-Men, a scientist with blue fur.
+source: { ref: source-mcu-wiki, locator: Beast/Mutant Genocide }
+related: [group-x-men]

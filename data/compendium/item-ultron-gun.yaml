@@ -1,0 +1,6 @@
+id: item-ultron-gun
+type: item
+name: The Ultron gun
+description: A blaster made from the arm of one of Ultron’s robots.
+source: { ref: source-mcu-wiki, locator: Ultron Blaster Gun }
+related: [group-toomes-crew, character-ultron]

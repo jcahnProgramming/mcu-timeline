@@ -1,0 +1,6 @@
+id: item-korath-swords
+type: item
+name: Korath’s swords
+description: Two swords that glow with energy.
+source: { ref: source-mcu-wiki, locator: Kree Energy Swords }
+related: [character-korath]

@@ -1,0 +1,6 @@
+id: item-daredevils-first-suit
+type: item
+name: Daredevil’s black outfit
+description: The plain black clothes and mask Matt Murdock first fights in.
+source: { ref: source-mcu-wiki, locator: Into the Ring }
+related: [character-daredevil]

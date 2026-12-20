@@ -1,0 +1,7 @@
+id: character-anne-marie-hoag
+type: character
+name: Anne Marie Hoag
+description: The head of Damage Control.
+played_by: Tyne Daly
+source: { ref: source-mcu-wiki, locator: Anne Marie Hoag }
+related: [group-damage-control]

@@ -1,0 +1,8 @@
+id: character-mr-hapgood
+type: character
+name: Mr. Hapgood
+aliases: [Barry Hapgood]
+description: The workshop teacher at Peter Parker’s school.
+played_by: John Penick
+emblem: { pattern: rings }
+source: { ref: source-mcu-wiki, locator: Barry Hapgood }

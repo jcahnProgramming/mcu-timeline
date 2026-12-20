@@ -38,15 +38,60 @@ seasons:
             note: >-
               He was caught after leading {an alien attack on New York|concept-battle-of-new-york}.
               {The TVA|group-tva} soon catches up with him.
+            facts_source: { ref: source-mcu-wiki, locator: Glorious Purpose (Loki Season One) }
             appears:
-              - character-loki/2012
-              - item-tesseract/2012
-              - group-avengers
-              - character-iron-man
-              - story-place-stark-tower
-              - group-tva
-              - concept-branch
-            mentions: [concept-battle-of-new-york]
+              - { id: character-loki/2012, type: lead }
+              - { id: item-tesseract/2012, type: lead }
+              - { id: character-b-15, type: supporting }
+              - { id: group-tva, type: supporting }
+              - { id: group-avengers, type: supporting }
+              - { id: story-place-stark-tower, type: supporting }
+              - { id: concept-branch, type: supporting }
+              - { id: character-iron-man, type: cameo }
+              - { id: character-captain-america, type: cameo }
+              - { id: character-thor, type: cameo }
+              - { id: character-hulk, type: cameo }
+              - { id: character-black-widow, type: cameo }
+              - { id: character-hawkeye, type: cameo }
+              - { id: character-ant-man, type: cameo }
+              - { id: character-brock-rumlow, type: cameo }
+              - { id: character-jasper-sitwell, type: cameo }
+              - { id: character-alexander-pierce, type: cameo }
+              - { id: concept-battle-of-new-york, type: mentioned }
+              - { id: group-minutemen, type: unknown }
+              - { id: group-strike, type: unknown }
+              - { id: group-shield, type: unknown }
+              - { id: item-time-twister, type: unknown }
+              - { id: item-time-collar, type: unknown }
+              - { id: item-tempad, type: unknown }
+              - { id: item-timedoor, type: unknown }
+              - { id: item-time-stick, type: unknown }
+              - { id: item-reset-charge, type: unknown }
+              - { id: item-captain-americas-shield, type: unknown }
+              - { id: item-mjolnir, type: unknown }
+              - { id: item-arc-reactor, type: unknown }
+              - { id: item-ant-mans-suit, type: unknown }
+            events:
+              - { who: character-loki/2012, kind: crosses, to: universe-tva, text: Officers arrest him in the Gobi Desert and take him out of time. }
+            custody:
+              - { item: item-tesseract/2012, holder: group-avengers, how: held, text: They are carrying it out of Stark Tower. }
+              - { item: item-tesseract/2012, holder: character-loki/2012, how: taken, from: group-avengers, text: "It is knocked loose, slides to his feet, and he vanishes with it." }
+              - { item: item-tesseract/2012, holder: group-tva, how: taken, from: character-loki/2012, text: It is confiscated when he is arrested. }
+            locations:
+              - { who: item-tesseract/2012, place: story-place-stark-tower }
+              - { who: character-loki/2012, place: story-place-stark-tower }
+              - { who: character-iron-man, place: story-place-stark-tower }
+              - { who: character-captain-america, place: story-place-stark-tower }
+              - { who: character-thor, place: story-place-stark-tower }
+              - { who: character-hulk, place: story-place-stark-tower }
+              - { who: character-ant-man, place: story-place-stark-tower }
+            membership:
+              - { who: character-iron-man, group: group-avengers, how: member }
+              - { who: character-captain-america, group: group-avengers, how: member }
+              - { who: character-thor, group: group-avengers, how: member }
+              - { who: character-hulk, group: group-avengers, how: member }
+              - { who: character-black-widow, group: group-avengers, how: member }
+              - { who: character-hawkeye, group: group-avengers, how: member }
             crossovers:
               - universe: universe-earth-616
                 note: This timeline splits off from the main one after the Battle of New York, an alien attack in 2012.
@@ -66,8 +111,73 @@ seasons:
             source: { ref: source-in-title, via: source-wikipedia-loki-s01e01 }
             note: >-
               One of its agents, {Mobius|character-mobius}, wants Loki's help to catch a killer.
-            appears: [character-loki/2012, character-mobius]
-            mentions: [concept-the-sacred-timeline, concept-branch, group-avengers]
+            facts_source: { ref: source-mcu-wiki, locator: Glorious Purpose (Loki Season One) }
+            appears:
+              - { id: character-loki/2012, type: lead }
+              - { id: character-mobius, type: lead }
+              - { id: character-ravonna-renslayer, type: supporting }
+              - { id: character-b-15, type: supporting }
+              - { id: character-casey, type: supporting }
+              - { id: item-tesseract/2012, type: supporting }
+              - { id: item-infinity-stones, type: supporting }
+              - { id: item-time-twister, type: supporting }
+              - { id: item-time-collar, type: supporting }
+              - { id: character-martin, type: guest }
+              - { id: character-miss-minutes, type: voice }
+              - { id: concept-the-sacred-timeline, type: mentioned }
+              - { id: concept-branch, type: mentioned }
+              - { id: group-avengers, type: mentioned }
+              - { id: group-time-keepers, type: mentioned }
+              - { id: character-loki/616, type: mentioned }
+              - { id: character-odin, type: mentioned }
+              - { id: character-frigga, type: mentioned }
+              - { id: character-thor, type: mentioned }
+              - { id: character-thanos, type: mentioned }
+              - { id: character-iron-man, type: mentioned }
+              - { id: character-captain-america, type: mentioned }
+              - { id: character-phil-coulson, type: mentioned }
+              - { id: character-erik-selvig, type: mentioned }
+              - { id: character-kurse, type: mentioned }
+              - { id: character-heinrich-schafer, type: mentioned }
+              - { id: character-beth, type: mentioned }
+              - { id: character-sif, type: mentioned }
+              - { id: character-valkyrie, type: mentioned }
+              - { id: character-duhg, type: mentioned }
+              - { id: character-proxima-midnight, type: mentioned }
+              - { id: character-ebony-maw, type: mentioned }
+              - { id: character-heimdall, type: mentioned }
+              - { id: character-destroyer, type: mentioned }
+              - { id: group-chitauri, type: mentioned }
+              - { id: group-revengers, type: mentioned }
+              - { id: group-black-order, type: mentioned }
+              - { id: group-aim, type: mentioned }
+              - { id: item-lokis-sceptre, type: mentioned }
+              - { id: item-infinity-gauntlet, type: mentioned }
+              - { id: group-minutemen, type: unknown }
+              - { id: group-asgardians, type: unknown }
+              - { id: group-frost-giants, type: unknown }
+              - { id: item-space-stone, type: unknown }
+              - { id: item-time-stone, type: unknown }
+              - { id: item-reality-stone, type: unknown }
+              - { id: item-power-stone, type: unknown }
+              - { id: item-mind-stone, type: unknown }
+              - { id: item-time-stick, type: unknown }
+              - { id: item-tempad, type: unknown }
+              - { id: item-timeline-monitor, type: unknown }
+            custody:
+              - { item: item-tesseract/2012, holder: character-casey, how: given, from: group-tva, text: It ends up among the clutter in his desk. }
+              - { item: item-tesseract/2012, holder: character-loki/2012, how: taken, from: character-casey, text: "He threatens Casey to get it back, then finds it does nothing here." }
+              - { item: item-infinity-stones, holder: character-casey, how: held, text: He has a drawer full of them. Some of his colleagues use them as paperweights. }
+              - { item: item-time-twister, holder: character-b-15, how: held }
+              - { item: item-time-twister, holder: character-loki/2012, how: taken, from: character-b-15 }
+              - { item: item-time-collar, holder: character-loki/2012, how: held, text: It was put on him when he was arrested. }
+              - { item: item-time-collar, holder: character-b-15, how: given, from: character-loki/2012, text: He gets it off his own neck and onto hers. }
+            membership:
+              - { who: character-mobius, group: group-tva, how: member }
+              - { who: character-ravonna-renslayer, group: group-tva, how: member }
+              - { who: character-b-15, group: group-tva, how: member }
+              - { who: character-casey, group: group-tva, how: member }
+              - { who: character-miss-minutes, group: group-tva, how: member }
             filming:
               - place: place-trilith-studios
                 depicts: The Time Variance Authority
@@ -88,8 +198,21 @@ seasons:
               reading, so we read it in a search engine's extract. Placing this in the Sacred Timeline, the
               main Marvel universe, is our own reading. It may belong to {a branch|concept-branch}, a timeline
               that split off.
-            appears: [character-mobius, group-tva, group-minutemen]
-            mentions: [concept-branch]
+            facts_source: { ref: source-mcu-wiki, locator: Glorious Purpose (Loki Season One) }
+            appears:
+              - { id: character-mobius, type: lead }
+              - { id: group-tva, type: supporting }
+              - { id: group-minutemen, type: supporting }
+              - { id: character-hunter-u-92, type: guest }
+              - { id: concept-branch, type: mentioned }
+              - { id: item-kablooie, type: unknown }
+              - { id: item-tempad, type: unknown }
+              - { id: item-timedoor, type: unknown }
+            custody:
+              - { item: item-kablooie, holder: character-mobius, how: given, text: A boy in the church hands him a packet. It is a clue to the killer. }
+            membership:
+              - { who: character-mobius, group: group-tva, how: member }
+              - { who: character-hunter-u-92, group: group-minutemen, how: member }
             filming:
               - place: place-westview-cemetery-abbey
                 depicts: The church in Aix-en-Provence, France
@@ -106,8 +229,20 @@ seasons:
               date is Marvel's, but its page blocks automated reading, so we read it in a search engine's
               extract. Placing this in the Sacred Timeline, the main Marvel universe, is our own reading. It
               may belong to {a branch|concept-branch}, a timeline that split off.
-            appears: [group-tva, group-minutemen]
-            mentions: [concept-branch]
+            facts_source: { ref: source-mcu-wiki, locator: Glorious Purpose (Loki Season One) }
+            appears:
+              - { id: group-minutemen, type: lead }
+              - { id: group-tva, type: supporting }
+              - { id: item-reset-charge, type: supporting }
+              - { id: concept-branch, type: mentioned }
+              - { id: character-hunter-e-04, type: unknown }
+              - { id: item-time-stick, type: unknown }
+              - { id: item-timedoor, type: unknown }
+            custody:
+              - { item: item-reset-charge, holder: group-minutemen, how: held }
+              - { item: item-reset-charge, holder: unknown, how: taken, from: group-minutemen, text: "The killer, hooded, walks off with it. This episode doesn’t say who it is." }
+            membership:
+              - { who: character-hunter-e-04, group: group-minutemen, how: member }
             filming:
               unknown: true
               note: >-
@@ -124,7 +259,11 @@ seasons:
               D. B. Cooper is the name given to a real hijacker who was never identified. No official date was
               found for this scene, so we use 1971, the year of the real hijacking. The article cited here
               confirms the scene and that it is set in the 1970s, but not the exact year.
-            appears: [character-loki/616]
+            facts_source: { ref: source-mcu-wiki, locator: Glorious Purpose (Loki Season One) }
+            appears:
+              - { id: character-loki/616, type: flashback }
+              - { id: character-thor, type: mentioned }
+              - { id: character-heimdall, type: mentioned }
             filming:
               unknown: true
               note: Articles cover the story behind the scene. None read says where it was shot.

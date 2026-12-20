@@ -1,0 +1,6 @@
+id: item-pension-file
+type: item
+name: The Union Allied file
+description: A company document on a flash drive that shows where money went missing.
+source: { ref: source-mcu-wiki, locator: Into the Ring }
+related: [group-union-allied, character-karen-page]

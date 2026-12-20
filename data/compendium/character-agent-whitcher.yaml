@@ -1,0 +1,7 @@
+id: character-agent-whitcher
+type: character
+name: Whitcher
+description: A S.H.I.E.L.D. agent sent after Vers and Nick Fury.
+played_by: Ana Ayora
+source: { ref: source-mcu-wiki, locator: Whitcher }
+related: [group-shield]

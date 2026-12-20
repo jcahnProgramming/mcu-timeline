@@ -1,0 +1,6 @@
+id: item-tesseract-cartridges
+type: item
+name: Tesseract cartridges
+description: Small glowing batteries filled with the Tesseract’s energy.
+source: { ref: source-mcu-wiki, locator: Cube Cartridge }
+related: [item-tesseract, character-arnim-zola]

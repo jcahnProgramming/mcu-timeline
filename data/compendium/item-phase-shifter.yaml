@@ -1,0 +1,6 @@
+id: item-phase-shifter
+type: item
+name: The phase shifter
+description: A device that lets its user pass through solid walls.
+source: { ref: source-mcu-wiki, locator: Matter Phase Shifter }
+related: [character-phineas-mason]

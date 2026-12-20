@@ -1,0 +1,6 @@
+id: item-adamantium
+type: item
+name: Adamantium
+description: An almost unbreakable metal. It covers Wolverine’s bones and claws.
+source: { ref: source-mcu-wiki, locator: Adamantium }
+related: [character-wolverine]

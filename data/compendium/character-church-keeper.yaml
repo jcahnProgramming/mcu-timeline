@@ -1,0 +1,8 @@
+id: character-church-keeper
+type: character
+name: The church keeper
+aliases: [Tower keeper]
+description: The old man who looks after a church tower in Tønsberg, Norway. The film never names him.
+played_by: David Bradley
+source: { ref: source-mcu-wiki, locator: Church Keeper }
+related: [story-place-tonsberg-tower, item-tesseract]

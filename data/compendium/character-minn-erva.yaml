@@ -1,0 +1,7 @@
+id: character-minn-erva
+type: character
+name: Minn-Erva
+description: Starforce’s sniper.
+played_by: Gemma Chan
+source: { ref: source-mcu-wiki, locator: Minn-Erva }
+related: [group-starforce]

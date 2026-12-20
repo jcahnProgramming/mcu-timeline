@@ -1,0 +1,6 @@
+id: item-the-domo
+type: item
+name: The Domo
+description: The Eternals’ black, slab-shaped spaceship.
+source: { ref: source-mcu-wiki, locator: Domo }
+related: [group-eternals]

@@ -1,0 +1,6 @@
+id: item-elektras-sai
+type: item
+name: Elektra’s sai
+description: A pair of short, three-pointed blades.
+source: { ref: source-mcu-wiki, locator: Elektra's Twin Sai }
+related: [character-elektra]

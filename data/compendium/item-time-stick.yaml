@@ -1,0 +1,6 @@
+id: item-time-stick
+type: item
+name: The Time Stick
+description: A TVA baton that removes whatever it touches from time.
+source: { ref: source-mcu-wiki, locator: Time Stick }
+related: [group-minutemen]

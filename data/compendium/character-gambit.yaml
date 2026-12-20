@@ -1,0 +1,8 @@
+id: character-gambit
+type: character
+name: Gambit
+aliases: [Remy LeBeau]
+description: A mutant from Louisiana who makes playing cards explode.
+played_by: Channing Tatum
+source: { ref: source-mcu-wiki, locator: Gambit }
+related: [group-void-resistance]

@@ -1,0 +1,7 @@
+id: character-cajun
+type: character
+name: Cajun
+description: A fighter pilot in the US Air Force.
+played_by: Stephen “Cajun” Del Bagno
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Cajun }

@@ -1,0 +1,6 @@
+id: item-skrull-memory-machine
+type: item
+name: The Skrull memory machine
+description: A machine that lets the Skrulls look through a prisoner’s memories.
+source: { ref: source-mcu-wiki, locator: Fracking Pod }
+related: [group-skrulls]

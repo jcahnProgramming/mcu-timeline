@@ -1,0 +1,7 @@
+id: group-stark-industries
+type: group
+subtype: organisation
+name: Stark Industries
+description: The technology company founded by Howard Stark and later run by his son Tony.
+source: { ref: source-mcu-wiki, locator: Stark Industries }
+related: [character-howard-stark, character-iron-man]

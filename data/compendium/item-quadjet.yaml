@@ -1,0 +1,6 @@
+id: item-quadjet
+type: item
+name: The Quadjet
+description: A jet built at Project Pegasus that can be made to fly into space.
+source: { ref: source-mcu-wiki, locator: Quadjet }
+related: [story-place-project-pegasus]

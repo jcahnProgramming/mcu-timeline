@@ -1,0 +1,7 @@
+id: item-starforce-ship
+type: item
+name: The Helion
+description: Starforce’s spaceship.
+emblem: { monogram: HEL }
+source: { ref: source-mcu-wiki, locator: Helion }
+related: [group-starforce]

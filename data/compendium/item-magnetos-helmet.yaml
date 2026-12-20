@@ -1,0 +1,6 @@
+id: item-magnetos-helmet
+type: item
+name: Magneto’s helmet
+description: A helmet that keeps mind-readers out of Magneto’s head.
+source: { ref: source-mcu-wiki, locator: Magneto's Helmet }
+related: [character-magneto]

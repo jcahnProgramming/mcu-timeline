@@ -1,0 +1,7 @@
+id: item-accusers-hammer
+type: item
+name: The Accusers’ hammer
+aliases: [Universal Weapon]
+description: The long-handled hammer the Accusers carry.
+source: { ref: source-mcu-wiki, locator: Universal Weapon }
+related: [group-accusers]

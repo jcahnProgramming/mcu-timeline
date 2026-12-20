@@ -1,0 +1,8 @@
+id: character-michael-duffy
+type: character
+name: Sergeant Duffy
+aliases: [Michael Duffy]
+description: The sergeant who trains the recruits at Camp Lehigh.
+played_by: Damon Driver
+source: { ref: source-mcu-wiki, locator: Michael Duffy }
+related: [story-place-camp-lehigh]

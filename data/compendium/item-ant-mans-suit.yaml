@@ -1,0 +1,6 @@
+id: item-ant-mans-suit
+type: item
+name: Ant-Man’s suit
+description: The suit that changes its wearer’s size.
+source: { ref: source-mcu-wiki, locator: Ant-Man Suit }
+related: [character-ant-man]

@@ -1,0 +1,7 @@
+id: character-mac-gargan
+type: character
+name: Mac Gargan
+description: A criminal with a scorpion tattoo who buys weapons.
+played_by: Michael Mando
+source: { ref: source-mcu-wiki, locator: Mac Gargan }
+related: [character-vulture]

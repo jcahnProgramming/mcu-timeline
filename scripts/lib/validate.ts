@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { emblemsOf, tooAlike } from '../../src/compendium/emblem.ts'
 import { linkedIds } from '../../src/compendium/markup.ts'
 import { hashedPart, hashId } from '../../src/share/ids.ts'
+import { checkCustodyOrder, checkFacts, type PlacedSegment } from './facts.ts'
 import { imageFiles, imageProblems } from './images.ts'
 import {
   aliasSchema, entrySchema, placeSchema, sourceSchema, titleSchema, universeSchema,
@@ -214,6 +215,7 @@ export function loadDataset(dir: string): Dataset {
     })
   }
 
+  const segments: PlacedSegment[] = []
   for (const { file, title } of titles) {
     const claimChild = (id: string, parent: string, pattern: string, shape: string, field: string) => {
       if (!new RegExp(`^${parent}/${pattern}$`).test(id)) {
@@ -266,25 +268,14 @@ export function loadDataset(dir: string): Dataset {
             checkCitation(file, f.source, null, `${field}.source`)
           })
         }
-        const inIt = new Set<string>()
-        for (const field of ['appears', 'mentions'] as const) {
-          s[field].forEach((id, j) => {
-            const where = `${at}.${field}[${j}]`
-            const variants = entryById.get(id)?.variants ?? []
-            if (!entryIds.has(id)) fail(file, where, `"${id}" is not in the Compendium`)
-            else if (variants.length > 0) {
-              fail(file, where, `"${id}" has variants; name one of them: ${variants.map((v) => v.id).join(', ')}`)
-            }
-            if (inIt.has(id)) fail(file, where, `"${id}" is listed twice`)
-            if (entryOfUniverse.get(s.universe) === id) fail(file, where, `"${id}" is the universe this segment is set in, so it already counts`)
-            inIt.add(id)
-          })
-        }
+        const placed = { file, at, titleId: title.id, segment: s }
+        segments.push(placed)
+        const inIt = checkFacts(placed, { entryById, entryIds, entryOfUniverse, universeIds: universeById, checkCitation }, fail)
         // A row links each thing once, and links only to what it says is in it.
-        const known = new Set([...inIt, entryOfUniverse.get(s.universe) ?? ''].map(entryOf))
+        const known = new Set([...inIt].map(entryOf))
         checkLinks(file, `${s.name} ${s.note ?? ''}`, `${at}.name and note`)
         for (const id of linkedIds(`${s.name} ${s.note ?? ''}`)) {
-          if (entryIds.has(id) && !known.has(entryOf(id))) fail(file, `${at}.appears`, `"${id}" is linked in the name or note; list it here or under "mentions"`)
+          if (entryIds.has(id) && !known.has(entryOf(id))) fail(file, `${at}.appears`, `"${id}" is linked in the name or note; list it here, as "mentioned" if it is only talked about`)
         }
         const universe = universeById.get(s.universe)
         if (!universe) {
@@ -324,6 +315,23 @@ export function loadDataset(dir: string): Dataset {
         checkRecaps(episode.recaps, episode.id, ep)
         checkWatchable(episode, ep)
       })
+    })
+  }
+
+  checkCustodyOrder(segments, fail)
+  const segmentById = new Map(segments.map(({ segment }) => [segment.id, segment]))
+  for (const { file, entry } of entries) {
+    entry.variants.forEach((variant, i) => {
+      const link = variant.comes_from
+      if (!link) return
+      const at = `variants[${i}].comes_from`
+      checkCitation(file, link.source, null, `${at}.source`)
+      if (link.variant === variant.id || !entry.variants.some(({ id }) => id === link.variant)) {
+        fail(file, `${at}.variant`, `"${link.variant}" is not another variant of this entry`)
+      }
+      const segment = segmentById.get(link.segment)
+      if (!segment) fail(file, `${at}.segment`, `unknown segment "${link.segment}"`)
+      else if (!segment.appears.some(({ id }) => id === variant.id)) fail(file, `${at}.segment`, `"${variant.id}" is not in "${link.segment}"`)
     })
   }
 

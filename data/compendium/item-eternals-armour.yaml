@@ -1,0 +1,6 @@
+id: item-eternals-armour
+type: item
+name: The Eternals’ armour
+description: The patterned armour the Eternals can call up at will.
+source: { ref: source-mcu-wiki, locator: Celestial Armor }
+related: [group-eternals]

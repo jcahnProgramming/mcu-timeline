@@ -1,0 +1,9 @@
+id: character-nobu
+type: character
+name: Nobu
+aliases: [Nobu Yoshioka]
+description: A crime boss who wants a certain part of the city.
+played_by: Peter Shinkoda
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Nobu Yoshioka }
+related: [group-the-hand]

@@ -1,0 +1,6 @@
+id: item-skrull-memory-crystal
+type: item
+name: The memory crystal
+description: A purple crystal that stores memories taken by the Skrulls.
+source: { ref: source-mcu-wiki, locator: Skrull Memory Crystal }
+related: [group-skrulls, item-skrull-memory-machine]

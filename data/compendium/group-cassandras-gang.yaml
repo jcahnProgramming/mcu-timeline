@@ -1,0 +1,6 @@
+id: group-cassandras-gang
+type: group
+name: Cassandra Nova’s gang
+description: The outcasts who serve the ruler of the Void.
+source: { ref: source-mcu-wiki, locator: Cassandra Nova's Henchmen }
+related: [character-cassandra-nova, story-place-the-void]

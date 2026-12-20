@@ -1,0 +1,6 @@
+id: character-cadet-livanson
+type: character
+name: Livanson
+description: A cadet officer in the US Air Force.
+played_by: Connor Ryan
+source: { ref: source-mcu-wiki, locator: Livanson }

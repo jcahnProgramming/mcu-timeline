@@ -1,0 +1,5 @@
+id: character-rudolph-marx
+type: character
+name: Rudolph Marx
+description: A camera operator on the Captain America film serials.
+source: { ref: source-mcu-wiki, locator: Rudolph Marx }

@@ -1,0 +1,6 @@
+id: item-gambits-staff
+type: item
+name: Gambit’s staff
+description: The long fighting staff Gambit carries.
+source: { ref: source-mcu-wiki, locator: Gambit's Bō Staff }
+related: [character-gambit]

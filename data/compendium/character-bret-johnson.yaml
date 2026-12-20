@@ -1,0 +1,6 @@
+id: character-bret-johnson
+type: character
+name: Bret Johnson
+description: An officer in the US Air Force.
+played_by: Pete Ploszek
+source: { ref: source-mcu-wiki, locator: Bret Johnson }

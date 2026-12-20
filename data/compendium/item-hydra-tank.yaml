@@ -1,0 +1,6 @@
+id: item-hydra-tank
+type: item
+name: Hydra’s giant tank
+description: A tank the size of a building.
+source: { ref: source-mcu-wiki, locator: Landkreuzer }
+related: [group-hydra]

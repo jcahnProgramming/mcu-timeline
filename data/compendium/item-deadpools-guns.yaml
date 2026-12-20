@@ -1,0 +1,6 @@
+id: item-deadpools-guns
+type: item
+name: Deadpool’s guns
+description: The pair of pistols Deadpool carries.
+source: { ref: source-mcu-wiki, locator: Deadpool's Twin Guns }
+related: [character-deadpool]

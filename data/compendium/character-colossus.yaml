@@ -1,0 +1,8 @@
+id: character-colossus
+type: character
+name: Colossus
+aliases: [Piotr Rasputin]
+description: A kind-hearted mutant of the X-Men whose skin turns to steel.
+played_by: Stefan Kapičić
+source: { ref: source-mcu-wiki, locator: Colossus }
+related: [group-x-men]

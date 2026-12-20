@@ -1,0 +1,9 @@
+id: character-monica-rambeau
+type: character
+name: Monica Rambeau
+aliases: [Lieutenant Trouble]
+description: Maria Rambeau’s daughter, who adores Carol Danvers.
+played_by: Akira Akbar
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Monica Rambeau }
+related: [character-maria-rambeau, character-captain-marvel]

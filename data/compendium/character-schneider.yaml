@@ -1,0 +1,7 @@
+id: character-schneider
+type: character
+name: Schneider
+description: An SS officer sent with Roeder to inspect Schmidt’s work.
+played_by: Erich Redman
+source: { ref: source-mcu-wiki, locator: Schneider (Schutzstaffel) }
+related: [character-johann-schmidt]

@@ -1,0 +1,6 @@
+id: item-stark-cargo-plane
+type: item
+name: The Stark cargo plane
+description: A pilotless plane moving the Avengers’ equipment to their new base.
+source: { ref: source-mcu-wiki, locator: Stark Cargo Plane }
+related: [group-stark-industries]

@@ -1,0 +1,6 @@
+id: character-quicksilver
+type: character
+name: Quicksilver
+description: A mutant who runs faster than the eye can follow.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Quicksilver/Quicksilver Pruned }

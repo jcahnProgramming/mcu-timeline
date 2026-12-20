@@ -1,0 +1,7 @@
+id: story-place-ssr-brooklyn-lab
+type: place
+name: The SSR’s secret laboratory
+description: A laboratory hidden beneath a Brooklyn antiques shop.
+emblem: { monogram: LAB }
+source: { ref: source-mcu-wiki, locator: Strategic Scientific Reserve Brooklyn Facility }
+related: [group-ssr, group-project-rebirth]

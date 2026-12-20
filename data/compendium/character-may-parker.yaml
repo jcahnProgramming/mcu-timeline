@@ -1,0 +1,8 @@
+id: character-may-parker
+type: character
+name: May Parker
+aliases: [Aunt May]
+description: Peter Parker’s aunt, who is bringing him up.
+played_by: Marisa Tomei
+source: { ref: source-mcu-wiki, locator: May Parker }
+related: [character-spider-man]

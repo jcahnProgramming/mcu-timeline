@@ -1,0 +1,6 @@
+id: item-kree-translator
+type: item
+name: The translator implant
+description: A chip that lets Starforce understand other languages.
+source: { ref: source-mcu-wiki, locator: Translator Implant }
+related: [group-starforce]

@@ -19,8 +19,38 @@ segments:
     note: >-
       The ten of them are sent to rid Earth of {the Deviants|group-deviants}, monsters that prey on people.
       Mesopotamia was a region in and around modern Iraq.
-    appears: [group-eternals, character-ajak, character-sersi, character-ikaris, character-phastos, group-deviants]
-    mentions: [group-celestials]
+    facts_source: { ref: source-mcu-wiki, locator: Eternals (film) }
+    appears:
+      - { id: group-eternals, type: lead }
+      - { id: group-deviants, type: lead }
+      - { id: character-ajak, type: supporting }
+      - { id: character-sersi, type: supporting }
+      - { id: character-ikaris, type: supporting }
+      - { id: character-thena, type: supporting }
+      - { id: character-gilgamesh, type: supporting }
+      - { id: character-kingo, type: supporting }
+      - { id: character-sprite, type: supporting }
+      - { id: character-phastos, type: supporting }
+      - { id: character-makkari, type: supporting }
+      - { id: character-druig, type: supporting }
+      - { id: item-the-domo, type: supporting }
+      - { id: group-celestials, type: mentioned }
+      - { id: character-arishem, type: voice }
+      - { id: item-eternals-armour, type: unknown }
+      - { id: item-golden-dagger, type: unknown }
+    custody:
+      - { item: item-the-domo, holder: group-eternals, how: held, text: It carries all ten of them to Earth. }
+    membership:
+      - { who: character-ajak, group: group-eternals, how: member }
+      - { who: character-sersi, group: group-eternals, how: member }
+      - { who: character-ikaris, group: group-eternals, how: member }
+      - { who: character-thena, group: group-eternals, how: member }
+      - { who: character-gilgamesh, group: group-eternals, how: member }
+      - { who: character-kingo, group: group-eternals, how: member }
+      - { who: character-sprite, group: group-eternals, how: member }
+      - { who: character-phastos, group: group-eternals, how: member }
+      - { who: character-makkari, group: group-eternals, how: member }
+      - { who: character-druig, group: group-eternals, how: member }
     filming:
       - place: place-playa-de-la-solapa
         depicts: Mesopotamia, 5000 BC
@@ -40,7 +70,35 @@ segments:
       {The Eternals|group-eternals} were sent to Earth to fight these monsters. The date is uncertain, and we
       haven't checked the caption in the film itself. Collider, an entertainment site, says 525 BC; other
       articles say 575 BC. The dates shown cover both.
-    appears: [group-eternals, group-deviants]
+    facts_source: { ref: source-mcu-wiki, locator: Eternals (film) }
+    appears:
+      - { id: group-eternals, type: lead }
+      - { id: group-deviants, type: lead }
+      - { id: character-ajak, type: supporting }
+      - { id: character-sersi, type: supporting }
+      - { id: character-ikaris, type: supporting }
+      - { id: character-thena, type: supporting }
+      - { id: character-gilgamesh, type: supporting }
+      - { id: character-kingo, type: supporting }
+      - { id: character-sprite, type: supporting }
+      - { id: character-phastos, type: supporting }
+      - { id: character-makkari, type: supporting }
+      - { id: character-druig, type: supporting }
+      - { id: character-enkidu, type: unknown }
+      - { id: item-eternals-armour, type: unknown }
+    events:
+      - { who: character-enkidu, kind: dies, text: "Gilgamesh kills it, and Sprite turns the fight into a legend." }
+    membership:
+      - { who: character-ajak, group: group-eternals, how: still }
+      - { who: character-sersi, group: group-eternals, how: still }
+      - { who: character-ikaris, group: group-eternals, how: still }
+      - { who: character-thena, group: group-eternals, how: still }
+      - { who: character-gilgamesh, group: group-eternals, how: still }
+      - { who: character-kingo, group: group-eternals, how: still }
+      - { who: character-sprite, group: group-eternals, how: still }
+      - { who: character-phastos, group: group-eternals, how: still }
+      - { who: character-makkari, group: group-eternals, how: still }
+      - { who: character-druig, group: group-eternals, how: still }
     filming:
       - place: place-barranco-de-las-penitas
         depicts: Babylon
@@ -59,7 +117,14 @@ segments:
       They are two of {the Eternals|group-eternals}. The scene is set under the Gupta Empire. We couldn't read
       an official source for the date, so it rests on an account of the film by Collider, an entertainment
       site.
-    appears: [character-sersi, character-ikaris, group-eternals]
+    facts_source: { ref: source-mcu-wiki, locator: Eternals (film) }
+    appears:
+      - { id: character-sersi, type: lead }
+      - { id: character-ikaris, type: lead }
+      - { id: group-eternals, type: unknown }
+    membership:
+      - { who: character-sersi, group: group-eternals, how: still }
+      - { who: character-ikaris, group: group-eternals, how: still }
     filming:
       unknown: true
       note: >-
@@ -75,7 +140,33 @@ segments:
     note: >-
       The battle is at Tenochtitlan, the Aztec capital, where Mexico City stands today. Afterwards the team
       can't agree on how to treat humankind.
-    appears: [group-eternals, group-deviants, character-ajak]
+    facts_source: { ref: source-mcu-wiki, locator: Eternals (film) }
+    appears:
+      - { id: group-eternals, type: lead }
+      - { id: character-ajak, type: lead }
+      - { id: character-druig, type: lead }
+      - { id: character-thena, type: lead }
+      - { id: character-gilgamesh, type: supporting }
+      - { id: character-sersi, type: supporting }
+      - { id: character-ikaris, type: supporting }
+      - { id: character-kingo, type: supporting }
+      - { id: character-sprite, type: supporting }
+      - { id: character-phastos, type: supporting }
+      - { id: character-makkari, type: supporting }
+      - { id: group-deviants, type: supporting }
+    events:
+      - { who: group-eternals, kind: disbanded, text: "With the Deviants thought to be gone, Ajak lets everyone go their own way." }
+    membership:
+      - { who: character-druig, group: group-eternals, how: left }
+      - { who: character-ajak, group: group-eternals, how: left }
+      - { who: character-sersi, group: group-eternals, how: left }
+      - { who: character-ikaris, group: group-eternals, how: left }
+      - { who: character-thena, group: group-eternals, how: left }
+      - { who: character-gilgamesh, group: group-eternals, how: left }
+      - { who: character-kingo, group: group-eternals, how: left }
+      - { who: character-sprite, group: group-eternals, how: left }
+      - { who: character-phastos, group: group-eternals, how: left }
+      - { who: character-makkari, group: group-eternals, how: left }
     filming:
       - place: place-black-park
         depicts: The Aztec pyramid at Tenochtitlan
@@ -94,7 +185,11 @@ segments:
       The inventor is Phastos, one of {the Eternals|group-eternals}. We couldn't read an official source for
       the date. It rests on an account of the film by Collider, an entertainment site, and on the date of the
       real bombing.
-    appears: [character-phastos, group-eternals]
+    facts_source: { ref: source-mcu-wiki, locator: Eternals (film) }
+    appears:
+      - { id: character-phastos, type: lead }
+      - { id: character-ajak, type: supporting }
+      - { id: group-eternals, type: mentioned }
     filming:
       unknown: true
       note: Articles describe how the scene was researched and written. None read says where it was shot.
@@ -109,15 +204,95 @@ segments:
       They have lived apart for centuries. The threat is {the Emergence|concept-the-emergence}: the birth of
       {a Celestial|group-celestials}, a gigantic cosmic being growing inside Earth. It would destroy the
       planet.
+    facts_source: { ref: source-mcu-wiki, locator: Eternals (film) }
     appears:
-      - group-eternals
-      - character-sersi
-      - character-ikaris
-      - character-ajak
-      - character-phastos
-      - group-deviants
-      - group-celestials
-      - concept-the-emergence
+      - { id: character-sersi, type: lead }
+      - { id: character-ikaris, type: lead }
+      - { id: group-eternals, type: lead }
+      - { id: concept-the-emergence, type: lead }
+      - { id: character-thena, type: supporting }
+      - { id: character-ajak, type: supporting }
+      - { id: character-kingo, type: supporting }
+      - { id: character-sprite, type: supporting }
+      - { id: character-phastos, type: supporting }
+      - { id: character-makkari, type: supporting }
+      - { id: character-druig, type: supporting }
+      - { id: character-gilgamesh, type: supporting }
+      - { id: character-dane-whitman, type: supporting }
+      - { id: character-karun-patel, type: supporting }
+      - { id: character-kro, type: supporting }
+      - { id: character-tiamut, type: supporting }
+      - { id: group-deviants, type: supporting }
+      - { id: group-celestials, type: supporting }
+      - { id: item-eternals-sphere, type: supporting }
+      - { id: item-uni-mind-bracelets, type: supporting }
+      - { id: item-the-domo, type: supporting }
+      - { id: item-sprites-dagger, type: supporting }
+      - { id: item-ebony-blade, type: supporting }
+      - { id: character-ben, type: guest }
+      - { id: character-jack, type: guest }
+      - { id: character-patrick, type: guest }
+      - { id: character-sandra, type: guest }
+      - { id: character-diego, type: guest }
+      - { id: character-jano, type: guest }
+      - { id: character-eros, type: cameo }
+      - { id: character-pip, type: cameo }
+      - { id: character-arishem, type: voice }
+      - { id: character-blade/616, type: voice }
+      - { id: character-thanos, type: mentioned }
+      - { id: character-doctor-strange, type: mentioned }
+      - { id: character-captain-america, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+      - { id: character-thor, type: mentioned }
+      - { id: character-odin, type: mentioned }
+      - { id: character-laufey, type: mentioned }
+      - { id: character-nathan-garrett, type: mentioned }
+      - { id: character-black-roger, type: mentioned }
+      - { id: group-avengers, type: mentioned }
+      - { id: group-frost-giants, type: mentioned }
+      - { id: character-ted, type: unknown }
+      - { id: character-nezarr, type: unknown }
+      - { id: character-hargen, type: unknown }
+      - { id: character-jemiah, type: unknown }
+      - { id: item-kingos-jet, type: unknown }
+      - { id: item-excalibur, type: unknown }
+      - { id: item-emerald-tablet, type: unknown }
+      - { id: item-eternals-armour, type: unknown }
+    events:
+      - { who: character-ajak, kind: dies, text: "Ikaris leaves her to the Deviants, to stop her interfering." }
+      - { who: character-gilgamesh, kind: dies, text: Kro kills him while he is protecting Thena. }
+      - { who: character-jano, kind: dies, text: Deviants attack the village where he lives. }
+      - { who: group-eternals, kind: reformed, text: "One by one, the old team comes back together." }
+      - { who: character-kro, kind: dies, text: Thena kills him. }
+      - { who: character-tiamut, kind: dies, text: Sersi turns the half-born giant to marble. }
+      - { who: character-ikaris, kind: dies, text: "Full of guilt, he flies into the Sun." }
+      - { who: character-sprite, kind: becomes, text: "Sersi makes her human, so that she can grow up." }
+    custody:
+      - { item: item-eternals-sphere, holder: character-ajak, how: held }
+      - { item: item-eternals-sphere, holder: character-sersi, how: given, from: character-ajak, text: It passes to Sersi when she finds Ajak’s body. }
+      - { item: item-eternals-sphere, holder: character-phastos, how: given, from: character-sersi }
+      - { item: item-eternals-sphere, holder: nobody, how: split, from: character-phastos, text: He takes it apart to make bracelets for the team. }
+      - { item: item-uni-mind-bracelets, holder: character-phastos, how: created, text: He makes them out of the golden sphere. }
+      - { item: item-uni-mind-bracelets, holder: group-eternals, how: given, from: character-phastos }
+      - { item: item-the-domo, holder: character-makkari, how: held, text: "She has been living aboard, under the sands of Iraq." }
+      - { item: item-the-domo, holder: nobody, how: destroyed, from: character-makkari, text: Ikaris brings it down. }
+      - { item: item-the-domo, holder: group-eternals, how: restored, from: nobody, text: "Phastos repairs it, and three of the team leave Earth in it." }
+      - { item: item-excalibur, holder: character-makkari, how: held, text: It is part of her collection. }
+      - { item: item-excalibur, holder: character-thena, how: given, from: character-makkari, text: Makkari lets her fight with it. }
+      - { item: item-ebony-blade, holder: character-dane-whitman, how: held, text: It has come down through his family. }
+    membership:
+      - { who: character-sersi, group: group-eternals, how: joined }
+      - { who: character-ikaris, group: group-eternals, how: joined }
+      - { who: character-sprite, group: group-eternals, how: joined }
+      - { who: character-kingo, group: group-eternals, how: joined }
+      - { who: character-gilgamesh, group: group-eternals, how: joined }
+      - { who: character-thena, group: group-eternals, how: joined }
+      - { who: character-druig, group: group-eternals, how: joined }
+      - { who: character-phastos, group: group-eternals, how: joined }
+      - { who: character-makkari, group: group-eternals, how: joined }
+      - { who: character-ikaris, group: group-eternals, how: left }
+      - { who: character-sprite, group: group-eternals, how: left }
+      - { who: character-kingo, group: group-eternals, how: left }
     filming:
       - place: place-piccadilly-circus
         source: { ref: source-mcu-location-scout, locator: "Piccadilly Circus, London" }

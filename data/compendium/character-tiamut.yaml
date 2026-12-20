@@ -1,0 +1,7 @@
+id: character-tiamut
+type: character
+name: Tiamut
+aliases: [Tiamut the Communicator]
+description: One of the Celestials.
+source: { ref: source-mcu-wiki, locator: Tiamut the Communicator }
+related: [group-celestials, concept-the-emergence]

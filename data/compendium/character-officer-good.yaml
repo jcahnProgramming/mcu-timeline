@@ -1,0 +1,6 @@
+id: character-officer-good
+type: character
+name: Good
+description: A security guard at Project Pegasus.
+source: { ref: source-mcu-wiki, locator: Good }
+related: [story-place-project-pegasus]

@@ -1,0 +1,6 @@
+id: item-hydra-bomber
+type: item
+name: The Valkyrie
+description: Hydra’s giant bomber, shaped like a wing.
+source: { ref: source-mcu-wiki, locator: Valkyrie (Vehicle) }
+related: [group-hydra]

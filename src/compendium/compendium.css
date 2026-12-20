@@ -177,6 +177,10 @@
   font-size: var(--fs-sm);
   line-height: 1.7;
 }
+/* A full-size target that doesn't push its line apart. */
+.in-segment .text-button {
+  margin-block: -10px;
+}
 
 /* The front page. */
 .comp-search {

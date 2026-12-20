@@ -1,0 +1,7 @@
+id: character-martin
+type: character
+name: Martin
+description: A prisoner in the queue at the TVA.
+played_by: Josh Fadem
+emblem: { pattern: burst }
+source: { ref: source-mcu-wiki, locator: Martin (Variant) }

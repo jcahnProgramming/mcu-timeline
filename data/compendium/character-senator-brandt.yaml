@@ -1,0 +1,7 @@
+id: character-senator-brandt
+type: character
+name: Senator Brandt
+description: An American politician who backs the super-soldier project.
+played_by: Michael Brandon
+source: { ref: source-mcu-wiki, locator: Brandt }
+related: [group-project-rebirth]

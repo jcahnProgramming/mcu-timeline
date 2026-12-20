@@ -1,0 +1,8 @@
+id: character-thor
+type: character
+name: Thor
+aliases: [Thor Odinson]
+description: The Norse god of thunder, a prince of Asgard and one of the Avengers.
+played_by: Chris Hemsworth
+source: { ref: source-mcu-wiki, locator: Thor }
+related: [character-loki, character-odin, group-avengers]

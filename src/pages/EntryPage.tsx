@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import type { Database } from 'sql.js'
-import { appearancesOf, type ShownAppearance } from '../compendium/appearances.ts'
+import { appearancesOf, isThere, type ShownAppearance } from '../compendium/appearances.ts'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
 import { SECTIONS, sectionOf, typeName, TypeIcon } from '../compendium/kinds.tsx'
 import { hrefOf, lanesOf } from '../compendium/links.ts'
@@ -83,7 +83,7 @@ function ShownEntryView({ entry, shown, parent, compendium, appearances: all }: 
   appearances: ShownAppearance[]
 }) {
   const names = compendium.watchableNames
-  const present = all.filter(({ kind }) => kind !== 'mentioned')
+  const present = all.filter(({ type }) => isThere(type))
   const hasVariantsTab = entry.type === 'character' && entry.variants.length > 0
   const tabs = [
     { id: 'overview', name: 'Overview', count: null },
@@ -202,7 +202,7 @@ function Overview({ entry, raw, parent, compendium, appearances }: {
 }) {
   const { shield } = useShield()
   const names = compendium.watchableNames
-  const present = appearances.filter(({ kind }) => kind !== 'mentioned')
+  const present = appearances.filter(({ type }) => isThere(type))
   const earliest = present.find(({ segment }) => segment.date.kind === 'dated')?.segment
   const related = entry.related.map((id) => shieldEntry(compendium.byId.get(id)!, shield, names))
   const lanes = lanesOf(entry)

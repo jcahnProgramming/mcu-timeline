@@ -1,0 +1,7 @@
+id: character-mandy
+type: character
+name: Mandy
+description: A showgirl who helps Howard Stark present his inventions.
+played_by: Mollie Fitzgerald
+source: { ref: source-mcu-wiki, locator: Mandy }
+related: [character-howard-stark]

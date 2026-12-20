@@ -1,0 +1,8 @@
+id: character-jackson-brice
+type: character
+name: Jackson Brice
+aliases: [Shocker]
+description: One of Adrian Toomes’s men, who calls himself the Shocker.
+played_by: Logan Marshall-Green
+source: { ref: source-mcu-wiki, locator: Jackson Brice }
+related: [group-toomes-crew, item-shocker-gauntlet]

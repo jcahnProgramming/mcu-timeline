@@ -1,0 +1,8 @@
+id: character-dum-dum-dugan
+type: character
+name: Dum Dum Dugan
+aliases: [Timothy Dugan]
+description: A US Army corporal in a bowler hat, one of the Howling Commandos.
+played_by: Neal McDonough
+source: { ref: source-mcu-wiki, locator: Dum Dum Dugan }
+related: [group-howling-commandos]

@@ -42,7 +42,11 @@ seasons:
             note: >-
               He grows up to be Daredevil, a masked crime-fighter. No source we read gives a year. The fan
               article cited here says these flashbacks can't be dated.
-            appears: [character-daredevil]
+            facts_source: { ref: source-mcu-wiki, locator: Into the Ring }
+            appears:
+              - { id: character-daredevil, type: lead }
+              - { id: character-jack-murdock, type: supporting }
+              - { id: group-rand-enterprises, type: unknown }
             filming:
               - place: place-samuel-marx-triangle
                 depicts: The New York street where young Matt is blinded
@@ -60,14 +64,64 @@ seasons:
               accused of murder. No official year was found. Disney+ gives only an order: after Guardians of
               the Galaxy Vol. 2 (fall 2014 in Marvel's book) and before Avengers: Age of Ultron (spring 2015).
               The fan article cited here argues for 2014, from a line about two years having passed.
+            facts_source: { ref: source-mcu-wiki, locator: Into the Ring }
             appears:
-              - character-daredevil
-              - character-foggy-nelson
-              - character-karen-page
-              - character-wesley
-              - character-farnum
-              - group-union-allied
-            mentions: [concept-battle-of-new-york]
+              - { id: character-daredevil, type: lead }
+              - { id: character-foggy-nelson, type: lead }
+              - { id: character-karen-page, type: lead }
+              - { id: character-wesley, type: supporting }
+              - { id: character-leland-owlsley, type: supporting }
+              - { id: group-union-allied, type: supporting }
+              - { id: group-nelson-and-murdock, type: supporting }
+              - { id: item-pension-file, type: supporting }
+              - { id: character-father-lantom, type: guest }
+              - { id: character-carl-hoffman, type: guest }
+              - { id: character-christian-blake, type: guest }
+              - { id: character-anatoly-ranskahov, type: guest }
+              - { id: character-vladimir-ranskahov, type: guest }
+              - { id: character-nobu, type: guest }
+              - { id: character-madame-gao, type: guest }
+              - { id: character-turk-barrett, type: guest }
+              - { id: character-brett-mahoney, type: guest }
+              - { id: character-farnum, type: guest }
+              - { id: character-susan-harris, type: guest }
+              - { id: character-tracy-farnum, type: guest }
+              - { id: character-rance, type: guest }
+              - { id: character-daniel-fisher, type: guest }
+              - { id: group-russian-mob, type: guest }
+              - { id: group-new-york-bulletin, type: guest }
+              - { id: character-wilson-fisk, type: voice }
+              - { id: concept-battle-of-new-york, type: mentioned }
+              - { id: character-jack-murdock, type: mentioned }
+              - { id: character-bess-mahoney, type: mentioned }
+              - { id: character-don-rigoletto, type: mentioned }
+              - { id: character-gary-feinstein, type: mentioned }
+              - { id: character-mcclintock, type: mentioned }
+              - { id: character-prohaszka, type: mentioned }
+              - { id: character-ben-urich, type: mentioned }
+              - { id: character-carl-creel, type: mentioned }
+              - { id: group-avengers, type: mentioned }
+              - { id: group-the-hand, type: unknown }
+              - { id: item-steel-serpent, type: unknown }
+              - { id: item-daredevils-first-suit, type: unknown }
+            events:
+              - { who: character-daniel-fisher, kind: dies, text: "Karen wakes up beside his body, with the knife in her hand." }
+              - { who: character-farnum, kind: dies, text: His death is made to look like suicide. }
+              - { who: character-rance, kind: dies, text: His death is made to look like suicide. }
+              - { who: group-nelson-and-murdock, kind: formed, text: Foggy and Matt rent an office and take on their first client. }
+            custody:
+              - { item: item-pension-file, holder: character-karen-page, how: held, text: She kept a copy and hid it. }
+              - { item: item-pension-file, holder: character-rance, how: taken, from: character-karen-page, text: He is waiting when she goes home to fetch it. }
+              - { item: item-pension-file, holder: character-daredevil, how: taken, from: character-rance, text: The masked man beats him and takes it. }
+              - { item: item-pension-file, holder: group-new-york-bulletin, how: given, from: character-daredevil, text: "He leaves it, with Rance, outside the newspaper’s office." }
+            membership:
+              - { who: character-foggy-nelson, group: group-nelson-and-murdock, how: joined }
+              - { who: character-daredevil, group: group-nelson-and-murdock, how: joined }
+              - { who: character-karen-page, group: group-nelson-and-murdock, how: joined }
+              - { who: character-nobu, group: group-the-hand, how: member }
+              - { who: character-madame-gao, group: group-the-hand, how: member }
+              - { who: character-anatoly-ranskahov, group: group-russian-mob, how: member }
+              - { who: character-vladimir-ranskahov, group: group-russian-mob, how: member }
             filming:
               - place: place-hooper-street-south-4th-street
                 depicts: The outside of the Nelson and Murdock office

@@ -1,0 +1,7 @@
+id: character-norex
+type: character
+name: Norex
+description: The Skrulls’ chief scientist.
+played_by: Matthew Maher
+source: { ref: source-mcu-wiki, locator: Norex }
+related: [group-skrulls, character-talos]

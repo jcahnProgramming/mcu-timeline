@@ -1,0 +1,6 @@
+id: item-anti-gravity-gun
+type: item
+name: The anti-gravity gun
+description: A weapon made from alien scrap that lifts whatever it hits.
+source: { ref: source-mcu-wiki, locator: Anti-Gravity Gun }
+related: [group-toomes-crew]

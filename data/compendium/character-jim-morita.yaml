@@ -1,0 +1,8 @@
+id: character-jim-morita
+type: character
+name: Jim Morita
+aliases: [James Morita]
+description: A US Army private from Fresno, one of the Howling Commandos.
+played_by: Kenneth Choi
+source: { ref: source-mcu-wiki, locator: Jim Morita }
+related: [group-howling-commandos]

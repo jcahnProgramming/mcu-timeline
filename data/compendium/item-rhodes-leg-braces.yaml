@@ -1,0 +1,6 @@
+id: item-rhodes-leg-braces
+type: item
+name: James Rhodes’s leg braces
+description: Leg supports Tony Stark made so that his friend could walk again.
+source: { ref: source-mcu-wiki, locator: James Rhodes' Leg Braces }
+related: [character-war-machine, character-iron-man]

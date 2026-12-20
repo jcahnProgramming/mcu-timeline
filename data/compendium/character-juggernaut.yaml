@@ -1,0 +1,8 @@
+id: character-juggernaut
+type: character
+name: Juggernaut
+aliases: [Cain Marko]
+description: A giant mutant who is almost impossible to stop once he is moving.
+played_by: Aaron W. Reed
+source: { ref: source-mcu-wiki, locator: Juggernaut }
+related: [group-cassandras-gang]

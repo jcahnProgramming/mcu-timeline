@@ -1,0 +1,6 @@
+id: character-joseph-rogers
+type: character
+name: Joseph Rogers
+description: Steve Rogers’s father, a soldier of the First World War.
+source: { ref: source-mcu-wiki, locator: Joseph Rogers }
+related: [character-captain-america]

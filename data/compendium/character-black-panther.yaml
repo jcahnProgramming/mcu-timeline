@@ -1,0 +1,7 @@
+id: character-black-panther
+type: character
+name: Black Panther
+aliases: [T’Challa]
+description: The king and protector of Wakanda, a hidden African nation.
+played_by: Chadwick Boseman
+source: { ref: source-mcu-wiki, locator: T'Challa }

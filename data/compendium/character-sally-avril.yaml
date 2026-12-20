@@ -1,0 +1,7 @@
+id: character-sally-avril
+type: character
+name: Sally Avril
+description: A member of the school quiz team.
+played_by: Isabella Amara
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Sally Avril }

@@ -1,0 +1,6 @@
+id: item-captain-americas-shield
+type: item
+name: Captain America’s shield
+description: A round shield made of vibranium, a very rare metal that soaks up blows.
+source: { ref: source-mcu-wiki, locator: Captain America's Shield }
+related: [character-captain-america, character-howard-stark]

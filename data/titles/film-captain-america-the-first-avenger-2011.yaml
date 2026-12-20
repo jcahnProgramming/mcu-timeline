@@ -19,7 +19,26 @@ segments:
     note: >-
       The officer is {Johann Schmidt|character-johann-schmidt}, the leader of {Hydra|group-hydra}. He takes
       the cube from the town of Tønsberg.
-    appears: [character-johann-schmidt, group-hydra, item-tesseract/616]
+    facts_source: { ref: source-mcu-wiki, locator: "Captain America: The First Avenger" }
+    appears:
+      - { id: character-johann-schmidt, type: lead }
+      - { id: item-tesseract/616, type: lead }
+      - { id: group-hydra, type: supporting }
+      - { id: character-church-keeper, type: supporting }
+      - { id: story-place-tonsberg-tower, type: supporting }
+      - { id: character-jan, type: guest }
+      - { id: character-odin, type: mentioned }
+      - { id: character-thor, type: mentioned }
+      - { id: item-schmidts-car, type: unknown }
+    events:
+      - { who: character-church-keeper, kind: dies, text: Johann Schmidt has him killed once he has found the Tesseract. }
+    custody:
+      - { item: item-tesseract/616, holder: character-church-keeper, how: held, text: It is hidden in the church he looks after. }
+      - { item: item-tesseract/616, holder: character-johann-schmidt, how: taken, from: character-church-keeper, text: Schmidt finds the hiding place and takes the cube by force. }
+    locations:
+      - { who: item-tesseract/616, place: story-place-tonsberg-tower }
+      - { who: character-church-keeper, place: story-place-tonsberg-tower }
+      - { who: character-johann-schmidt, place: story-place-tonsberg-tower }
     filming:
       - place: place-culross
         depicts: Tønsberg, Norway
@@ -35,13 +54,120 @@ segments:
     note: >-
       An experiment turns Steve, a small, sickly man from New York, into a super-soldier. His enemy is
       {Hydra|group-hydra}.
+    facts_source: { ref: source-mcu-wiki, locator: "Captain America: The First Avenger" }
     appears:
-      - character-captain-america
-      - character-johann-schmidt
-      - group-hydra
-      - item-tesseract/616
-      - story-place-camp-lehigh
-      - story-place-krausberg
+      - { id: character-captain-america, type: lead }
+      - { id: character-johann-schmidt, type: lead }
+      - { id: group-hydra, type: lead }
+      - { id: item-tesseract/616, type: lead }
+      - { id: item-super-soldier-serum, type: lead }
+      - { id: character-peggy-carter, type: supporting }
+      - { id: character-bucky-barnes, type: supporting }
+      - { id: character-chester-phillips, type: supporting }
+      - { id: character-howard-stark, type: supporting }
+      - { id: character-abraham-erskine, type: supporting }
+      - { id: character-arnim-zola, type: supporting }
+      - { id: character-heinz-kruger, type: supporting }
+      - { id: character-dum-dum-dugan, type: supporting }
+      - { id: character-gabe-jones, type: supporting }
+      - { id: character-jim-morita, type: supporting }
+      - { id: character-montgomery-falsworth, type: supporting }
+      - { id: character-jacques-dernier, type: supporting }
+      - { id: group-howling-commandos, type: supporting }
+      - { id: group-ssr, type: supporting }
+      - { id: group-project-rebirth, type: supporting }
+      - { id: item-captain-americas-shield, type: supporting }
+      - { id: item-hydra-bomber, type: supporting }
+      - { id: item-vita-ray-chamber, type: supporting }
+      - { id: item-hydra-submarine, type: supporting }
+      - { id: item-hydra-train, type: supporting }
+      - { id: item-tesseract-cartridges, type: supporting }
+      - { id: item-tesseract-cradle, type: supporting }
+      - { id: story-place-camp-lehigh, type: supporting }
+      - { id: story-place-krausberg, type: supporting }
+      - { id: story-place-ssr-brooklyn-lab, type: supporting }
+      - { id: story-place-hydra-headquarters, type: supporting }
+      - { id: item-captain-americas-uniform, type: supporting }
+      - { id: character-gilmore-hodge, type: guest }
+      - { id: character-senator-brandt, type: guest }
+      - { id: character-private-lorraine, type: guest }
+      - { id: character-connie, type: guest }
+      - { id: character-bonnie, type: guest }
+      - { id: character-mandy, type: guest }
+      - { id: character-michael-duffy, type: guest }
+      - { id: character-roeder, type: guest }
+      - { id: character-hutter, type: guest }
+      - { id: character-schneider, type: guest }
+      - { id: character-velt, type: guest }
+      - { id: character-zoltan-karensky, type: voice }
+      - { id: character-sarah-rogers, type: mentioned }
+      - { id: character-joseph-rogers, type: mentioned }
+      - { id: character-michael-oconnell, type: mentioned }
+      - { id: character-phineas-horton, type: mentioned }
+      - { id: character-henry-kaminsky, type: unknown }
+      - { id: character-little-timmy, type: unknown }
+      - { id: character-rudolph-marx, type: unknown }
+      - { id: character-synthetic-man, type: unknown }
+      - { id: group-stark-industries, type: unknown }
+      - { id: item-uso-shield, type: unknown }
+      - { id: item-steves-compass, type: unknown }
+      - { id: item-stark-transponder, type: unknown }
+      - { id: item-starks-flying-car, type: unknown }
+      - { id: item-steves-motorcycle, type: unknown }
+      - { id: item-hydra-tank, type: unknown }
+      - { id: item-triebflugel, type: unknown }
+      - { id: item-hydra-parasit, type: unknown }
+      - { id: item-schmidts-car, type: unknown }
+    events:
+      - { who: character-captain-america, kind: becomes, text: "The super-soldier experiment works, and he takes the name Captain America for a stage show." }
+      - { who: character-abraham-erskine, kind: dies, text: A Hydra spy shoots him moments after the experiment. }
+      - { who: character-heinz-kruger, kind: dies, text: "Caught by Steve, he takes poison." }
+      - { who: character-roeder, kind: dies, text: Schmidt turns a Tesseract weapon on him. }
+      - { who: character-hutter, kind: dies, text: Schmidt turns a Tesseract weapon on him. }
+      - { who: character-schneider, kind: dies, text: Schmidt turns a Tesseract weapon on him. }
+      - { who: group-howling-commandos, kind: formed, text: Steve picks his team from the soldiers he freed. }
+      - { who: character-bucky-barnes, kind: missing, text: "He falls from a moving train in the mountains, and his friends believe he is dead." }
+      - { who: character-johann-schmidt, kind: missing, text: "He grabs the Tesseract, and a hole opens into space and pulls him in." }
+      - { who: character-captain-america, kind: missing, text: He crashes Hydra’s bomber in the Arctic to stop it reaching the United States. }
+    custody:
+      - { item: item-super-soldier-serum, holder: character-abraham-erskine, how: created, text: "He invented it, and prepares the few doses there are." }
+      - { item: item-super-soldier-serum, holder: character-heinz-kruger, how: taken, from: character-abraham-erskine, text: He grabs the last vial and runs. }
+      - { item: item-super-soldier-serum, holder: nobody, how: destroyed, from: character-heinz-kruger, text: The vial smashes as Steve catches him. }
+      - { item: item-captain-americas-shield, holder: character-howard-stark, how: created, text: He makes it out of vibranium. }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: given, from: character-howard-stark, text: Steve picks it out of Howard’s workshop. }
+      - { item: item-tesseract/616, holder: character-johann-schmidt, how: kept, text: He uses it to power Hydra’s weapons all through the war. }
+      - { item: item-tesseract/616, holder: nobody, how: lost, from: character-johann-schmidt, text: It burns through the floor of Hydra’s bomber and drops into the sea. }
+      - { item: item-tesseract/616, holder: character-howard-stark, how: found, from: nobody, text: He brings it up from the seabed while looking for Steve. }
+    locations:
+      - { who: item-tesseract/616, place: story-place-hydra-headquarters }
+      - { who: character-captain-america, place: story-place-camp-lehigh }
+      - { who: character-abraham-erskine, place: story-place-camp-lehigh }
+      - { who: character-peggy-carter, place: story-place-camp-lehigh }
+      - { who: character-chester-phillips, place: story-place-camp-lehigh }
+      - { who: character-gilmore-hodge, place: story-place-camp-lehigh }
+      - { who: character-michael-duffy, place: story-place-camp-lehigh }
+      - { who: character-captain-america, place: story-place-ssr-brooklyn-lab }
+      - { who: character-abraham-erskine, place: story-place-ssr-brooklyn-lab }
+      - { who: character-peggy-carter, place: story-place-ssr-brooklyn-lab }
+      - { who: character-howard-stark, place: story-place-ssr-brooklyn-lab }
+      - { who: character-heinz-kruger, place: story-place-ssr-brooklyn-lab }
+      - { who: character-captain-america, place: story-place-krausberg }
+      - { who: character-bucky-barnes, place: story-place-krausberg }
+      - { who: character-johann-schmidt, place: story-place-krausberg }
+      - { who: character-arnim-zola, place: story-place-krausberg }
+    membership:
+      - { who: character-captain-america, group: group-howling-commandos, how: joined }
+      - { who: character-bucky-barnes, group: group-howling-commandos, how: joined }
+      - { who: character-dum-dum-dugan, group: group-howling-commandos, how: joined }
+      - { who: character-gabe-jones, group: group-howling-commandos, how: joined }
+      - { who: character-jim-morita, group: group-howling-commandos, how: joined }
+      - { who: character-montgomery-falsworth, group: group-howling-commandos, how: joined }
+      - { who: character-jacques-dernier, group: group-howling-commandos, how: joined }
+      - { who: character-peggy-carter, group: group-ssr, how: member }
+      - { who: character-chester-phillips, group: group-ssr, how: member }
+      - { who: character-abraham-erskine, group: group-ssr, how: member }
+      - { who: character-arnim-zola, group: group-hydra, how: member }
+      - { who: character-johann-schmidt, group: group-hydra, how: member }
     filming:
       - place: place-hackney-empire
         depicts: The Brooklyn cinema, and the theatres on the war-bond tour
@@ -83,7 +209,18 @@ segments:
       The film says only "the present day", and that he slept for almost 70 years. Popverse, a pop-culture
       site, says 2011, the year the film came out, and we follow it. TIME's timeline has him found in 2012
       instead.
-    appears: [character-captain-america, character-nick-fury, group-shield]
+    facts_source: { ref: source-mcu-wiki, locator: "Captain America: The First Avenger" }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-nick-fury, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: character-peggy-carter, type: mentioned }
+      - { id: item-captain-americas-shield, type: unknown }
+      - { id: item-hydra-bomber, type: unknown }
+    events:
+      - { who: character-captain-america, kind: returns, text: He wakes after almost 70 years frozen in the ice. }
+    custody:
+      - { item: item-captain-americas-shield, holder: unknown, how: found, text: Searchers find it frozen inside the wreck. No source we read says who kept it. }
     filming:
       - place: place-times-square
         source: { ref: source-movie-locations-first-avenger }

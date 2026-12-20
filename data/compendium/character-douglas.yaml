@@ -1,0 +1,5 @@
+id: character-douglas
+type: character
+name: Douglas
+description: A student who sits next to Peter Parker in class.
+source: { ref: source-mcu-wiki, locator: Douglas }

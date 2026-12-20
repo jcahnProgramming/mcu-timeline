@@ -1,0 +1,7 @@
+id: item-space-stone
+type: item
+name: The Space Stone
+description: The Infinity Stone that controls space. It is kept inside the Tesseract.
+emblem: { monogram: SPS }
+source: { ref: source-mcu-wiki, locator: Space Stone }
+related: [item-infinity-stones, item-tesseract]

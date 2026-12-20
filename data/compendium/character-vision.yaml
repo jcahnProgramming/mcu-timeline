@@ -1,0 +1,6 @@
+id: character-vision
+type: character
+name: Vision
+description: An artificial man, one of the Avengers.
+source: { ref: source-mcu-wiki, locator: Vision }
+related: [group-avengers]

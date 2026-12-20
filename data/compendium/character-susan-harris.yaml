@@ -1,0 +1,7 @@
+id: character-susan-harris
+type: character
+name: Susan Harris
+description: The agent who rents Nelson and Murdock their office.
+played_by: Tonya Glanz
+source: { ref: source-mcu-wiki, locator: Susan Harris }
+related: [group-nelson-and-murdock]

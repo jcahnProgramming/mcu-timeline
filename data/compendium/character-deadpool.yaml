@@ -100,3 +100,118 @@ variants:
         label: Dogpool
         url: https://en.wikipedia.org/wiki/Dogpool
         checked_on: 2026-12-19
+  - id: character-deadpool/ladypool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Ladypool
+    description: The leader of the Deadpool Corps, an army of Deadpools. Her name is Wanda Wilson.
+    played_by: Blake Lively (voice)
+    emblem: { monogram: LP, pattern: rings, lane: x10005 }
+    source: { ref: source-mcu-wiki, locator: Ladypool }
+  - id: character-deadpool/kidpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Kidpool
+    description: A Deadpool who is still a child, with a mouth to match.
+    played_by: Inez Reynolds
+    emblem: { monogram: KID, pattern: checks, lane: tv }
+    source: { ref: source-mcu-wiki, locator: Kidpool }
+  - id: character-deadpool/headpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Headpool
+    description: An undead Deadpool who is nothing but a flying head.
+    played_by: Nathan Fillion (voice)
+    emblem: { monogram: HP, pattern: burst, lane: "616" }
+    source: { ref: source-mcu-wiki, locator: Headpool }
+  - id: character-deadpool/cowboypool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Cowboypool
+    description: A Deadpool from the Wild West.
+    played_by: Matthew McConaughey (voice)
+    emblem: { monogram: COW, pattern: grid, lane: webb }
+    source: { ref: source-mcu-wiki, locator: Cowboypool }
+  - id: character-deadpool/babypool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Babypool
+    description: A Deadpool who is still a baby.
+    played_by: Olin Reynolds
+    emblem: { monogram: BP, pattern: hatch, lane: outside }
+    source: { ref: source-mcu-wiki, locator: Babypool }
+  - id: character-deadpool/welshpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Welshpool
+    description: A Deadpool from Wales.
+    played_by: Paul Mullin
+    emblem: { monogram: WP, pattern: dots, lane: ssu }
+    source: { ref: source-mcu-wiki, locator: Welshpool }
+  - id: character-deadpool/canadapool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Canadapool
+    description: A Deadpool who is very proud of being Canadian.
+    played_by: Alex Kyshkovych
+    emblem: { monogram: CAN, pattern: stripes, lane: e828 }
+    source: { ref: source-mcu-wiki, locator: Canadapool }
+  - id: character-deadpool/haroldpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Haroldpool
+    description: One of the Deadpool Corps, an army of Deadpools.
+    played_by: Harry Holland
+    emblem: { monogram: HAR, pattern: rings, lane: loki }
+    source: { ref: source-mcu-wiki, locator: Haroldpool }
+  - id: character-deadpool/zenpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Zenpool
+    description: A calm and peaceful Deadpool.
+    played_by: Kevin Fortin
+    emblem: { monogram: ZP, pattern: checks, lane: whatif }
+    source: { ref: source-mcu-wiki, locator: Zenpool }
+  - id: character-deadpool/samuraipool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Samuraipool
+    description: A Deadpool who is a samurai. His name is Watari.
+    played_by: Hung Dante Dong
+    emblem: { monogram: SP, pattern: burst, lane: unknown }
+    source: { ref: source-mcu-wiki, locator: Samuraipool }
+  - id: character-deadpool/scottishpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Scottishpool
+    description: A Deadpool from Scotland.
+    played_by: Denver White
+    emblem: { monogram: SCO, pattern: grid, lane: raimi }
+    source: { ref: source-mcu-wiki, locator: Scottishpool }
+  - id: character-deadpool/2099
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Deadpool 2099
+    description: A Deadpool from the year 2099. Her name is Warda Wilson.
+    played_by: Ailís Smith
+    emblem: { monogram: 99P, pattern: hatch, lane: foxother }
+    source: { ref: source-mcu-wiki, locator: Deadpool 2099 }
+  - id: character-deadpool/golden-age
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Golden Age Deadpool
+    description: A Deadpool in a gas mask. His name is Frederick Wilson.
+    played_by: Martin Wilde
+    emblem: { monogram: GA, pattern: dots, lane: x10005 }
+    source: { ref: source-mcu-wiki, locator: Golden Age Deadpool }
+  - id: character-deadpool/richpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Richpool
+    description: A wealthy and well-dressed Deadpool.
+    emblem: { monogram: RP, pattern: stripes, lane: tv }
+    source: { ref: source-mcu-wiki, locator: Richpool }
+  - id: character-deadpool/kingpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Kingpool
+    description: A Deadpool who is a king.
+    emblem: { monogram: KP, pattern: rings, lane: "616" }
+    source: { ref: source-mcu-wiki, locator: Kingpool }
+  - id: character-deadpool/shortpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Shortpool
+    description: A Deadpool much shorter than the rest.
+    emblem: { monogram: SHP, pattern: checks, lane: webb }
+    source: { ref: source-mcu-wiki, locator: Shortpool }
+  - id: character-deadpool/foolpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Foolpool
+    description: A Deadpool dressed as a jester.
+    emblem: { monogram: FP, pattern: burst, lane: outside }
+    source: { ref: source-mcu-wiki, locator: Foolpool }

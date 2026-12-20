@@ -1,0 +1,7 @@
+id: character-ravonna-renslayer
+type: character
+name: Ravonna Renslayer
+description: A judge at the TVA who decides what happens to its prisoners.
+played_by: Gugu Mbatha-Raw
+source: { ref: source-mcu-wiki, locator: Ravonna Renslayer }
+related: [group-tva, character-mobius]

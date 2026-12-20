@@ -1,0 +1,7 @@
+id: character-vanessa
+type: character
+name: Vanessa Carlysle
+description: The woman Wade Wilson hoped to marry.
+played_by: Morena Baccarin
+source: { ref: source-mcu-wiki, locator: Vanessa Carlysle }
+related: [character-deadpool]

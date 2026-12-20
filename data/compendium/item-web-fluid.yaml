@@ -1,0 +1,7 @@
+id: item-web-fluid
+type: item
+name: Web fluid
+aliases: [Synthetic webbing]
+description: The sticky liquid Peter Parker mixes to make his webs.
+source: { ref: source-mcu-wiki, locator: Synthetic Webbing }
+related: [character-spider-man, item-web-shooters]

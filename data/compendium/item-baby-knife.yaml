@@ -1,0 +1,6 @@
+id: item-baby-knife
+type: item
+name: Baby Knife
+description: A very small knife of Deadpool’s.
+source: { ref: source-mcu-wiki, locator: Baby Knife }
+related: [character-deadpool]

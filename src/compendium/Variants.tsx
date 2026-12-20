@@ -7,7 +7,7 @@ import type { ShownEntry } from '../shield/shield.ts'
 import { LaneCode } from '../timeline/LaneCode.tsx'
 import { laneStyle } from '../timeline/lanes.ts'
 import { countLabel } from '../timeline/years.ts'
-import type { ShownAppearance } from './appearances.ts'
+import { isThere, type ShownAppearance } from './appearances.ts'
 import { EmblemMark } from './EmblemMark.tsx'
 import { hrefOf } from './links.ts'
 import { Picture } from './Picture.tsx'
@@ -42,7 +42,7 @@ export function Variants({ entry, raw, names, appearances }: {
           <RevealArea key={variant.id}>
             <VariantCard
               variant={variant} chosen={variant.id === `${entry.id}/${params.get('v')}`} names={names}
-              appearances={appearances.filter(({ kinds }) => kinds.has(variant.id))}
+              appearances={appearances.filter(({ types }) => types.has(variant.id))}
             />
           </RevealArea>
         ),
@@ -63,7 +63,7 @@ function VariantCard({ variant, chosen, names, appearances }: {
     if (chosen) ref.current!.scrollIntoView({ block: 'center' })
   }, [chosen])
   const { universe, image, parentId, promoted, name } = variant
-  const parts = appearances.filter(({ kinds }) => kinds.get(variant.id) !== 'mentioned').length
+  const parts = appearances.filter(({ types }) => isThere(types.get(variant.id)!)).length
   const slug = variant.id.slice(parentId!.length + 1)
   return (
     <article ref={ref} className={`variant ${promoted ? 'panel-reg' : 'panel'}${chosen ? ' variant-chosen' : ''}`}>

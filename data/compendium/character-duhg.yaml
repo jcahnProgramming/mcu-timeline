@@ -1,0 +1,6 @@
+id: character-duhg
+type: character
+name: Duhg
+description: A raider who fought Thor’s friends on another world.
+played_by: Douglas Robson
+source: { ref: source-mcu-wiki, locator: Duhg }

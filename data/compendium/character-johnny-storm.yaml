@@ -1,0 +1,8 @@
+id: character-johnny-storm
+type: character
+name: Johnny Storm
+aliases: [The Human Torch]
+description: "The Human Torch: a man who can burst into flame and fly."
+played_by: Chris Evans
+source: { ref: source-mcu-wiki, locator: Human Torch/Void-Analyzing Fantastic Four }
+related: [group-fantastic-four, group-void-resistance]

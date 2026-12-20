@@ -1,0 +1,7 @@
+id: character-odin
+type: character
+name: Odin
+description: The king of Asgard, home of the Norse gods, and father of Thor.
+played_by: Anthony Hopkins
+source: { ref: source-mcu-wiki, locator: Odin }
+related: [character-thor, character-loki]

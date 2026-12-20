@@ -1,0 +1,7 @@
+id: character-hunter-u-92
+type: character
+name: Hunter U-92
+description: An officer of the TVA’s Minutemen.
+played_by: Derek Russo
+source: { ref: source-mcu-wiki, locator: Hunter U-92 }
+related: [group-minutemen]

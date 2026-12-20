@@ -1,0 +1,8 @@
+id: character-keller
+type: character
+name: Keller
+aliases: [R. Keller]
+description: Nick Fury’s boss at S.H.I.E.L.D. in the 1990s.
+played_by: Ben Mendelsohn
+source: { ref: source-mcu-wiki, locator: R. Keller }
+related: [group-shield, character-nick-fury]

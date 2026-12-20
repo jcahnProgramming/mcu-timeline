@@ -1,0 +1,7 @@
+id: character-velt
+type: character
+name: Velt
+description: The manager of one of Hydra’s weapons factories.
+played_by: Patrick Monckeberg
+source: { ref: source-mcu-wiki, locator: Velt }
+related: [group-hydra]

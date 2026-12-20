@@ -1,0 +1,6 @@
+id: group-revengers
+type: group
+name: The Revengers
+description: The name Thor gives a team he throws together in a hurry.
+source: { ref: source-mcu-wiki, locator: Revengers }
+related: [character-thor]

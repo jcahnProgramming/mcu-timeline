@@ -1,0 +1,7 @@
+id: story-place-avengers-compound
+type: place
+name: The Avengers’ base
+aliases: [Avengers Compound]
+description: The Avengers’ headquarters in the countryside of New York State.
+source: { ref: source-mcu-wiki, locator: Avengers Compound }
+related: [group-avengers]

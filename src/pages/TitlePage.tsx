@@ -5,8 +5,9 @@ import { formatMinutes, formatRuntime, inOrder, runtimeOf } from '../checklist/o
 import { useWatched, type Watching } from '../checklist/store.ts'
 import { StoryPlace } from '../checklist/StoryPlace.tsx'
 import { Tick } from '../checklist/Tick.tsx'
-import { InSegment } from '../compendium/InSegment.tsx'
-import { Linked, Term } from '../compendium/Term.tsx'
+import { byPart, isThere } from '../compendium/appearances.ts'
+import { Cast, InSegment } from '../compendium/InSegment.tsx'
+import { Linked } from '../compendium/Term.tsx'
 import { FilmingDetails } from '../components/Filming.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { PageTabs, useTab, type Tab } from '../components/PageTabs.tsx'
@@ -242,8 +243,9 @@ function InThisStory({ id, name, segments, recaps }: { id: string; name: string;
       ? []
       : segments
           .flatMap((segment) => shownInSegment(segment, compendium, shield))
-          .filter(({ kind }) => kind === 'appears')
-          // Two variants can go by one name. The Segments tab tells them apart.
+          .filter(({ type }) => isThere(type))
+          // Two variants can go by one name. The Segments tab tells them apart. The larger part is the one that stays.
+          .sort((a, b) => byPart(b, a))
           .map((one) => [one.name, one]),
   )
   const hidden = segments.filter((segment) => hidesSegment(shield, segment)).map((segment) => segment.id)
@@ -252,11 +254,7 @@ function InThisStory({ id, name, segments, recaps }: { id: string; name: string;
       <h2 id="in-it" className="disp section-title">In this story</h2>
       <RevealArea>
         {compendium !== null && there.size > 0 && (
-          <p className="in-segment">
-            {[...there.values()].map((one, i) => (
-              <span key={one.id}>{i > 0 && ', '}<Term entry={compendium.byId.get(one.id)!} compendium={compendium}>{one.name}</Term></span>
-            ))}
-          </p>
+          <Cast items={[...there.values()].sort(byPart)} compendium={compendium} most={12} />
         )}
         {there.size === 0 && hidden.length === 0 && <p className="muted">Nobody has been entered yet.</p>}
         {hidden.length > 0 && <Reveal id={hidden} what={there.size > 0 ? 'More' : 'Story'} of={name} />}

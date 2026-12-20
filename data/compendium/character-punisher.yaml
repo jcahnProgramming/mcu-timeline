@@ -1,0 +1,5 @@
+id: character-punisher
+type: character
+name: The Punisher
+description: A former soldier who hunts criminals with an arsenal of guns.
+source: { ref: source-mcu-wiki, locator: Punisher }

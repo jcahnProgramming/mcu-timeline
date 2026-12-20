@@ -1,0 +1,7 @@
+id: character-agent-foster
+type: character
+name: Agent Foster
+description: An agent of Damage Control.
+played_by: Gary Weeks
+source: { ref: source-mcu-wiki, locator: Foster (Damage Control) }
+related: [group-damage-control]

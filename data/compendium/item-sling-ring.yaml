@@ -1,0 +1,7 @@
+id: item-sling-ring
+type: item
+name: The sling ring
+description: A two-finger ring sorcerers use to open doorways in the air.
+emblem: { monogram: SLR }
+source: { ref: source-mcu-wiki, locator: Sling Ring }
+related: [character-doctor-strange]

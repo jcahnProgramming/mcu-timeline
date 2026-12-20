@@ -1,0 +1,6 @@
+id: group-paradoxs-crew
+type: group
+name: Mr. Paradox’s crew
+description: The TVA staff who work on Mr. Paradox’s private project.
+source: { ref: source-mcu-wiki, locator: Mr. Paradox's Crew }
+related: [character-mr-paradox, group-tva]

@@ -131,8 +131,57 @@ export type PlaceDetail = Place & { note: string | null; coordinatesFrom: { sour
 export type EntryType = 'character' | 'item' | 'group' | 'concept' | 'place'
 export type EntrySubtype = 'book' | 'tool' | 'organisation' | 'universe' | 'time' | 'event'
 
-/** appears: it is there. mentioned: only talked about. setting: the segment is set in the universe the entry is about. */
-export type AppearanceKind = 'appears' | 'mentioned' | 'setting'
+/**
+ * The part someone or something plays in a segment. unknown: it is there, and no source says what part it has. mentioned: only
+ * talked about, or seen in a photo. setting: the segment is set in the universe the entry is about, worked out by the build.
+ */
+export type AppearanceType = 'lead' | 'supporting' | 'guest' | 'cameo' | 'voice' | 'flashback' | 'unknown' | 'mentioned' | 'setting'
+
+export type EventKind =
+  | 'dies' | 'returns' | 'missing' | 'blip' | 'unblip' | 'crosses' | 'becomes'
+  | 'formed' | 'disbanded' | 'reformed' | 'built' | 'destroyed' | 'restored'
+
+/** Something that happens to a character, group or place. A first appearance is never one of these: the app works it out. */
+export type LifeEvent = { segmentId: string; entryId: string; kind: EventKind; text: string; /** Only for crossing over. */ to: string | null } & Citation
+
+export type HandoverKind =
+  | 'held' | 'kept' | 'found' | 'given' | 'taken' | 'traded' | 'created' | 'copied' | 'split' | 'destroyed' | 'restored' | 'lost' | 'unknown'
+
+/** An entry or variant, nobody at all, or nobody knows. The last two are different answers. */
+export type Holder = { kind: 'entry'; id: string } | { kind: 'nobody' } | { kind: 'unknown' }
+
+export type CustodyRecord = {
+  segmentId: string
+  itemId: string
+  holder: Holder
+  how: HandoverKind
+  /** Null when no source says who had it just before. */
+  from: Holder | null
+  text: string | null
+  /** Set when nobody knows whether this came before or after the record next to it. */
+  orderNote: string | null
+} & Citation
+
+export type StoryLocation = { segmentId: string; entryId: string; placeId: string } & Citation
+
+/** joined: here. member: is one now. still: is one, and never stopped since last time. left: here. */
+export type Membership = { segmentId: string; entryId: string; groupId: string; how: 'joined' | 'member' | 'still' | 'left' } & Citation
+
+/** Where one variant splits off from another, is copied from it, or turns into it. */
+export type Origin = { id: string; fromId: string; segmentId: string; kind: 'branch' | 'copy' | 'becomes' } & Citation
+
+/** What happens to everyone and everything, for their own timelines. Nothing in it has been through the shield. */
+export type Lives = {
+  events: LifeEvent[]
+  /** In the order it happened, item by item. */
+  custody: CustodyRecord[]
+  locations: StoryLocation[]
+  memberships: Membership[]
+  origins: Origin[]
+  /** Who says what part someone plays, by `appearanceKey`. */
+  appearanceSources: Map<string, Citation>
+}
+export const appearanceKey = (segmentId: string, entryId: string) => `${segmentId} ${entryId}`
 
 /** One paragraph of a bio. Null `revealedBy` is safe for anyone; otherwise that film or episode gives it away. */
 export type BioChunk = { revealedBy: string | null; text: string } & Citation
@@ -169,7 +218,7 @@ export type Entry = {
   promoted: boolean
   variants: Entry[]
   /** Its own. An entry with variants has none: see `appearancesOf`. */
-  appearances: { segmentId: string; kind: AppearanceKind }[]
+  appearances: { segmentId: string; type: AppearanceType }[]
 } & Citation
 
 type Row = Record<string, SqlValue>
@@ -595,7 +644,7 @@ export type Compendium = {
   /** Every entry and every variant. */
   byId: Map<string, Entry>
   /** Who and what is in each segment, in the order it was entered. */
-  inSegment: Map<string, { id: string; kind: AppearanceKind }[]>
+  inSegment: Map<string, { id: string; type: AppearanceType }[]>
   /** What to call the film or episode that gives something away: "Loki S1 E1". */
   watchableNames: Map<string, string>
 }
@@ -638,10 +687,11 @@ export function loadCompendium(db: Database): Compendium {
   )
   const appearances = all(
     db,
-    `SELECT a.segment_id, a.entry_id, a.kind
+    `SELECT a.segment_id, a.entry_id, a.type
        FROM appearances a JOIN segments g ON g.id = a.segment_id JOIN watchables w ON w.id = g.watchable_id
       ORDER BY w.story_order IS NULL, w.story_order, g.position, a.segment_id, a.position`,
-  ).map((row) => ({ segmentId: text(row, 'segment_id'), id: text(row, 'entry_id'), kind: text(row, 'kind') as AppearanceKind }))
+  ).map((row) => ({ segmentId: text(row, 'segment_id'), id: text(row, 'entry_id'), type: text(row, 'type') as AppearanceType }))
+  const appearancesOfEntry = Map.groupBy(appearances, ({ id }) => id)
 
   const everyone = all(
     db,
@@ -682,7 +732,7 @@ export function loadCompendium(db: Database): Compendium {
       introducedBy: textOrNull(row, 'introduced_watchable_id'),
       promoted: number(row, 'promoted') === 1,
       variants: [],
-      appearances: appearances.filter((one) => one.id === id).map(({ segmentId, kind }) => ({ segmentId, kind })),
+      appearances: (appearancesOfEntry.get(id) ?? []).map(({ segmentId, type }) => ({ segmentId, type })),
       ...citation(row),
     }
   })
@@ -690,7 +740,11 @@ export function loadCompendium(db: Database): Compendium {
   for (const entry of everyone) if (entry.parentId !== null) byId.get(entry.parentId)!.variants.push(entry)
 
   const inSegment: Compendium['inSegment'] = new Map()
-  for (const { segmentId, id, kind } of appearances) inSegment.set(segmentId, [...(inSegment.get(segmentId) ?? []), { id, kind }])
+  for (const { segmentId, id, type } of appearances) {
+    const inside = inSegment.get(segmentId)
+    if (inside) inside.push({ id, type })
+    else inSegment.set(segmentId, [{ id, type }])
+  }
 
   const compendium = {
     entries: everyone
@@ -704,6 +758,57 @@ export function loadCompendium(db: Database): Compendium {
   }
   compendiums.set(db, compendium)
   return compendium
+}
+
+const CITED = `src.name AS source, src.url AS source_url, f.source_locator, via.name AS via, via.url AS via_url,
+            f.verification, f.verified_by, f.verified_on`
+const CITED_FROM = 'JOIN sources src ON src.id = f.source_id LEFT JOIN sources via ON via.id = f.source_via_id'
+
+const lives = new WeakMap<Database, Lives>()
+
+/** Read once per database, when someone first opens a timeline in the Compendium. */
+export function loadLives(db: Database): Lives {
+  const known = lives.get(db)
+  if (known) return known
+  const holder = (row: Row, column: 'holder' | 'from'): Holder => {
+    const kind = text(row, `${column}_kind`) as Holder['kind']
+    return kind === 'entry' ? { kind, id: text(row, `${column}_id`) } : { kind }
+  }
+  const inStoryOrder = (table: string, columns: string) =>
+    all(
+      db,
+      `SELECT f.segment_id, ${columns}, ${CITED}
+         FROM ${table} f JOIN segments g ON g.id = f.segment_id JOIN watchables w ON w.id = g.watchable_id ${CITED_FROM}
+        ORDER BY w.story_order IS NULL, w.story_order, g.position, f.segment_id, f.position`,
+    )
+  const read: Lives = {
+    events: inStoryOrder('life_events', 'f.entry_id, f.kind, f.text, f.to_universe_id').map((row) => ({
+      segmentId: text(row, 'segment_id'), entryId: text(row, 'entry_id'), kind: text(row, 'kind') as EventKind, text: text(row, 'text'),
+      to: textOrNull(row, 'to_universe_id'), ...citation(row),
+    })),
+    custody: all(db, `SELECT f.*, ${CITED} FROM custody f ${CITED_FROM} ORDER BY f.item_id, f.position`).map((row) => ({
+      segmentId: text(row, 'segment_id'), itemId: text(row, 'item_id'), holder: holder(row, 'holder'), how: text(row, 'how') as HandoverKind,
+      from: row['from_kind'] === null ? null : holder(row, 'from'), text: textOrNull(row, 'text'), orderNote: textOrNull(row, 'order_note'),
+      ...citation(row),
+    })),
+    locations: inStoryOrder('story_locations', 'f.entry_id, f.place_id').map((row) => ({
+      segmentId: text(row, 'segment_id'), entryId: text(row, 'entry_id'), placeId: text(row, 'place_id'), ...citation(row),
+    })),
+    memberships: inStoryOrder('memberships', 'f.entry_id, f.group_id, f.how').map((row) => ({
+      segmentId: text(row, 'segment_id'), entryId: text(row, 'entry_id'), groupId: text(row, 'group_id'),
+      how: text(row, 'how') as Membership['how'], ...citation(row),
+    })),
+    origins: all(db, `SELECT f.*, ${CITED} FROM variant_origins f ${CITED_FROM} ORDER BY f.entry_id`).map((row) => ({
+      id: text(row, 'entry_id'), fromId: text(row, 'from_id'), segmentId: text(row, 'segment_id'), kind: text(row, 'kind') as Origin['kind'],
+      ...citation(row),
+    })),
+    appearanceSources: new Map(
+      all(db, `SELECT f.segment_id, f.entry_id, ${CITED} FROM appearances f ${CITED_FROM}`)
+        .map((row) => [appearanceKey(text(row, 'segment_id'), text(row, 'entry_id')), citation(row)]),
+    ),
+  }
+  lives.set(db, read)
+  return read
 }
 
 /** Names a Compendium entry or variant. */

@@ -1,0 +1,8 @@
+id: character-ajax
+type: character
+name: Ajax
+aliases: [Francis Freeman]
+description: The man who tortured Wade Wilson in the first Deadpool film.
+played_by: Ed Skrein
+source: { ref: source-mcu-wiki, locator: Ajax }
+related: [character-deadpool]

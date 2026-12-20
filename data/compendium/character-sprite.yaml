@@ -1,0 +1,7 @@
+id: character-sprite
+type: character
+name: Sprite
+description: One of the Eternals, who casts illusions and always looks like a child.
+played_by: Lia McHugh
+source: { ref: source-mcu-wiki, locator: Sprite }
+related: [group-eternals]

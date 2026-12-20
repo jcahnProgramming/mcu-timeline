@@ -1,0 +1,8 @@
+id: character-bucky-barnes
+type: character
+name: Bucky Barnes
+aliases: [James Buchanan Barnes]
+description: Steve Rogers’s best friend since childhood, a sergeant in the US Army.
+played_by: Sebastian Stan
+source: { ref: source-mcu-wiki, locator: Bucky Barnes }
+related: [character-captain-america, group-howling-commandos]

@@ -1,0 +1,7 @@
+id: character-diego
+type: character
+name: Diego
+description: A villager in the Amazon settlement where Druig lives.
+played_by: Adriá Escudero
+source: { ref: source-mcu-wiki, locator: Diego (Villager) }
+related: [character-druig]

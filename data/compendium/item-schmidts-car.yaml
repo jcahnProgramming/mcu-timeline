@@ -1,0 +1,6 @@
+id: item-schmidts-car
+type: item
+name: Johann Schmidt’s car
+description: The long black car Johann Schmidt travels in.
+source: { ref: source-mcu-wiki, locator: Johann Schmidt's Coupe }
+related: [character-johann-schmidt]

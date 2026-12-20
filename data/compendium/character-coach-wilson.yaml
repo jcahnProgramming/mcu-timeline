@@ -1,0 +1,7 @@
+id: character-coach-wilson
+type: character
+name: Coach Wilson
+aliases: [Andre Wilson]
+description: The sports teacher at Peter Parker’s school.
+played_by: Hannibal Buress
+source: { ref: source-mcu-wiki, locator: Andre Wilson }

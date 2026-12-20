@@ -1,0 +1,7 @@
+id: character-sergei-valishnikov
+type: character
+name: Sergei Valishnikov
+description: A Russian criminal who comes after Deadpool.
+played_by: Thayr Harris
+source: { ref: source-mcu-wiki, locator: Sergei Valishnikov }
+related: [character-deadpool]

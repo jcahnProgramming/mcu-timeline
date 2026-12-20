@@ -1,0 +1,6 @@
+id: group-chitauri
+type: group
+name: The Chitauri
+description: The alien army that attacked New York in 2012.
+source: { ref: source-mcu-wiki, locator: Chitauri }
+related: [concept-battle-of-new-york]

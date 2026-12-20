@@ -1,0 +1,6 @@
+id: character-gary-feinstein
+type: character
+name: Gary Feinstein
+description: A friend of Foggy Nelson’s at the district attorney’s office.
+source: { ref: source-mcu-wiki, locator: Gary Feinstein }
+related: [character-foggy-nelson]

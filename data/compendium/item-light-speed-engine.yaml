@@ -1,0 +1,6 @@
+id: item-light-speed-engine
+type: item
+name: The light-speed engine
+description: Dr. Lawson’s experimental engine, meant to fly faster than light.
+source: { ref: source-mcu-wiki, locator: Light-Speed Engine }
+related: [character-wendy-lawson, item-tesseract]

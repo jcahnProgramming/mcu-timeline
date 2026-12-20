@@ -54,6 +54,11 @@ variants:
   - id: character-loki/2012
     universe: universe-loki-2012-branch
     introduced_by: series-loki/s01/e01
+    comes_from:
+      variant: character-loki/616
+      segment: series-loki/s01/e01/tesseract-escape
+      kind: branch
+      source: { ref: source-wikipedia-loki-s01e01 }
     name: Loki who got away in 2012
     description: A Loki who slipped out of custody in 2012, and out of his own future.
     played_by: Tom Hiddleston

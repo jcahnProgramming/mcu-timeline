@@ -1,0 +1,7 @@
+id: character-anatoly-ranskahov
+type: character
+name: Anatoly Ranskahov
+description: One of two brothers who run the Russian mob in New York.
+played_by: Gideon Emery
+source: { ref: source-mcu-wiki, locator: Anatoly Ranskahov }
+related: [character-vladimir-ranskahov, group-russian-mob]

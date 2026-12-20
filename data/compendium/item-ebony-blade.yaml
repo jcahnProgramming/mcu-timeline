@@ -1,0 +1,6 @@
+id: item-ebony-blade
+type: item
+name: The Ebony Blade
+description: An ancient, cursed black sword that belongs to Dane Whitman’s family.
+source: { ref: source-mcu-wiki, locator: Ebony Blade }
+related: [character-dane-whitman]

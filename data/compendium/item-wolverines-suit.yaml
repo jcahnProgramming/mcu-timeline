@@ -1,0 +1,6 @@
+id: item-wolverines-suit
+type: item
+name: Wolverine’s suit
+description: The yellow and blue suit of the X-Men.
+source: { ref: source-mcu-wiki, locator: Wolverine Suit }
+related: [character-wolverine, group-x-men]

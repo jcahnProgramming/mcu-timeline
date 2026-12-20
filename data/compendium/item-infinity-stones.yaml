@@ -1,0 +1,6 @@
+id: item-infinity-stones
+type: item
+name: The Infinity Stones
+description: Six gems as old as the universe. Each controls one part of reality.
+source: { ref: source-mcu-wiki, locator: Infinity Stones }
+related: [item-tesseract, item-time-stone, item-reality-stone]

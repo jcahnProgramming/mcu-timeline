@@ -1,0 +1,8 @@
+id: character-liz
+type: character
+name: Liz
+aliases: [Liz Allan]
+description: The captain of the school quiz team, and the girl Peter Parker likes.
+played_by: Laura Harrier
+source: { ref: source-mcu-wiki, locator: Liz Allan }
+related: [character-spider-man]

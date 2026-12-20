@@ -1,0 +1,6 @@
+id: group-rand-enterprises
+type: group
+subtype: organisation
+name: Rand Enterprises
+description: A large New York company. Its truck carried the chemicals that blinded Matt Murdock.
+source: { ref: source-mcu-wiki, locator: Rand Enterprises }

@@ -1,0 +1,8 @@
+id: character-makkari
+type: character
+name: Makkari
+description: One of the Eternals, and the fastest of them. She is deaf.
+played_by: Lauren Ridloff
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Makkari }
+related: [group-eternals, character-druig]

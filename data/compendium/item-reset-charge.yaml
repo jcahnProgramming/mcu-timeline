@@ -1,0 +1,6 @@
+id: item-reset-charge
+type: item
+name: The reset charge
+description: A canister the TVA sets off to erase a timeline that shouldn’t exist.
+source: { ref: source-mcu-wiki, locator: Reset Charge }
+related: [group-tva, concept-branch]

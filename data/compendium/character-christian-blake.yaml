@@ -1,0 +1,7 @@
+id: character-christian-blake
+type: character
+name: Christian Blake
+description: A New York police detective, Carl Hoffman’s partner.
+played_by: Chris Tardio
+source: { ref: source-mcu-wiki, locator: Christian Blake }
+related: [character-carl-hoffman]

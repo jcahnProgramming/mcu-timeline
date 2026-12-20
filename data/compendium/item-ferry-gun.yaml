@@ -1,0 +1,6 @@
+id: item-ferry-gun
+type: item
+name: The ferry gun
+description: A large alien-powered gun offered for sale on a ferry.
+source: { ref: source-mcu-wiki, locator: Ferry Cutter }
+related: [group-toomes-crew]

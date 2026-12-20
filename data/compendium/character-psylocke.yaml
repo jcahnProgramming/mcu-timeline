@@ -1,0 +1,8 @@
+id: character-psylocke
+type: character
+name: Psylocke
+aliases: [Betsy Braddock]
+description: A mutant who makes blades out of mental energy.
+played_by: Ayesha Hussain
+source: { ref: source-mcu-wiki, locator: Psylocke }
+related: [group-cassandras-gang]

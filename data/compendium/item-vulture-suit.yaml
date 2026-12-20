@@ -1,0 +1,6 @@
+id: item-vulture-suit
+type: item
+name: The Vulture’s wings
+description: A flying suit built from alien scrap, with huge mechanical wings.
+source: { ref: source-mcu-wiki, locator: Vulture's Exo-Suit }
+related: [character-vulture, character-phineas-mason]

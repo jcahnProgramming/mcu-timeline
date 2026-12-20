@@ -1,0 +1,6 @@
+id: item-hydra-submarine
+type: item
+name: The Hydra submarine
+description: A one-man submarine used by Hydra’s agents.
+source: { ref: source-mcu-wiki, locator: Fieser Dorsch }
+related: [group-hydra]

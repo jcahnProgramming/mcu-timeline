@@ -1,0 +1,7 @@
+id: character-vladimir-ranskahov
+type: character
+name: Vladimir Ranskahov
+description: One of two brothers who run the Russian mob in New York.
+played_by: Nikolai Nikolaeff
+source: { ref: source-mcu-wiki, locator: Vladimir Ranskahov }
+related: [character-anatoly-ranskahov, group-russian-mob]

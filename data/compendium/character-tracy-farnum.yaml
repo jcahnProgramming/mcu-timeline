@@ -1,0 +1,7 @@
+id: character-tracy-farnum
+type: character
+name: Tracy Farnum
+description: The daughter of an officer who is being blackmailed.
+played_by: Elise Kibler
+source: { ref: source-mcu-wiki, locator: Tracy Farnum }
+related: [character-farnum]

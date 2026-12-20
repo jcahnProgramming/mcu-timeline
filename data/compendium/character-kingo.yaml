@@ -1,0 +1,7 @@
+id: character-kingo
+type: character
+name: Kingo
+description: One of the Eternals, who fires bolts of energy from his hands.
+played_by: Kumail Nanjiani
+source: { ref: source-mcu-wiki, locator: Kingo }
+related: [group-eternals, character-karun-patel]

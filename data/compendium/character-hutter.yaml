@@ -1,0 +1,7 @@
+id: character-hutter
+type: character
+name: Hutter
+description: An SS officer sent with Roeder to inspect Schmidt’s work.
+played_by: Jan Pohl
+source: { ref: source-mcu-wiki, locator: Hutter }
+related: [character-johann-schmidt]

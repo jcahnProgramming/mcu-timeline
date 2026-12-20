@@ -1,0 +1,8 @@
+id: character-steve-danvers
+type: character
+name: Steve Danvers
+description: Carol Danvers’s older brother.
+played_by: Colin Ford
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Steve Danvers }
+related: [character-captain-marvel]

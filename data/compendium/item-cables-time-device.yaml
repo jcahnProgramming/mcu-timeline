@@ -1,0 +1,6 @@
+id: item-cables-time-device
+type: item
+name: Cable’s time-travel device
+description: A wrist device from the future that Deadpool uses to travel.
+source: { ref: source-mcu-wiki, locator: Cable's Time-Travel Device }
+related: [character-deadpool]

@@ -1,0 +1,6 @@
+id: item-super-soldier-serum
+type: item
+name: The super-soldier serum
+description: A drug that makes a person as strong, fast and healthy as a body can be.
+source: { ref: source-mcu-wiki, locator: Super Soldier Serum }
+related: [character-abraham-erskine, group-project-rebirth]

@@ -1,0 +1,6 @@
+id: character-cindy-moon
+type: character
+name: Cindy Moon
+description: A member of the school quiz team.
+played_by: Tiffany Espensen
+source: { ref: source-mcu-wiki, locator: Cindy Moon }

@@ -188,6 +188,67 @@ const filming = z.union([z.array(filmingLocation).min(1), z.strictObject({ unkno
   },
 })
 
+/**
+ * What part it plays. "mentioned" is named, or seen only in a photo or old footage: never counted as being there.
+ * "unknown" means a source puts it there, and none we read says what part it has. Never use it to save looking.
+ */
+export const APPEARANCE_TYPES = ['lead', 'supporting', 'guest', 'cameo', 'voice', 'flashback', 'mentioned', 'unknown'] as const
+
+/** What can happen to whom. "first" is never written: the build works it out from the dates. */
+export const EVENT_KINDS = {
+  character: ['dies', 'returns', 'missing', 'blip', 'unblip', 'crosses', 'becomes'],
+  group: ['formed', 'disbanded', 'reformed'],
+  place: ['built', 'destroyed', 'restored'],
+} as const
+const EVERY_EVENT_KIND = Object.values(EVENT_KINDS).flat()
+
+/**
+ * How a thing came to its holder. held: already had it, and no source we read says how. kept: still has it since the
+ * record before, and a source says so. unknown: it changed hands, and nobody shows how.
+ */
+export const CUSTODY_KINDS = [
+  'held', 'kept', 'found', 'given', 'taken', 'traded', 'created', 'copied', 'split', 'destroyed', 'restored', 'lost', 'unknown',
+] as const
+
+/** "nobody": it is lying somewhere, lost or destroyed. "unknown": somebody has it, and we can't say who. */
+const holder = z.union([z.enum(['nobody', 'unknown']), entryRef], { error: 'must be a Compendium id, "nobody" or "unknown"' })
+const factText = text.max(140, 'must be 140 characters or fewer: it is one line')
+
+const appearanceSchema = z.strictObject({ id: entryRef, type: z.enum(APPEARANCE_TYPES), source: citation.optional() })
+const eventSchema = z
+  .strictObject({ who: entryRef, kind: z.enum(EVERY_EVENT_KIND), to: universeId.optional(), text: factText, source: citation.optional() })
+  .refine((e) => (e.kind === 'crosses') === (e.to !== undefined), {
+    path: ['to'], error: 'is required for kind "crosses", and not allowed for any other: the universe it goes to',
+  })
+const custodySchema = z
+  .strictObject({
+    item: entryRef,
+    holder,
+    how: z.enum(CUSTODY_KINDS),
+    from: holder.optional(),
+    text: factText.optional(),
+    /** Only when the dates can't tell which of two records came first: the segment this one follows, or a note saying nobody knows. */
+    after: text.optional(),
+    order_unknown: text.optional(),
+    source: citation.optional(),
+  })
+  .superRefine((c, ctx) => {
+    const gone = ['destroyed', 'lost', 'split'].includes(c.how)
+    if (gone && c.holder !== 'nobody') ctx.addIssue({ code: 'custom', path: ['holder'], message: `must be "nobody" when it is ${c.how}` })
+    if (c.holder === 'nobody' && !gone && c.how !== 'kept' && c.how !== 'held') {
+      ctx.addIssue({ code: 'custom', path: ['holder'], message: `can't be "nobody" when "how" is "${c.how}"` })
+    }
+    if (c.from !== undefined && ['held', 'kept', 'created'].includes(c.how)) {
+      ctx.addIssue({ code: 'custom', path: ['from'], message: `makes no sense when "how" is "${c.how}"` })
+    }
+    if (c.from !== undefined && c.from === c.holder) ctx.addIssue({ code: 'custom', path: ['from'], message: 'is the same as "holder"' })
+  })
+const locationSchema = z.strictObject({ who: entryRef, place: entryRef, source: citation.optional() })
+/** member: in it here, and that is all a source says. still: in it ever since the record before. */
+const membershipSchema = z.strictObject({
+  who: entryRef, group: entryRef, how: z.enum(['joined', 'member', 'still', 'left']), source: citation.optional(),
+})
+
 const segmentSchema = z
   .strictObject({
     id: text,
@@ -200,10 +261,23 @@ const segmentSchema = z
     note: linkedText.optional(),
     crossovers: z.array(crossover).default([]),
     filming: filming.optional(),
-    /** Who and what is in it: ids of Compendium entries, or of one variant where the entry has variants. */
-    appears: z.array(entryRef).default([]),
-    /** Talked about or behind what happens, but not there. Never counted as an appearance. */
-    mentions: z.array(entryRef).default([]),
+    /** Where the five lists below were read. A line with a `source` of its own uses that instead. */
+    facts_source: citation.optional(),
+    /** Who and what is in it, and the part each plays: ids of Compendium entries, or of one variant where there are variants. */
+    appears: z.array(appearanceSchema).default([]),
+    /** In the order they happen, and so are the next three. */
+    events: z.array(eventSchema).default([]),
+    custody: z.array(custodySchema).default([]),
+    locations: z.array(locationSchema).default([]),
+    membership: z.array(membershipSchema).default([]),
+  })
+  .superRefine((s, ctx) => {
+    if (s.facts_source) return
+    for (const list of ['appears', 'events', 'custody', 'locations', 'membership'] as const) {
+      s[list].forEach((line, i) => {
+        if (!line.source) ctx.addIssue({ code: 'custom', path: [list, i, 'source'], message: 'is required, here or as the segment\'s "facts_source"' })
+      })
+    }
   })
   .refine((s) => s.placement === 'official' || s.note !== undefined, needsNote)
   .refine(
@@ -373,6 +447,10 @@ const variantSchema = z.strictObject({
   /** The film or episode that first shows there is such a variant. Until it is watched the whole variant is hidden. */
   introduced_by: revealedBy,
   promoted: z.boolean().default(false),
+  /** Where one variant turns into, or splits off from, another. Their custody and events stay separate. */
+  comes_from: z
+    .strictObject({ variant: variantId, segment: text, kind: z.enum(['branch', 'copy', 'becomes']), source: citation })
+    .optional(),
 })
 
 export const entrySchema = z
@@ -415,3 +493,5 @@ export type StoryOrder = z.infer<typeof storyOrderSchema>
 export type Recap = z.infer<typeof recapSchema>
 export type Crossover = z.infer<typeof crossover>
 export type Citation = z.infer<typeof citation>
+export type Custody = z.infer<typeof custodySchema>
+export type Membership = z.infer<typeof membershipSchema>

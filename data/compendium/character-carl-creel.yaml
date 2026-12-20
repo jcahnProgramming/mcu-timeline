@@ -1,0 +1,7 @@
+id: character-carl-creel
+type: character
+name: Carl Creel
+aliases: [Crusher Creel]
+description: A boxer known as Crusher Creel.
+source: { ref: source-mcu-wiki, locator: Carl Creel }
+related: [character-jack-murdock]

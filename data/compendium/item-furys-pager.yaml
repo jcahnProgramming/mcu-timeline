@@ -1,0 +1,6 @@
+id: item-furys-pager
+type: item
+name: Nick Fury’s pager
+description: A pager changed to send a call for help across space.
+source: { ref: source-mcu-wiki, locator: Transmitter Pager }
+related: [character-nick-fury, character-captain-marvel]

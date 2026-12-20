@@ -1,0 +1,7 @@
+id: character-wilson-fisk
+type: character
+name: Wilson Fisk
+description: A rich businessman with a secret hold on New York’s criminals.
+played_by: Vincent D’Onofrio
+source: { ref: source-mcu-wiki, locator: Wilson Fisk }
+related: [character-wesley]

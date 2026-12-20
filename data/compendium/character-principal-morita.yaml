@@ -1,0 +1,6 @@
+id: character-principal-morita
+type: character
+name: Principal Morita
+description: The head of Peter Parker’s school.
+played_by: Kenneth Choi
+source: { ref: source-mcu-wiki, locator: Morita }

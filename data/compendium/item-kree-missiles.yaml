@@ -1,0 +1,6 @@
+id: item-kree-missiles
+type: item
+name: The Accusers’ missiles
+description: Missiles powerful enough to wreck a planet, fired from Kree warships.
+source: { ref: source-mcu-wiki, locator: Kree Ballistic Missile }
+related: [group-accusers]

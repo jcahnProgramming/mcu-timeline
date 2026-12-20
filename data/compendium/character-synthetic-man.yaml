@@ -1,0 +1,7 @@
+id: character-synthetic-man
+type: character
+name: The Synthetic Man
+description: A man-made person, shown in a glass case at Howard Stark’s science fair.
+emblem: { monogram: SYM }
+source: { ref: source-mcu-wiki, locator: Synthetic Man }
+related: [character-phineas-horton]

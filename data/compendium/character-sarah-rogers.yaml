@@ -1,0 +1,7 @@
+id: character-sarah-rogers
+type: character
+name: Sarah Rogers
+description: Steve Rogers’s mother, a nurse.
+emblem: { monogram: SAR }
+source: { ref: source-mcu-wiki, locator: Sarah Rogers }
+related: [character-captain-america]

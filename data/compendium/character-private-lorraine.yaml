@@ -1,0 +1,7 @@
+id: character-private-lorraine
+type: character
+name: Private Lorraine
+description: A US Army private who works at the Allied headquarters in London.
+played_by: Natalie Dormer
+source: { ref: source-mcu-wiki, locator: Lorraine (SSR) }
+related: [group-ssr]

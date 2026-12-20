@@ -1,0 +1,8 @@
+id: character-ant-man
+type: character
+name: Ant-Man
+aliases: [Scott Lang]
+description: A former thief with a suit that shrinks him or makes him huge.
+played_by: Paul Rudd
+source: { ref: source-mcu-wiki, locator: Ant-Man }
+related: [group-avengers]

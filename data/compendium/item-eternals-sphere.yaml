@@ -1,0 +1,6 @@
+id: item-eternals-sphere
+type: item
+name: The golden sphere
+description: A small ball of light through which an Eternal can speak to the Celestial Arishem.
+source: { ref: source-mcu-wiki, locator: Celestial Communication Sphere }
+related: [character-ajak, character-arishem]

@@ -1,0 +1,6 @@
+id: item-mjolnir
+type: item
+name: Mjolnir
+description: Thor’s hammer, which only the worthy can lift.
+source: { ref: source-mcu-wiki, locator: Mjølnir }
+related: [character-thor]

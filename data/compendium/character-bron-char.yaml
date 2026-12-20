@@ -1,0 +1,7 @@
+id: character-bron-char
+type: character
+name: Bron-Char
+description: The strongman of Starforce.
+played_by: Rune Temte
+source: { ref: source-mcu-wiki, locator: Bron-Char }
+related: [group-starforce]

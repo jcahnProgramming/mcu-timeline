@@ -1,0 +1,8 @@
+id: character-phineas-mason
+type: character
+name: Phineas Mason
+aliases: [The Tinkerer]
+description: The engineer in Adrian Toomes’s crew, who turns alien scrap into weapons.
+played_by: Michael Chernus
+source: { ref: source-mcu-wiki, locator: Tinkerer }
+related: [group-toomes-crew]

@@ -1,0 +1,7 @@
+id: character-abraham-erskine
+type: character
+name: Dr. Abraham Erskine
+description: The German scientist who invented the super-soldier serum, then fled to the United States.
+played_by: Stanley Tucci
+source: { ref: source-mcu-wiki, locator: Abraham Erskine }
+related: [character-captain-america, item-super-soldier-serum]

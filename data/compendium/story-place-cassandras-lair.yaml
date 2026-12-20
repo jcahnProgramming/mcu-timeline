@@ -1,0 +1,6 @@
+id: story-place-cassandras-lair
+type: place
+name: Cassandra Nova’s base
+description: The stronghold of the ruler of the Void.
+source: { ref: source-mcu-wiki, locator: Cassandra Nova's Lair }
+related: [character-cassandra-nova, story-place-the-void]

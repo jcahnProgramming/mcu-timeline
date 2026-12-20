@@ -1,0 +1,8 @@
+id: character-peggy-carter
+type: character
+name: Peggy Carter
+aliases: [Agent Carter]
+description: A British officer who helps run the Allies’ super-soldier project.
+played_by: Hayley Atwell
+source: { ref: source-mcu-wiki, locator: Peggy Carter }
+related: [character-captain-america, group-ssr]

@@ -1,0 +1,7 @@
+id: character-dane-whitman
+type: character
+name: Dane Whitman
+description: A historian at a London museum, who is seeing Sersi.
+played_by: Kit Harington
+source: { ref: source-mcu-wiki, locator: Dane Whitman }
+related: [character-sersi, item-ebony-blade]

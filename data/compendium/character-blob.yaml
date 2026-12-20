@@ -1,0 +1,8 @@
+id: character-blob
+type: character
+name: Blob
+aliases: [Fred Dukes]
+description: A huge mutant who can’t be knocked over.
+played_by: Mike Waters
+source: { ref: source-mcu-wiki, locator: Blob }
+related: [group-cassandras-gang]

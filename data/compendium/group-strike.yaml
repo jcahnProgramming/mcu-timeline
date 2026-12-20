@@ -1,0 +1,8 @@
+id: group-strike
+type: group
+subtype: organisation
+name: STRIKE
+description: A S.H.I.E.L.D. combat team.
+emblem: { monogram: STR }
+source: { ref: source-mcu-wiki, locator: STRIKE }
+related: [group-shield, character-brock-rumlow]

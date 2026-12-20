@@ -1,0 +1,6 @@
+id: character-mr-cobbwell
+type: character
+name: Mr. Cobbwell
+description: The chemistry teacher at Peter Parker’s school.
+played_by: Tunde Adebimpe
+source: { ref: source-mcu-wiki, locator: Cobbwell }

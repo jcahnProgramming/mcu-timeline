@@ -1,0 +1,8 @@
+id: character-black-widow
+type: character
+name: Black Widow
+aliases: [Natasha Romanoff]
+description: A former spy and assassin who becomes one of the Avengers.
+played_by: Scarlett Johansson
+source: { ref: source-mcu-wiki, locator: Natasha Romanoff }
+related: [group-avengers]

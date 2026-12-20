@@ -1,0 +1,6 @@
+id: group-flerkens
+type: group
+name: Flerkens
+description: Aliens that look exactly like cats, and are very dangerous.
+source: { ref: source-mcu-wiki, locator: Flerken }
+related: [character-goose]

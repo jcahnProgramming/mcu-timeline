@@ -1,0 +1,6 @@
+id: character-tiny-mckeever
+type: character
+name: Tiny McKeever
+description: A classmate of Peter Parker’s.
+played_by: Ethan Dizon
+source: { ref: source-mcu-wiki, locator: Tiny McKeever }

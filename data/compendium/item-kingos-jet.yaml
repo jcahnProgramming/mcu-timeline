@@ -1,0 +1,6 @@
+id: item-kingos-jet
+type: item
+name: Kingo’s jet
+description: The private plane Kingo travels in.
+source: { ref: source-mcu-wiki, locator: Kingo's Jet }
+related: [character-kingo]

@@ -1,0 +1,7 @@
+id: character-nezarr
+type: character
+name: Nezarr
+aliases: [Nezarr the Calculator]
+description: One of the Celestials.
+source: { ref: source-mcu-wiki, locator: Nezarr the Calculator }
+related: [group-celestials]

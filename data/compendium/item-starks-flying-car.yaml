@@ -1,0 +1,6 @@
+id: item-starks-flying-car
+type: item
+name: Howard Stark’s flying car
+description: A car that is meant to hover, shown off at a science fair.
+source: { ref: source-mcu-wiki, locator: Hovercar }
+related: [character-howard-stark]

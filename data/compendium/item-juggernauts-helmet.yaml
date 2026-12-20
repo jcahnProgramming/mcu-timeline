@@ -1,0 +1,6 @@
+id: item-juggernauts-helmet
+type: item
+name: Juggernaut’s helmet
+description: A helmet that keeps mind-readers out of its wearer’s head.
+source: { ref: source-mcu-wiki, locator: Juggernaut's Helmet }
+related: [character-juggernaut]

@@ -1,0 +1,7 @@
+id: character-gabe-jones
+type: character
+name: Gabe Jones
+description: A US Army private, one of the Howling Commandos.
+played_by: Derek Luke
+source: { ref: source-mcu-wiki, locator: Gabe Jones }
+related: [group-howling-commandos]

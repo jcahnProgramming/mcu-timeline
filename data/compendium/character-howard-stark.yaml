@@ -1,0 +1,7 @@
+id: character-howard-stark
+type: character
+name: Howard Stark
+description: An inventor and businessman of the 1940s, and the father of Tony Stark.
+played_by: Dominic Cooper
+source: { ref: source-mcu-wiki, locator: Howard Stark }
+related: [character-iron-man, group-stark-industries, group-ssr]

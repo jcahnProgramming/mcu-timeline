@@ -1,0 +1,5 @@
+id: character-michael-oconnell
+type: character
+name: Michael O’Connell
+description: A young man whose name is called at an army recruiting office.
+source: { ref: source-mcu-wiki, locator: Michael O'Connell }

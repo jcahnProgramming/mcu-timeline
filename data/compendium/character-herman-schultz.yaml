@@ -1,0 +1,8 @@
+id: character-herman-schultz
+type: character
+name: Herman Schultz
+aliases: [{ name: Shocker, revealed_by: film-spider-man-homecoming-2017 }]
+description: One of Adrian Toomes’s men.
+played_by: Bokeem Woodbine
+source: { ref: source-mcu-wiki, locator: Shocker }
+related: [group-toomes-crew, item-shocker-gauntlet]

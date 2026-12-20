@@ -1,0 +1,7 @@
+id: character-mister-fantastic
+type: character
+name: Mister Fantastic
+aliases: [Reed Richards]
+description: The leader of the Fantastic Four, who can stretch his body.
+source: { ref: source-mcu-wiki, locator: Mister Fantastic/Void-Analyzing Fantastic Four }
+related: [group-fantastic-four]

@@ -1,0 +1,8 @@
+id: character-jack-murdock
+type: character
+name: Jack Murdock
+aliases: [Battlin’ Jack Murdock]
+description: Matt Murdock’s father, a boxer.
+played_by: John Patrick Hayden
+source: { ref: source-mcu-wiki, locator: Jack Murdock }
+related: [character-daredevil]

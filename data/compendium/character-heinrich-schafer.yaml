@@ -1,0 +1,6 @@
+id: character-heinrich-schafer
+type: character
+name: Heinrich Schäfer
+description: A German scientist who hosted a party in Stuttgart.
+played_by: Dieter Riesle
+source: { ref: source-mcu-wiki, locator: Heinrich Schäfer }

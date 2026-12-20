@@ -1,0 +1,6 @@
+id: item-dum-e
+type: item
+name: DUM-E
+description: A clumsy robot arm that helps in Tony Stark’s workshop.
+source: { ref: source-mcu-wiki, locator: D.U.M.-E. }
+related: [character-iron-man, item-stark-robot-u]

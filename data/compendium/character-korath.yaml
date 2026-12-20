@@ -1,0 +1,8 @@
+id: character-korath
+type: character
+name: Korath
+aliases: [The Pursuer]
+description: A member of Starforce who fights with two glowing swords.
+played_by: Djimon Hounsou
+source: { ref: source-mcu-wiki, locator: Korath the Pursuer }
+related: [group-starforce]

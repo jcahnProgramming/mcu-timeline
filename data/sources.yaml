@@ -199,3 +199,9 @@
   name: "Wikipedia: Charles Xavier (film character)"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Charles_Xavier_(film_character)
+
+# One page per character, item, group, film and episode. The locator is the page's title. Facts only: never its wording.
+- id: source-mcu-wiki
+  name: "Marvel Cinematic Universe Wiki (fan-written, on Fandom)"
+  authority: secondary
+  url: https://marvelcinematicuniverse.fandom.com/

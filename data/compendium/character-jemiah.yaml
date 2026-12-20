@@ -1,0 +1,7 @@
+id: character-jemiah
+type: character
+name: Jemiah
+aliases: [Jemiah the Analyzer]
+description: One of the Celestials.
+source: { ref: source-mcu-wiki, locator: Jemiah the Analyzer }
+related: [group-celestials]

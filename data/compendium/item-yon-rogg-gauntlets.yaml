@@ -1,0 +1,7 @@
+id: item-yon-rogg-gauntlets
+type: item
+name: Yon-Rogg’s gauntlets
+aliases: [Magnitron gauntlets]
+description: Gloves that push and pull things without touching them.
+source: { ref: source-mcu-wiki, locator: Magnitron Gauntlets }
+related: [character-yon-rogg]

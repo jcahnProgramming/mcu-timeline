@@ -1,0 +1,8 @@
+id: character-delmar
+type: character
+name: Mr. Delmar
+description: The owner of a sandwich shop in Queens.
+played_by: Hemky Madera
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Delmar }
+related: [character-murph]

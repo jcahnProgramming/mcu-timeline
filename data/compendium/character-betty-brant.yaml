@@ -1,0 +1,6 @@
+id: character-betty-brant
+type: character
+name: Betty Brant
+description: A student who presents the school’s TV news.
+played_by: Angourie Rice
+source: { ref: source-mcu-wiki, locator: Betty Brant }

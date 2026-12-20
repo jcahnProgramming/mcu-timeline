@@ -1,0 +1,8 @@
+id: character-blind-al
+type: character
+name: Blind Al
+aliases: [Althea]
+description: The old woman Wade Wilson shares a flat with.
+played_by: Leslie Uggams
+source: { ref: source-mcu-wiki, locator: Blind Al }
+related: [character-deadpool]

@@ -1,0 +1,5 @@
+id: character-don-rigoletto
+type: character
+name: Don Rigoletto
+description: A New York mob boss who has retired.
+source: { ref: source-mcu-wiki, locator: Don Rigoletto }

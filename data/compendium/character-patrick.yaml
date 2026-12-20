@@ -1,0 +1,7 @@
+id: character-patrick
+type: character
+name: Patrick
+description: A man Sprite plays a trick on in a London bar.
+played_by: Alan Scott
+source: { ref: source-mcu-wiki, locator: Patrick }
+related: [character-sprite]

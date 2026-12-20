@@ -1,0 +1,7 @@
+id: item-vita-ray-chamber
+type: item
+name: The Vita-Ray chamber
+aliases: [Rebirth Pod]
+description: A metal capsule that bathes a person in the rays that set off the super-soldier serum.
+source: { ref: source-mcu-wiki, locator: Rebirth Pod }
+related: [item-super-soldier-serum]

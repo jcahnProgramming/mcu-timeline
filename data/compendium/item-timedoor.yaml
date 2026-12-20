@@ -1,0 +1,7 @@
+id: item-timedoor
+type: item
+name: Timedoor
+description: A glowing doorway to another time or timeline.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Timedoor }
+related: [item-tempad]

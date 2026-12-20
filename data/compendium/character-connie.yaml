@@ -1,0 +1,7 @@
+id: character-connie
+type: character
+name: Connie
+description: A young woman Bucky Barnes takes to a science fair.
+played_by: Jenna-Louise Coleman
+source: { ref: source-mcu-wiki, locator: Connie }
+related: [character-bucky-barnes]

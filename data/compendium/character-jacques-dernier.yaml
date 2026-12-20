@@ -1,0 +1,7 @@
+id: character-jacques-dernier
+type: character
+name: Jacques Dernier
+description: A French fighter who is good with explosives, one of the Howling Commandos.
+played_by: Bruno Ricci
+source: { ref: source-mcu-wiki, locator: Jacques Dernier }
+related: [group-howling-commandos]

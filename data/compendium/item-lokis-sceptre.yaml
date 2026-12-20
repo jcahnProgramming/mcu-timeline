@@ -1,0 +1,6 @@
+id: item-lokis-sceptre
+type: item
+name: Loki’s sceptre
+description: A staff that Loki uses to control people’s minds.
+source: { ref: source-mcu-wiki, locator: Scepter }
+related: [character-loki, item-mind-stone]
