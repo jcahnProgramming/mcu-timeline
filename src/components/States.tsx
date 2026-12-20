@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import { retryDatabase, type LoadError, type Progress } from '../data/db.ts'
 import { formatBytes } from '../data/formatBytes.ts'
 import type { QueryState } from '../data/useDatabase.ts'
+import { reloadPage } from '../newVersion.ts'
 import type { ShareError } from '../share/link.ts'
 import { useToast } from './Toast.tsx'
 import './states.css'
@@ -32,7 +33,7 @@ export function Loading({ progress, shape = 'timeline' }: { progress: Progress |
           <b role="status">{label}</b>
           {progress && (
             <span className="mono">
-              {formatBytes(progress.received)} / {formatBytes(progress.total)} unpacked
+              {formatBytes(progress.received)} / {formatBytes(progress.total)}
             </span>
           )}
         </div>
@@ -229,7 +230,7 @@ export function LinkProblem({ error, as: Title = 'h1' }: { error: ShareError } &
         <div className="mono failure">Reason: {error.message}</div>
         <div className="state-actions">
           {error.kind === 'future' && (
-            <button type="button" className="bt" onClick={() => location.reload()}>Reload the page</button>
+            <button type="button" className="bt" onClick={() => void reloadPage()}>Reload the page</button>
           )}
           <BackToTimeline />
         </div>

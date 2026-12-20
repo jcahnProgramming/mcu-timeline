@@ -19,6 +19,51 @@
         document.documentElement.className = 'mt t-' + theme
       })()
     </script>
+    <script>
+      // If the app's first file or its styles can't be fetched, gets them past the browser's cache, then puts the
+      // styles in, or reloads once for the app. The app can't do this itself: it isn't here yet. Must agree with src/newVersion.ts; tests/new-version.test.ts checks.
+      addEventListener(
+        'error',
+        function (event) {
+          var url = event.target.src || event.target.href
+          if (!url || !/\/assets\/index-[^/]+\.(js|css)$/.test(url)) return
+          var styles = event.target.rel === 'stylesheet'
+          if (!styles && started()) return
+          var waits = [0, 1000, 3000]
+          function started() {
+            var root = document.getElementById('root')
+            return root !== null && root.hasChildNodes()
+          }
+          function giveUp() {
+            if (!started()) document.getElementById('root').textContent = 'MCU Timeline didn’t load. Check your connection, then reload the page.'
+          }
+          function again() {
+            if (!waits.length) return giveUp()
+            setTimeout(function () {
+              fetch(url, { cache: 'reload' }).then(function (response) {
+                if (!response.ok) return again()
+                if (styles) {
+                  var link = document.createElement('link')
+                  link.rel = 'stylesheet'
+                  link.href = url
+                  return document.head.append(link)
+                }
+                try {
+                  var tried = JSON.parse(sessionStorage.getItem('mcu-timeline:reloads') || '[]')
+                  if (tried.indexOf(url) >= 0) return giveUp()
+                  sessionStorage.setItem('mcu-timeline:reloads', JSON.stringify(tried.concat(url)))
+                } catch (error) {
+                  return giveUp()
+                }
+                location.reload()
+              }, again)
+            }, waits.shift())
+          }
+          again()
+        },
+        true,
+      )
+    </script>
     <link rel="preload" href="/src/fonts/bangers-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>

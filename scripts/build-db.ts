@@ -1,7 +1,8 @@
-// Validates data/*.yaml and writes public/data/mcu.<hash>.db plus manifest.json.
+// Validates data/*.yaml and writes public/data/mcu.<hash>.db.gz plus manifest.json.
 // Usage: node scripts/build-db.ts [dataDir] [outDir]
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { SCHEMA_VERSION, type Manifest } from '../src/data/manifest.ts'
@@ -37,25 +38,26 @@ try {
   const images = await readyImages(dataDir, data)
   const bytes = await createDatabase(data, images)
   const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16)
+  const packed = gzipSync(bytes, { level: 9 })
   const manifest: Manifest = {
     schemaVersion: SCHEMA_VERSION,
-    file: `mcu.${hash}.db`,
-    bytes: bytes.length,
+    file: `mcu.${hash}.db.gz`,
+    bytes: packed.length,
     dataChanged: lastChanged(dataDir),
   }
 
   mkdirSync(outDir, { recursive: true })
   for (const name of readdirSync(outDir)) {
-    if (/^mcu\.[0-9a-f]+\.db$/.test(name) && name !== manifest.file) rmSync(join(outDir, name))
+    if (/^mcu\.[0-9a-f]+\.db(\.gz)?$/.test(name) && name !== manifest.file) rmSync(join(outDir, name))
   }
   // Rewritten whole, so a picture that was replaced or taken out is never published again.
   const imagesDir = join(outDir, 'images')
   rmSync(imagesDir, { recursive: true, force: true })
   if (images.size > 0) mkdirSync(imagesDir)
   for (const image of images.values()) writeFileSync(join(imagesDir, image.file), image.bytes)
-  writeFileSync(join(outDir, manifest.file), bytes)
+  writeFileSync(join(outDir, manifest.file), packed)
   writeFileSync(join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
-  console.log(`build-db: ${data.titles.length} titles, ${data.entries.length} Compendium entries → ${manifest.file} (${(bytes.length / 1024).toFixed(1)} KB)`)
+  console.log(`build-db: ${data.titles.length} titles, ${data.entries.length} Compendium entries → ${manifest.file} (${(bytes.length / 1024).toFixed(1)} KB, ${(packed.length / 1024).toFixed(1)} KB packed)`)
   for (const [id, { width, height, bytes }] of images) {
     console.log(`build-db: picture of ${id} → WebP, ${width} × ${height}, ${(bytes.length / 1024).toFixed(1)} KB`)
   }

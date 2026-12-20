@@ -18,7 +18,7 @@ function run<T>(query: (db: Database) => T, db: Database): QueryState<T> {
     return { status: 'ready', data }
   } catch (cause) {
     console.error(cause)
-    return { status: 'failed', error: new LoadError(`The database could not be read: ${String(cause)}`, null, cause) }
+    return { status: 'failed', error: new LoadError(`The database could not be read: ${String(cause)}`, null, { cause }) }
   }
 }
 

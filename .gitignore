@@ -10,5 +10,6 @@ Thumbs.db
 
 # Generated database (build artifact, never committed)
 *.db
+*.db.gz
 *.db-journal
 public/data/
