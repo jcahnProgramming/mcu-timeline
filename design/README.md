@@ -281,6 +281,123 @@ Every Compendium screen is drawn at 360 × 760 with five bottom tabs:
 6. Linked terms and previews across the app
 7. States and phone layouts
 
+## Entity timelines (page "Entity timelines", boards T0–T9)
+Every Compendium entry with a place in time gets a **Timeline** tab. It follows the Calm pass rules: one focus at a time, and the other rows shown on request. The masthead, tokens, themes, era-break axis, crossover line and No-year column are the same as on the main timeline. No artwork is used, only emblems and type icons.
+
+| Board | What it shows |
+|---|---|
+| T0 · `EntKey` | Shared key: the 7 appearance shapes, mark states, life-event tags, custody spans, handover tags, lines and columns, keyboard map, reduced motion, in-universe vs release order |
+| T1 · `EntChar` | Character, calm default at 1440. Main variant only, "Show other variants (5)", labels staggered with leaders, and the side panel for a selected mark |
+| T2 · `EntCharAll` | All 6 variant rows at 1920. The type menu is open with "Mentioned" unchecked, the crossover line joins the 616 and 2012-branch rows, and focus on 2012 dims other years |
+| T3 · `EntItem` | Item custody, calm default (Tesseract). One custody band with the handover panel open on the 1942 taking |
+| T4 · `EntItemAll` | Custody plus the "where it was" row plus the 2012 branch version, which is linked by the crossover line and ends with the TVA in the No-year column |
+| T5 · `EntGroup` | Group (Avengers). An "active" row reuses the custody grammar (created, split, restored), and member rows have solid on-team spans, dashed away spans, and life events |
+| T6 · `EntPlace` | Story place (Asgard). The place row runs from standing to destroyed; rows below show who or what was there |
+| T7 · `EntStates` | Busy vs sparse, shield on (character and item), and three empty states |
+| T8 · `EntTablet` | 834 px. Emblem-only row labels, with names kept in the accessible name; the panel becomes a bottom sheet |
+| T9 · `EntPhones` | 390 px. Vertical character spine (years down, one column per variant), vertical custody band, and a selected-mark bottom sheet |
+
+**Appearance types never rely on colour alone.** Each one has its own shape:
+
+| Type | Shape |
+|---|---|
+| Lead | Filled square (20 px) |
+| Supporting | Circle |
+| Guest | Diamond |
+| Cameo | Triangle |
+| Voice only | Ring with a dot |
+| Flashback | Circle with an echo ring |
+| Mentioned / photo | Dotted square |
+
+Lane colour shows the universe. With the shield on, a mark becomes a dashed hatched outline at the same position.
+
+**Life events** are tags drawn above the marks:
+
+- 1st
+- Dies (the only ink-filled tag)
+- Back
+- Blip
+- Unblip
+- Crosses
+- Becomes
+
+A tag is drawn only when the data has the event.
+
+**Custody** is drawn as one band split into spans. Each span is one of:
+
+| Span | How it's drawn |
+|---|---|
+| Holder | Lane fill with the holder's emblem |
+| Unknown | Hatched, labelled "Not shown". This is a researched fact |
+| Lost | Dashed, on sunk paper |
+| Shield | "Hidden" |
+
+**Handover tags** sit above the band, alternating between two heights so neighbouring tags don't overlap:
+
+- Found
+- Given
+- Taken
+- Traded
+- Created
+- Copied
+- Split
+- Destroyed
+- Restored
+- Lost
+- Not shown (dashed)
+
+A gap is never filled with a guess.
+
+**Axis.** Characters use the main era-break axis. Items, groups and places default to **"Fit to its story"**: a piecewise axis that gives width to the years in which something happens (for the Tesseract: the 1940s, the 1990s and the 2010s) and squeezes the quiet years. The "Whole axis" tab gives the standard axis.
+
+**Focus dimming** follows the Calm pass rules:
+
+- Shapes drop to 35 % opacity.
+- Dimmed labels switch to `--ink2`.
+- Dimmed spans use a 22 % lane tint with `--ink` text.
+
+Dimmed text always stays AA.
+
+**Keyboard.** The plot is one Tab stop. The keys are:
+
+| Key | Action |
+|---|---|
+| ← → | Move along a row |
+| ↑ ↓ | Move between rows, staying in the same year |
+| Home / End | First / last mark in the row |
+| Enter | Open the panel (a non-modal dialog); focus moves into it |
+| Esc | Close the panel and return focus to the mark |
+
+**Reduced motion:** the panel and sheet appear in place, and dimming switches instantly.
+
+**Release order** keeps the same rows and spaces the marks by premiere order. In that mode the axis shows titles, the era tabs hide, and the No-year column empties into the run.
+
+**Empty states:**
+
+| State | Look | Meaning |
+|---|---|---|
+| No appearances entered yet | Dashed, with a GitHub link | An open task |
+| Custody unknown | Hatched | A finished answer |
+| Nothing to place | Solid halftone | The Timeline tab is hidden; this state is shown only on a direct link |
+
+**Data model** (additions to the existing database):
+```
+appearance(entity_id, variant_id, title_id, segment_id?, type: lead|support|guest|cameo|voice|flash|mention,
+           year, year_end?, precision: exact|year|approx|unknown, outside_time bool, summary, spoiler bool)
+life_event(entity_id, variant_id, kind: first|dies|returns|blip|unblip|cross|becomes, appearance_id, to_variant_id?)
+custody_span(item_id, item_variant_id, holder_entity_id?, kind: holder|unknown|lost,
+             start, end, precision, place_id?, title_id?)
+handover(item_id, item_variant_id, kind: found|given|taken|traded|created|copied|split|destroyed|restored|lost|unknown,
+         year, precision, from_span_id?, to_span_id?, title_id, summary)
+variant_link(from_variant_id, to_variant_id, year, kind: branch|becomes|copy)   -- drives the crossover line
+membership(group_id, entity_id, start, end, kind: member|away)                   -- groups reuse custody spans
+presence(place_id, entity_id, start, end, kind: there|away)                      -- places reuse custody spans
+```
+Rules:
+- **Groups and places render through the same custody-band component** as items.
+- **A row with no rows of data shows the "no appearances entered yet" state;** it never shows an empty grid.
+- **Spoilers:** any mark, event or span whose title is unwatched while the shield is on renders in its shield state. Shapes and lengths stay the same.
+
 ## States (all screens; board "States")
 1. Loading the database (byte progress plus a skeleton that keeps the lane layout)
 2. Database failed (with the reason and request, Try again, Copy details)
@@ -308,3 +425,4 @@ Three options are on board "Navigation options" (drawn before the Compendium exi
 6. **Title, then place.** Detail pages, with the map as a coming-soon area.
 7. **Settings.** Default filters, progress tools, data block.
 8. **Changelog.** Rendered from `CHANGELOG.md` and reached from the footer only.
+9. **Entity timelines.** Build in this order: (a) the shared key pieces, which are the shape, event tag, handover tag and span components plus their states (T0); (b) the character timeline at the calm default, with the side panel (T1); (c) variant rows, the crossover line, the type filter and the release-order toggle (T2); (d) the custody band and "Fit to its story" axis (T3/T4); (e) groups and places on the custody band (T5/T6); (f) states and the shield (T7); (g) the tablet sheet and the phone vertical spine and custody (T8/T9). *Done when:* the Loki and Tesseract samples match the boards in all five themes, and the whole thing works by keyboard alone.

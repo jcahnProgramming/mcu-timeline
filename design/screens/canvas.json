@@ -1,653 +1,774 @@
 {
-"v": 3,
-"createdOnFiles": {
-"v": 1,
-"at": "2026-12-19T19:20:00Z"
-},
-"title": "MCU Timeline — design system",
-"launch": {
-"view": "canvas",
-"page": "cl"
-},
-"pages": [
-{
-"id": "cl",
-"name": "Calm pass"
-},
-{
-"id": "tl",
-"name": "Timeline"
-},
-{
-"id": "ck",
-"name": "Checklist & share"
-},
-{
-"id": "dt",
-"name": "Details & settings"
-},
-{
-"id": "cp",
-"name": "Compendium"
-},
-{
-"id": "sys",
-"name": "System"
-}
-],
-"boards": {
-"Main.dc.html": {
-"x": 0,
-"y": 0,
-"w": 1440,
-"h": 1100,
-"title": "1 · Timeline — Everything view (power option)",
-"page": "tl",
-"expand": "fill"
-},
-"Axis.dc.html": {
-"x": 1520,
-"y": 0,
-"w": 1440,
-"h": 1320,
-"title": "1b · Axis compression options",
-"page": "tl",
-"expand": "fill"
-},
-"YearPanel.dc.html": {
-"x": 0,
-"y": 1440,
-"w": 1440,
-"h": 1340,
-"title": "2 · Year panel — 1 item & 25 items",
-"page": "tl",
-"expand": "fill"
-},
-"Tablet.dc.html": {
-"x": 1520,
-"y": 1440,
-"w": 834,
-"h": 1240,
-"title": "1c · Timeline — tablet (834)",
-"page": "tl",
-"expand": "fill"
-},
-"Phones.dc.html": {
-"x": 2434,
-"y": 1440,
-"w": 1346,
-"h": 980,
-"title": "1d · Timeline + year sheet — phone (390)",
-"page": "tl"
-},
-"Builder.dc.html": {
-"x": 0,
-"y": 0,
-"w": 1440,
-"h": 1290,
-"title": "3 · Checklist builder",
-"page": "ck",
-"expand": "fill"
-},
-"Checklist.dc.html": {
-"x": 1520,
-"y": 0,
-"w": 1440,
-"h": 1140,
-"title": "4 · Checklist + spoiler shield",
-"page": "ck",
-"expand": "fill"
-},
-"Share.dc.html": {
-"x": 0,
-"y": 1410,
-"w": 1440,
-"h": 1090,
-"title": "5 · Share — copy link & friend view",
-"page": "ck",
-"expand": "fill"
-},
-"ChecklistPhones.dc.html": {
-"x": 1520,
-"y": 1410,
-"w": 1346,
-"h": 980,
-"title": "3–5 · Phone (390)",
-"page": "ck"
-},
-"Title.dc.html": {
-"x": 0,
-"y": 0,
-"w": 1440,
-"h": 1680,
-"title": "6 · Title detail",
-"page": "dt",
-"expand": "fill"
-},
-"Place.dc.html": {
-"x": 1520,
-"y": 0,
-"w": 1440,
-"h": 1100,
-"title": "7 · Place detail",
-"page": "dt",
-"expand": "fill"
-},
-"Settings.dc.html": {
-"x": 0,
-"y": 1800,
-"w": 1440,
-"h": 1080,
-"title": "8 · Settings",
-"page": "dt",
-"expand": "fill"
-},
-"Changelog.dc.html": {
-"x": 1520,
-"y": 1800,
-"w": 1440,
-"h": 1000,
-"title": "9 · Changelog",
-"page": "dt",
-"expand": "fill"
-},
-"DetailPhones.dc.html": {
-"x": 3040,
-"y": 0,
-"w": 1346,
-"h": 980,
-"title": "6–8 · Phone (390)",
-"page": "dt"
-},
-"Tokens.dc.html": {
-"x": 0,
-"y": 0,
-"w": 1440,
-"h": 1720,
-"title": "Tokens",
-"page": "sys",
-"expand": "fill"
-},
-"Themes.dc.html": {
-"x": 1520,
-"y": 0,
-"w": 1440,
-"h": 1320,
-"title": "Five themes + status colours",
-"page": "sys",
-"expand": "fill"
-},
-"Lanes.dc.html": {
-"x": 0,
-"y": 1840,
-"w": 1440,
-"h": 1100,
-"title": "12 universe lanes × 5 themes",
-"page": "sys",
-"expand": "fill"
-},
-"Components.dc.html": {
-"x": 1520,
-"y": 1840,
-"w": 1440,
-"h": 1290,
-"title": "Components, focus & motion",
-"page": "sys",
-"expand": "fill"
-},
-"Nav.dc.html": {
-"x": 0,
-"y": 3250,
-"w": 1440,
-"h": 1740,
-"title": "Navigation options A / B / C",
-"page": "sys",
-"expand": "fill"
-},
-"States.dc.html": {
-"x": 1520,
-"y": 3250,
-"w": 1440,
-"h": 1180,
-"title": "States (every screen)",
-"page": "sys",
-"expand": "fill"
-},
-"Emblems.dc.html": {
-"x": 0,
-"y": 0,
-"w": 1440,
-"h": 1920,
-"title": "C1 · Emblem system",
-"page": "cp",
-"expand": "fill"
-},
-"Icons.dc.html": {
-"x": 1520,
-"y": 0,
-"w": 1440,
-"h": 860,
-"title": "C2 · Type icons",
-"page": "cp",
-"expand": "fill"
-},
-"ImageSlot.dc.html": {
-"x": 3040,
-"y": 0,
-"w": 1440,
-"h": 1200,
-"title": "C3 · Optional image slot",
-"page": "cp",
-"expand": "fill"
-},
-"CompHome.dc.html": {
-"x": 0,
-"y": 2040,
-"w": 1440,
-"h": 1500,
-"title": "C4 · Compendium home",
-"page": "cp",
-"expand": "fill"
-},
-"Character.dc.html": {
-"x": 1520,
-"y": 2040,
-"w": 1440,
-"h": 1500,
-"title": "C5 · Character · Overview (partly unlocked)",
-"page": "cp",
-"expand": "fill"
-},
-"Variants.dc.html": {
-"x": 3040,
-"y": 2040,
-"w": 1440,
-"h": 1420,
-"title": "C6 · Character · Variants",
-"page": "cp",
-"expand": "fill"
-},
-"Appearances.dc.html": {
-"x": 0,
-"y": 3660,
-"w": 1440,
-"h": 1340,
-"title": "C7 · Character · Appearances",
-"page": "cp",
-"expand": "fill"
-},
-"Sylvie.dc.html": {
-"x": 1520,
-"y": 3660,
-"w": 1440,
-"h": 1200,
-"title": "C8 · Promoted variant page",
-"page": "cp",
-"expand": "fill"
-},
-"Item.dc.html": {
-"x": 3040,
-"y": 3660,
-"w": 1440,
-"h": 1420,
-"title": "C9 · Item page (with variants)",
-"page": "cp",
-"expand": "fill"
-},
-"Concept.dc.html": {
-"x": 4560,
-"y": 3660,
-"w": 1440,
-"h": 1400,
-"title": "C10 · Concept page = glossary",
-"page": "cp",
-"expand": "fill"
-},
-"Linking.dc.html": {
-"x": 0,
-"y": 5200,
-"w": 1440,
-"h": 1560,
-"title": "C11 · Linked terms + previews",
-"page": "cp",
-"expand": "fill"
-},
-"NavPlus.dc.html": {
-"x": 1520,
-"y": 5200,
-"w": 1440,
-"h": 760,
-"title": "C12 · Nav with Compendium (superseded: Calm pass · K6)",
-"page": "cp",
-"expand": "fill"
-},
-"CompStates.dc.html": {
-"x": 3040,
-"y": 5200,
-"w": 1440,
-"h": 1460,
-"title": "C13 · Compendium states",
-"page": "cp",
-"expand": "fill"
-},
-"CompPhonesA.dc.html": {
-"x": 0,
-"y": 6880,
-"w": 1664,
-"h": 896,
-"title": "C14 · Phone 360 · home, overview, variants, appearances",
-"page": "cp"
-},
-"CompPhonesB.dc.html": {
-"x": 1744,
-"y": 6880,
-"w": 1256,
-"h": 896,
-"title": "C15 · Phone 360 · variant page, item, concept",
-"page": "cp"
-},
-"CompPhonesC.dc.html": {
-"x": 3080,
-"y": 6880,
-"w": 1256,
-"h": 896,
-"title": "C16 · Phone 360 · group, term sheet, bio not written",
-"page": "cp"
-},
-"CalmMain.dc.html": {
-"x": 0,
-"y": 0,
-"w": 1440,
-"h": 980,
-"title": "K1 · Calm default timeline · 1440",
-"page": "cl",
-"expand": "fill"
-},
-"Calm1920.dc.html": {
-"x": 1520,
-"y": 0,
-"w": 1920,
-"h": 1040,
-"title": "K2 · Busy year at 1920",
-"page": "cl",
-"expand": "fill"
-},
-"BeforeMain.dc.html": {
-"x": 3520,
-"y": 0,
-"w": 1440,
-"h": 1100,
-"title": "Before · Timeline (now the Everything view)",
-"page": "cl",
-"expand": "fill"
-},
-"CalmLanes.dc.html": {
-"x": 0,
-"y": 1220,
-"w": 1440,
-"h": 2700,
-"title": "K3 · 1, 3 and all lanes",
-"page": "cl",
-"expand": "fill"
-},
-"CalmFocus.dc.html": {
-"x": 1520,
-"y": 1220,
-"w": 1440,
-"h": 1440,
-"title": "K4 · Hover + keyboard focus dimming",
-"page": "cl",
-"expand": "fill"
-},
-"ViewOptions.dc.html": {
-"x": 3040,
-"y": 1220,
-"w": 1440,
-"h": 1300,
-"title": "K5 · View options closed / open",
-"page": "cl",
-"expand": "fill"
-},
-"Masthead.dc.html": {
-"x": 0,
-"y": 4040,
-"w": 2000,
-"h": 1500,
-"title": "K6 · Masthead at 1920 / 1440 / 1280 / 1024 / 834",
-"page": "cl",
-"expand": "fill"
-},
-"FirstVisit.dc.html": {
-"x": 2080,
-"y": 4040,
-"w": 1440,
-"h": 1160,
-"title": "K7 · First visit: where do you want to start?",
-"page": "cl",
-"expand": "fill"
-},
-"FirstSkipped.dc.html": {
-"x": 3600,
-"y": 4040,
-"w": 1440,
-"h": 960,
-"title": "K8 · First visit skipped",
-"page": "cl",
-"expand": "fill"
-},
-"BeforeBuilder.dc.html": {
-"x": 0,
-"y": 5660,
-"w": 1440,
-"h": 1290,
-"title": "Before · Builder",
-"page": "cl",
-"expand": "fill"
-},
-"CalmBuilder.dc.html": {
-"x": 1520,
-"y": 5660,
-"w": 1440,
-"h": 1000,
-"title": "K9 · After · Builder",
-"page": "cl",
-"expand": "fill"
-},
-"BeforeChecklist.dc.html": {
-"x": 3040,
-"y": 5660,
-"w": 1440,
-"h": 1140,
-"title": "Before · Checklist",
-"page": "cl",
-"expand": "fill"
-},
-"CalmChecklist.dc.html": {
-"x": 4560,
-"y": 5660,
-"w": 1440,
-"h": 1100,
-"title": "K10 · After · Checklist",
-"page": "cl",
-"expand": "fill"
-},
-"BeforeTitle.dc.html": {
-"x": 0,
-"y": 7070,
-"w": 1440,
-"h": 1680,
-"title": "Before · Title page",
-"page": "cl",
-"expand": "fill"
-},
-"CalmTitle.dc.html": {
-"x": 1520,
-"y": 7070,
-"w": 1440,
-"h": 1000,
-"title": "K11 · After · Title page",
-"page": "cl",
-"expand": "fill"
-},
-"BeforeCharacter.dc.html": {
-"x": 3040,
-"y": 7070,
-"w": 1440,
-"h": 1500,
-"title": "Before · Compendium character",
-"page": "cl",
-"expand": "fill"
-},
-"CalmCharacter.dc.html": {
-"x": 4560,
-"y": 7070,
-"w": 1440,
-"h": 1100,
-"title": "K12 · After · Compendium character",
-"page": "cl",
-"expand": "fill"
-}
-},
-"order": [
-"CalmMain.dc.html",
-"Calm1920.dc.html",
-"BeforeMain.dc.html",
-"CalmLanes.dc.html",
-"CalmFocus.dc.html",
-"ViewOptions.dc.html",
-"Masthead.dc.html",
-"FirstVisit.dc.html",
-"FirstSkipped.dc.html",
-"BeforeBuilder.dc.html",
-"CalmBuilder.dc.html",
-"BeforeChecklist.dc.html",
-"CalmChecklist.dc.html",
-"BeforeTitle.dc.html",
-"CalmTitle.dc.html",
-"BeforeCharacter.dc.html",
-"CalmCharacter.dc.html",
-"Main.dc.html",
-"Axis.dc.html",
-"YearPanel.dc.html",
-"Tablet.dc.html",
-"Phones.dc.html",
-"Builder.dc.html",
-"Checklist.dc.html",
-"Share.dc.html",
-"ChecklistPhones.dc.html",
-"Title.dc.html",
-"Place.dc.html",
-"Settings.dc.html",
-"Changelog.dc.html",
-"DetailPhones.dc.html",
-"Tokens.dc.html",
-"Themes.dc.html",
-"Lanes.dc.html",
-"Components.dc.html",
-"Nav.dc.html",
-"States.dc.html",
-"Emblems.dc.html",
-"Icons.dc.html",
-"ImageSlot.dc.html",
-"CompHome.dc.html",
-"Character.dc.html",
-"Variants.dc.html",
-"Appearances.dc.html",
-"Sylvie.dc.html",
-"Item.dc.html",
-"Concept.dc.html",
-"Linking.dc.html",
-"NavPlus.dc.html",
-"CompStates.dc.html",
-"CompPhonesA.dc.html",
-"CompPhonesB.dc.html",
-"CompPhonesC.dc.html"
-],
-"notes": {
-"tlTitle": {
-"x": 0,
-"y": -300,
-"text": "Timeline",
-"kind": "title1",
-"maxW": 2960,
-"page": "tl"
-},
-"ckTitle": {
-"x": 0,
-"y": -300,
-"text": "Checklist & share",
-"kind": "title1",
-"maxW": 2960,
-"page": "ck"
-},
-"dtTitle": {
-"x": 0,
-"y": -300,
-"text": "Details & settings",
-"kind": "title1",
-"maxW": 2960,
-"page": "dt"
-},
-"sysTitle": {
-"x": 0,
-"y": -300,
-"text": "System — tokens, themes, components, states",
-"kind": "title1",
-"maxW": 2960,
-"page": "sys"
-},
-"tlNote": {
-"x": 3040,
-"y": 0,
-"w": 420,
-"size": "m",
-"fill": "orange",
-"page": "tl",
-"text": "Every artboard has a Theme tweak (Tweaks button): switch it to see the screen in Newsprint, Midnight Ink, Golden Age, Silver Age or Neon Variant. All colours come from design/tokens/themes.css."
-},
-"sysNote": {
-"x": 3040,
-"y": 0,
-"w": 440,
-"size": "m",
-"fill": "orange",
-"page": "sys",
-"text": "Build order for Claude Code: 1) tokens + themes (themes.css) → 2) chrome: nav + footer + states → 3) timeline + year panel → 4) builder + checklist → 5) share → 6) title / place → 7) settings → 8) changelog. Specs live in design/README.md."
-},
-"cpTitle": {
-"x": 0,
-"y": -300,
-"text": "Compendium",
-"kind": "title1",
-"maxW": 4400,
-"page": "cp"
-},
-"cpNote": {
-"x": 4640,
-"y": 0,
-"w": 440,
-"size": "m",
-"fill": "orange",
-"page": "cp",
-"text": "Compendium build order: 1) emblem + icon components → 2) data model (entries, variants, bio chunks, appearances, links, image + credit) → 3) home + search → 4) entry frame with tabs → 5) variants + promoted pages → 6) linked terms + previews across the app → 7) states + phone layouts. Spec: design/README.md, Compendium section."
-},
-"clTitle": {
-"x": 0,
-"y": -300,
-"text": "Calm pass — one focus at a time",
-"kind": "title1",
-"maxW": 4900,
-"page": "cl"
-},
-"clNote": {
-"x": 5080,
-"y": 0,
-"w": 460,
-"size": "m",
-"fill": "orange",
-"page": "cl",
-"text": "Calm pass build order: 1) masthead (Watch list menu, utilities, container widths) → 2) calm timeline: one lane, era tabs, year stacks + one open year → 3) Show other universes picker → 4) focus dimming → 5) View options panel (moves axis, zoom, density, key, glossary) → 6) first-visit card → 7) builder, checklist, title, character layouts. Spec: design/README.md › Calm pass."
-}
-},
-"designSystems": []
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T19:20:00Z"
+ },
+ "title": "MCU Timeline \u2014 design system",
+ "launch": {
+  "view": "canvas",
+  "page": "cl"
+ },
+ "pages": [
+  {
+   "id": "cl",
+   "name": "Calm pass"
+  },
+  {
+   "id": "en",
+   "name": "Entity timelines"
+  },
+  {
+   "id": "tl",
+   "name": "Timeline"
+  },
+  {
+   "id": "ck",
+   "name": "Checklist & share"
+  },
+  {
+   "id": "dt",
+   "name": "Details & settings"
+  },
+  {
+   "id": "cp",
+   "name": "Compendium"
+  },
+  {
+   "id": "sys",
+   "name": "System"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "1 \u00b7 Timeline \u2014 Everything view (power option)",
+   "page": "tl",
+   "expand": "fill"
+  },
+  "Axis.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1320,
+   "title": "1b \u00b7 Axis compression options",
+   "page": "tl",
+   "expand": "fill"
+  },
+  "YearPanel.dc.html": {
+   "x": 0,
+   "y": 1440,
+   "w": 1440,
+   "h": 1340,
+   "title": "2 \u00b7 Year panel \u2014 1 item & 25 items",
+   "page": "tl",
+   "expand": "fill"
+  },
+  "Tablet.dc.html": {
+   "x": 1520,
+   "y": 1440,
+   "w": 834,
+   "h": 1240,
+   "title": "1c \u00b7 Timeline \u2014 tablet (834)",
+   "page": "tl",
+   "expand": "fill"
+  },
+  "Phones.dc.html": {
+   "x": 2434,
+   "y": 1440,
+   "w": 1346,
+   "h": 980,
+   "title": "1d \u00b7 Timeline + year sheet \u2014 phone (390)",
+   "page": "tl"
+  },
+  "Builder.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1290,
+   "title": "3 \u00b7 Checklist builder",
+   "page": "ck",
+   "expand": "fill"
+  },
+  "Checklist.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1140,
+   "title": "4 \u00b7 Checklist + spoiler shield",
+   "page": "ck",
+   "expand": "fill"
+  },
+  "Share.dc.html": {
+   "x": 0,
+   "y": 1410,
+   "w": 1440,
+   "h": 1090,
+   "title": "5 \u00b7 Share \u2014 copy link & friend view",
+   "page": "ck",
+   "expand": "fill"
+  },
+  "ChecklistPhones.dc.html": {
+   "x": 1520,
+   "y": 1410,
+   "w": 1346,
+   "h": 980,
+   "title": "3\u20135 \u00b7 Phone (390)",
+   "page": "ck"
+  },
+  "Title.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1680,
+   "title": "6 \u00b7 Title detail",
+   "page": "dt",
+   "expand": "fill"
+  },
+  "Place.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "7 \u00b7 Place detail",
+   "page": "dt",
+   "expand": "fill"
+  },
+  "Settings.dc.html": {
+   "x": 0,
+   "y": 1800,
+   "w": 1440,
+   "h": 1080,
+   "title": "8 \u00b7 Settings",
+   "page": "dt",
+   "expand": "fill"
+  },
+  "Changelog.dc.html": {
+   "x": 1520,
+   "y": 1800,
+   "w": 1440,
+   "h": 1000,
+   "title": "9 \u00b7 Changelog",
+   "page": "dt",
+   "expand": "fill"
+  },
+  "DetailPhones.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1346,
+   "h": 980,
+   "title": "6\u20138 \u00b7 Phone (390)",
+   "page": "dt"
+  },
+  "Tokens.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1720,
+   "title": "Tokens",
+   "page": "sys",
+   "expand": "fill"
+  },
+  "Themes.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1320,
+   "title": "Five themes + status colours",
+   "page": "sys",
+   "expand": "fill"
+  },
+  "Lanes.dc.html": {
+   "x": 0,
+   "y": 1840,
+   "w": 1440,
+   "h": 1100,
+   "title": "12 universe lanes \u00d7 5 themes",
+   "page": "sys",
+   "expand": "fill"
+  },
+  "Components.dc.html": {
+   "x": 1520,
+   "y": 1840,
+   "w": 1440,
+   "h": 1290,
+   "title": "Components, focus & motion",
+   "page": "sys",
+   "expand": "fill"
+  },
+  "Nav.dc.html": {
+   "x": 0,
+   "y": 3250,
+   "w": 1440,
+   "h": 1740,
+   "title": "Navigation options A / B / C",
+   "page": "sys",
+   "expand": "fill"
+  },
+  "States.dc.html": {
+   "x": 1520,
+   "y": 3250,
+   "w": 1440,
+   "h": 1180,
+   "title": "States (every screen)",
+   "page": "sys",
+   "expand": "fill"
+  },
+  "Emblems.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1920,
+   "title": "C1 \u00b7 Emblem system",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "Icons.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 860,
+   "title": "C2 \u00b7 Type icons",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "ImageSlot.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1200,
+   "title": "C3 \u00b7 Optional image slot",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "CompHome.dc.html": {
+   "x": 0,
+   "y": 2040,
+   "w": 1440,
+   "h": 1500,
+   "title": "C4 \u00b7 Compendium home",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "Character.dc.html": {
+   "x": 1520,
+   "y": 2040,
+   "w": 1440,
+   "h": 1500,
+   "title": "C5 \u00b7 Character \u00b7 Overview (partly unlocked)",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "Variants.dc.html": {
+   "x": 3040,
+   "y": 2040,
+   "w": 1440,
+   "h": 1420,
+   "title": "C6 \u00b7 Character \u00b7 Variants",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "Appearances.dc.html": {
+   "x": 0,
+   "y": 3660,
+   "w": 1440,
+   "h": 1340,
+   "title": "C7 \u00b7 Character \u00b7 Appearances",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "Sylvie.dc.html": {
+   "x": 1520,
+   "y": 3660,
+   "w": 1440,
+   "h": 1200,
+   "title": "C8 \u00b7 Promoted variant page",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "Item.dc.html": {
+   "x": 3040,
+   "y": 3660,
+   "w": 1440,
+   "h": 1420,
+   "title": "C9 \u00b7 Item page (with variants)",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "Concept.dc.html": {
+   "x": 4560,
+   "y": 3660,
+   "w": 1440,
+   "h": 1400,
+   "title": "C10 \u00b7 Concept page = glossary",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "Linking.dc.html": {
+   "x": 0,
+   "y": 5200,
+   "w": 1440,
+   "h": 1560,
+   "title": "C11 \u00b7 Linked terms + previews",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "NavPlus.dc.html": {
+   "x": 1520,
+   "y": 5200,
+   "w": 1440,
+   "h": 760,
+   "title": "C12 \u00b7 Nav with Compendium (superseded: Calm pass \u00b7 K6)",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "CompStates.dc.html": {
+   "x": 3040,
+   "y": 5200,
+   "w": 1440,
+   "h": 1460,
+   "title": "C13 \u00b7 Compendium states",
+   "page": "cp",
+   "expand": "fill"
+  },
+  "CompPhonesA.dc.html": {
+   "x": 0,
+   "y": 6880,
+   "w": 1664,
+   "h": 896,
+   "title": "C14 \u00b7 Phone 360 \u00b7 home, overview, variants, appearances",
+   "page": "cp"
+  },
+  "CompPhonesB.dc.html": {
+   "x": 1744,
+   "y": 6880,
+   "w": 1256,
+   "h": 896,
+   "title": "C15 \u00b7 Phone 360 \u00b7 variant page, item, concept",
+   "page": "cp"
+  },
+  "CompPhonesC.dc.html": {
+   "x": 3080,
+   "y": 6880,
+   "w": 1256,
+   "h": 896,
+   "title": "C16 \u00b7 Phone 360 \u00b7 group, term sheet, bio not written",
+   "page": "cp"
+  },
+  "CalmMain.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 980,
+   "title": "K1 \u00b7 Calm default timeline \u00b7 1440",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "Calm1920.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1920,
+   "h": 1040,
+   "title": "K2 \u00b7 Busy year at 1920",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "BeforeMain.dc.html": {
+   "x": 3520,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "Before \u00b7 Timeline (now the Everything view)",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "CalmLanes.dc.html": {
+   "x": 0,
+   "y": 1220,
+   "w": 1440,
+   "h": 2700,
+   "title": "K3 \u00b7 1, 3 and all lanes",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "CalmFocus.dc.html": {
+   "x": 1520,
+   "y": 1220,
+   "w": 1440,
+   "h": 1440,
+   "title": "K4 \u00b7 Hover + keyboard focus dimming",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "ViewOptions.dc.html": {
+   "x": 3040,
+   "y": 1220,
+   "w": 1440,
+   "h": 1300,
+   "title": "K5 \u00b7 View options closed / open",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "Masthead.dc.html": {
+   "x": 0,
+   "y": 4040,
+   "w": 2000,
+   "h": 1500,
+   "title": "K6 \u00b7 Masthead at 1920 / 1440 / 1280 / 1024 / 834",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "FirstVisit.dc.html": {
+   "x": 2080,
+   "y": 4040,
+   "w": 1440,
+   "h": 1160,
+   "title": "K7 \u00b7 First visit: where do you want to start?",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "FirstSkipped.dc.html": {
+   "x": 3600,
+   "y": 4040,
+   "w": 1440,
+   "h": 960,
+   "title": "K8 \u00b7 First visit skipped",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "BeforeBuilder.dc.html": {
+   "x": 0,
+   "y": 5660,
+   "w": 1440,
+   "h": 1290,
+   "title": "Before \u00b7 Builder",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "CalmBuilder.dc.html": {
+   "x": 1520,
+   "y": 5660,
+   "w": 1440,
+   "h": 1000,
+   "title": "K9 \u00b7 After \u00b7 Builder",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "BeforeChecklist.dc.html": {
+   "x": 3040,
+   "y": 5660,
+   "w": 1440,
+   "h": 1140,
+   "title": "Before \u00b7 Checklist",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "CalmChecklist.dc.html": {
+   "x": 4560,
+   "y": 5660,
+   "w": 1440,
+   "h": 1100,
+   "title": "K10 \u00b7 After \u00b7 Checklist",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "BeforeTitle.dc.html": {
+   "x": 0,
+   "y": 7070,
+   "w": 1440,
+   "h": 1680,
+   "title": "Before \u00b7 Title page",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "CalmTitle.dc.html": {
+   "x": 1520,
+   "y": 7070,
+   "w": 1440,
+   "h": 1000,
+   "title": "K11 \u00b7 After \u00b7 Title page",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "BeforeCharacter.dc.html": {
+   "x": 3040,
+   "y": 7070,
+   "w": 1440,
+   "h": 1500,
+   "title": "Before \u00b7 Compendium character",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "CalmCharacter.dc.html": {
+   "x": 4560,
+   "y": 7070,
+   "w": 1440,
+   "h": 1100,
+   "title": "K12 \u00b7 After \u00b7 Compendium character",
+   "page": "cl",
+   "expand": "fill"
+  },
+  "EntChar.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1210,
+   "title": "T1 \u00b7 Character timeline \u00b7 calm default (main variant)",
+   "page": "en",
+   "expand": "fill"
+  },
+  "EntCharAll.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1920,
+   "h": 1160,
+   "title": "T2 \u00b7 Character timeline \u00b7 all variants \u00b7 1920",
+   "page": "en",
+   "expand": "fill"
+  },
+  "EntItem.dc.html": {
+   "x": 0,
+   "y": 1300,
+   "w": 1440,
+   "h": 1200,
+   "title": "T3 \u00b7 Item timeline \u00b7 calm default (custody only)",
+   "page": "en",
+   "expand": "fill"
+  },
+  "EntItemAll.dc.html": {
+   "x": 1520,
+   "y": 1300,
+   "w": 1920,
+   "h": 1000,
+   "title": "T4 \u00b7 Item timeline \u00b7 custody + where + other versions \u00b7 1920",
+   "page": "en",
+   "expand": "fill"
+  },
+  "EntKey.dc.html": {
+   "x": 5040,
+   "y": 0,
+   "w": 1440,
+   "h": 1800,
+   "title": "T0 \u00b7 Timeline key \u00b7 shapes, tags, keyboard",
+   "page": "en",
+   "expand": "fill"
+  },
+  "EntGroup.dc.html": {
+   "x": 0,
+   "y": 2640,
+   "w": 1440,
+   "h": 1460,
+   "title": "T5 \u00b7 Group timeline \u00b7 Avengers",
+   "page": "en",
+   "expand": "fill"
+  },
+  "EntPlace.dc.html": {
+   "x": 1520,
+   "y": 2640,
+   "w": 1440,
+   "h": 1200,
+   "title": "T6 \u00b7 Story place timeline \u00b7 Asgard",
+   "page": "en",
+   "expand": "fill"
+  },
+  "EntStates.dc.html": {
+   "x": 3040,
+   "y": 2640,
+   "w": 1440,
+   "h": 1480,
+   "title": "T7 \u00b7 States \u00b7 busy, sparse, shield, empty",
+   "page": "en",
+   "expand": "fill"
+  },
+  "EntTablet.dc.html": {
+   "x": 4560,
+   "y": 2640,
+   "w": 834,
+   "h": 1240,
+   "title": "T8 \u00b7 Tablet 834 \u00b7 bottom sheet",
+   "page": "en",
+   "expand": "fill"
+  },
+  "EntPhones.dc.html": {
+   "x": 3520,
+   "y": 0,
+   "w": 1346,
+   "h": 980,
+   "title": "T9 \u00b7 Phone 390 \u00b7 vertical spine + custody",
+   "page": "en",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "EntPhones.dc.html",
+  "EntTablet.dc.html",
+  "EntStates.dc.html",
+  "EntPlace.dc.html",
+  "EntGroup.dc.html",
+  "EntKey.dc.html",
+  "EntItemAll.dc.html",
+  "EntItem.dc.html",
+  "EntCharAll.dc.html",
+  "EntChar.dc.html",
+  "CalmMain.dc.html",
+  "Calm1920.dc.html",
+  "BeforeMain.dc.html",
+  "CalmLanes.dc.html",
+  "CalmFocus.dc.html",
+  "ViewOptions.dc.html",
+  "Masthead.dc.html",
+  "FirstVisit.dc.html",
+  "FirstSkipped.dc.html",
+  "BeforeBuilder.dc.html",
+  "CalmBuilder.dc.html",
+  "BeforeChecklist.dc.html",
+  "CalmChecklist.dc.html",
+  "BeforeTitle.dc.html",
+  "CalmTitle.dc.html",
+  "BeforeCharacter.dc.html",
+  "CalmCharacter.dc.html",
+  "Main.dc.html",
+  "Axis.dc.html",
+  "YearPanel.dc.html",
+  "Tablet.dc.html",
+  "Phones.dc.html",
+  "Builder.dc.html",
+  "Checklist.dc.html",
+  "Share.dc.html",
+  "ChecklistPhones.dc.html",
+  "Title.dc.html",
+  "Place.dc.html",
+  "Settings.dc.html",
+  "Changelog.dc.html",
+  "DetailPhones.dc.html",
+  "Tokens.dc.html",
+  "Themes.dc.html",
+  "Lanes.dc.html",
+  "Components.dc.html",
+  "Nav.dc.html",
+  "States.dc.html",
+  "Emblems.dc.html",
+  "Icons.dc.html",
+  "ImageSlot.dc.html",
+  "CompHome.dc.html",
+  "Character.dc.html",
+  "Variants.dc.html",
+  "Appearances.dc.html",
+  "Sylvie.dc.html",
+  "Item.dc.html",
+  "Concept.dc.html",
+  "Linking.dc.html",
+  "NavPlus.dc.html",
+  "CompStates.dc.html",
+  "CompPhonesA.dc.html",
+  "CompPhonesB.dc.html",
+  "CompPhonesC.dc.html"
+ ],
+ "notes": {
+  "tlTitle": {
+   "x": 0,
+   "y": -300,
+   "text": "Timeline",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "tl"
+  },
+  "ckTitle": {
+   "x": 0,
+   "y": -300,
+   "text": "Checklist & share",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "ck"
+  },
+  "dtTitle": {
+   "x": 0,
+   "y": -300,
+   "text": "Details & settings",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "dt"
+  },
+  "sysTitle": {
+   "x": 0,
+   "y": -300,
+   "text": "System \u2014 tokens, themes, components, states",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "sys"
+  },
+  "tlNote": {
+   "x": 3040,
+   "y": 0,
+   "w": 420,
+   "size": "m",
+   "fill": "orange",
+   "page": "tl",
+   "text": "Every artboard has a Theme tweak (Tweaks button): switch it to see the screen in Newsprint, Midnight Ink, Golden Age, Silver Age or Neon Variant. All colours come from design/tokens/themes.css."
+  },
+  "sysNote": {
+   "x": 3040,
+   "y": 0,
+   "w": 440,
+   "size": "m",
+   "fill": "orange",
+   "page": "sys",
+   "text": "Build order for Claude Code: 1) tokens + themes (themes.css) \u2192 2) chrome: nav + footer + states \u2192 3) timeline + year panel \u2192 4) builder + checklist \u2192 5) share \u2192 6) title / place \u2192 7) settings \u2192 8) changelog. Specs live in design/README.md."
+  },
+  "cpTitle": {
+   "x": 0,
+   "y": -300,
+   "text": "Compendium",
+   "kind": "title1",
+   "maxW": 4400,
+   "page": "cp"
+  },
+  "cpNote": {
+   "x": 4640,
+   "y": 0,
+   "w": 440,
+   "size": "m",
+   "fill": "orange",
+   "page": "cp",
+   "text": "Compendium build order: 1) emblem + icon components \u2192 2) data model (entries, variants, bio chunks, appearances, links, image + credit) \u2192 3) home + search \u2192 4) entry frame with tabs \u2192 5) variants + promoted pages \u2192 6) linked terms + previews across the app \u2192 7) states + phone layouts. Spec: design/README.md, Compendium section."
+  },
+  "clTitle": {
+   "x": 0,
+   "y": -300,
+   "text": "Calm pass \u2014 one focus at a time",
+   "kind": "title1",
+   "maxW": 4900,
+   "page": "cl"
+  },
+  "clNote": {
+   "x": 5080,
+   "y": 0,
+   "w": 460,
+   "size": "m",
+   "fill": "orange",
+   "page": "cl",
+   "text": "Calm pass build order: 1) masthead (Watch list menu, utilities, container widths) \u2192 2) calm timeline: one lane, era tabs, year stacks + one open year \u2192 3) Show other universes picker \u2192 4) focus dimming \u2192 5) View options panel (moves axis, zoom, density, key, glossary) \u2192 6) first-visit card \u2192 7) builder, checklist, title, character layouts. Spec: design/README.md \u203a Calm pass."
+  },
+  "enTitle": {
+   "x": 0,
+   "y": -300,
+   "text": "Entity timelines \u2014 character, item, group, place",
+   "kind": "title1",
+   "maxW": 3440,
+   "page": "en"
+  },
+  "enNote": {
+   "x": 6560,
+   "y": 0,
+   "w": 440,
+   "size": "m",
+   "fill": "orange",
+   "page": "en",
+   "text": "Build order for Claude Code: 1 key components (shapes, event tags, handover tags, spans) \u2192 2 character timeline calm (T1) \u2192 3 variant rows + crossover + type filter (T2) \u2192 4 custody timeline (T3/T4) \u2192 5 group + place reuse custody (T5/T6) \u2192 6 states (T7) \u2192 7 tablet sheet + phone spine (T8/T9). Item sample uses the Tesseract."
+  }
+ },
+ "designSystems": []
 }
