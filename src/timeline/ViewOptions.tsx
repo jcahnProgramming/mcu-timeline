@@ -1,4 +1,5 @@
 // Everything there is to set about the timeline, behind one button: universes, density, axis, zoom, the key and the words.
+import { square } from '../size.ts'
 import { useEffect, useEffectEvent, useState } from 'react'
 import { savedTimeline } from '../checklist/store.ts'
 import { Meanings } from '../components/Meanings.tsx'
@@ -55,7 +56,7 @@ export function ViewOptions({ mode, view, lanes, shown, universes, present, axis
       onOpen={setOpen}
       button={
         <>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+          <svg width="18" height="18" style={square(18)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
             <path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.6" /><circle cx="8" cy="17" r="2.6" />
           </svg>
           View options {changed > 0 && <span className="tool-badge mono">{changed} changed</span>}

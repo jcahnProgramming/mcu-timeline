@@ -2,10 +2,10 @@
 .popover {
   position: absolute;
   z-index: 2;
-  width: min(480px, 100%);
+  width: min(30rem, 100%);
 }
 .popover .year-panel {
-  max-height: min(640px, var(--room, 640px));
+  max-height: min(40rem, var(--room, 40rem));
   box-shadow: var(--sh-reg);
 }
 .sheet {
@@ -16,7 +16,7 @@
 }
 .sheet-docked {
   position: sticky;
-  bottom: 16px;
+  bottom: 1rem;
 }
 .sheet-docked .year-panel {
   box-shadow: var(--sh-reg);

@@ -1,6 +1,6 @@
 .modal {
-  width: min(560px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
+  width: min(35rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
   padding: 0;
   overflow: auto;
   color: var(--ink);
@@ -12,18 +12,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
   border-bottom: var(--ink-panel) solid var(--rule);
 }
 .modal-head h2 {
-  font-size: 28px;
+  font-size: 1.75rem;
 }
 .modal-close {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border: 2px solid var(--rule);
+  width: max(44px, 2.75rem);
+  height: max(44px, 2.75rem);
+  border: 0.125rem solid var(--rule);
   background: var(--panel);
   color: var(--ink);
   font-weight: 700;
@@ -32,6 +32,6 @@
 .modal-body {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px;
+  gap: 1rem;
+  padding: 1rem;
 }

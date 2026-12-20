@@ -1,6 +1,6 @@
 // Measures a built site in a real browser: bytes, time to first draw and memory, on a fast line and on slow 4G with a
 // 4× slower CPU. Each view gets a fresh profile, so nothing is cached. Never shipped.
-// node tests/fixtures/measure.ts <dist> <label> <busy entry id> <title id> [--runs 3] [--browser <path>]
+// node tests/fixtures/measure.ts <dist> <label> <busy entry id> <title id> [--runs 3] [--size 150] [--browser <path>]
 //
 // Uses Edge or Chrome over the DevTools protocol, with nothing to install. The numbers are medians of --runs runs.
 import { spawn, type ChildProcess } from 'node:child_process'
@@ -93,7 +93,7 @@ const WATCH = (selector: string) => `
     new MutationObserver(look).observe(document, { subtree: true, childList: true })
   })()`
 
-export async function measure(browser: string, origin: string, view: View, profile: ProfileName): Promise<Result> {
+export async function measure(browser: string, origin: string, view: View, profile: ProfileName, size = 100): Promise<Result> {
   const { page, stop } = await launch(browser)
   try {
     const sizes = new Map<string, number>()
@@ -136,6 +136,10 @@ export async function measure(browser: string, origin: string, view: View, profi
       while (inFlight > 0 || Date.now() - lastActivity < 2000) await sleep(100)
     }
 
+    // The interface size, as Settings saves it. Set before the page's own scripts run, as a returning visitor's would be.
+    if (size !== 100) {
+      await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('mcu-timeline:size', '{"version":1,"percent":${size}}')` })
+    }
     const { identifier } = await page.send<{ identifier: string }>('Page.addScriptToEvaluateOnNewDocument', { source: WATCH(view.drawn) })
     await page.send('Page.navigate', { url: origin + view.path })
     let drawMs = await waitFor(view.drawn)
@@ -179,6 +183,7 @@ if (process.argv[1] && import.meta.filename === resolve(process.argv[1])) {
   const args = process.argv.slice(2)
   const flag = (name: string) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1]! : null)
   const runs = Number(flag('runs') ?? 3)
+  const size = Number(flag('size') ?? 100)
   const browser = flag('browser') ?? BROWSERS.find((one) => existsSync(one))
   if (!browser) throw new Error('No Chrome or Edge found. Pass --browser <path>.')
   const port = 4300 + Math.floor(Math.random() * 500)
@@ -194,7 +199,7 @@ if (process.argv[1] && import.meta.filename === resolve(process.argv[1])) {
   for (const profile of Object.keys(PROFILES) as ProfileName[]) {
     for (const view of views) {
       const results: Result[] = []
-      for (let i = 0; i < runs; i++) results.push(await measure(browser, server.url, view, profile))
+      for (let i = 0; i < runs; i++) results.push(await measure(browser, server.url, view, profile, size))
       const row = {
         label, view: view.name, profile,
         bytesAtDraw: median(results.map((one) => one.bytesAtDraw)), bytes: median(results.map((one) => one.bytes)),

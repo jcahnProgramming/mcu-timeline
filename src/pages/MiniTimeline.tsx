@@ -1,3 +1,4 @@
+import { rem } from '../size.ts'
 import { formatSegmentDate, formatYear } from '../data/formatDate.ts'
 import type { Segment } from '../data/queries.ts'
 import { laneColour } from '../timeline/LaneCode.tsx'
@@ -29,7 +30,7 @@ export function MiniTimeline({ segments }: { segments: Segment[] }) {
                   className={`mark mark-${single ? 'single' : approximate ? 'approximate' : 'range'} mark-${segment.placement}`}
                   style={
                     single
-                      ? { left: `calc(${(at(span.start.year) + 0.5) * share}% - 10px)` }
+                      ? { left: `calc(${(at(span.start.year) + 0.5) * share}% - ${rem(10)})` }
                       : { left: `${at(span.start.year) * share}%`, width: `${(at(span.end.year) - at(span.start.year) + 1) * share}%` }
                   }
                 >

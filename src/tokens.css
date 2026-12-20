@@ -23,4 +23,9 @@
 @media (prefers-reduced-motion:reduce){.mt *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Everything above is design/tokens/themes.css, unchanged; a test compares them. App additions go below. */
-:root,.mt{--on-reg:#151412}
+/* The interface size. Every length above in px is given again in rem, so that it follows the size chosen in Settings, which
+   sets the root font size (index.html, before the first paint). 1rem is 16px at 100%. Halftone dots, hatching and focus
+   outlines stay in px: they are texture and focus rings, not layout. */
+:root,.mt{--fs-d1:4rem;--fs-d2:2.75rem;--fs-d3:2rem;--fs-h:1.375rem;--fs-lg:1.125rem;--fs-md:1rem;--fs-sm:.875rem;--fs-xs:.8125rem;--fs-mono:.8125rem;--sp-1:.25rem;--sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.5rem;--sp-6:2rem;--sp-7:3rem;--sp-8:4rem;--r-1:.1875rem;--r-2:.5rem;--ink-hair:.0625rem;--ink-line:.125rem;--ink-panel:.1875rem;--ink-heavy:.25rem;--sh-panel:.25rem .25rem 0 var(--rule);--sh-pop:.375rem .375rem 0 var(--rule);--sh-reg:.25rem .25rem 0 var(--rule),.4375rem .5rem 0 var(--reg)}
+.caption{padding:.25rem .625rem}
+:root,.mt{--on-reg: #151412}

@@ -1,5 +1,6 @@
 // The shared pieces of every Compendium timeline: a shape for each part played, and a tag for each thing that happens.
 // None of them is told apart by colour alone.
+import { square } from '../size.ts'
 import type { ReactNode } from 'react'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
 import type { AppearanceType } from '../data/queries.ts'
@@ -22,7 +23,7 @@ const SHAPES: Record<AppearanceType | 'hidden', ReactNode> = {
 
 /** `--lane` is the universe's colour, from whatever it is in. Always next to its words, or inside something with a label. */
 export const Shape = ({ type, size = 24 }: { type: AppearanceType | null; size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" className="shape-mark" aria-hidden="true">{SHAPES[type ?? 'hidden']}</svg>
+  <svg width={size} height={size} style={square(size)} viewBox="0 0 24 24" className="shape-mark" aria-hidden="true">{SHAPES[type ?? 'hidden']}</svg>
 )
 
 const ICONS: Record<TagKind, ReactNode> = {
@@ -58,7 +59,7 @@ export const TagMark = ({ kind }: { kind: TagKind }) => (
   <span className={`ent-tag${DARK.includes(kind) ? ' ent-tag-dark' : ''}${kind === 'unknown' || kind === 'hidden' ? ' ent-tag-dashed' : ''}`}>
     {ICONS[kind] && (
       <svg
-        width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
+        width="12" height="12" style={square(12)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
         aria-hidden="true"
       >
         {ICONS[kind]}

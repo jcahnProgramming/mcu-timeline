@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { test } from 'node:test'
-import { checkChangelog } from '../scripts/check-changelog.js'
+import { checkChangelog, checkSpoilers, hiddenNames, readCompendium } from '../scripts/check-changelog.js'
 
 const release = (extra: object = {}) => ({
   version: '0.1.0', date: '2026-12-19', title: 'T', sections: { New: ['x'] }, ...extra,
@@ -32,3 +34,38 @@ for (const [name, message, expected] of breakages) {
     assert.match(message, expected)
   })
 }
+
+// The changelog is read by everyone, with nothing ticked: it may name nothing the spoiler shield hides.
+const OLD_0_6_0 =
+  'Characters and items that exist in more than one universe show their variants side by side: the Loki most films follow and the one who got away in 2012, or the Tesseract in both timelines. Dogpool has a page of its own.'
+const entries = [
+  {
+    id: 'character-deadpool', name: 'Deadpool', aliases: ['Wade Wilson'],
+    variants: [
+      { id: 'character-deadpool/10005', name: 'Deadpool of the Fox X-Men universe', introduced_by: 'none' },
+      { id: 'character-deadpool/dogpool', name: 'Dogpool', aliases: ['Mary Puppins'], introduced_by: 'film-deadpool-and-wolverine-2024' },
+      { id: 'character-deadpool/plain', name: 'Deadpool', introduced_by: 'film-deadpool-and-wolverine-2024' },
+    ],
+  },
+  { id: 'character-johann-schmidt', name: 'Johann Schmidt', aliases: [{ name: 'Red Skull', revealed_by: 'film-captain-america-the-first-avenger-2011' }] },
+]
+const log = (...lines: string[]) => JSON.stringify({ releases: [release({ sections: { New: lines } })] })
+
+test('hidden names are hidden variants’ names and aliases, and spoiler aliases, unless shown elsewhere', () => {
+  const hidden = hiddenNames(entries)
+  assert.deepEqual([...hidden.keys()].sort(), ['dogpool', 'mary puppins', 'red skull'])
+})
+
+test('the changelog check fails on a hidden name, whatever its case or quotes, and only on whole words', () => {
+  const hidden = hiddenNames(entries)
+  assert.match(checkSpoilers(log(OLD_0_6_0), hidden).join(), /names “Dogpool”/)
+  assert.match(checkSpoilers(log('Meet “MARY PUPPINS”.'), hidden).join(), /Mary Puppins/)
+  assert.match(checkSpoilers(log('The Red Skull’s page.'), hidden).join(), /Red Skull/)
+  assert.equal(checkSpoilers(log('Deadpool and Wade Wilson. Dogpoolish is not a name.'), hidden).length, 0)
+})
+
+test('the real changelog names nothing the shield hides, and its old 0.6.0 wording did', () => {
+  const hidden = hiddenNames(readCompendium(join(import.meta.dirname, '..', 'data', 'compendium')))
+  assert.deepEqual(checkSpoilers(readFileSync(join(import.meta.dirname, '..', 'CHANGELOG.json'), 'utf8'), hidden), [])
+  assert.match(checkSpoilers(log(OLD_0_6_0), hidden).join(), /Dogpool/)
+})

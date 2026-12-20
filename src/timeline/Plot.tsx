@@ -5,11 +5,12 @@ import {
   type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type Ref,
 } from 'react'
 import { formatYear } from '../data/formatDate.ts'
-import type { Screen } from '../useScreen.ts'
+import { rem, scale } from '../size.ts'
+import { useScale, type Screen } from '../useScreen.ts'
 import { erasOf, nextYear, ticksFor, yearAt, yearWidth, type Axis } from './axis.ts'
 import { LaneCode, laneColour } from './LaneCode.tsx'
 import { shortName, type Lane } from './lanes.ts'
-import { labelLimits, layOut, rowTop, type LaneLayout, type Mark, type TimelineLayout } from './layout.ts'
+import { labelLimits, layOut, rowTop, scaleLayout, type LaneLayout, type Mark, type TimelineLayout } from './layout.ts'
 import { measureLabel, useFontsReady } from './measureLabel.ts'
 import { pointOf, type Point } from './yearPanelState.tsx'
 import { countLabel, nearestYear, type Selection, type YearContents } from './years.ts'
@@ -81,16 +82,16 @@ function MarkShape({ mark, top }: { mark: Mark; top: number }) {
   const { segment, shape, label, text } = mark
   const style: CSSProperties =
     shape === 'single'
-      ? { top, left: `clamp(0px, calc(${percent(mark.left)} - 10px), calc(100% - 20px))` }
+      ? { top, left: `clamp(0px, calc(${percent(mark.left)} - ${rem(10)}), calc(100% - ${rem(20)}))` }
       : shape === 'short-range'
         // To scale and centred on its real middle, down to the width where its two ends would meet.
-        ? { top, left: `calc(${percent((mark.left + mark.right) / 2)} - max(5px, ${percent(mark.right - mark.left)}) / 2)`, width: `max(5px, ${percent(mark.right - mark.left)})` }
-        : { top, left: `min(${percent(mark.left)}, calc(100% - 22px))`, width: `max(22px, ${percent(mark.right - mark.left)})` }
+        ? { top, left: `calc(${percent((mark.left + mark.right) / 2)} - max(${rem(5)}, ${percent(mark.right - mark.left)}) / 2)`, width: `max(${rem(5)}, ${percent(mark.right - mark.left)})` }
+        : { top, left: `min(${percent(mark.left)}, calc(100% - ${rem(22)}))`, width: `max(${rem(22)}, ${percent(mark.right - mark.left)})` }
   return (
     <div className={`mark mark-${shape} mark-${segment.placement}`} data-from={mark.from} data-to={mark.to} style={style}>
       <span className="shape">{label === 'inside' ? text : shape === 'approximate' && '≈'}</span>
       {(label === 'left' || label === 'right') && (
-        <span className={`mark-label mark-label-${label}`} style={{ maxWidth: mark.labelWidth + 6 }}>{text}</span>
+        <span className={`mark-label mark-label-${label}`} style={{ maxWidth: `calc(${mark.labelWidth}px + ${rem(6)})` }}>{text}</span>
       )}
     </div>
   )
@@ -104,7 +105,7 @@ const Lanes = memo(function Lanes({ layout, width, from, to }: {
   to: number
 }) {
   const inView = (left: number, right: number, beside = 0) => {
-    const slack = (beside + 40) / width
+    const slack = (beside + 40 * scale()) / width
     return right + slack >= from && left - slack <= to
   }
   return (
@@ -121,7 +122,7 @@ const Lanes = memo(function Lanes({ layout, width, from, to }: {
       {layout.lanes.map((lane) => (
         <div key={lane.lane.id} className="lane" style={{ ...laneColour(lane.lane.token), top: lane.top, height: lane.height }}>
           {lane.marks.filter((mark) => inView(mark.left, mark.right, mark.labelWidth)).map((mark) => (
-            <MarkShape key={mark.segment.id} mark={mark} top={rowTop(lane, mark.row)} />
+            <MarkShape key={mark.segment.id} mark={mark} top={rowTop(lane, mark.row, scale())} />
           ))}
           {lane.more.filter(({ x }) => inView(x, x)).map(({ from, to, count, x }) => (
             <span
@@ -129,7 +130,7 @@ const Lanes = memo(function Lanes({ layout, width, from, to }: {
               className="more mono"
               data-from={from}
               data-to={to}
-              style={{ left: percent(x), top: rowTop(lane, lane.rows - 1) }}
+              style={{ left: percent(x), top: rowTop(lane, lane.rows - 1, scale()) }}
             >
               +{count}
             </span>
@@ -149,8 +150,8 @@ function YearMarker({ year, axis, label, onOpen }: {
 }) {
   const left = axis.at(year)
   const right = year >= axis.end ? null : axis.at(nextYear(year))
-  const column = right === null ? { left: '100%', width: MARGIN } : { left: percent(left), width: percent(right - left) }
-  const middle = right === null ? `calc(100% + ${MARGIN / 2}px)` : percent((left + right) / 2)
+  const column = right === null ? { left: '100%', width: rem(MARGIN) } : { left: percent(left), width: percent(right - left) }
+  const middle = right === null ? `calc(100% + ${rem(MARGIN / 2)})` : percent((left + right) / 2)
   return (
     <>
       <div className={onOpen ? 'year-tint' : 'year-tint year-tint-other'} style={column} aria-hidden="true" />
@@ -220,8 +221,11 @@ export function Plot({
   const grid = useRef<HTMLDivElement>(null)
   const plot = useRef<HTMLDivElement>(null)
   const slider = useRef<HTMLDivElement>(null)
-  const { label: labelWidth, lane: laneHeight } = SIZES[mode]
-  const sticky = mode === 'desktop' ? NO_YEAR : 0
+  // The sizes above are px of the design. Measured widths, scrolling and the pointer are px on screen, which is s times as many.
+  const s = useScale()
+  const { label: designLabel, lane: laneHeight } = SIZES[mode]
+  const labelWidth = designLabel * s
+  const sticky = mode === 'desktop' ? NO_YEAR * s : 0
 
   const [viewport, setViewport] = useState(0)
   /** Null until someone zooms, so the starting size can follow the window's. */
@@ -231,21 +235,23 @@ export function Plot({
   const fontsReady = useFontsReady()
 
   const margin = lanes.some((lane) => lane.segments.some(({ date }) => date.kind === 'dated' && date.start.year >= axis.end))
-    ? MARGIN
+    ? MARGIN * s
     : 0
-  const visible = Math.max(160, viewport - labelWidth - sticky)
+  const visible = Math.max(160 * s, viewport - labelWidth - sticky)
   const base = visible - (mode === 'desktop' ? margin : 0)
-  const startingZoom = mode === 'desktop' ? 1 : Math.max(1, TOUCH_YEAR / (yearWidth(axis, 2008) * base))
+  const startingZoom = mode === 'desktop' ? 1 : Math.max(1, (TOUCH_YEAR * s) / (yearWidth(axis, 2008) * base))
   const zoom = chosenZoom ?? startingZoom
   const width = Math.round(base * zoom)
+  /** The plot's width in px of the design, which the layout and the ticks work in. */
+  const designWidth = width / s
 
-  const limits = useMemo(() => labelLimits(width, mode === 'desktop'), [width, mode])
+  const limits = useMemo(() => labelLimits(designWidth, mode === 'desktop'), [designWidth, mode])
   const layout = useMemo(
-    () => layOut(lanes, axis, width, laneHeight, measureLabel, limits),
+    () => scaleLayout(layOut(lanes, axis, designWidth, laneHeight, measureLabel, limits), s),
     // fontsReady is here because measureLabel answers differently once the font arrives.
-    [lanes, axis, width, laneHeight, limits, fontsReady],
+    [lanes, axis, designWidth, laneHeight, limits, fontsReady, s],
   )
-  const ticks = useMemo(() => ticksFor(axis, width), [axis, width])
+  const ticks = useMemo(() => ticksFor(axis, designWidth), [axis, designWidth])
 
   useLayoutEffect(() => {
     const element = scroller.current!
@@ -299,7 +305,7 @@ export function Plot({
     const before = shown.current
     if (before === null) {
       // First sight on a small screen: 2008 at the left edge.
-      anchor.current = mode === 'desktop' ? { fraction: 0, offset: 0 } : { fraction: axis.at(2008), offset: ERA_INDENT }
+      anchor.current = mode === 'desktop' ? { fraction: 0, offset: 0 } : { fraction: axis.at(2008), offset: ERA_INDENT * s }
       applyWidth(width)
       return
     }
@@ -366,7 +372,7 @@ export function Plot({
   useImperativeHandle(ref, () => ({
     focusYear: () => slider.current!.focus({ preventScroll: true }),
     scrollTo: (fraction) => scrollTo(fraction * shown.current!, false),
-    scrollToYear: (year) => scrollTo(axis.at(year) * shown.current! - ERA_INDENT, true),
+    scrollToYear: (year) => scrollTo(axis.at(year) * shown.current! - ERA_INDENT * s, true),
     scrollToNoYear: () => scrollTo(scroller.current!.scrollWidth, true),
     zoom: zoomBy,
     fit: () => zoomTo(startingZoom, 0, true),
@@ -379,10 +385,11 @@ export function Plot({
     shownCursor.current = cursor
     const box = scroller.current!
     const left = axis.at(cursor) * shown.current
-    const right = cursor >= axis.end ? shown.current + MARGIN : axis.at(nextYear(cursor)) * shown.current
-    if (left < box.scrollLeft + 24) box.scrollLeft = left - 24
-    else if (right > box.scrollLeft + visible - 24) box.scrollLeft = right - visible + 24
-  }, [cursor, axis, visible])
+    const right = cursor >= axis.end ? shown.current + MARGIN * s : axis.at(nextYear(cursor)) * shown.current
+    const room = 24 * s
+    if (left < box.scrollLeft + room) box.scrollLeft = left - room
+    else if (right > box.scrollLeft + visible - room) box.scrollLeft = right - visible + room
+  }, [cursor, axis, visible, s])
 
   // Pinching, on a touch screen or a trackpad. React's own listeners are passive, and these have to stop the page zooming.
   const pinch = useRef<{ distance: number; zoom: number } | null>(null)
@@ -428,8 +435,8 @@ export function Plot({
     const year = yearAt(axis, x / box.width)
     const shape = (event.target as Element).closest<HTMLElement>('[data-from]')
     if (shape) return Math.min(Number(shape.dataset.to), Math.max(Number(shape.dataset.from), year))
-    if (yearWidth(axis, year) * box.width >= AIMABLE) return year
-    const near = edges.filter((edge) => Math.abs(axis.at(edge) * box.width - x) <= REACH)
+    if (yearWidth(axis, year) * box.width >= AIMABLE * s) return year
+    const near = edges.filter((edge) => Math.abs(axis.at(edge) * box.width - x) <= REACH * s)
     return nearestYear(near, year) ?? year
   }
   const onPointerMove = (event: PointerEvent) => {
@@ -511,14 +518,14 @@ export function Plot({
               {eras.map(({ name, from, to }) => {
                 const share = axis.at(to) - axis.at(from)
                 return (
-                  share * width >= name.length * 6.5 && (
+                  share * width >= name.length * 6.5 * s && (
                     <span key={name} className="era-name cap" style={{ left: percent(axis.at(from)), width: percent(share) }}>
                       {name}
                     </span>
                   )
                 )
               })}
-              {ticks.filter(({ x }) => !tagged.some((tag) => Math.abs(tag - x) * width < TAG_ROOM)).map(({ year, label, x }) => (
+              {ticks.filter(({ x }) => !tagged.some((tag) => Math.abs(tag - x) * width < TAG_ROOM * s)).map(({ year, label, x }) => (
                 <span key={year} className={x === 0 ? 'tick tick-first mono' : 'tick mono'} style={{ '--x': percent(x) } as CSSProperties}>{label}</span>
               ))}
               {axis.breaks.map((year) => (
@@ -562,7 +569,7 @@ export function Plot({
               aria-describedby="timeline-keys"
               style={
                 cursor >= axis.end
-                  ? { left: '100%', width: MARGIN }
+                  ? { left: '100%', width: MARGIN * s }
                   : { left: percent(axis.at(cursor)), width: percent(yearWidth(axis, cursor)) }
               }
               onKeyDown={onKeyDown}

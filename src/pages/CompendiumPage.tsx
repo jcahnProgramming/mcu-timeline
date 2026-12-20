@@ -1,4 +1,5 @@
 // The Compendium's front page: every entry by kind, by letter and by name.
+import { square } from '../size.ts'
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type Ref } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { compendiumChip, compendiumLabel, countCompendium } from '../compendium/counts.ts'
@@ -102,7 +103,7 @@ function Browse({ compendium }: { compendium: Compendium }) {
       </header>
 
       <label className="comp-search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+        <svg width="20" height="20" style={square(20)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
           <circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" />
         </svg>
         <span className="sr">Search the Compendium</span>

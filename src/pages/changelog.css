@@ -1,5 +1,5 @@
 .changelog {
-  max-width: 960px;
+  max-width: 60rem;
   margin: 0 auto;
 }
 .issues,
@@ -11,23 +11,23 @@
 .issues {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 1.5rem;
 }
 .issue {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 9.375rem minmax(0, 1fr);
 }
 .issue-number {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
-  padding: 16px;
+  gap: 0.25rem;
+  padding: 1rem;
   border-right: var(--ink-panel) solid var(--rule);
   font-size: var(--fs-xs);
 }
 .issue-number .disp {
-  font-size: 40px;
+  font-size: 2.5rem;
 }
 .issue-number .mono {
   font-size: var(--fs-md);
@@ -37,16 +37,16 @@
 .issue ul {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.625rem;
 }
 .issue-body {
-  padding: 16px 20px;
+  padding: 1rem 1.25rem;
 }
 .issue-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .issue-title h2 {
   font-size: var(--fs-lg);
@@ -54,14 +54,14 @@
 .change {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  font-size: 15px;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
 }
 .tag {
   flex: none;
-  width: 76px;
-  border: 2px solid var(--rule);
-  font-size: 11px;
+  width: 4.75rem;
+  border: 0.125rem solid var(--rule);
+  font-size: 0.6875rem;
   font-weight: 700;
   text-align: center;
 }
@@ -81,7 +81,7 @@
   color: var(--on-reg);
 }
 
-@media (max-width: 640px) {
+:where(:root[data-screen='phone']) {
   .issue {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -89,16 +89,16 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 12px;
-    padding: 12px 16px;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem 1rem;
     border-right: 0;
     border-bottom: var(--ink-panel) solid var(--rule);
   }
   .issue-body {
-    padding: 16px;
+    padding: 1rem;
   }
   .change {
     flex-direction: column;
-    gap: 4px;
+    gap: 0.25rem;
   }
 }

@@ -249,9 +249,27 @@ function layOutLane(
   }
 }
 
-/** Top of a row inside its lane. A lane with room to spare keeps its rows centred. */
-export const rowTop = ({ rows, height }: { rows: number; height: number }, row: number) =>
-  (height - rows * ROW_HEIGHT) / 2 + row * ROW_HEIGHT + (ROW_HEIGHT - MARK_HEIGHT) / 2
+/**
+ * Top of a row inside its lane. A lane with room to spare keeps its rows centred. `s` is the interface size, for a lane
+ * whose height has been scaled by `scaleLayout`.
+ */
+export const rowTop = ({ rows, height }: { rows: number; height: number }, row: number, s = 1) =>
+  (height - rows * ROW_HEIGHT * s) / 2 + (row * ROW_HEIGHT + (ROW_HEIGHT - MARK_HEIGHT) / 2) * s
+
+/**
+ * A layout done in px of the design, in px on screen at interface size `s`. Positions along the axis are fractions, so only
+ * heights, tops and label widths change.
+ */
+export function scaleLayout(layout: TimelineLayout, s: number): TimelineLayout {
+  if (s === 1) return layout
+  return {
+    height: layout.height * s,
+    lanes: layout.lanes.map((lane) => ({
+      ...lane, top: lane.top * s, height: lane.height * s, marks: lane.marks.map((mark) => ({ ...mark, labelWidth: mark.labelWidth * s })),
+    })),
+    crossovers: layout.crossovers.map((line) => ({ ...line, from: line.from * s, to: line.to * s })),
+  }
+}
 
 export function layOut(
   lanes: Lane[], axis: Axis, width: number, minimumHeight: number, measure: (text: string) => number, limits: number[],

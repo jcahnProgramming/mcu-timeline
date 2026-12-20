@@ -1,4 +1,5 @@
 // The calm timeline: a quiet column for every year of one era, and one of them open with its segments listed.
+import { rem } from '../size.ts'
 import {
   Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent,
   type PointerEvent,
@@ -206,12 +207,14 @@ export function CalmPlot({
   }
 
   const least = columns.some(({ from, to }) => from !== to) ? LEAST.stretch : LEAST.year
-  const tracks = columns.map((_, i) => (i === open ? 'minmax(var(--open-least), var(--open-share))' : `minmax(${least}px, 1fr)`))
+  // A year is a button: never narrower than 44 px, whatever the size.
+  const leastWidth = least === LEAST.year ? `max(44px, ${rem(least)})` : rem(least)
+  const tracks = columns.map((_, i) => (i === open ? 'minmax(var(--open-least), var(--open-share))' : `minmax(${leastWidth}, 1fr)`))
   const grid: CSSProperties = {
-    gridTemplateColumns: [...(alone ? [] : [`${LANE_LABEL}px`]), ...tracks].join(' '),
+    gridTemplateColumns: [...(alone ? [] : [rem(LANE_LABEL)]), ...tracks].join(' '),
     gridTemplateRows: `auto repeat(${rows + lanes.length}, auto)`,
     // Past this the years scroll sideways inside their frame.
-    minWidth: `calc(${(alone ? 0 : LANE_LABEL) + (columns.length - 1) * least}px + var(--open-least))`,
+    minWidth: `calc(${rem(alone ? 0 : LANE_LABEL)} + ${columns.length - 1} * ${leastWidth} + var(--open-least))`,
     width: `${zoom.level * 100}%`,
   }
 

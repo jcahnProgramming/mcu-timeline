@@ -1,4 +1,5 @@
 // Development only (see App.tsx). The filters and ids here are examples, not data.
+import { rem } from '../size.ts'
 import { lazy, useState } from 'react'
 import { Chunk } from '../components/Chunk.tsx'
 import { Modal } from '../components/Modal.tsx'
@@ -62,7 +63,7 @@ export default function ComponentsPage() {
         <ComingSoon as="h2" title="Map view" actions={<BackToTimeline />}>Every filming location on one map.</ComingSoon>
       </div>
       <h2 className="disp section-title">Compendium timelines: the key</h2>
-      <div className="panel" style={{ padding: 18 }}><FullKey /></div>
+      <div className="panel" style={{ padding: rem(18) }}><FullKey /></div>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { rem } from '../size.ts'
 import type { CSSProperties } from 'react'
 import type { Entry } from '../data/queries.ts'
 import { DESIGN_LANES } from '../timeline/lanes.ts'
@@ -16,13 +17,13 @@ export function EmblemMark({ of: { type, emblem, parentId, universe }, size }: {
   const small = size < 40
   // Parts of --size, so a stylesheet can shrink the whole emblem.
   const letter = (monogram.length > 2 ? 0.2 : 0.27) * (small ? 1.4 : 1)
-  const style = { '--size': `${size}px`, '--lane': `var(--lane-${lane})`, '--letter': letter } as CSSProperties
+  const style = { '--size': rem(size), '--lane': `var(--lane-${lane})`, '--letter': letter } as CSSProperties
   return (
     <span className={`emblem emblem-${type}${small ? ' emblem-small' : ''}`} style={style} aria-hidden="true">
       <span className="emblem-edge" />
       <span className={`emblem-face em-${pattern}`} />
       <span className="emblem-disc disp">{monogram}</span>
-      {parentId !== null && !small && <span className="emblem-code mono" style={{ fontSize: Math.max(10, size * 0.12) }}>{universe ? codeOf(lane) : '?'}</span>}
+      {parentId !== null && !small && <span className="emblem-code mono" style={{ fontSize: rem(Math.max(10, size * 0.12)) }}>{universe ? codeOf(lane) : '?'}</span>}
     </span>
   )
 }

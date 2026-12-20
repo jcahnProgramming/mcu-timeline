@@ -3,13 +3,13 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: max(44px, 2.75rem);
+  height: max(44px, 2.75rem);
   cursor: pointer;
 }
 .watched-box input {
-  width: 26px;
-  height: 26px;
+  width: 1.625rem;
+  height: 1.625rem;
   margin: 0;
   accent-color: var(--st-watched);
   cursor: pointer;

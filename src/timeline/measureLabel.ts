@@ -42,3 +42,32 @@ export function useFontsReady(): boolean {
   }, [ready])
   return ready
 }
+
+/**
+ * A label in at most `lines` lines of `width` px, broken only between words. Whatever doesn't fit ends in "…", and so does a
+ * single word too long for a line. `size` is the font size, in px of the design: the same font, so widths scale with it.
+ * Never breaks inside a word: "Captai / n" can't happen.
+ */
+export function fitWords(text: string, width: number, lines: number, size = 12): { lines: string[]; cut: boolean } {
+  const measure = (words: string) => (measureLabel(words) * size) / 12
+  const cutDown = (words: string) => {
+    let end = words.length
+    while (end > 1 && measure(`${words.slice(0, end).trimEnd()}…`) > width) end--
+    return `${words.slice(0, end).trimEnd()}…`
+  }
+  const words = text.split(/\s+/).filter(Boolean)
+  const out: string[] = []
+  let i = 0
+  while (i < words.length && out.length < lines) {
+    let line = words[i]!
+    if (measure(line) > width) return { lines: [...out, cutDown(line)], cut: true }
+    i++
+    while (i < words.length && measure(`${line} ${words[i]}`) <= width) line += ` ${words[i++]}`
+    out.push(line)
+  }
+  if (i < words.length) {
+    out[out.length - 1] = cutDown(`${out.at(-1)} ${words[i]}`)
+    return { lines: out, cut: true }
+  }
+  return { lines: out, cut: false }
+}

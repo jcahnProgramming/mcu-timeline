@@ -20,6 +20,32 @@
       })()
     </script>
     <script>
+      // Sets the interface size before the first paint, and the screen size it makes. Must agree with src/size.ts;
+      // tests/size.test.ts runs this and checks.
+      ;(function () {
+        var root = document.documentElement
+        var percent = 100
+        try {
+          var saved = JSON.parse(localStorage.getItem('mcu-timeline:size'))
+          if (saved && saved.version === 1 && [85, 90, 100, 110, 125, 150].indexOf(saved.percent) >= 0) percent = saved.percent
+        } catch (error) {}
+        if (percent !== 100) root.style.fontSize = percent + '%'
+        function fit() {
+          var width = (innerWidth * 16) / (parseFloat(getComputedStyle(root).fontSize) || 16)
+          root.setAttribute('data-screen', width <= 640 ? 'phone' : width <= 1023 ? 'tablet' : 'desktop')
+          if (width <= 820) root.setAttribute('data-narrow', '')
+          else root.removeAttribute('data-narrow')
+          if (width >= 1800) root.setAttribute('data-huge', '')
+          else root.removeAttribute('data-huge')
+          if (width <= 344) root.setAttribute('data-tight', '')
+          else root.removeAttribute('data-tight')
+          if (width <= 280) root.setAttribute('data-tighter', '')
+          else root.removeAttribute('data-tighter')
+        }
+        fit()
+      })()
+    </script>
+    <script>
       // If the app's first file or its styles can't be fetched, gets them past the browser's cache, then puts the
       // styles in, or reloads once for the app. The app can't do this itself: it isn't here yet. Must agree with src/newVersion.ts; tests/new-version.test.ts checks.
       addEventListener(

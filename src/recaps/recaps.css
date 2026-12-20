@@ -1,7 +1,7 @@
 .recaps {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -15,9 +15,9 @@
 }
 .recap-kind {
   display: inline-block;
-  padding: 0 6px;
-  border: 2px solid var(--ink);
-  font-size: 12px;
+  padding: 0 0.375rem;
+  border: 0.125rem solid var(--ink);
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -26,14 +26,14 @@
 }
 .recap-none {
   display: inline-block;
-  padding: 0 8px;
-  border: 2px dashed var(--ink2);
+  padding: 0 0.5rem;
+  border: 0.125rem dashed var(--ink2);
   color: var(--ink2);
   font-size: var(--fs-sm);
 }
 .recap-play {
   display: block;
-  margin-top: 6px;
+  margin-top: 0.375rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -44,10 +44,10 @@
 .recap-play-text {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 4px 14px 4px 8px;
-  border: 2px solid var(--rule);
+  gap: 0.625rem;
+  min-height: max(44px, 2.75rem);
+  padding: 0.25rem 0.875rem 0.25rem 0.5rem;
+  border: 0.125rem solid var(--rule);
   background: var(--panel);
 }
 .recap-play-text svg {
@@ -63,13 +63,13 @@
   place-items: center;
   width: 100%;
   aspect-ratio: 16 / 9;
-  margin-top: 12px;
-  padding: 12px;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
   border: var(--ink-panel) solid var(--rule);
   background-color: var(--sunk);
 }
 .recap-play-roomy .recap-play-text {
-  padding: 12px 20px 12px 12px;
+  padding: 0.75rem 1.25rem 0.75rem 0.75rem;
   border-width: var(--ink-panel);
   box-shadow: var(--sh-panel);
 }
@@ -77,7 +77,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  margin-top: 12px;
+  margin-top: 0.75rem;
   border: var(--ink-panel) solid var(--rule);
   background: var(--sunk);
 }

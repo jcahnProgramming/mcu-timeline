@@ -1,4 +1,5 @@
 // What one mark or span is about. Not a modal: the timeline behind it can still be read and used.
+import { rem, scale } from '../size.ts'
 import { useEffect, useId, useLayoutEffect, useRef, type KeyboardEvent, type RefObject } from 'react'
 import { Link } from 'react-router'
 import { TYPE_NAMES } from '../compendium/appearances.ts'
@@ -44,8 +45,10 @@ export function Details({ item, row, sheet, anchor, frame, onStep, onClose }: {
       const at = anchor()
       if (!at || !frame.current) return
       const [box, mark] = [frame.current.getBoundingClientRect(), at.getBoundingClientRect()]
-      panel.style.left = `${Math.max(0, Math.min(mark.left - box.left - 24, box.width - WIDTH - 12))}px`
-      panel.style.top = `${mark.bottom - box.top + 10}px`
+      // Measured in px, so the design's sizes grow with the interface.
+      const s = scale()
+      panel.style.left = `${Math.max(0, Math.min(mark.left - box.left - 24 * s, box.width - (WIDTH + 12) * s))}px`
+      panel.style.top = `${mark.bottom - box.top + 10 * s}px`
     }
     place()
     addEventListener('resize', place)
@@ -71,7 +74,7 @@ export function Details({ item, row, sheet, anchor, frame, onStep, onClose }: {
   return (
     <div
       ref={ref} role="dialog" aria-labelledby={titleId} tabIndex={-1} data-reveal="" onKeyDown={onKeyDown}
-      className={sheet ? 'ent-details ent-sheet' : 'ent-details panel-reg'} style={sheet ? undefined : { width: WIDTH }}
+      className={sheet ? 'ent-details ent-sheet' : 'ent-details panel-reg'} style={sheet ? undefined : { width: rem(WIDTH) }}
     >
       <div className="ent-details-head">
         <div>

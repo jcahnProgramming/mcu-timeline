@@ -1,4 +1,5 @@
 // Recap videos. Nothing is asked of YouTube until someone presses play: no player, no thumbnail, no preconnect.
+import { square } from '../size.ts'
 import { useEffect, useRef, useState } from 'react'
 import { formatDay } from '../data/formatDate.ts'
 import type { Recap, Watchable } from '../data/queries.ts'
@@ -46,7 +47,7 @@ function Video({ recap, roomy, covers }: { recap: Recap; roomy: boolean; covers:
       ) : (
         <button type="button" className={roomy ? 'recap-play recap-play-roomy ht' : 'recap-play'} onClick={() => setPlaying(true)}>
           <span className="recap-play-text">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            <svg width="28" height="28" style={square(28)} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
             <span>
               <b>Play<span className="sr"> {label}</span></b>
               <span className="recap-promise">Nothing loads from YouTube until you press this</span>

@@ -4,12 +4,14 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
 import { formatYear } from '../data/formatDate.ts'
 import { laneColour, LaneCode } from '../timeline/LaneCode.tsx'
-import { measureLabel, useFontsReady } from '../timeline/measureLabel.ts'
+import { fitWords, measureLabel, useFontsReady } from '../timeline/measureLabel.ts'
 import type { Scale, Stretch } from './axis.ts'
-import { beyond, layoutBand, layoutMarks, marksOn, TARGET, type BandLayout, type MarksLayout } from './layout.ts'
+import { beyond, layoutBand, layoutMarks, marksOn, ROOM_FOR_NAME, TARGET, type BandLayout, type MarksLayout } from './layout.ts'
 import { Shape, SpanFace, TagMark } from './marks.tsx'
 import { isDated, LINK_NAMES, type Item, type Link, type Row } from './model.ts'
 import { describe } from './describe.ts'
+import { rem, scale as sizeScale, scaled } from '../size.ts'
+import { useScale } from '../useScreen.ts'
 
 /** Must match entity.css. */
 const LABELS = { wide: 230, narrow: 68 }
@@ -46,6 +48,7 @@ const isLitBy = (item: Item, lit: Item | null) => {
 }
 
 export function EntityPlot({ rows, links, heading, scale, release, narrow, openKey, onOpen, onFit, frame, children }: Props) {
+  const s = useScale()
   const plot = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   const fontsReady = useFontsReady()
@@ -53,14 +56,15 @@ export function EntityPlot({ rows, links, heading, scale, release, narrow, openK
   useLayoutEffect(() => {
     const element = plot.current
     if (!element) return
-    const measure = () => setWidth(element.clientWidth - EDGE * 2)
+    // The layout below is in px of the design, and scaled() turns it into px on screen.
+    const measure = () => setWidth(element.clientWidth / sizeScale() - EDGE * 2)
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(element)
     return () => {
       observer.disconnect()
     }
-  }, [hasPlot])
+  }, [hasPlot, s])
 
   const noYear = !release && rows.some((row) => row.items.some(({ when }) => !isDated(when)))
   const laid = useMemo(() => {
@@ -140,7 +144,7 @@ export function EntityPlot({ rows, links, heading, scale, release, narrow, openK
       data-dim={!isLitBy(item, lit) || undefined}
       tabIndex={current === item ? 0 : -1}
       className={className}
-      style={{ ...laneColour(item.lane.token), ...style }}
+      style={{ ...laneColour(item.lane.token), ...scaled(style) }}
       aria-label={several.length > 1 ? `${several.length} changes close together in ${describe(item)}. Opens them on the axis that fits the story.` : describe(item)}
       aria-haspopup={several.length > 1 ? undefined : 'dialog'}
       aria-expanded={several.length > 1 ? undefined : openKey === item.key}
@@ -159,7 +163,7 @@ export function EntityPlot({ rows, links, heading, scale, release, narrow, openK
   const height = laid.reduce((sum, one) => sum + one.height, 0)
   const axis = scale?.axis
   const columns: CSSProperties = {
-    gridTemplateColumns: [`${narrow ? LABELS.narrow : LABELS.wide}px`, hasPlot && 'minmax(0, 1fr)', noYear && (hasPlot ? `${narrow ? NO_YEAR.narrow : NO_YEAR.wide}px` : 'minmax(0, 1fr)')].filter(Boolean).join(' '),
+    gridTemplateColumns: [rem(narrow ? LABELS.narrow : LABELS.wide), hasPlot && 'minmax(0, 1fr)', noYear && (hasPlot ? rem(narrow ? NO_YEAR.narrow : NO_YEAR.wide) : 'minmax(0, 1fr)')].filter(Boolean).join(' '),
   }
   const placedLinks = width > 0 && axis && !release ? links.flatMap((link, i) => {
     const [a, b] = [laid.find(({ row }) => row.key === link.from), laid.find(({ row }) => row.key === link.to)]
@@ -185,7 +189,7 @@ export function EntityPlot({ rows, links, heading, scale, release, narrow, openK
         {noYear && <div className="ent-corner ent-corner-end ht"><span className="backed"><b className="cap">No year</b> {!narrow && <span>outside time · unknown</span>}</span></div>}
         <div className="ent-labels">
           {laid.map(({ row, height: size, outside }) => (
-            <div key={row.key} className="ent-label" style={{ height: size }} title={narrow ? row.name : undefined}>
+            <div key={row.key} className="ent-label" style={scaled({ height: size })} title={narrow ? row.name : undefined}>
               <EmblemMark of={row.entry} size={narrow ? 40 : 44} />
               <div className={narrow ? 'sr' : undefined}>
                 <b>{row.name}</b>
@@ -196,37 +200,41 @@ export function EntityPlot({ rows, links, heading, scale, release, narrow, openK
           ))}
         </div>
         {hasPlot && (
-          <div className="ent-plot" style={{ height }}>
+          <div className="ent-plot" style={scaled({ height })}>
             {axis && !release && <Ground scale={scale!} width={width} lit={lit?.part ?? null} />}
-            {laid.slice(1).map(({ top }) => <i key={top} className="ent-rule" style={{ top }} />)}
-            {placedLinks.map(({ x, from, to }, i) => <i key={i} className="ent-link" style={{ left: x + EDGE, top: from, height: Math.max(0, to - from) }} />)}
+            {laid.slice(1).map(({ top }) => <i key={top} className="ent-rule" style={scaled({ top })} />)}
+            {placedLinks.map(({ x, from, to }, i) => <i key={i} className="ent-link" style={scaled({ left: x + EDGE, top: from, height: Math.max(0, to - from) })} />)}
             {laid.map(({ row, layout, top, height: size, outside }) => (
-              <div key={row.key} role="group" aria-label={`${row.name}, ${row.about}`} className="ent-row" style={{ top, left: EDGE, width, height: size }} onKeyDown={move}
+              <div key={row.key} role="group" aria-label={`${row.name}, ${row.about}`} className="ent-row" style={scaled({ top, left: EDGE, width, height: size })} onKeyDown={move}
                 onFocus={(event) => setFocused(event.target.matches(':focus-visible'))} onBlur={() => setFocused(false)}>
                 {layout.kind === 'marks' ? layout.marks.map(({ item, x, y, label, labelWidth, tags, reach }) => (
                   <span key={item.key} className="ent-mark-box" data-dim={!isLitBy(item, lit) || undefined}>
-                    {reach && <i className={`ent-reach${item.segment!.date.kind === 'dated' && item.segment!.date.approximate ? ' ent-reach-loose' : ''}`} style={{ ...laneColour(item.lane.token), left: reach.left, width: reach.width, top: y }} />}
+                    {reach && <i className={`ent-reach${item.segment!.date.kind === 'dated' && item.segment!.date.approximate ? ' ent-reach-loose' : ''}`} style={scaled({ ...laneColour(item.lane.token), left: reach.left, width: reach.width, top: y })} />}
                     {item.tags.length > 0 && (
-                      <span className="ent-tags" aria-hidden="true" style={{ top: y - TARGET / 2 - 24, ...(tags === 'right' ? { left: x - 12 } : { right: width - x - 12 }) }}>
+                      <span className="ent-tags" aria-hidden="true" style={scaled({ top: y - TARGET / 2 - 24, ...(tags === 'right' ? { left: x - 12 } : { right: width - x - 12 }) })}>
                         {item.tags.map(({ kind }, i) => <TagMark key={i} kind={kind} />)}
                       </span>
                     )}
                     {button(item, 'ent-mark', { left: x - TARGET / 2, top: y - TARGET / 2 }, <Shape type={item.shape} />)}
-                    {label && <span className="ent-mark-label" aria-hidden="true" style={{ top: y - 10, width: labelWidth - 4, ...(label === 'right' ? { left: x + 16 } : { left: x - 16 - labelWidth, textAlign: 'right' }) }}>{item.label}</span>}
+                    {label && <span className="ent-mark-label" aria-hidden="true" style={scaled({ top: y - 10, width: labelWidth - 4, ...(label === 'right' ? { left: x + 16 } : { left: x - 16 - labelWidth, textAlign: 'right' }) })}>{item.label}</span>}
+                    {item === lit && label && measureLabel(item.label) + 10 > labelWidth && <FullName text={item.label} at={label === 'right' ? x + 16 : x - 16} side={label} top={y - 10} width={width} />}
                   </span>
                 )) : layout.spans.map(({ items, left, width: size, tag, stem, under }) => {
                   const item = items[0]!
                   const look = items.length > 1 ? 'held' : item.span!
                   return (
                     <span key={item.key} className="ent-mark-box" data-dim={!items.some((one) => isLitBy(one, lit)) || undefined}>
-                      {tag && <i className="ent-stem" style={{ left: stem, top: 12 + tag.line * 26 + 20, height: layout.bandTop - 12 - tag.line * 26 - 20 }} />}
+                      {tag && <i className="ent-stem" style={scaled({ left: stem, top: 12 + tag.line * 26 + 20, height: layout.bandTop - 12 - tag.line * 26 - 20 })} />}
                       {tag && (
-                        <span className="ent-tags" aria-hidden="true" style={{ left: tag.left, top: 12 + tag.line * 26 }}>
+                        <span className="ent-tags" aria-hidden="true" style={scaled({ left: tag.left, top: 12 + tag.line * 26 })}>
                           {items.length > 1 ? <span className="ent-tag mono">×{items.length}</span> : item.tags.map(({ kind }, i) => <TagMark key={i} kind={kind} />)}
                         </span>
                       )}
                       {button(item, `ent-span ent-span-${look}`, { left, width: Math.max(size, 2), top: layout.bandTop }, <SpanFace look={look} label={items.length > 1 ? '' : item.label} who={items.length > 1 ? null : item.who} width={size} />, items)}
-                      {under && <span className="ent-under" aria-hidden="true" style={{ left, width: size, top: layout.bandTop + TARGET + 2 }}>{item.label}</span>}
+                      {under && <span className="ent-under" aria-hidden="true" style={scaled({ left, width: size, top: layout.bandTop + TARGET + 2 })}>{fitWords(item.label, size - 4, 2, 11).lines.join('\n')}</span>}
+                      {items.length === 1 && lit === item && nameIsCut(item, size, under) && (
+                        <FullName text={item.label} at={left + size / 2} side="middle" top={layout.bandTop + TARGET + 2} width={width} />
+                      )}
                     </span>
                   )
                 })}
@@ -234,13 +242,13 @@ export function EntityPlot({ rows, links, heading, scale, release, narrow, openK
                 {outside.after.length > 0 && <Beyond years={outside.after} side="after" />}
               </div>
             ))}
-            {placedLinks.map(({ x, label }, i) => label && <span key={i} className="ent-link-name" style={{ left: Math.min(x + EDGE + 6, width - 70), top: label.top - 11 }}>{label.text}</span>)}
+            {placedLinks.map(({ x, label }, i) => label && <span key={i} className="ent-link-name" style={scaled({ left: Math.min(x + EDGE + 6, width - 70), top: label.top - 11 })}>{label.text}</span>)}
           </div>
         )}
         {noYear && (
           <div className="ent-without" onKeyDown={move} onFocus={(event) => setFocused(event.target.matches(':focus-visible'))} onBlur={() => setFocused(false)}>
             {laid.map(({ row, without, height: size }) => (
-              <div key={row.key} role="group" aria-label={`${row.name}, without a year`} style={{ height: size }}>
+              <div key={row.key} role="group" aria-label={`${row.name}, without a year`} style={scaled({ height: size })}>
                 {without.map((item) => (
                   <span key={item.key} className="ent-none" data-dim={!isLitBy(item, lit) || undefined}>
                     {button(item, 'ent-none-button', {}, (
@@ -262,6 +270,24 @@ export function EntityPlot({ rows, links, heading, scale, release, narrow, openK
   )
 }
 
+/** Whether a span shows less than its whole name: cut short inside it, cut short under it, or not shown at all. */
+function nameIsCut(item: Item, size: number, under: boolean): boolean {
+  if (!item.label) return false
+  if (under) return fitWords(item.label, size - 4, 2, 11).cut
+  const room = size - 12 - (item.who && size >= 34 ? 32 : 0)
+  return size < (item.who ? ROOM_FOR_NAME : 56) || measureLabel(item.label) > room
+}
+
+/**
+ * The whole of a name that is cut short, while its mark is pointed at or has the keyboard's focus. Hidden from screen
+ * readers: the mark's own label already says it. On one line, kept inside the plot.
+ */
+function FullName({ text, at, side, top, width }: { text: string; at: number; side: 'left' | 'right' | 'middle'; top: number; width: number }) {
+  const size = Math.min(measureLabel(text) + 16, width)
+  const wanted = side === 'right' ? at : side === 'left' ? at - size : at - size / 2
+  return <span className="ent-full" aria-hidden="true" style={scaled({ left: Math.max(0, Math.min(width - size, wanted)), top, maxWidth: width })}>{text}</span>
+}
+
 const inRelease = (titles: Title[], width: number) => {
   const order = new Map(titles.map(({ id }, i) => [id, i]))
   return ({ segment }: Item) => {
@@ -281,11 +307,11 @@ function Years({ scale, width }: { scale: Scale; width: number }) {
     <>
       {scale.bands.map(({ from, to, name }) => {
         const [left, right] = [scale.axis.at(from) * width, scale.axis.at(to) * width]
-        return right - left > name.length * 8 + 6 && <span key={from} className="ent-band cap" style={{ left: EDGE + left, width: right - left }}>{name}</span>
+        return right - left > name.length * 8 + 6 && <span key={from} className="ent-band cap" style={scaled({ left: EDGE + left, width: right - left })}>{name}</span>
       })}
       {scale.ticks(width).map(({ year, label, x }) => (
-        <span key={year} className="ent-tick mono" style={{ left: EDGE + Math.max(0, Math.min(width - label.length * 7.3, x * width - label.length * 3.65)) }}>
-          {label}<i style={{ left: x * width - Math.max(0, Math.min(width - label.length * 7.3, x * width - label.length * 3.65)) }} />
+        <span key={year} className="ent-tick mono" style={scaled({ left: EDGE + Math.max(0, Math.min(width - label.length * 7.3, x * width - label.length * 3.65)) })}>
+          {label}<i style={scaled({ left: x * width - Math.max(0, Math.min(width - label.length * 7.3, x * width - label.length * 3.65)) })} />
         </span>
       ))}
     </>
@@ -297,7 +323,7 @@ function ReleaseYears({ titles, width }: { titles: Title[]; width: number }) {
   let free = 0
   return (
     <>
-      <span className="ent-band cap" style={{ left: EDGE, width }}>In the order they came out</span>
+      <span className="ent-band cap" style={scaled({ left: EDGE, width })}>In the order they came out</span>
       {titles.map(({ id, name, released }, i) => {
         const label = `${name} · ${released.slice(0, 4)}`
         // Every title when there is room for them, or else as many as fit.
@@ -305,7 +331,7 @@ function ReleaseYears({ titles, width }: { titles: Title[]; width: number }) {
         const left = Math.max(0, Math.min(width - size, (i + 0.5) * each - size / 2))
         if (left < free) return null
         free = left + size + 4
-        return <span key={id} className="ent-release mono" style={{ left: EDGE + left, width: size }}>{label}</span>
+        return <span key={id} className="ent-release mono" title={label} style={scaled({ left: EDGE + left, width: size })}>{label}</span>
       })}
     </>
   )
@@ -317,9 +343,9 @@ function Ground({ scale: { axis, bands }, width, lit }: { scale: Scale; width: n
   const [from, to] = lit ? [axis.at(Math.floor(lit.from)) * width, axis.at(Math.ceil(lit.to)) * width] : [0, 0]
   return (
     <>
-      {ancient && bands.length > 1 && <i className="ent-ancient ht" style={{ left: 0, width: EDGE + axis.at(ancient.to) * width }} />}
-      {lit && to > from && <i className="ent-lit" style={{ left: EDGE + from, width: Math.max(to - from, 4) }} />}
-      {axis.breaks.filter((year) => year > axis.start && year < axis.end).map((year) => <i key={year} className="ent-break" style={{ left: EDGE + axis.at(year) * width }} />)}
+      {ancient && bands.length > 1 && <i className="ent-ancient ht" style={scaled({ left: 0, width: EDGE + axis.at(ancient.to) * width })} />}
+      {lit && to > from && <i className="ent-lit" style={scaled({ left: EDGE + from, width: Math.max(to - from, 4) })} />}
+      {axis.breaks.filter((year) => year > axis.start && year < axis.end).map((year) => <i key={year} className="ent-break" style={scaled({ left: EDGE + axis.at(year) * width })} />)}
     </>
   )
 }

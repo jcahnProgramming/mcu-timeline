@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "0.9.1",
+      "date": "2026-12-20",
+      "title": "Your size",
+      "sections": {
+        "New": [
+          "Interface size, in Settings: make everything larger to read or smaller to fit more, from 85% to 150%. The text, spacing, buttons, the timeline, entry timelines and the Compendium all change together, and the preview shows the size before you let go. It is kept on this device, comes up at once when a page opens, and works on top of the browser’s own zoom. Buttons and links stay at least 44 pixels across at every size.",
+          "At a large size the layout changes as it would on a smaller screen, so nothing runs off the edge. On a phone at the largest sizes the masthead shortens the site’s name to MCU."
+        ],
+        "Fixed": [
+          "Names on entry timelines, such as who had the Tesseract, no longer break in the middle of a word. A name too long for its space ends in “…”, and pointing at it or reaching it with Tab shows it whole.",
+          "The search box in the masthead takes a tap across its whole height, where before its top and bottom edges didn’t.",
+          "An older changelog entry named a variant the spoiler shield hides until you’ve watched the film it is from. It no longer does, and a check now stops any changelog entry from naming one."
+        ]
+      }
+    },
+    {
       "version": "0.9.0",
       "date": "2026-12-20",
       "title": "Only what the page needs",
@@ -13,8 +29,7 @@
           "The site uses much less memory, and it no longer needs the database engine it used to download before it could show anything.",
           "The Compendium list stays smooth with thousands of entries. Cards are drawn as you scroll towards them, and letters, kinds and search still cover every entry. With the keyboard, a “Show more” button leads on to the next cards.",
           "When one part of a page is slow or fails, such as who is in a scene or where it was filmed, that part says so and offers Try again. The rest of the page stays.",
-          "After the data alone changes, an open tab picks up the new data as soon as it needs a file the change replaced, instead of waiting several seconds first."
-,
+          "After the data alone changes, an open tab picks up the new data as soon as it needs a file the change replaced, instead of waiting several seconds first.",
           "Settings gives the size of the timeline’s and the Compendium’s data files, where it gave the size of the one database."
         ]
       }
@@ -103,7 +118,7 @@
         "New": [
           "The Compendium: an encyclopedia of the characters, items, groups, ideas and places in these stories. Find it in the menu. Browse by kind or letter, or search by name, including other names such as “Wade Wilson” for Deadpool.",
           "Every entry has a page that says in plain words who or what it is, tells its story part by part, and lists every part of a title it appears in, on a small timeline and in a table.",
-          "Characters and items that exist in more than one universe show their variants side by side: the Loki most films follow and the one who got away in 2012, or the Tesseract in both timelines. Dogpool has a page of its own.",
+          "Characters and items that exist in more than one universe show their variants side by side, such as Deadpool and Wolverine of the Fox X-Men universe. A variant from Deadpool & Wolverine has a page of its own.",
           "Names in the timeline’s text now lead somewhere. Hover over a dotted word, reach it with Tab, or tap it on a phone for a short card about it, and open its entry from there.",
           "The year panel and title pages list who and what is in each part.",
           "The spoiler shield covers the Compendium. Each part of a story opens when you tick the title it comes from. A variant from a title you haven’t watched is shown only as “A variant from…”, without its name.",

@@ -1,3 +1,4 @@
+import { square } from '../size.ts'
 import type { ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { savedPreferences, useSaved } from '../checklist/store.ts'
@@ -6,7 +7,7 @@ import { useShield } from './ShieldProvider.tsx'
 import './shield.css'
 
 const ShieldIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+  <svg width="20" height="20" style={square(20)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
     <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
   </svg>
 )
@@ -78,7 +79,7 @@ export function ShieldToggle() {
   return (
     <button type="button" aria-pressed={on} aria-label={name} title={name} className="masthead-button" onClick={toggleShield}>
       <svg
-        width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"
+        width="20" height="20" style={square(20)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"
       >
         {on ? EYES.shut : EYES.open}
       </svg>

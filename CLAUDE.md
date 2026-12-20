@@ -63,6 +63,7 @@ script in `index.html` does the same when the app's first file or styles are wha
 - To check a change here: `tests/fixtures/deploy-check.ts` builds nothing itself. Give it two builds with different data and app files and a
   third with only the data changed; it serves them with `serve.ts` and the headers in `vercel.json`, switches mid-visit, and holds each kind of
   file back with a 404, kept, for two seconds. `tests/fixtures/leak-check.ts` opens every page with the shield on and looks for hidden text.
+  `scripts/check-changelog.js` fails the build if the changelog names a hidden variant or a spoiler alias.
 
 ## Timeline
 
@@ -136,6 +137,8 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 - Everything goes through the shield in `buildTimeline`, emblems too. Draw from its result, never from the raw entry. That something is
   there stays visible; what it is doesn't. `tests/entity.test.ts` looks for leaks in every entry.
 - A shape is a part played, a tag is what happened, a colour is a universe. Their words are in `words.ts` and nowhere else.
+- A name never breaks inside a word. It wraps between words (`fitWords` in `measureLabel.ts`) or ends in "…", and then
+  pointing at it or focusing it shows it whole.
 - Three states that must never look the same: nothing entered yet, nobody knows who had it (`CustodyUnknown`), and nothing to place (`NothingToPlace`).
 - `tests/fixtures/full-scale.ts` writes data the size of the finished set into a copy of a build, split as the build splits it, for size and
   speed. `tests/fixtures/measure.ts` measures bytes, time to draw and memory there, on a fast line and on slow 4G with a 4× slower CPU.
@@ -146,10 +149,10 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 `src/checklist/`: `filters.ts` decides what matches, `outline.ts` orders and totals it, `progress.ts` reads ticks,
 `store.ts` shares all of it with every page and tab. `src/saved.ts` is the localStorage layer underneath.
 
-- Five keys, each `{ "version": 1, … }`: `mcu-timeline:filters` (`list`, `default`), `mcu-timeline:progress`
+- Six keys, each `{ "version": 1, … }`: `mcu-timeline:filters` (`list`, `default`), `mcu-timeline:progress`
   (`watched`, a list of film and episode ids), `mcu-timeline:preferences` (`shield`, `hideWatched`),
-  `mcu-timeline:timeline` (`universes`, `everything`) and `mcu-timeline:first-visit` (`card`). Share links
-  carry the first two, so a change there needs a new share version too.
+  `mcu-timeline:timeline` (`universes`, `everything`), `mcu-timeline:first-visit` (`card`) and `mcu-timeline:size`
+  (`percent`). Share links carry the first two, so a change there needs a new share version too.
 - If a shape changes, raise its version and convert the old one in `saved.ts`. Anything unreadable is copied to
   `<key>:set-aside:<n>` and reported. Never delete or overwrite it without a copy.
 - Ids that aren't in the data are followed through `aliases.yaml`, or else kept, counted and ignored. Never drop them.
@@ -214,6 +217,27 @@ and this file conflict, this file wins.
   `src/components/States.tsx`. Use them; don't write new ones. `/dev/components` shows them all under `npm run dev`.
 - Text on halftone gets a solid backing (`.backed`). Off-register shadows go on frames, never text.
 - Focus outlines are never removed. Targets are at least 44 × 44 px, except links inside a sentence.
+  `node tests/fixtures/targets.ts <dist> --pages … --widths … --sizes 85 --open-year` measures every one.
+
+### Interface size
+
+Settings has a size from 85% to 150% (`src/size.ts`). It sets the root font size, as a percentage of the browser's own,
+so everything written in rem follows it.
+
+- **Lengths are rem, never px.** 16 px is 1rem. The exceptions: the 44 px floor for targets, written
+  `max(44px, 2.75rem)` so it holds at 85%, and the hairline textures and focus rings in the design part of `tokens.css`.
+- **No width media queries.** A media query can't know the size, so the screen sizes are attributes on `<html>`, worked out
+  from the window's width at this size: `data-screen` (`phone`, `tablet`, `desktop`), `data-narrow`, `data-huge`, and
+  `data-tight` and `data-tighter` for a phone at a large size. Write `:where(:root[data-screen='phone']) { … }`, whose
+  rules keep the specificity they would have had in a media query. A rule on `:root` itself goes in
+  `:root:where([data-screen='phone'])`. Container queries are in rem, so they follow the size by themselves.
+- Code that places things in px lays out in px of the design and draws them times `scale()`: use `scaled(style)`, `rem()`
+  or `square()` from `size.ts`, and `useScale()` to draw again when the size changes. `useScreen()` reads `data-screen`.
+- The inline script in `index.html` puts the size on before the first paint and repeats the key, the sizes and the widths.
+  Change both together; `tests/size.test.ts` runs it and compares.
+- At 100% the app must look exactly as it did before. `tests/fixtures/visual.ts` takes pictures at any size, theme and
+  width and says where the masthead or era tabs wrap or the page spills sideways; `tests/fixtures/compare-pictures.ts`
+  compares two sets pixel by pixel.
 
 | Command | What it does |
 | --- | --- |

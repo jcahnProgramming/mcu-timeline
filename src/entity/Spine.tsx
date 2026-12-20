@@ -1,4 +1,5 @@
 // The same timeline on a phone: years down the page. Marks get a column for each version, and bands stand upright.
+import { rem } from '../size.ts'
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
 import { Fold } from '../components/Fold.tsx'
@@ -72,7 +73,7 @@ function Columns({ rows, links, release, openKey, onOpen, hold }: { rows: Row[];
     ? release.map(({ id, name, released }) => ({ key: id, name, year: released.slice(0, 4), cells: cells.filter(({ item }) => item.segment!.watchableId === id) }))
     : [...Map.groupBy(dated.toSorted((a, b) => order(a.item) - order(b.item)), ({ item }) => item.segment!.id)]
         .map(([key, inside]) => ({ key, name: null, year: whenText(inside[0]!.item.when), cells: inside }))
-  const columns = { gridTemplateColumns: `96px repeat(${rows.length}, minmax(0, 1fr))` }
+  const columns = { gridTemplateColumns: `${rem(96)} repeat(${rows.length}, minmax(0, 1fr))` }
   const spot = ({ item, column }: Cell) => (
     <button
       key={item.key} ref={hold(item.key)} type="button" className="ent-spot" aria-haspopup="dialog" aria-expanded={openKey === item.key}

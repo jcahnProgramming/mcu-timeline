@@ -1,17 +1,11 @@
 import { useSyncExternalStore } from 'react'
+import { onResize, scale, type Screen } from './size.ts'
 
-/** The same three sizes as layout.css. */
-export type Screen = 'desktop' | 'tablet' | 'phone'
+export type { Screen } from './size.ts'
 
-const phone = matchMedia('(max-width: 640px)')
-const tablet = matchMedia('(max-width: 1023px)')
-const subscribe = (onChange: () => void) => {
-  phone.addEventListener('change', onChange)
-  tablet.addEventListener('change', onChange)
-  return () => {
-    phone.removeEventListener('change', onChange)
-    tablet.removeEventListener('change', onChange)
-  }
-}
+/** The same three sizes as the CSS: from the window's width at the interface size chosen, set on <html> by size.ts. */
 export const useScreen = (): Screen =>
-  useSyncExternalStore(subscribe, () => (phone.matches ? 'phone' : tablet.matches ? 'tablet' : 'desktop'))
+  useSyncExternalStore(onResize, () => (document.documentElement.dataset['screen'] as Screen | undefined) ?? 'desktop')
+
+/** How many px a px of the design is now, for code that lays things out in px. Draws again when the size changes. */
+export const useScale = (): number => useSyncExternalStore(onResize, scale)

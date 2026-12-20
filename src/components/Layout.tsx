@@ -1,3 +1,4 @@
+import { square } from '../size.ts'
 import { useLayoutEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router'
 import { countOf } from '../checklist/outline.ts'
@@ -24,7 +25,7 @@ const ICONS = {
 }
 
 const Icon = ({ of }: { of: keyof typeof ICONS }) => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+  <svg width="20" height="20" style={square(20)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
     {ICONS[of]}
   </svg>
 )
@@ -148,7 +149,7 @@ export function Layout() {
       <header className="masthead">
         <div className="masthead-inner">
           <Link to="/" className="brand">
-            <span className="disp">MCU Timeline</span>
+            <span className="disp">MCU<span className="brand-rest"> Timeline</span></span>
             <span className="cap muted">fan-made</span>
           </Link>
           <MainNav />

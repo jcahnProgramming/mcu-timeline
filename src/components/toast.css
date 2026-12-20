@@ -1,18 +1,18 @@
 .toasts {
   position: fixed;
-  inset: auto 0 calc(var(--tabs-height) + 24px);
+  inset: auto 0 calc(var(--tabs-height) + 1.5rem);
   z-index: 2;
   display: grid;
   justify-items: center;
-  padding: 0 16px;
+  padding: 0 1rem;
   pointer-events: none;
 }
 .toast {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border: 2px solid var(--rule);
+  gap: 0.625rem;
+  padding: 0.625rem 1rem;
+  border: 0.125rem solid var(--rule);
   font-weight: 700;
   pointer-events: auto;
   animation: toast-in var(--dur) var(--ease-pop);
@@ -20,16 +20,16 @@
 .toast-ok {
   background: var(--ink);
   color: var(--on-ink);
-  box-shadow: 4px 4px 0 var(--reg);
+  box-shadow: 0.25rem 0.25rem 0 var(--reg);
 }
 .toast-error {
-  border: 3px solid var(--st-danger);
+  border: 0.1875rem solid var(--st-danger);
   background: var(--panel);
   color: var(--st-danger);
 }
 @keyframes toast-in {
   from {
-    transform: translateY(24px);
+    transform: translateY(1.5rem);
     opacity: 0;
   }
 }

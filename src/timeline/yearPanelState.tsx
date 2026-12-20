@@ -1,4 +1,5 @@
 // Opening, pinning and closing the year panel, and where it sits on each size of screen. Both densities use it.
+import { scale } from '../size.ts'
 import {
   useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode,
 } from 'react'
@@ -111,14 +112,15 @@ export function Popover({ point, children }: { point: Point; children: ReactNode
   const [place, setPlace] = useState<CSSProperties>({ opacity: 0 })
   useLayoutEffect(() => {
     const stage = box.current!.offsetParent!.getBoundingClientRect()
-    const gap = 30
-    const edge = 12
+    // Sizes of the design, in px at 100%, grown with the interface.
+    const s = scale()
+    const [gap, edge, least, plenty] = [30 * s, 12 * s, LEAST_ROOM * s, 360 * s]
     const below = innerHeight - point.y - gap - edge
     const above = point.y - gap - Math.max(edge, stage.top)
     const left = Math.max(0, Math.min(stage.width - box.current!.offsetWidth, point.x - stage.left - box.current!.offsetWidth / 2))
     setPlace(
-      below >= 360 || below >= above || above < LEAST_ROOM
-        ? { left, top: point.y + gap - stage.top, '--room': `${Math.max(LEAST_ROOM, below)}px` } as CSSProperties
+      below >= plenty || below >= above || above < least
+        ? { left, top: point.y + gap - stage.top, '--room': `${Math.max(least, below)}px` } as CSSProperties
         // Measured from the top, which stays put when zooming changes the height of the lanes.
         : { left, top: point.y - gap - stage.top, transform: 'translateY(-100%)', '--room': `${above}px` } as CSSProperties,
     )

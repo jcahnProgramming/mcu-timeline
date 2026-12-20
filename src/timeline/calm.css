@@ -1,35 +1,35 @@
 /* The calm timeline. A grid with a track for each year, where the open year gets the room. Sizes repeat CalmPlot.tsx. */
 .site-main:has(.timeline-calm) {
-  max-width: 1920px;
+  max-width: 120rem;
 }
 .timeline-lane {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .timeline-calm .era-tabs button {
   display: flex;
   flex: 0 1 auto;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 0 16px;
-  font-size: 15px;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
 }
 .era-tabs .mono {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 400;
 }
 .timeline-tablet.timeline-calm .era-tabs button {
   flex: 1 1 auto;
-  padding: 0 8px;
+  padding: 0 0.5rem;
   font-size: var(--fs-sm);
 }
 .timeline-phone.timeline-calm .era-tabs button {
   flex-direction: column;
   gap: 0;
-  padding: 4px;
+  padding: 0.25rem;
   font-size: var(--fs-sm);
   line-height: 1.25;
 }
@@ -39,7 +39,7 @@
 }
 
 .calm {
-  --open-least: 320px;
+  --open-least: 20rem;
   --open-share: 6fr;
   isolation: isolate;
 }
@@ -59,7 +59,7 @@
   min-width: 0;
   padding: 0;
   border: 0;
-  border-left: 1px solid var(--sunk);
+  border-left: 0.0625rem solid var(--sunk);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -70,49 +70,49 @@
 .calm-year-open,
 .calm-year-open:hover {
   border: solid var(--focus);
-  border-width: 0 2px;
+  border-width: 0 0.125rem;
   background: color-mix(in srgb, var(--focus) 16%, var(--panel));
 }
 /* The ring has no room outside, and the bands lie over the years. */
 .calm-year:focus-visible {
   z-index: 2;
-  outline-offset: -3px;
+  outline-offset: -0.1875rem;
 }
 .calm-name {
   grid-row: 1;
   align-content: center;
   min-width: 0;
-  min-height: 44px;
-  padding: 0 2px;
-  font-size: 12px;
+  min-height: max(44px, 2.75rem);
+  padding: 0 0.125rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.25;
 }
 .calm-year-open .calm-name {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .calm-cell {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 120px;
-  padding: 8px 5px;
+  min-height: 7.5rem;
+  padding: 0.5rem 0.3125rem;
 }
 .calm-together .calm-cell {
-  min-height: 72px;
-  border-top: 2px solid var(--sunk);
+  min-height: 4.5rem;
+  border-top: 0.125rem solid var(--sunk);
 }
 .calm-stack {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0.125rem;
 }
 .calm-bar {
   display: block;
-  width: min(100%, 64px);
-  height: 8px;
+  width: min(100%, 4rem);
+  height: 0.5rem;
   margin: 0 auto;
-  border: 1px solid var(--rule);
+  border: 0.0625rem solid var(--rule);
   background: var(--lane);
 }
 .calm-approximate {
@@ -121,12 +121,12 @@
 }
 .calm-bar.calm-fan-placed,
 .calm-band.calm-fan-placed {
-  border: 1px dashed var(--lane);
+  border: 0.0625rem dashed var(--lane);
   background: color-mix(in srgb, var(--lane) 16%, var(--panel));
 }
 .calm-count,
 .calm-extra {
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.3;
   text-align: center;
 }
@@ -136,17 +136,17 @@
 
 .calm-band {
   z-index: 1;
-  height: 18px;
+  height: 1.125rem;
   min-width: 0;
-  margin: 2px 2px 4px;
-  padding: 0 6px;
+  margin: 0.125rem 0.125rem 0.25rem;
+  padding: 0 0.375rem;
   overflow: hidden;
-  border: 1px solid var(--rule);
+  border: 0.0625rem solid var(--rule);
   background: var(--lane);
   color: var(--on-lane);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 16px;
+  line-height: 1rem;
   text-overflow: ellipsis;
   white-space: nowrap;
   pointer-events: none;
@@ -160,31 +160,31 @@
   grid-template-rows: subgrid;
   min-width: 0;
   border: solid var(--focus);
-  border-width: 0 2px;
+  border-width: 0 0.125rem;
   background: color-mix(in srgb, var(--focus) 8%, var(--panel));
 }
 .calm-lane-open {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 0.5rem;
   min-width: 0;
-  padding: 10px 14px 14px;
+  padding: 0.625rem 0.875rem 0.875rem;
 }
 .calm-together .calm-lane-open {
-  border-top: 2px solid var(--sunk);
+  border-top: 0.125rem solid var(--sunk);
 }
 .calm-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 10px;
+  gap: 0 0.625rem;
 }
 .calm-heading .disp {
-  font-size: 40px;
+  font-size: 2.5rem;
 }
 .calm-heading .mono {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .calm-lane-open ul {
   width: 100%;
@@ -195,12 +195,12 @@
 .calm-row,
 .calm-row:hover {
   display: grid;
-  grid-template-columns: 10px minmax(0, 1fr) auto;
+  grid-template-columns: 0.625rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--sunk);
+  gap: 0.625rem;
+  min-height: max(44px, 3rem);
+  padding: 0.4375rem 0;
+  border-bottom: 0.0625rem solid var(--sunk);
   color: var(--ink);
   font-size: var(--fs-sm);
   line-height: 1.35;
@@ -210,9 +210,9 @@
   text-decoration: underline;
 }
 .calm-row .calm-bar {
-  width: 10px;
+  width: 0.625rem;
   height: 100%;
-  min-height: 28px;
+  min-height: 1.75rem;
 }
 .calm-what > span:not(.sr) {
   display: block;
@@ -227,10 +227,10 @@
   font-size: var(--fs-sm);
 }
 .calm-open .bt {
-  min-height: 44px;
-  padding: 0 14px;
-  border-width: 2px;
-  font-size: 15px;
+  min-height: max(44px, 2.75rem);
+  padding: 0 0.875rem;
+  border-width: 0.125rem;
+  font-size: 0.9375rem;
 }
 
 .calm-label {
@@ -240,8 +240,8 @@
   grid-column: 1;
   display: grid;
   place-items: center;
-  border-top: 2px solid var(--sunk);
-  border-right: 2px solid var(--rule);
+  border-top: 0.125rem solid var(--sunk);
+  border-right: 0.125rem solid var(--rule);
   background: var(--panel);
 }
 /* Outside time has no years, so its row is one strip over the columns. The pointer still reaches the years below it. */
@@ -250,18 +250,18 @@
   grid-column: 2 / -1;
   display: flex;
   align-items: center;
-  border-top: 2px solid var(--sunk);
+  border-top: 0.125rem solid var(--sunk);
   background: var(--panel);
   pointer-events: none;
 }
 .calm-outside button {
   position: sticky;
-  left: 76px;
+  left: 4.75rem;
   pointer-events: auto;
 }
 .calm-left {
-  padding: 8px 14px;
-  border-top: 2px solid var(--sunk);
+  padding: 0.5rem 0.875rem;
+  border-top: 0.125rem solid var(--sunk);
   color: var(--ink2);
   font-size: var(--fs-sm);
 }
@@ -285,20 +285,20 @@
 }
 
 /* More room goes to the open year, not to more labels. */
-@media (min-width: 1800px) {
+:where(:root[data-huge]) {
   .calm {
-    --open-least: 420px;
+    --open-least: 26.25rem;
     --open-share: 5fr;
   }
   .calm-heading .disp {
-    font-size: 52px;
+    font-size: 3.25rem;
   }
   .calm-row {
     font-size: var(--fs-md);
   }
 }
-@media (max-width: 1023px) {
+:where(:root:is([data-screen='phone'], [data-screen='tablet'])) {
   .calm {
-    --open-least: 280px;
+    --open-least: 17.5rem;
   }
 }

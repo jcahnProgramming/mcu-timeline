@@ -1,4 +1,5 @@
 // What the Compendium's kinds of entry are called, and their icons.
+import { square } from '../size.ts'
 import type { ReactNode } from 'react'
 import type { Entry, EntrySubtype, EntryType } from '../data/queries.ts'
 
@@ -51,7 +52,7 @@ const TYPE_ICONS: Record<EntryType, ReactNode> = { character: PERSON, item: GEM,
 
 const Icon = ({ size, children }: { size: number; children: ReactNode }) => (
   <svg
-    className="type-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"
+    className="type-icon" width={size} height={size} style={square(size)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"
     strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
   >
     {children}

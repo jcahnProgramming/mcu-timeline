@@ -1,6 +1,6 @@
 /* Three sizes: desktop from 1024px, tablet from 641px, and phone, where the nav moves to bottom tabs. The masthead goes by its own width. */
 :root {
-  --tabs-height: 0px;
+  --tabs-height: 0;
 }
 .site {
   display: flex;
@@ -9,8 +9,8 @@
 }
 .skip-link {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: 0.5rem;
+  left: 0.5rem;
   z-index: 3;
 }
 .skip-link:not(:focus) {
@@ -27,30 +27,30 @@
 .masthead-inner {
   display: flex;
   align-items: center;
-  gap: 16px;
-  max-width: 1920px;
+  gap: 1rem;
+  max-width: 120rem;
   margin: 0 auto;
-  padding: 10px 24px;
+  padding: 0.625rem 1.5rem;
 }
 .brand,
 .brand:hover {
   display: flex;
   align-items: center;
   flex: none;
-  gap: 8px;
-  min-height: 44px;
+  gap: 0.5rem;
+  min-height: max(44px, 2.75rem);
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
 }
 .brand .disp {
-  font-size: 30px;
+  font-size: 1.875rem;
 }
 
 .main-nav {
   display: flex;
   flex: none;
-  gap: 4px;
+  gap: 0.25rem;
 }
 .nav-link,
 .nav-link:hover,
@@ -58,10 +58,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 2px solid transparent;
+  gap: 0.375rem;
+  min-height: max(44px, 2.75rem);
+  padding: 0 0.875rem;
+  border: 0.125rem solid transparent;
   background: transparent;
   color: var(--ink);
   font-weight: 700;
@@ -89,7 +89,7 @@
   display: flex;
   align-items: center;
   flex: none;
-  gap: 10px;
+  gap: 0.625rem;
   margin-left: auto;
 }
 .masthead-button,
@@ -98,11 +98,11 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  gap: 8px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 2px solid var(--rule);
+  gap: 0.5rem;
+  min-width: max(44px, 2.75rem);
+  min-height: max(44px, 2.75rem);
+  padding: 0 0.625rem;
+  border: 0.125rem solid var(--rule);
   background: var(--paper);
   color: var(--ink);
   font-size: var(--fs-sm);
@@ -122,27 +122,28 @@
 .masthead-search {
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: 220px;
-  height: 44px;
-  padding: 0 10px;
-  border: 2px solid var(--rule);
+  gap: 0.5rem;
+  width: 13.75rem;
+  height: max(44px, 2.75rem);
+  padding: 0 0.75rem;
+  /* Drawn inside, so the field can fill all 44 px and the whole box takes a tap. */
+  box-shadow: inset 0 0 0 0.125rem var(--rule);
   background: var(--paper);
 }
 .masthead-search:focus-within {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+  outline: 0.1875rem solid var(--focus);
+  outline-offset: 0.125rem;
 }
 .masthead-search input {
   flex: 1;
   min-width: 0;
-  height: 40px;
+  align-self: stretch;
   padding: 0;
   border: 0;
   outline: 0;
   background: transparent;
   color: var(--ink);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .masthead-search-link,
 .masthead-search-link:hover {
@@ -153,9 +154,9 @@
   font-weight: 600;
 }
 .watched-track {
-  width: 56px;
-  height: 10px;
-  border: 2px solid var(--rule);
+  width: 3.5rem;
+  height: 0.625rem;
+  border: 0.125rem solid var(--rule);
   background: var(--panel);
 }
 .watched-track span {
@@ -167,13 +168,13 @@
 .site-main {
   flex: 1;
   width: 100%;
-  max-width: 1440px;
+  max-width: 90rem;
   margin: 0 auto;
-  padding: 24px 24px 0;
+  padding: 1.5rem 1.5rem 0;
 }
 
 .site-footer {
-  margin-top: 24px;
+  margin-top: 1.5rem;
   border-top: var(--ink-panel) solid var(--rule);
   background: var(--panel);
   color: var(--ink2);
@@ -183,33 +184,33 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
-  max-width: 1440px;
+  gap: 0.25rem 1rem;
+  max-width: 90rem;
   margin: 0 auto;
-  padding: 4px 24px;
+  padding: 0.25rem 1.5rem;
 }
 .disclaimer {
-  flex: 1 1 320px;
+  flex: 1 1 20rem;
 }
 .changelog-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: max(44px, 2.75rem);
   font-weight: 600;
 }
 
 /* By the masthead's own width. Not on a phone: a container would hold the bottom tabs, which belong to the window. */
-@media (min-width: 641px) {
+:where(:root:not([data-screen='phone'])) {
   .masthead {
     container-type: inline-size;
   }
 }
-@container (max-width: 1439px) {
+@container (max-width: 89.9375rem) {
   .masthead-word {
     display: none;
   }
 }
-@container (max-width: 1279px) {
+@container (max-width: 79.9375rem) {
   .masthead-search,
   .masthead .shield-word {
     display: none;
@@ -219,13 +220,13 @@
     display: flex;
   }
 }
-@container (max-width: 1023px) {
+@container (max-width: 63.9375rem) {
   .masthead-inner {
-    gap: 10px;
-    padding: 8px 16px;
+    gap: 0.625rem;
+    padding: 0.5rem 1rem;
   }
   .brand .disp {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .brand .cap,
   .watched-track {
@@ -234,11 +235,11 @@
   .nav-link,
   .nav-link:hover,
   .nav-menu > .menu-button {
-    padding: 0 10px;
+    padding: 0 0.625rem;
   }
 }
 /* The count is in the Watch list menu too. */
-@container (max-width: 779px) {
+@container (max-width: 48.6875rem) {
   .watched-meter,
   .watched-meter:hover {
     display: none;
@@ -246,32 +247,33 @@
   .nav-link,
   .nav-link:hover,
   .nav-menu > .menu-button {
-    padding: 0 6px;
+    padding: 0 0.375rem;
   }
 }
 
-@media (max-width: 1023px) {
+:where(:root:is([data-screen='phone'], [data-screen='tablet'])) {
   .site-main {
-    padding: 16px 16px 0;
+    padding: 1rem 1rem 0;
   }
   .site-footer-inner {
-    padding: 8px 16px;
+    padding: 0.5rem 1rem;
   }
 }
 
-@media (max-width: 640px) {
-  :root {
-    --tabs-height: calc(59px + env(safe-area-inset-bottom));
-  }
+/* As specific as the :root rule it replaces, which :where() alone isn't. */
+:root:where([data-screen='phone']) {
+  --tabs-height: calc(3.6875rem + env(safe-area-inset-bottom));
+}
+:where(:root[data-screen='phone']) {
   .site {
     padding-bottom: var(--tabs-height);
   }
   .masthead-inner {
-    gap: 8px;
-    padding: 8px 12px;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
   }
   .brand .disp {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
   .brand .cap,
   .watched-track,
@@ -282,7 +284,7 @@
     display: none;
   }
   .masthead-tools {
-    gap: 8px;
+    gap: 0.5rem;
   }
   .masthead-search-link,
   .masthead-search-link:hover {
@@ -306,27 +308,27 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 2px;
+    gap: 0.125rem;
     width: 100%;
-    min-height: 56px;
+    min-height: 3.5rem;
     padding: 0;
     border: 0;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .main-nav svg {
     display: block;
   }
   .nav-menu .menu-arrow {
     position: absolute;
-    top: 6px;
-    left: calc(50% + 16px);
+    top: 0.375rem;
+    left: calc(50% + 1rem);
     transform: rotate(180deg);
   }
   /* Opens upwards, over the page and not past its edge. */
   .nav-menu .menu-list {
     top: auto;
-    bottom: calc(100% + 8px);
-    left: 8px;
+    bottom: calc(100% + 0.5rem);
+    left: 0.5rem;
   }
   .nav-menu {
     position: static;
@@ -337,6 +339,34 @@
   /* The ring has no room outside a tab at the edge of the screen. */
   .main-nav .nav-link:focus-visible,
   .nav-menu > .menu-button:focus-visible {
-    outline-offset: -5px;
+    outline-offset: -0.3125rem;
+  }
+}
+
+/* A phone held at a large interface size: the name shortens to MCU (the rest is still read out, and the bottom tabs
+   still lead home), then the gaps close up. See SCREENS in size.ts. */
+:where(:root[data-screen='phone'][data-tight]) {
+  .brand-rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+:where(:root[data-screen='phone'][data-tighter]) {
+  .masthead-inner {
+    gap: 0.25rem;
+    padding: 0.5rem;
+  }
+  .masthead-tools {
+    gap: 0.25rem;
+  }
+  .masthead .watched-meter {
+    padding: 0 0.375rem;
+  }
+  .main-nav :is(.nav-link, .menu-button) {
+    font-size: 0.6875rem;
   }
 }

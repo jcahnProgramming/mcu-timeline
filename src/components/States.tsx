@@ -1,5 +1,6 @@
 // The six states every screen shares, then the Compendium's own. "Not entered yet" is an open task: dashed, with a way to help.
 // "Nothing exists here" is a fact: solid, on heavy halftone, with no call to contribute. Keep them apart.
+import { square } from '../size.ts'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { LoadError, Progress } from '../data/db.ts'
@@ -157,7 +158,7 @@ export function NotEnteredYet({ children, as: Title = 'h2' }: { children: ReactN
         <span className="cap">No data entered yet</span>
       </div>
       <div className="state-body">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <svg width="44" height="44" style={square(44)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M4 20h4L19 9l-4-4L4 16z" />
           <path d="M13 7l4 4" />
         </svg>

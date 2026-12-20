@@ -1,10 +1,10 @@
 .tool {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 2px solid var(--rule);
+  gap: 0.5rem;
+  min-height: max(44px, 2.75rem);
+  padding: 0 0.875rem;
+  border: 0.125rem solid var(--rule);
   background: var(--panel);
   color: var(--ink);
   font-weight: 700;
@@ -18,7 +18,7 @@
   color: var(--on-ink);
 }
 .tool .mono {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 400;
 }
 .pop {
@@ -26,35 +26,35 @@
 }
 .pop-panel {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 0.5rem);
   right: 0;
   z-index: 4;
   display: flex;
   flex-direction: column;
-  width: 400px;
-  max-height: min(680px, calc(100dvh - 190px));
+  width: 25rem;
+  max-height: min(42.5rem, calc(100dvh - 11.875rem));
   animation: pop-in var(--dur) var(--ease);
 }
 @keyframes pop-in {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-0.5rem);
   }
 }
 .pop-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2px 2px 2px 12px;
-  border-bottom: 2px solid var(--rule);
+  padding: 0.125rem 0.125rem 0.125rem 0.75rem;
+  border-bottom: 0.125rem solid var(--rule);
 }
 .pop-close {
-  width: 44px;
-  height: 44px;
+  width: max(44px, 2.75rem);
+  height: max(44px, 2.75rem);
   border: 0;
   background: var(--panel);
   color: var(--ink);
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -63,7 +63,7 @@
   overscroll-behavior: contain;
 }
 
-@media (max-width: 640px) {
+:where(:root[data-screen='phone']) {
   .pop {
     position: static;
   }

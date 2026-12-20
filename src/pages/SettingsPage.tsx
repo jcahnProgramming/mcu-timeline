@@ -1,9 +1,9 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Core } from '../data/files.ts'
 import { Link } from 'react-router'
 import { describeFilters, sameFilters, type Filters } from '../checklist/filters.ts'
 import { NO_PROGRESS, readWatched } from '../checklist/progress.ts'
-import { savedFilters, savedFirstVisit, savedPreferences, savedProgress, savedTimeline, useSaved, useSelection } from '../checklist/store.ts'
+import { savedFilters, savedFirstVisit, savedPreferences, savedProgress, savedSize, savedTimeline, useSaved, useSelection } from '../checklist/store.ts'
 import { compendiumLabel, countCompendium } from '../compendium/counts.ts'
 import { DataVersion } from '../components/Layout.tsx'
 import { Meanings } from '../components/Meanings.tsx'
@@ -17,6 +17,7 @@ import { both, useCompendium, useCore, useManifest } from '../data/useDatabase.t
 import type { SetAside } from '../saved.ts'
 import { ShareModal } from '../share/ShareModal.tsx'
 import { ShieldSwitch } from '../shield/Reveal.tsx'
+import { DEFAULT_SIZE, rem, SIZES, type SizePercent } from '../size.ts'
 import { useTheme } from '../theme/ThemeProvider.tsx'
 import { THEMES, themeClass } from '../theme/theme.ts'
 import { countLabel } from '../timeline/years.ts'
@@ -28,14 +29,14 @@ function ThemePreview() {
   return (
     <span className="theme-preview" aria-hidden="true">
       <span className="theme-lane">
-        <span className="bar" style={{ width: 70, background: 'var(--lane-616)' }} />
+        <span className="bar" style={{ width: rem(70), background: 'var(--lane-616)' }} />
         <span className="diamond" />
-        <span className="bar approximate" style={{ width: 60 }} />
+        <span className="bar approximate" style={{ width: rem(60) }} />
       </span>
       <span className="theme-lane">
-        <span className="bar" style={{ width: 44, background: 'var(--lane-raimi)' }} />
-        <span className="bar" style={{ width: 90, background: 'var(--lane-tv)' }} />
-        <span className="bar" style={{ width: 30, background: 'var(--lane-whatif)' }} />
+        <span className="bar" style={{ width: rem(44), background: 'var(--lane-raimi)' }} />
+        <span className="bar" style={{ width: rem(90), background: 'var(--lane-tv)' }} />
+        <span className="bar" style={{ width: rem(30), background: 'var(--lane-whatif)' }} />
       </span>
       <span className="theme-badges">
         <span className="official">OFFICIAL</span>
@@ -87,6 +88,94 @@ function ThemePicker() {
         Match system light / dark
       </label>
       {!saved && (
+        <p role="alert">This browser wouldn’t save your choice, so it will be forgotten when you close this page.</p>
+      )}
+    </section>
+  )
+}
+
+const sizeText = (percent: number) => `${percent}%${percent === DEFAULT_SIZE ? ', the default' : ''}`
+
+/**
+ * One size for the whole interface. The keyboard changes it at once. Dragging shows it in the preview and puts it on when
+ * let go: the page changing size under the pointer would move the slider away from it.
+ */
+function SizePicker() {
+  const toast = useToast()
+  const { value: { percent }, stored } = useSaved(savedSize)
+  const [dragging, setDragging] = useState<SizePercent | null>(null)
+  const shown = dragging ?? percent
+  const put = (next: SizePercent) => {
+    if (next !== savedSize.get().value.percent) savedSize.update(() => ({ percent: next }))
+  }
+  const letGo = () => {
+    if (dragging !== null) put(dragging)
+    setDragging(null)
+  }
+  return (
+    <section className="size-section" aria-labelledby="size-heading">
+      <div className="theme-heading">
+        <h2 id="size-heading" className="disp section-title">Interface size</h2>
+        <span className="muted">Makes everything larger to read, or smaller to fit more. Saved on this device.</span>
+      </div>
+      <div className="size-board panel">
+        <div className="size-control">
+          <label htmlFor="size-range" className="cap">Size</label>
+          <output htmlFor="size-range" className="size-value mono" aria-hidden="true">{shown}%</output>
+          <input
+            id="size-range"
+            type="range"
+            min={0}
+            max={SIZES.length - 1}
+            step={1}
+            value={SIZES.indexOf(shown)}
+            aria-valuetext={sizeText(shown)}
+            onPointerDown={() => setDragging(percent)}
+            onPointerUp={letGo}
+            onPointerCancel={letGo}
+            onLostPointerCapture={letGo}
+            onBlur={letGo}
+            onChange={(event) => {
+              const next = SIZES[Number(event.target.value)]!
+              if (dragging !== null) setDragging(next)
+              else put(next)
+            }}
+          />
+          <ol className="size-marks" aria-hidden="true">
+            {SIZES.map((one) => (
+              <li key={one} data-on={one === shown || undefined}>
+                <span className="mono">{one}<span className="size-percent">%</span></span>
+                {one === DEFAULT_SIZE && <span className="cap">Default</span>}
+              </li>
+            ))}
+          </ol>
+          {/* Stays focusable at the default, so pressing it doesn't drop the focus. */}
+          <button
+            type="button" className="bt" aria-disabled={percent === DEFAULT_SIZE}
+            onClick={() => {
+              if (percent === DEFAULT_SIZE) return
+              put(DEFAULT_SIZE)
+              toast(`Size back to the default, ${DEFAULT_SIZE}%`)
+            }}
+          >
+            Reset to default
+          </button>
+        </div>
+        {/* What the size looks like while dragging, before it is put on: drawn at the new size relative to the one in use. */}
+        <div className="size-preview" aria-hidden="true" style={{ '--zoom': shown / percent } as CSSProperties}>
+          <span className="size-preview-inner">
+            <span className="caption">Preview · {shown}%</span>
+            <b className="disp">2011 · 1 segment</b>
+            <span className="theme-lane">
+              <span className="bar" style={{ width: rem(70), background: 'var(--lane-616)' }} />
+              <span className="bar approximate" style={{ width: rem(60) }} />
+              <span className="bar" style={{ width: rem(44), background: 'var(--lane-raimi)' }} />
+            </span>
+            <span>Words, buttons and the timeline all change size together.</span>
+          </span>
+        </div>
+      </div>
+      {!stored && (
         <p role="alert">This browser wouldn’t save your choice, so it will be forgotten when you close this page.</p>
       )}
     </section>
@@ -210,6 +299,7 @@ function ProgressTools() {
   const preferences = useSaved(savedPreferences)
   const timeline = useSaved(savedTimeline)
   const firstVisit = useSaved(savedFirstVisit)
+  const size = useSaved(savedSize)
   const [sharing, setSharing] = useState(false)
   const nothingToShare = state.status !== 'ready' || (progress.value.watched.length === 0 && filters.value.list === null)
   const [resetting, setResetting] = useState(false)
@@ -237,7 +327,7 @@ function ProgressTools() {
       <button type="button" className="bt bt-danger" aria-disabled={ticks === 0} onClick={() => ticks > 0 && setResetting(true)}>
         Reset progress…
       </button>
-      {progress.setAside.length + filters.setAside.length + preferences.setAside.length + timeline.setAside.length + firstVisit.setAside.length > 0 && (
+      {progress.setAside.length + filters.setAside.length + preferences.setAside.length + timeline.setAside.length + firstVisit.setAside.length + size.setAside.length > 0 && (
         <>
           <h3>Set aside</h3>
           <ul className="set-aside">
@@ -255,6 +345,9 @@ function ProgressTools() {
             ))}
             {firstVisit.setAside.map((copy) => (
               <SetAsideCopy key={copy.key} copy={copy} what="Start card" onDelete={() => letGo(savedFirstVisit, copy)} />
+            ))}
+            {size.setAside.map((copy) => (
+              <SetAsideCopy key={copy.key} copy={copy} what="Interface size" onDelete={() => letGo(savedSize, copy)} />
             ))}
           </ul>
         </>
@@ -347,6 +440,7 @@ export function SettingsPage() {
         <h1 className="disp page-title">Settings</h1>
       </div>
       <ThemePicker />
+      <SizePicker />
       <div className="settings-cards">
         <DefaultFilters />
         <div className="settings-column">

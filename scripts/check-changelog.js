@@ -1,8 +1,9 @@
-// Fails the build if CHANGELOG.json, the single source of the app's version, is malformed.
-// Usage: node scripts/check-changelog.js [changelogPath]
-import { readFileSync } from 'node:fs'
+// Fails the build if CHANGELOG.json, the single source of the app's version, is malformed, or names something the
+// spoiler shield hides. Usage: node scripts/check-changelog.js [changelogPath]
+import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { parse } from 'yaml'
 
 const SECTIONS = ['New', 'Improved', 'Fixed', 'Removed', 'Data']
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
@@ -78,13 +79,74 @@ export function checkChangelog(text, packageVersion) {
   return problems
 }
 
+const nameOf = (alias) => (typeof alias === 'string' ? alias : alias?.name)
+const fold = (text) => text.normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').toLowerCase()
+
+/**
+ * The names the shield can hide, from the Compendium's source files. The changelog is shown to everyone, with nothing
+ * ticked, so it may name none of them. A name is hidden when the shield takes it out before a title is ticked:
+ *
+ * - the name and aliases of a variant with `introduced_by` (the whole variant is hidden), and
+ * - an alias with `revealed_by`.
+ *
+ * Entries' own names are never hidden, and neither is a public alias or a variant with `introduced_by: none`. A hidden name
+ * that is also one of those is shown anyway, so it isn't counted.
+ */
+export function hiddenNames(entries) {
+  const hidden = new Map()
+  const shown = new Set()
+  for (const entry of entries) {
+    shown.add(fold(entry.name))
+    for (const alias of entry.aliases ?? []) {
+      if (typeof alias === 'object' && alias.revealed_by) hidden.set(fold(alias.name), { name: alias.name, why: `${entry.id}, an alias revealed by ${alias.revealed_by}` })
+      else shown.add(fold(nameOf(alias)))
+    }
+    for (const variant of entry.variants ?? []) {
+      const names = [variant.name, ...(variant.aliases ?? []).map(nameOf)].filter(Boolean)
+      if (variant.introduced_by && variant.introduced_by !== 'none') {
+        for (const name of names) hidden.set(fold(name), { name, why: `${variant.id}, a variant introduced by ${variant.introduced_by}` })
+      } else {
+        for (const name of names) shown.add(fold(name))
+      }
+    }
+  }
+  for (const name of shown) hidden.delete(name)
+  return hidden
+}
+
+export function readCompendium(dir) {
+  return readdirSync(dir).filter((file) => file.endsWith('.yaml')).map((file) => parse(readFileSync(join(dir, file), 'utf8')))
+}
+
+/** Every place the changelog's text names a hidden name, as a whole word or words, ignoring case and quote style. */
+export function checkSpoilers(text, hidden) {
+  const changelog = JSON.parse(text)
+  const problems = []
+  const words = [...hidden.keys()].map((name) => [name, new RegExp(`(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u')])
+  for (const [i, release] of (changelog.releases ?? []).entries()) {
+    const texts = [['title', release.title], ...Object.entries(release.sections ?? {}).flatMap(([section, lines]) =>
+      (Array.isArray(lines) ? lines : []).map((line, n) => [`sections.${section}[${n}]`, line]))]
+    for (const [where, line] of texts) {
+      if (typeof line !== 'string') continue
+      for (const [name, pattern] of words) {
+        if (pattern.test(fold(line))) {
+          problems.push(`releases[${i}] (${release.version}) ${where} names “${hidden.get(name).name}”, which the spoiler shield hides (${hidden.get(name).why})`)
+        }
+      }
+    }
+  }
+  return problems
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = join(import.meta.dirname, '..')
   const path = resolve(process.argv[2] ?? join(root, 'CHANGELOG.json'))
   let problems
   try {
     const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
-    problems = checkChangelog(readFileSync(path, 'utf8'), version)
+    const text = readFileSync(path, 'utf8')
+    problems = checkChangelog(text, version)
+    if (problems.length === 0) problems = checkSpoilers(text, hiddenNames(readCompendium(join(root, 'data', 'compendium'))))
   } catch (error) {
     problems = [error.code === 'ENOENT' ? `file not found: ${error.path}` : error.message]
   }
