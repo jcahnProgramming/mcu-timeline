@@ -1,0 +1,28 @@
+id: character-ajak
+type: character
+name: Ajak
+description: The leader of the Eternals, who can heal.
+played_by: Salma Hayek
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ajak }
+bio:
+  - revealed_by: none
+    text: >-
+      Ajak leads {the Eternals|group-eternals}, and is the one who speaks with Arishem, the cosmic being who sent
+      them to Earth.
+    source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ajak }
+  - revealed_by: film-eternals-2021
+    text: >-
+      She knows what the mission leads to: {the Emergence|concept-the-emergence}, which would destroy the planet.
+      She has come to love people too much to let it happen. {Ikaris|character-ikaris} has her killed for that, and
+      the others find her dead in South Dakota.
+    source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ajak }
+links:
+  - kind: marvel
+    label: Ajak, in the comics
+    url: https://www.marvel.com/characters/ajak/in-comics
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Ajak, in a list of film characters
+    url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_A%E2%80%93L#Ajak
+    checked_on: 2026-12-19
+related: [group-eternals]

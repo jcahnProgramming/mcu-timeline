@@ -1,0 +1,14 @@
+id: group-union-allied
+type: group
+subtype: organisation
+name: Union Allied
+description: A construction company mixed up in crime.
+source: { ref: source-wikipedia-daredevil-s01 }
+bio:
+  - revealed_by: series-daredevil/s01/e01
+    text: >-
+      The company is used to hide where dirty money comes from. When one of its secretaries,
+      {Karen Page|character-karen-page}, stumbles on this, a colleague is killed and she is blamed. The story
+      reaches a newspaper, and {Wesley|character-wesley} makes sure that nobody traces it to his boss.
+    source: { ref: source-wikipedia-daredevil-s01 }
+related: [character-karen-page, character-wesley]

@@ -1,0 +1,23 @@
+id: character-mr-paradox
+type: character
+name: Mr. Paradox
+description: An official of the TVA, the bureaucracy that polices time.
+played_by: Matthew Macfadyen
+emblem: { monogram: PX, lane: outside }
+source: { ref: source-wikipedia-deadpool-wolverine }
+bio:
+  - revealed_by: film-deadpool-and-wolverine-2024
+    text: >-
+      He offers {Deadpool|character-deadpool/10005} a place in the main Marvel universe, and reveals that Deadpool’s
+      own is dying. Rather than wait, he plans to end it quickly, with a machine he calls the Time Ripper.
+    source: { ref: source-wikipedia-deadpool-wolverine }
+  - revealed_by: film-deadpool-and-wolverine-2024
+    text: >-
+      His bosses know nothing about it. Once the machine is destroyed, one of them has him arrested.
+    source: { ref: source-wikipedia-deadpool-wolverine }
+links:
+  - kind: wikipedia
+    label: Mr. Paradox, in a list of film characters
+    url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_M%E2%80%93Z#Mr._Paradox
+    checked_on: 2026-12-19
+related: [group-tva, character-deadpool]

@@ -1,0 +1,32 @@
+id: character-sersi
+type: character
+name: Sersi
+description: One of the Eternals, who can change what things are made of.
+played_by: Gemma Chan
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Sersi }
+bio:
+  - revealed_by: none
+    text: >-
+      Sersi can turn one material into another. Of all {the Eternals|group-eternals}, she feels closest to people.
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Sersi }
+  - revealed_by: film-eternals-2021
+    text: >-
+      For centuries she was with {Ikaris|character-ikaris}, who then left without explaining why. In 2024 she lives
+      in London and is seeing a human, Dane Whitman. When {Ajak|character-ajak} is found dead, Sersi turns out to be
+      her chosen successor.
+    source: { ref: source-wikipedia-eternals }
+  - revealed_by: film-eternals-2021
+    text: >-
+      She stops {the Emergence|concept-the-emergence} by turning the {Celestial|group-celestials} to stone. Arishem,
+      the Celestial who sent the Eternals, then takes her away until he has judged humankind.
+    source: { ref: source-wikipedia-eternals }
+links:
+  - kind: marvel
+    label: Sersi, in the comics
+    url: https://www.marvel.com/characters/sersi/in-comics
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Sersi, in a list of film characters
+    url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_M%E2%80%93Z#Sersi
+    checked_on: 2026-12-19
+related: [group-eternals, character-ikaris]

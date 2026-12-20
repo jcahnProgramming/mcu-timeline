@@ -1,0 +1,26 @@
+id: group-celestials
+type: group
+name: Celestials
+description: Gigantic cosmic beings who can create life and destroy planets.
+source: { ref: source-wikipedia-mcu-species, locator: Celestials }
+bio:
+  - revealed_by: none
+    text: >-
+      Celestials are among the oldest beings in the universe. Little is known about where they come from.
+    source: { ref: source-wikipedia-mcu-species, locator: Celestials }
+  - revealed_by: film-eternals-2021
+    text: >-
+      New ones are born inside planets. Arishem, one of the Celestials, plants a seed in a world and waits until
+      enough intelligent life lives there to feed it. The birth then destroys the planet. He made both
+      {the Deviants|group-deviants} and {the Eternals|group-eternals} to help this along.
+    source: { ref: source-wikipedia-eternals }
+links:
+  - kind: marvel
+    label: Celestials, in the comics
+    url: https://www.marvel.com/teams-and-groups/celestials/in-comics
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Celestials, in a list of species
+    url: https://en.wikipedia.org/wiki/List_of_species_and_races_in_the_Marvel_Cinematic_Universe#Celestials
+    checked_on: 2026-12-19
+related: [group-eternals, group-deviants]

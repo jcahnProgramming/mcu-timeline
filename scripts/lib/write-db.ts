@@ -1,8 +1,11 @@
 // Turns a validated dataset into SQLite bytes. Same data in, same bytes out.
 import { readFileSync } from 'node:fs'
 import initSqlJs, { type SqlValue } from 'sql.js'
+import { emblemsOf, type Emblem } from '../../src/compendium/emblem.ts'
+import { plainText } from '../../src/compendium/markup.ts'
 import { parseDate } from './dates.ts'
-import type { Citation, Crossover, Recap, Segment, StoryOrder, Title } from './schema.ts'
+import type { ReadyImage } from './images.ts'
+import type { Citation, Crossover, Entry, Recap, Segment, StoryOrder, Title } from './schema.ts'
 import type { Dataset } from './validate.ts'
 
 type Watchable = {
@@ -28,7 +31,7 @@ function titlePlacement(title: Title): 'official' | 'fan-placed' | 'unplaced' {
   return watchables.some((w) => w.story_order?.placement === 'fan-placed') ? 'fan-placed' : 'official'
 }
 
-export async function createDatabase(data: Dataset): Promise<Uint8Array> {
+export async function createDatabase(data: Dataset, images: ReadonlyMap<string, ReadyImage> = new Map()): Promise<Uint8Array> {
   const SQL = await initSqlJs()
   const db = new SQL.Database()
 
@@ -61,7 +64,8 @@ export async function createDatabase(data: Dataset): Promise<Uint8Array> {
       id: s.id,
       watchable_id: watchableId,
       position,
-      name: s.name,
+      name: plainText(s.name),
+      name_linked: plainText(s.name) === s.name ? undefined : s.name,
       universe_id: s.universe,
       time_kind: dated ? 'dated' : 'outside_time' in s.when ? 'outside-time' : 'undated',
       start_year: start?.year,
@@ -93,6 +97,12 @@ export async function createDatabase(data: Dataset): Promise<Uint8Array> {
     for (const c of s.crossovers) {
       insert('crossovers', { segment_id: s.id, universe_id: c.universe, note: c.note })
     }
+    const setting = data.entries.find((entry) => entry.universe === s.universe)
+    const inIt = [
+      ...s.appears.map((id) => ({ id, kind: 'appears' })), ...s.mentions.map((id) => ({ id, kind: 'mentioned' })),
+      ...(setting ? [{ id: setting.id, kind: 'setting' }] : []),
+    ]
+    inIt.forEach(({ id, kind }, i) => insert('appearances', { segment_id: s.id, entry_id: id, position: i, kind }))
   }
 
   const insertWatchable = (w: Watchable, position: Position) => {
@@ -113,6 +123,45 @@ export async function createDatabase(data: Dataset): Promise<Uint8Array> {
     w.segments.forEach((s, position) => insertSegment(s, w.id, position))
   }
 
+  const insertEntry = (
+    item: Entry | Entry['variants'][number], emblem: Emblem, row: Record<string, SqlValue | undefined>,
+  ) => {
+    const image = images.get(item.id)
+    if (item.image && !image) throw new Error(`The picture of ${item.id} was never made ready`)
+    insert('entries', {
+      id: item.id,
+      ...row,
+      name: item.name,
+      description: item.description.text,
+      description_watchable_id: item.description.revealed_by,
+      played_by: item.played_by,
+      universe_id: item.universe,
+      ...emblem,
+      ...cite('', item.source),
+      image_file: image?.file,
+      image_width: image?.width,
+      image_height: image?.height,
+      image_alt: item.image?.alt,
+      image_credit: item.image?.credit,
+      image_source_url: item.image?.source,
+      image_licence: item.image?.licence,
+    })
+    item.aliases.forEach((alias, position) => {
+      insert('entry_aliases', { entry_id: item.id, position, name: alias.name, watchable_id: alias.revealed_by })
+    })
+    item.bio.forEach((chunk, position) => {
+      insert('bio_chunks', {
+        entry_id: item.id, position, watchable_id: chunk.revealed_by, text: chunk.text, ...cite('', chunk.source),
+      })
+    })
+    item.links.forEach((link, position) => insert('entry_links', { entry_id: item.id, position, ...link }))
+  }
+
+  const universeById = new Map(data.universes.map((universe) => [universe.id, universe]))
+  const universe = (id: string | undefined) => (id === undefined ? null : universeById.get(id)!)
+  // The first lane is the main universe, which an entry belongs to unless its file says otherwise.
+  const main = [...data.universes].sort((a, b) => a.lane_order - b.lane_order)[0] ?? null
+
   try {
     db.run(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'))
     db.run('BEGIN')
@@ -129,6 +178,31 @@ export async function createDatabase(data: Dataset): Promise<Uint8Array> {
     }
     for (const { parent, ...universe } of data.universes) insert('universes', { ...universe, parent_id: parent })
     for (const a of data.aliases) insert('id_aliases', { old_id: a.old, new_id: a.new, reason: a.reason })
+
+    // Entries point at films and episodes, and segments point at entries. Both are checked when it is all in.
+    db.run('PRAGMA defer_foreign_keys = ON')
+    for (const entry of data.entries) {
+      const emblems = emblemsOf(
+        {
+          ...entry,
+          universe: universe(entry.universe),
+          variants: entry.variants.map((variant) => ({ ...variant, universe: universe(variant.universe) })),
+        },
+        main,
+      )
+      insertEntry(entry, emblems.own, { position: 0, type: entry.type, subtype: entry.subtype, promoted: 0 })
+      entry.variants.forEach((variant, position) => {
+        insertEntry(variant, emblems.variants[position]!, {
+          parent_id: entry.id,
+          position,
+          type: entry.type,
+          subtype: entry.subtype,
+          introduced_watchable_id: variant.introduced_by,
+          promoted: variant.promoted ? 1 : 0,
+        })
+      })
+      entry.related.forEach((id, position) => insert('related_entries', { entry_id: entry.id, related_id: id, position }))
+    }
 
     for (const title of data.titles) {
       insert('titles', {

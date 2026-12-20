@@ -1,0 +1,23 @@
+id: character-karen-page
+type: character
+name: Karen Page
+description: An office worker accused of murder, and the first client of Nelson and Murdock.
+played_by: Deborah Ann Woll
+source: { ref: source-wikipedia-daredevil-s01 }
+bio:
+  - revealed_by: series-daredevil/s01/e01
+    text: >-
+      She is a secretary at {Union Allied|group-union-allied}. By accident she finds out that the company is hiding
+      dirty money. A colleague is murdered, she is framed for it, and then someone is sent to kill her too. Once she
+      is safe, she offers to work for the two lawyers who helped her.
+    source: { ref: source-wikipedia-daredevil-s01 }
+links:
+  - kind: marvel
+    label: Karen Page, in the comics
+    url: https://www.marvel.com/characters/karen-page/in-comics
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Karen Page, in a list of the show’s characters
+    url: https://en.wikipedia.org/wiki/List_of_Daredevil_(TV_series)_characters#Karen_Page
+    checked_on: 2026-12-19
+related: [character-daredevil, character-foggy-nelson, group-union-allied]

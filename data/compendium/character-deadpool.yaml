@@ -1,0 +1,102 @@
+id: character-deadpool
+type: character
+name: Deadpool
+aliases: [Wade Wilson]
+description: A masked mercenary who heals from almost anything and never stops joking.
+source: { ref: source-wikipedia-wade-wilson }
+bio:
+  - revealed_by: none
+    text: >-
+      Wade Wilson was a soldier, then a gun for hire. An experiment meant to cure his cancer scarred him badly and
+      left him able to heal from almost any wound. He calls himself Deadpool, and often talks straight to the
+      audience.
+    source: { ref: source-wikipedia-wade-wilson }
+  - revealed_by: film-deadpool-and-wolverine-2024
+    text: >-
+      Other universes have Deadpools of their own. A whole army of them turns up to fight for
+      {Cassandra Nova|character-cassandra-nova}.
+    source: { ref: source-wikipedia-deadpool-wolverine }
+links:
+  - kind: marvel
+    label: Deadpool, in the comics
+    url: https://www.marvel.com/characters/deadpool-wade-wilson/in-comics
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Wade Wilson (film character)
+    url: https://en.wikipedia.org/wiki/Wade_Wilson_(film_character)
+    checked_on: 2026-12-19
+related: [character-wolverine, concept-fox-x-men-universe, group-tva]
+variants:
+  - id: character-deadpool/10005
+    universe: universe-earth-10005
+    introduced_by: none
+    name: Deadpool of the Fox X-Men universe
+    description: The Deadpool the films follow.
+    played_by: Ryan Reynolds
+    emblem: { monogram: DP }
+    source: { ref: source-wikipedia-deadpool-wolverine }
+    bio:
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          In 2018 he crosses into the main Marvel universe and asks to join {the Avengers|group-avengers}. They say
+          no. Six years later he has split up with his girlfriend, Vanessa, put the mask away, and sells used cars.
+        source: { ref: source-wikipedia-deadpool-wolverine }
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          When {the TVA|group-tva} tells him that his universe is dying, he goes looking for a new
+          {Wolverine|character-wolverine} to save it. The two of them are thrown into
+          {the Void|story-place-the-void}. Once out, they destroy the machine that would have finished his world
+          off. His universe survives, and so do they.
+        source: { ref: source-wikipedia-deadpool-wolverine }
+
+  - id: character-deadpool/nicepool
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: Nicepool
+    description: A good-tempered, unscarred Deadpool who can’t heal.
+    played_by: Ryan Reynolds
+    emblem: { monogram: NP }
+    source: { ref: source-wikipedia-wade-wilson, locator: Nicepool }
+    bio:
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          He and {Dogpool|character-deadpool/dogpool} meet Wade and Wolverine in {the Void|story-place-the-void},
+          and point them towards the people fighting back there.
+        source: { ref: source-wikipedia-deadpool-wolverine }
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          Wade uses him as a shield against the other Deadpools, not knowing that this one doesn’t heal. It kills
+          him.
+        source: { ref: source-wikipedia-wade-wilson }
+
+  - id: character-deadpool/dogpool
+    introduced_by: film-deadpool-and-wolverine-2024
+    promoted: true
+    name: Dogpool
+    aliases: [Mary Puppins]
+    description: "A dog version of Deadpool: part pug, part Chinese crested."
+    played_by: Peggy, a dog
+    emblem: { monogram: DG }
+    source: { ref: source-wikipedia-wade-wilson, locator: Dogpool }
+    bio:
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          In some universe, Deadpool is a dog. This is that Deadpool. No source we read says which universe it is.
+        source: { ref: source-wikipedia-wade-wilson, locator: Dogpool }
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          Wade and Wolverine meet Dogpool in {the Void|story-place-the-void}, in the company of
+          {Nicepool|character-deadpool/nicepool}.
+        source: { ref: source-wikipedia-deadpool-wolverine }
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          Dogpool gets out. At the end of the film, the dog is there when Wade’s friends come together.
+        source: { ref: source-wikipedia-deadpool-wolverine }
+    links:
+      - kind: marvel
+        label: Dogpool, in the comics
+        url: https://www.marvel.com/characters/dogpool-earth-103173
+        checked_on: 2026-12-19
+      - kind: wikipedia
+        label: Dogpool
+        url: https://en.wikipedia.org/wiki/Dogpool
+        checked_on: 2026-12-19

@@ -1,0 +1,28 @@
+id: group-damage-control
+type: group
+subtype: organisation
+name: Damage Control
+aliases: [DODC]
+description: A department set up by the US government and Tony Stark to clear up after superhero battles.
+source: { ref: source-wikipedia-mcu-teams, locator: Damage Control }
+bio:
+  - revealed_by: none
+    text: >-
+      It starts in 2012, with the wreckage and alien technology left by
+      {the Battle of New York|concept-battle-of-new-york}. {Tony Stark|character-iron-man} helps to set it up.
+    source: { ref: source-wikipedia-mcu-teams, locator: Damage Control }
+  - revealed_by: film-spider-man-homecoming-2017
+    text: >-
+      Its arrival ruins {Adrian Toomes|character-vulture}, who had the job before. Years later he tries to rob one
+      of its trucks, and to hijack one of its planes.
+    source: { ref: source-wikipedia-homecoming }
+links:
+  - kind: marvel
+    label: Damage Control, in the comics
+    url: https://www.marvel.com/teams-and-groups/damage-control
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Damage Control, in a list of organisations
+    url: https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_teams_and_organizations#Damage_Control
+    checked_on: 2026-12-19
+related: [character-vulture, character-iron-man]

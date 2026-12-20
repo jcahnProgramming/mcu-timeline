@@ -138,3 +138,64 @@
   note: >-
     Used for place coordinates, found by looking up the name or address in its Nominatim geocoder. The locator
     is the map object. Read in December 2026.
+
+# Reference pages behind the Compendium's entries. All read in December 2026.
+- id: source-wikipedia-mcu-characters-a-l
+  name: "Wikipedia: Characters of the Marvel Cinematic Universe, A–L"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_A%E2%80%93L
+
+- id: source-wikipedia-mcu-characters-m-z
+  name: "Wikipedia: Characters of the Marvel Cinematic Universe, M–Z"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_M%E2%80%93Z
+
+- id: source-wikipedia-daredevil-characters
+  name: "Wikipedia: List of Daredevil (TV series) characters"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/List_of_Daredevil_(TV_series)_characters
+
+- id: source-wikipedia-mcu-teams
+  name: "Wikipedia: List of Marvel Cinematic Universe teams and organizations"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_teams_and_organizations
+
+- id: source-wikipedia-mcu-species
+  name: "Wikipedia: List of species and races in the Marvel Cinematic Universe"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/List_of_species_and_races_in_the_Marvel_Cinematic_Universe
+
+- id: source-wikipedia-mcu-features
+  name: "Wikipedia: Features of the Marvel Cinematic Universe"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Features_of_the_Marvel_Cinematic_Universe
+
+- id: source-wikipedia-mcu-multiverse
+  name: "Wikipedia: Multiverse (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Multiverse_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-infinity-stones
+  name: "Wikipedia: Infinity Stones"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Infinity_Stones
+
+- id: source-wikipedia-mcu-loki
+  name: "Wikipedia: Loki (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Loki_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-wade-wilson
+  name: "Wikipedia: Wade Wilson (film character)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Wade_Wilson_(film_character)
+
+- id: source-wikipedia-logan
+  name: "Wikipedia: Logan (film character)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Logan_(film_character)
+
+- id: source-wikipedia-charles-xavier
+  name: "Wikipedia: Charles Xavier (film character)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Charles_Xavier_(film_character)

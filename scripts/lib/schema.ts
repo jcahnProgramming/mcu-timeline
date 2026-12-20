@@ -1,5 +1,7 @@
 // Shape of the YAML source files. Cross-file rules (unique ids, references) live in validate.ts.
 import { z } from 'zod'
+import { EMBLEM_LANES, PATTERNS } from '../../src/compendium/emblem.ts'
+import { hasStrayBrace, plainText } from '../../src/compendium/markup.ts'
 import { youtubeId } from '../../src/recaps/youtube.ts'
 import { endsBeforeStart, parseDate } from './dates.ts'
 
@@ -9,10 +11,29 @@ const id = (pattern: string, example: string) =>
 
 const universeId = id(`universe-${SLUG}`, 'universe-earth-616')
 const sourceId = id(`source-${SLUG}`, 'source-official-timeline-book')
-const text = z.string().trim().min(1, 'must not be empty')
+const text = z
+  .string()
+  .trim()
+  .min(1, 'must not be empty')
+  .refine((s) => plainText(s) === s, 'has a {link|like-this}, which only works in segment names, segment notes and bios')
+/** Text that may link to the Compendium: {the Tesseract|item-tesseract}. */
+const linkedText = z
+  .string()
+  .trim()
+  .min(1, 'must not be empty')
+  .refine((s) => !hasStrayBrace(s), 'has a { or } that isn\'t part of a link; write links as {the Tesseract|item-tesseract}')
 const url = z.url({ protocol: /^https$/, error: 'must be an https URL' })
 const placeId = id(`place-${SLUG}`, 'place-pinewood-studios')
 const placement = z.enum(['official', 'fan-placed'])
+const watchableRef = text
+
+/** The type an entry has, and what its id starts with. "place-" is taken by the real filming places. */
+export const ENTRY_PREFIXES = {
+  character: 'character', item: 'item', group: 'group', concept: 'concept', place: 'story-place',
+} as const
+const entryId = id(`(?:${Object.values(ENTRY_PREFIXES).join('|')})-${SLUG}`, 'character-loki')
+const variantId = id(`(?:${Object.values(ENTRY_PREFIXES).join('|')})-${SLUG}/${SLUG}`, 'character-loki/2012')
+const entryRef = id(`(?:${Object.values(ENTRY_PREFIXES).join('|')})-${SLUG}(?:/${SLUG})?`, 'item-tesseract/616')
 const releaseDate = z.iso.date('must be a real date, YYYY-MM-DD')
 
 export const sourceSchema = z.strictObject({
@@ -170,14 +191,19 @@ const filming = z.union([z.array(filmingLocation).min(1), z.strictObject({ unkno
 const segmentSchema = z
   .strictObject({
     id: text,
-    name: text.max(60, 'must be 60 characters or fewer (see docs/CONTENT.md)'),
+    // As read: a link counts as its words, not its id.
+    name: linkedText.refine((s) => plainText(s).length <= 60, 'must be 60 characters or fewer (see docs/CONTENT.md)'),
     universe: universeId,
     when,
     placement,
     source: citation,
-    note: text.optional(),
+    note: linkedText.optional(),
     crossovers: z.array(crossover).default([]),
     filming: filming.optional(),
+    /** Who and what is in it: ids of Compendium entries, or of one variant where the entry has variants. */
+    appears: z.array(entryRef).default([]),
+    /** Talked about or behind what happens, but not there. Never counted as an appearance. */
+    mentions: z.array(entryRef).default([]),
   })
   .refine((s) => s.placement === 'official' || s.note !== undefined, needsNote)
   .refine(
@@ -267,6 +293,118 @@ const seriesSchema = z.strictObject({
 
 export const titleSchema = z.discriminatedUnion('kind', [standaloneSchema, seriesSchema])
 
+/** Null: safe for anyone, always shown. Otherwise the film or episode that gives it away. "none" is written out on purpose. */
+const revealedBy = watchableRef.transform((s) => (s === 'none' ? null : s))
+
+const emblemSchema = z.strictObject({
+  monogram: z.coerce.string().regex(/^[A-Z0-9]{1,3}$/, 'must be 1 to 3 capital letters or digits').optional(),
+  pattern: z.enum(PATTERNS).optional(),
+  lane: z.coerce.string().pipe(z.enum(EMBLEM_LANES)).optional(),
+})
+
+/** One paragraph of a bio. It stays hidden until the film or episode that reveals it is watched. */
+const chunkSchema = z.strictObject({ revealed_by: revealedBy, text: linkedText, source: citation })
+
+export const LINK_HOSTS = {
+  marvel: /^www\.marvel\.com$/, wikipedia: /^[a-z-]+\.wikipedia\.org$/, 'disney-plus': /^www\.disneyplus\.com$/, other: /./,
+} as const
+
+const seeThemSchema = z
+  .strictObject({
+    kind: z.enum(['marvel', 'wikipedia', 'disney-plus', 'other']),
+    label: text,
+    url,
+    checked_on: z.iso.date('must be a real date, YYYY-MM-DD'),
+  })
+  .refine((l) => !URL.canParse(l.url) || LINK_HOSTS[l.kind].test(new URL(l.url).hostname), {
+    path: ['url'],
+    error: 'is not on the site that "kind" names',
+  })
+
+const required = (what: string) =>
+  z.string({ error: `is required: ${what}` }).trim().min(1, `is required: ${what}`)
+
+/** A picture the owner has the right to use. images.ts checks the file itself. */
+const imageSchema = z.strictObject({
+  file: required('the file\'s name in data/images/compendium/').regex(
+    /^[a-z0-9/-]+\.(?:jpg|jpeg|png|webp)$/,
+    'must be a .jpg, .png or .webp file in data/images/compendium/, never a web address',
+  ),
+  credit: required('who made the picture'),
+  source: z.url({ protocol: /^https$/, error: 'is required: the https page the picture came from' }),
+  alt: required('what the picture shows, for people who can\'t see it'),
+  licence: text.optional(),
+})
+
+/** Also called this. One that gives the story away names the film or episode that does. */
+const alsoCalled = z.union([
+  text.transform((name) => ({ name, revealed_by: null })),
+  z.strictObject({ name: text, revealed_by: revealedBy }),
+], { error: 'must be a name, or {name, revealed_by}' })
+
+const oneLine = text.max(140, 'must be 140 characters or fewer: it is one line')
+const description = z.union([
+  oneLine.transform((line) => ({ text: line, revealed_by: null })),
+  z.strictObject({ text: oneLine, revealed_by: revealedBy }),
+], {
+  error: ({ input }) =>
+    typeof input === 'string'
+      ? (oneLine.safeParse(input).error?.issues[0]?.message ?? 'is not valid')
+      : 'must be one line of text, or {text, revealed_by} when it gives the story away',
+})
+
+/** What entries and variants share. */
+const describedFields = {
+  name: text,
+  aliases: z.array(alsoCalled).default([]),
+  description,
+  played_by: text.optional(),
+  emblem: emblemSchema.optional(),
+  bio: z.array(chunkSchema).default([]), // empty = not written yet
+  links: z.array(seeThemSchema).default([]),
+  image: imageSchema.optional(),
+  source: citation, // for the name, the one line and who plays them
+}
+
+const variantSchema = z.strictObject({
+  id: variantId,
+  ...describedFields,
+  universe: universeId.optional(), // absent = no source we read names it
+  /** The film or episode that first shows there is such a variant. Until it is watched the whole variant is hidden. */
+  introduced_by: revealedBy,
+  promoted: z.boolean().default(false),
+})
+
+export const entrySchema = z
+  .strictObject({
+    id: entryId,
+    type: z.enum(['character', 'item', 'group', 'concept', 'place']),
+    subtype: z.enum(['book', 'tool', 'organisation', 'universe', 'time', 'event']).optional(),
+    ...describedFields,
+    /** For an entry that is a universe in universes.yaml: everything set there counts as an appearance. */
+    universe: universeId.optional(),
+    related: z.array(entryId).default([]),
+    variants: z.array(variantSchema).min(2, 'must list at least two, or be left out').default([]),
+  })
+  .superRefine((e, ctx) => {
+    if (!e.id.startsWith(`${ENTRY_PREFIXES[e.type]}-`)) {
+      ctx.addIssue({ code: 'custom', path: ['id'], message: `must start with "${ENTRY_PREFIXES[e.type]}-" for type "${e.type}"` })
+    }
+    if (e.subtype && !SUBTYPES[e.type]!.includes(e.subtype)) {
+      ctx.addIssue({ code: 'custom', path: ['subtype'], message: `"${e.subtype}" doesn't go with type "${e.type}"` })
+    }
+    if (e.universe && (e.type === 'character' || e.type === 'item')) {
+      ctx.addIssue({ code: 'custom', path: ['universe'], message: 'is for an entry that is itself a universe; a variant can have one' })
+    }
+  })
+
+const SUBTYPES: Record<string, string[]> = {
+  character: [], item: ['book', 'tool'], group: ['organisation'], concept: ['universe', 'time', 'event'], place: [],
+}
+
+export type Entry = z.infer<typeof entrySchema>
+export type Variant = z.infer<typeof variantSchema>
+export type EntryImage = z.infer<typeof imageSchema>
 export type Source = z.infer<typeof sourceSchema>
 export type Place = z.infer<typeof placeSchema>
 export type Universe = z.infer<typeof universeSchema>

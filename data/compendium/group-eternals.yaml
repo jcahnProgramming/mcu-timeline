@@ -1,0 +1,31 @@
+id: group-eternals
+type: group
+name: The Eternals
+description: A team of ten immortal heroes, sent to Earth thousands of years ago.
+source: { ref: source-wikipedia-mcu-species, locator: Eternals }
+bio:
+  - revealed_by: none
+    text: >-
+      The ten are Ajak, Sersi, Ikaris, Kingo, Sprite, Phastos, Makkari, Druig, Gilgamesh and Thena. They arrive in
+      5000 BCE to fight {the Deviants|group-deviants}. They may help people along, but not step into their wars.
+    source: { ref: source-wikipedia-mcu-species, locator: Eternals }
+  - revealed_by: film-eternals-2021
+    text: >-
+      In 1521, with the Deviants gone, they can’t agree on how to treat humankind, and most go their own way.
+    source: { ref: source-wikipedia-eternals }
+  - revealed_by: film-eternals-2021
+    text: >-
+      In 2024 they learn the truth. They were made to keep people alive only until
+      {the Emergence|concept-the-emergence}, which would destroy Earth. They split over it, and in the end they stop
+      it.
+    source: { ref: source-wikipedia-eternals }
+links:
+  - kind: marvel
+    label: Eternals, in the comics
+    url: https://www.marvel.com/teams-and-groups/eternals/in-comics
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Eternals, in a list of species
+    url: https://en.wikipedia.org/wiki/List_of_species_and_races_in_the_Marvel_Cinematic_Universe#Eternals
+    checked_on: 2026-12-19
+related: [character-ajak, character-sersi, character-ikaris, character-phastos, group-deviants]

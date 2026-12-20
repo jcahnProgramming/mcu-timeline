@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { Modal } from '../components/Modal.tsx'
 import {
-  BackToTimeline, ComingSoon, LinkProblem, LoadFailed, Loading, NoMatches, NotEnteredYet, NothingHere,
+  BackToTimeline, ComingSoon, LinkProblem, LoadFailed, Loading, NoAppearances, NoMatches, NoSuchEntry, NotEnteredYet, NothingFound, NothingHere, NotWrittenYet,
 } from '../components/States.tsx'
 import { useToast } from '../components/Toast.tsx'
 import { LoadError } from '../data/db.ts'
@@ -42,6 +42,12 @@ export default function ComponentsPage() {
         </NoMatches>
         <NotEnteredYet>Nobody has added anything here.</NotEnteredYet>
         <NothingHere title="Quiet year"><p>No story in any universe is set this year.</p></NothingHere>
+        <Loading progress={null} shape="entries" />
+        <NotWrittenYet name="Example" />
+        <NoAppearances name="Example" mentions={0} />
+        <NoAppearances name="Example" mentions={2} />
+        <NothingFound query="exmaple" section="Groups" elsewhere={2} onAllSections={() => {}} onClear={() => {}} />
+        <NoSuchEntry id="character-exmaple" />
         <ComingSoon as="h2" title="Map view" actions={<BackToTimeline />}>Every filming location on one map.</ComingSoon>
       </div>
     </div>

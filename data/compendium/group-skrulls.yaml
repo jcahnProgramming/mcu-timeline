@@ -1,0 +1,26 @@
+id: group-skrulls
+type: group
+name: The Skrulls
+description: Aliens who can take anyone’s shape.
+source: { ref: source-wikipedia-mcu-species, locator: Skrulls }
+bio:
+  - revealed_by: none
+    text: >-
+      Because a Skrull can look like anybody, nobody can be sure who is one. {The Kree|group-kree} are at war with
+      them.
+    source: { ref: source-wikipedia-mcu-species, locator: Skrulls }
+  - revealed_by: film-captain-marvel-2019
+    text: >-
+      The ones who come to Earth in 1995, led by Talos, are refugees. They want a new home that the Kree can’t
+      reach. {Captain Marvel|character-captain-marvel} leaves Earth to help them find it.
+    source: { ref: source-wikipedia-captain-marvel }
+links:
+  - kind: marvel
+    label: Skrulls
+    url: https://www.marvel.com/teams-and-groups/skrulls
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Skrulls, in a list of species
+    url: https://en.wikipedia.org/wiki/List_of_species_and_races_in_the_Marvel_Cinematic_Universe#Skrulls
+    checked_on: 2026-12-19
+related: [group-kree, character-captain-marvel]

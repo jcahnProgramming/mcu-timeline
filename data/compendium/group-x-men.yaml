@@ -1,0 +1,26 @@
+id: group-x-men
+type: group
+name: The X-Men
+description: A team of heroes born with powers, from Fox’s films.
+emblem: { monogram: XM, lane: x10005 }
+source: { ref: source-wikipedia-logan }
+bio:
+  - revealed_by: none
+    text: >-
+      The X-Men are mutants, people born with powers. {Charles Xavier|character-charles-xavier} leads them.
+    source: { ref: source-wikipedia-logan }
+  - revealed_by: film-deadpool-and-wolverine-2024
+    text: >-
+      In the home universe of {one Wolverine|character-wolverine/worst} they are all dead, killed by people who
+      hunted mutants.
+    source: { ref: source-wikipedia-logan }
+links:
+  - kind: marvel
+    label: X-Men
+    url: https://www.marvel.com/teams-and-groups/x-men
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: X-Men (film series)
+    url: https://en.wikipedia.org/wiki/X-Men_(film_series)
+    checked_on: 2026-12-19
+related: [character-charles-xavier, character-wolverine, concept-fox-x-men-universe]

@@ -1,0 +1,19 @@
+id: concept-branch
+type: concept
+subtype: time
+name: Branch
+description: A timeline that split off from another one.
+emblem: { lane: loki }
+source: { ref: source-wikipedia-loki-s01e01 }
+bio:
+  - revealed_by: none
+    text: >-
+      Think of history as the trunk of a tree. When something happens that was never meant to, history goes on in
+      two ways from there, and the new one is a branch.
+    source: { ref: source-wikipedia-loki-s01e01 }
+  - revealed_by: series-loki/s01/e01
+    text: >-
+      {The TVA|group-tva} calls whoever caused it a “variant”. It wipes branches out, because it says that separate
+      timelines once went to war with each other.
+    source: { ref: source-wikipedia-loki-s01e01 }
+related: [concept-the-sacred-timeline, concept-loki-2012-branch, group-tva]

@@ -1,0 +1,30 @@
+id: character-iron-man
+type: character
+name: Iron Man
+aliases: [Tony Stark]
+description: A rich inventor who fights in a suit of armour he built himself.
+played_by: Robert Downey Jr.
+source: { ref: source-wikipedia-homecoming }
+bio:
+  - revealed_by: none
+    text: >-
+      Tony Stark is a billionaire and a brilliant engineer, and one of {the Avengers|group-avengers}. He designs his
+      own suits of armour.
+    source: { ref: source-wikipedia-homecoming }
+  - revealed_by: film-spider-man-homecoming-2017
+    text: >-
+      After the Battle of New York he and the US government set up {Damage Control|group-damage-control}, which puts
+      a salvage boss called {Adrian Toomes|character-vulture} out of business. Later he is mentor to the young
+      {Spider-Man|character-spider-man}. He gives him a suit, takes it away when the boy is reckless, and in the end
+      returns it.
+    source: { ref: source-wikipedia-homecoming }
+links:
+  - kind: marvel
+    label: Iron Man, on screen
+    url: https://www.marvel.com/characters/iron-man-tony-stark/on-screen
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Tony Stark (Marvel Cinematic Universe)
+    url: https://en.wikipedia.org/wiki/Tony_Stark_(Marvel_Cinematic_Universe)
+    checked_on: 2026-12-19
+related: [group-avengers, story-place-stark-tower, character-spider-man]

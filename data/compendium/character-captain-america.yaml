@@ -1,0 +1,39 @@
+id: character-captain-america
+type: character
+name: Captain America
+aliases: [Steve Rogers]
+description: A small, sickly man turned into a super-soldier to fight in World War II.
+played_by: Chris Evans
+source: { ref: source-wikipedia-first-avenger }
+bio:
+  - revealed_by: none
+    text: >-
+      Steve Rogers is a young man from New York who keeps trying to join the army, and is turned away for his size
+      and poor health. A scientist, Dr. Abraham Erskine, gives him another way in.
+    source: { ref: source-wikipedia-first-avenger }
+  - revealed_by: film-captain-america-the-first-avenger-2011
+    text: >-
+      Erskine’s experiment makes him taller and far stronger. A spy then kills Erskine, and the formula is lost with
+      him. The army uses Steve to sell war bonds, in a costume.
+    source: { ref: source-wikipedia-first-avenger }
+  - revealed_by: film-captain-america-the-first-avenger-2011
+    text: >-
+      In 1943 he goes behind enemy lines to rescue captured soldiers, and from then on he leads a team against
+      {Hydra|group-hydra}. In 1945 he stops Hydra from bombing American cities. The only way is to crash their plane
+      in the Arctic with himself on board.
+    source: { ref: source-wikipedia-first-avenger }
+  - revealed_by: film-captain-america-the-first-avenger-2011
+    text: >-
+      He isn’t killed but frozen. He wakes up almost 70 years later and runs out into modern Times Square, where
+      {Nick Fury|character-nick-fury} tells him how long he has slept.
+    source: { ref: source-wikipedia-first-avenger }
+links:
+  - kind: marvel
+    label: Captain America, on screen
+    url: https://www.marvel.com/characters/captain-america-steve-rogers/on-screen
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Steve Rogers (Marvel Cinematic Universe)
+    url: https://en.wikipedia.org/wiki/Steve_Rogers_(Marvel_Cinematic_Universe)
+    checked_on: 2026-12-19
+related: [group-avengers, character-johann-schmidt, group-hydra]

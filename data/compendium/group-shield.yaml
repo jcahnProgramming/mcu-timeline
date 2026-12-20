@@ -1,0 +1,29 @@
+id: group-shield
+type: group
+subtype: organisation
+name: S.H.I.E.L.D.
+description: A spy agency that deals with superhuman and alien threats.
+emblem: { monogram: SH }
+source: { ref: source-wikipedia-mcu-teams, locator: S.H.I.E.L.D. }
+bio:
+  - revealed_by: none
+    text: >-
+      S.H.I.E.L.D. was founded after World War II. The letters stand for Strategic Homeland Intervention,
+      Enforcement, and Logistics Division.
+    source: { ref: source-wikipedia-mcu-teams, locator: S.H.I.E.L.D. }
+  - revealed_by: film-captain-marvel-2019
+    text: >-
+      In 1995 its agents look into a woman who fell out of the sky over Los Angeles. One of them,
+      {Nick Fury|character-nick-fury}, ends up helping her against his own boss, because {a Skrull|group-skrulls}
+      has taken the boss’s place.
+    source: { ref: source-wikipedia-captain-marvel }
+links:
+  - kind: marvel
+    label: S.H.I.E.L.D.
+    url: https://www.marvel.com/teams-and-groups/s-h-i-e-l-d
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: S.H.I.E.L.D., in a list of organisations
+    url: https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_teams_and_organizations#S.H.I.E.L.D.
+    checked_on: 2026-12-19
+related: [character-nick-fury, group-avengers]

@@ -34,14 +34,15 @@ seasons:
             January 2024, placing this season after I Am Groot and before Avengers Age of Ultron.
         segments:
           - id: series-daredevil/s01/e01/accident
-            name: Young Matt Murdock is blinded in an accident (flashback)
+            name: Young {Matt Murdock|character-daredevil} is blinded in an accident (flashback)
             universe: universe-earth-616
             when: { undated: true }
             placement: fan-placed
             source: { ref: source-wdtp-daredevil-s01 }
             note: >-
-              Matt Murdock grows up to be Daredevil, a masked crime-fighter. No source we read gives a
-              year. The fan article cited here says these flashbacks can't be dated.
+              He grows up to be Daredevil, a masked crime-fighter. No source we read gives a year. The fan
+              article cited here says these flashbacks can't be dated.
+            appears: [character-daredevil]
             filming:
               - place: place-samuel-marx-triangle
                 depicts: The New York street where young Matt is blinded
@@ -54,11 +55,19 @@ seasons:
             placement: fan-placed
             source: { ref: source-wdtp-daredevil-s01 }
             note: >-
-              The lawyers are Matt Murdock, who is secretly Daredevil, and his friend Foggy Nelson. Their
-              client is Karen Page, accused of murder. No official year was found. Disney+ gives only an order: after
-              Guardians of the Galaxy Vol. 2 (fall 2014 in Marvel's book) and before Avengers: Age of
-              Ultron (spring 2015). The fan article cited here argues for 2014, from a line about two
-              years having passed.
+              The lawyers are Matt Murdock, who is secretly {Daredevil|character-daredevil}, and his friend
+              {Foggy Nelson|character-foggy-nelson}. Their client is {Karen Page|character-karen-page},
+              accused of murder. No official year was found. Disney+ gives only an order: after Guardians of
+              the Galaxy Vol. 2 (fall 2014 in Marvel's book) and before Avengers: Age of Ultron (spring 2015).
+              The fan article cited here argues for 2014, from a line about two years having passed.
+            appears:
+              - character-daredevil
+              - character-foggy-nelson
+              - character-karen-page
+              - character-wesley
+              - character-farnum
+              - group-union-allied
+            mentions: [concept-battle-of-new-york]
             filming:
               - place: place-hooper-street-south-4th-street
                 depicts: The outside of the Nelson and Murdock office

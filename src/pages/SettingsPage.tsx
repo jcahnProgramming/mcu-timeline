@@ -194,7 +194,8 @@ function SpoilerSettings() {
       <ShieldSwitch />
       <p className="muted">
         While it is on, anything you haven’t ticked as watched keeps its story to itself: what each part is about, notes,
-        recaps and what filming places stood in for. Titles, dates and universes always show. You can reveal one thing at
+        recaps, what filming places stood in for, and the parts of a Compendium entry that give something away. Titles, dates,
+        universes and the names of entries always show. You can reveal one thing at
         a time, until you leave the page.
       </p>
     </section>
@@ -269,7 +270,7 @@ function DataFacts() {
     <section className="panel settings-card" aria-labelledby="data-heading">
       <h2 id="data-heading" className="disp">Data</h2>
       <DatabaseResult as="h2" state={useDatabase(summarizeData)}>
-        {({ titles, episodes, segments, universes, places, sources, official, fanPlaced }) => (
+        {({ titles, episodes, segments, universes, places, sources, entries, variants, official, fanPlaced }) => (
           <dl>
             <dt className="cap">App</dt>
             <dd className="mono">v{currentVersion}</dd>
@@ -282,6 +283,7 @@ function DataFacts() {
               {[
                 countLabel(titles, 'title'), countLabel(episodes, 'episode'), countLabel(segments, 'segment'),
                 countLabel(universes, 'universe'), countLabel(places, 'place'), countLabel(sources, 'source'),
+                countLabel(entries, 'Compendium entry', 'Compendium entries'), countLabel(variants, 'variant'),
               ].map((count) => count.replace(' ', '\u00a0')).join(' · ')}
             </dd>
             <dt className="cap">Placement</dt>

@@ -1,0 +1,6 @@
+id: character-farnum
+type: character
+name: Farnum
+description: An officer blackmailed by a crime boss’s assistant.
+source: { ref: source-mcu-location-scout, locator: Abe Lebewohl Park }
+related: [character-wesley]

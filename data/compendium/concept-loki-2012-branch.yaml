@@ -1,0 +1,15 @@
+id: concept-loki-2012-branch
+type: concept
+subtype: time
+universe: universe-loki-2012-branch
+name: Loki’s 2012 branch
+description: A timeline that split off from the main one in 2012.
+emblem: { monogram: L12 }
+source: { ref: source-wikipedia-loki-s01e01 }
+bio:
+  - revealed_by: series-loki/s01/e01
+    text: >-
+      It splits off when {Loki|character-loki/2012} escapes with {the Tesseract|item-tesseract/2012} after the
+      Battle of New York. The TVA soon catches him.
+    source: { ref: source-wikipedia-loki-s01e01 }
+related: [concept-branch, concept-the-sacred-timeline]

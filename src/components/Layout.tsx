@@ -16,6 +16,11 @@ const DESTINATIONS: Destination[] = [
   { to: '/checklist', name: 'Checklist', icon: <path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8" /> },
   { to: '/build', name: 'Build a list', shortName: 'Build', icon: <path d="M4 6h16M4 12h10M4 18h6M18 14v6M15 17h6" /> },
   {
+    to: '/compendium',
+    name: 'Compendium',
+    icon: <path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z" />,
+  },
+  {
     to: '/settings',
     name: 'Settings',
     icon: <path d="M12 3v3M12 18v3M3 12h3M18 12h3M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />,

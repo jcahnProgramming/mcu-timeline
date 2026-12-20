@@ -30,14 +30,23 @@ seasons:
           source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
         segments:
           - id: series-loki/s01/e01/tesseract-escape
-            name: Loki, a captured villain, escapes with a powerful relic
+            name: '{Loki|character-loki/2012}, a captured villain, escapes with {the Tesseract|item-tesseract/2012}'
             universe: universe-loki-2012-branch
             when: { start: 2012, precision: year }
             placement: official
             source: { ref: source-marvel-loki-e1-report, via: source-wikipedia-loki-s01e01 }
             note: >-
-              Loki is the Norse god of mischief, caught after leading an alien attack on New York. The
-              relic is the Tesseract, a glowing cube that holds enormous power.
+              He was caught after leading {an alien attack on New York|concept-battle-of-new-york}.
+              {The TVA|group-tva} soon catches up with him.
+            appears:
+              - character-loki/2012
+              - item-tesseract/2012
+              - group-avengers
+              - character-iron-man
+              - story-place-stark-tower
+              - group-tva
+              - concept-branch
+            mentions: [concept-battle-of-new-york]
             crossovers:
               - universe: universe-earth-616
                 note: This timeline splits off from the main one after the Battle of New York, an alien attack in 2012.
@@ -50,14 +59,15 @@ seasons:
                   scene is not placed. Guides think it was a studio set but do not know.
 
           - id: series-loki/s01/e01/tva
-            name: Time police put Loki on trial, then ask for his help
+            name: '{The TVA|group-tva} puts {Loki|character-loki/2012} on trial, then asks for his help'
             universe: universe-tva
             when: { outside_time: true }
             placement: official
             source: { ref: source-in-title, via: source-wikipedia-loki-s01e01 }
             note: >-
-              The time police are the TVA (Time Variance Authority), a bureaucracy outside time that
-              polices the timeline. One of its agents, Mobius, wants Loki's help to catch a killer.
+              One of its agents, {Mobius|character-mobius}, wants Loki's help to catch a killer.
+            appears: [character-loki/2012, character-mobius]
+            mentions: [concept-the-sacred-timeline, concept-branch, group-avengers]
             filming:
               - place: place-trilith-studios
                 depicts: The Time Variance Authority
@@ -67,33 +77,37 @@ seasons:
                   archive, in its account of episode 2.
 
           - id: series-loki/s01/e01/aix-en-provence
-            name: A time-police agent investigates murders in France
+            name: A {TVA|group-tva} agent investigates murders in France
             universe: universe-earth-616
             when: { start: 1549, precision: year }
             placement: official
             source: { ref: source-marvel-loki-e1-report }
             note: >-
-              The agent is Mobius, of the TVA, a bureaucracy that polices time. The dead are Minutemen,
-              its armed officers. The town is Aix-en-Provence. The date is Marvel's, but its page blocks
-              automated reading, so we read it in a search engine's extract. Placing this in the Sacred
-              Timeline, the main Marvel universe, is our own reading. It may belong to a branch, a
-              timeline that split off.
+              The agent is {Mobius|character-mobius}, and the dead are {Minutemen|group-minutemen}, the TVA's
+              armed officers. The town is Aix-en-Provence. The date is Marvel's, but its page blocks automated
+              reading, so we read it in a search engine's extract. Placing this in the Sacred Timeline, the
+              main Marvel universe, is our own reading. It may belong to {a branch|concept-branch}, a timeline
+              that split off.
+            appears: [character-mobius, group-tva, group-minutemen]
+            mentions: [concept-branch]
             filming:
               - place: place-westview-cemetery-abbey
                 depicts: The church in Aix-en-Provence, France
                 source: { ref: source-atlas-of-wonders-loki }
 
           - id: series-loki/s01/e01/salina
-            name: Time police are ambushed in Oklahoma
+            name: '{TVA|group-tva} officers are ambushed in Oklahoma'
             universe: universe-earth-616
             when: { start: 1858, precision: year }
             placement: official
             source: { ref: source-marvel-loki-e1-report }
             note: >-
-              The victims are Minutemen, armed officers of the TVA, a bureaucracy that polices time. The
-              place is Salina. The date is Marvel's, but its page blocks automated reading, so we read it
-              in a search engine's extract. Placing this in the Sacred Timeline, the main Marvel universe,
-              is our own reading. It may belong to a branch, a timeline that split off.
+              The victims are {Minutemen|group-minutemen}, the TVA's armed officers. The place is Salina. The
+              date is Marvel's, but its page blocks automated reading, so we read it in a search engine's
+              extract. Placing this in the Sacred Timeline, the main Marvel universe, is our own reading. It
+              may belong to {a branch|concept-branch}, a timeline that split off.
+            appears: [group-tva, group-minutemen]
+            mentions: [concept-branch]
             filming:
               unknown: true
               note: >-
@@ -101,15 +115,16 @@ seasons:
                 other source read covers it.
 
           - id: series-loki/s01/e01/db-cooper
-            name: Loki hijacks a plane as D. B. Cooper (flashback)
+            name: '{Loki|character-loki/616} hijacks a plane as D. B. Cooper (flashback)'
             universe: universe-earth-616
             when: { start: 1971, precision: year }
             placement: fan-placed
             source: { ref: source-wikipedia-loki-s01e01 }
             note: >-
-              D. B. Cooper is the name given to a real hijacker who was never identified. No official date
-              was found for this scene, so we use 1971, the year of the real hijacking. The article cited
-              here confirms the scene and that it is set in the 1970s, but not the exact year.
+              D. B. Cooper is the name given to a real hijacker who was never identified. No official date was
+              found for this scene, so we use 1971, the year of the real hijacking. The article cited here
+              confirms the scene and that it is set in the 1970s, but not the exact year.
+            appears: [character-loki/616]
             filming:
               unknown: true
               note: Articles cover the story behind the scene. None read says where it was shot.

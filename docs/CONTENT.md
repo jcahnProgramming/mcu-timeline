@@ -1,6 +1,6 @@
 # Content guide
 
-How to write everything a visitor reads: segment names, notes, universe descriptions and the app's own text. It is
+How to write everything a visitor reads: segment names, notes, Compendium entries, universe descriptions and the app's own text. It is
 mandatory. `CLAUDE.md` says what data may claim; this says how to word it.
 
 **Write for someone who has never seen a Marvel film.** If they would have to look something up, rewrite it.
@@ -9,26 +9,28 @@ mandatory. `CLAUDE.md` says what data may claim; this says how to word it.
 
 Say **who does what**, in plain words.
 
-- Sentence case, present tense, no full stop. "Monsters attack the city of Babylon".
+- Sentence case, present tense, no full stop. "Deviants attack the city of Babylon".
 - **Aim for 40 to 50 characters. The build refuses more than 60.** Names share a crowded
   timeline and a narrow year panel. Phones cut long ones short, so put what matters first.
-- Use a name on its own only if people know it without seeing the film: Captain America, Spider-Man, Loki, the Avengers.
-  Otherwise say what the person is: "a salvage boss", "a Nazi officer". Their name goes in the note.
-- No lore terms, unless the term is the title itself ("The Eternals, immortal heroes, arrive…").
+- A lore term may be named **if it is linked to its Compendium entry**: `steals {the Tesseract|item-tesseract/616}`. Do it when
+  the name carries meaning, above all when the same thing turns up elsewhere. "A powerful relic" hides that two thefts are of one cube.
+- Where the name would mean nothing and leads nowhere, still say what it is: "a salvage boss", "a Nazi officer".
+- The 60 characters count what people read. The id in a link is free.
 - Add "(flashback)" or "(mid-credits)" at the end when the scene is one.
 - Don't repeat the title or the year. They are shown next to the name.
 
 | Instead of | Write |
 | --- | --- |
-| Deviants attack Babylon | Monsters attack the city of Babylon |
+| A Nazi officer steals a powerful relic | A Nazi officer steals {the Tesseract\|item-tesseract/616} |
 | Toomes loses the Battle of New York clean-up contract | A salvage boss loses the job of clearing up New York |
-| Minutemen are ambushed in Salina, Oklahoma | Time police are ambushed in Oklahoma |
+| Minutemen are ambushed in Salina, Oklahoma | {TVA\|group-tva} officers are ambushed in Oklahoma |
 
 ## Notes
 
 Every segment has a note, in this order:
 
-1. **Who and what.** Name the people the segment name described, and explain each lore term. One to three sentences.
+1. **Who and what.** Name the people the segment name described, and link each lore term. Add what this segment needs and the
+   entry doesn't say. One to three sentences.
 2. **Where the date comes from**, if it is fan-placed, uncertain or disputed. The facts stay exact: which source, what
    it says, and why we chose it. Never drop one to make the text shorter.
 
@@ -43,17 +45,36 @@ Short sentences. "We" is whoever keeps this data. Say what a source is the first
 
 A lore term is any person, group, place, object or event that exists only in these stories.
 
-- Never assume one. Give it a short plain explanation the first time it appears: "the TVA, a bureaucracy that polices time".
-- **Each note stands alone.** People open a single segment, so a term explained in another note isn't explained here.
-- Use the wording in [compendium-terms.md](compendium-terms.md), so a thing is always described the same way. Shorten it, but
-  don't contradict it.
-- A new term goes in that file in the same change, with the ids it appears in. The list becomes the Compendium's first entries.
-- Until the Compendium exists, explanations are plain text. Don't link them.
+- **Link it, and it needs no explanation.** `{the TVA|group-tva}` shows a card that says what the TVA is. Don't explain it again
+  in the sentence.
+- **Not linked? Explain it** the first time it appears: "the TVA, a bureaucracy that polices time".
+- **Link the first mention only**, in a name and its note together. The build refuses a second.
+- Link the variant that is really there: `item-tesseract/2012`, not `/616`. The build refuses an entry that has variants.
+- The words in a link must still read well alone, for anyone who doesn't open it. "The officer is {Johann Schmidt|…}, the
+  leader of {Hydra|…}."
+- **Each note stands alone.** People open a single segment, so link a term even if another note does.
+- Whatever is linked also goes under the segment's `appears` or `mentions`.
+- A new term gets an entry in the same change. If you can't write one, add it to [compendium-terms.md](compendium-terms.md) and
+  explain it in the note.
+- Links work in segment names, segment notes and Compendium stories. Nowhere else.
 - Universe names are lore too. Each has a one-line `description` in `data/universes.yaml`, shown next to it.
+
+## Compendium entries
+
+- **Name**: what people call it. Their other names go in `aliases`.
+- **Description**: one line, 140 characters at most, that says who or what it is. For a concept or place it is the definition.
+  It is always shown, so it gives nothing away. If that can't be done, say which title reveals it.
+- **Story**: short parts, in the order things happen. Each comes from one title and names it in `revealed_by`.
+  `none` is for what anyone may know before they start: the premise, never an event.
+- Put a part under the title that **first** shows it, and only if that title is in the data.
+- A variant needs a title in the data that shows it. Having heard of one isn't enough.
+- No story? Leave `bio` out. The page says it isn't written yet. Don't pad.
+- Don't say who is alive, dead or "really" someone in a name, description, label or alt text.
 
 ## Spoilers
 
 - A name or note may say what happens. The spoiler shield hides both until the title is ticked as watched.
+- **An entry's name and id are never hidden**, and nor are its links to other sites. A variant's are, until its title is watched.
 - Still, keep a title's big twist out of the **name** when a plainer one works. It can wait for the film itself: don't put
   it in the note unless the segment makes no sense without it.
 - **A universe's `description` is never hidden.** It says what the universe is, never what happens in it.
@@ -82,7 +103,7 @@ How sure we are:
 ## The app's own words
 
 Some words have a fixed meaning here, and people meet them cold: segment, universe, lane, official, fan-placed, approximate,
-crossover, outside time, date unknown, not checked first-hand.
+crossover, variant, outside time, date unknown, not checked first-hand.
 
 - Their meanings are in `src/components/terms.ts` and nowhere else. One or two plain sentences each.
 - Any screen that uses one shows `<Meanings>` near it, with the terms and universes that screen uses. It is the fold-out
@@ -105,6 +126,6 @@ and say so in your report. Vaguer and true beats vivid and unsupported.
 ## Before you commit
 
 - Read the name alone. Would someone who hasn't seen it know who, and what happens?
-- Read the note alone. Is every name and term explained?
-- Is every new term in `compendium-terms.md`?
+- Read the note alone. Is every name and term linked or explained?
+- Is everyone and everything in the segment under `appears`?
 - `npm run build-db`, then look at it on the timeline at desktop and phone width.

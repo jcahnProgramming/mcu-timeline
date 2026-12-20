@@ -1,6 +1,7 @@
 // The spoiler shield's rules. Hidden text is taken out here, before anything is drawn, so it is never in the page: not for
 // a screen reader, not in a label or tooltip, not for "find in page". Never hide text with CSS instead.
-import type { Filming, Recap, Segment, Watchable } from '../data/queries.ts'
+import type { Emblem } from '../compendium/emblem.ts'
+import type { AppearanceKind, Compendium, Entry, Filming, Recap, Segment, Watchable } from '../data/queries.ts'
 
 export type Shield = {
   on: boolean
@@ -34,6 +35,7 @@ export function shieldSegment(segment: Segment, shield: Shield): Segment {
   return {
     ...segment,
     name: partName(segment),
+    linkedName: partName(segment),
     note: null,
     locator: null,
     crossovers: segment.crossovers.map((crossover) => ({ ...crossover, note: '' })),
@@ -57,3 +59,100 @@ export function shieldFilming(filming: Filming, hidden: boolean): Filming {
 /** Every film or episode a recap gives away. For a series or season, all of it that has been entered. */
 export const coveredBy = ({ ownerId }: Pick<Recap, 'ownerId'>, watchables: Watchable[]) =>
   watchables.filter((item) => [item.id, item.titleId, item.episode?.seasonId].includes(ownerId)).map(({ id }) => id)
+
+/** What an entry's page and its previews are drawn from. Whatever is hidden isn't in here at all. */
+export type ShownEntry = Omit<Entry, 'description' | 'aliases' | 'bio' | 'variants'> & {
+  /**
+   * True for a variant that nobody has revealed. It has no name, emblem, actor, universe, picture or links then. Its id stays,
+   * to reveal it by: never put that in an address or an attribute. So do its appearances, which go through `shieldSegment`.
+   */
+  hidden: boolean
+  description: string | null
+  aliases: string[]
+  bio: (Omit<Entry['bio'][number], 'text'> & { /** Its name for the shield. */ id: string; text: string | null })[]
+  variants: ShownEntry[]
+}
+
+/** The same for every hidden variant, so it says nothing about which one it is. */
+const HIDDEN_EMBLEM: Emblem = { monogram: '?', pattern: 'hatch', lane: 'unknown' }
+
+export const hidesVariant = (shield: Shield, { id, introducedBy }: Pick<Entry, 'id' | 'introducedBy'>) =>
+  introducedBy !== null && isHidden(shield, id, [introducedBy])
+
+/**
+ * An entry as it may be shown. Its name, type and emblem always stay. A one-line description, another name or a part of the
+ * bio goes while the title that gives it away is unwatched.
+ *
+ * A variant is different: that it exists at all can be the surprise. So until the title that brings it in is watched, only
+ * "A variant from …" is left, and the count.
+ */
+export function shieldEntry(entry: Entry, shield: Shield, names: Compendium['watchableNames']): ShownEntry {
+  const shows = (id: string, revealedBy: string | null) => revealedBy === null || !isHidden(shield, id, [revealedBy])
+  if (hidesVariant(shield, entry)) {
+    return {
+      ...entry,
+      hidden: true,
+      name: `A variant from ${names.get(entry.introducedBy!) ?? 'another title'}`,
+      description: null, aliases: [], playedBy: null, universe: null, emblem: HIDDEN_EMBLEM, image: null, bio: [], links: [], related: [],
+      variants: [], source: '', sourceUrl: null, locator: null, via: null, viaUrl: null,
+    }
+  }
+  return {
+    ...entry,
+    hidden: false,
+    description: shows(`${entry.id}#description`, entry.descriptionRevealedBy) ? entry.description : null,
+    aliases: entry.aliases.filter(({ revealedBy }, i) => shows(`${entry.id}#alias-${i}`, revealedBy)).map(({ name }) => name),
+    // An alt text says what the picture shows, so it waits for the same title as the description.
+    image: shows(`${entry.id}#description`, entry.descriptionRevealedBy) ? entry.image : null,
+    // A locator can be a name that isn't out yet.
+    locator: shield.on ? null : entry.locator,
+    bio: entry.bio.map((chunk, i) => {
+      const id = `${entry.id}#bio-${i}`
+      const shown = shows(id, chunk.revealedBy)
+      const locator = shown && (chunk.revealedBy !== null || !shield.on) ? chunk.locator : null
+      return { ...chunk, id, text: shown ? chunk.text : null, locator }
+    }),
+    variants: entry.variants.map((variant) => shieldEntry(variant, shield, names)),
+  }
+}
+
+/** Everything on an entry's page that a reveal can open, the hidden parts of its variants included. */
+export function hiddenIn(entry: Entry, shield: Shield): string[] {
+  const parts: [id: string, revealedBy: string | null][] = [
+    [entry.id, entry.introducedBy],
+    [`${entry.id}#description`, entry.descriptionRevealedBy],
+    ...entry.aliases.map(({ revealedBy }, i): [string, string | null] => [`${entry.id}#alias-${i}`, revealedBy]),
+    ...entry.bio.map(({ revealedBy }, i): [string, string | null] => [`${entry.id}#bio-${i}`, revealedBy]),
+  ]
+  return [
+    ...parts.filter(([id, revealedBy]) => revealedBy !== null && isHidden(shield, id, [revealedBy])).map(([id]) => id),
+    ...entry.variants.flatMap((variant) => hiddenIn(variant, shield)),
+  ]
+}
+
+/**
+ * Who and what to list for a segment. Nobody while the segment itself is hidden, because who turns up is part of its story.
+ * A hidden variant goes as its entry. The universe the segment is set in is left out: the row already says so.
+ */
+export function shownInSegment(
+  segment: Pick<Segment, 'id' | 'watchableId'>, compendium: Compendium, shield: Shield,
+): { id: string; name: string; kind: AppearanceKind }[] {
+  if (hidesSegment(shield, segment)) return []
+  const shown: { id: string; name: string; kind: AppearanceKind }[] = []
+  const named = new Set<string>()
+  for (const { id, kind } of compendium.inSegment.get(segment.id) ?? []) {
+    if (kind === 'setting') continue
+    const entry = compendium.byId.get(id)!
+    const parent = entry.parentId === null ? null : compendium.byId.get(entry.parentId)!
+    if (parent && hidesVariant(shield, entry)) {
+      if (!named.has(parent.id)) shown.push({ id: parent.id, name: parent.name, kind })
+      named.add(parent.id)
+      continue
+    }
+    // "Loki", not "Loki who got away in 2012". The link goes to the right one. A second variant needs its own name.
+    const own = parent === null || entry.promoted || named.has(parent.id)
+    if (parent && !own) named.add(parent.id)
+    shown.push({ id, name: own ? entry.name : parent.name, kind })
+  }
+  return shown
+}

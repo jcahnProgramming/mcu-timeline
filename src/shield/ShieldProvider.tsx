@@ -5,7 +5,7 @@ import { loadCatalog } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
 import type { Shield } from './shield.ts'
 
-type ShieldContext = { shield: Shield; reveal: (id: string) => void }
+type ShieldContext = { shield: Shield; reveal: (...ids: string[]) => void }
 const Context = createContext<ShieldContext | null>(null)
 
 const NONE: ReadonlySet<string> = new Set()
@@ -27,7 +27,7 @@ export function ShieldProvider({ view, children }: { view: string; children: Rea
         watched: catalog.status === 'ready' ? readWatched(progress, catalog.data).ids : NONE,
         revealed: during === now ? revealed : NONE,
       },
-      reveal: (id) => setRevealed((before) => ({ ...before, revealed: new Set([...before.revealed, id]) })),
+      reveal: (...ids) => setRevealed((before) => ({ ...before, revealed: new Set([...before.revealed, ...ids]) })),
     }),
     [on, catalog, progress, revealed, during, now],
   )

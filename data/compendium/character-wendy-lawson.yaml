@@ -1,0 +1,26 @@
+id: character-wendy-lawson
+type: character
+name: Dr. Wendy Lawson
+aliases:
+  - { name: Mar-Vell, revealed_by: film-captain-marvel-2019 }
+description: The scientist who designed the engine Carol Danvers tested.
+played_by: Annette Bening
+source: { ref: source-wikipedia-captain-marvel }
+bio:
+  - revealed_by: none
+    text: >-
+      Dr. Lawson is a physicist at {Project Pegasus|story-place-project-pegasus} in the 1980s. She is working on an
+      engine meant to reach the speed of light.
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Mar-Vell / Wendy Lawson }
+  - revealed_by: film-captain-marvel-2019
+    text: >-
+      She is not human. Her real name is Mar-Vell, and she is a {Kree|group-kree} scientist who turned against her
+      people’s war. The engine was meant to carry {Skrull|group-skrulls} refugees to safety. A Kree officer kills
+      her in 1989, before she can destroy it.
+    source: { ref: source-wikipedia-captain-marvel }
+links:
+  - kind: wikipedia
+    label: Characters of the films, M to Z, with Lawson near the top
+    url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_M%E2%80%93Z
+    checked_on: 2026-12-19
+related: [character-captain-marvel, story-place-project-pegasus]

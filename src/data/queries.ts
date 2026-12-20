@@ -1,5 +1,6 @@
 // Every SQL statement the app runs lives here. Components call these functions instead.
 import type { Database, SqlValue } from 'sql.js'
+import type { Emblem } from '../compendium/emblem.ts'
 import type { SegmentDate } from './formatDate.ts'
 
 export type Placement = 'official' | 'fan-placed'
@@ -60,7 +61,10 @@ export type Watchable = {
 
 export type Segment = {
   id: string
+  /** As read, for labels and anything else that can't hold a link. */
   name: string
+  /** The name with its {text|id} links to the Compendium. Show it with `Linked`, and the note too. */
+  linkedName: string
   /** Where it comes among the parts of its film or episode, from 1, and how many there are. */
   part: number
   parts: number
@@ -123,6 +127,50 @@ export type Recap = {
 export type SegmentAtPlace = { segment: Segment; filming: Omit<FilmingLocation, 'place'> }
 
 export type PlaceDetail = Place & { note: string | null; coordinatesFrom: { source: string; url: string | null; locator: string | null } }
+
+export type EntryType = 'character' | 'item' | 'group' | 'concept' | 'place'
+export type EntrySubtype = 'book' | 'tool' | 'organisation' | 'universe' | 'time' | 'event'
+
+/** appears: it is there. mentioned: only talked about. setting: the segment is set in the universe the entry is about. */
+export type AppearanceKind = 'appears' | 'mentioned' | 'setting'
+
+/** One paragraph of a bio. Null `revealedBy` is safe for anyone; otherwise that film or episode gives it away. */
+export type BioChunk = { revealedBy: string | null; text: string } & Citation
+
+export type SeeThemLink = { kind: 'marvel' | 'wikipedia' | 'disney-plus' | 'other'; label: string; url: string; checkedOn: string }
+
+export type EntryImage = {
+  file: string; width: number; height: number; alt: string; credit: string; sourceUrl: string; licence: string | null
+}
+
+/** A Compendium entry, or one variant of one. */
+export type Entry = {
+  id: string
+  type: EntryType
+  subtype: EntrySubtype | null
+  name: string
+  description: string
+  descriptionRevealedBy: string | null
+  aliases: { name: string; revealedBy: string | null }[]
+  playedBy: string | null
+  /** A variant's home, or the universe an entry is about. Null when neither applies or no source says. */
+  universe: { id: string; name: string } | null
+  emblem: Emblem
+  image: EntryImage | null
+  /** Empty when nobody has written it yet. */
+  bio: BioChunk[]
+  links: SeeThemLink[]
+  related: string[]
+  /** Null for anything but a variant. */
+  parentId: string | null
+  /** Variants only: what first shows that there is such a variant. It hides all of it. */
+  introducedBy: string | null
+  /** A variant with a page of its own. */
+  promoted: boolean
+  variants: Entry[]
+  /** Its own. An entry with variants has none: see `appearancesOf`. */
+  appearances: { segmentId: string; kind: AppearanceKind }[]
+} & Citation
 
 type Row = Record<string, SqlValue>
 
@@ -286,6 +334,8 @@ export type DataSummary = {
   universes: number
   places: number
   sources: number
+  entries: number
+  variants: number
   /** Segments by who placed them. The two add up to `segments`. */
   official: number
   fanPlaced: number
@@ -300,6 +350,8 @@ export function summarizeData(db: Database): DataSummary {
             (SELECT count(*) FROM universes) AS universes,
             (SELECT count(*) FROM places) AS places,
             (SELECT count(*) FROM sources) AS sources,
+            (SELECT count(*) FROM entries WHERE parent_id IS NULL) AS entries,
+            (SELECT count(*) FROM entries WHERE parent_id IS NOT NULL) AS variants,
             (SELECT count(*) FROM segments WHERE placement = 'official') AS official,
             (SELECT count(*) FROM segments WHERE placement = 'fan-placed') AS fan_placed`,
   )
@@ -311,6 +363,8 @@ export function summarizeData(db: Database): DataSummary {
     universes: count('universes'),
     places: count('places'),
     sources: count('sources'),
+    entries: count('entries'),
+    variants: count('variants'),
     official: count('official'),
     fanPlaced: count('fan_placed'),
   }
@@ -350,7 +404,7 @@ export function listSegments(db: Database, titleId: string | null = null): Segme
   const crossovers = crossoversBy(db, 'segment_id')
   const rows = all(
     db,
-    `SELECT g.id, g.name, g.watchable_id, g.universe_id,
+    `SELECT g.id, g.name, g.name_linked, g.watchable_id, g.universe_id,
             row_number() OVER (PARTITION BY g.watchable_id ORDER BY g.position) AS part,
             count(*) OVER (PARTITION BY g.watchable_id) AS parts, u.name AS universe_name, u.designation,
             g.time_kind, g.start_year, g.start_month, g.start_day, g.end_year, g.end_month, g.end_day,
@@ -377,6 +431,7 @@ export function listSegments(db: Database, titleId: string | null = null): Segme
     return {
       id: text(row, 'id'),
       name: text(row, 'name'),
+      linkedName: textOrNull(row, 'name_linked') ?? text(row, 'name'),
       part: number(row, 'part'),
       parts: number(row, 'parts'),
       watchableId: text(row, 'watchable_id'),
@@ -509,7 +564,7 @@ export type Found = {
 }
 export type Lookup = Found | 'not-found' | 'nothing-entered'
 
-function lookUp(db: Database, table: 'titles' | 'places', select: string, id: string): Lookup {
+function lookUp(db: Database, table: 'titles' | 'places' | 'entries', select: string, id: string): Lookup {
   // A retired id still finds the entry that replaced it.
   const [alias] = all(db, 'SELECT new_id FROM id_aliases WHERE old_id = ?', [id])
   const live = alias ? text(alias, 'new_id') : id
@@ -536,3 +591,124 @@ export const findTitle = (db: Database, id: string): Lookup =>
 /** Names a filming place. `context` is where it is. */
 export const findPlace = (db: Database, id: string): Lookup =>
   lookUp(db, 'places', `SELECT name, city || ', ' || region || ', ' || country AS context FROM places WHERE id = ?1`, id)
+
+export type Compendium = {
+  /** In alphabetical order, leaving out "The", with variants inside their entry. */
+  entries: Entry[]
+  /** Every entry and every variant. */
+  byId: Map<string, Entry>
+  /** Who and what is in each segment, in the order it was entered. */
+  inSegment: Map<string, { id: string; kind: AppearanceKind }[]>
+  /** What to call the film or episode that gives something away: "Loki S1 E1". */
+  watchableNames: Map<string, string>
+}
+
+/** "The Avengers" is under A, and "S.H.I.E.L.D." under S. */
+export const sortingName = (name: string) => name.replace(/^(?:the|dr\.|mr\.) /i, '').replace(/^[^\p{L}\p{N}]+/u, '')
+
+const compendiums = new WeakMap<Database, Compendium>()
+
+/** Read once per database. Nothing in it has been through the shield: see shield.ts. */
+export function loadCompendium(db: Database): Compendium {
+  const known = compendiums.get(db)
+  if (known) return known
+
+  const aliases = groupByOwner(
+    all(db, 'SELECT entry_id AS owner, name, watchable_id FROM entry_aliases ORDER BY entry_id, position'),
+    (row) => ({ name: text(row, 'name'), revealedBy: textOrNull(row, 'watchable_id') }),
+  )
+  const bios = groupByOwner(
+    all(
+      db,
+      `SELECT b.entry_id AS owner, b.watchable_id, b.text, src.name AS source, src.url AS source_url, b.source_locator,
+              via.name AS via, via.url AS via_url, b.verification, b.verified_by, b.verified_on
+         FROM bio_chunks b
+         JOIN sources src ON src.id = b.source_id
+         LEFT JOIN sources via ON via.id = b.source_via_id
+        ORDER BY b.entry_id, b.position`,
+    ),
+    (row): BioChunk => ({ revealedBy: textOrNull(row, 'watchable_id'), text: text(row, 'text'), ...citation(row) }),
+  )
+  const links = groupByOwner(
+    all(db, 'SELECT entry_id AS owner, kind, label, url, checked_on FROM entry_links ORDER BY entry_id, position'),
+    (row): SeeThemLink => ({
+      kind: text(row, 'kind') as SeeThemLink['kind'], label: text(row, 'label'), url: text(row, 'url'), checkedOn: text(row, 'checked_on'),
+    }),
+  )
+  const related = groupByOwner(
+    all(db, 'SELECT entry_id AS owner, related_id FROM related_entries ORDER BY entry_id, position'),
+    (row) => text(row, 'related_id'),
+  )
+  const appearances = all(
+    db,
+    `SELECT a.segment_id, a.entry_id, a.kind
+       FROM appearances a JOIN segments g ON g.id = a.segment_id JOIN watchables w ON w.id = g.watchable_id
+      ORDER BY w.story_order IS NULL, w.story_order, g.position, a.segment_id, a.position`,
+  ).map((row) => ({ segmentId: text(row, 'segment_id'), id: text(row, 'entry_id'), kind: text(row, 'kind') as AppearanceKind }))
+
+  const everyone = all(
+    db,
+    `SELECT e.*, u.name AS universe_name, src.name AS source, src.url AS source_url, via.name AS via, via.url AS via_url
+       FROM entries e
+       LEFT JOIN universes u ON u.id = e.universe_id
+       JOIN sources src ON src.id = e.source_id
+       LEFT JOIN sources via ON via.id = e.source_via_id
+      ORDER BY e.parent_id, e.position, e.id`,
+  ).map((row): Entry => {
+    const id = text(row, 'id')
+    const universeId = textOrNull(row, 'universe_id')
+    const file = textOrNull(row, 'image_file')
+    return {
+      id,
+      type: text(row, 'type') as EntryType,
+      subtype: textOrNull(row, 'subtype') as EntrySubtype | null,
+      name: text(row, 'name'),
+      description: text(row, 'description'),
+      descriptionRevealedBy: textOrNull(row, 'description_watchable_id'),
+      aliases: aliases.get(id) ?? [],
+      playedBy: textOrNull(row, 'played_by'),
+      universe: universeId === null ? null : { id: universeId, name: text(row, 'universe_name') },
+      emblem: {
+        monogram: text(row, 'monogram'), pattern: text(row, 'pattern') as Emblem['pattern'], lane: text(row, 'lane') as Emblem['lane'],
+      },
+      image:
+        file === null
+          ? null
+          : {
+              file, width: number(row, 'image_width'), height: number(row, 'image_height'), alt: text(row, 'image_alt'),
+              credit: text(row, 'image_credit'), sourceUrl: text(row, 'image_source_url'), licence: textOrNull(row, 'image_licence'),
+            },
+      bio: bios.get(id) ?? [],
+      links: links.get(id) ?? [],
+      related: related.get(id) ?? [],
+      parentId: textOrNull(row, 'parent_id'),
+      introducedBy: textOrNull(row, 'introduced_watchable_id'),
+      promoted: number(row, 'promoted') === 1,
+      variants: [],
+      appearances: appearances.filter((one) => one.id === id).map(({ segmentId, kind }) => ({ segmentId, kind })),
+      ...citation(row),
+    }
+  })
+  const byId = new Map(everyone.map((entry) => [entry.id, entry]))
+  for (const entry of everyone) if (entry.parentId !== null) byId.get(entry.parentId)!.variants.push(entry)
+
+  const inSegment: Compendium['inSegment'] = new Map()
+  for (const { segmentId, id, kind } of appearances) inSegment.set(segmentId, [...(inSegment.get(segmentId) ?? []), { id, kind }])
+
+  const compendium = {
+    entries: everyone
+      .filter((entry) => entry.parentId === null)
+      .sort((a, b) => sortingName(a.name).localeCompare(sortingName(b.name), 'en') || (a.id < b.id ? -1 : 1)),
+    byId,
+    inSegment,
+    watchableNames: new Map(
+      loadCatalog(db).watchables.map(({ id, titleName, episode }) => [id, episode ? `${titleName} S${episode.season} E${episode.number}` : titleName]),
+    ),
+  }
+  compendiums.set(db, compendium)
+  return compendium
+}
+
+/** Names a Compendium entry or variant. */
+export const findEntry = (db: Database, id: string): Lookup =>
+  lookUp(db, 'entries', 'SELECT name, parent_id AS context FROM entries WHERE id = ?1', id)

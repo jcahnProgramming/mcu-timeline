@@ -1,0 +1,28 @@
+id: character-mobius
+type: character
+name: Mobius
+aliases: [Mobius M. Mobius]
+description: An agent of the TVA who investigates the most dangerous time criminals.
+played_by: Owen Wilson
+emblem: { lane: outside }
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Mobius M. Mobius }
+bio:
+  - revealed_by: none
+    text: >-
+      Mobius works for {the TVA|group-tva}, the bureaucracy that polices time. He takes on its most dangerous cases.
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Mobius M. Mobius }
+  - revealed_by: series-loki/s01/e01
+    text: >-
+      He is after someone who kills TVA officers and steals their equipment. He saves {Loki|character-loki/2012}
+      from being erased, because he thinks Loki can help: the killer is another version of Loki.
+    source: { ref: source-wikipedia-loki-s01e01 }
+links:
+  - kind: marvel
+    label: Agent Mobius
+    url: https://www.marvel.com/characters/agent-mobius
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Mobius, in a list of film characters
+    url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_M%E2%80%93Z#Mobius_M._Mobius
+    checked_on: 2026-12-19
+related: [group-tva, character-loki]

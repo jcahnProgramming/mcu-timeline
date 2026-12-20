@@ -3,10 +3,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseDocument } from 'yaml'
 import { z } from 'zod'
+import { emblemsOf, tooAlike } from '../../src/compendium/emblem.ts'
+import { linkedIds } from '../../src/compendium/markup.ts'
 import { hashedPart, hashId } from '../../src/share/ids.ts'
+import { imageFiles, imageProblems } from './images.ts'
 import {
-  aliasSchema, placeSchema, sourceSchema, titleSchema, universeSchema,
-  type Alias, type Citation, type Crossover, type Place, type Recap, type Segment, type Source,
+  aliasSchema, entrySchema, placeSchema, sourceSchema, titleSchema, universeSchema,
+  type Alias, type Citation, type Crossover, type Entry, type Place, type Recap, type Segment, type Source,
   type StoryOrder, type Title, type Universe,
 } from './schema.ts'
 
@@ -16,7 +19,11 @@ export type Dataset = {
   universes: Universe[]
   aliases: Alias[]
   titles: Title[]
+  entries: Entry[]
 }
+
+/** The variants of an entry count as the entry itself: "item-tesseract/616" → "item-tesseract". */
+const entryOf = (id: string) => id.split('/')[0]!
 
 /** Thrown with every problem found, not just the first. */
 export class DataError extends Error {
@@ -63,17 +70,22 @@ export function loadDataset(dir: string): Dataset {
   const universes = read('universes.yaml', z.array(universeSchema)) ?? []
   const aliases = read('aliases.yaml', z.array(aliasSchema)) ?? []
 
-  const titlesDir = join(dir, 'titles')
-  const titles: { file: string; title: Title }[] = []
-  for (const name of existsSync(titlesDir) ? readdirSync(titlesDir).sort() : []) {
-    const file = `titles/${name}`
-    if (!name.endsWith('.yaml')) {
-      fail(file, '', 'only .yaml files belong here')
-      continue
+  /** One file each, in a folder that may be missing: there is simply nothing of that kind then. */
+  function readAll<T>(folder: string, schema: z.ZodType<T>): { file: string; value: T }[] {
+    const found: { file: string; value: T }[] = []
+    for (const name of existsSync(join(dir, folder)) ? readdirSync(join(dir, folder)).sort() : []) {
+      const file = `${folder}/${name}`
+      if (!name.endsWith('.yaml')) {
+        fail(file, '', 'only .yaml files belong here')
+        continue
+      }
+      const value = read(file, schema)
+      if (value) found.push({ file, value })
     }
-    const title = read(file, titleSchema)
-    if (title) titles.push({ file, title })
+    return found
   }
+  const titles = readAll('titles', titleSchema).map(({ file, value }) => ({ file, title: value }))
+  const entries = readAll('compendium', entrySchema).map(({ file, value }) => ({ file, entry: value }))
 
   // With unreadable files, reference checks would only report knock-on errors.
   if (problems.length > 0) throw new DataError(problems)
@@ -116,6 +128,91 @@ export function loadDataset(dir: string): Dataset {
   })
 
   const storyKeys = new Map<number, string>()
+  const watchableIds = new Set(
+    titles.flatMap(({ title }) =>
+      title.kind === 'series' ? title.seasons.flatMap(({ episodes }) => episodes.map(({ id }) => id)) : [title.id],
+    ),
+  )
+
+  const checkCitation = (file: string, citation: Citation, placement: string | null, field: string) => {
+    const source = sourceById.get(citation.ref)
+    if (!source) {
+      fail(file, `${field}.ref`, `unknown source "${citation.ref}"`)
+    } else if (placement === 'official' && source.authority !== 'official') {
+      fail(file, `${field}.ref`, `an official placement needs an official source; "${citation.ref}" is secondary`)
+    }
+    if (citation.via !== undefined && !sourceById.has(citation.via)) {
+      fail(file, `${field}.via`, `unknown source "${citation.via}"`)
+    }
+    if (citation.verification === 'first-hand' && source?.authority === 'secondary') {
+      fail(file, `${field}.verification`, `"${citation.ref}" is itself a secondary source; cite the original you checked`)
+    }
+  }
+
+  const entryById = new Map(entries.map(({ entry }) => [entry.id, entry]))
+  const entryIds = new Set(entries.flatMap(({ entry }) => [entry.id, ...entry.variants.map(({ id }) => id)]))
+  const entryOfUniverse = new Map<string, string>()
+
+  const checkLinks = (file: string, source: string, field: string) => {
+    const seen = new Set<string>()
+    for (const id of linkedIds(source)) {
+      if (!entryIds.has(id)) fail(file, field, `links to "${id}", which is not in the Compendium`)
+      if (seen.has(entryOf(id))) fail(file, field, `links to "${entryOf(id)}" twice; link the first mention only`)
+      seen.add(entryOf(id))
+    }
+  }
+
+  for (const { file, entry } of entries) {
+    claim(entry.id, file, 'id')
+    if (file !== `compendium/${entry.id}.yaml`) fail(file, 'id', `file must be named "${entry.id}.yaml"`)
+
+    const described: { item: Entry | Entry['variants'][number]; at: string }[] = [
+      { item: entry, at: '' }, ...entry.variants.map((variant, i) => ({ item: variant, at: `variants[${i}].` })),
+    ]
+    const checkReveal = (id: string | null, field: string) => {
+      if (id !== null && !watchableIds.has(id)) fail(file, field, `"${id}" is not a film or episode here (or "none")`)
+    }
+    for (const { item, at } of described) {
+      checkCitation(file, item.source, null, `${at}source`)
+      checkReveal(item.description.revealed_by, `${at}description.revealed_by`)
+      item.aliases.forEach((alias, i) => checkReveal(alias.revealed_by, `${at}aliases[${i}].revealed_by`))
+      item.bio.forEach((chunk, i) => {
+        checkReveal(chunk.revealed_by, `${at}bio[${i}].revealed_by`)
+        checkCitation(file, chunk.source, null, `${at}bio[${i}].source`)
+        checkLinks(file, chunk.text, `${at}bio[${i}].text`)
+        if (linkedIds(chunk.text).some((id) => id === item.id)) fail(file, `${at}bio[${i}].text`, 'links to the page it is on')
+      })
+      if (item.universe !== undefined && !universeById.has(item.universe)) {
+        fail(file, `${at}universe`, `unknown universe "${item.universe}"`)
+      }
+      if (item.image) for (const problem of imageProblems(dir, item.id, item.image.file)) fail(file, `${at}image.file`, problem)
+    }
+
+    if (entry.universe) {
+      const twin = entryOfUniverse.get(entry.universe)
+      if (twin) fail(file, 'universe', `"${entry.universe}" already has the entry "${twin}"`)
+      entryOfUniverse.set(entry.universe, entry.id)
+    }
+    entry.related.forEach((id, i) => {
+      if (!entryById.has(id)) fail(file, `related[${i}]`, `"${id}" is not in the Compendium`)
+      if (id === entry.id || entry.related.indexOf(id) !== i) fail(file, `related[${i}]`, `"${id}" is this entry, or listed twice`)
+    })
+    entry.variants.forEach((variant, i) => {
+      if (entryOf(variant.id) !== entry.id) fail(file, `variants[${i}].id`, `"${variant.id}" must look like "${entry.id}/some-name"`)
+      claim(variant.id, file, `variants[${i}].id`)
+      checkReveal(variant.introduced_by, `variants[${i}].introduced_by`)
+    })
+    const universe = (id: string | undefined) => (id === undefined ? null : (universeById.get(id) ?? null))
+    const emblems = emblemsOf(
+      { ...entry, universe: null, variants: entry.variants.map((variant) => ({ ...variant, universe: universe(variant.universe) })) }, null,
+    ).variants
+    emblems.forEach((emblem, i) => {
+      const twin = emblems.findIndex((other, j) => j < i && tooAlike(emblem, other))
+      if (twin >= 0) {
+        fail(file, `variants[${i}].emblem`, `looks too much like "${entry.variants[twin]!.id}"; two of monogram, pattern and lane must differ`)
+      }
+    })
+  }
 
   for (const { file, title } of titles) {
     const claimChild = (id: string, parent: string, pattern: string, shape: string, field: string) => {
@@ -123,21 +220,6 @@ export function loadDataset(dir: string): Dataset {
         fail(file, field, `"${id}" must look like "${parent}/${shape}"`)
       }
       claim(id, file, field)
-    }
-
-    const checkCitation = (citation: Citation, placement: string | null, field: string) => {
-      const source = sourceById.get(citation.ref)
-      if (!source) {
-        fail(file, `${field}.ref`, `unknown source "${citation.ref}"`)
-      } else if (placement === 'official' && source.authority !== 'official') {
-        fail(file, `${field}.ref`, `an official placement needs an official source; "${citation.ref}" is secondary`)
-      }
-      if (citation.via !== undefined && !sourceById.has(citation.via)) {
-        fail(file, `${field}.via`, `unknown source "${citation.via}"`)
-      }
-      if (citation.verification === 'first-hand' && source?.authority === 'secondary') {
-        fail(file, `${field}.verification`, `"${citation.ref}" is itself a secondary source; cite the original you checked`)
-      }
     }
 
     const checkCrossovers = (crossovers: Crossover[], home: string | null, field: string) => {
@@ -166,13 +248,13 @@ export function loadDataset(dir: string): Dataset {
         const taken = storyKeys.get(key)
         if (taken) fail(file, `${prefix}story_order.key`, `${key} is already used by "${taken}"`)
         storyKeys.set(key, w.id)
-        checkCitation(source, placement, `${prefix}story_order.source`)
+        checkCitation(file, source, placement, `${prefix}story_order.source`)
       }
       checkCrossovers(w.crossovers, null, `${prefix}crossovers`)
       w.segments.forEach((s, i) => {
         const at = `${prefix}segments[${i}]`
         claimChild(s.id, w.id, '[a-z0-9]+(?:-[a-z0-9]+)*', 'some-name', `${at}.id`)
-        checkCitation(s.source, s.placement, `${at}.source`)
+        checkCitation(file, s.source, s.placement, `${at}.source`)
         checkCrossovers(s.crossovers, s.universe, `${at}.crossovers`)
         if (Array.isArray(s.filming)) {
           const used = new Set<string>()
@@ -181,8 +263,28 @@ export function loadDataset(dir: string): Dataset {
             if (!placeIds.has(f.place)) fail(file, `${field}.place`, `unknown place "${f.place}"`)
             if (used.has(f.place)) fail(file, `${field}.place`, `"${f.place}" is listed twice; describe both uses in one entry`)
             used.add(f.place)
-            checkCitation(f.source, null, `${field}.source`)
+            checkCitation(file, f.source, null, `${field}.source`)
           })
+        }
+        const inIt = new Set<string>()
+        for (const field of ['appears', 'mentions'] as const) {
+          s[field].forEach((id, j) => {
+            const where = `${at}.${field}[${j}]`
+            const variants = entryById.get(id)?.variants ?? []
+            if (!entryIds.has(id)) fail(file, where, `"${id}" is not in the Compendium`)
+            else if (variants.length > 0) {
+              fail(file, where, `"${id}" has variants; name one of them: ${variants.map((v) => v.id).join(', ')}`)
+            }
+            if (inIt.has(id)) fail(file, where, `"${id}" is listed twice`)
+            if (entryOfUniverse.get(s.universe) === id) fail(file, where, `"${id}" is the universe this segment is set in, so it already counts`)
+            inIt.add(id)
+          })
+        }
+        // A row links each thing once, and links only to what it says is in it.
+        const known = new Set([...inIt, entryOfUniverse.get(s.universe) ?? ''].map(entryOf))
+        checkLinks(file, `${s.name} ${s.note ?? ''}`, `${at}.name and note`)
+        for (const id of linkedIds(`${s.name} ${s.note ?? ''}`)) {
+          if (entryIds.has(id) && !known.has(entryOf(id))) fail(file, `${at}.appears`, `"${id}" is linked in the name or note; list it here or under "mentions"`)
         }
         const universe = universeById.get(s.universe)
         if (!universe) {
@@ -225,6 +327,11 @@ export function loadDataset(dir: string): Dataset {
     })
   }
 
+  const usedImages = new Set(entries.flatMap(({ entry }) => [entry, ...entry.variants].map(({ image }) => image?.file)))
+  for (const file of imageFiles(dir)) {
+    if (!usedImages.has(file)) fail(`images/compendium/${file}`, '', 'no entry uses this picture; add its image fields, or delete it')
+  }
+
   aliases.forEach((a, i) => {
     if (ids.has(a.old)) fail('aliases.yaml', `[${i}].old`, `"${a.old}" is still a live id`)
     if (!ids.has(a.new)) fail('aliases.yaml', `[${i}].new`, `"${a.new}" does not exist`)
@@ -243,5 +350,7 @@ export function loadDataset(dir: string): Dataset {
   }
 
   if (problems.length > 0) throw new DataError(problems)
-  return { sources, places, universes, aliases, titles: titles.map((t) => t.title) }
+  return {
+    sources, places, universes, aliases, titles: titles.map(({ title }) => title), entries: entries.map(({ entry }) => entry),
+  }
 }

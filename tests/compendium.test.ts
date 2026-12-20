@@ -1,0 +1,304 @@
+// The Compendium: what the build refuses, what its links and emblems turn into, what the shield keeps back, and pictures.
+import assert from 'node:assert/strict'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { after, beforeEach, test } from 'node:test'
+import sharp from 'sharp'
+import initSqlJs from 'sql.js'
+import { MAX_IMAGE_BYTES, MAX_IMAGE_SIDE, readyImages } from '../scripts/lib/images.ts'
+import { DataError, loadDataset } from '../scripts/lib/validate.ts'
+import { createDatabase } from '../scripts/lib/write-db.ts'
+import { appearancesOf } from '../src/compendium/appearances.ts'
+import { defaultMonogram } from '../src/compendium/emblem.ts'
+import { hrefOf } from '../src/compendium/links.ts'
+import { hasStrayBrace, linkedIds, parseLinked, plainText } from '../src/compendium/markup.ts'
+import { closest, search } from '../src/compendium/search.ts'
+import { findEntry, listSegments, loadCompendium, sortingName, type Entry } from '../src/data/queries.ts'
+import { hiddenIn, shieldEntry, shownInSegment, type Shield } from '../src/shield/shield.ts'
+
+const realData = join(import.meta.dirname, '..', 'data')
+const temp = mkdtempSync(join(tmpdir(), 'mcu-compendium-'))
+const dir = join(temp, 'data')
+
+const SQL = await initSqlJs()
+const db = new SQL.Database(await createDatabase(loadDataset(realData)))
+const compendium = loadCompendium(db)
+const names = compendium.watchableNames
+const segments = listSegments(db)
+const everyone = [...compendium.byId.values()]
+const entry = (id: string) => compendium.byId.get(id)!
+const shield = (change: Partial<Shield> = {}): Shield => ({ on: true, watched: new Set(), revealed: new Set(), ...change })
+
+beforeEach(() => {
+  rmSync(dir, { recursive: true, force: true })
+  cpSync(realData, dir, { recursive: true })
+})
+after(() => {
+  rmSync(temp, { recursive: true, force: true })
+})
+
+function edit(file: string, from: string, to: string) {
+  const path = join(dir, file)
+  const before = readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
+  assert.ok(before.includes(from), `fixture text not found in ${file}: ${from}`)
+  writeFileSync(path, before.replace(from, () => to))
+}
+
+function problems(): string {
+  try {
+    loadDataset(dir)
+  } catch (error) {
+    assert.ok(error instanceof DataError)
+    return error.message
+  }
+  return ''
+}
+
+const LOKI = 'compendium/character-loki.yaml'
+const AVENGER = 'titles/film-captain-america-the-first-avenger-2011.yaml'
+const APPEARS = 'appears: [character-johann-schmidt, group-hydra, item-tesseract/616]'
+
+const breakages: [name: string, file: string, from: string, to: string, expected: RegExp][] = [
+  ['an appearance of nobody', AVENGER, APPEARS, APPEARS.replace('group-hydra', 'group-nope'), /segments\[0\]\.appears\[1\]: "group-nope" is not in the Compendium/],
+  ['an appearance that doesn’t say which variant', AVENGER, APPEARS, APPEARS.replace('/616', ''), /"item-tesseract" has variants; name one of them: item-tesseract\/616, item-tesseract\/2012/],
+  ['the same appearance twice', AVENGER, APPEARS, APPEARS.replace('group-hydra', 'character-johann-schmidt'), /appears\[1\]: .* is listed twice/],
+  ['a linked thing that isn’t listed', AVENGER, APPEARS, APPEARS.replace('group-hydra, ', ''), /"group-hydra" is linked in the name or note; list it here/],
+  ['a link to nothing', AVENGER, '{the Tesseract|item-tesseract/616}', '{the Tesseract|item-cube}', /links to "item-cube", which is not in the Compendium/],
+  ['a broken link', AVENGER, '{the Tesseract|item-tesseract/616}', '{the Tesseract}', /segments\[0\]\.name: has a \{ or \} that isn't part of a link/],
+  ['a link in plain text', LOKI, 'description: "The Norse', 'description: "{The|group-tva} Norse', /description: has a \{link\|like-this\}/],
+  ['an unknown reveal', LOKI, 'revealed_by: series-loki/s01/e01', 'revealed_by: film-thor-2011', /bio\[1\]\.revealed_by: "film-thor-2011" is not a film or episode here/],
+  ['a reveal left out', LOKI, '  - revealed_by: none\n    text', '  - text', /bio\[0\]\.revealed_by/],
+  ['an http link', LOKI, 'url: https://www.marvel.com/characters/loki\n', 'url: http://www.marvel.com/characters/loki\n', /links\[0\]\.url/],
+  ['a link of the wrong kind', LOKI, 'kind: wikipedia', 'kind: marvel', /links\[2\]\.url: is not on the site that "kind" names/],
+  ['a variant of something else', LOKI, 'id: character-loki/616', 'id: character-thor/616', /"character-thor\/616" must look like "character-loki\/some-name"/],
+  ['two variants that look alike', LOKI, 'emblem: { monogram: L12 }', 'emblem: { monogram: LK, pattern: grid }', /looks too much like "character-loki\/616"/],
+  ['an id that doesn’t match its type', LOKI, 'type: character', 'type: item', /id: must start with "item-"/],
+  ['an unknown related entry', LOKI, 'related: [item-tesseract', 'related: [item-nope', /related\[0\]: "item-nope" is not in the Compendium/],
+  ['a description that is too long', LOKI, 'description: "The Norse', `description: "${'The Norse '.repeat(15)}`, /description: must be 140 characters or fewer/],
+  ['an unknown source', LOKI, 'source: { ref: source-wikipedia-mcu-loki }', 'source: { ref: source-nope }', /source\.ref: unknown source/],
+]
+for (const [name, file, from, to, expected] of breakages) {
+  test(`rejects ${name}`, () => {
+    edit(file, from, to)
+    const message = problems()
+    assert.match(message, expected)
+    assert.ok(message.includes(file), 'names the file')
+  })
+}
+
+test('links are read as their words, and everything around them stays', () => {
+  const source = 'A {Nazi officer|character-johann-schmidt} steals {the Tesseract|item-tesseract/616}.'
+  assert.deepEqual(parseLinked(source), [
+    'A ', { text: 'Nazi officer', id: 'character-johann-schmidt' }, ' steals ', { text: 'the Tesseract', id: 'item-tesseract/616' }, '.',
+  ])
+  assert.equal(plainText(source), 'A Nazi officer steals the Tesseract.')
+  assert.deepEqual(linkedIds(source), ['character-johann-schmidt', 'item-tesseract/616'])
+  assert.ok(!hasStrayBrace(source) && hasStrayBrace('{a|b') && hasStrayBrace('{a}'))
+})
+
+test('the two thefts name the same thing, in two versions', () => {
+  const stolen = ['film-captain-america-the-first-avenger-2011/tonsberg', 'series-loki/s01/e01/tesseract-escape']
+    .map((id) => segments.find((segment) => segment.id === id)!)
+  for (const { name } of stolen) assert.match(name, /the Tesseract/)
+  assert.deepEqual(stolen.map(({ linkedName }) => linkedIds(linkedName).at(-1)), ['item-tesseract/616', 'item-tesseract/2012'])
+})
+
+test('every entry has an emblem of its own', () => {
+  const seen = new Map<string, string>()
+  for (const { id, type, emblem, parentId } of everyone) {
+    assert.match(emblem.monogram, /^[A-Z0-9]{1,3}$/, id)
+    const look = [type, emblem.monogram, emblem.pattern, emblem.lane].join(' ')
+    const twin = seen.get(look)
+    // An entry may look like its own first variant: they are the same thing.
+    assert.ok(twin === undefined || twin === parentId, `${id} looks just like ${twin}`)
+    seen.set(look, id)
+  }
+})
+
+test('a name is enough for a monogram', () => {
+  assert.equal(defaultMonogram('Nick Fury'), 'NF')
+  assert.equal(defaultMonogram('The Avengers'), 'AV')
+  assert.equal(defaultMonogram('S.H.I.E.L.D.'), 'SH')
+  assert.equal(defaultMonogram('Tønsberg'), 'TN')
+})
+
+test('search finds other names, punctuation and typing slips', () => {
+  const all = compendium.entries.map((one) => shieldEntry(one, shield({ on: false }), names))
+  assert.deepEqual(search(all, 'shield').map(({ entry: { id } }) => id), ['group-shield'])
+  assert.deepEqual(search(all, 'red skull').map(({ entry: { id }, alias }) => [id, alias]), [['character-johann-schmidt', 'Red Skull']])
+  assert.equal(search(all, '').length, all.length)
+  assert.equal(search(all, '?!').length, 0)
+  assert.equal(closest(all, 'teseract')[0]!.id, 'item-tesseract')
+  assert.deepEqual(closest(all, 'zzzzzz'), [])
+  assert.equal(sortingName('The Avengers'), 'Avengers')
+})
+
+test('entries and variants are found by id', () => {
+  assert.deepEqual(findEntry(db, 'character-loki'), { id: 'character-loki', name: 'Loki', context: null })
+  assert.equal((findEntry(db, 'character-deadpool/dogpool') as { name: string }).name, 'Dogpool')
+  assert.equal(findEntry(db, 'character-nope'), 'not-found')
+})
+
+/** Everything about an entry that a title gives away, with the variants that are secrets themselves. */
+function secretsOf(one: Entry): string[] {
+  const own = [
+    one.descriptionRevealedBy && one.description,
+    ...one.aliases.filter(({ revealedBy }) => revealedBy).map(({ name }) => name),
+    ...one.bio.filter(({ revealedBy }) => revealedBy).map(({ text }) => text),
+  ]
+  const whole = one.variants.filter(({ introducedBy }) => introducedBy)
+    .flatMap((variant) => [variant.name, variant.description, variant.playedBy, ...variant.links.map(({ url }) => url)])
+  return [...own, ...whole, ...one.variants.flatMap(secretsOf)].filter((secret): secret is string => Boolean(secret))
+}
+
+test('nothing a title gives away is left in an entry until it is watched', () => {
+  for (const one of compendium.entries) {
+    const shown = shieldEntry(one, shield(), names)
+    // Someone who plays a variant that may be shown isn't a secret.
+    const open = new Set(shown.variants.filter(({ hidden }) => !hidden).map(({ playedBy }) => playedBy))
+    const text = JSON.stringify(shown)
+    for (const secret of secretsOf(one)) {
+      if (!open.has(secret)) assert.ok(!text.includes(JSON.stringify(secret).slice(1, -1)), `${one.id}: ${secret}`)
+    }
+  }
+})
+
+test('a variant from an unwatched title says only which title it is from', () => {
+  const dogpool = shieldEntry(entry('character-deadpool/dogpool'), shield(), names)
+  assert.equal(dogpool.name, 'A variant from Deadpool & Wolverine')
+  assert.ok(dogpool.hidden)
+  assert.deepEqual([dogpool.universe, dogpool.playedBy, dogpool.description, dogpool.image, dogpool.links, dogpool.bio], [null, null, null, null, [], []])
+  assert.ok(!hrefOf(dogpool).includes('dogpool'))
+  // Two hidden variants can't be told apart by their emblems.
+  assert.deepEqual(dogpool.emblem, shieldEntry(entry('character-loki/2012'), shield(), names).emblem)
+  assert.equal(hrefOf(shieldEntry(entry('character-deadpool/dogpool'), shield({ on: false }), names)), '/compendium/character-deadpool/dogpool')
+  assert.equal(hrefOf({ ...dogpool, id: 'character-loki/2012', parentId: 'character-loki', promoted: false, hidden: false }), '/compendium/character-loki?tab=variants&v=2012')
+})
+
+test('watching the title, or revealing everything, opens the whole entry', () => {
+  const loki = entry('character-loki')
+  const whole = shieldEntry(loki, shield({ on: false }), names)
+  const watched = shieldEntry(loki, shield({ watched: new Set(['series-loki/s01/e01']) }), names)
+  const revealed = shieldEntry(loki, shield({ revealed: new Set(hiddenIn(loki, shield())) }), names)
+  for (const shown of [watched, revealed]) {
+    assert.ok(shown.bio.every(({ text }) => text !== null))
+    assert.deepEqual(shown.variants.map(({ name }) => name), whole.variants.map(({ name }) => name))
+  }
+  assert.deepEqual(hiddenIn(loki, shield({ on: false })), [])
+})
+
+test('who is in a segment is hidden with it, and a hidden variant goes by its entry’s name', () => {
+  const home = segments.find(({ id }) => id === 'film-deadpool-and-wolverine-2024/wades-world')!
+  assert.deepEqual(shownInSegment(home, compendium, shield()), [])
+  const shown = shownInSegment(home, compendium, shield({ on: false })).map(({ name }) => name)
+  for (const name of ['Deadpool', 'Wolverine', 'Dogpool', 'Nicepool']) assert.ok(shown.includes(name), name)
+  // The segment revealed on its own, with the variants in it still hidden.
+  const partly = shownInSegment(home, compendium, shield({ revealed: new Set([home.id]) }))
+  assert.ok(partly.some(({ name }) => name === 'Deadpool'))
+  assert.ok(partly.every(({ id, name }) => !/pool\/(dog|nice)/.test(id) && !/Dogpool|Nicepool/.test(name)))
+  assert.equal(new Set(partly.map(({ id }) => id)).size, partly.length)
+})
+
+test('an entry’s appearances are in timeline order, one row a segment, and being set in a universe counts', () => {
+  const rows = (id: string) => appearancesOf(shieldEntry(entry(id), shield({ on: false }), names), segments, shield({ on: false }))
+  assert.deepEqual(rows('item-tesseract').map(({ segment }) => segment.id), [
+    'film-captain-america-the-first-avenger-2011/tonsberg', 'film-captain-america-the-first-avenger-2011/wartime',
+    'film-captain-marvel-2019/main', 'series-loki/s01/e01/tesseract-escape',
+  ])
+  const tva = rows('group-tva')
+  assert.equal(tva.find(({ segment }) => segment.id === 'series-loki/s01/e01/tva')!.kind, 'setting')
+  const deadpool = rows('character-deadpool').filter(({ segment }) => segment.id === 'film-deadpool-and-wolverine-2024/wades-world')
+  assert.equal(deadpool.length, 1)
+  assert.equal(deadpool[0]!.variants.length, 3)
+  const hidden = appearancesOf(shieldEntry(entry('item-tesseract'), shield(), names), segments, shield())
+  assert.equal(hidden.length, 4)
+  assert.ok(hidden.every(({ segment }) => segment.note === null && /part \d of \d/.test(segment.name)))
+})
+
+// Pictures. None ship, so these use one drawn here: plain stripes.
+const FILE = 'character-loki.png'
+const FIELDS = `image:
+  file: ${FILE}
+  credit: The test suite
+  source: https://example.com/stripes
+  alt: Plain stripes
+`
+async function addPicture(fields = FIELDS, file = FILE, width = 1600, height = 1200) {
+  const stripes = Buffer.alloc(width * height * 3, 0).map((_, i) => (Math.floor(i / 3 / 40) % 2 ? 230 : 40))
+  const path = join(dir, 'images', 'compendium', file)
+  mkdirSync(dirname(path), { recursive: true })
+  await sharp(stripes, { raw: { width, height, channels: 3 } }).withMetadata({ exif: { IFD0: { Artist: 'SECRET' } } }).png().toFile(path)
+  if (fields) writeFileSync(join(dir, LOKI), `${readFileSync(join(dir, LOKI), 'utf8')}${fields}`)
+  return path
+}
+
+test('no picture ships', () => {
+  assert.ok(everyone.every(({ image }) => image === null))
+})
+
+test('a picture becomes a small WebP with nothing left of its metadata, and reaches the app with its credit', async () => {
+  await addPicture()
+  const data = loadDataset(dir)
+  const ready = await readyImages(dir, data)
+  const { file, width, height, bytes } = ready.get('character-loki')!
+  assert.match(file, /^character-loki\.[0-9a-f]{16}\.webp$/)
+  assert.deepEqual([width, height], [MAX_IMAGE_SIDE, 600])
+  const made = await sharp(bytes).metadata()
+  assert.equal(made.format, 'webp')
+  assert.equal(made.exif, undefined)
+  assert.ok(!Buffer.from(bytes).includes('SECRET'))
+  const loki = loadCompendium(new SQL.Database(await createDatabase(data, ready))).byId.get('character-loki')!
+  assert.deepEqual(loki.image, {
+    file, width, height, alt: 'Plain stripes', credit: 'The test suite', sourceUrl: 'https://example.com/stripes', licence: null,
+  })
+})
+
+test('a small picture is never made larger', async () => {
+  await addPicture(FIELDS, FILE, 300, 200)
+  const { width, height } = (await readyImages(dir, loadDataset(dir))).get('character-loki')!
+  assert.deepEqual([width, height], [300, 200])
+})
+
+for (const field of ['credit', 'source', 'alt'] as const) {
+  test(`a picture without ${field} fails, by file and field`, async () => {
+    await addPicture(FIELDS.replace(new RegExp(`  ${field}: .*\n`), ''))
+    assert.match(problems(), new RegExp(`character-loki\\.yaml → image\\.${field}: is required`))
+  })
+}
+
+test('a picture that is missing, misnamed, unused, on another site or too large fails', async () => {
+  const path = await addPicture()
+  rmSync(path)
+  assert.match(problems(), /image\.file: "character-loki\.png" is not in data\/images\/compendium\//)
+  writeFileSync(path, Buffer.alloc(MAX_IMAGE_BYTES + 1))
+  assert.match(problems(), /image\.file: "character-loki\.png" is 5\.0 MB; the limit is 5 MB/)
+  edit(LOKI, `file: ${FILE}`, 'file: https://example.com/loki.png')
+  assert.match(problems(), /image\.file: must be a .* file in data\/images\/compendium\/, never a web address/)
+  edit(LOKI, 'file: https://example.com/loki.png', 'file: thor.png')
+  assert.match(problems(), /must be named after its entry: "character-loki\.jpg"/)
+  edit(LOKI, 'file: thor.png', `file: ${FILE}`)
+  edit(LOKI, FIELDS, '')
+  assert.match(problems(), /images\/compendium\/character-loki\.png.*no entry uses this picture/)
+})
+
+test('a file that isn’t a picture fails', async () => {
+  writeFileSync(await addPicture(), 'not a picture')
+  await assert.rejects(readyImages(dir, loadDataset(dir)), /image\.file: "character-loki\.png" can't be read as a picture/)
+})
+
+test('a variant’s picture sits in its entry’s folder', async () => {
+  await addPicture('', 'character-loki/2012.png')
+  edit(LOKI, '    emblem: { monogram: L12 }\n', `    emblem: { monogram: L12 }\n${FIELDS.replace(FILE, 'character-loki/2012.png').replace(/^(?=.)/gm, '    ')}`)
+  assert.equal(problems(), '')
+  assert.match((await readyImages(dir, loadDataset(dir))).get('character-loki/2012')!.file, /^character-loki\.2012\.[0-9a-f]{16}\.webp$/)
+})
+
+test('a picture is hidden with the variant, or with the line that says what its entry is', () => {
+  const picture = { file: 'x.webp', width: 1, height: 1, alt: 'A twist', credit: 'Someone', sourceUrl: 'https://example.com', licence: null }
+  for (const id of ['character-loki/2012', 'concept-the-emergence']) {
+    const one = { ...entry(id), image: picture }
+    assert.equal(shieldEntry(one, shield(), names).image, null, id)
+    assert.equal(shieldEntry(one, shield({ on: false }), names).image, picture, id)
+  }
+})

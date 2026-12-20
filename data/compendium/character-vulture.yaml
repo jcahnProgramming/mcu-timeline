@@ -1,0 +1,33 @@
+id: character-vulture
+type: character
+name: The Vulture
+aliases: [Adrian Toomes]
+description: A salvage boss who becomes a criminal with a flying suit.
+played_by: Michael Keaton
+source: { ref: source-wikipedia-homecoming }
+bio:
+  - revealed_by: none
+    text: >-
+      Adrian Toomes runs a salvage company in New York. He is hired to clear up after
+      {the Battle of New York|concept-battle-of-new-york}.
+    source: { ref: source-wikipedia-homecoming }
+  - revealed_by: film-spider-man-homecoming-2017
+    text: >-
+      The job is taken from him and given to {Damage Control|group-damage-control}. He keeps the alien technology he
+      has already collected, and his men turn it into weapons to sell. For himself there is a suit that flies.
+    source: { ref: source-wikipedia-homecoming }
+  - revealed_by: film-spider-man-homecoming-2017
+    text: >-
+      He is also the father of Liz, who goes to school with {Spider-Man|character-spider-man}. He works out who
+      Spider-Man is. Later, in prison, he tells another inmate that he doesn’t know.
+    source: { ref: source-wikipedia-homecoming }
+links:
+  - kind: marvel
+    label: Vulture, on screen
+    url: https://www.marvel.com/characters/vulture-adrian-toomes/on-screen
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Adrian Toomes, in a list of film characters
+    url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_M%E2%80%93Z#Adrian_Toomes_/_Vulture
+    checked_on: 2026-12-19
+related: [character-spider-man, group-damage-control]

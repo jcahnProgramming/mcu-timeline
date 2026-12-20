@@ -3,6 +3,8 @@ import { useCallback, useId, useRef, useState, type KeyboardEvent, type Ref } fr
 import { Link } from 'react-router'
 import type { Database } from 'sql.js'
 import { WatchedTick } from '../checklist/WatchedTick.tsx'
+import { InSegment } from '../compendium/InSegment.tsx'
+import { Linked } from '../compendium/Term.tsx'
 import { FilmingDetails } from '../components/Filming.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Source } from '../components/Source.tsx'
@@ -45,7 +47,7 @@ function Details({ segment, hidden, id }: { segment: Segment; hidden: boolean; i
       <dt className="cap">Source</dt>
       <dd>
         <Source cite={segment} />
-        {segment.note && <p>{segment.note}</p>}
+        {segment.note && <p><Linked text={segment.note} /></p>}
       </dd>
       {segment.crossovers.length > 0 && (
         <>
@@ -92,10 +94,8 @@ function Row({ segment, relation, startOpen }: { segment: Segment; relation: Rel
         {/* Ticks the whole film or episode, so every part of it, here and in other years, is ticked with it. */}
         <WatchedTick id={segment.watchableId} name={segment.episode ? parentName(segment) : segment.titleName} />
         <RevealArea className="yp-what">
-          <Link to={`/title/${segment.watchableId}`} className="yp-link">
-            <b>{segment.name}</b>
-            <span>{parentName(segment)}</span>
-          </Link>
+          <p className="yp-name"><Linked text={segment.linkedName} /></p>
+          <Link to={`/title/${segment.watchableId}`} className="yp-link">{parentName(segment)}</Link>
           <p className={approximate ? 'yp-date yp-approximate' : 'yp-date'}>
             <span className="mono">{approximate && '≈ '}{formatSegmentDate(segment.date)}</span>
             {precision && ` · ${precision}`}
@@ -105,6 +105,7 @@ function Row({ segment, relation, startOpen }: { segment: Segment; relation: Rel
               {relation === 'continuing' ? `Continuing since ${formatYear(segment.date.start.year)}` : 'Possibly this year'}
             </p>
           )}
+          <InSegment segment={segment} />
           {hidden && <Reveal id={segment.id} what="Story" of={segment.name} />}
         </RevealArea>
         <span className={`placement placement-${segment.placement}`}>

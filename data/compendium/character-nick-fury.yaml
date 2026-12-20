@@ -1,0 +1,32 @@
+id: character-nick-fury
+type: character
+name: Nick Fury
+description: A spy who becomes the director of S.H.I.E.L.D. and brings heroes together.
+played_by: Samuel L. Jackson
+source: { ref: source-wikipedia-captain-marvel }
+bio:
+  - revealed_by: none
+    text: >-
+      Nick Fury works for {S.H.I.E.L.D.|group-shield}, a spy agency, and rises from a desk job to running it.
+    source: { ref: source-wikipedia-captain-marvel }
+  - revealed_by: film-captain-america-the-first-avenger-2011
+    text: >-
+      When {Captain America|character-captain-america} wakes up in the modern world, Fury is the one who breaks the
+      news about the lost years.
+    source: { ref: source-wikipedia-first-avenger }
+  - revealed_by: film-captain-marvel-2019
+    text: >-
+      In 1995 {Captain Marvel|character-captain-marvel} falls out of the sky, the first superhuman he has met.
+      Helping her costs him the sight of one eye, to a scratch from a cat that isn’t a cat. It also gives him the
+      idea of a team of heroes, which he names after her call sign, “Avenger”.
+    source: { ref: source-wikipedia-captain-marvel }
+links:
+  - kind: marvel
+    label: Nick Fury, on screen
+    url: https://www.marvel.com/characters/nick-fury/on-screen
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Nick Fury (Marvel Cinematic Universe)
+    url: https://en.wikipedia.org/wiki/Nick_Fury_(Marvel_Cinematic_Universe)
+    checked_on: 2026-12-19
+related: [group-shield, group-avengers, character-captain-marvel]

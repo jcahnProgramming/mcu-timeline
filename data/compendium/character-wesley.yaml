@@ -1,0 +1,23 @@
+id: character-wesley
+type: character
+name: Wesley
+aliases: [James Wesley]
+description: An assistant to a crime boss.
+played_by: Toby Leonard Moore
+source: { ref: source-wikipedia-daredevil-characters, locator: James Wesley }
+bio:
+  - revealed_by: series-daredevil/s01/e01
+    text: >-
+      Wesley hides his boss’s part in the {Union Allied|group-union-allied} scandal, and tells two Russian gang
+      leaders to deal with the masked man who exposed it.
+    source: { ref: source-wikipedia-daredevil-s01 }
+  - revealed_by: series-daredevil/s01/e01
+    text: >-
+      He also blackmails an officer, {Farnum|character-farnum}.
+    source: { ref: source-mcu-location-scout, locator: Abe Lebewohl Park }
+links:
+  - kind: wikipedia
+    label: James Wesley, in a list of the show’s characters
+    url: https://en.wikipedia.org/wiki/List_of_Daredevil_(TV_series)_characters#James_Wesley
+    checked_on: 2026-12-19
+related: [group-union-allied, character-farnum]

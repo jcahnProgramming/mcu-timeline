@@ -15,7 +15,14 @@ const ShieldIcon = () => (
  * Stands where something is hidden. The button goes once it is pressed, so focus moves to the nearest RevealArea, which
  * then holds what was hidden.
  */
-export function Reveal({ id, what, of }: { id: string; what: string; of: string }) {
+export function Reveal({ id, what, of, unlocks }: {
+  /** Several when one button opens them together. */
+  id: string | string[]
+  what: string
+  of: string
+  /** The film or episode that would open it by itself. */
+  unlocks?: string | undefined
+}) {
   const { reveal } = useShield()
   return (
     <button
@@ -23,13 +30,14 @@ export function Reveal({ id, what, of }: { id: string; what: string; of: string 
       className="reveal ht-heavy"
       onClick={(event) => {
         const area = event.currentTarget.closest<HTMLElement>('[data-reveal]')
-        flushSync(() => reveal(id))
+        flushSync(() => reveal(...[id].flat()))
         area?.focus({ preventScroll: true })
       }}
     >
       <ShieldIcon />
       <span className="backed">
         {what} hidden<span className="sr"> for {of}</span> · tap to reveal
+        {unlocks && <small>Unlocks with {unlocks}</small>}
       </span>
     </button>
   )

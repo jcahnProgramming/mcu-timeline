@@ -1,0 +1,18 @@
+id: story-place-camp-lehigh
+type: place
+name: Camp Lehigh
+description: A US Army training camp in New Jersey.
+source: { ref: source-wikipedia-mcu-features, locator: S.H.I.E.L.D. facilities }
+bio:
+  - revealed_by: film-captain-america-the-first-avenger-2011
+    text: >-
+      This is where the army trains the men it might turn into super-soldiers. To test them, an officer throws a
+      grenade. Steve Rogers jumps on it to protect the others, and is chosen to become
+      {Captain America|character-captain-america}.
+    source: { ref: source-wikipedia-first-avenger }
+links:
+  - kind: wikipedia
+    label: Features of the films, with the camp under S.H.I.E.L.D. facilities
+    url: https://en.wikipedia.org/wiki/Features_of_the_Marvel_Cinematic_Universe#S.H.I.E.L.D._facilities
+    checked_on: 2026-12-19
+related: [character-captain-america]

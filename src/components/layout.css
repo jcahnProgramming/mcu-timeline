@@ -146,7 +146,14 @@
 }
 
 /* The masthead no longer fits in one row with "Spoiler" written out. */
-@media (max-width: 1199px) {
+@media (max-width: 1279px) {
+  .masthead-inner {
+    gap: 12px;
+  }
+  .nav-link,
+  .nav-link:hover {
+    padding: 0 10px;
+  }
   .masthead .shield-word {
     position: absolute;
     width: 1px;
@@ -189,6 +196,19 @@
 
 /* Tablet only: Settings is its icon. The name stays for screen readers. */
 @media (min-width: 641px) and (max-width: 1023px) {
+  .masthead-inner {
+    column-gap: 8px;
+  }
+  .brand .disp {
+    font-size: 24px;
+  }
+  .main-nav {
+    gap: 0;
+  }
+  .nav-link,
+  .nav-link:hover {
+    padding: 0 8px;
+  }
   .nav-settings,
   .nav-settings:hover {
     padding: 0;

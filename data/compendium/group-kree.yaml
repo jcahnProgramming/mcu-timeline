@@ -1,0 +1,26 @@
+id: group-kree
+type: group
+name: The Kree
+description: An alien empire at war with the Skrulls.
+source: { ref: source-wikipedia-mcu-species, locator: Kree }
+bio:
+  - revealed_by: none
+    text: >-
+      The Kree are a warlike people from the planet Hala, far ahead of Earth in technology. An artificial mind, the
+      Supreme Intelligence, rules them.
+    source: { ref: source-wikipedia-mcu-species, locator: Kree }
+  - revealed_by: film-captain-marvel-2019
+    text: >-
+      Their soldiers believe the war is just. {Carol Danvers|character-captain-marvel} fights for them until she
+      finds out that {the Skrulls|group-skrulls} she is chasing are only looking for somewhere safe.
+    source: { ref: source-wikipedia-captain-marvel }
+links:
+  - kind: marvel
+    label: Kree
+    url: https://www.marvel.com/teams-and-groups/kree
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Kree, in a list of species
+    url: https://en.wikipedia.org/wiki/List_of_species_and_races_in_the_Marvel_Cinematic_Universe#Kree
+    checked_on: 2026-12-19
+related: [group-skrulls, character-captain-marvel]

@@ -1,0 +1,26 @@
+id: concept-the-sacred-timeline
+type: concept
+subtype: universe
+universe: universe-earth-616
+name: The Sacred Timeline
+aliases: [Earth-616]
+description: The main Marvel universe, where most of the films and shows are set.
+emblem: { monogram: 616 }
+source: { ref: source-wikipedia-mcu-multiverse, locator: Earth-616 }
+bio:
+  - revealed_by: none
+    text: >-
+      This is the history that other universes and timelines are compared with. “Earth-616” is its number. “Sacred
+      Timeline” is what {the TVA|group-tva} calls it.
+    source: { ref: source-wikipedia-mcu-multiverse, locator: Earth-616 }
+  - revealed_by: series-loki/s01/e01
+    text: >-
+      According to the TVA, different timelines were once at war. Beings called the Time-Keepers ended the war by
+      setting up this single one.
+    source: { ref: source-wikipedia-loki-s01e01 }
+links:
+  - kind: wikipedia
+    label: Earth-616
+    url: https://en.wikipedia.org/wiki/Multiverse_(Marvel_Cinematic_Universe)#Earth-616
+    checked_on: 2026-12-19
+related: [concept-branch, group-tva]

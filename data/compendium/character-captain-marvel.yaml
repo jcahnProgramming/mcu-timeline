@@ -1,0 +1,41 @@
+id: character-captain-marvel
+type: character
+name: Captain Marvel
+aliases:
+  - Carol Danvers
+  - { name: Vers, revealed_by: film-captain-marvel-2019 }
+description: A US Air Force pilot who gains enormous powers.
+played_by: Brie Larson
+source: { ref: source-wikipedia-captain-marvel }
+bio:
+  - revealed_by: none
+    text: >-
+      In the 1980s Carol Danvers is a pilot with the US Air Force, where she tests experimental planes.
+    source: { ref: source-wikipedia-captain-marvel }
+  - revealed_by: film-captain-marvel-2019
+    text: >-
+      In 1989 a test flight with {Dr. Wendy Lawson|character-wendy-lawson} ends in a crash. Carol destroys the
+      engine to keep it from {the Kree|group-kree}, and takes in its energy. It gives her powers and costs her her
+      memory.
+    source: { ref: source-wikipedia-captain-marvel }
+  - revealed_by: film-captain-marvel-2019
+    text: >-
+      The Kree call her Vers and train her to fight for them. Back on Earth in 1995 she finds out who she was, and
+      that {the Skrulls|group-skrulls} she was sent to fight are refugees. She changes sides, and leaves to help
+      them find a home.
+    source: { ref: source-wikipedia-captain-marvel }
+  - revealed_by: film-captain-marvel-2019
+    text: >-
+      She leaves {Nick Fury|character-nick-fury} a pager, in case of an emergency. In 2018 it goes off, and she
+      comes back.
+    source: { ref: source-wikipedia-captain-marvel }
+links:
+  - kind: marvel
+    label: Captain Marvel, on screen
+    url: https://www.marvel.com/characters/captain-marvel-carol-danvers/on-screen
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Carol Danvers (Marvel Cinematic Universe)
+    url: https://en.wikipedia.org/wiki/Carol_Danvers_(Marvel_Cinematic_Universe)
+    checked_on: 2026-12-19
+related: [group-kree, group-skrulls, character-nick-fury]

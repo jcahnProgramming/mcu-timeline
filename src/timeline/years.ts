@@ -41,7 +41,8 @@ export type YearContents = {
 }
 
 /** None is a word, never a digit: the body font's slashed zero is easily read as a 6. */
-export const countLabel = (count: number, noun = 'segment') => `${count === 0 ? 'No' : count} ${noun}${count === 1 ? '' : 's'}`
+export const countLabel = (count: number, noun = 'segment', plural = `${noun}s`) =>
+  `${count === 0 ? 'No' : count} ${count === 1 ? noun : plural}`
 
 /** Everything the app says about a year: the panel's header and list, and the year's tag on the timeline. */
 export function yearContents(segments: Segment[], universes: Universe[], selection: Selection): YearContents {

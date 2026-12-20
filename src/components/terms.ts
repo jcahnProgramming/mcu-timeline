@@ -7,6 +7,7 @@ export const TERMS = {
   'fan-placed': ['Fan-placed', 'Marvel hasn’t said, so this is a reasoned guess, based on fans or the press. The note gives the reasons.'],
   approximate: ['Approximate (≈), or possibly this year', 'It happened at some point in these years, but nobody can say exactly when.'],
   crossover: ['Crossover', 'Someone or something from one universe turns up in another.'],
+  variant: ['Variant', 'The same person or thing in another universe, or one that split off from the original. Each has a story of its own.'],
   'outside-time': ['Outside time', 'Set somewhere that has no years, so it has no place on a scale of years.'],
   undated: ['Date unknown', 'It does happen in some year, but no source we read says which.'],
   unchecked: ['Not checked first-hand', 'We read this in a secondary source, such as an article about the title. Nobody here has checked it in the original yet.'],

@@ -1,6 +1,7 @@
 // A real filming place, and what it stood in for.
 import { Link, useParams } from 'react-router'
 import type { Database } from 'sql.js'
+import { Linked } from '../compendium/Term.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Source } from '../components/Source.tsx'
 import { ComingSoon } from '../components/States.tsx'
@@ -122,7 +123,7 @@ function Use({ use: { segment: whole, filming } }: { use: SegmentAtPlace }) {
       <th role="rowheader" scope="row">
         <RevealArea>
           <Link to={`/title/${segment.watchableId}`}>{watchableName(segment)}</Link>
-          <span className="cell-sub">{hidden ? `Part ${segment.part} of ${segment.parts}` : segment.name}</span>
+          <span className="cell-sub">{hidden ? `Part ${segment.part} of ${segment.parts}` : <Linked text={segment.linkedName} />}</span>
           {hidden && <Reveal id={segment.id} what="Story" of={segment.name} />}
         </RevealArea>
       </th>

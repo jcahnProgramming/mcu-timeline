@@ -93,7 +93,8 @@ CREATE TABLE segments (
   id             TEXT PRIMARY KEY,
   watchable_id   TEXT NOT NULL REFERENCES watchables (id),
   position       INTEGER NOT NULL, -- order in the source file; for display, never a key
-  name           TEXT NOT NULL,
+  name           TEXT NOT NULL, -- as read, without link markup
+  name_linked    TEXT, -- the same with {text|id} links to the Compendium. NULL = it has none.
   universe_id    TEXT NOT NULL REFERENCES universes (id),
   time_kind      TEXT NOT NULL CHECK (time_kind IN ('dated', 'outside-time', 'undated')),
   -- Signed years: -5000 is 5000 BCE. There is no year 0. A single date has end = start.
@@ -168,6 +169,95 @@ CREATE TABLE recaps (
   CHECK (kind = 'curated' OR channel_id IS NOT NULL),
   CHECK ((title_id IS NOT NULL) + (season_id IS NOT NULL) + (watchable_id IS NOT NULL) = 1)
 ) STRICT, WITHOUT ROWID;
+
+-- Compendium entries and their variants. A variant has a parent.
+CREATE TABLE entries (
+  id                       TEXT PRIMARY KEY,
+  parent_id                TEXT REFERENCES entries (id) DEFERRABLE INITIALLY DEFERRED,
+  position                 INTEGER NOT NULL, -- of a variant among its siblings; for display, never a key
+  type                     TEXT NOT NULL CHECK (type IN ('character', 'item', 'group', 'concept', 'place')),
+  subtype                  TEXT,
+  name                     TEXT NOT NULL,
+  description              TEXT NOT NULL,
+  -- In this table and the next two, NULL = safe for anyone. Otherwise it is hidden until this is watched.
+  description_watchable_id TEXT REFERENCES watchables (id),
+  introduced_watchable_id  TEXT REFERENCES watchables (id), -- variants only: hides all of it
+  promoted                 INTEGER NOT NULL CHECK (promoted IN (0, 1)), -- a variant with a page of its own
+  played_by                TEXT,
+  universe_id              TEXT REFERENCES universes (id),
+  monogram                 TEXT NOT NULL,
+  pattern                  TEXT NOT NULL,
+  lane                     TEXT NOT NULL, -- a --lane- colour in tokens.css
+  source_id                TEXT NOT NULL REFERENCES sources (id),
+  source_locator           TEXT,
+  source_via_id            TEXT REFERENCES sources (id),
+  verification             TEXT NOT NULL CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by              TEXT,
+  verified_on              TEXT,
+  -- All NULL = no picture, so the emblem is shown.
+  image_file               TEXT,
+  image_width              INTEGER,
+  image_height             INTEGER,
+  image_alt                TEXT,
+  image_credit             TEXT,
+  image_source_url         TEXT,
+  image_licence            TEXT,
+  CHECK (parent_id IS NOT NULL OR (promoted = 0 AND introduced_watchable_id IS NULL)),
+  CHECK ((image_file IS NULL) = (image_alt IS NULL)),
+  CHECK ((image_file IS NULL) = (image_credit IS NULL)),
+  CHECK ((image_file IS NULL) = (image_source_url IS NULL))
+) STRICT, WITHOUT ROWID;
+
+CREATE TABLE entry_aliases (
+  entry_id     TEXT NOT NULL REFERENCES entries (id),
+  position     INTEGER NOT NULL,
+  name         TEXT NOT NULL,
+  watchable_id TEXT REFERENCES watchables (id),
+  PRIMARY KEY (entry_id, position)
+) STRICT, WITHOUT ROWID;
+
+-- A bio, one paragraph a row. No rows = not written yet.
+CREATE TABLE bio_chunks (
+  entry_id       TEXT NOT NULL REFERENCES entries (id),
+  position       INTEGER NOT NULL,
+  watchable_id   TEXT REFERENCES watchables (id),
+  text           TEXT NOT NULL, -- may hold {text|id} links
+  source_id      TEXT NOT NULL REFERENCES sources (id),
+  source_locator TEXT,
+  source_via_id  TEXT REFERENCES sources (id),
+  verification   TEXT NOT NULL CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by    TEXT,
+  verified_on    TEXT,
+  PRIMARY KEY (entry_id, position)
+) STRICT, WITHOUT ROWID;
+
+CREATE TABLE entry_links (
+  entry_id   TEXT NOT NULL REFERENCES entries (id),
+  position   INTEGER NOT NULL,
+  kind       TEXT NOT NULL CHECK (kind IN ('marvel', 'wikipedia', 'disney-plus', 'other')),
+  label      TEXT NOT NULL,
+  url        TEXT NOT NULL,
+  checked_on TEXT NOT NULL, -- the day someone made sure the page exists
+  PRIMARY KEY (entry_id, position)
+) STRICT, WITHOUT ROWID;
+
+CREATE TABLE related_entries (
+  entry_id   TEXT NOT NULL REFERENCES entries (id),
+  related_id TEXT NOT NULL REFERENCES entries (id),
+  position   INTEGER NOT NULL,
+  PRIMARY KEY (entry_id, related_id)
+) STRICT, WITHOUT ROWID;
+
+-- Who and what is in a segment. For an entry with variants, the row names the variant.
+-- setting: the segment is set in the universe this entry is about. Worked out by the build, never written by hand.
+CREATE TABLE appearances (
+  segment_id TEXT NOT NULL REFERENCES segments (id),
+  entry_id   TEXT NOT NULL REFERENCES entries (id),
+  position   INTEGER NOT NULL,
+  kind       TEXT NOT NULL CHECK (kind IN ('appears', 'mentioned', 'setting')),
+  PRIMARY KEY (segment_id, entry_id)
+) STRICT, WITHOUT ROWID;
+CREATE INDEX appearances_by_entry ON appearances (entry_id);
 
 CREATE TABLE id_aliases (
   old_id TEXT PRIMARY KEY,

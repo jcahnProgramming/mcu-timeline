@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { SCHEMA_VERSION, type Manifest } from '../src/data/manifest.ts'
+import { readyImages } from './lib/images.ts'
 import { DataError, loadDataset } from './lib/validate.ts'
 import { createDatabase } from './lib/write-db.ts'
 
@@ -33,7 +34,8 @@ function lastChanged(dir: string): string | null {
 
 try {
   const data = loadDataset(dataDir)
-  const bytes = await createDatabase(data)
+  const images = await readyImages(dataDir, data)
+  const bytes = await createDatabase(data, images)
   const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16)
   const manifest: Manifest = {
     schemaVersion: SCHEMA_VERSION,
@@ -46,9 +48,17 @@ try {
   for (const name of readdirSync(outDir)) {
     if (/^mcu\.[0-9a-f]+\.db$/.test(name) && name !== manifest.file) rmSync(join(outDir, name))
   }
+  // Rewritten whole, so a picture that was replaced or taken out is never published again.
+  const imagesDir = join(outDir, 'images')
+  rmSync(imagesDir, { recursive: true, force: true })
+  if (images.size > 0) mkdirSync(imagesDir)
+  for (const image of images.values()) writeFileSync(join(imagesDir, image.file), image.bytes)
   writeFileSync(join(outDir, manifest.file), bytes)
   writeFileSync(join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
-  console.log(`build-db: ${data.titles.length} titles → ${manifest.file} (${(bytes.length / 1024).toFixed(1)} KB)`)
+  console.log(`build-db: ${data.titles.length} titles, ${data.entries.length} Compendium entries → ${manifest.file} (${(bytes.length / 1024).toFixed(1)} KB)`)
+  for (const [id, { width, height, bytes }] of images) {
+    console.log(`build-db: picture of ${id} → WebP, ${width} × ${height}, ${(bytes.length / 1024).toFixed(1)} KB`)
+  }
 } catch (error) {
   if (!(error instanceof DataError)) throw error
   console.error(`build-db: ${error.problems.length} problem(s) in ${dataDir}\n`)

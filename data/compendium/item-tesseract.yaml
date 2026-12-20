@@ -1,0 +1,60 @@
+id: item-tesseract
+type: item
+name: The Tesseract
+description: A glowing cube that holds enormous power and can open doors through space.
+emblem: { monogram: TS }
+source: { ref: source-wikipedia-infinity-stones }
+bio:
+  - revealed_by: none
+    text: >-
+      Inside the cube is the Space Stone, one of six stones that each control one part of existence. Whoever holds
+      it can open a way from one place to another, or use its energy to power machines and weapons.
+    source: { ref: source-wikipedia-infinity-stones, locator: Space Stone }
+  - revealed_by: none
+    text: >-
+      Odin, the king of the Norse gods, hid it on Earth long ago, in the Norwegian town of Tønsberg.
+    source: { ref: source-wikipedia-infinity-stones, locator: Space Stone }
+links:
+  - kind: wikipedia
+    label: "Infinity Stones: the Space Stone"
+    url: https://en.wikipedia.org/wiki/Infinity_Stones#Space_Stone
+    checked_on: 2026-12-19
+related: [group-hydra, character-loki, story-place-project-pegasus]
+variants:
+  - id: item-tesseract/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: The Tesseract of the Sacred Timeline
+    description: The cube as it passes from hand to hand through most of the films.
+    emblem: { monogram: TS }
+    source: { ref: source-wikipedia-infinity-stones }
+    bio:
+      - revealed_by: film-captain-america-the-first-avenger-2011
+        text: >-
+          {Johann Schmidt|character-johann-schmidt} steals it in 1942 and uses it to power the weapons of
+          {Hydra|group-hydra}. In his last fight with {Captain America|character-captain-america} it opens a hole
+          into space that swallows him, then burns through the plane and drops into the sea. Howard Stark, an
+          engineer working with the Allies, later brings it up from the seabed.
+        source: { ref: source-wikipedia-first-avenger }
+      - revealed_by: film-captain-marvel-2019
+        text: >-
+          In 1989 {a scientist|character-wendy-lawson} has an engine that runs on its power. When the engine is
+          destroyed, the energy gives {Carol Danvers|character-captain-marvel} her powers. The cube itself is found
+          in 1995, hidden in a laboratory in orbit. A cat-like alien called Goose swallows it, and later coughs it
+          up on the desk of {Nick Fury|character-nick-fury}.
+        source: { ref: source-wikipedia-captain-marvel }
+
+  - id: item-tesseract/2012
+    universe: universe-loki-2012-branch
+    introduced_by: series-loki/s01/e01
+    name: The Tesseract Loki took in 2012
+    description: The same cube, in a timeline where it went missing in 2012.
+    emblem: { monogram: T12 }
+    source: { ref: source-wikipedia-loki-s01e01 }
+    bio:
+      - revealed_by: series-loki/s01/e01
+        text: >-
+          After {the Battle of New York|concept-battle-of-new-york} it ends up at the feet of
+          {Loki|character-loki/2012}, who is being taken away as a prisoner. He uses it to disappear, and that
+          splits off a new timeline.
+        source: { ref: source-wikipedia-mcu-loki }

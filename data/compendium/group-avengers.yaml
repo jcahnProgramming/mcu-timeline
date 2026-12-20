@@ -1,0 +1,26 @@
+id: group-avengers
+type: group
+name: The Avengers
+description: Marvel’s main superhero team.
+source: { ref: source-wikipedia-mcu-teams, locator: Avengers }
+bio:
+  - revealed_by: none
+    text: >-
+      The Avengers are a team of people with special abilities who protect the world.
+      {Nick Fury|character-nick-fury} brought them together, and their first headquarters is in New York.
+    source: { ref: source-wikipedia-mcu-teams, locator: Avengers }
+  - revealed_by: film-captain-marvel-2019
+    text: >-
+      The idea is much older than the team. Fury has it in 1995, after meeting
+      {Captain Marvel|character-captain-marvel}, and names it after her call sign as a pilot.
+    source: { ref: source-wikipedia-captain-marvel }
+links:
+  - kind: marvel
+    label: Avengers, on screen
+    url: https://www.marvel.com/teams-and-groups/avengers/on-screen
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Avengers (Marvel Cinematic Universe)
+    url: https://en.wikipedia.org/wiki/Avengers_(Marvel_Cinematic_Universe)
+    checked_on: 2026-12-19
+related: [character-captain-america, character-iron-man, character-nick-fury]

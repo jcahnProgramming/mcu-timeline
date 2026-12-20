@@ -21,6 +21,13 @@
   flex: none;
 }
 
+.reveal small {
+  display: block;
+  color: var(--ink2);
+  font-size: 12px;
+  font-weight: 400;
+}
+
 .shield-switch {
   display: inline-flex;
   align-items: center;

@@ -1,4 +1,4 @@
-// The six states every screen shares. "Not entered yet" is an open task: dashed, with a way to help.
+// The six states every screen shares, then the Compendium's own. "Not entered yet" is an open task: dashed, with a way to help.
 // "Nothing exists here" is a fact: solid, on heavy halftone, with no call to contribute. Keep them apart.
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
@@ -11,11 +11,15 @@ import { useToast } from './Toast.tsx'
 import './states.css'
 
 const DATA_ON_GITHUB = 'https://github.com/jcahnProgramming/mcu-timeline/tree/main/data'
+const COMPENDIUM_ON_GITHUB = `${DATA_ON_GITHUB}/compendium`
 
 /** h1 when the state is the whole page, h2 when it sits in a section of one, h3 under a section's own heading. */
 type Heading = { as?: 'h1' | 'h2' | 'h3' }
 
-export function Loading({ progress }: { progress: Progress | null }) {
+/** What the page under it will look like: lanes and bars, or emblems and lines. */
+type Shape = 'timeline' | 'entries'
+
+export function Loading({ progress, shape = 'timeline' }: { progress: Progress | null; shape?: Shape | undefined }) {
   // Rounded down, so it can't say 100% or "Opening" while anything is still downloading.
   const percent = progress && Math.min(100, Math.floor((progress.received / progress.total) * 100))
   const label = percent === 100 ? 'Opening the database…' : 'Loading the database and its engine…'
@@ -44,7 +48,7 @@ export function Loading({ progress }: { progress: Progress | null }) {
         >
           <div className="loading-fill ht-heavy" style={{ width: `${percent ?? 0}%` }} />
         </div>
-        <div className="skeleton" aria-hidden="true">
+        <div className={`skeleton skeleton-${shape}`} aria-hidden="true">
           <span className="shimmer" />
           <span className="shimmer" style={{ width: '70%' }} />
           <span className="shimmer" />
@@ -102,11 +106,12 @@ export function LoadFailed({ error, as: Title = 'h1' }: { error: LoadError } & H
 }
 
 /** Shows the loading or failed state until the query has an answer, then hands it to `children`. */
-export function DatabaseResult<T>({ state, children, as }: {
+export function DatabaseResult<T>({ state, children, as, shape }: {
   state: QueryState<T>
+  shape?: Shape | undefined
   children: (data: T) => ReactNode
 } & Heading) {
-  if (state.status === 'loading') return <Loading progress={state.progress} />
+  if (state.status === 'loading') return <Loading progress={state.progress} shape={shape} />
   if (state.status === 'failed') return <LoadFailed error={state.error} as={as} />
   return children(state.data)
 }
@@ -235,3 +240,76 @@ export function LinkProblem({ error, as: Title = 'h1' }: { error: ShareError } &
 }
 
 export const BackToTimeline = () => <Link to="/" className="bt bt-primary">Back to timeline</Link>
+
+/** There is an entry, and nobody has written its story. An open task. `NoSuchEntry` is the other thing. */
+export function NotWrittenYet({ name, as: Title = 'h2' }: { name: string } & Heading) {
+  return (
+    <section className="state state-open-task state-small">
+      <div className="state-strip"><span className="cap">Nothing entered yet</span></div>
+      <div className="state-body">
+        <Title className="disp state-title">Story not written yet</Title>
+        <p>{name} has an entry, but nobody has written about it here. Everything else on this page is what we have so far.</p>
+        <a className="state-link" href={COMPENDIUM_ON_GITHUB}>Help write it on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  )
+}
+
+/** In the Compendium, but tagged in none of the entered parts. Being talked about is a different, finished answer. */
+export function NoAppearances({ name, mentions }: { name: string; mentions: number }) {
+  return mentions > 0 ? (
+    <NothingHere title="Only mentioned" as="h3">
+      <p>{name} isn’t in any part entered so far, but {mentions === 1 ? 'one talks' : `${mentions} talk`} about it.</p>
+    </NothingHere>
+  ) : (
+    <NotEnteredYet as="h3">Nobody has tagged {name} in any part of a title yet.</NotEnteredYet>
+  )
+}
+
+/** No such address. `id` is what was asked for, and `children` are the nearest entries, if any are close. */
+export function NoSuchEntry({ id, children }: { id: string; children?: ReactNode }) {
+  return (
+    <section className="state">
+      <div className="state-strip"><span className="cap">No such entry</span></div>
+      <div className="state-body state-fact ht-heavy">
+        <div className="panel fact">
+          <h1 className="disp state-title">Not in the Compendium</h1>
+          <p>There is no entry with the id <span className="mono id">{id}</span>.</p>
+          {children}
+          <Link to="/compendium" className="bt bt-primary">Search the Compendium</Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** `children` are the nearest entries, if any are close. */
+export function NothingFound({ query, section, elsewhere, onAllSections, onClear, children }: {
+  query: string
+  /** The section it was looked for in, or null for all of them. */
+  section: string | null
+  /** How many matches the other sections have. */
+  elsewhere: number
+  onAllSections: () => void
+  onClear: () => void
+  children?: ReactNode
+}) {
+  return (
+    <section className="state state-small">
+      <div className="state-strip ht"><span className="cap backed">Nothing matches your search</span></div>
+      <div className="state-body">
+        <h2 className="disp state-title">No matches</h2>
+        <p>{section ? <>Nothing in <b>{section}</b> matches</> : 'No entry matches'} “{query}”.</p>
+        {children}
+        <div className="state-actions">
+          {section && elsewhere > 0 && (
+            <button type="button" className="bt bt-primary" onClick={onAllSections}>
+              Show {elsewhere === 1 ? 'the match' : `all ${elsewhere} matches`} in other sections
+            </button>
+          )}
+          <button type="button" className="bt" onClick={onClear}>Clear search</button>
+        </div>
+      </div>
+    </section>
+  )
+}

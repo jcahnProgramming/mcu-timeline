@@ -1,0 +1,27 @@
+id: group-deviants
+type: group
+name: Deviants
+description: Monsters that prey on people. The Eternals were sent to Earth to fight them.
+source: { ref: source-wikipedia-mcu-species, locator: Deviants }
+bio:
+  - revealed_by: none
+    text: >-
+      Deviants hunt the living things on a planet, people included. {The Eternals|group-eternals} spend thousands of
+      years fighting them on Earth.
+    source: { ref: source-wikipedia-mcu-species, locator: Deviants }
+  - revealed_by: film-eternals-2021
+    text: >-
+      The last of them seem to die in 1521, but in 2024 they attack again. They were made by the same
+      {Celestial|group-celestials} as the Eternals. Their job was to clear away the most dangerous animals, so that
+      intelligent life could grow. Then they began to hunt that too.
+    source: { ref: source-wikipedia-eternals }
+links:
+  - kind: marvel
+    label: Deviants, in the comics
+    url: https://www.marvel.com/teams-and-groups/deviants/in-comics
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Deviants, in a list of species
+    url: https://en.wikipedia.org/wiki/List_of_species_and_races_in_the_Marvel_Cinematic_Universe#Deviants
+    checked_on: 2026-12-19
+related: [group-eternals, group-celestials]

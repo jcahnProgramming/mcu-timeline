@@ -1,0 +1,30 @@
+id: concept-fox-x-men-universe
+type: concept
+subtype: universe
+universe: universe-earth-10005
+name: The Fox X-Men universe
+aliases: [Earth-10005]
+description: The separate universe of 20th Century Fox’s X-Men films, also home to Deadpool.
+emblem: { monogram: FX }
+source: { ref: source-wikipedia-mcu-multiverse, locator: Earth-10005 }
+bio:
+  - revealed_by: none
+    text: >-
+      20th Century Fox made its own films about {the X-Men|group-x-men}, apart from the Marvel Studios ones. Within
+      the stories, that makes it a universe of its own. Deadpool & Wolverine gives it the number 10005.
+    source: { ref: source-wikipedia-mcu-multiverse, locator: Earth-10005 }
+  - revealed_by: film-deadpool-and-wolverine-2024
+    text: >-
+      It starts to fall apart after {its Wolverine|character-wolverine/10005} dies. {The TVA|group-tva} later says
+      that it has been saved.
+    source: { ref: source-wikipedia-deadpool-wolverine }
+links:
+  - kind: wikipedia
+    label: Earth-10005
+    url: https://en.wikipedia.org/wiki/Multiverse_(Marvel_Cinematic_Universe)#Earth-10005
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: X-Men (film series)
+    url: https://en.wikipedia.org/wiki/X-Men_(film_series)
+    checked_on: 2026-12-19
+related: [group-x-men, character-deadpool, character-wolverine]

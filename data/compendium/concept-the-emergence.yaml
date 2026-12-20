@@ -1,0 +1,20 @@
+id: concept-the-emergence
+type: concept
+subtype: event
+name: The Emergence
+description:
+  text: The birth of a Celestial from inside Earth, which would destroy the planet.
+  revealed_by: film-eternals-2021
+source: { ref: source-wikipedia-eternals }
+bio:
+  - revealed_by: film-eternals-2021
+    text: >-
+      A {Celestial|group-celestials} called Tiamut is growing inside Earth. To be born he needs the energy of a
+      large, intelligent population, and in 2024 there are finally enough people.
+    source: { ref: source-wikipedia-eternals }
+  - revealed_by: film-eternals-2021
+    text: >-
+      It begins at a volcano in the Indian Ocean. {Sersi|character-sersi} turns Tiamut to stone before he can
+      destroy the planet.
+    source: { ref: source-wikipedia-eternals }
+related: [group-celestials, group-eternals]

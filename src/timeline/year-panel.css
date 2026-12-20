@@ -174,25 +174,21 @@
   flex: 1;
   min-width: 0;
 }
-.yp-link,
-.yp-link:hover {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 44px;
-  color: var(--ink);
+.yp-name {
+  padding-top: 6px;
   font-size: var(--fs-md);
+  font-weight: 700;
   line-height: 1.3;
 }
 .yp-link,
-.yp-link:hover span {
-  text-decoration: none;
-}
-.yp-link b,
 .yp-link:hover {
-  text-decoration: underline;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  line-height: 1.3;
 }
-.yp-link span,
 .yp-date {
   color: var(--ink2);
   font-size: var(--fs-xs);

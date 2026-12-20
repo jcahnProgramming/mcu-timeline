@@ -1,0 +1,28 @@
+id: story-place-stark-tower
+type: place
+name: Stark Tower
+aliases: [Avengers Tower]
+description: Tony Stark’s skyscraper in New York.
+source: { ref: source-wikipedia-mcu-features, locator: New York State }
+bio:
+  - revealed_by: none
+    text: >-
+      The tower stands in Manhattan. Later it becomes the headquarters of {the Avengers|group-avengers}, and is
+      called Avengers Tower.
+    source: { ref: source-wikipedia-mcu-features, locator: New York State }
+  - revealed_by: series-loki/s01/e01
+    text: >-
+      {Loki|character-loki} is captured here in 2012. In one timeline he gets no further than the entrance before he
+      escapes.
+    source: { ref: source-wikipedia-mcu-loki }
+  - revealed_by: film-spider-man-homecoming-2017
+    text: >-
+      When the team moves out of the city, {the Vulture|character-vulture} tries to hijack the plane that carries
+      its weapons from here.
+    source: { ref: source-wikipedia-homecoming }
+links:
+  - kind: wikipedia
+    label: Stark Tower, in the comics
+    url: https://en.wikipedia.org/wiki/Stark_Tower
+    checked_on: 2026-12-19
+related: [character-iron-man, group-avengers]

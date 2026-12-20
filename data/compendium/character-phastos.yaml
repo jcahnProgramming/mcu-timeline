@@ -1,0 +1,31 @@
+id: character-phastos
+type: character
+name: Phastos
+description: One of the Eternals, and their inventor.
+played_by: Brian Tyree Henry
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Phastos }
+bio:
+  - revealed_by: none
+    text: >-
+      Phastos makes things. Out of sight, he has helped people to move from one invention to the next.
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Phastos }
+  - revealed_by: film-eternals-2021
+    text: >-
+      After the bombing of Hiroshima he gives up on humankind and goes into hiding. By 2024 he lives under the name
+      Phil, with a husband, Ben, and their son, Jack.
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Phastos }
+  - revealed_by: film-eternals-2021
+    text: >-
+      Stopping {the Emergence|concept-the-emergence} depends on his plan: to join the Eternals’ minds, so that one
+      of them can use the power of all.
+    source: { ref: source-wikipedia-eternals }
+links:
+  - kind: marvel
+    label: Phastos, in the comics
+    url: https://www.marvel.com/characters/phastos/in-comics
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Phastos, in a list of film characters
+    url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_M%E2%80%93Z#Phastos
+    checked_on: 2026-12-19
+related: [group-eternals]

@@ -1,0 +1,13 @@
+id: group-minutemen
+type: group
+name: Minutemen
+description: The armed officers of the TVA.
+emblem: { lane: outside }
+source: { ref: source-wikipedia-mcu-loki }
+bio:
+  - revealed_by: series-loki/s01/e01
+    text: >-
+      They arrest people who have upset the timeline, and take them to {the TVA|group-tva}. Lately someone has been
+      killing them and stealing the equipment they use to wipe out timelines that split off.
+    source: { ref: source-wikipedia-loki-s01e01 }
+related: [group-tva]

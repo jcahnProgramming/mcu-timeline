@@ -1,0 +1,28 @@
+id: group-hydra
+type: group
+subtype: organisation
+name: Hydra
+description: A Nazi group with its own plan to conquer the world.
+source: { ref: source-wikipedia-mcu-teams, locator: Hydra }
+bio:
+  - revealed_by: none
+    text: >-
+      Hydra is the science division of Nazi Germany, led by {Johann Schmidt|character-johann-schmidt}. Its job is to
+      invent new weapons.
+    source: { ref: source-wikipedia-mcu-teams, locator: Hydra }
+  - revealed_by: film-captain-america-the-first-avenger-2011
+    text: >-
+      With {the Tesseract|item-tesseract/616} to power those weapons, Schmidt plans to push Hitler aside and fight
+      for Hydra alone. {Captain America|character-captain-america} and his team attack its bases one after another,
+      and reach the last one in 1945.
+    source: { ref: source-wikipedia-mcu-teams, locator: Hydra }
+links:
+  - kind: marvel
+    label: Hydra
+    url: https://www.marvel.com/teams-and-groups/hydra
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Hydra, in a list of organisations
+    url: https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_teams_and_organizations#Hydra
+    checked_on: 2026-12-19
+related: [character-johann-schmidt, item-tesseract, character-captain-america]

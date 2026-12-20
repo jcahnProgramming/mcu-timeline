@@ -1,10 +1,11 @@
 # MCU Timeline
 
 A static webapp that places the Marvel Cinematic Universe and connected Marvel universes on a year-by-year
-timeline, with a list builder, a watch checklist, share links, a spoiler shield, recaps, and a page for every title and place.
+timeline, with a list builder, a watch checklist, share links, a spoiler shield, recaps, a page for every title and place, and
+the Compendium: an encyclopedia of who and what is in it.
 
-**Read [docs/CONTENT.md](docs/CONTENT.md) before writing any name, note or text in the app. It is mandatory.** Lore terms go in
-[docs/compendium-terms.md](docs/compendium-terms.md) in the same change.
+**Read [docs/CONTENT.md](docs/CONTENT.md) before writing any name, note or text in the app. It is mandatory.** A new lore term gets a
+Compendium entry in the same change, or else a line in [docs/compendium-terms.md](docs/compendium-terms.md).
 
 ## Hard boundaries
 
@@ -13,11 +14,14 @@ timeline, with a list builder, a watch checklist, share links, a spoiler shield,
   `www.youtube-nocookie.com`. The SQLite `.wasm` is served from our own origin, never a CDN.
 - **No Marvel artwork.** No logos, posters, stills or official art anywhere in the repo or UI. Text titles only.
   The look is original, comic-inspired design, never Marvel's branding.
+- **No faces, silhouettes, costumes, masks, helmets, props or film symbols** in emblems or icons either.
+- The one way in for a picture is an entry's `image`, which the owner adds and has the right to use. Never add one yourself.
 
 ## How it fits together
 
 `data/*.yaml` → `scripts/build-db.ts` → `public/data/mcu.<hash>.db` + `manifest.json` → `src/data/db.ts` → `src/data/queries.ts`
 
+- `data/images/compendium/` → `scripts/lib/images.ts` → `public/data/images/*.webp`, only for entries that have a picture.
 - `scripts/lib/schema.ts` defines the YAML fields, `validate.ts` the cross-file rules, `schema.sql` the tables.
   Change a table or column and you must bump `SCHEMA_VERSION` in `src/data/manifest.ts`.
 - `src/data/queries.ts` is the only place in the app with SQL.
@@ -39,6 +43,23 @@ timeline, with a list builder, a watch checklist, share links, a spoiler shield,
 - Marks never overlap. When a lane is full, labels are cut short, then go, then segments are counted in a "+N". A test checks this.
 - `layout.ts` and `Plot.tsx` repeat sizes from `timeline.css`. Change both together.
 - Made-up data is for tests only. `tests/fixtures/write-synthetic-data.ts` writes a large set outside the repo to measure with.
+
+## Compendium
+
+`data/compendium/*.yaml`, one file an entry. `src/compendium/`: `markup.ts` reads `{words|id}` links, `emblem.ts` works out emblems,
+`Term.tsx` is a linked word with its card, `appearances.ts` lists where something turns up. Pages: `CompendiumPage.tsx`, `EntryPage.tsx`.
+
+- Text that may hold a link is drawn with `<Linked>`. Plain `segment.name` is for labels, buttons and the timeline itself.
+- An entry with variants is never listed in a segment itself. One of its variants is.
+- `appears` is there; `mentions` is only talked about, and is never counted as an appearance.
+- An entry with `universe` (the TVA, the Void, the Sacred Timeline…) is in every segment set there, worked out by the build.
+  Don't list it in those segments.
+- A variant has no page. It is a card on its entry's page, unless it is `promoted: true`. Its address then works by itself,
+  and the others lead to their card.
+- Emblems need no fields. Set `emblem` only to fix a poor monogram or two that look alike. Colour is never the only difference.
+- `Term`'s card is in the page next to its link, in the top layer, so it works inside the phone's dialog. Esc closes it
+  before anything under it.
+- See-them links are plain links. Nothing from the other site is fetched, shown or previewed.
 
 ## Checklist and saved data
 
@@ -79,6 +100,12 @@ timeline, with a list builder, a watch checklist, share links, a spoiler shield,
 - Any new field that can give the story away (a name, note, locator, label) has to go through `shield.ts` wherever it is shown.
   Titles, dates, universes, placements and real places' own names stay.
 - It follows the viewer's own ticks, also on a shared list. Reveals last until the page changes and are never saved.
+- **Compendium**: `shieldEntry` returns a copy with the hidden parts gone. An entry's name, type and emblem stay. Draw from the
+  copy, never from the raw entry.
+- **A variant whose `introduced_by` is unwatched is hidden whole**: "A variant from <title>" and the count are all that is left.
+  Its name must not be in a link's address, a tab title or an attribute either. `hrefOf` sees to the address.
+- Who is in a segment is hidden with the segment.
+- Reveals follow the path, so tabs and filters go in the query (`?tab=`).
 - A season's or series' recap shows once everything *entered* under it is ticked, which can be less than the whole season.
 
 ## Design
@@ -90,7 +117,7 @@ and this file conflict, this file wins.
   class before first paint, so it repeats the storage key and ids. Change both together; a test compares them.
 - Fonts are self-hosted in `src/fonts/`, each with its licence.
 - What the app's own words mean (fan-placed, lane…) is written once, in `src/components/terms.ts`, and shown by `Meanings`.
-- Loading, failed, no matches, not entered yet, nothing here and coming soon are components in
+- Loading, failed, no matches, not entered yet, nothing here, coming soon and the Compendium's own states are components in
   `src/components/States.tsx`. Use them; don't write new ones. `/dev/components` shows them all under `npm run dev`.
 - Text on halftone gets a solid backing (`.backed`). Off-register shadows go on frames, never text.
 - Focus outlines are never removed. Targets are at least 44 × 44 px, except links inside a sentence.
@@ -105,7 +132,7 @@ and this file conflict, this file wins.
 
 ## Ids are permanent
 
-Every universe, source, place, title, season, episode, segment and recap has a readable id, written by hand in its source
+Every universe, source, place, title, season, episode, segment, recap, Compendium entry and variant has a readable id, written by hand in its source
 file. Checklist progress and share links key on them.
 
 - Never rename, renumber or reuse an id. Never generate one from a row number, array index or hash.
@@ -113,6 +140,8 @@ file. Checklist progress and share links key on them.
   detect a rename, so this is on you.
 - Shapes: `place-pinewood-studios`, `film-iron-man-2008`, `series-loki`, `series-loki/s01`, `series-loki/s01/e01`. Segments and recaps add to
   their owner's id: `film-eternals-2021/arrival`, `series-loki/s01/recap-some-name`.
+- Compendium: `character-loki`, `item-tesseract`, `group-tva`, `concept-branch`, `story-place-the-void` (`place-` is a real filming
+  place). A variant adds to its entry's id: `character-loki/2012`.
 
 ## Data rules
 
@@ -190,7 +219,7 @@ A segment has one home universe. List others it touches under `crossovers`. Neve
 
 - `npm test` and `npm run build` both pass.
 - Open it in a fresh browser profile, with no cache or saved progress.
-- Try the empty-data case. With `npm run dev` running, run `node scripts/build-db.ts <copy of data/ without titles/> public/data`.
+- Try the empty-data case. With `npm run dev` running, run `node scripts/build-db.ts <copy of data/ without titles/ and compendium/> public/data`.
   Reload the page, then run `npm run build-db` to restore the real data.
 - Check it at phone width (360px).
 - Look at it in at least two themes, one light and one dark.
@@ -234,10 +263,11 @@ segments:
     when: { start: 1995, precision: year, as_stated: Summer 1995 }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 54–64, via: source-wikipedia-mcu-timeline }
-    note: >-                            # who the people are, and each lore term explained
-      The soldier is called Vers. She fights for the Kree, an alien empire at war with the Skrulls, who can
-      take anyone's shape. She has lost her memory, and on Earth she learns who she
-      used to be.
+    note: >-                            # who the people are, with lore terms linked
+      The soldier is called {Vers|character-captain-marvel}. She fights for {the Kree|group-kree}, who are at
+      war with {the Skrulls|group-skrulls}. She has lost her memory, and on Earth she learns who she used to be.
+    appears: [character-captain-marvel, group-kree, group-skrulls, character-nick-fury]   # who and what is there
+    mentions: [group-avengers]          # only talked about
 ```
 
 New universes go in `data/universes.yaml` (and get a lane, see Timeline) and new sources in `data/sources.yaml` first. Then run
@@ -275,6 +305,100 @@ New universes go in `data/universes.yaml` (and get a lane, see Timeline) and new
 Add to `episodes` under its season in the series file, as in `data/titles/series-loki.yaml`. The second episode of
 Loki would be `series-loki/s01/e02`, number `2`, story order key `45020`. Series have no segments of their own;
 episodes do. Update the series' `note` once it no longer describes what is missing.
+
+### A Compendium entry
+
+Add `data/compendium/<id>.yaml`. The filename must match the id.
+
+```yaml
+id: group-tva                         # permanent
+type: group                           # character | item | group | concept | place
+subtype: organisation                 # optional. item: book, tool · group: organisation · concept: universe, time, event
+universe: universe-tva                # only for an entry that is itself one of the universes
+name: The TVA
+aliases: [Time Variance Authority]    # one that is a spoiler: { name: Red Skull, revealed_by: film-… }
+description: A bureaucracy outside time that polices the timeline.    # one line. A spoiler: { text: …, revealed_by: … }
+emblem: { monogram: TVA }             # optional: monogram, pattern, lane
+source: { ref: source-wikipedia-mcu-teams, locator: Time Variance Authority }   # for the facts above
+related: [character-mobius]           # optional
+```
+
+### A part of its story
+
+Under `bio`, on an entry or a variant, in the order things happen:
+
+```yaml
+bio:
+  - revealed_by: none                 # safe for anyone
+    text: >-
+      The TVA exists outside space and time. Its job is to look after one approved course of history,
+      {the Sacred Timeline|concept-the-sacred-timeline}.
+    source: { ref: source-wikipedia-mcu-teams, locator: Time Variance Authority }
+  - revealed_by: film-deadpool-and-wolverine-2024     # hidden until this is ticked. A film or an episode, never a series
+    text: >-
+      Not everyone there keeps to the rules. {Mr. Paradox|character-mr-paradox} runs a project of his own.
+    source: { ref: source-wikipedia-deadpool-wolverine }
+```
+
+### A variant
+
+Under `variants` on its entry, for a character or an item. There are always at least two, the main one included. Adding the first
+two means going through the segments that list the entry and naming a variant in each. The build lists them.
+
+```yaml
+variants:
+  - id: character-loki/2012           # permanent
+    universe: universe-loki-2012-branch           # leave out if no source says
+    introduced_by: series-loki/s01/e01            # hidden whole until this is ticked, or none
+    name: Loki who got away in 2012
+    description: A Loki who slipped out of custody in 2012, and out of his own future.
+    played_by: Tom Hiddleston         # optional
+    emblem: { monogram: L12 }
+    source: { ref: source-wikipedia-loki-s01e01 }
+    promoted: true                    # optional: gives it a page of its own
+    # bio, links, aliases and image work as on an entry
+```
+
+### An appearance
+
+On the segment, list the entry's id, or the variant's if it has variants. Only what a source says is in that segment.
+
+```yaml
+appears: [character-loki/2012, item-tesseract/2012]   # there
+mentions: [concept-battle-of-new-york]                # talked about, not there
+```
+
+### A "see them" link
+
+On an entry or variant. Open the page first. Never guess an address.
+
+```yaml
+links:
+  - kind: marvel                      # marvel | wikipedia | disney-plus | other
+    label: Loki, on screen            # what the page is. It is shown before anything is watched, so no spoilers
+    url: https://www.marvel.com/characters/loki/on-screen
+    checked_on: 2026-12-19            # the day you opened it
+```
+
+### An image
+
+Only the owner adds one, and only with the right to publish it. Marvel's own pictures don't qualify.
+
+1. Put the file in `data/images/compendium/`, named after the entry: `character-loki.jpg`. For a variant, use its entry's folder:
+   `character-loki/2012.jpg`. It can be `.jpg`, `.png` or `.webp`, up to 5 MB.
+2. Add the fields to the entry or variant. All but `licence` are required.
+
+   ```yaml
+   image:
+     file: character-loki.jpg
+     credit: Name of whoever made it
+     source: https://example.com/the-page-it-came-from
+     alt: What the picture shows, in one plain sentence without spoilers
+     licence: CC BY 4.0                # optional
+   ```
+
+3. Run `npm run build-db`. It makes a WebP of at most 800 × 800 px, without the camera's data, and says which file and field is wrong.
+4. Look at the entry's page, then commit the picture and the YAML file together.
 
 ### A recap
 

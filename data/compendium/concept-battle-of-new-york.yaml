@@ -1,0 +1,27 @@
+id: concept-battle-of-new-york
+type: concept
+subtype: event
+name: The Battle of New York
+description: An alien attack on the city in 2012, led by Loki and fought off by the Avengers.
+source: { ref: source-wikipedia-infinity-stones }
+bio:
+  - revealed_by: none
+    text: >-
+      {Loki|character-loki} opens a hole in the sky and lets in an alien army, the Chitauri.
+      {The Avengers|group-avengers} beat them, but parts of the city are in ruins, with alien technology lying in
+      the rubble. Later stories keep coming back to it.
+    source: { ref: source-wikipedia-infinity-stones, locator: Space Stone }
+  - revealed_by: series-daredevil/s01/e01
+    text: >-
+      In Hell’s Kitchen people call it “the incident”. Criminal gangs have made the most of what it left behind.
+    source: { ref: source-wikipedia-daredevil-s01 }
+  - revealed_by: series-loki/s01/e01
+    text: >-
+      In one timeline it ends differently: Loki gets away afterwards.
+    source: { ref: source-wikipedia-loki-s01e01 }
+links:
+  - kind: wikipedia
+    label: The Avengers’ first battle together
+    url: https://en.wikipedia.org/wiki/Avengers_(Marvel_Cinematic_Universe)#The_first_assembly
+    checked_on: 2026-12-19
+related: [character-loki, group-avengers, story-place-stark-tower]

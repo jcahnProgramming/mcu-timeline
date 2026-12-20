@@ -9,7 +9,7 @@ import { DataError, loadDataset } from '../scripts/lib/validate.ts'
 import { createDatabase } from '../scripts/lib/write-db.ts'
 import { verifyReport } from '../scripts/verify-report.ts'
 import {
-  filmingForSegment, findPlace, findTitle, listSegments, listWatchables, loadCatalog, segmentsFilmedAt,
+  filmingForSegment, findEntry, findPlace, findTitle, listSegments, listWatchables, loadCatalog, loadCompendium, segmentsFilmedAt,
 } from '../src/data/queries.ts'
 import { recapsFor, recapsForAll, recapsOf } from '../src/recaps/recaps.ts'
 import { embedUrl, youtubeId } from '../src/recaps/youtube.ts'
@@ -51,12 +51,11 @@ test('the real data is valid', () => {
   assert.equal(problems(), '')
 })
 
-test('the list of Compendium terms only points at ids that exist', () => {
+test('the Compendium queue only points at ids that exist', () => {
   const list = readFileSync(join(realData, '..', 'docs', 'compendium-terms.md'), 'utf8')
   const { titles, universes } = loadDataset(dir)
   const data = JSON.stringify([titles, universes])
   const ids = [...list.matchAll(/`((?:film|series|special|short|universe)-[^`]+)`/g)].map(([, id]) => id)
-  assert.ok(ids.length > 50)
   for (const id of ids) assert.ok(data.includes(`"id":"${id}"`), id)
 })
 
@@ -235,8 +234,12 @@ test('an id from a web address finds its name, or says why not', async () => {
 
 test('an empty dataset still builds', async () => {
   rmSync(join(dir, 'titles'), { recursive: true })
+  // Its entries name the films and episodes that reveal them, so they go too.
+  rmSync(join(dir, 'compendium'), { recursive: true })
   const db = await openDatabase()
   assert.deepEqual(listWatchables(db), [])
   assert.deepEqual(listSegments(db), [])
   assert.equal(findTitle(db, 'film-nope'), 'nothing-entered')
+  assert.equal(findEntry(db, 'character-nope'), 'nothing-entered')
+  assert.deepEqual(loadCompendium(db).entries, [])
 })

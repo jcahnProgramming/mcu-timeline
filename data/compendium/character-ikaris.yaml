@@ -1,0 +1,32 @@
+id: character-ikaris
+type: character
+name: Ikaris
+description: One of the Eternals, who can fly and fire beams from his eyes.
+played_by: Richard Madden
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ikaris }
+bio:
+  - revealed_by: none
+    text: >-
+      Ikaris is one of {the Eternals|group-eternals}. Besides flying, he is much stronger and harder to hurt than
+      any human.
+    source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ikaris }
+  - revealed_by: film-eternals-2021
+    text: >-
+      He knows why they are really on Earth. When {Ajak|character-ajak} decides to save humankind instead, he leads
+      her to {the Deviants|group-deviants} and lets them kill her.
+    source: { ref: source-wikipedia-eternals }
+  - revealed_by: film-eternals-2021
+    text: >-
+      He turns on his friends to protect {the Emergence|concept-the-emergence}, but can’t bring himself to kill
+      {Sersi|character-sersi}, and in the end helps her. Afterwards, full of guilt, he flies into the Sun.
+    source: { ref: source-wikipedia-eternals }
+links:
+  - kind: marvel
+    label: Ikaris, in the comics
+    url: https://www.marvel.com/characters/ikaris/in-comics
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Ikaris, in a list of film characters
+    url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_A%E2%80%93L#Ikaris
+    checked_on: 2026-12-19
+related: [group-eternals, character-sersi]

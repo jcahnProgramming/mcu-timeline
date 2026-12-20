@@ -1,0 +1,63 @@
+id: character-wolverine
+type: character
+name: Wolverine
+aliases: [Logan, James Howlett]
+description: A mutant with metal claws and a body that heals itself.
+source: { ref: source-wikipedia-logan }
+bio:
+  - revealed_by: none
+    text: >-
+      Wolverine is a mutant, someone born with powers. His wounds close by themselves, and he has been alive since
+      the early 1800s. A secret military experiment cost him his memory. He found a home with
+      {the X-Men|group-x-men}.
+    source: { ref: source-wikipedia-logan }
+links:
+  - kind: marvel
+    label: Wolverine, in the comics
+    url: https://www.marvel.com/characters/wolverine-logan/in-comics/profile
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Logan (film character)
+    url: https://en.wikipedia.org/wiki/Logan_(film_character)
+    checked_on: 2026-12-19
+related: [group-x-men, character-deadpool, character-charles-xavier]
+variants:
+  - id: character-wolverine/10005
+    universe: universe-earth-10005
+    introduced_by: none
+    name: Wolverine of the Fox X-Men universe
+    description: The Wolverine of Fox’s X-Men films.
+    played_by: Hugh Jackman
+    emblem: { monogram: WL }
+    source: { ref: source-wikipedia-logan }
+    bio:
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          He is dead before the story starts. {The TVA|group-tva} says he was an “anchor being”: someone so
+          important that his whole universe began to fall apart when he died.
+        source: { ref: source-wikipedia-deadpool-wolverine }
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          {Deadpool|character-deadpool/10005} digs up his grave, hoping to bring him back. He finds only a metal
+          skeleton, and ends up fighting with it.
+        source: { ref: source-wikipedia-logan }
+
+  - id: character-wolverine/worst
+    introduced_by: film-deadpool-and-wolverine-2024
+    name: The “worst” Wolverine
+    description: A Wolverine who let his own world down.
+    played_by: Hugh Jackman
+    emblem: { monogram: WW }
+    source: { ref: source-wikipedia-deadpool-wolverine }
+    bio:
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          In his universe, which no source we read names, people who hunted mutants killed {the X-Men|group-x-men}
+          while he was out drinking. He took revenge on the guilty and the innocent alike, and has blamed himself
+          ever since. {Mr. Paradox|character-mr-paradox} calls him the worst Wolverine there is.
+        source: { ref: source-wikipedia-logan }
+      - revealed_by: film-deadpool-and-wolverine-2024
+        text: >-
+          Deadpool brings him along as a replacement, and claims that his past can be changed. It can’t. He helps to
+          save Deadpool’s universe anyway, and stays there.
+        source: { ref: source-wikipedia-deadpool-wolverine }

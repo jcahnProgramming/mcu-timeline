@@ -11,14 +11,16 @@ story_order:
   source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
 segments:
   - id: film-eternals-2021/arrival
-    name: The Eternals, immortal heroes, arrive in Mesopotamia
+    name: '{The Eternals|group-eternals}, immortal heroes, arrive in Mesopotamia'
     universe: universe-earth-616
     when: { start: -5000, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-eternals }
     note: >-
-      The Eternals are ten superpowered beings sent to rid Earth of the Deviants, monsters that prey on
-      people. Mesopotamia was a region in and around modern Iraq.
+      The ten of them are sent to rid Earth of {the Deviants|group-deviants}, monsters that prey on people.
+      Mesopotamia was a region in and around modern Iraq.
+    appears: [group-eternals, character-ajak, character-sersi, character-ikaris, character-phastos, group-deviants]
+    mentions: [group-celestials]
     filming:
       - place: place-playa-de-la-solapa
         depicts: Mesopotamia, 5000 BC
@@ -29,15 +31,16 @@ segments:
           for which scene.
 
   - id: film-eternals-2021/babylon
-    name: Monsters attack the city of Babylon
+    name: '{Deviants|group-deviants} attack the city of Babylon'
     universe: universe-earth-616
     when: { start: -575, end: -525, precision: approximate }
     placement: fan-placed
     source: { ref: source-collider-eternals }
     note: >-
-      The monsters are the Deviants. The Eternals, a team of immortal heroes, were sent to Earth to fight
-      them. The date is uncertain, and we haven't checked the caption in the film itself. Collider, an
-      entertainment site, says 525 BC; other articles say 575 BC. The dates shown cover both.
+      {The Eternals|group-eternals} were sent to Earth to fight these monsters. The date is uncertain, and we
+      haven't checked the caption in the film itself. Collider, an entertainment site, says 525 BC; other
+      articles say 575 BC. The dates shown cover both.
+    appears: [group-eternals, group-deviants]
     filming:
       - place: place-barranco-de-las-penitas
         depicts: Babylon
@@ -47,15 +50,16 @@ segments:
           with "appears". Sources disagree: a list on Kino Afisha seems to put Babylon at Playa de la Solapa.
 
   - id: film-eternals-2021/gupta-wedding
-    name: Immortals Sersi and Ikaris marry in ancient India
+    name: Immortals {Sersi|character-sersi} and {Ikaris|character-ikaris} marry in ancient India
     universe: universe-earth-616
     when: { start: 400, precision: year }
     placement: fan-placed
     source: { ref: source-collider-eternals }
     note: >-
-      Sersi and Ikaris are two of the Eternals, a team of immortal heroes. The scene is set under the
-      Gupta Empire. We couldn't read an official source for the date, so it rests on an account of the
-      film by Collider, an entertainment site.
+      They are two of {the Eternals|group-eternals}. The scene is set under the Gupta Empire. We couldn't read
+      an official source for the date, so it rests on an account of the film by Collider, an entertainment
+      site.
+    appears: [character-sersi, character-ikaris, group-eternals]
     filming:
       unknown: true
       note: >-
@@ -63,15 +67,15 @@ segments:
         other eras but not this one.
 
   - id: film-eternals-2021/tenochtitlan
-    name: The Eternals defeat the last monsters and split up
+    name: '{The Eternals|group-eternals} defeat the last {Deviants|group-deviants} and split up'
     universe: universe-earth-616
     when: { start: 1521, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-eternals }
     note: >-
-      The Eternals are a team of immortal heroes, and the monsters are the Deviants they were sent to
-      fight. The battle is at Tenochtitlan, the Aztec capital, where Mexico City stands today. Afterwards
-      the team can't agree on how to treat humankind.
+      The battle is at Tenochtitlan, the Aztec capital, where Mexico City stands today. Afterwards the team
+      can't agree on how to treat humankind.
+    appears: [group-eternals, group-deviants, character-ajak]
     filming:
       - place: place-black-park
         depicts: The Aztec pyramid at Tenochtitlan
@@ -81,29 +85,39 @@ segments:
           this scene at Barranco de las Peñitas.
 
   - id: film-eternals-2021/hiroshima
-    name: An immortal inventor sees Hiroshima after the atomic bomb
+    name: '{An immortal inventor|character-phastos} sees Hiroshima after the atomic bomb'
     universe: universe-earth-616
     when: { start: 1945, precision: year }
     placement: fan-placed
     source: { ref: source-collider-eternals }
     note: >-
-      The inventor is Phastos, one of the Eternals, a team of immortal heroes. We couldn't read an
-      official source for the date. It rests on an account of the film by Collider, an entertainment site,
-      and on the date of the real bombing.
+      The inventor is Phastos, one of {the Eternals|group-eternals}. We couldn't read an official source for
+      the date. It rests on an account of the film by Collider, an entertainment site, and on the date of the
+      real bombing.
+    appears: [character-phastos, group-eternals]
     filming:
       unknown: true
       note: Articles describe how the scene was researched and written. None read says where it was shot.
 
   - id: film-eternals-2021/emergence
-    name: The Eternals reunite to stop the end of the world
+    name: '{The Eternals|group-eternals} reunite to stop the end of the world'
     universe: universe-earth-616
     when: { start: 2024, precision: year, as_stated: Fall 2024 }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 268–272, via: source-wikipedia-mcu-timeline }
     note: >-
-      The Eternals are a team of immortal heroes who have lived apart for centuries. The threat is the
-      Emergence: the birth of a Celestial, a gigantic cosmic being growing inside Earth. It would destroy
-      the planet.
+      They have lived apart for centuries. The threat is {the Emergence|concept-the-emergence}: the birth of
+      {a Celestial|group-celestials}, a gigantic cosmic being growing inside Earth. It would destroy the
+      planet.
+    appears:
+      - group-eternals
+      - character-sersi
+      - character-ikaris
+      - character-ajak
+      - character-phastos
+      - group-deviants
+      - group-celestials
+      - concept-the-emergence
     filming:
       - place: place-piccadilly-circus
         source: { ref: source-mcu-location-scout, locator: "Piccadilly Circus, London" }

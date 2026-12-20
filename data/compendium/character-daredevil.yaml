@@ -1,0 +1,29 @@
+id: character-daredevil
+type: character
+name: Daredevil
+aliases: [Matt Murdock]
+description: A blind lawyer who fights crime at night in a mask.
+played_by: Charlie Cox
+source: { ref: source-wikipedia-daredevil-s01 }
+bio:
+  - revealed_by: none
+    text: >-
+      Matt Murdock lost his sight in an accident as a boy, and his other senses became far sharper than anyone
+      else’s. By day he is a lawyer in Hell’s Kitchen, a part of New York.
+    source: { ref: source-wikipedia-daredevil-s01 }
+  - revealed_by: series-daredevil/s01/e01
+    text: >-
+      He and his friend {Foggy Nelson|character-foggy-nelson} open a law firm. Their first client,
+      {Karen Page|character-karen-page}, has been framed for murder. As a lawyer, Matt keeps her from being charged.
+      In his mask, he saves her from a hired killer and gets the truth to a newspaper.
+    source: { ref: source-wikipedia-daredevil-s01 }
+links:
+  - kind: marvel
+    label: Daredevil, on screen
+    url: https://www.marvel.com/characters/daredevil-matthew-murdock/on-screen
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Matt Murdock (Marvel Cinematic Universe)
+    url: https://en.wikipedia.org/wiki/Matt_Murdock_(Marvel_Cinematic_Universe)
+    checked_on: 2026-12-19
+related: [character-foggy-nelson, character-karen-page]

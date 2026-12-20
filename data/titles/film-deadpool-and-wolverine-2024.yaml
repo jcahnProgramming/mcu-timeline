@@ -19,14 +19,16 @@ crossovers:
     note: Deadpool's home universe.
 segments:
   - id: film-deadpool-and-wolverine-2024/avengers-interview
-    name: Deadpool applies to join the Avengers
+    name: '{Deadpool|character-deadpool/10005} applies to join {the Avengers|group-avengers}'
     universe: universe-earth-616
     when: { start: 2018, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-deadpool-wolverine }
     note: >-
-      Deadpool is Wade Wilson, a masked mercenary. He comes from another universe, the one in Fox's X-Men
-      films, and goes home when the Avengers turn him down.
+      He comes from another universe, {the one in Fox's X-Men films|concept-fox-x-men-universe}, and goes home
+      when the Avengers turn him down.
+    appears: [character-deadpool/10005]
+    mentions: [group-avengers, concept-fox-x-men-universe]
     crossovers:
       - universe: universe-earth-10005
         note: Deadpool comes from this universe and goes back to it.
@@ -37,15 +39,24 @@ segments:
         MCU Location Scout lists it as unidentified.
 
   - id: film-deadpool-and-wolverine-2024/wades-world
-    name: Deadpool comes out of retirement to save his world
+    name: '{Deadpool|character-deadpool/10005} comes out of retirement to save his world'
     universe: universe-earth-10005
     when: { start: 2024, precision: year }
     placement: fan-placed
     source: { ref: source-mary-sue-deadpool-wolverine }
     note: >-
-      Deadpool is Wade Wilson, who has given up being a masked mercenary to sell used cars. No official
-      year was found. The film opens in 2018 and then says "six years later", which gives 2024. The Mary
-      Sue, a pop-culture site, reaches the same year.
+      Deadpool is Wade Wilson, who has given up being a masked mercenary to sell used cars. No official year
+      was found. The film opens in 2018 and then says "six years later", which gives 2024. The Mary Sue, a
+      pop-culture site, reaches the same year.
+    appears:
+      - character-deadpool/10005
+      - character-wolverine/10005
+      - character-wolverine/worst
+      - character-deadpool/dogpool
+      - character-deadpool/nicepool
+      - character-cassandra-nova
+      - character-mr-paradox
+      - group-tva
     filming:
       - place: place-black-park
         depicts: The North Dakota woods where Wade digs up Logan's grave
@@ -57,14 +68,16 @@ segments:
         note: A city block built on the backlot and extended digitally.
 
   - id: film-deadpool-and-wolverine-2024/tva
-    name: A time-police official makes Deadpool an offer
+    name: '{The TVA|group-tva} makes {Deadpool|character-deadpool/10005} an offer'
     universe: universe-tva
     when: { outside_time: true }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-deadpool-wolverine }
     note: >-
-      The official is Mr. Paradox. He works for the TVA (Time Variance Authority), a bureaucracy outside
-      time that polices the timeline. He offers Deadpool a future in the main Marvel universe.
+      The offer comes from an official called {Mr. Paradox|character-mr-paradox}: a future in
+      {the main Marvel universe|concept-the-sacred-timeline}.
+    appears: [character-deadpool/10005, character-mr-paradox, character-wolverine/worst]
+    mentions: [concept-the-sacred-timeline]
     filming:
       unknown: true
       note: >-
@@ -72,15 +85,22 @@ segments:
         architecture site says they were "presumably" built at Bovingdon, which is a guess.
 
   - id: film-deadpool-and-wolverine-2024/void
-    name: Deadpool and Wolverine face the ruler of a wasteland
+    name: '{Deadpool|character-deadpool/10005} and {Wolverine|character-wolverine/worst} face the ruler of {the Void|story-place-the-void}'
     universe: universe-the-void
     when: { outside_time: true }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-deadpool-wolverine }
     note: >-
-      The wasteland is the Void, at the end of time. The TVA, a bureaucracy that polices time, dumps what
-      it removes there. Its ruler is Cassandra Nova, twin sister of Charles Xavier, who leads the X-Men.
-      Wolverine is also called Logan, and Deadpool is Wade Wilson.
+      The ruler is {Cassandra Nova|character-cassandra-nova}, twin sister of
+      {Charles Xavier|character-charles-xavier}, who leads {the X-Men|group-x-men}. This Wolverine isn't the
+      one from the X-Men films. He comes from another universe, and is also called Logan.
+    appears:
+      - character-deadpool/10005
+      - character-wolverine/worst
+      - character-cassandra-nova
+      - character-deadpool/dogpool
+      - character-deadpool/nicepool
+    mentions: [character-charles-xavier, group-x-men, group-tva]
     filming:
       - place: place-pitstone-quarry
         depicts: The Void, by the ruined 20th Century Fox logo

@@ -1,0 +1,78 @@
+id: character-loki
+type: character
+name: Loki
+description: "The Norse god of mischief: a prince, a trickster and a villain."
+source: { ref: source-wikipedia-mcu-loki }
+bio:
+  - revealed_by: none
+    text: >-
+      Loki grew up as a prince of Asgard, the home of the Norse gods, next to his adoptive brother Thor. He wants to
+      rule, and he lies to get there.
+    source: { ref: source-wikipedia-mcu-loki }
+  - revealed_by: series-loki/s01/e01
+    text: >-
+      In 2012 he led an alien army against New York and lost to {the Avengers|group-avengers}. What happened next
+      depends on which Loki you follow. In the main timeline he was taken away as a prisoner. In another, he got
+      loose.
+    source: { ref: source-wikipedia-loki-s01e01 }
+links:
+  - kind: marvel
+    label: Loki
+    url: https://www.marvel.com/characters/loki
+    checked_on: 2026-12-19
+  - kind: marvel
+    label: Loki, on screen
+    url: https://www.marvel.com/characters/loki/on-screen
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Loki (Marvel Cinematic Universe)
+    url: https://en.wikipedia.org/wiki/Loki_(Marvel_Cinematic_Universe)
+    checked_on: 2026-12-19
+related: [item-tesseract, group-tva, character-mobius, concept-battle-of-new-york]
+variants:
+  - id: character-loki/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Loki of the Sacred Timeline
+    description: The Loki most of the films follow.
+    played_by: Tom Hiddleston
+    emblem: { monogram: LK }
+    source: { ref: source-wikipedia-mcu-loki }
+    bio:
+      - revealed_by: series-loki/s01/e01
+        text: >-
+          Back in the 1970s he hijacked a plane. People still wonder who the man they call D. B. Cooper was. It was
+          Loki.
+        source: { ref: source-wikipedia-loki-s01e01 }
+      - revealed_by: series-loki/s01/e01
+        text: >-
+          A record of his life, shown to his 2012 self, gives away the rest. Without meaning to, he causes the death
+          of Frigga, the mother who raised him. Later he makes peace with his brother Thor. In the end he is killed
+          by Thanos.
+        source: { ref: source-wikipedia-loki-s01e01 }
+
+  - id: character-loki/2012
+    universe: universe-loki-2012-branch
+    introduced_by: series-loki/s01/e01
+    name: Loki who got away in 2012
+    description: A Loki who slipped out of custody in 2012, and out of his own future.
+    played_by: Tom Hiddleston
+    emblem: { monogram: L12 }
+    source: { ref: source-wikipedia-loki-s01e01 }
+    bio:
+      - revealed_by: series-loki/s01/e01
+        text: >-
+          He picks up {the Tesseract|item-tesseract/2012} while he is being taken away, and vanishes with it. That
+          was never meant to happen, so it starts {a new branch|concept-branch} of time.
+        source: { ref: source-wikipedia-loki-s01e01 }
+      - revealed_by: series-loki/s01/e01
+        text: >-
+          {The TVA|group-tva} soon arrests him. He is tried and found guilty, and would have been erased if
+          {Mobius|character-mobius} hadn’t stepped in. After seeing how his life was supposed to go, he admits that
+          he does harm because he is desperate to be in control.
+        source: { ref: source-wikipedia-loki-s01e01 }
+      - revealed_by: series-loki/s01/e01
+        text: >-
+          He agrees to help Mobius catch whoever is killing TVA officers, and is told that the killer is another
+          version of himself.
+        source: { ref: source-wikipedia-loki-s01e01 }

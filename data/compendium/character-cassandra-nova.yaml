@@ -1,0 +1,31 @@
+id: character-cassandra-nova
+type: character
+name: Cassandra Nova
+description:
+  text: The cruel ruler of the Void, and twin sister of Charles Xavier.
+  revealed_by: film-deadpool-and-wolverine-2024
+played_by: Emma Corrin
+emblem: { lane: outside }
+source: { ref: source-wikipedia-deadpool-wolverine }
+bio:
+  - revealed_by: film-deadpool-and-wolverine-2024
+    text: >-
+      She is a mutant who can read minds and move things without touching them. {The TVA|group-tva} banished her to
+      {the Void|story-place-the-void}. She rules it now, under a deal with the people who sent her there.
+    source: { ref: source-wikipedia-deadpool-wolverine }
+  - revealed_by: film-deadpool-and-wolverine-2024
+    text: >-
+      When she learns about a machine that can end whole timelines, she decides to use it on all of them, so that
+      only the Void is left. {Deadpool|character-deadpool/10005} and {Wolverine|character-wolverine/worst} destroy
+      the machine, and she dies with it.
+    source: { ref: source-wikipedia-deadpool-wolverine }
+links:
+  - kind: marvel
+    label: Cassandra Nova
+    url: https://www.marvel.com/characters/cassandra-nova
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Cassandra Nova, in a list of film characters
+    url: https://en.wikipedia.org/wiki/Characters_of_the_Marvel_Cinematic_Universe:_M%E2%80%93Z#Cassandra_Nova
+    checked_on: 2026-12-19
+related: [story-place-the-void]

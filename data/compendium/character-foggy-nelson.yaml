@@ -1,0 +1,23 @@
+id: character-foggy-nelson
+type: character
+name: Foggy Nelson
+aliases: [Franklin Nelson]
+description: Matt Murdock’s best friend, and his partner in their law firm.
+played_by: Elden Henson
+source: { ref: source-wikipedia-daredevil-characters, locator: Foggy Nelson }
+bio:
+  - revealed_by: none
+    text: >-
+      Foggy met {Matt Murdock|character-daredevil} at law school. After working together as interns at a big firm,
+      they open a small one of their own, because Foggy wants to stand up for ordinary people.
+    source: { ref: source-wikipedia-daredevil-characters, locator: Foggy Nelson }
+links:
+  - kind: marvel
+    label: Foggy Nelson, in the comics
+    url: https://www.marvel.com/characters/foggy-nelson/in-comics
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Foggy Nelson, in a list of the show’s characters
+    url: https://en.wikipedia.org/wiki/List_of_Daredevil_(TV_series)_characters#Foggy_Nelson
+    checked_on: 2026-12-19
+related: [character-daredevil, character-karen-page]

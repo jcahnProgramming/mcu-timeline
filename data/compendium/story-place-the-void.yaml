@@ -1,0 +1,13 @@
+id: story-place-the-void
+type: place
+universe: universe-the-void
+name: The Void
+description: A wasteland at the end of time, where the TVA dumps what it removes.
+source: { ref: source-wikipedia-mcu-multiverse }
+bio:
+  - revealed_by: film-deadpool-and-wolverine-2024
+    text: >-
+      {Cassandra Nova|character-cassandra-nova} rules it, with henchmen of her own. A creature called Alioth eats
+      whoever she leaves out for it. A few people who were sent here hide from her and fight back.
+    source: { ref: source-wikipedia-deadpool-wolverine }
+related: [group-tva, character-cassandra-nova]

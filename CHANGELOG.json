@@ -1,6 +1,32 @@
 {
   "releases": [
     {
+      "version": "0.6.0",
+      "date": "2026-12-19",
+      "title": "The Compendium",
+      "sections": {
+        "New": [
+          "The Compendium: an encyclopedia of the characters, items, groups, ideas and places in these stories. Find it in the menu. Browse by kind or letter, or search by name, including other names such as “Wade Wilson” for Deadpool.",
+          "Every entry has a page that says in plain words who or what it is, tells its story part by part, and lists every part of a title it appears in, on a small timeline and in a table.",
+          "Characters and items that exist in more than one universe show their variants side by side: the Loki most films follow and the one who got away in 2012, or the Tesseract in both timelines. Dogpool has a page of its own.",
+          "Names in the timeline’s text now lead somewhere. Hover over a dotted word, reach it with Tab, or tap it on a phone for a short card about it, and open its entry from there.",
+          "The year panel and title pages list who and what is in each part.",
+          "The spoiler shield covers the Compendium. Each part of a story opens when you tick the title it comes from. A variant from a title you haven’t watched is shown only as “A variant from…”, without its name.",
+          "“See them” links lead to pages on Marvel.com and Wikipedia. They are plain links: nothing from those sites is loaded here.",
+          "Entries are drawn with emblems of letters, shapes and patterns. An entry can also hold a picture you add yourself, with its credit. None is included."
+        ],
+        "Improved": [
+          "Two thefts that looked unrelated now say what they share: both the Nazi officer and Loki steal the Tesseract.",
+          "Notes are shorter, because a linked word no longer has to be explained every time.",
+          "In the year panel, the link to a title is now the title’s own name, under the description of the part."
+        ],
+        "Data": [
+          "49 Compendium entries with 9 variants, and who and what appears in all 25 parts. One entry, Farnum, has no story yet.",
+          "Ten names of parts on the timeline and most of the notes are reworded. No date, placement, source, filming place or recap changed."
+        ]
+      }
+    },
+    {
       "version": "0.5.1",
       "date": "2026-12-19",
       "title": "Plain words",

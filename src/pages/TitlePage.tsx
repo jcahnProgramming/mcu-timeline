@@ -5,6 +5,8 @@ import { formatMinutes, formatRuntime, runtimeOf } from '../checklist/outline.ts
 import { useWatched, type Watching } from '../checklist/store.ts'
 import { StoryPlace } from '../checklist/StoryPlace.tsx'
 import { MixedCheckbox, Tick } from '../checklist/Tick.tsx'
+import { InSegment } from '../compendium/InSegment.tsx'
+import { Linked } from '../compendium/Term.tsx'
 import { FilmingDetails } from '../components/Filming.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Source } from '../components/Source.tsx'
@@ -229,11 +231,12 @@ function Part({ segment, filming, hidden, ofMany }: { segment: Segment; filming:
     <tr role="row">
       <th role="rowheader" scope="row">
         <RevealArea>
-          {segment.name}
+          <Linked text={segment.linkedName} />
           {ofMany && <span className="cell-sub"><Link to={`/title/${segment.watchableId}`}>{watchableName(segment)}</Link></span>}
           <span className="cell-sub">
             <LaneCode lane={laneStyle({ id: segment.universeId, name: segment.universeName })} /> {segment.universeName}
           </span>
+          <InSegment segment={segment} className="cell-sub" />
           {hidden && <Reveal id={segment.id} what="Story" of={segment.name} />}
         </RevealArea>
       </th>
@@ -245,7 +248,7 @@ function Part({ segment, filming, hidden, ofMany }: { segment: Segment; filming:
       <td role="cell">
         <span className="cell-label" aria-hidden="true">Placement</span>
         <span className={`placement placement-${segment.placement}`}>{segment.placement === 'official' ? 'Official' : 'Fan-placed'}</span>
-        {segment.note && <span className="cell-sub">{segment.note}</span>}
+        {segment.note && <span className="cell-sub"><Linked text={segment.note} /></span>}
         {segment.crossovers.map(({ universeId, universeName, note }) => (
           <span key={universeId} className="cell-sub">Crosses with <b>{universeName}</b>{note && `: ${note}`}</span>
         ))}

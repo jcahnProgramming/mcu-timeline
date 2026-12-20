@@ -1,0 +1,29 @@
+id: character-charles-xavier
+type: character
+name: Charles Xavier
+aliases: [Professor X]
+description: A mind-reader who founded the X-Men and leads them.
+played_by: Patrick Stewart and James McAvoy, in Fox’s X-Men films
+emblem: { lane: x10005 }
+source: { ref: source-wikipedia-charles-xavier }
+bio:
+  - revealed_by: none
+    text: >-
+      Xavier is a mutant, someone born with powers, and reads other people’s minds. He leads
+      {the X-Men|group-x-men}, and brought {Wolverine|character-wolverine} into the team.
+    source: { ref: source-wikipedia-logan }
+  - revealed_by: film-deadpool-and-wolverine-2024
+    text: >-
+      He has a twin sister, {Cassandra Nova|character-cassandra-nova}. She has powers like his, and is as cruel as
+      he is kind.
+    source: { ref: source-wikipedia-deadpool-wolverine }
+links:
+  - kind: marvel
+    label: Professor X
+    url: https://www.marvel.com/characters/professor-x
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Charles Xavier (film character)
+    url: https://en.wikipedia.org/wiki/Charles_Xavier_(film_character)
+    checked_on: 2026-12-19
+related: [group-x-men, character-wolverine]

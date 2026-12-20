@@ -1,0 +1,22 @@
+id: story-place-project-pegasus
+type: place
+name: Project Pegasus
+description: A secret research project at a US Air Force base.
+source: { ref: source-wikipedia-mcu-features, locator: S.H.I.E.L.D. facilities }
+bio:
+  - revealed_by: none
+    text: >-
+      The US Air Force, NASA and {S.H.I.E.L.D.|group-shield} run it together, to study
+      {the Tesseract|item-tesseract/616}.
+    source: { ref: source-wikipedia-mcu-features, locator: Projects and initiatives }
+  - revealed_by: film-captain-marvel-2019
+    text: >-
+      In 1995 the base tells {Captain Marvel|character-captain-marvel} who she used to be: a pilot who was thought
+      to have died testing {Dr. Lawson|character-wendy-lawson}’s engine.
+    source: { ref: source-wikipedia-captain-marvel }
+links:
+  - kind: wikipedia
+    label: Features of the films, with the project under Projects and initiatives
+    url: https://en.wikipedia.org/wiki/Features_of_the_Marvel_Cinematic_Universe#Projects_and_initiatives
+    checked_on: 2026-12-19
+related: [character-wendy-lawson, item-tesseract]

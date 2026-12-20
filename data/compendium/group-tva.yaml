@@ -1,0 +1,35 @@
+id: group-tva
+type: group
+subtype: organisation
+universe: universe-tva
+name: The TVA
+aliases: [Time Variance Authority]
+description: A bureaucracy outside time that polices the timeline.
+emblem: { monogram: TVA }
+source: { ref: source-wikipedia-mcu-teams, locator: Time Variance Authority }
+bio:
+  - revealed_by: none
+    text: >-
+      The TVA exists outside space and time. Its job is to look after one approved course of history,
+      {the Sacred Timeline|concept-the-sacred-timeline}.
+    source: { ref: source-wikipedia-mcu-teams, locator: Time Variance Authority }
+  - revealed_by: series-loki/s01/e01
+    text: >-
+      When something goes off course, it “resets” the timeline that split off, and puts whoever caused it on trial.
+      Magic doesn’t work at its headquarters, and nor do some of the most powerful objects in the universe.
+    source: { ref: source-wikipedia-loki-s01e01 }
+  - revealed_by: film-deadpool-and-wolverine-2024
+    text: >-
+      Not everyone there keeps to the rules. {Mr. Paradox|character-mr-paradox} runs a project of his own to end a
+      universe early.
+    source: { ref: source-wikipedia-deadpool-wolverine }
+links:
+  - kind: marvel
+    label: Time Variance Authority
+    url: https://www.marvel.com/teams-and-groups/time-variance-authority
+    checked_on: 2026-12-19
+  - kind: wikipedia
+    label: Time Variance Authority, mostly in the comics
+    url: https://en.wikipedia.org/wiki/Time_Variance_Authority
+    checked_on: 2026-12-19
+related: [character-mobius, character-mr-paradox, group-minutemen]

@@ -5,6 +5,9 @@
   border: var(--ink-panel) solid var(--rule);
   background: var(--panel);
 }
+.state-small {
+  min-height: 0;
+}
 .state-strip {
   display: flex;
   align-items: center;
@@ -77,6 +80,16 @@
 .skeleton .shimmer {
   height: 28px;
   border: 2px solid var(--sunk);
+}
+
+/* Round stand-ins where emblems will be. */
+.skeleton-entries {
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+}
+.skeleton-entries .shimmer:nth-child(odd) {
+  height: 56px;
+  border-radius: 50%;
 }
 
 .state-failed {
