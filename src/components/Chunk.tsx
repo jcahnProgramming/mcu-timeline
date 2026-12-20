@@ -1,5 +1,5 @@
 // A part of the app that is downloaded when it is first needed. Says so while it waits, and says why when it can't.
-import { Component, Suspense, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useState, type ComponentType, type ReactNode } from 'react'
 import './states.css'
 
 const RELOADED = 'mcu-timeline:reloaded-for'
@@ -38,7 +38,8 @@ export function reloadForNewVersion() {
   })
 }
 
-class Boundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+/** Says why a part couldn't be fetched. Give it a `key`, so a failure doesn't outlive the page it was on. */
+export class ChunkFailure extends Component<{ children: ReactNode }, { error: Error | null }> {
   override state = { error: null as Error | null }
   static getDerivedStateFromError = (error: Error) => ({ error })
   override render() {
@@ -62,20 +63,49 @@ class Boundary extends Component<{ children: ReactNode }, { error: Error | null 
   }
 }
 
-/** Give it a new `key` when what is inside changes, so a failure doesn't outlive the page it was on. */
-export function Chunk({ children }: { children: ReactNode }) {
+/**
+ * Shown while what is inside is fetched. Around pages it stays mounted from one to the next, and then React keeps the old
+ * page until the new one is here, so this only shows on the first.
+ */
+export function ChunkLoading({ children }: { children: ReactNode }) {
   return (
-    <Boundary>
-      <Suspense
-        fallback={
-          <section className="state state-small">
-            <div className="state-strip ht"><span className="cap backed">Loading</span></div>
-            <div className="state-body"><b role="status">Loading this part of the app…</b></div>
-          </section>
-        }
-      >
-        {children}
-      </Suspense>
-    </Boundary>
+    <Suspense
+      fallback={
+        <section className="state state-small">
+          <div className="state-strip ht"><span className="cap backed">Loading</span></div>
+          <div className="state-body"><b role="status">Loading this part of the app…</b></div>
+        </section>
+      }
+    >
+      {children}
+    </Suspense>
   )
+}
+
+export const Chunk = ({ children }: { children: ReactNode }) => <ChunkFailure><ChunkLoading>{children}</ChunkLoading></ChunkFailure>
+
+/**
+ * A component in a file of its own. `fetch` gets it early, and then it is drawn at once. `lazy` alone would still show its
+ * loading state for a third of a second, and a key pressed meanwhile would miss it.
+ */
+export function late<Props extends object>(load: () => Promise<ComponentType<Props>>) {
+  let here: ComponentType<Props> | null = null
+  const fetch = async () => (here = await load())
+  const Waiting = lazy(async () => ({ default: await fetch() }))
+  function Late(props: Props) {
+    const [Part] = useState(() => here ?? (Waiting as unknown as ComponentType<Props>))
+    return <Chunk><Part {...props} /></Chunk>
+  }
+  return { Late, fetchEarly: () => void fetchAhead(fetch) }
+}
+
+/** Once the page is drawn and the browser has nothing better to do. Returns a way to call it off. */
+export function whenIdle(then: () => void): () => void {
+  // Safari has only just learned this.
+  if (!('requestIdleCallback' in window)) {
+    const timer = setTimeout(then, 500)
+    return () => clearTimeout(timer)
+  }
+  const idle = requestIdleCallback(then, { timeout: 2000 })
+  return () => cancelIdleCallback(idle)
 }

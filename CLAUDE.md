@@ -34,7 +34,7 @@ Compendium entry in the same change, or else a line in [docs/compendium-terms.md
 `src/timeline/`: `Timeline.tsx` picks between two densities. Both share `years.ts`, `lanes.ts` and the year panel (`yearPanelState.tsx`).
 
 - **Calm** is the default: `calm.ts` has the rules (eras, columns, the year it opens on), `Calm.tsx` runs it, `CalmPlot.tsx` draws. On a phone it is a list of years.
-- **Everything view** (`Everything.tsx`, fetched only when chosen): `axis.ts` places years, `layout.ts` packs segments into rows, `Plot.tsx` draws.
+- **Everything view** (`Everything.tsx`): `axis.ts` places years, `layout.ts` packs segments into rows, `Plot.tsx` draws.
 
 ### Calm rules
 
@@ -137,8 +137,8 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 
 - The masthead has three places (Timeline, Watch list, Compendium) and the tools. Checklist and Build are in the Watch list menu, and phones have the
   same groups in the bottom tabs. It changes by its own width (container queries) and never wraps: check 360, 834, 1024, 1280, 1440 and 1920 px.
-- The timeline is in the first download. Every other page, the Everything view and the year panel are fetched when first needed: `lazy` inside
-  `<Chunk>`, which says when it is loading or failed. Nothing the timeline draws at first may import from `src/compendium/`, `src/recaps/` or `src/pages/`.
+- The timeline is in the first download. Other pages are `lazy` in `App.tsx` and fetched when first opened. The year panel and the Everything view are
+  `late` (`Chunk.tsx`): fetched once the timeline is drawn, or with it for someone who saved the Everything view. `Chunk.tsx` says when a part is loading or failed. Nothing the timeline draws at first may import from `src/compendium/`, `src/recaps/` or `src/pages/`.
 - **A class used by two pages goes in `base.css` or in its component's own CSS file.** A page only loads its own CSS, so a rule
   borrowed from another page's file works only for someone who went there first.
 

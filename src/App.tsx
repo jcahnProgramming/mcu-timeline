@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 import { Route, Routes } from 'react-router'
-import { Chunk } from './components/Chunk.tsx'
+import { ChunkFailure } from './components/Chunk.tsx'
 import { Layout } from './components/Layout.tsx'
 import { ToastProvider } from './components/Toast.tsx'
 import { TimelinePage } from './pages/TimelinePage.tsx'
@@ -27,19 +27,19 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<TimelinePage />} />
-          <Route path="/build" element={<Chunk key="BuilderPage"><BuilderPage /></Chunk>} />
-          <Route path="/checklist" element={<Chunk key="ChecklistPage"><ChecklistPage /></Chunk>} />
-          <Route path="/title/*" element={<Chunk key="TitlePage"><TitlePage /></Chunk>} />
-          <Route path="/place/:id" element={<Chunk key="PlacePage"><PlacePage /></Chunk>} />
-          <Route path="/compendium" element={<Chunk key="CompendiumPage"><CompendiumPage /></Chunk>} />
-          <Route path="/compendium/*" element={<Chunk key="EntryPage"><EntryPage /></Chunk>} />
-          <Route path={SHARE_PATH} element={<Chunk key="SharedPage"><SharedPage /></Chunk>} />
-          <Route path="/settings" element={<Chunk key="SettingsPage"><SettingsPage /></Chunk>} />
-          <Route path="/changelog" element={<Chunk key="ChangelogPage"><ChangelogPage /></Chunk>} />
+          <Route path="/build" element={<ChunkFailure key="BuilderPage"><BuilderPage /></ChunkFailure>} />
+          <Route path="/checklist" element={<ChunkFailure key="ChecklistPage"><ChecklistPage /></ChunkFailure>} />
+          <Route path="/title/*" element={<ChunkFailure key="TitlePage"><TitlePage /></ChunkFailure>} />
+          <Route path="/place/:id" element={<ChunkFailure key="PlacePage"><PlacePage /></ChunkFailure>} />
+          <Route path="/compendium" element={<ChunkFailure key="CompendiumPage"><CompendiumPage /></ChunkFailure>} />
+          <Route path="/compendium/*" element={<ChunkFailure key="EntryPage"><EntryPage /></ChunkFailure>} />
+          <Route path={SHARE_PATH} element={<ChunkFailure key="SharedPage"><SharedPage /></ChunkFailure>} />
+          <Route path="/settings" element={<ChunkFailure key="SettingsPage"><SettingsPage /></ChunkFailure>} />
+          <Route path="/changelog" element={<ChunkFailure key="ChangelogPage"><ChangelogPage /></ChunkFailure>} />
           {ComponentsPage && (
-            <Route path="/dev/components" element={<Chunk><ComponentsPage /></Chunk>} />
+            <Route path="/dev/components" element={<ChunkFailure key="ComponentsPage"><ComponentsPage /></ChunkFailure>} />
           )}
-          <Route path="*" element={<Chunk key="NotFoundPage"><NotFoundPage /></Chunk>} />
+          <Route path="*" element={<ChunkFailure key="NotFoundPage"><NotFoundPage /></ChunkFailure>} />
         </Route>
       </Routes>
     </ToastProvider>

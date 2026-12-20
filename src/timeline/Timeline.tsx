@@ -1,8 +1,8 @@
 // The home page's timeline. Calm by default: one lane, one era, one open year. The Everything view is the full one.
-import { lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { savedTimeline, useSaved } from '../checklist/store.ts'
-import { Chunk } from '../components/Chunk.tsx'
+import { whenIdle } from '../components/Chunk.tsx'
 import { StartCard } from '../components/StartCard.tsx'
 import { formatYear } from '../data/formatDate.ts'
 import type { Segment, Universe } from '../data/queries.ts'
@@ -11,7 +11,7 @@ import { useScreen } from '../useScreen.ts'
 import { AXIS_KINDS } from './axis.ts'
 import { Calm, CalmTitle, useCalmYears } from './Calm.tsx'
 import { canZoom, zoomed } from './CalmPlot.tsx'
-import { fetchYearPanelSoon } from './LazyYearPanel.tsx'
+import { Everything, fetchEverything, fetchYearPanel } from './lateParts.ts'
 import type { PlotHandle, View } from './Plot.tsx'
 import { UniverseChips, UniversePicker } from './Universes.tsx'
 import { pickableLanes, shownLanes } from './view.ts'
@@ -20,7 +20,8 @@ import { edgeYears } from './years.ts'
 import './timeline.css'
 import './calm.css'
 
-const Everything = lazy(() => import('./Everything.tsx'))
+// Someone who prefers it shouldn't wait for it after the database.
+if (savedTimeline.get().value.everything) fetchEverything()
 
 /** The design's axis starts here. It only moves if the data goes back further. */
 const FIRST_YEAR = -5000
@@ -36,7 +37,10 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
   const calm = useCalmYears({ segments, universes, shown, start, present })
 
   useEffect(() => {
-    return fetchYearPanelSoon()
+    return whenIdle(() => {
+      fetchYearPanel()
+      fetchEverything()
+    })
   }, [])
 
   const plot = useRef<PlotHandle>(null)
@@ -98,11 +102,9 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
         </div>
       </div>
       {view.everything ? (
-        <Chunk>
-          <Everything
-            plot={plot} segments={segments} universes={universes} mode={mode} start={start} axisKind={axisKind} onView={setPlotView}
-          />
-        </Chunk>
+        <Everything
+          plot={plot} segments={segments} universes={universes} mode={mode} start={start} axisKind={axisKind} onView={setPlotView}
+        />
       ) : (
         <>
           <UniverseChips

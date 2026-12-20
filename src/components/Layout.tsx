@@ -6,6 +6,7 @@ import { useWatchedCount } from '../checklist/store.ts'
 import { useManifest } from '../data/useDatabase.ts'
 import { ShieldToggle } from '../shield/Reveal.tsx'
 import { ShieldProvider } from '../shield/ShieldProvider.tsx'
+import { ChunkLoading } from './Chunk.tsx'
 import { Menu } from './Menu.tsx'
 import './layout.css'
 
@@ -163,7 +164,7 @@ export function Layout() {
       </header>
       <main id="content" className="site-main" tabIndex={-1}>
         <SavedNotice />
-        <ShieldProvider view={pathname}><Outlet /></ShieldProvider>
+        <ShieldProvider view={pathname}><ChunkLoading><Outlet /></ChunkLoading></ShieldProvider>
       </main>
       <Footer />
     </div>
