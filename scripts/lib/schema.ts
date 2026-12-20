@@ -170,7 +170,7 @@ const filming = z.union([z.array(filmingLocation).min(1), z.strictObject({ unkno
 const segmentSchema = z
   .strictObject({
     id: text,
-    name: text,
+    name: text.max(60, 'must be 60 characters or fewer (see docs/CONTENT.md)'),
     universe: universeId,
     when,
     placement,

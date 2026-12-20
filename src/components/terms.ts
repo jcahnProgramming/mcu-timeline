@@ -1,0 +1,15 @@
+// What the app's own words mean, one plain line each. The only place these are written: see docs/CONTENT.md.
+export const TERMS = {
+  segment: ['Segment, or part', 'One stretch of a film or episode, set in one time and place. A title that jumps around in time has several.'],
+  universe: ['Universe', 'A separate version of reality with its own history. Characters sometimes cross from one to another.'],
+  lane: ['Lane', 'One row of the timeline. It usually holds one universe, so you can read that universe’s history from left to right.'],
+  official: ['Official', 'Marvel itself says when this happens or where it comes in the story: in its timeline book, on Disney+, on Marvel.com or in the title.'],
+  'fan-placed': ['Fan-placed', 'Marvel hasn’t said, so this is a reasoned guess, based on fans or the press. The note gives the reasons.'],
+  approximate: ['Approximate (≈), or possibly this year', 'It happened at some point in these years, but nobody can say exactly when.'],
+  crossover: ['Crossover', 'Someone or something from one universe turns up in another.'],
+  'outside-time': ['Outside time', 'Set somewhere that has no years, so it has no place on a scale of years.'],
+  undated: ['Date unknown', 'It does happen in some year, but no source we read says which.'],
+  unchecked: ['Not checked first-hand', 'We read this in a secondary source, such as an article about the title. Nobody here has checked it in the original yet.'],
+} as const satisfies Record<string, readonly [name: string, meaning: string]>
+
+export type Term = keyof typeof TERMS

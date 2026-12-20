@@ -58,7 +58,7 @@ export const filterGroups = ({ universes }: Pick<Catalog, 'universes'>): Group[]
   {
     id: 'universes',
     name: 'Universes',
-    hint: 'a title is left out only when every part of it is in an excluded universe',
+    hint: 'a title is left out only when every part of it is set in universes you exclude',
     options: universes.map(({ id, name }) => ({ id, name })),
   },
 ]

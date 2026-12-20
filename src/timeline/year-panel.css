@@ -147,6 +147,15 @@
 .yp-group h3 .cap {
   flex: 1;
 }
+.yp-about {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--sunk);
+  color: var(--ink2);
+  font-size: var(--fs-xs);
+}
+.yp-body > .meanings {
+  padding: 0 12px 12px;
+}
 .yp-group ul {
   margin: 0;
   padding: 0;

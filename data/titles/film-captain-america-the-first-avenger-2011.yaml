@@ -11,11 +11,15 @@ story_order:
   source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
 segments:
   - id: film-captain-america-the-first-avenger-2011/tonsberg
-    name: Schmidt takes the Tesseract from Tønsberg
+    name: A Nazi officer steals a powerful relic
     universe: universe-earth-616
     when: { start: 1942-03, precision: month }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-first-avenger }
+    note: >-
+      The officer is Johann Schmidt, leader of Hydra, a Nazi group with its own plan to conquer the world.
+      The relic is the Tesseract, a glowing cube that holds enormous power. He takes it from the town of
+      Tønsberg.
     filming:
       - place: place-culross
         depicts: Tønsberg, Norway
@@ -23,11 +27,14 @@ segments:
         note: Night exteriors, altered digitally afterwards. The guide cites Cinefex 127 for this.
 
   - id: film-captain-america-the-first-avenger-2011/wartime
-    name: Steve Rogers becomes Captain America and fights Hydra
+    name: Steve Rogers becomes Captain America and goes to war
     universe: universe-earth-616
     when: { start: 1943-06, end: 1945-03, precision: month }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 31–35, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Steve Rogers is a small, sickly man from New York. An experiment turns him into a super-soldier. His
+      enemy is Hydra, a Nazi group with its own plan to conquer the world.
     filming:
       - place: place-hackney-empire
         depicts: The Brooklyn cinema, and the theatres on the war-bond tour
@@ -59,14 +66,16 @@ segments:
         source: { ref: source-mcu-location-scout, locator: "Whip and Fiddle Pub, London" }
 
   - id: film-captain-america-the-first-avenger-2011/awakening
-    name: Found in the Arctic, Rogers wakes in modern New York
+    name: Captain America wakes up in modern-day New York
     universe: universe-earth-616
     when: { start: 2011, precision: approximate }
     placement: fan-placed
     source: { ref: source-popverse-mcu-timeline }
     note: >-
-      No official year found. The film says only "the present day" and that Rogers slept almost 70 years.
-      Popverse dates the waking to 2011, the release year; TIME's timeline instead has him found in 2012.
+      Captain America is Steve Rogers, a soldier who crashed in the Arctic during World War II and has
+      been frozen ever since. No official year was found. The film says only "the present day", and that
+      he slept for almost 70 years. Popverse, a pop-culture site, says 2011, the year the film came out,
+      and we follow it. TIME's timeline has him found in 2012 instead.
     filming:
       - place: place-times-square
         source: { ref: source-movie-locations-first-avenger }

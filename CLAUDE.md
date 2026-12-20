@@ -3,6 +3,9 @@
 A static webapp that places the Marvel Cinematic Universe and connected Marvel universes on a year-by-year
 timeline, with a list builder, a watch checklist, share links, a spoiler shield, recaps, and a page for every title and place.
 
+**Read [docs/CONTENT.md](docs/CONTENT.md) before writing any name, note or text in the app. It is mandatory.** Lore terms go in
+[docs/compendium-terms.md](docs/compendium-terms.md) in the same change.
+
 ## Hard boundaries
 
 - **Fully static and public.** No backend, API routes, serverless functions or database service. No analytics or
@@ -86,6 +89,7 @@ and this file conflict, this file wins.
 - Themes are `.t-*` classes on `<html>`, listed in `src/theme/theme.ts`. The inline script in `index.html` sets the
   class before first paint, so it repeats the storage key and ids. Change both together; a test compares them.
 - Fonts are self-hosted in `src/fonts/`, each with its licence.
+- What the app's own words mean (fan-placed, lane…) is written once, in `src/components/terms.ts`, and shown by `Meanings`.
 - Loading, failed, no matches, not entered yet, nothing here and coming soon are components in
   `src/components/States.tsx`. Use them; don't write new ones. `/dev/components` shows them all under `npm run dev`.
 - Text on halftone gets a solid backing (`.backed`). Off-register shadows go on frames, never text.
@@ -225,11 +229,15 @@ story_order:                          # leave out until placed
   source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
 segments:
   - id: film-captain-marvel-2019/main
-    name: Vers crash-lands on Earth and learns who she is
+    name: A space soldier crash-lands on Earth   # plain words, 60 characters at most
     universe: universe-earth-616
     when: { start: 1995, precision: year, as_stated: Summer 1995 }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 54–64, via: source-wikipedia-mcu-timeline }
+    note: >-                            # who the people are, and each lore term explained
+      The soldier is called Vers. She fights for the Kree, an alien empire at war with the Skrulls, who can
+      take anyone's shape. She has lost her memory, and on Earth she learns who she
+      used to be.
 ```
 
 New universes go in `data/universes.yaml` (and get a lane, see Timeline) and new sources in `data/sources.yaml` first. Then run

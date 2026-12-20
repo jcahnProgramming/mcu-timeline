@@ -89,7 +89,7 @@ test('lanes follow the data, and every segment is in exactly one', () => {
   const lanes = buildLanes(universes, segments)
   assert.deepEqual(lanes.map(({ code }) => code), ['616', 'LOKI', '10005', '∞', '?'])
   assert.equal(lanes.reduce((sum, lane) => sum + lane.segments.length, 0), segments.length)
-  const unknown = buildLanes([...universes, { id: 'universe-new', name: 'Some New Place', kind: 'universe' }], segments)
+  const unknown = buildLanes([...universes, { id: 'universe-new', name: 'Some New Place', kind: 'universe', description: 'A test' }], segments)
   assert.ok(unknown.some(({ code, token }) => code === 'SNP' && token === '--ink'))
 })
 

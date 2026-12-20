@@ -6,6 +6,7 @@ import { useWatched, type Watching } from '../checklist/store.ts'
 import { StoryPlace } from '../checklist/StoryPlace.tsx'
 import { MixedCheckbox, Tick } from '../checklist/Tick.tsx'
 import { FilmingDetails } from '../components/Filming.tsx'
+import { Meanings } from '../components/Meanings.tsx'
 import { Source } from '../components/Source.tsx'
 import { NotEnteredYet } from '../components/States.tsx'
 import { formatDay, formatPrecision, formatSegmentDate, formatYears } from '../data/formatDate.ts'
@@ -142,6 +143,10 @@ function TitleView({ id, catalog, items, segments, filming }: Loaded) {
                 ))}
               </tbody>
             </table>
+            <Meanings
+              terms={['segment', 'universe', 'official', 'fan-placed', 'approximate', 'crossover', 'outside-time', 'undated', 'unchecked']}
+              universes={catalog.universes.filter(({ id }) => lanes.some((lane) => lane.id === id))}
+            />
           </>
         )}
       </section>

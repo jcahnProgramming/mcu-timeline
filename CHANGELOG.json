@@ -1,6 +1,26 @@
 {
   "releases": [
     {
+      "version": "0.5.1",
+      "date": "2026-12-19",
+      "title": "Plain words",
+      "sections": {
+        "Improved": [
+          "Every entry on the timeline now says who does what in plain words, for someone who has never seen a Marvel film. “Deviants attack Babylon” is now “Monsters attack the city of Babylon”.",
+          "The notes explain who the people are and what each strange word means, such as the TVA or the Tesseract. Where a date comes from, and who disagrees, is still there.",
+          "“What these words mean” opens on the timeline, the year panel, the checklist, the list builder, Settings, and title and place pages. It explains terms such as “fan-placed” and “outside time”.",
+          "The year panel says in a line what each universe is.",
+          "On a phone, the list builder’s totals are now a slim bar. Press it for the full totals and the order."
+        ],
+        "Fixed": [
+          "On phones, the list builder now shows each group’s help text, including when a universe you exclude leaves a title out."
+        ],
+        "Data": [
+          "All 25 entries have new names and notes. No date, placement, source, filming place or recap changed."
+        ]
+      }
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-19",
       "title": "Share it, without spoiling it",

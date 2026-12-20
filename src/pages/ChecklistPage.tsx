@@ -2,6 +2,7 @@
 import { createContext, useContext, useId, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, Navigate } from 'react-router'
+import { Meanings } from '../components/Meanings.tsx'
 import { Conflicts } from '../checklist/Conflicts.tsx'
 import { ExcludedNote } from '../checklist/ExcludedNote.tsx'
 import { conflictsIn, EVERYTHING, followAliases, matching, readFilters, type Filters } from '../checklist/filters.ts'
@@ -336,6 +337,12 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
           conflicts={conflictsIn(catalog.watchables, filters)}
           onChange={changeList}
           onClear={() => changeList(({ order }) => ({ ...EVERYTHING, order }))}
+        />
+      )}
+      {items.length > 0 && (
+        <Meanings
+          terms={['universe', 'official', 'fan-placed', 'crossover', 'unchecked']}
+          universes={catalog.universes.filter(({ id }) => items.some(({ universes }) => universes.some((one) => one.id === id)))}
         />
       )}
       {placed.length > 0 && <Rows rows={placed} first={1} filters={filters} watching={watching} hiding={hiding} />}

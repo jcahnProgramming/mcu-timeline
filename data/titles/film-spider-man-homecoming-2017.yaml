@@ -11,11 +11,15 @@ story_order:
   source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
 segments:
   - id: film-spider-man-homecoming-2017/salvage
-    name: Toomes loses the Battle of New York clean-up contract
+    name: A salvage boss loses the job of clearing up New York
     universe: universe-earth-616
     when: { start: 2012, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-homecoming }
+    note: >-
+      The boss is Adrian Toomes, who becomes the Vulture, a criminal in a flying suit. Parts of the city are in
+      ruins after the Battle of New York, an alien attack. The job goes to Damage Control, a department
+      set up by the US government and Tony Stark, who is Iron Man.
     filming:
       unknown: true
       note: >-
@@ -23,14 +27,15 @@ segments:
         plate, but no source read says where it was shot.
 
   - id: film-spider-man-homecoming-2017/main
-    name: Peter Parker takes on the Vulture
+    name: Spider-Man takes on a flying arms dealer
     universe: universe-earth-616
     when: { start: 2016, precision: year, as_stated: Fall 2016 }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 172–176, via: source-wikipedia-mcu-timeline }
     note: >-
-      The film's own title card says "eight years later", which would mean 2020. Marvel's timeline book
-      calls that incorrect and says four years passed, so the book's date is used.
+      Spider-Man is Peter Parker, a teenager. The dealer is Adrian Toomes, a former salvage boss known as
+      the Vulture. The film's own title card says "eight years later", which would mean 2020. Marvel's
+      timeline book calls that a mistake and says four years passed, so we use the book's date.
     filming:
       - place: place-franklin-k-lane-high-school
         depicts: Peter's school in Queens (exterior)

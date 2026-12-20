@@ -51,7 +51,28 @@ test('the real data is valid', () => {
   assert.equal(problems(), '')
 })
 
+test('the list of Compendium terms only points at ids that exist', () => {
+  const list = readFileSync(join(realData, '..', 'docs', 'compendium-terms.md'), 'utf8')
+  const { titles, universes } = loadDataset(dir)
+  const data = JSON.stringify([titles, universes])
+  const ids = [...list.matchAll(/`((?:film|series|special|short|universe)-[^`]+)`/g)].map(([, id]) => id)
+  assert.ok(ids.length > 50)
+  for (const id of ids) assert.ok(data.includes(`"id":"${id}"`), id)
+})
+
+const NEXT = '  - id: film-captain-marvel-2019/main'
+/** One more segment, with nothing it can do without. */
+const segment = (placement: string) =>
+  `  - id: film-captain-marvel-2019/test
+    name: Test
+    universe: universe-earth-616
+    when: { start: 1990, precision: year }
+    placement: ${placement}
+    source: { ref: source-in-title }
+`
+
 const breakages: [name: string, file: string, from: string, to: string, expected: RegExp][] = [
+  ['segment name too long', MARVEL, 'name: A space soldier', 'name: A space soldier who remembers nothing of her past life', /segments\[1\]\.name: must be 60 characters or fewer/],
   ['duplicate id', MARVEL, '2019/pager', '2019/main', /segments\[2\]\.id: duplicate id/],
   ['unknown universe', MARVEL, 'universe: universe-earth-616', 'universe: universe-nope', /segments\[0\]\.universe: unknown universe/],
   ['unknown source', MARVEL, 'ref: source-in-title', 'ref: source-nope', /segments\[0\]\.source\.ref: unknown source/],
@@ -61,7 +82,7 @@ const breakages: [name: string, file: string, from: string, to: string, expected
   ['end before start', MARVEL, 'start: 1989', 'start: 1989, end: 1988', /segments\[0\]\.when\.end: is before start/],
   ['date finer than its precision', MARVEL, 'start: 1989', 'start: 1989-05', /written to the month, but precision is "year"/],
   ['official placement from a secondary source', MARVEL, 'ref: source-in-title', 'ref: source-popverse-mcu-timeline', /needs an official source/],
-  ['fan placement without a note', MARVEL, 'placement: official\n    source: { ref: source-in-title', 'placement: fan-placed\n    source: { ref: source-in-title', /note: is required when placement is "fan-placed"/],
+  ['fan placement without a note', MARVEL, NEXT, `${segment('fan-placed')}${NEXT}`, /note: is required when placement is "fan-placed"/],
   ['a year in an outside-time universe', MARVEL, 'universe: universe-earth-616', 'universe: universe-tva', /must be \{outside_time: true\}/],
   ['shared story order', MARVEL, 'key: 4000', 'key: 2000', /story_order\.key: 2000 is already used/],
   ['broken YAML', MARVEL, 'kind: film', 'kind: "film', /invalid YAML/],
@@ -75,7 +96,7 @@ const breakages: [name: string, file: string, from: string, to: string, expected
   ['unknown place', MARVEL, SHAVER_LAKE, 'place: place-nope', /segments\[0\]\.filming\[1\]\.place: unknown place/],
   ['the same place twice in one segment', MARVEL, SHAVER_LAKE, 'place: place-edwards-air-force-base', /filming\[1\]\.place: .* is listed twice/],
   ['coordinates on a filming entry', MARVEL, SHAVER_LAKE, `${SHAVER_LAKE}\n        latitude: 37`, /filming\[1\]: Unrecognized key: "latitude"/],
-  ['a bare "unknown"', MARVEL, 'filming:\n      unknown: true\n      note: >-', 'filming: unknown\n    note: >-', /filming: must be a list of places, or \{unknown: true, note/],
+  ['a bare "unknown"', MARVEL, NEXT, `${segment('official')}    filming: unknown\n${NEXT}`, /filming: must be a list of places, or \{unknown: true, note/],
   ['unknown filming without a note', MARVEL, 'unknown: true\n      note: >-', 'unknown: true\n      reason: >-', /filming: must be a list of places, or \{unknown: true, note/],
   ['first-hand with a via', MARVEL, BOOK, `${BOOK}, verification: first-hand`, /source\.via: contradicts first-hand/],
   ['first-hand from a secondary source', MARVEL, 'ref: source-mcu-location-scout', 'ref: source-mcu-location-scout, verification: first-hand', /verification: .* is itself a secondary source/],

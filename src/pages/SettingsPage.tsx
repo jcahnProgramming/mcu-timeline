@@ -5,6 +5,7 @@ import { describeFilters, sameFilters, type Filters } from '../checklist/filters
 import { NO_PROGRESS, readWatched } from '../checklist/progress.ts'
 import { savedFilters, savedPreferences, savedProgress, useSaved, useSelection } from '../checklist/store.ts'
 import { DataVersion } from '../components/Layout.tsx'
+import { Meanings } from '../components/Meanings.tsx'
 import { Modal } from '../components/Modal.tsx'
 import { DatabaseResult } from '../components/States.tsx'
 import { useToast } from '../components/Toast.tsx'
@@ -294,6 +295,7 @@ function DataFacts() {
           </dl>
         )}
       </DatabaseResult>
+      <Meanings terms={['segment', 'universe', 'official', 'fan-placed']} />
     </section>
   )
 }

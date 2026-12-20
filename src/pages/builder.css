@@ -98,6 +98,14 @@
   text-decoration-thickness: 2px;
 }
 
+.builder-hint {
+  padding: 4px 14px 10px;
+  font-size: var(--fs-sm);
+}
+.builder-section .meanings {
+  padding: 0 16px 12px;
+}
+
 .shows {
   margin: 0;
   padding: 0;
@@ -313,11 +321,51 @@
     padding-left: 0;
   }
   .totals {
-    gap: 10px;
-    padding: 12px;
+    gap: 0;
+    padding: 6px;
   }
-  .totals-cap,
-  .totals-note,
+  .totals-bar {
+    display: flex;
+    gap: 8px;
+  }
+  .totals-toggle {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 6px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .totals-sum {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .totals-sum > * {
+    display: block;
+  }
+  .totals-sum b {
+    font-size: var(--fs-md);
+    font-weight: 600;
+  }
+  .totals-bar .bt {
+    flex: none;
+    min-height: 48px;
+    padding: 0 14px;
+  }
+  .totals-more {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 6px 6px;
+  }
+  .totals-more[hidden],
   .totals-time span,
   .order legend {
     display: none;
@@ -335,9 +383,6 @@
   }
   .totals-figures b {
     display: inline;
-    font-size: var(--fs-h);
-  }
-  .totals-time b {
     font-size: var(--fs-md);
   }
   .order span {

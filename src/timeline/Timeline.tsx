@@ -3,6 +3,7 @@ import {
   useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState,
   type CSSProperties, type ReactNode,
 } from 'react'
+import { Meanings } from '../components/Meanings.tsx'
 import { formatYear } from '../data/formatDate.ts'
 import type { Segment, Universe } from '../data/queries.ts'
 import { useStored } from '../stored.ts'
@@ -259,6 +260,13 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
     else plot.current?.scrollToYear(eras[index]!.from)
   }
 
+  const meanings = (
+    <Meanings
+      terms={['segment', 'universe', 'lane', 'official', 'fan-placed', 'approximate', 'crossover', 'outside-time', 'undated']}
+      universes={universes}
+    />
+  )
+
   return (
     <div className={`timeline timeline-${mode}`}>
       <div className="timeline-top">
@@ -267,7 +275,7 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
           <h1 className="disp page-title">Every universe, every year</h1>
           <p className="muted">
             {mode === 'desktop'
-              ? 'Hover a year to see what’s set then. Click or press Enter to pin the panel. Placements are official unless marked fan-placed.'
+              ? 'Hover a year to see what’s set then. Click or press Enter to pin the panel. Dates come from Marvel unless marked fan-placed.'
               : showSpine
                 ? 'Tap a year to see what’s set then.'
                 : 'Swipe sideways, pinch to zoom, tap a year to see what’s set then.'}
@@ -307,6 +315,9 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
           <button type="button" className="era-none" aria-pressed={currentEra === null} onClick={() => pickEra(null)}>No year</button>
         </div>
       )}
+
+      {/* Above the years on a phone, where the end of the list is a long way down. */}
+      {showSpine && meanings}
 
       {kind === 'lens' && (
         <Scrubber
@@ -378,6 +389,7 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
         <ModalSheet label="Year details" onClose={close}>{yearPanel}</ModalSheet>
       )}
       {!showSpine && <Key present={present} />}
+      {!showSpine && meanings}
     </div>
   )
 }

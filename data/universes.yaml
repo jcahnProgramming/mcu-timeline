@@ -1,12 +1,13 @@
 # Every lane on the timeline. Ids are permanent: never rename one (see CLAUDE.md).
 # kind: universe | branch (needs `parent`) | outside-time (holds only outside-time segments)
+# description says what the universe is, never what happens in it: the app shows it even with the spoiler shield on.
 # designation is null when neither Marvel nor the title names one. Never invent a number.
 - id: universe-earth-616
   name: Sacred Timeline
   kind: universe
   designation: Earth-616
   lane_order: 10
-  description: The main Marvel Cinematic Universe reality.
+  description: The main Marvel universe, where most of the films and shows are set.
 
 - id: universe-loki-2012-branch
   name: Loki's 2012 branch
@@ -14,25 +15,25 @@
   parent: universe-earth-616
   designation: null
   lane_order: 20
-  description: The branch created when Loki escapes with the Tesseract after the Battle of New York.
+  description: A timeline that split off from the main one in 2012 and went its own way.
 
 - id: universe-earth-10005
   name: Fox X-Men universe
   kind: universe
   designation: Earth-10005
   lane_order: 30
-  description: The main reality of 20th Century Fox's X-Men films, and Wade Wilson's home. Named on screen in Deadpool & Wolverine.
+  description: The separate universe of 20th Century Fox's X-Men films, also home to Deadpool. Deadpool & Wolverine gives it this number.
 
 - id: universe-tva
   name: Time Variance Authority
   kind: outside-time
   designation: null
   lane_order: 90
-  description: TVA headquarters, an organization that exists outside of time.
+  description: A bureaucracy outside time that polices the timeline. Called the TVA for short.
 
 - id: universe-the-void
   name: The Void
   kind: outside-time
   designation: null
   lane_order: 91
-  description: The wasteland at the end of time where the TVA sends what it prunes.
+  description: A wasteland at the end of time, where the TVA dumps what it removes.

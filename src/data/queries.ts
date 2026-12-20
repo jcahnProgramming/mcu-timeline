@@ -23,7 +23,13 @@ export type Citation = {
 
 export type Crossover = { universeId: string; universeName: string; note: string }
 
-export type Universe = { id: string; name: string; kind: 'universe' | 'branch' | 'outside-time' }
+export type Universe = {
+  id: string
+  name: string
+  kind: 'universe' | 'branch' | 'outside-time'
+  /** What it is, in a line. Never what happens in it, because the shield doesn't hide this. */
+  description: string
+}
 
 /** Something you can tick off: a film, special or short, or one episode. */
 export type Watchable = {
@@ -329,10 +335,11 @@ function segmentDate(row: Row): SegmentDate {
 
 /** Every universe in lane order, including any with no segments yet. */
 export function listUniverses(db: Database): Universe[] {
-  return all(db, 'SELECT id, name, kind FROM universes ORDER BY lane_order').map((row) => ({
+  return all(db, 'SELECT id, name, kind, description FROM universes ORDER BY lane_order').map((row) => ({
     id: text(row, 'id'),
     name: text(row, 'name'),
     kind: text(row, 'kind') as Universe['kind'],
+    description: text(row, 'description'),
   }))
 }
 

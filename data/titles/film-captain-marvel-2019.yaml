@@ -11,11 +11,14 @@ story_order:
   source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
 segments:
   - id: film-captain-marvel-2019/lawson-crash
-    name: Carol Danvers is lost testing Lawson's engine
+    name: Pilot Carol Danvers is lost on a test flight
     universe: universe-earth-616
     when: { start: 1989, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-captain-marvel }
+    note: >-
+      Carol Danvers is a US Air Force pilot. She is testing an experimental engine designed by a
+      scientist, Dr. Wendy Lawson.
     filming:
       - place: place-edwards-air-force-base
         depicts: The air base where Carol flies for Dr. Lawson
@@ -25,11 +28,15 @@ segments:
         source: { ref: source-movie-locations-captain-marvel }
 
   - id: film-captain-marvel-2019/main
-    name: Vers crash-lands on Earth and learns who she is
+    name: A space soldier crash-lands on Earth
     universe: universe-earth-616
     when: { start: 1995, precision: year, as_stated: Summer 1995 }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 54–64, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The soldier is called Vers. She fights for the Kree, an alien empire at war with the Skrulls, who
+      can take anyone's shape. She has lost her
+      memory, and on Earth she learns who she used to be.
     filming:
       - place: place-valley-plaza
         depicts: The Blockbuster store Vers crashes into
@@ -52,11 +59,14 @@ segments:
         source: { ref: source-movie-locations-captain-marvel }
 
   - id: film-captain-marvel-2019/pager
-    name: The Avengers monitor Fury's pager (mid-credits)
+    name: The Avengers watch over Nick Fury's pager (mid-credits)
     universe: universe-earth-616
     when: { start: 2018, precision: year }
     placement: official
     source: { ref: source-in-title, via: source-wikipedia-captain-marvel }
+    note: >-
+      Nick Fury ran the spy agency S.H.I.E.L.D. Captain Marvel gave him the pager so he could call her in
+      an emergency. The scene plays partway through the credits.
     filming:
       unknown: true
       note: >-

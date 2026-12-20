@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import type { Database } from 'sql.js'
 import { WatchedTick } from '../checklist/WatchedTick.tsx'
 import { FilmingDetails } from '../components/Filming.tsx'
+import { Meanings } from '../components/Meanings.tsx'
 import { Source } from '../components/Source.tsx'
 import { NothingHere } from '../components/States.tsx'
 import { formatPrecision, formatSegmentDate, formatYear } from '../data/formatDate.ts'
@@ -245,6 +246,7 @@ export function YearPanel({
               <span className="cap">{universe.name}</span>
               <span className="mono">{items.length}</span>
             </h3>
+            <p className="yp-about">{universe.description}</p>
             <ul>
               {items.map(({ segment, relation }) => (
                 <Row key={segment.id} segment={segment} relation={relation} startOpen={total === 1} />
@@ -252,6 +254,13 @@ export function YearPanel({
             </ul>
           </section>
         ))}
+        {total > 0 && (
+          <Meanings
+            terms={[
+              'segment', 'universe', ...(isYear ? (['approximate'] as const) : [selection]), 'official', 'fan-placed', 'crossover', 'unchecked',
+            ]}
+          />
+        )}
       </div>
     </section>
   )

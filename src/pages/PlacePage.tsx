@@ -1,10 +1,11 @@
 // A real filming place, and what it stood in for.
 import { Link, useParams } from 'react-router'
 import type { Database } from 'sql.js'
+import { Meanings } from '../components/Meanings.tsx'
 import { Source } from '../components/Source.tsx'
 import { ComingSoon } from '../components/States.tsx'
 import { formatSegmentDate } from '../data/formatDate.ts'
-import { findPlace, placeDetail, segmentsFilmedAt, type Found, type Place, type SegmentAtPlace } from '../data/queries.ts'
+import { findPlace, listUniverses, placeDetail, segmentsFilmedAt, type Found, type Place, type SegmentAtPlace } from '../data/queries.ts'
 import { hidesSegment, shieldSegment, watchableName } from '../shield/shield.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
 import { useShield } from '../shield/ShieldProvider.tsx'
@@ -18,7 +19,7 @@ const PLACE_KINDS: Record<Place['kind'], string> = {
   studio: 'Studio', backlot: 'Backlot set', 'on-location': 'On location',
 }
 
-const load = (db: Database, { id }: Found) => ({ place: placeDetail(db, id), uses: segmentsFilmedAt(db, id) })
+const load = (db: Database, { id }: Found) => ({ place: placeDetail(db, id), uses: segmentsFilmedAt(db, id), universes: listUniverses(db) })
 
 /** As entered, to every digit, with the hemisphere spelled out. */
 const coordinate = (value: number, [positive, negative]: [string, string]) => `${Math.abs(value)}° ${value < 0 ? negative : positive}`
@@ -27,12 +28,12 @@ export function PlacePage() {
   const { id = '' } = useParams()
   return (
     <DetailPage id={id} find={findPlace} load={load} what="place">
-      {({ place, uses }) => <PlaceView place={place} uses={uses} />}
+      {(loaded) => <PlaceView {...loaded} />}
     </DetailPage>
   )
 }
 
-function PlaceView({ place, uses }: ReturnType<typeof load>) {
+function PlaceView({ place, uses, universes }: ReturnType<typeof load>) {
   const { shield } = useShield()
   const { coordinatesFrom: from } = place
   // A guide's map pin is named after the scene, so it waits until every part filmed here may be shown.
@@ -91,6 +92,12 @@ function PlaceView({ place, uses }: ReturnType<typeof load>) {
               {uses.map((use) => <Use key={use.segment.id} use={use} />)}
             </tbody>
           </table>
+        )}
+        {uses.length > 0 && (
+          <Meanings
+            terms={['segment', 'lane', 'universe', 'outside-time', 'unchecked']}
+            universes={universes.filter(({ id }) => uses.some(({ segment }) => segment.universeId === id))}
+          />
         )}
       </section>
 

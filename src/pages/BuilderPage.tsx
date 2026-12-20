@@ -5,6 +5,7 @@ import {
   choiceOf, conflictsIn, EVERYTHING, filterGroups, followAliases, hasOption, matching, matchingChips, nextChoice,
   readFilters, withChoice, withSeasons, type Filters, type Group, type GroupId, type Order,
 } from '../checklist/filters.ts'
+import { Meanings } from '../components/Meanings.tsx'
 import { Conflicts } from '../checklist/Conflicts.tsx'
 import { ExcludedNote } from '../checklist/ExcludedNote.tsx'
 import { formatRuntime, inOrder, totalsOf, type Totals } from '../checklist/outline.ts'
@@ -74,7 +75,10 @@ function Section({ name, hint, summary, startOpen, children }: {
           {hint && <span className="backed muted">{hint}</span>}
         </div>
       )}
-      <div id={id} hidden={phone && !open}>{children}</div>
+      <div id={id} hidden={phone && !open}>
+        {phone && hint && <p className="builder-hint muted">{hint[0]!.toUpperCase() + hint.slice(1)}.</p>}
+        {children}
+      </div>
     </section>
   )
 }
@@ -111,6 +115,7 @@ function Chips({ group, filters, catalog, onChange }: {
           )
         })}
       </div>
+      {group.id === 'universes' && <Meanings terms={['universe']} universes={catalog.universes} />}
     </Section>
   )
 }
@@ -190,6 +195,7 @@ function ShowRow({ show, filters, leftOut, onSeasons }: {
 
 const ORDER_NAMES = { story: 'Story order', release: 'Release order' } as const
 
+/** On a phone it sticks over the filters, so there it is one slim bar, and the rest opens under it. */
 function TotalsCard({ ref, totals, order, unplaced, onOrder, onBuild, onExplain }: {
   ref: Ref<HTMLElement>
   totals: Totals
@@ -200,10 +206,12 @@ function TotalsCard({ ref, totals, order, unplaced, onOrder, onBuild, onExplain 
   onExplain: () => void
 }) {
   const { titles, episodes, runtime } = totals
+  const phone = useScreen() === 'phone'
+  const [open, setOpen] = useState(false)
+  const moreId = useId()
   const number = (count: number) => <b className="mono">{count === 0 ? 'No' : count}</b>
-  return (
-    <section ref={ref} className="panel-reg totals" aria-label="Totals" tabIndex={-1}>
-      <span className="cap totals-cap">Live totals</span>
+  const details = (
+    <>
       <div className="totals-figures">
         <div>{number(titles)} <span>{titles === 1 ? 'title' : 'titles'}</span></div>
         <div>{number(episodes)} <span>{episodes === 1 ? 'episode' : 'episodes'}</span></div>
@@ -226,6 +234,33 @@ function TotalsCard({ ref, totals, order, unplaced, onOrder, onBuild, onExplain 
           <b> {unplaced} {unplaced === 1 ? 'hasn’t been placed in the story yet and goes' : 'haven’t been placed in the story yet and go'} at the end.</b>
         )}
       </p>
+    </>
+  )
+  if (phone) {
+    return (
+      <section ref={ref} className="panel-reg totals" aria-label="Totals" tabIndex={-1}>
+        <div className="totals-bar">
+          <button type="button" className="totals-toggle" aria-expanded={open} aria-controls={moreId} onClick={() => setOpen(!open)}>
+            <span className="totals-sum mono">
+              <b>{countLabel(titles, 'title')}</b> <span>{formatRuntime(runtime)}</span>
+            </span>
+            <span className="sr">: totals and order</span>
+            <span aria-hidden="true">{open ? '▾' : '▴'}</span>
+          </button>
+          {titles === 0 ? (
+            <button type="button" className="bt" onClick={onExplain}>See why</button>
+          ) : (
+            <button type="button" className="bt bt-cta" onClick={onBuild}>Build<span className="sr"> my checklist</span> <span aria-hidden="true">→</span></button>
+          )}
+        </div>
+        <div id={moreId} className="totals-more" hidden={!open}>{details}</div>
+      </section>
+    )
+  }
+  return (
+    <section ref={ref} className="panel-reg totals" aria-label="Totals" tabIndex={-1}>
+      <span className="cap totals-cap">Live totals</span>
+      {details}
       {titles === 0 ? (
         <button type="button" className="bt" onClick={onExplain}>Nothing matches. See why</button>
       ) : (
@@ -294,8 +329,7 @@ function Builder({ catalog }: { catalog: Catalog }) {
         </p>
         {sentHere && (
           <p className="builder-sent" role="status">
-            <b>You don’t have a checklist yet.</b> Choose what to include here, or leave it all in, then press “Build my
-            checklist”.
+            <b>You don’t have a checklist yet.</b> Choose what to include here, or leave it all in, then press “{phone ? 'Build' : 'Build my checklist'}”.
           </p>
         )}
         {unknown.length > 0 && (

@@ -34,27 +34,31 @@ seasons:
             January 2024, placing this season after I Am Groot and before Avengers Age of Ultron.
         segments:
           - id: series-daredevil/s01/e01/accident
-            name: Young Matt Murdock loses his sight (flashback)
+            name: Young Matt Murdock is blinded in an accident (flashback)
             universe: universe-earth-616
             when: { undated: true }
             placement: fan-placed
             source: { ref: source-wdtp-daredevil-s01 }
-            note: No year found in any source read. The cited fan breakdown calls these flashbacks unplaceable.
+            note: >-
+              Matt Murdock grows up to be Daredevil, a masked crime-fighter. No source we read gives a
+              year. The fan article cited here says these flashbacks can't be dated.
             filming:
               - place: place-samuel-marx-triangle
                 depicts: The New York street where young Matt is blinded
                 source: { ref: source-mcu-location-scout, locator: "Accident Intersection, New York" }
 
           - id: series-daredevil/s01/e01/nelson-and-murdock
-            name: Nelson and Murdock take Karen Page's case
+            name: Two young lawyers take on a murder case
             universe: universe-earth-616
             when: { start: 2014, end: 2015, precision: approximate }
             placement: fan-placed
             source: { ref: source-wdtp-daredevil-s01 }
             note: >-
-              No official year found. Disney+ only gives an order: after Guardians of the Galaxy Vol. 2
-              (fall 2014 in Marvel's book) and before Age of Ultron (spring 2015). The cited fan breakdown
-              argues for 2014, from a line about two years having passed.
+              The lawyers are Matt Murdock, who is secretly Daredevil, and his friend Foggy Nelson. Their
+              client is Karen Page, accused of murder. No official year was found. Disney+ gives only an order: after
+              Guardians of the Galaxy Vol. 2 (fall 2014 in Marvel's book) and before Avengers: Age of
+              Ultron (spring 2015). The fan article cited here argues for 2014, from a line about two
+              years having passed.
             filming:
               - place: place-hooper-street-south-4th-street
                 depicts: The outside of the Nelson and Murdock office
