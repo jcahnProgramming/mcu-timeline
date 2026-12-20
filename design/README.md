@@ -3,7 +3,7 @@
 Source of truth for the look and behaviour of MCU Timeline. The live canvas is here:
 https://claude.ai/artifact/VSNP9uLRPdf7LwYzvcdGaX
 
-It has five pages: Timeline, Checklist & share, Details & settings, Compendium, System. Every artboard has a **Theme** tweak that switches it between the five themes.
+It has six pages: **Calm pass** (opens first), Timeline, Checklist & share, Details & settings, Compendium, System. Where a Calm pass board and an older board disagree, **the Calm pass wins**. The older boards stay as the detailed spec for each part and for the Everything view. Every artboard has a **Theme** tweak that switches it between the five themes.
 
 > Unofficial fan project. No Marvel or Disney logos, wordmarks, characters, posters, stills, costume likenesses or trade dress anywhere. Titles are plain text. The footer disclaimer appears on every page.
 
@@ -93,6 +93,94 @@ Theme radio cards that each render in their own theme class (live previews), plu
 
 ### 9 · Changelog
 Reached only from the footer version link. Entries look like comic issues (#4 · v0.4.0), each tagged ADDED, CHANGED, FIXED or DATA. Versions start at 0.1.0.
+
+
+## Calm pass: one focus at a time (page "Calm pass", boards K1–K12)
+
+Why: a first-time desktop user said the app was "hard to navigate, too much on the screen". The fix reorganises without removing anything: every feature still exists, one click or one key away.
+
+### K1–K2 · Calm default timeline
+- Opens on **one lane** (the Sacred Timeline) and **one era** (era tabs: Ancient · 1–1899 · 1900s · 2000s · 2008 → now, defaulting to 2008 → now).
+- **Year columns:** each year is a quiet column with a stack of small lane-colour bars (one per segment, max 8, then "+n") and a count.
+- **One open year.** The focused year widens (CSS grid: focused column `6fr`, others `1fr`; `5fr` at 1920) and shows a labelled list: segment, kind, one line, badge, and an "Open YEAR →" button that opens the existing year panel. Up to 8 rows, then "+n more in this year".
+- **Long stories** (ranges that span years) are one thin band above the columns, labelled once.
+- **Labels:** only the open year has labels. At 1920 the extra width goes to the open year, not to more labels.
+- **Start here:** first load focuses 2008 with the line "Start at 2008. Move with ← →, or pick any year."
+- **Keyboard:** each year column is a button ("2012, 13 segments"). ← → move the open year, Home/End jump to era ends, Enter opens the year panel, Tab enters the open year's list. Changing the open year announces "2012, 13 segments" in a polite live region.
+- **Motion:** the column widen is 200 ms with `ease`. Under reduced motion it's instant.
+
+### K3 · More universes on request
+- "+ Show other universes (11)" opens a checklist popover. Lanes are added one at a time (or "Show all 12") and shown as removable chips. The Sacred Timeline chip can't be removed.
+- Each added lane gets its own quiet row of stacks. The open year groups its list by lane.
+- With all 12 lanes, rows shrink to stacks and counts, and still only one year is open.
+- The chosen set persists on the device and goes into share links (`l=616,loki,ssu`).
+- The old "every label at once" view is **View options → Density → Everything** (board 1, now titled "Everything view").
+
+### K4 · Focus dimming (calm and Everything views)
+- When a segment is hovered or focused, it and everything set in the same year stay full strength. Everything else steps back:
+  - bars and marks drop to 35 % opacity;
+  - outside labels switch to `--ink2` at normal weight (still AA);
+  - labels inside dimmed bars are hidden visually, but stay in the accessible name.
+- **Rule:** no visible text ever drops below 4.5:1. Dimming is never done by lowering text opacity.
+- **Timing:** after 80 ms of hover, a 120 ms fade (`--dur-fast`). Leaving restores at once. Reduced motion: switches instantly.
+- **Keyboard:** ← → move along a lane, ↑ ↓ move between lanes, Enter opens the year, with the 3 px focus ring.
+
+### K5 · View options
+- One button, "View options", opens a non-modal panel (`role=dialog`, anchored, Esc / ✕ / outside click closes it, and focus returns to the button). Shortcut: **V**. On phones it opens as a bottom sheet.
+- Inside the panel:
+  - **Universes** (same as K3)
+  - **Density:** Calm or Everything
+  - **Axis scale:** Era breaks, Log scale or Focus lens
+  - **Zoom:** −, Fit era, + (also Ctrl + scroll)
+  - **Key**, a fold-out
+  - **What these words mean**, a fold-out of glossary terms as linked terms
+  - **Reset to calm view**
+- When settings differ from the calm defaults, the closed button shows a badge: "2 changed".
+- Motion: the panel drops 8 px and fades in over 200 ms. Reduced motion: it appears in place.
+
+### K6 · Masthead
+- **Primary:** Timeline · **Watch list ▾** · Compendium.
+  - Watch list is a menu button (`aria-haspopup=menu`) holding *My checklist* and *Build a list*. It shows as current on both pages.
+- **Utilities, on the right:** search, the spoiler shield toggle (`aria-pressed`, eye icon, "Shield off/on"; starts off), progress (38/112 + bar), Settings.
+- Widths are handled by **container queries on the header** (`.mh`), not viewport media queries:
+
+| Header width | Changes |
+|---|---|
+| ≥ 1440 | everything labelled |
+| < 1440 | Settings is an icon only |
+| < 1280 | search becomes an icon button; the shield loses its label |
+| < 1024 | progress bar and "fan-made" tag hidden; tighter padding |
+
+- The board shows the header at 1920, 1440, 1280, 1024 and 834, plus the menu open and the shield on. Nothing wraps.
+- Every icon-only control keeps an `aria-label` and a tooltip.
+- CSS: `MH_CSS` in `screens/*.dc.html` (the `.mh` rules). Note that the width rules use `!important` because the reference markup carries inline `display` styles; in the app, put display only in the stylesheet and drop the `!important`.
+- Phones keep five bottom tabs, unchanged.
+
+### K7–K8 · First visit
+- An **inline** card at the top of the timeline. It is not a modal and doesn't trap focus.
+- Heading: "Where do you want to start?" Three choices: *Browse the story* (focuses 2008), *Build a watch list* (builder), *Look someone up* (Compendium). Plus "Skip, just look around" and ✕.
+- It shows once (`localStorage: mcu.firstVisit=done`). Any choice, skip or ✕ sets it.
+- On skip, a status toast reads "Start card hidden. Show it again in Settings" (4 s, `role=status`). Settings › Data has "Show the start card again".
+- No animation in or out.
+
+### K9–K12 · Other screens, before → after
+Each "Before" board sits next to its "After" board on the Calm pass page.
+
+| Screen | One primary action | Tucked away |
+|---|---|---|
+| **Builder** | "Build my checklist →" in a sticky bottom bar with live totals. | Step 1 is 4 preset cards; step 2 is story / release order. Type, scope, universes, shows and seasons go in one "Fine-tune (optional)" fold-out with a summary of changes. |
+| **Checklist** | "Up next" card with **Mark watched**. | Next 5 rows below, compact; the rest and "Watched so far" are fold-outs. Hide watched, the shield, Edit list and Share move into "List options ▾". Synopses and recaps open per row. |
+| **Title** | **Mark watched**. | Tabs: Overview (where it sits, before/next, "In this story" linked terms, recap link) · Segments · Recaps · Filming places · Sources. |
+| **Character** | Reading the story. | One reading column (max 760 px). Hidden parts collapse to one "4 more parts, hidden until you watch them" fold-out plus "Next part unlocks with …". Quick facts and See them become fold-outs. |
+
+### Calm pass build order (one Claude Code session each)
+1. Masthead (Watch list menu, utilities, container widths)
+2. Calm timeline: one lane, era tabs, year stacks, one open year, keyboard
+3. Show other universes picker and persistence
+4. Focus dimming
+5. View options panel (move the axis switcher, zoom, density, key and glossary into it)
+6. First-visit card and the Settings replay
+7. Builder, checklist, title and character layouts
 
 ## The Compendium (page "Compendium" on the canvas)
 
@@ -202,7 +290,7 @@ Every Compendium screen is drawn at 360 × 760 with five bottom tabs:
 6. Coming soon stub (caption box, short description, links back)
 
 ## Navigation
-Three options are on board "Navigation options" (drawn before the Compendium existed). **Recommended: A, the masthead top bar** on desktop and tablet, switching to bottom tabs on phone. Board **C12 · Nav with Compendium** is the current version: five destinations (Timeline, Checklist, Build a list, Compendium, Settings), with five bottom tabs on phone at 72 px each and 10 px labels. Every screen now uses it. The footer always carries the disclaimer, data version and the `vX.Y.Z · changelog` link.
+Three options are on board "Navigation options" (drawn before the Compendium existed). **Recommended: A, the masthead top bar** on desktop and tablet, switching to bottom tabs on phone. Board **C12 · Nav with Compendium** was the interim version; **K6 · Masthead** on the Calm pass page is now current: five destinations (Timeline, Checklist, Build a list, Compendium, Settings), with five bottom tabs on phone at 72 px each and 10 px labels. Every screen now uses it. The footer always carries the disclaimer, data version and the `vX.Y.Z · changelog` link.
 
 ## Accessibility
 - Real `button`, `a`, `input` and `label` everywhere. Tri-state chips use `aria-pressed` and announce "included / excluded / any".

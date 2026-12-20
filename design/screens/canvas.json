@@ -7,9 +7,13 @@
 "title": "MCU Timeline — design system",
 "launch": {
 "view": "canvas",
-"page": "tl"
+"page": "cl"
 },
 "pages": [
+{
+"id": "cl",
+"name": "Calm pass"
+},
 {
 "id": "tl",
 "name": "Timeline"
@@ -37,7 +41,7 @@
 "y": 0,
 "w": 1440,
 "h": 1100,
-"title": "1 · Timeline (home) — desktop",
+"title": "1 · Timeline — Everything view (power option)",
 "page": "tl",
 "expand": "fill"
 },
@@ -313,7 +317,7 @@
 "y": 5200,
 "w": 1440,
 "h": 760,
-"title": "C12 · Nav with Compendium",
+"title": "C12 · Nav with Compendium (superseded: Calm pass · K6)",
 "page": "cp",
 "expand": "fill"
 },
@@ -349,9 +353,179 @@
 "h": 896,
 "title": "C16 · Phone 360 · group, term sheet, bio not written",
 "page": "cp"
+},
+"CalmMain.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 980,
+"title": "K1 · Calm default timeline · 1440",
+"page": "cl",
+"expand": "fill"
+},
+"Calm1920.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1920,
+"h": 1040,
+"title": "K2 · Busy year at 1920",
+"page": "cl",
+"expand": "fill"
+},
+"BeforeMain.dc.html": {
+"x": 3520,
+"y": 0,
+"w": 1440,
+"h": 1100,
+"title": "Before · Timeline (now the Everything view)",
+"page": "cl",
+"expand": "fill"
+},
+"CalmLanes.dc.html": {
+"x": 0,
+"y": 1220,
+"w": 1440,
+"h": 2700,
+"title": "K3 · 1, 3 and all lanes",
+"page": "cl",
+"expand": "fill"
+},
+"CalmFocus.dc.html": {
+"x": 1520,
+"y": 1220,
+"w": 1440,
+"h": 1440,
+"title": "K4 · Hover + keyboard focus dimming",
+"page": "cl",
+"expand": "fill"
+},
+"ViewOptions.dc.html": {
+"x": 3040,
+"y": 1220,
+"w": 1440,
+"h": 1300,
+"title": "K5 · View options closed / open",
+"page": "cl",
+"expand": "fill"
+},
+"Masthead.dc.html": {
+"x": 0,
+"y": 4040,
+"w": 2000,
+"h": 1500,
+"title": "K6 · Masthead at 1920 / 1440 / 1280 / 1024 / 834",
+"page": "cl",
+"expand": "fill"
+},
+"FirstVisit.dc.html": {
+"x": 2080,
+"y": 4040,
+"w": 1440,
+"h": 1160,
+"title": "K7 · First visit: where do you want to start?",
+"page": "cl",
+"expand": "fill"
+},
+"FirstSkipped.dc.html": {
+"x": 3600,
+"y": 4040,
+"w": 1440,
+"h": 960,
+"title": "K8 · First visit skipped",
+"page": "cl",
+"expand": "fill"
+},
+"BeforeBuilder.dc.html": {
+"x": 0,
+"y": 5660,
+"w": 1440,
+"h": 1290,
+"title": "Before · Builder",
+"page": "cl",
+"expand": "fill"
+},
+"CalmBuilder.dc.html": {
+"x": 1520,
+"y": 5660,
+"w": 1440,
+"h": 1000,
+"title": "K9 · After · Builder",
+"page": "cl",
+"expand": "fill"
+},
+"BeforeChecklist.dc.html": {
+"x": 3040,
+"y": 5660,
+"w": 1440,
+"h": 1140,
+"title": "Before · Checklist",
+"page": "cl",
+"expand": "fill"
+},
+"CalmChecklist.dc.html": {
+"x": 4560,
+"y": 5660,
+"w": 1440,
+"h": 1100,
+"title": "K10 · After · Checklist",
+"page": "cl",
+"expand": "fill"
+},
+"BeforeTitle.dc.html": {
+"x": 0,
+"y": 7070,
+"w": 1440,
+"h": 1680,
+"title": "Before · Title page",
+"page": "cl",
+"expand": "fill"
+},
+"CalmTitle.dc.html": {
+"x": 1520,
+"y": 7070,
+"w": 1440,
+"h": 1000,
+"title": "K11 · After · Title page",
+"page": "cl",
+"expand": "fill"
+},
+"BeforeCharacter.dc.html": {
+"x": 3040,
+"y": 7070,
+"w": 1440,
+"h": 1500,
+"title": "Before · Compendium character",
+"page": "cl",
+"expand": "fill"
+},
+"CalmCharacter.dc.html": {
+"x": 4560,
+"y": 7070,
+"w": 1440,
+"h": 1100,
+"title": "K12 · After · Compendium character",
+"page": "cl",
+"expand": "fill"
 }
 },
 "order": [
+"CalmMain.dc.html",
+"Calm1920.dc.html",
+"BeforeMain.dc.html",
+"CalmLanes.dc.html",
+"CalmFocus.dc.html",
+"ViewOptions.dc.html",
+"Masthead.dc.html",
+"FirstVisit.dc.html",
+"FirstSkipped.dc.html",
+"BeforeBuilder.dc.html",
+"CalmBuilder.dc.html",
+"BeforeChecklist.dc.html",
+"CalmChecklist.dc.html",
+"BeforeTitle.dc.html",
+"CalmTitle.dc.html",
+"BeforeCharacter.dc.html",
+"CalmCharacter.dc.html",
 "Main.dc.html",
 "Axis.dc.html",
 "YearPanel.dc.html",
@@ -456,6 +630,23 @@
 "fill": "orange",
 "page": "cp",
 "text": "Compendium build order: 1) emblem + icon components → 2) data model (entries, variants, bio chunks, appearances, links, image + credit) → 3) home + search → 4) entry frame with tabs → 5) variants + promoted pages → 6) linked terms + previews across the app → 7) states + phone layouts. Spec: design/README.md, Compendium section."
+},
+"clTitle": {
+"x": 0,
+"y": -300,
+"text": "Calm pass — one focus at a time",
+"kind": "title1",
+"maxW": 4900,
+"page": "cl"
+},
+"clNote": {
+"x": 5080,
+"y": 0,
+"w": 460,
+"size": "m",
+"fill": "orange",
+"page": "cl",
+"text": "Calm pass build order: 1) masthead (Watch list menu, utilities, container widths) → 2) calm timeline: one lane, era tabs, year stacks + one open year → 3) Show other universes picker → 4) focus dimming → 5) View options panel (moves axis, zoom, density, key, glossary) → 6) first-visit card → 7) builder, checklist, title, character layouts. Spec: design/README.md › Calm pass."
 }
 },
 "designSystems": []

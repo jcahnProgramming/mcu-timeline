@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Builder (calm) — MCU Timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens/themes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;left:-9999px}
+
+.mh{container-type:inline-size;border-bottom:3px solid var(--rule);background:var(--panel)}
+.mh-in{max-width:1920px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px}
+.mh-nav a,.mh-nav button{min-height:44px;display:flex;align-items:center;gap:6px;padding:0 14px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;border:2px solid transparent;background:transparent;white-space:nowrap}
+.mh-nav [aria-current=page]{background:var(--accent);color:var(--accent-ink);border-color:var(--rule)}
+.mh-ib{min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border:2px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.mh-searchbtn{display:none}
+@container (max-width:1439px){.mh-setlbl{display:none!important}}
+@container (max-width:1279px){.mh-search{display:none!important}.mh-searchbtn{display:flex}.mh-lbl{display:none!important}}
+@container (max-width:1023px){.mh-in{padding:8px 16px;gap:10px}.mh-word{font-size:26px!important}.mh-fan,.mh-bar{display:none!important}.mh-nav a,.mh-nav button{padding:0 10px}}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="min-height: 1000px; display: flex; flex-direction: column">
+<header class="mh"><div class="mh-in">
+<a href="CalmMain.dc.html" style="text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 8px; flex: none"><span class="disp mh-word" style="font-size: 30px">MCU Timeline</span><span class="cap mh-fan" style="color: var(--ink2)">fan-made</span></a>
+<nav aria-label="Main" class="mh-nav" style="display: flex; gap: 4px; flex: none">
+<a href="CalmMain.dc.html">Timeline</a>
+<div style="position: relative"><button aria-haspopup="menu" aria-expanded="false" aria-current="page">Watch list <span aria-hidden="true" style="font-size: 12px">▾</span></button></div>
+<a href="CompHome.dc.html">Compendium</a>
+</nav>
+<span style="flex: 1"></span>
+<label class="mh-search" style="display: flex; align-items: center; gap: 8px; border: 2px solid var(--rule); background: var(--paper); padding: 0 10px; height: 44px; width: 240px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span class="sr">Search</span><input type="search" placeholder="Search" style="border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px; flex: 1; min-width: 0; outline: none"></label>
+<button class="mh-ib mh-searchbtn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<button class="mh-ib" aria-pressed="false" aria-label="Spoiler shield, off" title="Spoiler shield: off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.2 7.6C4.2 9.2 3 12 3 12s4 6 9 6c1.3 0 2.5-.4 3.6-.9"></path><path d="M9.9 10a3 3 0 0 0 4.1 4.1"></path></svg><span class="mh-lbl" style="font-weight: 400">Shield off</span></button>
+<a href="Checklist.dc.html" class="mh-ib" aria-label="Progress: 38 of 112 watched"><span class="mono" style="font-size: 13px; font-weight: 600">38/112</span><span class="mh-bar" style="width: 56px; height: 10px; border: 2px solid var(--rule); background: var(--panel); display: block"><span style="display: block; height: 100%; width: 34%; background: var(--st-watched)"></span></span></a>
+<a href="Settings.dc.html" class="mh-ib" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg><span class="mh-setlbl">Settings</span></a>
+</div></header>
+<main style="flex: 1; max-width: 1440px; width: 100%; margin: 0 auto; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 24px">
+<div><h1 class="disp" style="font-size: 48px; margin: 0">What do you want to watch?</h1><p style="margin: 6px 0 0; color: var(--ink2); font-size: 17px">Pick a starting point. You can change anything later.</p></div>
+<section aria-labelledby="b1" style="display: flex; flex-direction: column; gap: 12px"><h2 id="b1" class="cap" style="margin: 0; font-size: 14px">1 · Start from</h2><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px"><label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 4px solid var(--focus); background: var(--panel); box-shadow: var(--sh-reg); cursor: pointer"><input type="radio" name="start" checked style="width: 22px; height: 22px; margin-top: 3px; accent-color: var(--accent)"><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 18px">Marvel Studios</span><span style="font-size: 14px; color: var(--ink2)">The main films and Disney+ shows.</span><span class="mono" style="font-size: 12px">52 titles · 187 h</span></span></label><label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 3px solid var(--rule); background: var(--panel); box-shadow: var(--sh-panel); cursor: pointer"><input type="radio" name="start"  style="width: 22px; height: 22px; margin-top: 3px; accent-color: var(--accent)"><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 18px">Everything</span><span style="font-size: 14px; color: var(--ink2)">Every universe, every era, all of TV.</span><span class="mono" style="font-size: 12px">112 titles · 402 h</span></span></label><label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 3px solid var(--rule); background: var(--panel); box-shadow: var(--sh-panel); cursor: pointer"><input type="radio" name="start"  style="width: 22px; height: 22px; margin-top: 3px; accent-color: var(--accent)"><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 18px">Films only</span><span style="font-size: 14px; color: var(--ink2)">No series, no specials.</span><span class="mono" style="font-size: 12px">38 titles · 84 h</span></span></label><label style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 3px solid var(--rule); background: var(--panel); box-shadow: var(--sh-panel); cursor: pointer"><input type="radio" name="start"  style="width: 22px; height: 22px; margin-top: 3px; accent-color: var(--accent)"><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 18px">Spider-Man, every universe</span><span style="font-size: 14px; color: var(--ink2)">All three film versions and where they meet.</span><span class="mono" style="font-size: 12px">11 titles · 25 h</span></span></label></div></section>
+<section aria-labelledby="b2" style="display: flex; flex-direction: column; gap: 12px; max-width: 900px"><h2 id="b2" class="cap" style="margin: 0; font-size: 14px">2 · Order</h2><div style="display: flex; gap: 16px"><label style="flex: 1; display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 4px solid var(--focus); background: var(--panel)"><input type="radio" name="ord" checked style="width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent)"><span><b style="font-size: 17px">Story order</b><br><span style="font-size: 14px; color: var(--ink2)">In the order things happen in the story.</span></span></label><label style="flex: 1; display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 3px solid var(--rule); background: var(--panel)"><input type="radio" name="ord"  style="width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent)"><span><b style="font-size: 17px">Release order</b><br><span style="font-size: 14px; color: var(--ink2)">In the order they came out.</span></span></label></div></section>
+<details style="border: 2px dashed var(--ink2); background: var(--paper)"><summary style="min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 18px; cursor: pointer"><b style="font-size: 16px">Fine-tune types, universes, shows and seasons</b><span style="font-size: 14px; color: var(--ink2)">optional · no changes yet</span><span style="margin-left: auto" aria-hidden="true">▸</span></summary></details>
+<div style="flex: 1"></div>
+<div class="panel-reg" style="position: sticky; bottom: 16px; display: flex; gap: 20px; align-items: center; padding: 14px 20px; flex-wrap: wrap"><span class="mono" style="font-size: 16px; font-weight: 600">52 titles · 140 episodes · 187 h</span><span style="font-size: 14px; color: var(--ink2)">Your 38 watched ticks carry over.</span><span style="flex: 1"></span><a href="CalmChecklist.dc.html" style="min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; font: inherit; font-weight: 700; font-size: 17px; color: #151412; background: var(--reg); border: 3px solid var(--rule); box-shadow: 4px 4px 0 var(--rule); text-decoration: none">Build my checklist →</a></div>
+</main>
+<footer style="border-top: 3px solid var(--rule); background: var(--panel); margin-top: 24px">
+<div style="max-width: 1440px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--ink2)">
+<span>Unofficial fan project. Not affiliated with or endorsed by Marvel or Disney.</span><span style="flex: 1"></span>
+<span class="mono">data 2026.12.12 · 412 segments</span><a href="Changelog.dc.html" class="mono" style="font-weight: 600">v0.4.0 · changelog</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "newsprint"}, "$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'newsprint';
+const extra = {};
+    return Object.assign({ themeClass: 'mt t-' + theme }, extra);
+  }
+}
+</script>
+</body>
+</html>

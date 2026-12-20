@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before · Checklist — MCU Timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../tokens/themes.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--accent)}a:hover{color:var(--ink)}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;left:-9999px}
+.shield{position:relative;overflow:hidden}
+.tag{font-size:12px;font-weight:700;border:2px solid var(--rule);padding:1px 7px;background:var(--paper);white-space:nowrap}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="min-height: 1140px; display: flex; flex-direction: column">
+<header style="border-bottom: 3px solid var(--rule); background: var(--panel)">
+<div style="max-width: 1440px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<a href="Main.dc.html" style="text-decoration: none; color: var(--ink); display: flex; align-items: baseline; gap: 10px"><span class="disp" style="font-size: 34px">MCU Timeline</span><span class="cap" style="color: var(--ink2)">fan-made</span></a>
+<nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Main.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Timeline</a>
+<a href="Checklist.dc.html" aria-current="page" style="padding: 10px 14px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border: 2px solid var(--rule); text-decoration: none">Checklist</a>
+<a href="Builder.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Build a list</a>
+<a href="CompHome.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Compendium</a>
+<a href="Settings.dc.html" style="padding: 10px 14px; font-weight: 700; color: var(--ink); border: 2px solid transparent; text-decoration: none">Settings</a>
+</nav>
+<div style="flex: 1"></div>
+<a href="Checklist.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); border: 2px solid var(--rule); padding: 6px 12px; background: var(--paper)"><span class="mono" style="font-size: 13px; font-weight: 600">38 / 112</span><span style="width: 80px; height: 10px; border: 2px solid var(--rule); background: var(--panel); display: block"><span style="display: block; height: 100%; width: 34%; background: var(--st-watched)"></span></span><span style="font-size: 13px; color: var(--ink2)">watched</span></a>
+</div>
+</header>
+<main style="flex: 1; max-width: 1440px; width: 100%; margin: 0 auto; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap">
+  <div style="flex: 1; min-width: 320px">
+    <span class="caption">Story order · Marvel Studios preset</span>
+    <h1 class="disp" style="font-size: 44px; margin: 10px 0 4px">My checklist</h1>
+    <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
+      <span class="mono" style="font-size: 15px; font-weight: 600">38 of 112 watched</span>
+      <span style="flex: 0 1 360px; min-width: 200px; height: 18px; border: 3px solid var(--rule); background: var(--panel); display: block"><span class="ht" style="display: block; height: 100%; width: 34%; background-color: var(--st-watched)"></span></span>
+      <span style="color: var(--ink2)">64 h 20 m left</span>
+    </div>
+  </div>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+    <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 2px solid var(--rule); background: var(--ink); color: var(--on-ink); font-weight: 700">
+      <span style="width: 44px; height: 24px; border: 2px solid var(--on-ink); position: relative; display: block"><span style="position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; background: var(--reg)"></span></span>
+      Spoiler shield on
+    </label>
+    <label style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 2px solid var(--rule); background: var(--panel); font-weight: 700"><input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--accent)">Hide watched</label>
+    <a href="Builder.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 14px; border: 2px solid var(--rule); background: var(--panel); color: var(--ink); font-weight: 700; text-decoration: none">Edit filters</a>
+    <a href="Share.dc.html" style="min-height: 44px; display: flex; align-items: center; padding: 0 14px; border: 2px solid var(--rule); background: var(--reg); color: #151412; font-weight: 700; text-decoration: none; box-shadow: 3px 3px 0 var(--rule)">Share list</a>
+  </div>
+</div>
+
+<ol class="panel" style="list-style: none; margin: 0; padding: 0">
+  <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+    <li style="border-bottom: 2px solid var(--rule); background: {{r.bg}}">
+      <div style="display: grid; grid-template-columns: {{r.indent}}px 44px 44px minmax(0, 1fr) auto; gap: 8px 12px; align-items: start; padding: 12px 16px 12px 8px">
+        <span></span>
+        <label style="width: 44px; height: 44px; display: grid; place-items: center"><input type="checkbox" aria-label="Mark {{r.n}} watched" defaultChecked="{{r.w}}" style="width: 26px; height: 26px; accent-color: var(--st-watched)"></label>
+        <sc-if value="{{r.group}}" hint-placeholder-val="{{ false }}"><button aria-expanded="{{r.open}}" aria-label="Expand {{r.n}}" style="width: 44px; height: 44px; border: 2px solid var(--rule); background: var(--panel); color: var(--ink); font-weight: 700">{{r.chev}}</button></sc-if>
+        <sc-if value="{{r.leaf}}" hint-placeholder-val="{{ true }}"><span class="mono" style="height: 44px; display: grid; place-items: center; font-size: 13px; color: var(--ink2)">{{r.num}}</span></sc-if>
+        <div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap">
+            <span style="font-weight: 700; font-size: {{r.fs}}px; text-decoration: {{r.td}}">{{r.n}}</span>
+            <span class="mono" style="font-size: 13px; color: var(--ink2)">{{r.meta}}</span>
+            <span style="width: 10px; height: 10px; background: {{r.c}}; border: 1px solid var(--rule); align-self: center"></span>
+          </div>
+          <sc-if value="{{r.reveal}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; font-size: 15px; color: var(--ink2); max-width: 760px">{{r.syn}}</p>
+          </sc-if>
+          <sc-if value="{{r.shielded}}" hint-placeholder-val="{{ true }}">
+            <button class="shield ht-heavy" style="display: flex; align-items: center; gap: 10px; max-width: 560px; min-height: 44px; padding: 0 14px; border: 2px dashed var(--ink2); background-color: var(--sunk); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; text-align: left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
+              <span style="background: var(--panel); padding: 0 6px">Synopsis &amp; recap hidden · tap to reveal</span>
+            </button>
+          </sc-if>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-items: center; max-width: 340px">
+          <sc-for list="{{r.tags}}" as="t" hint-placeholder-count="1"><span class="tag">{{t}}</span></sc-for>
+          <sc-if value="{{r.recap}}" hint-placeholder-val="{{ false }}"><a href="Title.dc.html" style="font-size: 13px; font-weight: 700; min-height: 32px; display: flex; align-items: center">Recap ↗</a></sc-if>
+        </div>
+      </div>
+    </li>
+  </sc-for>
+</ol>
+<p style="margin: 0; font-size: 13px; color: var(--ink2)">Rows 9–112 continue in order. Series collapse to one row with an x / y count; expand to seasons, then episodes.</p>
+</main>
+<footer style="border-top: 3px solid var(--rule); background: var(--panel); margin-top: 24px">
+<div style="max-width: 1440px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--ink2)">
+<span>Unofficial fan project. Not affiliated with or endorsed by Marvel or Disney.</span><span style="flex: 1"></span>
+<span class="mono">data 2026.12.12 · 412 segments</span><a href="Changelog.dc.html" class="mono" style="font-weight: 600">v0.4.0 · changelog</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["newsprint", "midnight", "golden", "silver", "neon"], "default": "newsprint"}, "$preview": {"width": 1440, "height": 1140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'newsprint';
+const R = (o) => Object.assign({ indent: 0, fs: 17, group: false, leaf: true, open: false, chev: '▸', tags: [], recap: false, w: false, reveal: false, shielded: false, syn: '', num: '', bg: 'transparent', td: 'none' }, o);
+    const rows = [
+      R({ num: '1', n: 'Eternals · prologue', meta: 'c. 5000 BCE · film segment', c: 'var(--lane-616)', w: true, reveal: true, syn: 'A crew of immortal beings arrives in ancient Mesopotamia. Watched, so the synopsis shows even with the shield on.', tags: ['Disney+'], recap: true }),
+      R({ num: '2', n: 'Captain America: The First Avenger', meta: '1942 → 1945 · film · 2 h 4 m', c: 'var(--lane-616)', w: true, reveal: true, syn: 'A volunteer joins an experimental army program during the Second World War.', tags: ['Disney+', 'Rent'], recap: true }),
+      R({ group: true, leaf: false, open: true, chev: '▾', n: 'What If…?', meta: 'series · 3 / 26', c: 'var(--lane-whatif)', tags: ['Disney+'] }),
+      R({ group: true, leaf: false, open: true, chev: '▾', indent: 24, fs: 15, n: 'Season 1', meta: '3 / 9 · 4 h 10 m left', c: 'var(--lane-whatif)', bg: 'var(--paper)' }),
+      R({ indent: 48, fs: 15, num: 'E1', n: 'Episode 1', meta: '1943 · 32 m', c: 'var(--lane-whatif)', w: true, reveal: true, syn: 'An alternate take on the wartime super-soldier story.', bg: 'var(--paper)' }),
+      R({ indent: 48, fs: 15, num: 'E2', n: 'Episode 2', meta: 'c. 1988 · 30 m', c: 'var(--lane-whatif)', shielded: true, bg: 'var(--paper)' }),
+      R({ num: '4', n: 'Captain Marvel', meta: '1995 · film · 2 h 3 m', c: 'var(--lane-616)', shielded: true, tags: ['Disney+'], recap: true }),
+      R({ num: '5', n: 'Iron Man', meta: '2008 · film · 2 h 6 m', c: 'var(--lane-616)', shielded: true, tags: ['Disney+', 'Rent'] }),
+      R({ group: true, leaf: false, n: 'Agents of S.H.I.E.L.D.', meta: 'series · 0 / 136 · 7 seasons', c: 'var(--lane-tv)', tags: ['Disney+'] })
+    ];
+    const extra = { rows };
+    return Object.assign({ themeClass: 'mt t-' + theme }, extra);
+  }
+}
+</script>
+</body>
+</html>
