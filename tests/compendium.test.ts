@@ -10,6 +10,7 @@ import { MAX_IMAGE_BYTES, MAX_IMAGE_SIDE, readyImages } from '../scripts/lib/ima
 import { DataError, loadDataset } from '../scripts/lib/validate.ts'
 import { createDatabase } from '../scripts/lib/write-db.ts'
 import { appearancesOf } from '../src/compendium/appearances.ts'
+import { compendiumChip, compendiumLabel, countCompendium } from '../src/compendium/counts.ts'
 import { defaultMonogram } from '../src/compendium/emblem.ts'
 import { hrefOf } from '../src/compendium/links.ts'
 import { hasStrayBrace, linkedIds, parseLinked, plainText } from '../src/compendium/markup.ts'
@@ -132,6 +133,28 @@ test('search finds other names, punctuation and typing slips', () => {
   assert.equal(closest(all, 'teseract')[0]!.id, 'item-tesseract')
   assert.deepEqual(closest(all, 'zzzzzz'), [])
   assert.equal(sortingName('The Avengers'), 'Avengers')
+})
+
+test('a variant with its own page is counted, but never as an entry', () => {
+  // What the filter's "All" holds. It used to say 50 for this, where the heading said 49.
+  const listed = [...compendium.entries, ...compendium.entries.flatMap(({ variants }) => variants.filter(({ promoted }) => promoted))]
+  const count = countCompendium(listed)
+  assert.deepEqual(count, countCompendium(everyone), 'the list and the whole Compendium')
+  assert.deepEqual(count, { entries: 49, variantPages: 1 })
+  assert.equal(compendiumLabel(count), '49 entries · 1 variant page')
+  assert.equal(compendiumChip(count), '49 · 1 variant page')
+  // Search results, with the shield's copies.
+  const found = search(listed.map((one) => shieldEntry(one, shield({ on: false }), names)), 'dogpool').map((match) => match.entry)
+  assert.equal(compendiumLabel(countCompendium(found)), '1 variant page')
+  assert.equal(compendiumChip(countCompendium([])), 'none')
+  assert.equal(compendiumLabel(countCompendium([])), 'No entries')
+})
+
+test('only counts.ts counts the Compendium', () => {
+  for (const page of ['CompendiumPage.tsx', 'SettingsPage.tsx']) {
+    const code = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', page), 'utf8')
+    assert.doesNotMatch(code.replaceAll('compendium.entries.length === 0', ''), /\b(?:compendium\.entries|found|shown|listed|counted)(?:\.filter\(.*\))?\.length(?! (?:===|>) 0)/, page)
+  }
 })
 
 test('entries and variants are found by id', () => {

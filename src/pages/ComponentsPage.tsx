@@ -52,7 +52,7 @@ export default function ComponentsPage() {
         <NotWrittenYet name="Example" />
         <NoAppearances name="Example" mentions={0} />
         <NoAppearances name="Example" mentions={2} />
-        <NothingFound query="exmaple" section="Groups" elsewhere={2} onAllSections={() => {}} onClear={() => {}} />
+        <NothingFound query="exmaple" section="Groups" elsewhere="2 entries" onAllSections={() => {}} onClear={() => {}} />
         <NoSuchEntry id="character-exmaple" />
         <ComingSoon as="h2" title="Map view" actions={<BackToTimeline />}>Every filming location on one map.</ComingSoon>
       </div>

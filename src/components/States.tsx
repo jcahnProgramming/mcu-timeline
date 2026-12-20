@@ -287,8 +287,8 @@ export function NothingFound({ query, section, elsewhere, onAllSections, onClear
   query: string
   /** The section it was looked for in, or null for all of them. */
   section: string | null
-  /** How many matches the other sections have. */
-  elsewhere: number
+  /** What the other sections have that matches: "2 entries". Null when nothing does. */
+  elsewhere: string | null
   onAllSections: () => void
   onClear: () => void
   children?: ReactNode
@@ -301,9 +301,9 @@ export function NothingFound({ query, section, elsewhere, onAllSections, onClear
         <p>{section ? <>Nothing in <b>{section}</b> matches</> : 'No entry matches'} “{query}”.</p>
         {children}
         <div className="state-actions">
-          {section && elsewhere > 0 && (
+          {section && elsewhere && (
             <button type="button" className="bt bt-primary" onClick={onAllSections}>
-              Show {elsewhere === 1 ? 'the match' : `all ${elsewhere} matches`} in other sections
+              Show {elsewhere} in other sections
             </button>
           )}
           <button type="button" className="bt" onClick={onClear}>Clear search</button>

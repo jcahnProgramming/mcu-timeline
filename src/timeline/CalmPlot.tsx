@@ -298,11 +298,9 @@ export function CalmPlot({
             </span>
           ))}
           {lanes.map((lane, i) => lane.kind === 'outside-time' && lane.segments.length > 0 && (
-            <button
-              key={lane.id} type="button" className="text-button calm-outside" style={{ gridRow: laneRow(i) }} onClick={onNoYear}
-            >
-              {countLabel(lane.segments.length)} outside time
-            </button>
+            <div key={lane.id} className="calm-outside" style={{ gridRow: laneRow(i) }}>
+              <button type="button" className="text-button" onClick={onNoYear}>{countLabel(lane.segments.length)} outside time</button>
+            </div>
           ))}
         </div>
       </div>

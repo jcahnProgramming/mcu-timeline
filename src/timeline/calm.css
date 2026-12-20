@@ -244,14 +244,20 @@
   border-right: 2px solid var(--rule);
   background: var(--panel);
 }
+/* Outside time has no years, so its row is one strip over the columns. The pointer still reaches the years below it. */
 .calm-outside {
-  position: sticky;
-  left: 76px;
   z-index: 1;
   grid-column: 2 / -1;
-  align-self: center;
-  justify-self: start;
+  display: flex;
+  align-items: center;
+  border-top: 2px solid var(--sunk);
   background: var(--panel);
+  pointer-events: none;
+}
+.calm-outside button {
+  position: sticky;
+  left: 76px;
+  pointer-events: auto;
 }
 .calm-left {
   padding: 8px 14px;

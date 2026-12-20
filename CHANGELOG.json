@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.7.1",
+      "date": "2026-12-20",
+      "title": "Counts that agree",
+      "sections": {
+        "Improved": [
+          "In the Everything view, the highlight for the year you point at now sits behind the marks instead of over them, so what it marks is easier to read."
+        ],
+        "Fixed": [
+          "The Compendium said it had 49 entries at the top and 50 in its filter. The filter was counting a variant that has a page of its own. Entries and variant pages are now counted separately, and the Compendium, its search and Settings all give the same numbers.",
+          "With every universe shown, the link to what is set outside time no longer cuts through the edge of the open year. It has a row to itself."
+        ]
+      }
+    },
+    {
       "version": "0.7.0",
       "date": "2026-12-19",
       "title": "One thing at a time",

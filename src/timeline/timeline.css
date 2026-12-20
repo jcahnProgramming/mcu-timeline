@@ -357,6 +357,8 @@
 }
 .plot-lanes > .lanes {
   inset: 0;
+  /* Over the year's highlight, which would wash out what it marks. */
+  z-index: 1;
 }
 .lane {
   position: absolute;
@@ -489,6 +491,7 @@
 }
 .beyond {
   position: absolute;
+  z-index: 1;
   left: calc(100% + 6px);
   min-width: 64px;
   min-height: 44px;
@@ -548,6 +551,7 @@
   background: color-mix(in srgb, var(--focus) 10%, transparent);
 }
 .year-slider {
+  z-index: 1;
   pointer-events: none;
 }
 .year-tag {

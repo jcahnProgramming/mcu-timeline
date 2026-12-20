@@ -62,6 +62,7 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 - A count of none is a word ("No segments"), and counts use `--f-mono`. The body font's slashed 0 reads as a 6.
 - A range under 44 px wide is drawn as end caps at its real dates and always keeps its years beside it.
 - Marks never overlap. When a lane is full, labels are cut short, then go, then segments are counted in a "+N". A test checks this.
+- The year's highlight is drawn under the marks. Over them it takes text below 4.5:1. Dimmed text is never fainter than `--ink2`.
 - `layout.ts` and `Plot.tsx` repeat sizes from `timeline.css`. Change both together.
 - Made-up data is for tests only. `tests/fixtures/write-synthetic-data.ts` writes a large set outside the repo to measure with.
 
@@ -71,6 +72,7 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 `Term.tsx` is a linked word with its card, `appearances.ts` lists where something turns up. Pages: `CompendiumPage.tsx`, `EntryPage.tsx`.
 
 - Text that may hold a link is drawn with `<Linked>`. Plain `segment.name` is for labels, buttons and the timeline itself.
+- Every count of the Compendium comes from `counts.ts`. A variant with its own page is counted apart, never as an entry: "49 entries · 1 variant page".
 - An entry with variants is never listed in a segment itself. One of its variants is.
 - `appears` is there; `mentions` is only talked about, and is never counted as an appearance.
 - An entry with `universe` (the TVA, the Void, the Sacred Timeline…) is in every segment set there, worked out by the build.

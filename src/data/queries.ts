@@ -334,7 +334,6 @@ export type DataSummary = {
   universes: number
   places: number
   sources: number
-  entries: number
   variants: number
   /** Segments by who placed them. The two add up to `segments`. */
   official: number
@@ -350,7 +349,6 @@ export function summarizeData(db: Database): DataSummary {
             (SELECT count(*) FROM universes) AS universes,
             (SELECT count(*) FROM places) AS places,
             (SELECT count(*) FROM sources) AS sources,
-            (SELECT count(*) FROM entries WHERE parent_id IS NULL) AS entries,
             (SELECT count(*) FROM entries WHERE parent_id IS NOT NULL) AS variants,
             (SELECT count(*) FROM segments WHERE placement = 'official') AS official,
             (SELECT count(*) FROM segments WHERE placement = 'fan-placed') AS fan_placed`,
@@ -363,7 +361,6 @@ export function summarizeData(db: Database): DataSummary {
     universes: count('universes'),
     places: count('places'),
     sources: count('sources'),
-    entries: count('entries'),
     variants: count('variants'),
     official: count('official'),
     fanPlaced: count('fan_placed'),

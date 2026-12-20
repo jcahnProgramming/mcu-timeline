@@ -1,8 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import type { Database } from 'sql.js'
 import { Link } from 'react-router'
 import { describeFilters, sameFilters, type Filters } from '../checklist/filters.ts'
 import { NO_PROGRESS, readWatched } from '../checklist/progress.ts'
 import { savedFilters, savedFirstVisit, savedPreferences, savedProgress, savedTimeline, useSaved, useSelection } from '../checklist/store.ts'
+import { compendiumLabel, countCompendium } from '../compendium/counts.ts'
 import { DataVersion } from '../components/Layout.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Modal } from '../components/Modal.tsx'
@@ -10,7 +12,7 @@ import { DatabaseResult } from '../components/States.tsx'
 import { useToast } from '../components/Toast.tsx'
 import { formatBytes } from '../data/formatBytes.ts'
 import { formatDay } from '../data/formatDate.ts'
-import { loadCatalog, summarizeData } from '../data/queries.ts'
+import { loadCatalog, loadCompendium, summarizeData } from '../data/queries.ts'
 import { useDatabase, useManifest } from '../data/useDatabase.ts'
 import type { SetAside } from '../saved.ts'
 import { ShareModal } from '../share/ShareModal.tsx'
@@ -290,14 +292,16 @@ function StartCardAgain() {
   )
 }
 
+const factsOf = (db: Database) => ({ ...summarizeData(db), compendium: countCompendium(loadCompendium(db).byId.values()) })
+
 function DataFacts() {
   const manifest = useManifest()
   const facts = manifest.status === 'ready' ? manifest.manifest : null
   return (
     <section className="panel settings-card" aria-labelledby="data-heading">
       <h2 id="data-heading" className="disp">Data</h2>
-      <DatabaseResult as="h2" state={useDatabase(summarizeData)}>
-        {({ titles, episodes, segments, universes, places, sources, entries, variants, official, fanPlaced }) => (
+      <DatabaseResult as="h2" state={useDatabase(factsOf)}>
+        {({ titles, episodes, segments, universes, places, sources, compendium, variants, official, fanPlaced }) => (
           <dl>
             <dt className="cap">App</dt>
             <dd className="mono">v{__APP_VERSION__}</dd>
@@ -310,8 +314,9 @@ function DataFacts() {
               {[
                 countLabel(titles, 'title'), countLabel(episodes, 'episode'), countLabel(segments, 'segment'),
                 countLabel(universes, 'universe'), countLabel(places, 'place'), countLabel(sources, 'source'),
-                countLabel(entries, 'Compendium entry', 'Compendium entries'), countLabel(variants, 'variant'),
-              ].map((count) => count.replace(' ', '\u00a0')).join(' · ')}
+                ...compendiumLabel(compendium, 'Compendium entry', 'Compendium entries').split(' · '),
+                `${countLabel(variants, 'variant')} in all`,
+              ].map((count) => count.replaceAll(' ', '\u00a0')).join(' · ')}
             </dd>
             <dt className="cap">Placement</dt>
             <dd className="mono">

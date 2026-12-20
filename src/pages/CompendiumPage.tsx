@@ -1,6 +1,7 @@
 // The Compendium's front page: every entry by kind, by letter and by name.
 import { useEffect, useRef } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
+import { compendiumChip, compendiumLabel, countCompendium } from '../compendium/counts.ts'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
 import { SECTIONS, sectionOf, SectionIcon, typeName, TypeIcon, type Section } from '../compendium/kinds.tsx'
 import { hrefOf, lanesOf } from '../compendium/links.ts'
@@ -13,7 +14,6 @@ import { hidesVariant, shieldEntry, type ShownEntry } from '../shield/shield.ts'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { LaneCode } from '../timeline/LaneCode.tsx'
 import { laneStyle } from '../timeline/lanes.ts'
-import { countLabel } from '../timeline/years.ts'
 import { usePageTitle } from '../usePageTitle.ts'
 import '../compendium/compendium.css'
 
@@ -72,6 +72,8 @@ function Browse({ compendium }: { compendium: Compendium }) {
     .sort((a, b) => sortingName(a.name).localeCompare(sortingName(b.name), 'en'))
   const found = search(listed, query)
   const shown = section ? found.filter(({ entry }) => sectionOf(entry.type) === section) : found
+  // A hidden variant can't be searched, but that there is one is no secret. So it counts until someone searches.
+  const counted = query.trim() === '' ? [...found.map(({ entry }) => entry), ...hidden] : found.map(({ entry }) => entry)
   const letters = Map.groupBy(shown, ({ entry }) => letterOf(entry))
   const hiddenHere = hidden.filter(({ type }) => section === null || sectionOf(type) === section)
 
@@ -84,7 +86,7 @@ function Browse({ compendium }: { compendium: Compendium }) {
   return (
     <div className="page compendium">
       <header>
-        <span className="caption">Encyclopedia · {countLabel(compendium.entries.length, 'entry', 'entries')}</span>
+        <span className="caption">Encyclopedia · {compendiumLabel(countCompendium(compendium.byId.values()))}</span>
         <h1 className="disp page-title">Compendium</h1>
         <p>The people, things, groups and ideas of these stories, in plain words, and where each turns up on the timeline.</p>
       </header>
@@ -96,16 +98,16 @@ function Browse({ compendium }: { compendium: Compendium }) {
         <span className="sr">Search the Compendium</span>
         <input ref={field} type="search" value={query} placeholder="Search names" onChange={(event) => set({ q: event.target.value })} />
       </label>
-      <p className="sr" role="status">{query && countLabel(shown.length, 'match', 'matches')}</p>
+      <p className="sr" role="status">{query && `Found: ${compendiumLabel(countCompendium(shown.map(({ entry }) => entry)))}`}</p>
 
       <div className="comp-types" role="group" aria-label="Kind of entry">
         {[null, ...SECTION_IDS].map((one) => {
-          const count = one === null ? found.length : found.filter(({ entry }) => sectionOf(entry.type) === one).length
+          const count = countCompendium(one === null ? counted : counted.filter(({ type }) => sectionOf(type) === one))
           return (
             <button key={one} type="button" aria-pressed={section === one} onClick={() => set({ type: one })}>
               <SectionIcon section={one} />
               {one === null ? 'All' : SECTIONS[one].name}
-              <span className="mono">{count === 0 ? 'none' : count}</span>
+              <span className="mono">{compendiumChip(count)}</span>
             </button>
           )
         })}
@@ -121,7 +123,7 @@ function Browse({ compendium }: { compendium: Compendium }) {
         <NotEnteredYet>Nobody has added any {section && SECTIONS[section].name.toLowerCase()} to the Compendium yet.</NotEnteredYet>
       ) : shown.length === 0 ? (
         <NothingFound
-          query={query} section={section && SECTIONS[section].name} elsewhere={found.length}
+          query={query} section={section && SECTIONS[section].name} elsewhere={found.length > 0 ? compendiumLabel(countCompendium(found.map(({ entry }) => entry))) : null}
           onAllSections={() => set({ type: null })} onClear={() => set({ q: '' })}
         >
           {found.length === 0 && <Closest entries={closest(listed, query)} />}
