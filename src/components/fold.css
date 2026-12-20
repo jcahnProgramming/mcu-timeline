@@ -1,0 +1,45 @@
+.fold-button {
+  display: flex;
+  align-items: center;
+  gap: 4px 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-md);
+  text-align: left;
+  cursor: pointer;
+}
+.fold-button:hover {
+  background: var(--sunk);
+}
+.fold-button:focus-visible {
+  outline-offset: -4px;
+}
+.fold-name {
+  font-weight: 700;
+}
+.fold-summary {
+  flex: 1;
+  color: var(--ink2);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+.fold-button > :last-child {
+  margin-left: auto;
+}
+.fold-body {
+  border-top: 2px solid var(--rule);
+}
+
+@media (max-width: 640px) {
+  .fold-button {
+    flex-wrap: wrap;
+  }
+  .fold-summary {
+    flex: 1 1 100%;
+    order: 1;
+  }
+}

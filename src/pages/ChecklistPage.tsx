@@ -1,7 +1,8 @@
 // Step 2: the saved list, to tick off.
 import { createContext, useContext, useId, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
-import { Link, Navigate } from 'react-router'
+import { Link, Navigate, useNavigate } from 'react-router'
+import { Fold } from '../components/Fold.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Conflicts } from '../checklist/Conflicts.tsx'
 import { ExcludedNote } from '../checklist/ExcludedNote.tsx'
@@ -10,9 +11,10 @@ import { countOf, formatLeft, formatMinutes, outline, type Row, type SeasonRow }
 import { savedFilters, savedPreferences, setDraft, useSaved, useWatched, type Watching } from '../checklist/store.ts'
 import { StoryPlace } from '../checklist/StoryPlace.tsx'
 import { Tick } from '../checklist/Tick.tsx'
+import { Menu } from '../components/Menu.tsx'
 import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
 import { formatDay } from '../data/formatDate.ts'
-import { KIND_NAMES } from '../data/names.ts'
+import { fullName, KIND_NAMES } from '../data/names.ts'
 import { loadCatalog, type Catalog, type Watchable } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
 import { RecapList } from '../recaps/RecapList.tsx'
@@ -258,11 +260,90 @@ function Rows({ rows, first, filters, watching, hiding }: {
   )
 }
 
+/** One film or episode as a single line. What else there is to say about it opens under it. */
+function CompactRow({ place: { item, number }, filters, watching }: { place: Place; filters: Filters; watching: Watching }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <li className="row">
+      <div className="row-main row-compact">
+        <Tick
+          label={`Mark ${fullName(item)} watched`}
+          state={watching.ids.has(item.id) ? 'all' : 'none'}
+          onChange={(on) => watching.mark([item.id], on)}
+        />
+        <span className="row-marker mono">{number}</span>
+        <div className="row-what">
+          <div className="row-name"><Link to={`/title/${item.id}`}>{fullName(item)}</Link></div>
+          <p className="row-meta mono">{item.releaseDate.slice(0, 4)} · {unbroken(runtime(item))}</p>
+        </div>
+        <button
+          type="button" className="square-button" aria-expanded={open} aria-controls={open ? id : undefined}
+          aria-label={`Details for ${fullName(item)}`} onClick={() => setOpen(!open)}
+        >
+          <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+        </button>
+      </div>
+      {open && (
+        <div id={id} className="row-more">
+          <div className="row-facts"><Lanes items={[item]} /><Streaming services={item.streaming} /></div>
+          <ExcludedNote items={[item]} filters={filters} />
+          <StoryPlace item={item} />
+          <RowRecaps id={item.id} items={[item]} />
+        </div>
+      )}
+    </li>
+  )
+}
+
+/** A film or episode in the list, with the number its row has in the whole list. */
+type Place = { item: Watchable; number: number }
+const placesOf = (rows: Row[]): Place[] => rows.flatMap((row, i) => itemsOf(row).map((item) => ({ item, number: i + 1 })))
+
+/** The one thing to do here. The button stays put when the next one takes over, so pressing it again works. */
+function UpNext({ place, watching }: { place: Place | undefined; watching: Watching }) {
+  if (!place) {
+    return (
+      <section className="up-next panel-reg" aria-labelledby="up-next">
+        <div>
+          <h2 id="up-next" className="caption">All watched</h2>
+          <p className="disp up-next-name">That’s the whole list</p>
+          <p>Everything on it is ticked. Build another, or look through what you’ve seen below.</p>
+        </div>
+        <div className="up-next-actions"><Link to="/build" className="bt bt-primary">Build another list</Link></div>
+      </section>
+    )
+  }
+  const { item, number } = place
+  return (
+    <section className="up-next panel-reg" aria-labelledby="up-next">
+      <div>
+        <h2 id="up-next" className="caption">Up next · #{number}</h2>
+        <p className="disp up-next-name">{fullName(item)}</p>
+        <p className="row-meta mono">{KIND_NAMES[item.kind]} · {item.releaseDate.slice(0, 4)} · {unbroken(runtime(item))}</p>
+        <div className="row-facts"><Lanes items={[item]} /><Streaming services={item.streaming} /></div>
+      </div>
+      <div className="up-next-actions">
+        <button
+          type="button" className="bt bt-primary" aria-label={`Mark ${fullName(item)} watched`}
+          onClick={() => watching.mark([item.id], true)}
+        >
+          <span aria-hidden="true">✓</span> Mark watched
+        </button>
+        <Link to={`/title/${item.id}`} className="bt">Details &amp; recap</Link>
+      </div>
+    </section>
+  )
+}
+
+const AFTER_THAT = 5
+
 const boxes = () => [...document.querySelectorAll<HTMLElement>('.rows .watched-box input')]
 
 function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
   const { mark, ...ticks } = useWatched(catalog)
-  const hiding = useSaved(savedPreferences).value.hideWatched
+  const { hideWatched: hiding, shield } = useSaved(savedPreferences).value
+  const navigate = useNavigate()
   const [sharing, setSharing] = useState(false)
   const watching: Watching = {
     ...ticks,
@@ -279,6 +360,14 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
   const { placed, unplaced } = outline(items, filters.order)
   const watched = items.length - unwatched(items, watching).length
   const count = countIn(items, watching)
+  const places = placesOf([...placed, ...unplaced])
+  const left = places.filter(({ item }) => !watching.ids.has(item.id))
+  const seen = places.filter(({ item }) => watching.ids.has(item.id))
+  const compact = (some: Place[]) => (
+    <ol className="rows panel">
+      {some.map((place) => <CompactRow key={place.item.id} place={place} filters={filters} watching={watching} />)}
+    </ol>
+  )
   const changeList = (edit: (filters: Filters) => Filters) => {
     document.getElementById('content')!.focus({ preventScroll: true })
     savedFilters.update((saved) => ({ ...saved, list: edit(followAliases(saved.list ?? EVERYTHING, catalog)) }))
@@ -288,7 +377,6 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
     <div className="page checklist">
       <div className="checklist-top">
         <div>
-          <span className="caption">{filters.order === 'story' ? 'Story order' : 'Release order'}</span>
           <h1 className="disp page-title">My checklist</h1>
           {items.length > 0 && (
             <div className="checklist-progress">
@@ -299,22 +387,35 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
               >
                 <div className="ht" style={{ width: `${(watched / items.length) * 100}%` }} />
               </div>
-              <span className="mono">{formatLeft(unwatched(items, watching))}</span>
+              <span className="mono">{formatLeft(unwatched(items, watching))} · {filters.order} order</span>
             </div>
           )}
         </div>
-        {/* The builder normally opens on the default filters. This opens it on this list. */}
-        <div className="checklist-tools">
-          <label className="bt checklist-hide">
-            <input
-              type="checkbox" checked={hiding}
-              onChange={() => savedPreferences.update((now) => ({ ...now, hideWatched: !now.hideWatched }))}
-            />
-            Hide watched
-          </label>
-          <Link to="/build" className="bt" onClick={() => setDraft(list)}>Edit filters</Link>
-          <button type="button" className="bt bt-cta" onClick={() => setSharing(true)}>Share list</button>
-        </div>
+        <Menu name="List options" button="List options" className="list-options menu-right">
+          <button
+            type="button" role="menuitemcheckbox" aria-checked={hiding} className="menu-check"
+            onClick={() => savedPreferences.update((now) => ({ ...now, hideWatched: !now.hideWatched }))}
+          >
+            <span className="menu-check-box" aria-hidden="true">{hiding && '✓'}</span> Hide watched in the whole list
+          </button>
+          <button
+            type="button" role="menuitemcheckbox" aria-checked={shield} className="menu-check"
+            onClick={() => savedPreferences.update((now) => ({ ...now, shield: !now.shield }))}
+          >
+            <span className="menu-check-box" aria-hidden="true">{shield && '✓'}</span> Spoiler shield
+          </button>
+          <button
+            type="button" role="menuitem"
+            onClick={() => {
+              // The builder normally opens on the default filters. This opens it on this list.
+              setDraft(list)
+              void navigate('/build')
+            }}
+          >
+            Edit what’s in the list
+          </button>
+          <button type="button" role="menuitem" onClick={() => setSharing(true)}>Share list…</button>
+        </Menu>
       </div>
       {sharing && <ShareModal catalog={catalog} onClose={() => setSharing(false)} />}
 
@@ -339,19 +440,31 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
           onClear={() => changeList(({ order }) => ({ ...EVERYTHING, order }))}
         />
       )}
-      {items.length > 0 && (
-        <Meanings
-          terms={['universe', 'official', 'fan-placed', 'crossover', 'unchecked']}
-          universes={catalog.universes.filter(({ id }) => items.some(({ universes }) => universes.some((one) => one.id === id)))}
-        />
-      )}
-      {placed.length > 0 && <Rows rows={placed} first={1} filters={filters} watching={watching} hiding={hiding} />}
-      {unplaced.length > 0 && (
-        <section className="checklist-unplaced">
-          <h2 className="disp section-title">Not placed in the story yet</h2>
-          <p>Nobody has worked out where these go, so they are listed by release date.</p>
-          <Rows rows={unplaced} first={placed.length + 1} filters={filters} watching={watching} hiding={hiding} />
+      {items.length > 0 && <UpNext place={left[0]} watching={watching} />}
+      {left.length > 1 && (
+        <section className="checklist-after" aria-labelledby="after-that">
+          <h2 id="after-that" className="cap">After that</h2>
+          {compact(left.slice(1, 1 + AFTER_THAT))}
         </section>
+      )}
+      {items.length > 0 && (
+        <div className="checklist-folds">
+          <Fold name="The whole list" summary={`${countLabel(placed.length + unplaced.length, 'row')}, with every series and season`}>
+            {placed.length > 0 && <Rows rows={placed} first={1} filters={filters} watching={watching} hiding={hiding} />}
+            {unplaced.length > 0 && (
+              <section className="checklist-unplaced">
+                <h3 className="disp section-title">Not placed in the story yet</h3>
+                <p>Nobody has worked out where these go, so they are listed by release date.</p>
+                <Rows rows={unplaced} first={placed.length + 1} filters={filters} watching={watching} hiding={hiding} />
+              </section>
+            )}
+          </Fold>
+          {seen.length > 0 && <Fold name="Watched so far" summary={String(seen.length)}>{compact(seen)}</Fold>}
+          <Meanings
+            terms={['universe', 'official', 'fan-placed', 'crossover', 'unchecked']}
+            universes={catalog.universes.filter(({ id }) => items.some(({ universes }) => universes.some((one) => one.id === id)))}
+          />
+        </div>
       )}
     </div>
   )

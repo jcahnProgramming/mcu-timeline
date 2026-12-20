@@ -74,3 +74,10 @@
   background: var(--ink);
   color: var(--on-ink);
 }
+
+@media (max-width: 640px) {
+  .menu-right .menu-list {
+    right: auto;
+    left: 0;
+  }
+}

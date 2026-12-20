@@ -7,17 +7,81 @@
 .checklist-top > div {
   flex: 1 1 320px;
 }
-.checklist-top .checklist-tools {
-  flex: 0 1 auto;
+.checklist-top > .list-options {
+  flex: none;
+}
+.list-options > .menu-button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+}
+.up-next {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 18px 20px;
+}
+.up-next > :first-child {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
 }
-.checklist-hide input {
-  width: 20px;
-  height: 20px;
+.up-next-name {
+  font-size: 40px;
+}
+.up-next-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.row-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.streams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin: 0;
-  accent-color: var(--accent);
+  padding: 0;
+  list-style: none;
+}
+.checklist-after,
+.checklist-folds {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fold-body .rows {
+  border: 0;
+  box-shadow: none;
+}
+.fold-body .checklist-note {
+  margin: 12px;
+}
+.row-compact {
+  align-items: center;
+}
+.row-compact .row-what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+.row-more {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 16px 14px 120px;
+  font-size: var(--fs-sm);
 }
 .checklist-progress {
   display: flex;
@@ -41,9 +105,13 @@
   border: 2px dashed var(--ink2);
 }
 .checklist-unplaced {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  border-top: 2px solid var(--rule);
+}
+.checklist-unplaced > :is(h3, p) {
+  padding: 12px 16px 0;
+}
+.checklist-unplaced > p {
+  padding-bottom: 12px;
 }
 
 .rows,
@@ -191,6 +259,24 @@
   }
   .row-what {
     flex-basis: calc(100% - 96px);
+  }
+  .row-compact {
+    flex-wrap: nowrap;
+  }
+  .row-compact .row-what {
+    flex-basis: 0;
+  }
+  .row-more {
+    padding: 0 12px 12px;
+  }
+  .up-next {
+    padding: 14px;
+  }
+  .up-next-name {
+    font-size: 32px;
+  }
+  .up-next-actions {
+    flex: 1 1 100%;
   }
   /* Under the name, in line with it. */
   .row-main > .streams,

@@ -2,14 +2,15 @@
 import { useId, useRef, useState, type ReactNode, type Ref } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import {
-  choiceOf, conflictsIn, EVERYTHING, filterGroups, followAliases, hasOption, matching, matchingChips, nextChoice,
-  readFilters, withChoice, withSeasons, type Filters, type Group, type GroupId, type Order,
+  choiceNames, choiceOf, conflictsIn, EVERYTHING, filterGroups, followAliases, hasOption, matching, matchingChips, nextChoice,
+  readFilters, sameFilters, withChoice, withSeasons, type Filters, type Group, type GroupId, type Order,
 } from '../checklist/filters.ts'
+import { Fold } from '../components/Fold.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Conflicts } from '../checklist/Conflicts.tsx'
 import { ExcludedNote } from '../checklist/ExcludedNote.tsx'
 import { formatRuntime, inOrder, totalsOf, type Totals } from '../checklist/outline.ts'
-import { savedFilters, setDraft, useSelection } from '../checklist/store.ts'
+import { savedFilters, setDraft, useSelection, useWatched } from '../checklist/store.ts'
 import { MixedCheckbox } from '../checklist/Tick.tsx'
 import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
 import { loadCatalog, type Catalog, type Watchable } from '../data/queries.ts'
@@ -193,78 +194,72 @@ function ShowRow({ show, filters, leftOut, onSeasons }: {
   )
 }
 
-const ORDER_NAMES = { story: 'Story order', release: 'Release order' } as const
+const ORDERS: { id: Order; name: string; about: string }[] = [
+  {
+    id: 'story',
+    name: 'Story order',
+    about: 'Follows each title’s place in the story, not its dates. A title that jumps around in time appears once.',
+  },
+  { id: 'release', name: 'Release order', about: 'By release date. Anything released on the same day follows story order.' },
+]
 
-/** On a phone it sticks over the filters, so there it is one slim bar, and the rest opens under it. */
-function TotalsCard({ ref, totals, order, unplaced, onOrder, onBuild, onExplain }: {
+/** Places to start from. Each is an ordinary set of filters, and fine-tuning goes on from there. */
+const PRESETS: { id: string; name: string; about: string; filters: Filters }[] = [
+  {
+    id: 'studios', name: 'Marvel Studios', about: 'The main films, and the shows made for Disney+.',
+    filters: { ...EVERYTHING, scopes: { 'marvel-studios': 'in' } },
+  },
+  { id: 'everything', name: 'Everything', about: 'Every universe and every kind of title.', filters: EVERYTHING },
+  { id: 'films', name: 'Films only', about: 'No series, specials or shorts.', filters: { ...EVERYTHING, types: { film: 'in' } } },
+  {
+    id: 'main', name: 'The Sacred Timeline', about: 'Anything with a part set in the main universe.',
+    filters: { ...EVERYTHING, universes: { 'universe-earth-616': 'in' } },
+  },
+]
+
+/** A choice of one, drawn as a card. The radio button covers the card, so all of it can be pressed. */
+function Card({ group, checked, name, about, extra, onChoose }: {
+  group: string
+  checked: boolean
+  name: string
+  about: string
+  extra?: ReactNode
+  onChoose: () => void
+}) {
+  return (
+    <label className="pick">
+      <input type="radio" name={group} checked={checked} onChange={onChoose} />
+      <span className="pick-card">
+        <b className="disp">{name}</b>
+        <span>{about}</span>
+        {extra}
+      </span>
+    </label>
+  )
+}
+
+/** Stays at the bottom of the screen: what the list holds now, and the one thing to do next. */
+function TotalsBar({ ref, totals, ticks, onBuild, onExplain }: {
   ref: Ref<HTMLElement>
   totals: Totals
-  order: Order
-  unplaced: number
-  onOrder: (order: Order) => void
+  /** How many of them are watched already. */
+  ticks: number
   onBuild: () => void
   onExplain: () => void
 }) {
   const { titles, episodes, runtime } = totals
-  const phone = useScreen() === 'phone'
-  const [open, setOpen] = useState(false)
-  const moreId = useId()
-  const number = (count: number) => <b className="mono">{count === 0 ? 'No' : count}</b>
-  const details = (
-    <>
-      <div className="totals-figures">
-        <div>{number(titles)} <span>{titles === 1 ? 'title' : 'titles'}</span></div>
-        <div>{number(episodes)} <span>{episodes === 1 ? 'episode' : 'episodes'}</span></div>
-        <div className="totals-time"><b className="mono">{formatRuntime(runtime)}</b> <span>watch time</span></div>
-      </div>
-      <fieldset className="order">
-        <legend className="cap">Order</legend>
-        {(['story', 'release'] as const).map((option) => (
-          <label key={option}>
-            <input type="radio" name="order" checked={order === option} onChange={() => onOrder(option)} />
-            <span>{ORDER_NAMES[option]}</span>
-          </label>
-        ))}
-      </fieldset>
-      <p className="totals-note muted">
-        {order === 'story'
-          ? 'Follows each title’s place in the story, not its dates. A title that jumps around in time appears once.'
-          : 'By release date. Anything released on the same day follows story order.'}
-        {order === 'story' && unplaced > 0 && (
-          <b> {unplaced} {unplaced === 1 ? 'hasn’t been placed in the story yet and goes' : 'haven’t been placed in the story yet and go'} at the end.</b>
-        )}
-      </p>
-    </>
-  )
-  if (phone) {
-    return (
-      <section ref={ref} className="panel-reg totals" aria-label="Totals" tabIndex={-1}>
-        <div className="totals-bar">
-          <button type="button" className="totals-toggle" aria-expanded={open} aria-controls={moreId} onClick={() => setOpen(!open)}>
-            <span className="totals-sum mono">
-              <b>{countLabel(titles, 'title')}</b> <span>{formatRuntime(runtime)}</span>
-            </span>
-            <span className="sr">: totals and order</span>
-            <span aria-hidden="true">{open ? '▾' : '▴'}</span>
-          </button>
-          {titles === 0 ? (
-            <button type="button" className="bt" onClick={onExplain}>See why</button>
-          ) : (
-            <button type="button" className="bt bt-cta" onClick={onBuild}>Build<span className="sr"> my checklist</span> <span aria-hidden="true">→</span></button>
-          )}
-        </div>
-        <div id={moreId} className="totals-more" hidden={!open}>{details}</div>
-      </section>
-    )
-  }
   return (
     <section ref={ref} className="panel-reg totals" aria-label="Totals" tabIndex={-1}>
-      <span className="cap totals-cap">Live totals</span>
-      {details}
+      <p>
+        <b className="mono">
+          <span>{countLabel(titles, 'title')}</span> · <span>{countLabel(episodes, 'episode')}</span> · <span>{formatRuntime(runtime)}</span>
+        </b>
+        {ticks > 0 && <span className="muted">{ticks === 1 ? 'Your watched tick carries' : `Your ${ticks} watched ticks carry`} over.</span>}
+      </p>
       {titles === 0 ? (
         <button type="button" className="bt" onClick={onExplain}>Nothing matches. See why</button>
       ) : (
-        <button type="button" className="bt bt-cta" onClick={onBuild}>Build my checklist <span aria-hidden="true">→</span></button>
+        <button type="button" className="bt bt-primary" onClick={onBuild}>Build my checklist <span aria-hidden="true">→</span></button>
       )}
     </section>
   )
@@ -272,7 +267,6 @@ function TotalsCard({ ref, totals, order, unplaced, onOrder, onBuild, onExplain 
 
 function Builder({ catalog }: { catalog: Catalog }) {
   const navigate = useNavigate()
-  const phone = useScreen() === 'phone'
   const sentHere = (useLocation().state as { from?: string } | null)?.from === 'checklist'
   const { selection, from } = useSelection()
   const { filters, unknown } = readFilters(selection, catalog)
@@ -283,6 +277,10 @@ function Builder({ catalog }: { catalog: Catalog }) {
   const items = matching(catalog.watchables, filters)
   const totals = totalsOf(items)
   const ordered = inOrder(items, filters.order)
+  const { ids: watchedIds } = useWatched(catalog)
+  const unplaced = items.filter(({ storyOrder }) => !storyOrder).length
+  const isPreset = (preset: Filters) => sameFilters(filters, { ...preset, order: filters.order })
+  const changes = choiceNames(selection, catalog)
   const letThrough = new Set(matchingChips(catalog.watchables, filters).map(({ titleId }) => titleId))
   const shows = showsIn(catalog)
   const showsIncluded = shows.filter(({ id }) => items.some(({ titleId }) => titleId === id)).length
@@ -319,17 +317,15 @@ function Builder({ catalog }: { catalog: Catalog }) {
   return (
     <div className="page builder">
       <div>
-        <span className="caption">Step 1 of 2 · choose what’s in</span>
-        <h1 className="disp page-title">Build a watch list</h1>
+        <h1 className="disp page-title">What do you want to watch?</h1>
         <p className="muted">
-          Include or exclude anything. With nothing included in a group, all of it counts. Nothing is saved until you
-          build the list.
+          Pick a starting point. You can change anything later, and nothing is saved until you build the list.
           {from === 'default' && <> You’re starting from your <Link to="/settings">default filters</Link>.</>}
           {from === 'list' && ' You’re starting from the list you built before.'}
         </p>
         {sentHere && (
           <p className="builder-sent" role="status">
-            <b>You don’t have a checklist yet.</b> Choose what to include here, or leave it all in, then press “{phone ? 'Build' : 'Build my checklist'}”.
+            <b>You don’t have a checklist yet.</b> Choose what to include here, or leave it all in, then press “Build my checklist”.
           </p>
         )}
         {unknown.length > 0 && (
@@ -341,75 +337,103 @@ function Builder({ catalog }: { catalog: Catalog }) {
       </div>
       <p className="sr" role="status">{announcement}</p>
 
-      <div className="builder-columns">
-        <div className="builder-groups">
-          {filterGroups(catalog).map((group) => (
-            <Chips
-              key={group.id}
-              group={group}
-              filters={filters}
-              catalog={catalog}
-              onChange={(groupId, option, name) => {
-                const choice = nextChoice(choiceOf(filters, groupId, option))
-                change((now) => withChoice(now, groupId, option, choice), `${name}: ${CHOICE_NAMES[choice]}`)
-              }}
+      <fieldset className="picks">
+        <legend className="cap">1 · Start from</legend>
+        {PRESETS.map((preset) => {
+          const { titles, runtime } = totalsOf(matching(catalog.watchables, preset.filters))
+          return (
+            <Card
+              key={preset.id} group="start" name={preset.name} about={preset.about} checked={isPreset(preset.filters)}
+              extra={<span className="mono">{countLabel(titles, 'title')} · {formatRuntime(runtime)}</span>}
+              onChoose={() => change(({ order }) => ({ ...preset.filters, order }), preset.name)}
             />
-          ))}
-          <Section name="Shows & seasons" summary={`${showsIncluded === 0 ? 'None' : showsIncluded} of ${shows.length}`} startOpen={false}>
-            {shows.length === 0 ? (
-              <p className="show">No series has been entered yet.</p>
-            ) : (
-              <ul className="shows">
-                {shows.map((show) => (
-                  <ShowRow
-                    key={show.id}
-                    show={show}
-                    filters={filters}
-                    leftOut={!letThrough.has(show.id)}
-                    onSeasons={(ids, included, name) => {
-                      change((now) => withSeasons(now, ids, included), `${name}: ${included ? 'included' : 'left out'}`)
-                    }}
-                  />
-                ))}
-              </ul>
-            )}
-          </Section>
-          {phone && noMatches}
-        </div>
+          )
+        })}
+      </fieldset>
+      {!PRESETS.some((preset) => isPreset(preset.filters)) && (
+        <p className="builder-mix"><b>Your own mix:</b> {changes.join(', ')}. Picking a card above starts over from it.</p>
+      )}
 
-        <aside className="builder-side">
-          <TotalsCard
-            ref={totalsCard}
-            totals={totals}
-            order={filters.order}
-            unplaced={items.filter(({ storyOrder }) => !storyOrder).length}
-            onOrder={(order) => change((now) => ({ ...now, order }), ORDER_NAMES[order])}
-            onBuild={build}
-            onExplain={() => {
-              explanation.current!.focus({ preventScroll: true })
-              explanation.current!.scrollIntoView({ block: 'start' })
+      <fieldset className="picks picks-order">
+        <legend className="cap">2 · Order</legend>
+        {ORDERS.map(({ id, name, about }) => (
+          <Card
+            key={id} group="order" name={name} about={about} checked={filters.order === id}
+            extra={id === 'story' && unplaced > 0 && (
+              <b>{unplaced} {unplaced === 1 ? 'hasn’t been placed in the story yet and goes' : 'haven’t been placed in the story yet and go'} at the end.</b>
+            )}
+            onChoose={() => change((now) => ({ ...now, order: id }), name)}
+          />
+        ))}
+      </fieldset>
+
+      {noMatches}
+
+      <Fold
+        name="Fine-tune types, universes, shows and seasons" className="builder-tune"
+        summary={changes.length === 0 ? 'optional · nothing changed' : `optional · ${changes.join(', ')}`}
+      >
+        <p className="muted">Include or exclude anything. With nothing included in a group, all of it counts.</p>
+        {filterGroups(catalog).map((group) => (
+          <Chips
+            key={group.id}
+            group={group}
+            filters={filters}
+            catalog={catalog}
+            onChange={(groupId, option, name) => {
+              const choice = nextChoice(choiceOf(filters, groupId, option))
+              change((now) => withChoice(now, groupId, option, choice), `${name}: ${CHOICE_NAMES[choice]}`)
             }}
           />
-          {!phone && noMatches}
-          {!phone && items.length > 0 && (
-            <section className="panel first-up" aria-labelledby="first-up">
-              <h2 id="first-up" className="cap">First up</h2>
-              <ol>
-                {ordered.slice(0, FIRST_UP).map((item) => (
-                  <li key={item.id}>
-                    <span className="mono muted">{item.releaseDate.slice(0, 4)}</span>
-                    <div>
-                      <b>{item.episode ? `${item.titleName} S${item.episode.season} E${item.episode.number}` : item.name}</b>
-                      <ExcludedNote items={[item]} filters={filters} />
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p className="muted">The years are release years.</p>
-            </section>
+        ))}
+        <Section name="Shows & seasons" summary={`${showsIncluded === 0 ? 'None' : showsIncluded} of ${shows.length}`} startOpen={false}>
+          {shows.length === 0 ? (
+            <p className="show">No series has been entered yet.</p>
+          ) : (
+            <ul className="shows">
+              {shows.map((show) => (
+                <ShowRow
+                  key={show.id}
+                  show={show}
+                  filters={filters}
+                  leftOut={!letThrough.has(show.id)}
+                  onSeasons={(ids, included, name) => {
+                    change((now) => withSeasons(now, ids, included), `${name}: ${included ? 'included' : 'left out'}`)
+                  }}
+                />
+              ))}
+            </ul>
           )}
-        </aside>
-      </div>
+        </Section>
+      </Fold>
+
+      {items.length > 0 && (
+        <Fold name="What comes first" summary={`The first ${Math.min(FIRST_UP, ordered.length)} in this order`} className="first-up">
+          <ol>
+            {ordered.slice(0, FIRST_UP).map((item) => (
+              <li key={item.id}>
+                <span className="mono muted">{item.releaseDate.slice(0, 4)}</span>
+                <div>
+                  <b>{item.episode ? `${item.titleName} S${item.episode.season} E${item.episode.number}` : item.name}</b>
+                  <ExcludedNote items={[item]} filters={filters} />
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="muted">The years are release years.</p>
+        </Fold>
+      )}
+
+      <TotalsBar
+        ref={totalsCard}
+        totals={totals}
+        ticks={items.filter(({ id }) => watchedIds.has(id)).length}
+        onBuild={build}
+        onExplain={() => {
+          explanation.current!.focus({ preventScroll: true })
+          explanation.current!.scrollIntoView({ block: 'start' })
+        }}
+      />
     </div>
   )
 }
