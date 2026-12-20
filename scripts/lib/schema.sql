@@ -303,8 +303,8 @@ CREATE TABLE life_events (
 ) STRICT, WITHOUT ROWID;
 CREATE INDEX life_events_by_entry ON life_events (entry_id);
 
--- Who has an item, one row each time that changes or is said again. What lies between two rows is not known unless the
--- second says so, with the same "from" or with how = 'kept'. The app never fills a gap in.
+-- Who has an item, one row each time that changes or is said again. What lies between two segments is not known, unless the
+-- later one says so with how = 'kept'. The app never fills a gap in.
 CREATE TABLE custody (
   item_id        TEXT NOT NULL REFERENCES entries (id),
   position       INTEGER NOT NULL, -- in the order it happened, across every title

@@ -1,0 +1,878 @@
+/* The Timeline tab of a Compendium entry. Sizes repeat EntityPlot.tsx and layout.ts. */
+.site-main:has(.ent) {
+  max-width: 1920px;
+}
+.ent {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.ent-tools,
+.ent-tools-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/* As high as the buttons that share a frame. */
+.ent .tool {
+  min-height: 48px;
+}
+.ent-tools {
+  justify-content: space-between;
+}
+.ent-tools-end {
+  margin-left: auto;
+}
+.ent-seg {
+  display: flex;
+  flex-wrap: wrap;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+}
+.ent-seg:empty {
+  display: none;
+}
+.ent-seg button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ent-seg button + button {
+  border-left: 2px solid var(--rule);
+}
+.ent-seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.ent-seg button:focus-visible {
+  z-index: 1;
+}
+.ent-seg .mono {
+  font-size: 12px;
+  font-weight: 400;
+}
+.ent-chips-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ent-foot {
+  color: var(--ink2);
+  font-size: var(--fs-sm);
+}
+
+.ent-types {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 14px;
+}
+.ent-types label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ent-types input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+.ent-types label .mono {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+}
+.ent-types-foot {
+  display: flex;
+  gap: 8px;
+  padding-top: 10px;
+}
+.ent-types-foot .bt {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 8px;
+  border-width: 2px;
+  font-size: var(--fs-sm);
+}
+
+/* Shapes. The universe's colour comes from --lane; the form says what part it is. */
+.shape-mark {
+  flex: none;
+  fill: var(--lane, var(--lane-616));
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+.shape-empty {
+  fill: var(--panel);
+}
+.shape-thick {
+  stroke: var(--lane, var(--lane-616));
+  stroke-width: 4;
+}
+.shape-dot {
+  stroke: none;
+  fill: var(--rule);
+}
+.shape-dotted {
+  stroke-dasharray: 2 3;
+}
+.shape-dashed {
+  stroke: var(--ink2);
+  stroke-dasharray: 4 3;
+}
+.shape-hatch {
+  stroke: var(--ink2);
+  stroke-width: 1.5;
+}
+
+.ent-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 6px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ent-tag-dark {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.ent-tag-dashed {
+  border-style: dashed;
+}
+
+/* The frame: labels, years, and what has no year. */
+.ent-frame {
+  position: relative;
+}
+.ent-grid {
+  position: relative;
+  display: grid;
+  grid-template-rows: 46px auto;
+}
+.ent-corner {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-right: var(--ink-panel) solid var(--rule);
+  border-bottom: var(--ink-panel) solid var(--rule);
+}
+.ent-corner-end {
+  border-right: 0;
+  border-left: var(--ink-panel) solid var(--rule);
+  font-size: var(--fs-xs);
+  line-height: 1.25;
+}
+.ent-corner-end .backed > * {
+  display: block;
+}
+.ent-years {
+  position: relative;
+  overflow: hidden;
+  border-bottom: var(--ink-panel) solid var(--rule);
+}
+.ent-band {
+  position: absolute;
+  top: 3px;
+  color: var(--ink2);
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+}
+.ent-tick {
+  position: absolute;
+  bottom: 5px;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.ent-tick i {
+  position: absolute;
+  bottom: -5px;
+  width: 2px;
+  height: 5px;
+  background: var(--rule);
+}
+.ent-release {
+  position: absolute;
+  bottom: 5px;
+  overflow: hidden;
+  font-size: 12px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ent-labels {
+  border-right: var(--ink-panel) solid var(--rule);
+}
+.ent-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  line-height: 1.3;
+}
+.ent-label b {
+  display: block;
+  font-size: 15px;
+}
+.ent-label + .ent-label,
+.ent-without > div + div {
+  box-shadow: 0 -1px 0 var(--sunk);
+}
+.ent-narrow .ent-label {
+  justify-content: center;
+  padding: 0;
+}
+.ent-about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink2);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+
+.ent-plot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ent-plot > i {
+  position: absolute;
+}
+.ent-ancient {
+  inset-block: 0;
+  z-index: -2;
+  background-color: var(--sunk);
+}
+.ent-lit {
+  inset-block: 0;
+  z-index: -2;
+  border: solid var(--focus);
+  border-width: 0 2px;
+  background: color-mix(in srgb, var(--focus) 14%, transparent);
+}
+.ent-break {
+  inset-block: 0;
+  z-index: -1;
+  border-left: 2px dashed var(--ink2);
+  opacity: 0.6;
+}
+.ent-rule {
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--sunk);
+}
+.ent-link {
+  z-index: 0;
+  margin-left: -2px;
+  border-left: 4px dotted var(--ink);
+}
+.ent-link-name {
+  position: absolute;
+  z-index: 2;
+  padding: 2px 6px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+}
+.ent-row {
+  position: absolute;
+}
+.ent-mark {
+  position: absolute;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ent-mark:focus-visible,
+.ent-span:focus-visible {
+  z-index: 3;
+  outline-offset: -2px;
+}
+.ent-mark[data-open],
+.ent-none-button[data-open] {
+  box-shadow: inset 0 0 0 3px var(--focus);
+}
+.ent-mark:hover {
+  background: color-mix(in srgb, var(--focus) 16%, transparent);
+}
+.ent-mark-label {
+  position: absolute;
+  overflow: hidden;
+  padding: 0 3px;
+  background: var(--panel);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ent-tags {
+  position: absolute;
+  display: flex;
+  gap: 3px;
+  pointer-events: none;
+}
+.ent-reach {
+  position: absolute;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--lane);
+}
+.ent-reach-loose {
+  height: 0;
+  border-top: 4px dashed var(--lane);
+  background: none;
+}
+.ent-beyond {
+  position: absolute;
+  bottom: 4px;
+  padding: 1px 6px;
+  border: 2px solid var(--ink2);
+  background: var(--panel);
+  font-size: 12px;
+}
+.ent-beyond-before {
+  left: 0;
+}
+.ent-beyond-after {
+  right: 0;
+}
+
+/* Who had it, and who was there. */
+.ent-span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  overflow: hidden;
+  padding: 0 4px;
+  border: 2px solid var(--rule);
+  background: var(--lane);
+  color: var(--on-lane);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.ent-span > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ent-span > .emblem {
+  flex: none;
+}
+.ent-span-unknown,
+.ent-span-hidden,
+.ent-span-nobody {
+  border-style: dashed;
+  color: var(--ink);
+}
+.ent-span-unknown {
+  background: repeating-linear-gradient(135deg, var(--ink2) 0 1.5px, transparent 1.5px 8px) var(--panel);
+}
+.ent-span-nobody {
+  background: var(--sunk);
+}
+.ent-span-hidden {
+  background: radial-gradient(var(--dot) 1.8px, transparent 2.2px) 0 0 / calc(var(--ht-size) + 1px) calc(var(--ht-size) + 1px) var(--sunk);
+}
+.ent-span:hover,
+.ent-span[data-open] {
+  box-shadow: inset 0 0 0 3px var(--focus);
+}
+.ent-under {
+  position: absolute;
+  overflow: hidden;
+  max-height: 30px;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+}
+.ent-stem {
+  position: absolute;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--rule);
+}
+.ent-swatch {
+  display: inline-grid;
+  flex: none;
+  width: 34px;
+  height: 30px;
+  place-items: center;
+  border: 2px solid var(--rule);
+  background: var(--lane, var(--lane-616));
+}
+.ent-swatch.ent-span-unknown,
+.ent-swatch.ent-span-hidden,
+.ent-swatch.ent-span-nobody {
+  border-style: dashed;
+}
+.ent-swatch.ent-span-unknown {
+  background: repeating-linear-gradient(135deg, var(--ink2) 0 1.5px, transparent 1.5px 8px) var(--panel);
+}
+.ent-swatch.ent-span-nobody {
+  background: var(--sunk);
+}
+.ent-swatch.ent-span-hidden {
+  background: radial-gradient(var(--dot) 1.8px, transparent 2.2px) 0 0 / calc(var(--ht-size) + 1px) calc(var(--ht-size) + 1px) var(--sunk);
+}
+
+.ent-without {
+  min-width: 0;
+  border-left: var(--ink-panel) solid var(--rule);
+  background: var(--sunk);
+}
+.ent-labels + .ent-without {
+  border-left: 0;
+}
+.ent-without > div {
+  padding: 8px 6px;
+}
+.ent-without > div + div {
+  box-shadow: 0 -1px 0 var(--ink2);
+}
+.ent-none {
+  display: block;
+  margin-bottom: 4px;
+}
+.ent-none-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.ent-none-button:hover {
+  background: color-mix(in srgb, var(--focus) 16%, transparent);
+}
+.ent-none-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ent-none .ent-tags {
+  position: static;
+  flex-wrap: wrap;
+  padding-left: 4px;
+}
+
+/* Dimming, as on the home page: shapes fade, words only step back to --ink2. */
+.ent [data-dim] .shape-mark,
+.ent [data-dim] .ent-reach,
+.ent [data-dim] .ent-stem,
+.ent [data-dim] .emblem {
+  opacity: 0.35;
+  transition: opacity var(--dur-fast) 80ms;
+}
+.ent [data-dim] .ent-mark-label,
+.ent [data-dim] .ent-under,
+.ent [data-dim] .ent-none-label {
+  color: var(--ink2);
+}
+.ent [data-dim] .ent-tag {
+  border-color: var(--ink2);
+  background: var(--panel);
+  color: var(--ink2);
+}
+.ent [data-dim] .ent-span-held {
+  border-color: var(--ink2);
+  background: color-mix(in srgb, var(--lane) 22%, var(--panel));
+  color: var(--ink);
+}
+
+/* What one thing is about. */
+.ent-details {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  font-size: var(--fs-sm);
+  animation: pop-in var(--dur) var(--ease);
+}
+.ent-details:focus {
+  outline: none;
+}
+.ent-details:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.ent-details-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ent-details h3 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.ent-details-head p::first-letter {
+  text-transform: uppercase;
+}
+.ent-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.ent-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ent-year,
+.ent-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  font-weight: 700;
+}
+.ent-year {
+  background: var(--paper);
+}
+.ent-facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.ent-facts > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+}
+.ent-facts dd {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.ent-named {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-weight: 700;
+}
+.ent-happens {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ent-happens li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ent-happens .ent-tag {
+  flex: none;
+}
+.ent-sources summary {
+  padding: 11px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ent-sources ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+.ent-details-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ent-details-foot a:not(.bt) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.ent-sheet {
+  position: fixed;
+  inset: auto 0 var(--tabs-height);
+  z-index: 6;
+  max-height: 62dvh;
+  overflow-y: auto;
+  padding: 14px 20px 18px;
+  border: 0 solid var(--rule);
+  border-top-width: 6px;
+  background: var(--panel);
+}
+.ent-sheet h3 {
+  font-family: var(--f-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.ent-sheet .ent-details-foot {
+  justify-content: flex-start;
+}
+.ent-phone .ent-details-foot a.bt {
+  flex: 1 0 100%;
+}
+.ent-phone .ent-details-foot button {
+  flex: 1;
+}
+
+/* The key. */
+.ent-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-size: var(--fs-sm);
+}
+.ent-key ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ent-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ent-full-key {
+  display: grid;
+  gap: 12px;
+}
+.ent-full-key dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.ent-full-key dl > div {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 12px;
+  font-size: var(--fs-sm);
+}
+.ent-full-key dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.ent-full-key dd {
+  align-self: center;
+  margin: 0;
+}
+
+/* A phone: years down the page. */
+.ent-down {
+  display: grid;
+  gap: 14px;
+}
+.ent-spine ol,
+.ent-stack {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ent-spine-head,
+.ent-spine li,
+.ent-spine-none > div {
+  display: grid;
+  align-items: center;
+}
+.ent-spine-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 0;
+  border-bottom: var(--ink-panel) solid var(--rule);
+  background: var(--panel);
+}
+.ent-spine-head > span {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+.ent-spine li {
+  position: relative;
+  border-bottom: 1px solid var(--sunk);
+}
+.ent-spine li:last-child {
+  border-bottom: 0;
+}
+.ent-spine-year {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  align-self: stretch;
+  gap: 3px;
+  padding: 8px 4px 8px 8px;
+  border-right: 4px solid var(--rule);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ent-spot {
+  cursor: pointer;
+}
+.ent-spot:not(.ent-span) {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 60px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ent-spot:focus-visible {
+  outline-offset: -3px;
+}
+.ent-spot[data-open] {
+  box-shadow: inset 0 0 0 3px var(--focus);
+}
+.ent-spine-met {
+  grid-column: 2 / -1;
+  justify-self: center;
+  margin-bottom: 6px;
+  padding: 0 6px;
+  border-top: 4px dotted var(--ink);
+  color: var(--ink2);
+  font-size: 12px;
+}
+.ent-spine-none {
+  padding: 10px 0;
+  border-top: var(--ink-panel) solid var(--rule);
+  background: var(--sunk);
+}
+.ent-spine-none p {
+  padding: 0 10px;
+  font-size: var(--fs-sm);
+}
+.ent-spine-none > div > div > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.ent-upright h3,
+.ent-upright-fold .fold-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ent-upright h3 {
+  padding: 10px 12px;
+  border-bottom: var(--ink-panel) solid var(--rule);
+  font-size: 17px;
+}
+.ent-stack-row {
+  display: grid;
+  grid-template-columns: 84px 92px minmax(0, 1fr);
+  align-items: stretch;
+  padding-right: 12px;
+}
+.ent-stack-row > .mono {
+  align-self: center;
+  padding-left: 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ent-stack-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 2px;
+  border-left: 4px solid var(--rule);
+}
+.ent-stack .ent-span {
+  position: static;
+  width: 100%;
+  height: auto;
+  min-height: 56px;
+  margin-top: -2px;
+}
+.ent-stack-none {
+  background: var(--sunk);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ent-details {
+    animation: none;
+  }
+}
