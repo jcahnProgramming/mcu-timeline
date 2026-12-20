@@ -1,6 +1,8 @@
 // What a list includes and in which order. Plain data, so it can be saved now and put in a share link later.
 import type { Catalog, TitleKind, Watchable } from '../data/queries.ts'
+import { SCOPE_NAMES } from '../data/names.ts'
 import { isRecord, UnreadableError } from '../saved.ts'
+import { countLabel } from '../timeline/years.ts'
 
 export const FILTERS_VERSION = 1
 
@@ -51,12 +53,7 @@ export const filterGroups = ({ universes }: Pick<Catalog, 'universes'>): Group[]
     id: 'scopes',
     name: 'Scope',
     hint: 'who made it',
-    options: [
-      { id: 'marvel-studios', name: 'Marvel Studios' },
-      { id: 'marvel-tv', name: 'Marvel TV era' },
-      { id: 'sony-ssu', name: 'Sony' },
-      { id: 'fox', name: 'Fox' },
-    ],
+    options: Object.entries(SCOPE_NAMES).map(([id, name]) => ({ id, name })),
   },
   {
     id: 'universes',
@@ -201,6 +198,23 @@ export function sameFilters(a: Filters, b: Filters): boolean {
     ])
   return canonical(a) === canonical(b)
 }
+
+/** The choices in a selection, one by one: "Films", "not Shorts", "2 seasons left out". Empty when it is everything. */
+export function choiceNames(saved: Filters, catalog: Catalog): string[] {
+  const { filters } = readFilters(saved, catalog)
+  const names = filterGroups(catalog).flatMap(({ id: group, options }) =>
+    options.flatMap(({ id, name }) => {
+      const choice = choiceOf(filters, group, id)
+      return choice === 'any' ? [] : choice === 'in' ? name : `not ${name}`
+    }),
+  )
+  const skipped = filters.skippedSeasons.length
+  return skipped > 0 ? [...names, `${countLabel(skipped, 'season')} left out`] : names
+}
+
+/** A selection in words: "Films, Marvel Studios, not Shorts · story order". */
+export const describeFilters = (saved: Filters, catalog: Catalog) =>
+  `${choiceNames(saved, catalog).join(', ') || 'Everything'} · ${saved.order} order`
 
 /** Takes anything, so a share link can be checked the same way as the storage. */
 export function parseFilters(value: unknown): Filters {

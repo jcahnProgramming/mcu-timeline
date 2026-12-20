@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { ModalToasts } from './Toast.tsx'
 import './modal.css'
 
 /**
@@ -33,6 +34,7 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
         <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>✕</button>
       </div>
       <div className="modal-body">{children}</div>
+      <ModalToasts />
     </dialog>
   )
 }

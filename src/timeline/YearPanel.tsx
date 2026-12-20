@@ -3,17 +3,22 @@ import { useCallback, useId, useRef, useState, type KeyboardEvent, type Ref } fr
 import { Link } from 'react-router'
 import type { Database } from 'sql.js'
 import { WatchedTick } from '../checklist/WatchedTick.tsx'
+import { FilmingDetails } from '../components/Filming.tsx'
 import { Source } from '../components/Source.tsx'
 import { NothingHere } from '../components/States.tsx'
 import { formatPrecision, formatSegmentDate, formatYear } from '../data/formatDate.ts'
-import { filmingForSegment, recapsForWatchable, type Filming, type Recap, type Segment } from '../data/queries.ts'
+import { KIND_NAMES } from '../data/names.ts'
+import { filmingForSegment, loadCatalog, type Segment } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
+import { RecapList } from '../recaps/RecapList.tsx'
+import { recapsFor } from '../recaps/recaps.ts'
+import { hidesSegment } from '../shield/shield.ts'
+import { Reveal, RevealArea } from '../shield/Reveal.tsx'
+import { useShield } from '../shield/ShieldProvider.tsx'
 import { LaneCode } from './LaneCode.tsx'
 import { laneStyle, shortName } from './lanes.ts'
 import { countLabel, type Relation, type Selection, type YearContents } from './years.ts'
 import './year-panel.css'
-
-const KIND_NAMES = { film: 'film', series: 'series', special: 'special', short: 'short', 'one-shot': 'One-Shot' }
 
 const selectionName = (selection: Selection) =>
   typeof selection === 'number' ? formatYear(selection) : selection === 'undated' ? 'Date unknown' : 'Outside time'
@@ -23,61 +28,15 @@ function parentName({ titleName, titleKind, episode }: Segment): string {
   return `${titleName} · S${episode.season} E${episode.number} “${episode.name}”`
 }
 
-function FilmingDetails({ filming }: { filming: Filming }) {
-  if (filming.status === 'not-researched') return <p className="film-todo">○ Not researched yet</p>
-  if (filming.status === 'unknown') {
-    return (
-      <p>
-        <span className="film-unknown">◇ Unknown.</span> {filming.note}
-      </p>
-    )
-  }
-  return (
-    <>
-      <p className="film-known">● Known</p>
-      <ul className="yp-places">
-        {filming.locations.map(({ place, depicts, note, ...cite }) => (
-          <li key={place.id}>
-            <Link to={`/place/${place.id}`}><b>{place.name}</b></Link>, {place.country}{' '}
-            {depicts ? (
-              <>
-                <span role="img" aria-label="stood in for">→</span> {depicts}
-              </>
-            ) : (
-              '(as itself)'
-            )}
-            <small>
-              {note && <>{note} </>}
-              <Source cite={cite} />
-            </small>
-          </li>
-        ))}
-      </ul>
-    </>
-  )
-}
-
-function RecapDetails({ recaps }: { recaps: Recap[] }) {
-  if (recaps.length === 0) return <p className="yp-none">No recap added yet</p>
-  return (
-    <ul className="yp-places">
-      {recaps.map(({ id, url, kind, label }) => (
-        <li key={id}>
-          <a href={url}>{label}</a> <span className={`recap-kind recap-${kind}`}>{kind} recap</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-function Details({ segment, id }: { segment: Segment; id: string }) {
+function Details({ segment, hidden, id }: { segment: Segment; hidden: boolean; id: string }) {
   const state = useDatabase(
     useCallback(
-      (db: Database) => ({
-        filming: filmingForSegment(db, segment.id)!,
-        recaps: recapsForWatchable(db, segment.watchableId),
-      }),
-      [segment],
+      (db: Database) => {
+        const { recaps, watchables } = loadCatalog(db)
+        const item = watchables.find(({ id }) => id === segment.watchableId)!
+        return { filming: filmingForSegment(db, segment.id)!, recaps: recapsFor(recaps, item), watchables }
+      },
+      [segment.id, segment.watchableId],
     ),
   )
   return (
@@ -93,7 +52,7 @@ function Details({ segment, id }: { segment: Segment; id: string }) {
           <dd>
             {segment.crossovers.map(({ universeId, universeName, note }) => (
               <p key={universeId}>
-                <b>{universeName}</b>: {note}
+                <b>{universeName}</b>{note && `: ${note}`}
               </p>
             ))}
           </dd>
@@ -109,9 +68,9 @@ function Details({ segment, id }: { segment: Segment; id: string }) {
       {state.status === 'ready' && (
         <>
           <dt className="cap">Filmed at</dt>
-          <dd><FilmingDetails filming={state.data.filming} /></dd>
+          <dd><FilmingDetails filming={state.data.filming} hidden={hidden} /></dd>
           <dt className="cap">Recap</dt>
-          <dd><RecapDetails recaps={state.data.recaps} /></dd>
+          <dd><RecapList recaps={state.data.recaps} watchables={state.data.watchables} /></dd>
         </>
       )}
     </dl>
@@ -120,6 +79,9 @@ function Details({ segment, id }: { segment: Segment; id: string }) {
 
 function Row({ segment, relation, startOpen }: { segment: Segment; relation: Relation; startOpen: boolean }) {
   const [open, setOpen] = useState(startOpen)
+  const { shield } = useShield()
+  // A hidden segment came here with its name already taken out. See TimelinePage.
+  const hidden = hidesSegment(shield, segment)
   const detailsId = useId()
   const precision = formatPrecision(segment.date)
   const approximate = segment.date.kind === 'dated' && segment.date.approximate
@@ -128,7 +90,7 @@ function Row({ segment, relation, startOpen }: { segment: Segment; relation: Rel
       <div className="yp-summary">
         {/* Ticks the whole film or episode, so every part of it, here and in other years, is ticked with it. */}
         <WatchedTick id={segment.watchableId} name={segment.episode ? parentName(segment) : segment.titleName} />
-        <div className="yp-what">
+        <RevealArea className="yp-what">
           <Link to={`/title/${segment.watchableId}`} className="yp-link">
             <b>{segment.name}</b>
             <span>{parentName(segment)}</span>
@@ -142,7 +104,8 @@ function Row({ segment, relation, startOpen }: { segment: Segment; relation: Rel
               {relation === 'continuing' ? `Continuing since ${formatYear(segment.date.start.year)}` : 'Possibly this year'}
             </p>
           )}
-        </div>
+          {hidden && <Reveal id={segment.id} what="Story" of={segment.name} />}
+        </RevealArea>
         <span className={`placement placement-${segment.placement}`}>
           {segment.placement === 'official' ? 'Official' : 'Fan-placed'}
         </span>
@@ -157,7 +120,7 @@ function Row({ segment, relation, startOpen }: { segment: Segment; relation: Rel
           <span aria-hidden="true">{open ? '▴' : '▾'}</span>
         </button>
       </div>
-      {open && <Details id={detailsId} segment={segment} />}
+      {open && <Details id={detailsId} segment={segment} hidden={hidden} />}
     </li>
   )
 }

@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseDocument } from 'yaml'
 import { z } from 'zod'
+import { hashedPart, hashId } from '../../src/share/ids.ts'
 import {
   aliasSchema, placeSchema, sourceSchema, titleSchema, universeSchema,
   type Alias, type Citation, type Crossover, type Place, type Recap, type Segment, type Source,
@@ -229,6 +230,17 @@ export function loadDataset(dir: string): Dataset {
     if (!ids.has(a.new)) fail('aliases.yaml', `[${i}].new`, `"${a.new}" does not exist`)
     if (aliases.findIndex((b) => b.old === a.old) !== i) fail('aliases.yaml', `[${i}].old`, `"${a.old}" is listed twice`)
   })
+
+  // Share links hold a short hash of these ids. Two with the same hash would turn one into the other.
+  const hashes = new Map<number, string>()
+  for (const id of [...titles.map(({ title }) => title.id), ...aliases.map(({ old }) => hashedPart(old))]) {
+    const twin = hashes.get(hashId(id))
+    if (twin !== undefined && twin !== id) {
+      const file = titles.find(({ title }) => title.id === id)?.file ?? 'aliases.yaml'
+      fail(file, 'id', `"${id}" looks the same as "${twin}" in a share link; change whichever id has not been released`)
+    }
+    hashes.set(hashId(id), id)
+  }
 
   if (problems.length > 0) throw new DataError(problems)
   return { sources, places, universes, aliases, titles: titles.map((t) => t.title) }

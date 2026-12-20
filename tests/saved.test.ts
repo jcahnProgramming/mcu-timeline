@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { EVERYTHING, FILTERS_VERSION, NO_FILTERS, parseSavedFilters, type Filters } from '../src/checklist/filters.ts'
 import { NO_PROGRESS, parseProgress, PROGRESS_VERSION } from '../src/checklist/progress.ts'
+import { createPreferences } from '../src/preferences.ts'
 import { createSaved, type SavedStorage } from '../src/saved.ts'
 
 /** Stands in for one browser's localStorage. Two documents on the same one are two tabs. */
@@ -164,4 +165,18 @@ test('broken filters are refused field by field', () => {
   ]) {
     assert.throws(() => parseSavedFilters(wrap(list)), /a list in it/)
   }
+})
+
+test('the shield starts off, and preferences are kept like everything else', () => {
+  const storage = new FakeStorage()
+  const preferences = createPreferences(() => storage)
+  assert.deepEqual(preferences.get().value, { shield: false, hideWatched: false })
+  preferences.update((now) => ({ ...now, shield: true }))
+  assert.equal(storage.getItem('mcu-timeline:preferences'), '{"version":1,"shield":true,"hideWatched":false}')
+  assert.equal(createPreferences(() => storage).get().value.shield, true)
+
+  storage.setItem('mcu-timeline:preferences', '{"version":1,"shield":"yes","hideWatched":false}')
+  const broken = createPreferences(() => storage).get()
+  assert.match(broken.problem!, /neither on nor off/)
+  assert.equal(broken.setAside.length, 1)
 })

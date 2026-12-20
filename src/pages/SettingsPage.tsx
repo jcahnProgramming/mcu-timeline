@@ -1,18 +1,20 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { currentVersion } from '../changelog.ts'
-import { choiceOf, filterGroups, readFilters, sameFilters, type Filters } from '../checklist/filters.ts'
+import { describeFilters, sameFilters, type Filters } from '../checklist/filters.ts'
 import { NO_PROGRESS, readWatched } from '../checklist/progress.ts'
-import { savedFilters, savedProgress, useSaved, useSelection } from '../checklist/store.ts'
+import { savedFilters, savedPreferences, savedProgress, useSaved, useSelection } from '../checklist/store.ts'
 import { DataVersion } from '../components/Layout.tsx'
 import { Modal } from '../components/Modal.tsx'
-import { ComingSoon, DatabaseResult } from '../components/States.tsx'
+import { DatabaseResult } from '../components/States.tsx'
 import { useToast } from '../components/Toast.tsx'
 import { formatBytes } from '../data/formatBytes.ts'
 import { formatDay } from '../data/formatDate.ts'
-import { loadCatalog, summarizeData, type Catalog } from '../data/queries.ts'
+import { loadCatalog, summarizeData } from '../data/queries.ts'
 import { useDatabase, useManifest } from '../data/useDatabase.ts'
 import type { SetAside } from '../saved.ts'
+import { ShareModal } from '../share/ShareModal.tsx'
+import { ShieldSwitch } from '../shield/Reveal.tsx'
 import { useTheme } from '../theme/ThemeProvider.tsx'
 import { THEMES, themeClass } from '../theme/theme.ts'
 import { countLabel } from '../timeline/years.ts'
@@ -89,27 +91,13 @@ function ThemePicker() {
   )
 }
 
-/** A selection in words: "Films, Marvel Studios, not Shorts · story order". */
-function describe(saved: Filters, catalog: Catalog): string {
-  const { filters } = readFilters(saved, catalog)
-  const names = filterGroups(catalog).flatMap(({ id: group, options }) =>
-    options.flatMap(({ id, name }) => {
-      const choice = choiceOf(filters, group, id)
-      return choice === 'any' ? [] : choice === 'in' ? name : `not ${name}`
-    }),
-  )
-  const skipped = filters.skippedSeasons.length
-  if (skipped > 0) names.push(`${countLabel(skipped, 'season')} left out`)
-  return `${names.join(', ') || 'Everything'} · ${filters.order} order`
-}
-
 function DefaultFilters() {
   const toast = useToast()
   const state = useDatabase(loadCatalog)
   const saved = useSaved(savedFilters).value.default
   const { selection } = useSelection()
   const same = saved !== null && sameFilters(saved, selection)
-  const words = (filters: Filters) => (state.status === 'ready' ? describe(filters, state.data) : '…')
+  const words = (filters: Filters) => (state.status === 'ready' ? describeFilters(filters, state.data) : '…')
   const save = (next: Filters | null) => {
     savedFilters.update((all) => ({ ...all, default: next }))
     toast(next ? 'Saved as your default' : 'Default cleared')
@@ -198,10 +186,27 @@ function SetAsideCopy({ copy, what, onDelete }: { copy: SetAside; what: string; 
   )
 }
 
+function SpoilerSettings() {
+  return (
+    <section className="panel settings-card" aria-labelledby="spoilers-heading">
+      <h2 id="spoilers-heading" className="disp">Spoilers</h2>
+      <ShieldSwitch />
+      <p className="muted">
+        While it is on, anything you haven’t ticked as watched keeps its story to itself: what each part is about, notes,
+        recaps and what filming places stood in for. Titles, dates and universes always show. You can reveal one thing at
+        a time, until you leave the page.
+      </p>
+    </section>
+  )
+}
+
 function ProgressTools() {
   const state = useDatabase(loadCatalog)
   const progress = useSaved(savedProgress)
   const filters = useSaved(savedFilters)
+  const preferences = useSaved(savedPreferences)
+  const [sharing, setSharing] = useState(false)
+  const nothingToShare = state.status !== 'ready' || (progress.value.watched.length === 0 && filters.value.list === null)
   const [resetting, setResetting] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const letGo = (document: { deleteSetAside: (copy: SetAside) => void }, copy: SetAside) => {
@@ -218,10 +223,16 @@ function ProgressTools() {
         <b className="mono">{ticks === 0 ? 'Nothing' : ticks} watched</b>
         {unknown > 0 && `, ${unknown} of them for something this data doesn’t have. ${unknown === 1 ? 'It is' : 'They are'} kept.`}
       </p>
+      <button type="button" className="bt" aria-disabled={nothingToShare} onClick={() => nothingToShare || setSharing(true)}>
+        Copy share link…
+      </button>
+      <p className="muted">
+        {nothingToShare ? 'Build a list or tick something first.' : 'One link that carries your list and what you’ve watched.'}
+      </p>
       <button type="button" className="bt bt-danger" aria-disabled={ticks === 0} onClick={() => ticks > 0 && setResetting(true)}>
         Reset progress…
       </button>
-      {progress.setAside.length + filters.setAside.length > 0 && (
+      {progress.setAside.length + filters.setAside.length + preferences.setAside.length > 0 && (
         <>
           <h3>Set aside</h3>
           <ul className="set-aside">
@@ -231,9 +242,13 @@ function ProgressTools() {
             {filters.setAside.map((copy) => (
               <SetAsideCopy key={copy.key} copy={copy} what="Filters" onDelete={() => letGo(savedFilters, copy)} />
             ))}
+            {preferences.setAside.map((copy) => (
+              <SetAsideCopy key={copy.key} copy={copy} what="Display settings" onDelete={() => letGo(savedPreferences, copy)} />
+            ))}
           </ul>
         </>
       )}
+      {sharing && state.status === 'ready' && <ShareModal catalog={state.data} onClose={() => setSharing(false)} />}
       {resetting && <ResetProgress ticks={ticks} onClose={() => setResetting(false)} />}
     </section>
   )
@@ -295,8 +310,8 @@ export function SettingsPage() {
       <div className="settings-cards">
         <DefaultFilters />
         <div className="settings-column">
+          <SpoilerSettings />
           <ProgressTools />
-          <ComingSoon as="h2" title="Copy share link">A link that carries your list and what you’ve watched.</ComingSoon>
         </div>
         <DataFacts />
       </div>

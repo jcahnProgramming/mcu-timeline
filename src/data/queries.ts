@@ -55,6 +55,9 @@ export type Watchable = {
 export type Segment = {
   id: string
   name: string
+  /** Where it comes among the parts of its film or episode, from 1, and how many there are. */
+  part: number
+  parts: number
   watchableId: string
   /** The film or series it belongs to. */
   titleId: string
@@ -96,9 +99,24 @@ export type Filming =
   | { status: 'known'; locations: FilmingLocation[] }
 
 /** official = posted by a Marvel channel. curated = anyone else's, picked by the owner. */
-export type Recap = { id: string; url: string; kind: 'official' | 'curated'; label: string }
+export type Recap = {
+  id: string
+  url: string
+  kind: 'official' | 'curated'
+  /** The video's own title. */
+  label: string
+  channel: string
+  /** The day someone opened the link and read who posted it. */
+  checkedOn: string
+  /** The title, season or episode it is a recap of. */
+  ownerId: string
+  ownerKind: 'title' | 'season' | 'episode'
+}
 
-export type SegmentAtPlace = { segmentId: string; segmentName: string; watchableId: string; depicts: string | null }
+/** One thing filmed at a place, with the segment it is in. */
+export type SegmentAtPlace = { segment: Segment; filming: Omit<FilmingLocation, 'place'> }
+
+export type PlaceDetail = Place & { note: string | null; coordinatesFrom: { source: string; url: string | null; locator: string | null } }
 
 type Row = Record<string, SqlValue>
 
@@ -234,6 +252,7 @@ export type Catalog = {
   universes: Universe[]
   /** Retired ids, each with the live id that replaced it. */
   aliases: Map<string, string>
+  recaps: Recap[]
 }
 
 const catalogs = new WeakMap<Database, Catalog>()
@@ -247,6 +266,7 @@ export function loadCatalog(db: Database): Catalog {
       watchables: listWatchables(db),
       universes: listUniverses(db),
       aliases: new Map(aliases.map((row) => [text(row, 'old_id'), text(row, 'new_id')])),
+      recaps: listRecaps(db),
     }
     catalogs.set(db, catalog)
   }
@@ -316,12 +336,16 @@ export function listUniverses(db: Database): Universe[] {
   }))
 }
 
-/** Every segment: dated ones by start date, then outside time, then undated; by lane within each. */
-export function listSegments(db: Database): Segment[] {
+/**
+ * Every segment, or one title's: dated ones by start date, then outside time, then undated; by lane within each.
+ */
+export function listSegments(db: Database, titleId: string | null = null): Segment[] {
   const crossovers = crossoversBy(db, 'segment_id')
   const rows = all(
     db,
-    `SELECT g.id, g.name, g.watchable_id, g.universe_id, u.name AS universe_name, u.designation,
+    `SELECT g.id, g.name, g.watchable_id, g.universe_id,
+            row_number() OVER (PARTITION BY g.watchable_id ORDER BY g.position) AS part,
+            count(*) OVER (PARTITION BY g.watchable_id) AS parts, u.name AS universe_name, u.designation,
             g.time_kind, g.start_year, g.start_month, g.start_day, g.end_year, g.end_month, g.end_day,
             g.date_precision, g.as_stated, g.placement, g.note,
             t.id AS title_id, t.name AS title_name, t.kind AS title_kind,
@@ -335,15 +359,19 @@ export function listSegments(db: Database): Segment[] {
        LEFT JOIN seasons s ON s.id = w.season_id
        JOIN sources src ON src.id = g.source_id
        LEFT JOIN sources via ON via.id = g.source_via_id
+      WHERE ?1 IS NULL OR t.id = ?1
       ORDER BY CASE g.time_kind WHEN 'dated' THEN 0 WHEN 'outside-time' THEN 1 ELSE 2 END,
                g.start_year, u.lane_order, g.start_month, g.start_day,
                w.story_order IS NULL, w.story_order, g.position, g.id`,
+    [titleId],
   )
   return rows.map((row) => {
     const season = numberOrNull(row, 'season_number')
     return {
       id: text(row, 'id'),
       name: text(row, 'name'),
+      part: number(row, 'part'),
+      parts: number(row, 'parts'),
       watchableId: text(row, 'watchable_id'),
       titleId: text(row, 'title_id'),
       titleName: text(row, 'title_name'),
@@ -362,24 +390,35 @@ export function listSegments(db: Database): Segment[] {
   })
 }
 
-/** Recaps of a film or episode, then of the season and series it sits in. */
-export function recapsForWatchable(db: Database, watchableId: string): Recap[] {
-  const rows = all(
+function listRecaps(db: Database): Recap[] {
+  return all(
     db,
-    `SELECT r.id, r.url, r.kind, r.label
-       FROM recaps r
-       JOIN watchables w ON r.watchable_id = w.id OR r.season_id = w.season_id OR r.title_id = w.title_id
-      WHERE w.id = ?
-      ORDER BY r.watchable_id IS NULL, r.season_id IS NULL, r.id`,
-    [watchableId],
-  )
-  return rows.map((row) => ({
+    `SELECT id, url, kind, label, channel, checked_on, coalesce(watchable_id, season_id, title_id) AS owner_id,
+            CASE WHEN watchable_id IS NOT NULL THEN 'episode' WHEN season_id IS NOT NULL THEN 'season' ELSE 'title' END AS owner_kind
+       FROM recaps
+      ORDER BY kind = 'curated', id`,
+  ).map((row) => ({
     id: text(row, 'id'),
     url: text(row, 'url'),
     kind: text(row, 'kind') as Recap['kind'],
     label: text(row, 'label'),
+    channel: text(row, 'channel'),
+    checkedOn: text(row, 'checked_on'),
+    ownerId: text(row, 'owner_id'),
+    ownerKind: text(row, 'owner_kind') as Recap['ownerKind'],
   }))
 }
+
+const place = (row: Row): Place => ({
+  id: text(row, 'id'),
+  name: text(row, 'name'),
+  kind: text(row, 'kind') as Place['kind'],
+  city: text(row, 'city'),
+  region: text(row, 'region'),
+  country: text(row, 'country'),
+  latitude: number(row, 'latitude'),
+  longitude: number(row, 'longitude'),
+})
 
 /** Where a segment was filmed. Null if there is no such segment. */
 export function filmingForSegment(db: Database, segmentId: string): Filming | null {
@@ -405,16 +444,7 @@ export function filmingForSegment(db: Database, segmentId: string): Filming | nu
   return {
     status,
     locations: rows.map((row) => ({
-      place: {
-        id: text(row, 'id'),
-        name: text(row, 'name'),
-        kind: text(row, 'kind') as Place['kind'],
-        city: text(row, 'city'),
-        region: text(row, 'region'),
-        country: text(row, 'country'),
-        latitude: number(row, 'latitude'),
-        longitude: number(row, 'longitude'),
-      },
+      place: place(row),
       depicts: textOrNull(row, 'depicts'),
       note: textOrNull(row, 'note'),
       ...citation(row),
@@ -422,34 +452,62 @@ export function filmingForSegment(db: Database, segmentId: string): Filming | nu
   }
 }
 
-/** Every segment filmed at a place, in story order. Empty if nothing was, or there is no such place. */
+/** Everything filmed at a place, in story order. Empty if nothing was, or there is no such place. */
 export function segmentsFilmedAt(db: Database, placeId: string): SegmentAtPlace[] {
-  const rows = all(
+  const segments = new Map(listSegments(db).map((segment) => [segment.id, segment]))
+  return all(
     db,
-    `SELECT g.id, g.name, g.watchable_id, f.depicts
+    `SELECT f.segment_id, f.depicts, f.note,
+            src.name AS source, src.url AS source_url, f.source_locator,
+            via.name AS via, via.url AS via_url, f.verification, f.verified_by, f.verified_on
        FROM filming_locations f
        JOIN segments g ON g.id = f.segment_id
        JOIN watchables w ON w.id = g.watchable_id
+       JOIN sources src ON src.id = f.source_id
+       LEFT JOIN sources via ON via.id = f.source_via_id
       WHERE f.place_id = ?
       ORDER BY w.story_order IS NULL, w.story_order, g.position, g.id`,
     [placeId],
-  )
-  return rows.map((row) => ({
-    segmentId: text(row, 'id'),
-    segmentName: text(row, 'name'),
-    watchableId: text(row, 'watchable_id'),
-    depicts: textOrNull(row, 'depicts'),
+  ).map((row) => ({
+    segment: segments.get(text(row, 'segment_id'))!,
+    filming: { depicts: textOrNull(row, 'depicts'), note: textOrNull(row, 'note'), ...citation(row) },
   }))
 }
 
+/** A place findPlace has found. */
+export function placeDetail(db: Database, id: string): PlaceDetail {
+  const [row] = all(
+    db,
+    `SELECT p.*, src.name AS source, src.url AS source_url
+       FROM places p JOIN sources src ON src.id = p.coordinates_source_id WHERE p.id = ?`,
+    [id],
+  )
+  return {
+    ...place(row!),
+    note: textOrNull(row!, 'note'),
+    coordinatesFrom: {
+      source: text(row!, 'source'),
+      url: textOrNull(row!, 'source_url'),
+      locator: textOrNull(row!, 'coordinates_source_locator'),
+    },
+  }
+}
+
 /** 'not-found': there are entries, but not this one. 'nothing-entered': there are none of its kind at all. */
-export type Lookup = { name: string; context: string | null } | 'not-found' | 'nothing-entered'
+export type Found = {
+  /** The live id, when it was looked up by a retired one. */
+  id: string
+  name: string
+  context: string | null
+}
+export type Lookup = Found | 'not-found' | 'nothing-entered'
 
 function lookUp(db: Database, table: 'titles' | 'places', select: string, id: string): Lookup {
   // A retired id still finds the entry that replaced it.
   const [alias] = all(db, 'SELECT new_id FROM id_aliases WHERE old_id = ?', [id])
-  const [row] = all(db, select, [alias ? text(alias, 'new_id') : id])
-  if (row) return { name: text(row, 'name'), context: textOrNull(row, 'context') }
+  const live = alias ? text(alias, 'new_id') : id
+  const [row] = all(db, select, [live])
+  if (row) return { id: live, name: text(row, 'name'), context: textOrNull(row, 'context') }
   return all(db, `SELECT 1 FROM ${table} LIMIT 1`).length === 0 ? 'nothing-entered' : 'not-found'
 }
 

@@ -2,10 +2,11 @@
 import { useState } from 'react'
 import { Modal } from '../components/Modal.tsx'
 import {
-  BackToTimeline, ComingSoon, LoadFailed, Loading, NoMatches, NotEnteredYet, NothingHere,
+  BackToTimeline, ComingSoon, LinkProblem, LoadFailed, Loading, NoMatches, NotEnteredYet, NothingHere,
 } from '../components/States.tsx'
 import { useToast } from '../components/Toast.tsx'
 import { LoadError } from '../data/db.ts'
+import { ShareError } from '../share/link.ts'
 
 const FILTERS = [{ id: 'shorts', name: 'Shorts' }, { id: 'loki', name: 'Loki’s 2012 branch' }]
 
@@ -31,6 +32,7 @@ export default function ComponentsPage() {
       <div className="component-grid">
         <Loading progress={{ received: 92_000, total: 143_360 }} />
         <LoadFailed as="h2" error={new LoadError('The database file could not be downloaded (HTTP 404).', 'GET /data/mcu.example.db')} />
+        <LinkProblem as="h2" error={new ShareError('broken', 'its checksum doesn’t match its contents')} />
         <NoMatches
           filters={filters}
           onRemove={(id) => setFilters(filters.filter((filter) => filter.id !== id))}

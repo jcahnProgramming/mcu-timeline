@@ -5,7 +5,7 @@ import initSqlJs from 'sql.js'
 import { loadDataset } from '../scripts/lib/validate.ts'
 import { createDatabase } from '../scripts/lib/write-db.ts'
 import { formatPrecision, formatYears, type SegmentDate } from '../src/data/formatDate.ts'
-import { listSegments, listUniverses, recapsForWatchable, type Segment } from '../src/data/queries.ts'
+import { listSegments, listUniverses, type Segment } from '../src/data/queries.ts'
 import { eraAxis, lensAxis, logAxis, nextYear, previousYear, ticksFor, yearAt, yearWidth } from '../src/timeline/axis.ts'
 import { buildLanes, DESIGN_LANES } from '../src/timeline/lanes.ts'
 import { labelLimits, layOut, rowTop } from '../src/timeline/layout.ts'
@@ -177,10 +177,6 @@ test('precision says how exact a date is', () => {
   assert.equal(formatPrecision(date([1943, 6], [1945, 3])), 'month range')
   assert.equal(formatPrecision(date([2014, null], [2015, null], true)), 'approximate')
   assert.equal(formatPrecision({ kind: 'undated' }), null)
-})
-
-test('the data has no recaps yet, and asking for one finds none', () => {
-  assert.deepEqual(recapsForWatchable(db, 'series-loki/s01/e01'), [])
 })
 
 /** Roughly what the label font measures, which is all the packing needs. */

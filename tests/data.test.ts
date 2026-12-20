@@ -9,8 +9,10 @@ import { DataError, loadDataset } from '../scripts/lib/validate.ts'
 import { createDatabase } from '../scripts/lib/write-db.ts'
 import { verifyReport } from '../scripts/verify-report.ts'
 import {
-  filmingForSegment, findPlace, findTitle, listSegments, listWatchables, recapsForWatchable, segmentsFilmedAt,
+  filmingForSegment, findPlace, findTitle, listSegments, listWatchables, loadCatalog, segmentsFilmedAt,
 } from '../src/data/queries.ts'
+import { recapsFor, recapsForAll, recapsOf } from '../src/recaps/recaps.ts'
+import { embedUrl, youtubeId } from '../src/recaps/youtube.ts'
 
 const realData = join(import.meta.dirname, '..', 'data')
 const temp = mkdtempSync(join(tmpdir(), 'mcu-data-'))
@@ -140,7 +142,7 @@ test('not researched, unknown and known filming stay three different answers', a
 test('one place row serves every title filmed there, in story order', async () => {
   const db = await openDatabase()
   assert.deepEqual(
-    segmentsFilmedAt(db, 'place-black-park').map((s) => s.segmentId),
+    segmentsFilmedAt(db, 'place-black-park').map(({ segment }) => segment.id),
     [
       'film-captain-america-the-first-avenger-2011/wartime',
       'film-eternals-2021/tenochtitlan',
@@ -161,26 +163,51 @@ test('a first-hand check reaches the page and leaves the report', async () => {
   assert.equal(segment?.verifiedOn, '2026-12-20')
 })
 
-test('recaps attach to a title, a season or an episode', async () => {
-  // The sample data has no recaps yet, so this uses a throwaway link that never leaves the temp folder.
+test('recaps attach to a title, a season or an episode, nearest first', async () => {
+  // Links that go nowhere and never leave the temp folder.
   const recap = (id: string) =>
-    `recaps: [{ id: ${id}/recap-test, url: "https://www.youtube.com/watch?v=test", kind: curated, label: Test }]`
-  edit('titles/series-loki.yaml', 'scope: marvel-studios', `scope: marvel-studios\n${recap('series-loki')}`)
-  edit('titles/series-loki.yaml', 'name: Season 1', `name: Season 1\n    ${recap('series-loki/s01')}`)
-  edit('titles/series-loki.yaml', 'name: Glorious Purpose', `name: Glorious Purpose\n        ${recap('series-loki/s01/e01')}`)
-  assert.equal(recapsForWatchable(await openDatabase(), 'series-loki/s01/e01').length, 3)
+    `- { id: ${id}/recap-test, url: "https://youtu.be/aaaaaaaaaaa", kind: curated, label: Test, channel: Someone, checked_on: 2026-12-19 }`
+  edit('titles/series-loki.yaml', 'scope: marvel-studios', `scope: marvel-studios\nrecaps:\n  ${recap('series-loki')}`)
+  edit('titles/series-loki.yaml', 'name: Glorious Purpose', `name: Glorious Purpose\n        recaps:\n          ${recap('series-loki/s01/e01')}`)
+  const { recaps, watchables } = loadCatalog(await openDatabase())
+  const episode = watchables.find(({ id }) => id === 'series-loki/s01/e01')!
+  assert.deepEqual(recapsFor(recaps, episode).map(({ id }) => id), [
+    'series-loki/s01/e01/recap-test', 'series-loki/s01/recap-marvel-season-1', 'series-loki/recap-test',
+  ])
+  const loki = watchables.filter(({ titleId }) => titleId === 'series-loki')
+  assert.equal(recapsForAll(recaps, loki).length, 3)
+  assert.deepEqual(recapsOf(recaps, 'series-loki/s01').map(({ ownerKind }) => ownerKind), ['season'])
+})
+
+test('a recap is only official on a channel Marvel runs, and has to link to one video', () => {
+  edit('titles/series-loki.yaml', 'channel_id: UCvC4D8onUfXzvjTOM-dBfEA', 'channel_id: UC2Q8nbdegCumMZy2qxmkPNQ')
+  assert.match(problems(), /recaps\[0\]\.channel_id/)
+  edit('titles/series-loki.yaml', 'kind: official', 'kind: curated')
+  assert.equal(problems(), '')
+  edit('titles/series-loki.yaml', 'https://www.youtube.com/watch?v=0wuIfGcMgJU', 'https://www.youtube.com/@marvel')
+  assert.match(problems(), /one YouTube video/)
+})
+
+test('every way of writing a YouTube link finds its video', () => {
+  for (const url of ['https://www.youtube.com/watch?v=0wuIfGcMgJU&t=3', 'https://youtu.be/0wuIfGcMgJU', 'https://www.youtube-nocookie.com/embed/0wuIfGcMgJU']) {
+    assert.equal(youtubeId(url), '0wuIfGcMgJU', url)
+  }
+  for (const url of ['https://example.com/watch?v=0wuIfGcMgJU', 'https://www.youtube.com/@marvel', 'nonsense']) {
+    assert.equal(youtubeId(url), null, url)
+  }
+  assert.match(embedUrl('0wuIfGcMgJU'), /^https:\/\/www\.youtube-nocookie\.com\/embed\/0wuIfGcMgJU/)
 })
 
 test('an id from a web address finds its name, or says why not', async () => {
   edit('aliases.yaml', '[]', '- { old: film-old-id, new: film-captain-marvel-2019, reason: test }')
   const db = await openDatabase()
-  assert.deepEqual(findTitle(db, 'film-captain-marvel-2019'), { name: 'Captain Marvel', context: null })
-  assert.deepEqual(findTitle(db, 'film-old-id'), { name: 'Captain Marvel', context: null })
-  assert.deepEqual(findTitle(db, 'series-loki/s01'), { name: 'Season 1', context: 'Loki' })
-  assert.deepEqual(findTitle(db, 'series-loki/s01/e01'), { name: 'Glorious Purpose', context: 'Loki, season 1 episode 1' })
+  assert.deepEqual(findTitle(db, 'film-captain-marvel-2019'), { id: 'film-captain-marvel-2019', name: 'Captain Marvel', context: null })
+  assert.deepEqual(findTitle(db, 'film-old-id'), { id: 'film-captain-marvel-2019', name: 'Captain Marvel', context: null })
+  assert.deepEqual(findTitle(db, 'series-loki/s01'), { id: 'series-loki/s01', name: 'Season 1', context: 'Loki' })
+  assert.deepEqual(findTitle(db, 'series-loki/s01/e01'), { id: 'series-loki/s01/e01', name: 'Glorious Purpose', context: 'Loki, season 1 episode 1' })
   assert.equal(findTitle(db, 'film-nope'), 'not-found')
   assert.deepEqual(findPlace(db, 'place-shaver-lake'), {
-    name: 'Shaver Lake', context: 'Shaver Lake, California, United States',
+    id: 'place-shaver-lake', name: 'Shaver Lake', context: 'Shaver Lake, California, United States',
   })
   assert.equal(findPlace(db, 'film-captain-marvel-2019'), 'not-found')
 })

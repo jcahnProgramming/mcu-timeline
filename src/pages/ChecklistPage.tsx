@@ -1,24 +1,28 @@
 // Step 2: the saved list, to tick off.
-import { useId, useState, type ReactNode } from 'react'
+import { createContext, useContext, useId, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { Link, Navigate } from 'react-router'
 import { Conflicts } from '../checklist/Conflicts.tsx'
 import { ExcludedNote } from '../checklist/ExcludedNote.tsx'
 import { conflictsIn, EVERYTHING, followAliases, matching, readFilters, type Filters } from '../checklist/filters.ts'
 import { countOf, formatLeft, formatMinutes, outline, type Row, type SeasonRow } from '../checklist/outline.ts'
-import { savedFilters, setDraft, useSaved, useWatched, type Watching } from '../checklist/store.ts'
+import { savedFilters, savedPreferences, setDraft, useSaved, useWatched, type Watching } from '../checklist/store.ts'
+import { StoryPlace } from '../checklist/StoryPlace.tsx'
 import { Tick } from '../checklist/Tick.tsx'
-import { Source } from '../components/Source.tsx'
 import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
 import { formatDay } from '../data/formatDate.ts'
+import { KIND_NAMES } from '../data/names.ts'
 import { loadCatalog, type Catalog, type Watchable } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
+import { RecapList } from '../recaps/RecapList.tsx'
+import { recapsForAll, recapsOf } from '../recaps/recaps.ts'
+import { ShareModal } from '../share/ShareModal.tsx'
+import { ShieldedNote } from '../shield/Reveal.tsx'
 import { LaneCode } from '../timeline/LaneCode.tsx'
 import { laneStyle } from '../timeline/lanes.ts'
 import { countLabel } from '../timeline/years.ts'
 import { usePageTitle } from '../usePageTitle.ts'
 import './checklist.css'
-
-const KIND_NAMES = { film: 'film', series: 'series', special: 'special', short: 'short', 'one-shot': 'One-Shot' }
 
 export function ChecklistPage() {
   usePageTitle('Checklist')
@@ -31,7 +35,7 @@ export function ChecklistPage() {
         catalog.watchables.length === 0 ? (
           <NotEnteredYet as="h1">The database loaded, but there is nothing in it to watch.</NotEnteredYet>
         ) : (
-          <Checklist catalog={catalog} list={list} />
+          <CatalogContext value={catalog}><Checklist catalog={catalog} list={list} /></CatalogContext>
         )
       }
     </DatabaseResult>
@@ -70,28 +74,23 @@ const runtime = ({ runtimeMinutes }: Watchable) => (runtimeMinutes === null ? 'r
 const unbroken = (fact: string) => fact.replaceAll(' ', '\u00a0')
 
 /** Who says it goes here, and anything the data warns about. */
-function Why({ item }: { item: Watchable }) {
-  const { storyOrder, crossovers } = item
-  const notes = [storyOrder?.note, item.episode ? null : item.titleNote, item.note].filter((note) => note != null)
-  return (
-    <details className="row-why">
-      <summary>Place in the story<span className="sr"> of {item.name}</span></summary>
-      {storyOrder ? (
-        <p>
-          <span className={`placement placement-${storyOrder.placement}`}>
-            {storyOrder.placement === 'official' ? 'Official' : 'Fan-placed'}
-          </span>{' '}
-          <Source cite={storyOrder} />
-        </p>
-      ) : (
-        <p>Nobody has placed this in the story yet.</p>
-      )}
-      {notes.map((note) => <p key={note}>{note}</p>)}
-      {crossovers.map(({ universeId, universeName, note }) => (
-        <p key={universeId}>Crosses with <b>{universeName}</b>: {note}</p>
-      ))}
-    </details>
-  )
+const Why = ({ item }: { item: Watchable }) => (
+  <details className="row-why">
+    <summary>Place in the story<span className="sr"> of {item.name}</span></summary>
+    <StoryPlace item={item} />
+  </details>
+)
+
+const CatalogContext = createContext<Catalog | null>(null)
+
+/** Recaps of this title, season or episode alone. With none, it says when there is one on another row of the series. */
+function RowRecaps({ id, items }: { id: string; items: Watchable[] }) {
+  const { recaps, watchables } = useContext(CatalogContext)!
+  if (recapsOf(recaps, id).length === 0 && recapsForAll(recaps, items).length > 0) {
+    const inside = recapsForAll(recaps, items).some(({ ownerId }) => ownerId.startsWith(`${id}/`))
+    return <p className="recap-none">{inside ? 'Recap inside, with the episodes' : 'Recap above, with the whole season or series'}</p>
+  }
+  return <div className="row-recaps"><RecapList recaps={recapsOf(recaps, id)} watchables={watchables} /></div>
 }
 
 const SameDay = () => <span className="row-same-day">Same day as the one above</span>
@@ -124,6 +123,7 @@ function Leaf({ item, filters, marker, watching, sameDay, children }: {
         {sameDay && <SameDay />}
         <ExcludedNote items={[item]} filters={filters} />
         <Why item={item} />
+        <RowRecaps id={item.id} items={[item]} />
       </div>
       {children}
     </div>
@@ -168,6 +168,7 @@ function Branch({ id, name, shownAs, items, watching, startOpen, extra, aside, c
             {countIn(items, watching)} {items.length === 1 ? 'episode' : 'episodes'} · {formatLeft(unwatched(items, watching))}
           </p>
           {extra}
+          <RowRecaps id={id} items={items} />
         </div>
         {aside}
       </div>
@@ -176,18 +177,20 @@ function Branch({ id, name, shownAs, items, watching, startOpen, extra, aside, c
   )
 }
 
-function Season({ season, series, filters, watching }: {
+function Season({ season, series, filters, watching, hiding }: {
   season: SeasonRow
   series: string
   filters: Filters
   watching: Watching
+  hiding: boolean
 }) {
+  if (hiding && stateOf(season.items, watching) === 'all') return null
   return (
     <li className="row row-season">
       <Branch
         id={season.id} name={`${series} ${season.name}`} shownAs={season.name} items={season.items} watching={watching} startOpen
       >
-        {season.items.map((item) => (
+        {(hiding ? unwatched(season.items, watching) : season.items).map((item) => (
           <li key={item.id} className="row row-episode">
             <Leaf item={item} filters={filters} marker={`E${item.episode!.number}`} watching={watching} />
           </li>
@@ -197,18 +200,31 @@ function Season({ season, series, filters, watching }: {
   )
 }
 
-function Rows({ rows, first, filters, watching }: { rows: Row[]; first: number; filters: Filters; watching: Watching }) {
+const itemsOf = (row: Row) => (row.kind === 'single' ? [row.item] : row.items)
+
+/** With `hiding`, rows with nothing left to watch go. The others keep the numbers they have in the whole list. */
+function Rows({ rows, first, filters, watching, hiding }: {
+  rows: Row[]
+  first: number
+  filters: Filters
+  watching: Watching
+  hiding: boolean
+}) {
+  const { watchables } = useContext(CatalogContext)!
+  const allOf = (titleId: string) => watchables.filter((item) => item.titleId === titleId).map(({ id }) => id)
+  const left = rows.filter((row) => !hiding || unwatched(itemsOf(row), watching).length > 0)
+  if (left.length === 0) return <p className="checklist-note">Everything here is watched, and hidden.</p>
   return (
-    <ol className="rows panel" start={first}>
+    <ol className="rows panel">
       {rows.map((row, i) =>
-        row.kind === 'single' ? (
-          <li key={row.item.id} className="row">
+        !left.includes(row) ? null : row.kind === 'single' ? (
+          <li key={row.item.id} className="row" value={first + i}>
             <Leaf item={row.item} filters={filters} marker={String(first + i)} watching={watching} sameDay={row.sameDay}>
               <Streaming services={row.item.streaming} />
             </Leaf>
           </li>
         ) : (
-          <li key={`${row.titleId}/${row.part}`} className="row">
+          <li key={`${row.titleId}/${row.part}`} className="row" value={first + i}>
             <Branch
               id={row.titleId}
               name={row.parts > 1 ? `${row.name}, part ${row.part} of ${row.parts},` : row.name}
@@ -222,14 +238,16 @@ function Rows({ rows, first, filters, watching }: { rows: Row[]; first: number; 
                   {row.parts > 1 && (
                     <p>Part {row.part} of {row.parts}. Other titles come in between, so this series has a row for each stretch.</p>
                   )}
-                  {row.items[0]!.titleNote && <p className="muted">{row.items[0]!.titleNote}</p>}
+                  <ShieldedNote
+                    id={row.titleId} covers={allOf(row.titleId)} of={row.name} note={row.items[0]!.titleNote}
+                  />
                   {row.sameDay && <SameDay />}
                   <ExcludedNote items={row.items} filters={filters} />
                 </>
               }
             >
               {row.seasons.map((season, s) => (
-                <Season key={s} season={season} series={row.name} filters={filters} watching={watching} />
+                <Season key={s} season={season} series={row.name} filters={filters} watching={watching} hiding={hiding} />
               ))}
             </Branch>
           </li>
@@ -239,8 +257,22 @@ function Rows({ rows, first, filters, watching }: { rows: Row[]; first: number; 
   )
 }
 
+const boxes = () => [...document.querySelectorAll<HTMLElement>('.rows .watched-box input')]
+
 function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
-  const watching = useWatched(catalog)
+  const { mark, ...ticks } = useWatched(catalog)
+  const hiding = useSaved(savedPreferences).value.hideWatched
+  const [sharing, setSharing] = useState(false)
+  const watching: Watching = {
+    ...ticks,
+    mark: (ids, on) => {
+      const pressed = document.activeElement
+      const at = boxes().findIndex((box) => box === pressed)
+      flushSync(() => mark(ids, on))
+      // Its row may be hidden now. Focus goes to the row that took its place, or the last one, or the heading.
+      if (at >= 0 && !pressed!.isConnected) (boxes()[at] ?? boxes().at(-1) ?? document.getElementById('content')!).focus()
+    },
+  }
   const { filters, unknown } = readFilters(list, catalog)
   const items = matching(catalog.watchables, filters)
   const { placed, unplaced } = outline(items, filters.order)
@@ -271,8 +303,19 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
           )}
         </div>
         {/* The builder normally opens on the default filters. This opens it on this list. */}
-        <Link to="/build" className="bt" onClick={() => setDraft(list)}>Edit filters</Link>
+        <div className="checklist-tools">
+          <label className="bt checklist-hide">
+            <input
+              type="checkbox" checked={hiding}
+              onChange={() => savedPreferences.update((now) => ({ ...now, hideWatched: !now.hideWatched }))}
+            />
+            Hide watched
+          </label>
+          <Link to="/build" className="bt" onClick={() => setDraft(list)}>Edit filters</Link>
+          <button type="button" className="bt bt-cta" onClick={() => setSharing(true)}>Share list</button>
+        </div>
       </div>
+      {sharing && <ShareModal catalog={catalog} onClose={() => setSharing(false)} />}
 
       {watching.unknown.length > 0 && (
         <p className="checklist-note">
@@ -295,12 +338,12 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
           onClear={() => changeList(({ order }) => ({ ...EVERYTHING, order }))}
         />
       )}
-      {placed.length > 0 && <Rows rows={placed} first={1} filters={filters} watching={watching} />}
+      {placed.length > 0 && <Rows rows={placed} first={1} filters={filters} watching={watching} hiding={hiding} />}
       {unplaced.length > 0 && (
         <section className="checklist-unplaced">
           <h2 className="disp section-title">Not placed in the story yet</h2>
           <p>Nobody has worked out where these go, so they are listed by release date.</p>
-          <Rows rows={unplaced} first={placed.length + 1} filters={filters} watching={watching} />
+          <Rows rows={unplaced} first={placed.length + 1} filters={filters} watching={watching} hiding={hiding} />
         </section>
       )}
     </div>

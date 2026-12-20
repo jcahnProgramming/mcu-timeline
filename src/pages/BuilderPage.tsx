@@ -13,6 +13,7 @@ import { MixedCheckbox } from '../checklist/Tick.tsx'
 import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
 import { loadCatalog, type Catalog, type Watchable } from '../data/queries.ts'
 import { useDatabase } from '../data/useDatabase.ts'
+import { ShieldedNote } from '../shield/Reveal.tsx'
 import { LaneCode } from '../timeline/LaneCode.tsx'
 import { laneStyle } from '../timeline/lanes.ts'
 import { countLabel } from '../timeline/years.ts'
@@ -157,7 +158,7 @@ function ShowRow({ show, filters, leftOut, onSeasons }: {
           <span className="mono muted">
             {countLabel(show.seasons.length, 'season')} · {countLabel(show.items.length, 'episode')} entered
           </span>
-          {show.note && <p className="muted">{show.note}</p>}
+          <ShieldedNote id={show.id} covers={show.items.map((item) => item.id)} of={show.name} note={show.note} />
           {leftOut && <p className="show-left-out">Left out by the filters above, whatever is ticked here.</p>}
         </div>
         <label className="check">

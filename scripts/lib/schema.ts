@@ -1,5 +1,6 @@
 // Shape of the YAML source files. Cross-file rules (unique ids, references) live in validate.ts.
 import { z } from 'zod'
+import { youtubeId } from '../../src/recaps/youtube.ts'
 import { endsBeforeStart, parseDate } from './dates.ts'
 
 const SLUG = '[a-z0-9]+(?:-[a-z0-9]+)*'
@@ -184,17 +185,26 @@ const segmentSchema = z
     { path: ['note'], error: 'is required when precision is "approximate": explain the uncertainty' },
   )
 
-const YOUTUBE_HOSTS = ['www.youtube.com', 'youtu.be', 'www.youtube-nocookie.com']
+/**
+ * YouTube channels that Marvel itself runs, by the id that never changes. marvel.com links to it on every page. Anyone can
+ * take a handle that looks official, so a recap is only "official" when its channel is in here.
+ */
+export const MARVEL_CHANNELS: Record<string, string> = { 'UCvC4D8onUfXzvjTOM-dBfEA': 'Marvel Entertainment' }
 
-const recapSchema = z.strictObject({
-  id: text,
-  url: url.refine(
-    (u) => URL.canParse(u) && YOUTUBE_HOSTS.includes(new URL(u).hostname),
-    'must be a YouTube link',
-  ),
-  kind: z.enum(['official', 'curated']),
-  label: text,
-})
+const recapSchema = z
+  .strictObject({
+    id: text,
+    url: url.refine((u) => youtubeId(u) !== null, 'must be a link to one YouTube video'),
+    kind: z.enum(['official', 'curated']),
+    label: text, // the video's own title
+    channel: text,
+    channel_id: z.string().regex(/^UC[\w-]{22}$/, 'must look like "UCvC4D8onUfXzvjTOM-dBfEA"').optional(),
+    checked_on: z.iso.date('must be a real date, YYYY-MM-DD'),
+  })
+  .refine((r) => r.kind === 'curated' || MARVEL_CHANNELS[r.channel_id ?? ''] === r.channel, {
+    path: ['channel_id'],
+    error: 'and "channel" must name a channel Marvel runs when kind is "official" (MARVEL_CHANNELS in schema.ts)',
+  })
 
 const storyOrderSchema = z
   .strictObject({

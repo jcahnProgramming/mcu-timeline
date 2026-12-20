@@ -6,13 +6,14 @@ import { currentVersion } from '../changelog.ts'
 import { retryDatabase, type LoadError, type Progress } from '../data/db.ts'
 import { formatBytes } from '../data/formatBytes.ts'
 import type { QueryState } from '../data/useDatabase.ts'
+import type { ShareError } from '../share/link.ts'
 import { useToast } from './Toast.tsx'
 import './states.css'
 
 const DATA_ON_GITHUB = 'https://github.com/jcahnProgramming/mcu-timeline/tree/main/data'
 
-/** h1 when the state is the whole page, h2 when it sits in a section of one. */
-type Heading = { as?: 'h1' | 'h2' }
+/** h1 when the state is the whole page, h2 when it sits in a section of one, h3 under a section's own heading. */
+type Heading = { as?: 'h1' | 'h2' | 'h3' }
 
 export function Loading({ progress }: { progress: Progress | null }) {
   // Rounded down, so it can't say 100% or "Opening" while anything is still downloading.
@@ -195,6 +196,39 @@ export function ComingSoon({ title, when = 'a later issue', children, actions, a
         <Title className="disp state-title">{title}</Title>
         <p>{children}</p>
         {actions && <div className="state-actions">{actions}</div>}
+      </div>
+    </section>
+  )
+}
+
+const LINK_PROBLEMS: Record<ShareError['kind'], { title: string; advice: string }> = {
+  broken: {
+    title: 'This link is damaged',
+    advice: 'Part of it was probably lost when it was copied or sent. Ask for it again, and copy all of it.',
+  },
+  future: {
+    title: 'This link is too new',
+    advice: 'It was made by a newer version of the site than the one open here. Reloading the page usually fixes that.',
+  },
+  empty: { title: 'No list in this link', advice: 'A shared list is in the part of the link after the “#”, and this one has none.' },
+}
+
+/** A shared link that can't be opened. */
+export function LinkProblem({ error, as: Title = 'h1' }: { error: ShareError } & Heading) {
+  const { title, advice } = LINK_PROBLEMS[error.kind]
+  return (
+    <section className="state state-failed" role="alert">
+      <div className="state-strip"><span className="cap">Shared link didn’t open</span></div>
+      <div className="state-body">
+        <Title className="disp state-title">{title}</Title>
+        <p>{advice} Your own list and ticks haven’t been touched.</p>
+        <div className="mono failure">Reason: {error.message}</div>
+        <div className="state-actions">
+          {error.kind === 'future' && (
+            <button type="button" className="bt" onClick={() => location.reload()}>Reload the page</button>
+          )}
+          <BackToTimeline />
+        </div>
       </div>
     </section>
   )

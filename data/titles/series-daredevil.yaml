@@ -5,6 +5,15 @@ scope: marvel-tv
 release_date: 2015-04-10
 where_to_stream: [Disney+]
 note: The Netflix series (2015–2018). Only season 1, episode 1 has been entered so far.
+recaps:
+  # Covers seasons 1 and 2 and The Defenders, so it belongs to the series and not to one season.
+  - id: series-daredevil/recap-marvel-seasons-1-2-defenders
+    url: https://www.youtube.com/watch?v=abJ5Hi_a_v0
+    kind: official
+    label: "Marvel's Daredevil seasons 1, 2 and Marvel's The Defenders recap! | Earth's Mightiest Show Bonus"
+    channel: Marvel Entertainment
+    channel_id: UCvC4D8onUfXzvjTOM-dBfEA
+    checked_on: 2026-12-19
 seasons:
   - id: series-daredevil/s01
     number: 1

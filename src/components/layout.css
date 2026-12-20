@@ -73,13 +73,18 @@
   display: none;
 }
 
+.masthead-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
 .watched-meter,
 .watched-meter:hover {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  margin-left: auto;
   padding: 0 12px;
   border: 2px solid var(--rule);
   background: var(--paper);
@@ -140,10 +145,26 @@
   font-weight: 600;
 }
 
+/* The masthead no longer fits in one row with "Spoiler" written out. */
+@media (max-width: 1199px) {
+  .masthead .shield-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .watched-track,
+  .watched-word {
+    display: none;
+  }
+}
 @media (max-width: 1023px) {
+  /* Wraps rather than running off the side when the count is long. */
   .masthead-inner {
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 12px;
     padding: 10px 16px;
   }
   .brand .disp {
@@ -157,10 +178,6 @@
   }
   .nav-short-name {
     display: inline;
-  }
-  .watched-track,
-  .watched-word {
-    display: none;
   }
   .site-main {
     padding: 16px 16px 0;
@@ -196,8 +213,19 @@
   .site {
     padding-bottom: var(--tabs-height);
   }
+  .masthead-inner {
+    padding: 10px 12px;
+  }
   .brand .disp {
-    font-size: 26px;
+    font-size: 24px;
+  }
+  .masthead-tools {
+    gap: 6px;
+  }
+  .masthead .shield-switch,
+  .watched-meter,
+  .watched-meter:hover {
+    padding: 0 7px;
   }
   .main-nav {
     position: fixed;
@@ -224,5 +252,17 @@
   /* The ring has no room outside a tab at the edge of the screen. */
   .main-nav .nav-link:focus-visible {
     outline-offset: -5px;
+  }
+}
+/* Keeps the masthead to one row on the narrowest phones. */
+@media (max-width: 380px) {
+  .masthead-inner {
+    column-gap: 6px;
+  }
+  .brand .disp {
+    font-size: 22px;
+  }
+  .masthead .shield-switch {
+    gap: 4px;
   }
 }

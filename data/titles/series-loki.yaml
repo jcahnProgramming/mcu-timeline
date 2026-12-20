@@ -10,6 +10,14 @@ seasons:
     number: 1
     name: Season 1
     release_date: 2021-06-09
+    recaps:
+      - id: series-loki/s01/recap-marvel-season-1
+        url: https://www.youtube.com/watch?v=0wuIfGcMgJU
+        kind: official
+        label: Marvel Studios’ Loki Season 2 | Loki Season 1 Recap
+        channel: Marvel Entertainment
+        channel_id: UCvC4D8onUfXzvjTOM-dBfEA
+        checked_on: 2026-12-19
     episodes:
       - id: series-loki/s01/e01
         number: 1

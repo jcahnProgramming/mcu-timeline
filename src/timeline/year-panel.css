@@ -242,32 +242,18 @@
 .yp-details dd > p:not(:first-child) {
   margin-top: 6px;
 }
-.yp-details .yp-places {
+.yp-places {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
 }
 .yp-places small {
   display: block;
   color: var(--ink2);
   font-size: var(--fs-xs);
-}
-.yp-none {
-  display: inline-block;
-  padding: 0 8px;
-  border: 2px dashed var(--ink2);
-  color: var(--ink2);
-}
-.recap-kind {
-  padding: 0 6px;
-  border: 2px solid var(--ink);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.recap-curated {
-  border-style: dashed;
 }
 .film-known {
   color: var(--st-filmKnown);

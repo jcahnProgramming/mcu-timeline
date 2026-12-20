@@ -5,6 +5,8 @@ import { countOf } from '../checklist/outline.ts'
 import { SavedNotice } from '../checklist/SavedNotice.tsx'
 import { useWatchedCount } from '../checklist/store.ts'
 import { useManifest } from '../data/useDatabase.ts'
+import { ShieldSwitch } from '../shield/Reveal.tsx'
+import { ShieldProvider } from '../shield/ShieldProvider.tsx'
 import './layout.css'
 
 type Destination = { to: string; name: string; shortName?: string; icon: ReactNode }
@@ -99,12 +101,15 @@ export function Layout() {
             <span className="cap muted">fan-made</span>
           </Link>
           <MainNav />
-          <WatchedMeter />
+          <div className="masthead-tools">
+            <ShieldSwitch />
+            <WatchedMeter />
+          </div>
         </div>
       </header>
       <main id="content" className="site-main" tabIndex={-1}>
         <SavedNotice />
-        <Outlet />
+        <ShieldProvider view={pathname}><Outlet /></ShieldProvider>
       </main>
       <Footer />
     </div>

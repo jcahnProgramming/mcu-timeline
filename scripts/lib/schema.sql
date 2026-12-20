@@ -161,7 +161,11 @@ CREATE TABLE recaps (
   watchable_id TEXT REFERENCES watchables (id), -- an episode
   url          TEXT NOT NULL,
   kind         TEXT NOT NULL CHECK (kind IN ('official', 'curated')),
-  label        TEXT NOT NULL,
+  label        TEXT NOT NULL, -- the video's own title
+  channel      TEXT NOT NULL,
+  channel_id   TEXT,
+  checked_on   TEXT NOT NULL, -- the day someone opened the link and read who posted it
+  CHECK (kind = 'curated' OR channel_id IS NOT NULL),
   CHECK ((title_id IS NOT NULL) + (season_id IS NOT NULL) + (watchable_id IS NOT NULL) = 1)
 ) STRICT, WITHOUT ROWID;
 

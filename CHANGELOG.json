@@ -1,6 +1,30 @@
 {
   "releases": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-19",
+      "title": "Share it, without spoiling it",
+      "sections": {
+        "New": [
+          "Share your list as a link, from the checklist or Settings. Choose whether it includes your filters, what you have watched, or both. Everything is in the link itself; nothing is stored on a server.",
+          "Open a friend’s link to see their list and what they have watched. Nothing on your device changes until you press “Make this my list”, and then you choose: keep your own ticks, merge the two, or replace yours with theirs.",
+          "A link that was cut short, damaged or made by a newer version of the site says so, and leaves your list and ticks alone.",
+          "The spoiler shield, at the top of every page and in Settings. While it is on, anything you haven’t ticked as watched hides what happens in it: the names of its parts, notes, recaps and what filming places stood in for. Titles, dates and the shape of the timeline stay. It starts off.",
+          "With the shield on, reveal one thing at a time by pressing it. It is hidden again when you leave the page. Ticking something as watched shows all of it at once.",
+          "Every title, season and episode has its own page: a small timeline, each part with its date, filming places and source, where it belongs in the story, and its recaps.",
+          "Every filming place has its own page: where it is, and everything it has stood in for, across all titles.",
+          "Recaps, on title pages, in the year panel and on the checklist, marked official or curated. Nothing loads from YouTube until you press play.",
+          "“Hide watched” on the checklist leaves only what you still have to watch. The counts still cover the whole list."
+        ],
+        "Fixed": [
+          "Messages such as “Link copied” now show in front of an open window, and screen readers can read them there."
+        ],
+        "Data": [
+          "The first two recaps, both from Marvel’s own YouTube channel: Loki season 1, and Daredevil seasons 1 and 2 with The Defenders. No official recap was found for Captain America: The First Avenger, Captain Marvel, Eternals, Spider-Man: Homecoming or Deadpool & Wolverine."
+        ]
+      }
+    },
+    {
       "version": "0.4.1",
       "date": "2026-12-19",
       "title": "Fairer universe filters",

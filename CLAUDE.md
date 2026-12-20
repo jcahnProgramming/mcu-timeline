@@ -1,7 +1,7 @@
 # MCU Timeline
 
 A static webapp that places the Marvel Cinematic Universe and connected Marvel universes on a year-by-year
-timeline, with a list builder and a watch checklist. Later versions add share links, recaps and detail pages.
+timeline, with a list builder, a watch checklist, share links, a spoiler shield, recaps, and a page for every title and place.
 
 ## Hard boundaries
 
@@ -42,17 +42,41 @@ timeline, with a list builder and a watch checklist. Later versions add share li
 `src/checklist/`: `filters.ts` decides what matches, `outline.ts` orders and totals it, `progress.ts` reads ticks,
 `store.ts` shares all of it with every page and tab. `src/saved.ts` is the localStorage layer underneath.
 
-- Two keys, each `{ "version": 1, … }`: `mcu-timeline:filters` (`list`, `default`) and `mcu-timeline:progress`
-  (`watched`, a list of film and episode ids). Share links will encode the same shapes, so keep them plain JSON.
+- Three keys, each `{ "version": 1, … }`: `mcu-timeline:filters` (`list`, `default`), `mcu-timeline:progress`
+  (`watched`, a list of film and episode ids) and `mcu-timeline:preferences` (`shield`, `hideWatched`). Share links
+  carry the first two, so a change there needs a new share version too.
 - If a shape changes, raise its version and convert the old one in `saved.ts`. Anything unreadable is copied to
   `<key>:set-aside:<n>` and reported. Never delete or overwrite it without a copy.
 - Ids that aren't in the data are followed through `aliases.yaml`, or else kept, counted and ignored. Never drop them.
+  The one exception is a share link, which holds only hashes: what this data can't name is counted and reported, not kept.
+- "Hide watched" only hides rows. Counts and totals always cover the whole list.
 - `matching` in `filters.ts` is the only thing that decides what a list holds. An excluded universe leaves an entry out only
   when every segment is set in excluded universes. Crossovers don't count; an entry with no segments ignores universe filters.
 - Use `WatchedTick` or `useWatched` for a watched checkbox. Ticks belong to a film or episode, never to a segment.
 - A total with a missing runtime says how many are unknown. Use `formatRuntime`.
 - "Last updated" in Settings is the last commit to touch `data/`, read by `build-db.ts`. When git can't say, such as
   in a shallow clone that doesn't go back that far, it says it isn't recorded.
+
+## Share links
+
+`src/share/`: `/l#<version>.<contents>.<checksum>`. `ids.ts` packs ids, `link.ts` writes and reads the whole link,
+`take.ts` does keep, merge and replace. The page is `SharedPage.tsx`.
+
+- Links already sent have to open for good. Never change what version 1 means, `hashId`, or the order anything is written in.
+  A new shape is a new `SHARE_VERSION` that still reads the old ones. `tests/share.test.ts` holds a real 0.5.0 link: never edit it.
+- A title is a 26-bit hash of its id; seasons and episodes are their numbers. So ids being permanent matters here too.
+  The build refuses two titles with the same hash: change the new title's id before it ships.
+- Opening a link writes nothing. Only the button on the shared page does, with keeping your own ticks chosen first.
+
+## Spoiler shield
+
+`src/shield/`: `shield.ts` has the rules, `Reveal.tsx` the button and the switch.
+
+- Hidden text is replaced before anything is drawn. **Never hide it with CSS or `aria-hidden`**: it would still be in the page.
+- Any new field that can give the story away (a name, note, locator, label) has to go through `shield.ts` wherever it is shown.
+  Titles, dates, universes, placements and real places' own names stay.
+- It follows the viewer's own ticks, also on a shared list. Reveals last until the page changes and are never saved.
+- A season's or series' recap shows once everything *entered* under it is ticked, which can be less than the whole season.
 
 ## Design
 
@@ -246,13 +270,23 @@ episodes do. Update the series' `note` once it no longer describes what is missi
 
 ### A recap
 
-Add `recaps` to a title, season or episode. Open the link first and check which channel posted it: `official` means
-a Marvel channel, anything else is `curated` and is the owner's pick to make.
+1. Open the video and look at which channel posted it, not at its title. `official` means a channel in `MARVEL_CHANNELS`
+   in `scripts/lib/schema.ts`. Anything else is `curated`, which is the owner's pick to make, never yours.
+   To add a channel to that list, find a marvel.com page linking to that exact channel id first.
+2. Check it recaps the story. A trailer, cast promo or character video doesn't count. If there is none, add nothing.
+3. Add it to what it covers: a title, a season or an episode. This one is on a season, in `data/titles/series-loki.yaml`:
 
-```yaml
-recaps:
-  - id: series-loki/s01/recap-some-name
-    url: https://www.youtube.com/watch?v=…
-    kind: curated
-    label: What the viewer will see as the link text
-```
+   ```yaml
+   - id: series-loki/s01
+     recaps:
+       - id: series-loki/s01/recap-marvel-season-1      # permanent
+         url: https://www.youtube.com/watch?v=0wuIfGcMgJU
+         kind: official                                 # official | curated
+         label: Marvel Studios’ Loki Season 2 | Loki Season 1 Recap   # the video's own title
+         channel: Marvel Entertainment
+         channel_id: UCvC4D8onUfXzvjTOM-dBfEA           # official only
+         checked_on: 2026-12-19                         # the day you opened it
+   ```
+
+Nothing may be asked of YouTube before someone presses play: no thumbnail, player or preconnect. `RecapList` is the only
+place that makes the player.

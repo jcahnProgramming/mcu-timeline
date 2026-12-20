@@ -1,7 +1,8 @@
-// The saved list, the default filters and the watched ticks, shared by every page and every open tab.
+// The saved list, the default filters, the watched ticks and the preferences, shared by every page and every open tab.
 import { useMemo, useSyncExternalStore } from 'react'
 import { loadCatalog, type Catalog } from '../data/queries.ts'
 import { useDatabase, type QueryState } from '../data/useDatabase.ts'
+import { createPreferences } from '../preferences.ts'
 import { createSaved, type SavedDocument } from '../saved.ts'
 import { EVERYTHING, FILTERS_VERSION, NO_FILTERS, parseSavedFilters, type Filters } from './filters.ts'
 import {
@@ -17,7 +18,9 @@ export const savedProgress = createSaved({
   key: 'mcu-timeline:progress', version: PROGRESS_VERSION, empty: NO_PROGRESS, parse: parseProgress, storage,
 })
 
-const documents = [savedFilters, savedProgress]
+export const savedPreferences = createPreferences(storage)
+
+const documents = [savedFilters, savedProgress, savedPreferences]
 
 // Only other tabs' changes arrive as events; this tab's own go through update().
 addEventListener('storage', (event) => {

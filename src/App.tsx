@@ -7,7 +7,11 @@ import { ChangelogPage } from './pages/ChangelogPage.tsx'
 import { ChecklistPage } from './pages/ChecklistPage.tsx'
 import { SettingsPage } from './pages/SettingsPage.tsx'
 import { TimelinePage } from './pages/TimelinePage.tsx'
-import { NotFoundPage, PlacePage, TitlePage } from './pages/stubs.tsx'
+import { NotFoundPage } from './pages/NotFoundPage.tsx'
+import { PlacePage } from './pages/PlacePage.tsx'
+import { SharedPage } from './pages/SharedPage.tsx'
+import { TitlePage } from './pages/TitlePage.tsx'
+import { SHARE_PATH } from './share/link.ts'
 
 // Every state, toast and modal on one page, to look at while working. `npm run dev` only; builds leave it out.
 const ComponentsPage = import.meta.env.DEV ? lazy(() => import('./pages/ComponentsPage.tsx')) : null
@@ -22,6 +26,7 @@ export function App() {
           <Route path="/checklist" element={<ChecklistPage />} />
           <Route path="/title/*" element={<TitlePage />} />
           <Route path="/place/:id" element={<PlacePage />} />
+          <Route path={SHARE_PATH} element={<SharedPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/changelog" element={<ChangelogPage />} />
           {ComponentsPage && (

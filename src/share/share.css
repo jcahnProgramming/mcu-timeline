@@ -1,0 +1,159 @@
+.share-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.share-link > div {
+  display: flex;
+  gap: 8px;
+}
+.share-link input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+}
+.share-link p {
+  font-size: var(--fs-sm);
+}
+.share-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 14px;
+  border: 2px solid var(--rule);
+}
+.share-choices legend {
+  padding: 0 6px;
+}
+.share-choices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.share-choices input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.shared-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+}
+.shared-banner h1 {
+  max-width: 100%;
+  font-size: 34px;
+}
+.shared-banner .checklist-progress,
+.shared-banner .share-choices {
+  width: 100%;
+}
+.shared-banner .checklist-progress .mono,
+.shared-banner > p,
+.shared-banner .share-choices {
+  background: var(--panel);
+}
+.shared-banner > p {
+  padding: 0 4px;
+}
+.shared-tags,
+.shared-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shared-tags li {
+  padding: 1px 7px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+}
+.shared-tags .shared-out {
+  border-style: dashed;
+  border-color: var(--ink2);
+  color: var(--ink2);
+}
+.shared-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shared-rows .shared-rows {
+  border-top: 1px solid var(--sunk);
+  background: var(--paper);
+}
+.shared-rows li + li {
+  border-top: 1px solid var(--ink2);
+}
+.shared-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 2px 16px;
+}
+.shared-rows .shared-rows .shared-row {
+  padding-left: 48px;
+}
+.shared-row a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.shared-row .mono {
+  color: var(--ink2);
+  font-size: var(--fs-mono);
+}
+.shared-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--rule);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+.shared-mark-on {
+  background: var(--st-watched);
+  color: var(--on-lane);
+}
+.shared-rows summary {
+  padding: 8px 16px 8px 52px;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  line-height: 28px;
+}
+@media (max-width: 640px) {
+  .shared-banner {
+    padding: 14px;
+  }
+  .shared-banner h1 {
+    font-size: 28px;
+  }
+  .shared-rows .shared-rows .shared-row {
+    padding-left: 28px;
+  }
+}
