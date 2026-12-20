@@ -4,6 +4,7 @@ import { loadCatalog, type Catalog } from '../data/queries.ts'
 import { useDatabase, type QueryState } from '../data/useDatabase.ts'
 import { createPreferences } from '../preferences.ts'
 import { createSaved, type SavedDocument } from '../saved.ts'
+import { createTimelineView } from '../timeline/view.ts'
 import { EVERYTHING, FILTERS_VERSION, NO_FILTERS, parseSavedFilters, type Filters } from './filters.ts'
 import {
   NO_PROGRESS, parseProgress, PROGRESS_VERSION, readWatched, setWatched, watchedCount, type Counts, type Watched,
@@ -19,8 +20,9 @@ export const savedProgress = createSaved({
 })
 
 export const savedPreferences = createPreferences(storage)
+export const savedTimeline = createTimelineView(storage)
 
-const documents = [savedFilters, savedProgress, savedPreferences]
+const documents = [savedFilters, savedProgress, savedPreferences, savedTimeline]
 
 // Only other tabs' changes arrive as events; this tab's own go through update().
 addEventListener('storage', (event) => {

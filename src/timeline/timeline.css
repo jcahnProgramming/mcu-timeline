@@ -510,6 +510,25 @@
   border-style: dashed;
 }
 
+/* Dimming: all but the year in hand steps back. Shapes fade after a moment and come back at once. No visible text goes below
+   --ink2; the name inside a faded shape is hidden, and the year's panel and label still have it. */
+.plot-area[data-dimming] .mark:not([data-lit]) .shape,
+.plot-area[data-dimming] .crossover:not([data-lit]) {
+  opacity: 0.35;
+  color: transparent;
+  transition: opacity var(--dur-fast) 80ms, color var(--dur-fast) 80ms;
+}
+.plot-area[data-dimming] .mark:not([data-lit]) .mark-label {
+  color: var(--ink2);
+  font-weight: 400;
+  transition: color var(--dur-fast) 80ms, font-weight 0s 80ms;
+}
+.plot-area[data-dimming] :is(.more:not([data-lit]), .beyond) {
+  border-color: color-mix(in srgb, var(--lane, var(--ink2)) 35%, var(--panel));
+  color: var(--ink2);
+  transition: color var(--dur-fast) 80ms, border-color var(--dur-fast) 80ms;
+}
+
 /* The year under the pointer or the keyboard. In a compressed era its column is thinner than a pixel, so it is widened. */
 .year-tint,
 .year-slider {

@@ -18,3 +18,26 @@ export function Key({ present }: { present: number }) {
     </div>
   )
 }
+
+/** What is on the calm view. `spine` is the phone's list of years, which has only the lanes' codes. */
+export function CalmKey({ spine }: { spine: boolean }) {
+  return (
+    <div className="key" style={laneColour('--lane-616')}>
+      <span className="cap">Key</span>
+      <ul>
+        {spine ? (
+          <li><span className="lane-code mono">616</span>A universe with something set then</li>
+        ) : (
+          <>
+            <li><span className="calm-bar" />One segment. The number under a year is how many it has</li>
+            <li><span className="calm-bar calm-fan-placed" />Fan-placed: a reasoned guess, not Marvel’s date</li>
+            <li><span className="calm-bar calm-approximate" />Approximate: somewhere in this window</li>
+            <li><span className="calm-band">1943–1945</span>A long story, over every year it is in</li>
+          </>
+        )}
+        <li><span className="placement placement-official">Official</span>Dated by Marvel</li>
+        <li><span className="placement placement-fan-placed">Fan-placed</span>Dated by reasoning, with the reasons in its details</li>
+      </ul>
+    </div>
+  )
+}

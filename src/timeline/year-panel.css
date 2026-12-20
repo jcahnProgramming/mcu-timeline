@@ -282,3 +282,7 @@
     margin-bottom: 10px;
   }
 }
+.yp-elsewhere {
+  padding: 8px 12px;
+  color: var(--ink2);
+}

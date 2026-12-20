@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { savedFilters, savedPreferences, savedProgress, useSaved } from './store.ts'
+import { savedFilters, savedPreferences, savedProgress, savedTimeline, useSaved } from './store.ts'
 import './saved-notice.css'
 
 /** Says on every page when something saved couldn't be read, or when this browser won't save anything. */
@@ -8,6 +8,7 @@ export function SavedNotice() {
   const filters = useSaved(savedFilters)
   const progress = useSaved(savedProgress)
   const preferences = useSaved(savedPreferences)
+  const timeline = useSaved(savedTimeline)
   const [hidden, setHidden] = useState('')
 
   const unreadable = [
@@ -15,8 +16,9 @@ export function SavedNotice() {
     filters.problem && `Your saved filters couldn’t be read, because ${filters.problem}.`,
     preferences.problem &&
       `Your spoiler shield setting couldn’t be read, because ${preferences.problem}. Check that the shield is how you want it.`,
+    timeline.problem && `What the timeline shows couldn’t be read, because ${timeline.problem}. It is back to the calm view.`,
   ].filter((message) => message !== null)
-  const unsaved = !filters.stored || !progress.stored || !preferences.stored
+  const unsaved = !filters.stored || !progress.stored || !preferences.stored || !timeline.stored
   const now = [...unreadable, unsaved].join()
   if ((unreadable.length === 0 && !unsaved) || hidden === now) return null
 

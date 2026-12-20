@@ -136,6 +136,8 @@ type Props = {
   inModal?: boolean
   /** How many titles have been entered, so an empty year can say what it is based on. */
   titleCount: number
+  /** How many more this has in universes that aren't shown, and the way to show them. */
+  elsewhere?: { count: number; onShow: () => void } | undefined
   nearest: number | null
   /** Null where there is no year in that direction, or no years at all. */
   previous: number | null
@@ -145,7 +147,7 @@ type Props = {
 }
 
 export function YearPanel({
-  ref, selection, contents: { groups, total, summary }, pinned, inModal = false, titleCount, nearest, previous, next, onGo, onClose,
+  ref, selection, contents: { groups, total, summary }, pinned, inModal = false, titleCount, elsewhere, nearest, previous, next, onGo, onClose,
 }: Props) {
   const name = selectionName(selection)
   const isYear = typeof selection === 'number'
@@ -231,7 +233,8 @@ export function YearPanel({
         {groups.length === 0 && isYear && (
           <NothingHere title="Quiet year">
             <p>
-              None of the {countLabel(titleCount, 'title')} entered so far has a part set in {name}.
+              None of the {countLabel(titleCount, 'title')} entered so far has a part set in {name}
+              {elsewhere && elsewhere.count > 0 && ' in the universes you are showing'}.
             </p>
             {nearest !== null && (
               <button type="button" className="bt" onClick={() => goTo(nearest)}>
@@ -255,6 +258,12 @@ export function YearPanel({
             </ul>
           </section>
         ))}
+        {elsewhere && elsewhere.count > 0 && (
+          <p className="yp-elsewhere">
+            {elsewhere.count} more in universes you aren’t showing.{' '}
+            <button type="button" className="text-button" onClick={elsewhere.onShow}>Show all universes</button>
+          </p>
+        )}
         {total > 0 && (
           <Meanings
             terms={[

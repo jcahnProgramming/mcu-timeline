@@ -1,0 +1,319 @@
+// The calm timeline: a quiet column for every year of one era, and one of them open with its segments listed.
+import {
+  Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent,
+  type PointerEvent,
+} from 'react'
+import { Link } from 'react-router'
+import { formatYear, formatYears } from '../data/formatDate.ts'
+import { KIND_NAMES } from '../data/names.ts'
+import type { Segment } from '../data/queries.ts'
+import { watchableName } from '../shield/shield.ts'
+import { bandsOf, type Column } from './calm.ts'
+import { LaneCode, laneColour } from './LaneCode.tsx'
+import type { Lane } from './lanes.ts'
+import type { YearKey } from './Plot.tsx'
+import { countLabel, relationTo } from './years.ts'
+import './calm.css'
+
+const MOST_BARS = { alone: 8, together: 4 }
+/** Rows in the open year, shared between the lanes. */
+const MOST_ROWS = 8
+const BAND_ROWS = 3
+const LANE_LABEL = 64
+/** Least width of a year, and of a stretch of them, whose name is longer. */
+const LEAST = { year: 44, stretch: 92 }
+
+const LARGEST_ZOOM = 4
+const ZOOM_STEP = 1.5
+export const zoomed = (level: number, direction: -1 | 1) =>
+  Math.min(LARGEST_ZOOM, Math.max(1, level * (direction === 1 ? ZOOM_STEP : 1 / ZOOM_STEP)))
+export const canZoom = (level: number) => ({ in: level < LARGEST_ZOOM, out: level > 1 })
+
+const isApproximate = ({ date }: Segment) => date.kind === 'dated' && date.approximate
+const look = (segment: Segment) => `calm-${segment.placement}${isApproximate(segment) ? ' calm-approximate' : ''}`
+const inLane = (segments: Segment[], lane: Lane) =>
+  segments.filter(({ universeId }) => lane.universes.some(({ id }) => id === universeId))
+
+/** One small bar for each segment, up to a point, and how many there are. */
+function Stack({ lane, segments, most }: { lane: Lane; segments: Segment[]; most: number }) {
+  return (
+    <span className="calm-stack" style={laneColour(lane.token)}>
+      {segments.length > most && <span className="calm-extra mono">+{segments.length - most}</span>}
+      {segments.slice(0, most).map((segment) => <span key={segment.id} className={`calm-bar ${look(segment)}`} />)}
+      {segments.length > 0 && <span className="calm-count mono">{segments.length}</span>}
+    </span>
+  )
+}
+
+function Row({ segment, year }: { segment: Segment; year: number }) {
+  const relation = relationTo(segment, year)
+  return (
+    <li>
+      <Link to={`/title/${segment.watchableId}`} className="calm-row">
+        <span className={`calm-bar ${look(segment)}`} />
+        <span className="calm-what">
+          <b>{watchableName(segment)}</b>
+          <span className="sr">. </span>
+          <span>{KIND_NAMES[segment.titleKind]} · {segment.name}</span>
+          {relation !== 'here' && segment.date.kind === 'dated' && (
+            <span className="calm-relation">
+              {relation === 'continuing' ? `Continuing since ${formatYear(segment.date.start.year)}` : '≈ Possibly this year'}
+            </span>
+          )}
+        </span>
+        <span className={`placement placement-${segment.placement}`}>
+          {segment.placement === 'official' ? 'Official' : 'Fan-placed'}
+        </span>
+      </Link>
+    </li>
+  )
+}
+
+type Props = {
+  lanes: Lane[]
+  columns: Column[]
+  /** The open column, and the year it was opened on. */
+  open: number
+  year: number
+  nearest: number | null
+  /** How many segments the open year has in universes that aren't shown. */
+  elsewhere: number
+  titleCount: number
+  zoom: { level: number; to: (level: number) => void }
+  onOpen: (year: number) => void
+  onStep: (key: YearKey) => void
+  onPanel: (event: MouseEvent<HTMLButtonElement>) => void
+  onShowAll: () => void
+  onNoYear: () => void
+}
+
+export function CalmPlot({
+  lanes, columns, open, year, nearest, elsewhere, titleCount, zoom, onOpen, onStep, onPanel, onShowAll, onNoYear,
+}: Props) {
+  const scroller = useRef<HTMLDivElement>(null)
+  const opened = useRef<HTMLButtonElement>(null)
+  const alone = lanes.length === 1
+  const { bands, rows, left } = useMemo(() => bandsOf(columns, BAND_ROWS), [columns])
+  const firstTrack = alone ? 1 : 2
+  const laneRow = (i: number) => rows + 2 + i
+
+  const column = columns[open]!
+  const name = formatYears(column.from, column.to)
+  const count = column.segments.length
+  const isYear = column.from === column.to
+
+  const bringIntoView = () => {
+    const box = scroller.current!
+    const button = opened.current!
+    const label = alone ? 0 : LANE_LABEL
+    const start = button.offsetLeft - label
+    const end = button.offsetLeft + button.offsetWidth
+    if (start < box.scrollLeft || button.offsetWidth > box.clientWidth - label) box.scrollLeft = start
+    else if (end > box.scrollLeft + box.clientWidth) box.scrollLeft = end - box.clientWidth
+  }
+  useLayoutEffect(bringIntoView, [])
+
+  /** Focus goes with the open year when the keyboard moved it, or when the button that did has gone. */
+  const follow = useRef(false)
+  const [said, setSaid] = useState('')
+  const shown = useRef(column.from)
+  useEffect(() => {
+    if (follow.current) opened.current!.focus({ preventScroll: true })
+    follow.current = false
+    if (shown.current === column.from) return
+    shown.current = column.from
+    setSaid(`${name}, ${countLabel(count)}`)
+    bringIntoView()
+  })
+
+  // What the pointer or the keyboard is on stays at full strength, with its year. The rest steps back.
+  const [hovered, setHovered] = useState<number | null>(null)
+  const [focused, setFocused] = useState(false)
+  const at = hovered !== null && hovered < columns.length ? hovered : focused ? open : null
+  const lit = at !== null && columns[at]!.segments.length > 0 ? at : null
+  const onColumn = (i: number) => ({
+    'data-lit': lit === i || undefined,
+    onPointerEnter: (event: PointerEvent) => {
+      if (event.pointerType !== 'touch') setHovered(i)
+    },
+  })
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
+    const steps: Record<string, YearKey> = {
+      ArrowLeft: event.shiftKey ? 'back-to-entry' : 'back',
+      ArrowRight: event.shiftKey ? 'forward-to-entry' : 'forward',
+      Home: 'first',
+      End: 'last',
+    }
+    const step = steps[event.key]
+    if (!step) return
+    event.preventDefault()
+    follow.current = true
+    onStep(step)
+  }
+
+  const rowsEach = Math.max(1, Math.floor(MOST_ROWS / lanes.length))
+  const openLane = (lane: Lane, i: number) => {
+    const inside = inLane(column.segments, lane)
+    const first = i === 0
+    return (
+      <div key={lane.id} className="calm-lane-open" style={laneColour(lane.token)}>
+        {first && (
+          <p className="calm-heading">
+            <span className="disp">{name}</span> <span className="mono">{countLabel(count)}</span>
+          </p>
+        )}
+        {inside.length > 0 && !alone && <p className="sr">{lane.name}</p>}
+        {inside.length > 0 && (
+          <ul>{inside.slice(0, rowsEach).map((segment) => <Row key={segment.id} segment={segment} year={year} />)}</ul>
+        )}
+        {inside.length > rowsEach && <p className="calm-note">+{inside.length - rowsEach} more in this year</p>}
+        {inside.length === 0 && count > 0 && lane.kind === 'dated' && <p className="calm-note">Nothing entered in this lane</p>}
+        {first && count === 0 && (
+          <>
+            <p>
+              <b>Quiet {isYear ? 'year' : 'stretch'}.</b> None of the {countLabel(titleCount, 'title')} entered so far has a part set
+              then{elsewhere > 0 && ' in the universes you are showing'}.
+            </p>
+            {nearest !== null && (
+              <button
+                type="button"
+                className="bt"
+                onClick={() => {
+                  follow.current = true
+                  onOpen(nearest)
+                }}
+              >
+                Nearest: {formatYear(nearest)}
+              </button>
+            )}
+          </>
+        )}
+        {first && elsewhere > 0 && (
+          <p className="calm-note">
+            {elsewhere} more in universes you aren’t showing.{' '}
+            <button type="button" className="text-button" onClick={onShowAll}>Show all</button>
+          </p>
+        )}
+        {first && count > 0 && (
+          <button type="button" className="bt bt-primary" aria-haspopup="dialog" onClick={onPanel}>
+            Open {name} <span aria-hidden="true">→</span>
+          </button>
+        )}
+      </div>
+    )
+  }
+
+  const least = columns.some(({ from, to }) => from !== to) ? LEAST.stretch : LEAST.year
+  const tracks = columns.map((_, i) => (i === open ? 'minmax(var(--open-least), var(--open-share))' : `minmax(${least}px, 1fr)`))
+  const grid: CSSProperties = {
+    gridTemplateColumns: [...(alone ? [] : [`${LANE_LABEL}px`]), ...tracks].join(' '),
+    gridTemplateRows: `auto repeat(${rows + lanes.length}, auto)`,
+    // Past this the years scroll sideways inside their frame.
+    minWidth: `calc(${(alone ? 0 : LANE_LABEL) + (columns.length - 1) * least}px + var(--open-least))`,
+    width: `${zoom.level * 100}%`,
+  }
+
+  return (
+    <section
+      className={alone ? 'calm panel' : 'calm calm-together panel'}
+      aria-label="Timeline"
+      onKeyDown={(event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return
+        if (event.key === '+' || event.key === '=') zoom.to(zoomed(zoom.level, 1))
+        else if (event.key === '-' || event.key === '_') zoom.to(zoomed(zoom.level, -1))
+        else return
+        event.preventDefault()
+      }}
+    >
+      <div ref={scroller} className="calm-scroller">
+        <div
+          className="calm-grid"
+          style={grid}
+          data-dimming={lit !== null || undefined}
+          onPointerLeave={() => setHovered(null)}
+          onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
+          onBlur={() => setFocused(false)}
+          onTransitionEnd={(event) => event.target === event.currentTarget && bringIntoView()}
+        >
+          {!alone && lanes.map((lane, i) => (
+            <div key={lane.id} className="calm-label" style={{ gridRow: laneRow(i) }} title={lane.name}>
+              <LaneCode lane={lane} /><span className="sr">{lane.name}</span>
+            </div>
+          ))}
+          {columns.map(({ from, to, segments }, i) => {
+            const isOpen = i === open
+            return (
+              <Fragment key={from}>
+                <button
+                  ref={isOpen ? opened : undefined}
+                  {...onColumn(i)}
+                  type="button"
+                  className={isOpen ? 'calm-year calm-year-open' : 'calm-year'}
+                  tabIndex={isOpen ? 0 : -1}
+                  aria-label={`${formatYears(from, to)}, ${countLabel(segments.length)}`}
+                  aria-current={isOpen ? 'true' : undefined}
+                  aria-haspopup={isOpen ? 'dialog' : undefined}
+                  aria-describedby="calm-keys"
+                  style={{ gridColumn: i + firstTrack }}
+                  onKeyDown={onKeyDown}
+                  onClick={(event) => {
+                    if (isOpen) onPanel(event)
+                    else onOpen(from)
+                  }}
+                >
+                  <span className="calm-name mono">{formatYears(from, to)}</span>
+                  {!isOpen && lanes.map((lane, row) => (
+                    <span key={lane.id} className="calm-cell" style={{ gridRow: laneRow(row) }}>
+                      <Stack lane={lane} segments={inLane(segments, lane)} most={alone ? MOST_BARS.alone : MOST_BARS.together} />
+                    </span>
+                  ))}
+                </button>
+                {isOpen && (
+                  <div className="calm-open" {...onColumn(i)} style={{ gridColumn: i + firstTrack, gridRow: `${laneRow(0)} / -1` }}>
+                    {lanes.map(openLane)}
+                  </div>
+                )}
+              </Fragment>
+            )
+          })}
+          {/* The years already list what these are, so they are for the eye only. The shield never hides a title. */}
+          {bands.map(({ segment, from, to, row }) => (
+            <span
+              key={segment.id}
+              className={`calm-band ${look(segment)}`}
+              aria-hidden="true"
+              data-lit={(lit !== null && from <= lit && lit <= to) || undefined}
+              style={{
+                ...laneColour(lanes.find((lane) => inLane([segment], lane).length > 0)!.token),
+                gridColumn: `${from + firstTrack} / ${to + firstTrack + 1}`,
+                gridRow: row + 2,
+              }}
+            >
+              <span>
+                {isApproximate(segment) && '≈ '}{watchableName(segment)}
+                {segment.date.kind === 'dated' && ` · ${formatYears(segment.date.start.year, segment.date.end.year)}`}
+              </span>
+            </span>
+          ))}
+          {lanes.map((lane, i) => lane.kind === 'outside-time' && lane.segments.length > 0 && (
+            <button
+              key={lane.id} type="button" className="text-button calm-outside" style={{ gridRow: laneRow(i) }} onClick={onNoYear}
+            >
+              {countLabel(lane.segments.length)} outside time
+            </button>
+          ))}
+        </div>
+      </div>
+      {left > 0 && (
+        <p className="calm-left">{countLabel(left, 'more long story', 'more long stories')} in this era. Open a year to see what is in it.</p>
+      )}
+      <p className="sr" role="status">{said}</p>
+      <p id="calm-keys" className="sr">
+        Left and right arrows move one year, with Shift to the next year where something starts. Home and End go to the ends of
+        the era. Enter opens the year. Plus and minus zoom.
+      </p>
+    </section>
+  )
+}

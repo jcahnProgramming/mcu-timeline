@@ -1,0 +1,78 @@
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tool:hover {
+  background: var(--sunk);
+}
+.tool[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.tool .mono {
+  font-size: 12px;
+  font-weight: 400;
+}
+.pop {
+  position: relative;
+}
+.pop-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  max-height: min(680px, calc(100dvh - 190px));
+  animation: pop-in var(--dur) var(--ease);
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 2px 2px 12px;
+  border-bottom: 2px solid var(--rule);
+}
+.pop-close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pop-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 640px) {
+  .pop {
+    position: static;
+  }
+  .pop-panel {
+    position: fixed;
+    inset: auto 0 var(--tabs-height);
+    width: auto;
+    max-height: calc(80dvh - var(--tabs-height));
+    border-width: var(--ink-panel) 0 0;
+    box-shadow: none;
+  }
+}

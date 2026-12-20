@@ -11,6 +11,7 @@ import { LaneCode, laneColour } from './LaneCode.tsx'
 import { shortName, type Lane } from './lanes.ts'
 import { labelLimits, layOut, rowTop, type LaneLayout, type Mark, type TimelineLayout } from './layout.ts'
 import { measureLabel, useFontsReady } from './measureLabel.ts'
+import { pointOf, type Point } from './yearPanelState.tsx'
 import { countLabel, nearestYear, type Selection, type YearContents } from './years.ts'
 
 /** timeline.css repeats these sizes as --label and --no-year. */
@@ -43,10 +44,9 @@ export type PlotHandle = {
   scrollToYear: (year: number) => void
   scrollToNoYear: () => void
   zoom: (direction: -1 | 1) => void
+  /** Back to the size it started at. */
+  fit: () => void
 }
-
-/** A place in the window, for putting the year panel near what was pointed at. */
-export type Point = { x: number; y: number }
 
 type Props = {
   ref: Ref<PlotHandle>
@@ -61,11 +61,14 @@ type Props = {
   marked: number | null
   alsoMarked: number | null
   pinned: boolean
+  /** The year to keep at full strength while everything else steps back. */
+  lit: number | null
   onHover: (year: number, point: Point) => void
   onLeave: () => void
   onPin: (selection: Selection, point: Point, opener: HTMLElement | null) => void
   onStep: (key: YearKey) => void
-  onYearFocus: (focused: boolean) => void
+  /** `ring` is whether the browser shows the focus ring for it. */
+  onYearFocus: (focused: boolean, ring: boolean) => void
   onView: (view: View) => void
 }
 
@@ -110,6 +113,8 @@ const Lanes = memo(function Lanes({ layout, width, from, to }: {
         <div
           key={line.id}
           className={line.to > line.from ? 'crossover' : 'crossover crossover-up'}
+          data-from={line.years.from}
+          data-to={line.years.to}
           style={{ left: percent(line.x), top: Math.min(line.from, line.to), height: Math.abs(line.to - line.from) }}
         />
       ))}
@@ -207,15 +212,8 @@ function NoYearChips({ lane, onPick }: { lane: Lane; onPick: (selection: Selecti
   )
 }
 
-const pointOf = (event: MouseEvent<HTMLElement>): Point => {
-  // A click made by the keyboard has no position, so use the button's.
-  if (event.detail > 0) return { x: event.clientX, y: event.clientY }
-  const box = event.currentTarget.getBoundingClientRect()
-  return { x: box.left + box.width / 2, y: box.top }
-}
-
 export function Plot({
-  ref, mode, lanes, axis, edges, contentsOf, cursor, marked, alsoMarked, pinned,
+  ref, mode, lanes, axis, edges, contentsOf, cursor, marked, alsoMarked, pinned, lit,
   onHover, onLeave, onPin, onStep, onYearFocus, onView,
 }: Props) {
   const scroller = useRef<HTMLDivElement>(null)
@@ -352,6 +350,16 @@ export function Plot({
     zoomTo(zoom * (direction === 1 ? ZOOM_STEP : 1 / ZOOM_STEP), x >= 0 && x <= visible ? x : visible / 2, true)
   }
 
+  // Set by hand, so that Lanes, which can hold thousands of shapes, isn't drawn again for every year the pointer passes.
+  useLayoutEffect(() => {
+    const area = plot.current!
+    area.toggleAttribute('data-dimming', lit !== null)
+    if (lit === null) return
+    for (const shape of area.querySelectorAll<HTMLElement>('.lanes [data-from]')) {
+      shape.toggleAttribute('data-lit', Number(shape.dataset.from) <= lit && lit <= Number(shape.dataset.to))
+    }
+  }, [lit, layout, drawn])
+
   const scrollTo = (left: number, glide: boolean) => {
     scroller.current!.scrollTo({ left, behavior: glide && !reducedMotion() ? 'smooth' : 'instant' })
   }
@@ -361,6 +369,7 @@ export function Plot({
     scrollToYear: (year) => scrollTo(axis.at(year) * shown.current! - ERA_INDENT, true),
     scrollToNoYear: () => scrollTo(scroller.current!.scrollWidth, true),
     zoom: zoomBy,
+    fit: () => zoomTo(startingZoom, 0, true),
   }))
 
   // Keeps the keyboard's year in view as it moves.
@@ -493,9 +502,9 @@ export function Plot({
             onPointerLeave={onLeave}
             onClick={onClick}
             // The whole area, because the marked year's button is only there while the year is marked.
-            onFocus={() => onYearFocus(true)}
+            onFocus={(event) => onYearFocus(true, event.target.matches(':focus-visible'))}
             onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) onYearFocus(false)
+              if (!event.currentTarget.contains(event.relatedTarget)) onYearFocus(false, false)
             }}
           >
             <div className="plot-axis" aria-hidden="true">

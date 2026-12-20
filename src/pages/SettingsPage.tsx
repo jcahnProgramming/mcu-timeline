@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { describeFilters, sameFilters, type Filters } from '../checklist/filters.ts'
 import { NO_PROGRESS, readWatched } from '../checklist/progress.ts'
-import { savedFilters, savedPreferences, savedProgress, useSaved, useSelection } from '../checklist/store.ts'
+import { savedFilters, savedPreferences, savedProgress, savedTimeline, useSaved, useSelection } from '../checklist/store.ts'
 import { DataVersion } from '../components/Layout.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Modal } from '../components/Modal.tsx'
@@ -206,6 +206,7 @@ function ProgressTools() {
   const progress = useSaved(savedProgress)
   const filters = useSaved(savedFilters)
   const preferences = useSaved(savedPreferences)
+  const timeline = useSaved(savedTimeline)
   const [sharing, setSharing] = useState(false)
   const nothingToShare = state.status !== 'ready' || (progress.value.watched.length === 0 && filters.value.list === null)
   const [resetting, setResetting] = useState(false)
@@ -233,7 +234,7 @@ function ProgressTools() {
       <button type="button" className="bt bt-danger" aria-disabled={ticks === 0} onClick={() => ticks > 0 && setResetting(true)}>
         Reset progress…
       </button>
-      {progress.setAside.length + filters.setAside.length + preferences.setAside.length > 0 && (
+      {progress.setAside.length + filters.setAside.length + preferences.setAside.length + timeline.setAside.length > 0 && (
         <>
           <h3>Set aside</h3>
           <ul className="set-aside">
@@ -245,6 +246,9 @@ function ProgressTools() {
             ))}
             {preferences.setAside.map((copy) => (
               <SetAsideCopy key={copy.key} copy={copy} what="Display settings" onDelete={() => letGo(savedPreferences, copy)} />
+            ))}
+            {timeline.setAside.map((copy) => (
+              <SetAsideCopy key={copy.key} copy={copy} what="Timeline view" onDelete={() => letGo(savedTimeline, copy)} />
             ))}
           </ul>
         </>

@@ -67,8 +67,8 @@ export type LaneLayout = {
   height: number
 }
 
-/** x is a fraction of the plot; from and to are pixels from its top. `from` is the segment's own lane. */
-export type CrossoverLine = { id: string; x: number; from: number; to: number }
+/** x is a fraction of the plot; from and to are pixels from its top. `from` is the segment's own lane. `years` are its own. */
+export type CrossoverLine = { id: string; x: number; from: number; to: number; years: { from: number; to: number } }
 
 export type TimelineLayout = { lanes: LaneLayout[]; crossovers: CrossoverLine[]; height: number }
 
@@ -294,6 +294,7 @@ export function layOut(
           from: home.top + rowTop(home, mark.row) + MARK_HEIGHT / 2,
           // Just inside the near edge of the other lane, clear of what is drawn there.
           to: other.top > home.top ? other.top + LINE_END : other.top + other.height - LINE_END,
+          years: { from: mark.from, to: mark.to },
         }
       }),
     ),

@@ -104,6 +104,21 @@ input {
   cursor: not-allowed;
 }
 
+/* A button that reads as a link, for a small thing said in passing. */
+.text-button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.text-button:hover {
+  color: var(--ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* Static halftone in place of the moving gradient. */
   .shimmer {
