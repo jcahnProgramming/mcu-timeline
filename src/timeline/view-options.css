@@ -1,0 +1,78 @@
+.timeline-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tool-badge {
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  background: var(--reg);
+  color: var(--on-reg);
+}
+.view-options .pop-body > * {
+  padding: 12px;
+  border-bottom: 2px solid var(--sunk);
+}
+.view-options .pop-body > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 0;
+}
+.view-options section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.view-options .muted {
+  font-size: var(--fs-xs);
+}
+.view-options .segmented button {
+  flex: 1;
+  padding: 0 8px;
+  font-size: var(--fs-sm);
+}
+.view-options .universe-checks {
+  padding: 0;
+}
+.view-options .zoom button {
+  height: 44px;
+  border-width: 2px;
+}
+.view-options .zoom .zoom-fit {
+  flex: 1;
+  width: auto;
+  font-size: var(--fs-sm);
+}
+.view-options summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.view-options summary::before {
+  content: '▸';
+  width: 20px;
+}
+.view-options [open] > summary::before {
+  content: '▾';
+}
+.view-options .meanings {
+  border-width: 0 0 2px;
+  background: transparent;
+}
+.view-options .key > .cap {
+  display: none;
+}
+.view-options .key ul {
+  flex-direction: column;
+}
+.view-options footer .bt {
+  min-height: 44px;
+  padding: 0 12px;
+  border-width: 2px;
+  font-size: var(--fs-sm);
+}

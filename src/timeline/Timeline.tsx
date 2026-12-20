@@ -8,9 +8,11 @@ import { useStored } from '../stored.ts'
 import { useScreen } from '../useScreen.ts'
 import { AXIS_KINDS } from './axis.ts'
 import { Calm, CalmTitle, useCalmYears } from './Calm.tsx'
-import type { PlotHandle } from './Plot.tsx'
+import { canZoom, zoomed } from './CalmPlot.tsx'
+import type { PlotHandle, View } from './Plot.tsx'
 import { UniverseChips, UniversePicker } from './Universes.tsx'
 import { pickableLanes, shownLanes } from './view.ts'
+import { ViewOptions, type ZoomControls } from './ViewOptions.tsx'
 import { edgeYears } from './years.ts'
 import './timeline.css'
 import './calm.css'
@@ -23,7 +25,7 @@ const FIRST_YEAR = -5000
 export function Timeline({ segments, universes }: { segments: Segment[]; universes: Universe[] }) {
   const mode = useScreen()
   const view = useSaved(savedTimeline).value
-  const [axisKind] = useStored('axis', AXIS_KINDS)
+  const [axisKind, setAxisKind] = useStored('axis', AXIS_KINDS)
   const present = new Date().getFullYear()
   const lanes = useMemo(() => pickableLanes(universes, segments), [universes, segments])
   const shown = useMemo(() => shownLanes(lanes, view), [lanes, view])
@@ -31,7 +33,23 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
   const calm = useCalmYears({ segments, universes, shown, start, present })
 
   const plot = useRef<PlotHandle>(null)
+  const [plotView, setPlotView] = useState<View | null>(null)
   const [zoom, setZoom] = useState(1)
+  const zoomControls: ZoomControls | null = view.everything
+    ? {
+        canZoomIn: plotView?.canZoomIn ?? false,
+        canZoomOut: plotView?.canZoomOut ?? false,
+        by: (direction) => plot.current?.zoom(direction),
+        fit: () => plot.current?.fit(),
+      }
+    : mode === 'phone' || calm.noYear
+      ? null
+      : {
+          canZoomIn: canZoom(zoom).in,
+          canZoomOut: canZoom(zoom).out,
+          by: (direction) => setZoom(zoomed(zoom, direction)),
+          fit: () => setZoom(1),
+        }
 
   const tools = useRef<HTMLDivElement>(null)
   return (
@@ -54,12 +72,16 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
         </div>
         <div ref={tools} className="timeline-tools">
           {!view.everything && lanes.length > 1 && <UniversePicker key="universes" lanes={lanes} shown={shown} />}
+          <ViewOptions
+            key="options" mode={mode} view={view} lanes={lanes} shown={shown} universes={universes} present={present}
+            axisKind={axisKind} onAxis={setAxisKind} zoom={zoomControls}
+          />
         </div>
       </div>
       {view.everything ? (
         <Chunk>
           <Everything
-            plot={plot} segments={segments} universes={universes} mode={mode} start={start} axisKind={axisKind} onView={() => {}}
+            plot={plot} segments={segments} universes={universes} mode={mode} start={start} axisKind={axisKind} onView={setPlotView}
           />
         </Chunk>
       ) : (
