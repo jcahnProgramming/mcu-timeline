@@ -33,3 +33,7 @@
     opacity: 0;
   }
 }
+.toast a,
+.toast a:hover {
+  color: inherit;
+}

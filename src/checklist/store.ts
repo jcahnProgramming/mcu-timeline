@@ -2,6 +2,7 @@
 import { useMemo, useSyncExternalStore } from 'react'
 import { loadCatalog, type Catalog } from '../data/queries.ts'
 import { useDatabase, type QueryState } from '../data/useDatabase.ts'
+import { createFirstVisit } from '../firstVisit.ts'
 import { createPreferences } from '../preferences.ts'
 import { createSaved, type SavedDocument } from '../saved.ts'
 import { createTimelineView } from '../timeline/view.ts'
@@ -21,8 +22,9 @@ export const savedProgress = createSaved({
 
 export const savedPreferences = createPreferences(storage)
 export const savedTimeline = createTimelineView(storage)
+export const savedFirstVisit = createFirstVisit(storage)
 
-const documents = [savedFilters, savedProgress, savedPreferences, savedTimeline]
+const documents = [savedFilters, savedProgress, savedPreferences, savedTimeline, savedFirstVisit]
 
 // Only other tabs' changes arrive as events; this tab's own go through update().
 addEventListener('storage', (event) => {

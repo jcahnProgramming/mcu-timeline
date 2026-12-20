@@ -1,7 +1,9 @@
 // The home page's timeline. Calm by default: one lane, one era, one open year. The Everything view is the full one.
 import { lazy, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { savedTimeline, useSaved } from '../checklist/store.ts'
 import { Chunk } from '../components/Chunk.tsx'
+import { StartCard } from '../components/StartCard.tsx'
 import { formatYear } from '../data/formatDate.ts'
 import type { Segment, Universe } from '../data/queries.ts'
 import { useStored } from '../stored.ts'
@@ -51,9 +53,21 @@ export function Timeline({ segments, universes }: { segments: Segment[]; univers
           fit: () => setZoom(1),
         }
 
+  const root = useRef<HTMLDivElement>(null)
   const tools = useRef<HTMLDivElement>(null)
+  const browse = () => {
+    flushSync(() => {
+      savedTimeline.update((now) => ({ ...now, everything: false }))
+      calm.setNoYear(false)
+      calm.setYear(calm.opensAt)
+    })
+    const year = root.current!.querySelector<HTMLElement>(`.calm-year-open, [data-from="${calm.opensAt}"]`)
+    year?.focus({ preventScroll: true })
+    year?.scrollIntoView({ block: 'nearest' })
+  }
   return (
-    <div className={`timeline timeline-${mode} ${view.everything ? 'timeline-everything' : 'timeline-calm'}`}>
+    <div ref={root} className={`timeline timeline-${mode} ${view.everything ? 'timeline-everything' : 'timeline-calm'}`}>
+      <StartCard from={calm.opensAt} onBrowse={browse} />
       <div className="timeline-top">
         <div className="timeline-title">
           {view.everything ? (

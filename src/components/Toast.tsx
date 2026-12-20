@@ -4,9 +4,10 @@ import './toast.css'
 const VISIBLE_MS = 4000
 
 type Tone = 'ok' | 'error'
-type ShowToast = (message: string, tone?: Tone) => void
+/** Text, with a link in it at most. */
+type ShowToast = (message: ReactNode, tone?: Tone) => void
 /** A new id each time, so repeating a message restarts the clock and the animation. */
-type ToastMessage = { id: number; message: string; tone: Tone }
+type ToastMessage = { id: number; message: ReactNode; tone: Tone }
 
 type Toasts = {
   show: ShowToast
@@ -29,7 +30,7 @@ function Regions({ toast, setHeld }: { toast: ToastMessage | null; setHeld: (hel
         onPointerLeave={() => setHeld(false)}
       >
         <span aria-hidden="true">{tone === 'ok' ? '✓' : '!'}</span>
-        {toast.message}
+        <span>{toast.message}</span>
       </div>
     )
   return (

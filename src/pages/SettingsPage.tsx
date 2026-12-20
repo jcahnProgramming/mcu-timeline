@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { describeFilters, sameFilters, type Filters } from '../checklist/filters.ts'
 import { NO_PROGRESS, readWatched } from '../checklist/progress.ts'
-import { savedFilters, savedPreferences, savedProgress, savedTimeline, useSaved, useSelection } from '../checklist/store.ts'
+import { savedFilters, savedFirstVisit, savedPreferences, savedProgress, savedTimeline, useSaved, useSelection } from '../checklist/store.ts'
 import { DataVersion } from '../components/Layout.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Modal } from '../components/Modal.tsx'
@@ -207,6 +207,7 @@ function ProgressTools() {
   const filters = useSaved(savedFilters)
   const preferences = useSaved(savedPreferences)
   const timeline = useSaved(savedTimeline)
+  const firstVisit = useSaved(savedFirstVisit)
   const [sharing, setSharing] = useState(false)
   const nothingToShare = state.status !== 'ready' || (progress.value.watched.length === 0 && filters.value.list === null)
   const [resetting, setResetting] = useState(false)
@@ -234,7 +235,7 @@ function ProgressTools() {
       <button type="button" className="bt bt-danger" aria-disabled={ticks === 0} onClick={() => ticks > 0 && setResetting(true)}>
         Reset progress…
       </button>
-      {progress.setAside.length + filters.setAside.length + preferences.setAside.length + timeline.setAside.length > 0 && (
+      {progress.setAside.length + filters.setAside.length + preferences.setAside.length + timeline.setAside.length + firstVisit.setAside.length > 0 && (
         <>
           <h3>Set aside</h3>
           <ul className="set-aside">
@@ -250,6 +251,9 @@ function ProgressTools() {
             {timeline.setAside.map((copy) => (
               <SetAsideCopy key={copy.key} copy={copy} what="Timeline view" onDelete={() => letGo(savedTimeline, copy)} />
             ))}
+            {firstVisit.setAside.map((copy) => (
+              <SetAsideCopy key={copy.key} copy={copy} what="Start card" onDelete={() => letGo(savedFirstVisit, copy)} />
+            ))}
           </ul>
         </>
       )}
@@ -264,6 +268,26 @@ function shares(official: number, total: number): [official: number, fanPlaced: 
   const exact = (official / total) * 100
   const rounded = exact > 0 && exact < 100 ? Math.min(99, Math.max(1, Math.round(exact))) : exact
   return [rounded, 100 - rounded]
+}
+
+function StartCardAgain() {
+  const { card } = useSaved(savedFirstVisit).value
+  const toast = useToast()
+  return (
+    <p>
+      <button
+        type="button"
+        className="bt"
+        onClick={() => {
+          savedFirstVisit.update(() => ({ card: 'again' }))
+          toast(<>The start card is back on the <Link to="/">timeline</Link>.</>)
+        }}
+      >
+        Show the start card again
+      </button>
+      {card === 'again' && <span className="muted"> It’s waiting on the timeline.</span>}
+    </p>
+  )
 }
 
 function DataFacts() {
@@ -300,6 +324,7 @@ function DataFacts() {
           </dl>
         )}
       </DatabaseResult>
+      <StartCardAgain />
       <Meanings terms={['segment', 'universe', 'official', 'fan-placed']} />
     </section>
   )

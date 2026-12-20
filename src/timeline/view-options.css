@@ -76,3 +76,11 @@
   border-width: 2px;
   font-size: var(--fs-sm);
 }
+
+@media (max-width: 640px) {
+  .timeline-tools .tool {
+    gap: 6px;
+    padding: 0 9px;
+    font-size: var(--fs-sm);
+  }
+}
