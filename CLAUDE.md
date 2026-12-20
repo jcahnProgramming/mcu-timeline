@@ -19,15 +19,28 @@ Compendium entry in the same change, or else a line in [docs/compendium-terms.md
 
 ## How it fits together
 
-`data/*.yaml` → `scripts/build-db.ts` → `public/data/mcu.<hash>.db` + `manifest.json` → `src/data/db.ts` → `src/data/queries.ts`
+`data/*.yaml` → `scripts/build-db.ts` → `public/data/mcu.<hash>.db.gz` + `manifest.json` → `src/data/db.ts` → `src/data/queries.ts`
 
 - `data/images/compendium/` → `scripts/lib/images.ts` → `public/data/images/*.webp`, only for entries that have a picture.
 - `scripts/lib/schema.ts` defines the YAML fields, `validate.ts` the cross-file rules, `schema.sql` the tables.
-  Change a table or column and you must bump `SCHEMA_VERSION` in `src/data/manifest.ts`.
+  Change a table, a column or the manifest and you must bump `SCHEMA_VERSION` in `src/data/manifest.ts`.
 - `src/data/queries.ts` is the only place in the app with SQL.
 - `src/tokens.css` is the only file that names colours. It is `design/tokens/themes.css` word for word, plus our
   additions below the marked line. A test compares the two.
 - `src/data/db.ts` holds the one shared database and its loading state. Pages read it with `useDatabase`.
+
+## After a deploy
+
+Tabs stay open while a new version replaces their files. `src/newVersion.ts` gets them going again: `Chunk.tsx` and `db.ts` call it, and a small
+script in `index.html` does the same when the app's first file or styles are what is missing.
+
+- **The host puts its cache header on "not found" too.** So never `immutable`, and no longer than a day, on anything in `vercel.json`: a browser
+  that asked a moment too soon would keep the miss. A test checks. A plain reload repeats a kept miss; `fetchPastCache` doesn't.
+- A page reloads itself only when that will help: there is a newer version, or the missing file has now been fetched. Each reason counts once a tab.
+- Use `reloadPage` for a reload button, never `location.reload()`.
+- The database is packed by the build, because the host sends a `.db` as it is.
+- To check a change here: build two versions with different hashes, serve the first with the headers in `vercel.json`, open it, switch to the
+  second, then open a page not visited yet. Do it again with that page's file and the database answering 404, kept, for the first two seconds.
 
 ## Timeline
 
@@ -98,6 +111,7 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
   there stays visible; what it is doesn't. `tests/entity.test.ts` looks for leaks in every entry.
 - A shape is a part played, a tag is what happened, a colour is a universe. Their words are in `words.ts` and nowhere else.
 - Three states that must never look the same: nothing entered yet, nobody knows who had it (`CustodyUnknown`), and nothing to place (`NothingToPlace`).
+- `tests/fixtures/full-scale.ts` writes a database the size of the finished one into a copy of a build, for size and speed.
 - `tests/fixtures/busy-entries.ts` writes a very busy character and item outside the repo, to measure with.
 
 ## Checklist and saved data

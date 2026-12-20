@@ -36,10 +36,13 @@ export function fullScale(real: Dataset, films = 120, episodes = 600, entries = 
       return link ? `{${word().replace(/[{|}]/g, '')}|${id(link[2]!)}}` : piece.replace(/[^\s]+/g, word)
     }).join('')
 
+  /** A name starts with a letter, as the Compendium's list needs. */
+  const capital = (name: string) => (/^\{?\p{L}/u.test(name) ? name : `Made-up ${name}`)
+
   /** The same thing with every id and text in it replaced. */
   const copy = <T>(value: T, id: (one: string) => string): T => {
     const walk = (one: Json, key: string): Json =>
-      typeof one === 'string' ? (PROSE.has(key) ? prose(one, id) : id(one))
+      typeof one === 'string' ? (PROSE.has(key) ? (key === 'name' ? capital(prose(one, id)) : prose(one, id)) : id(one))
       : Array.isArray(one) ? one.map((each) => walk(each, key))
       : one && typeof one === 'object' ? Object.fromEntries(Object.entries(one).map(([k, v]) => [k, walk(v, k)]))
       : one

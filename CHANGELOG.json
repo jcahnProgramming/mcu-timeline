@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.8.1",
+      "date": "2026-12-20",
+      "title": "Open tabs keep up",
+      "sections": {
+        "Improved": [
+          "The data is packed before it is sent, so there is about a fifth as much of it to download, and the site starts sooner on a slow connection."
+        ],
+        "Fixed": [
+          "A tab that was open while a new version of the site went up could get stuck on “Couldn’t load this part” or “Couldn’t load the data”. It now gets the new version by itself, on the same page, with your list and ticks as they were.",
+          "“Reload the page” really does get the missing part again. Before, the browser could repeat its old answer, and only a hard refresh helped."
+        ]
+      }
+    },
+    {
       "version": "0.8.0",
       "date": "2026-12-20",
       "title": "Everyone has a timeline",
