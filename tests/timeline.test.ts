@@ -1,9 +1,6 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import initSqlJs from 'sql.js'
-import { loadDataset } from '../scripts/lib/validate.ts'
-import { createDatabase } from '../scripts/lib/write-db.ts'
 import { formatPrecision, formatYears, type SegmentDate } from '../src/data/formatDate.ts'
 import { listSegments, listUniverses, type Segment } from '../src/data/queries.ts'
 import { eraAxis, lensAxis, logAxis, nextYear, previousYear, ticksFor, yearAt, yearWidth } from '../src/timeline/axis.ts'
@@ -11,9 +8,9 @@ import { buildLanes, DESIGN_LANES } from '../src/timeline/lanes.ts'
 import { labelLimits, layOut, rowTop } from '../src/timeline/layout.ts'
 import { countLabel, edgeYears, nearestYear, relationTo, segmentsFor, spineRows, stepYear, yearContents } from '../src/timeline/years.ts'
 import { syntheticSegments } from './fixtures/synthetic-segments.ts'
+import { loadSplit } from './fixtures/split-data.ts'
 
-const SQL = await initSqlJs()
-const db = new SQL.Database(await createDatabase(loadDataset(join(import.meta.dirname, '..', 'data'))))
+const { core: db } = await loadSplit(join(import.meta.dirname, '..', 'data'))
 const segments = listSegments(db)
 const universes = listUniverses(db)
 

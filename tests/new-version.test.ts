@@ -45,3 +45,28 @@ test('the host never tells a browser to keep a file for good: it says so of miss
     }
   }
 })
+
+test('every kind of file the data is split into has its cache header, and only the manifest is asked for again each time', () => {
+  const { headers } = JSON.parse(read('vercel.json')) as { headers: { source: string; headers: { key: string; value: string }[] }[] }
+  const cacheOf = (path: string) =>
+    headers.filter(({ source }) => new RegExp(`^${source}$`).test(path)).flatMap(({ headers: pairs }) => pairs).find(({ key }) => key === 'Cache-Control')?.value
+  const DAY = 'public, max-age=86400, stale-while-revalidate=31536000'
+  for (const path of [
+    '/data/core.0123456789abcdef.json', '/data/index.0123456789abcdef.json', '/data/t/film-iron-man-2008.0123456789.json',
+    '/data/e/character-loki.0123456789.json', '/data/p/place-pinewood-studios.0123456789.json', '/data/images/character-loki.0123456789abcdef.webp',
+    '/assets/index-AbCd1234.js',
+  ]) {
+    assert.equal(cacheOf(path), DAY, path)
+  }
+  assert.equal(cacheOf('/data/manifest.json'), 'public, max-age=0, must-revalidate')
+})
+
+test('a missing data file is asked for again past the cache, and a data-only deploy reloads the page once', () => {
+  const db = read('src/data/db.ts')
+  for (const kind of ['core', 'index', 'title', 'entry', 'place']) assert.match(db, new RegExp(`${kind}: (?:async )?\\(`), kind)
+  // Every fetch of a data file goes through persist, which asks past the browser's cache after a "not found".
+  assert.equal((db.match(/fetchJson<\w+File>/g) ?? []).length, (db.match(/persist\(/g) ?? []).length)
+  assert.match(db, /claimReload\(sessionStorage, `data \$\{error\.version\}`\)/)
+  // Only for something on screen: a file fetched ahead, on a hover, never reloads the page.
+  assert.match(db, /error\.outdated && \(shown\.get\(key\) \?\? 0\) > 0/)
+})

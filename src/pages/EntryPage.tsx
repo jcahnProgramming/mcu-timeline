@@ -1,7 +1,7 @@
 // One Compendium entry: a character, item, group, concept or place in the story, or a variant with a page of its own.
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
-import type { Database } from 'sql.js'
+import type { Core } from '../data/files.ts'
 import { appearancesOf, isThere, type ShownAppearance } from '../compendium/appearances.ts'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
 import { SECTIONS, sectionOf, typeName, TypeIcon } from '../compendium/kinds.tsx'
@@ -18,9 +18,11 @@ import { PageTabs, useTab } from '../components/PageTabs.tsx'
 import { Source } from '../components/Source.tsx'
 import { NoSuchEntry, NothingToPlace } from '../components/States.tsx'
 import { formatSegmentDate } from '../data/formatDate.ts'
-import { findEntry, listSegments, loadCompendium, type Compendium, type Entry, type Found, type Segment } from '../data/queries.ts'
-import { useDatabase } from '../data/useDatabase.ts'
-import { hiddenIn, hidesSegment, shieldEntry, watchableName, type ShownEntry } from '../shield/shield.ts'
+import type { EntryDetails } from '../data/files.ts'
+import { findEntry, listSegments, type Compendium, type Entry, type Found, type FullEntry, type Segment } from '../data/queries.ts'
+import { both, itself, useCompendium, useCore, useEntryDetails } from '../data/useDatabase.ts'
+import { DatabaseResult } from '../components/States.tsx'
+import { hiddenIn, hidesSegment, shieldEntry, shieldFullEntry, watchableName, type ShownEntry, type ShownFullEntry } from '../shield/shield.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { LaneCode } from '../timeline/LaneCode.tsx'
@@ -32,10 +34,9 @@ import { EntryAppearances } from './EntryAppearances.tsx'
 import '../compendium/compendium.css'
 import './detail.css'
 
-const load = (db: Database, { id }: Found) => {
-  const compendium = loadCompendium(db)
-  return { entry: compendium.byId.get(id)!, compendium, segments: listSegments(db) }
-}
+type Source = [Core, Compendium]
+const find = ([core, compendium]: Source, id: string) => findEntry(core, compendium, id)
+const load = ([core, compendium]: Source, { id }: Found) => ({ entry: compendium.byId.get(id)!, compendium, segments: listSegments(core) })
 type Loaded = ReturnType<typeof load>
 
 const { Late: EntityTimeline, fetchEarly: fetchTimeline } = late(async () => (await import('../entity/EntityTimeline.tsx')).EntityTimeline)
@@ -51,7 +52,7 @@ export function EntryPage() {
   const { shield } = useShield()
   return (
     <DetailPage
-      id={id} find={findEntry} load={load} what="Compendium entry"
+      id={id} source={both(useCore(itself), useCompendium())} find={find} load={load} what="Compendium entry"
       name={({ entry, compendium }) => shieldEntry(entry, shield, compendium.watchableNames).name}
       notFound={<NotFound id={id} />}
     >
@@ -62,7 +63,7 @@ export function EntryPage() {
 
 function NotFound({ id }: { id: string }) {
   const { shield } = useShield()
-  const state = useDatabase(loadCompendium)
+  const state = useCompendium()
   const entries = state.status === 'ready' ? state.data.entries.map((entry) => shieldEntry(entry, shield, state.data.watchableNames)) : []
   const wanted = id.replace(/^(character|item|group|concept|story-place)-/, '')
   return <NoSuchEntry id={id}><Closest entries={closest(entries, wanted)} /></NoSuchEntry>
@@ -78,31 +79,20 @@ function EntryView({ entry, compendium, segments }: Loaded) {
   const parent = entry.parentId === null ? null : compendium.byId.get(entry.parentId)!
   if (shown.hidden) return <HiddenVariant entry={shown} parent={parent!} unlocks={names.get(entry.introducedBy!)} />
 
-  return <ShownEntryView entry={entry} shown={shown} parent={parent} compendium={compendium} segments={segments} appearances={appearancesOf(shown, segments, shield)} />
+  return <ShownEntryView key={entry.id} entry={entry} shown={shown} parent={parent} compendium={compendium} segments={segments} />
 }
 
-function ShownEntryView({ entry, shown, parent, compendium, segments, appearances: all }: {
+function ShownEntryView({ entry, shown, parent, compendium, segments }: {
   entry: Entry
   shown: ShownEntry
   parent: Entry | null
   compendium: Compendium
   segments: Segment[]
-  appearances: ShownAppearance[]
 }) {
   const names = compendium.watchableNames
-  const present = all.filter(({ type }) => isThere(type))
-  const hasVariantsTab = entry.type === 'character' && entry.variants.length > 0
-  // A concept nothing is set in has no place in time. Anyone else who is in nothing yet is an open task, and the tab says so.
-  const hasTimeline = entry.type !== 'concept' || all.length > 0
-  const [params] = useSearchParams()
-  const tabs = [
-    { id: 'overview', name: 'Overview', count: null },
-    ...(hasTimeline ? [{ id: 'timeline', name: 'Timeline', count: null }] : []),
-    ...(hasVariantsTab ? [{ id: 'variants', name: 'Variants', count: entry.variants.length }] : []),
-    { id: 'appearances', name: 'Appearances', count: present.length },
-  ]
-  const tab = useTab(tabs)
   const section = sectionOf(entry.type)
+  // The rest is in the entry's own file. Until it is here, the top of the page is.
+  const details = useEntryDetails(compendium, entry.id)
 
   return (
     <div className="page compendium">
@@ -137,19 +127,51 @@ function ShownEntryView({ entry, shown, parent, compendium, segments, appearance
         </RevealArea>
       </header>
 
-      <PageTabs of={shown.name} tabs={tabs} tab={tab} actions={<RevealAll entry={entry} appearances={all} name={shown.name} />}>
-        {!hasTimeline && params.get('tab') === 'timeline' && <NothingToPlace name={shown.name} to={`/compendium/${entry.id}`} />}
-        {tab === 'timeline' && <EntityTimeline key={entry.id} entry={entry} compendium={compendium} segments={segments} />}
-        {tab === 'overview' && (hasTimeline || params.get('tab') !== 'timeline') && <Overview entry={shown} raw={entry} parent={parent} compendium={compendium} appearances={all} />}
-        {tab === 'variants' && (
-          <>
-            <Variants entry={shown} raw={entry} names={names} appearances={all} />
-            <Meanings terms={['variant', 'universe', 'segment']} />
-          </>
-        )}
-        {tab === 'appearances' && <EntryAppearances entry={shown} appearances={all} />}
-      </PageTabs>
+      <DatabaseResult state={details} as="h2" shape="entries" what="the rest of this entry">
+        {(loaded) => <EntryBody details={loaded} id={entry.id} parent={parent} compendium={compendium} segments={segments} />}
+      </DatabaseResult>
     </div>
+  )
+}
+
+function EntryBody({ details, id, parent, compendium, segments }: {
+  details: EntryDetails
+  id: string
+  parent: Entry | null
+  compendium: Compendium
+  segments: Segment[]
+}) {
+  const { shield } = useShield()
+  const names = compendium.watchableNames
+  const entry = details.byId.get(id)!
+  const shown = shieldFullEntry(entry, shield, names)
+  const all = appearancesOf(shown, segments, shield)
+  const present = all.filter(({ type }) => isThere(type))
+  const hasVariantsTab = entry.type === 'character' && entry.variants.length > 0
+  // A concept nothing is set in has no place in time. Anyone else who is in nothing yet is an open task, and the tab says so.
+  const hasTimeline = entry.type !== 'concept' || all.length > 0
+  const [params] = useSearchParams()
+  const tabs = [
+    { id: 'overview', name: 'Overview', count: null },
+    ...(hasTimeline ? [{ id: 'timeline', name: 'Timeline', count: null }] : []),
+    ...(hasVariantsTab ? [{ id: 'variants', name: 'Variants', count: entry.variants.length }] : []),
+    { id: 'appearances', name: 'Appearances', count: present.length },
+  ]
+  const tab = useTab(tabs)
+
+  return (
+    <PageTabs of={shown.name} tabs={tabs} tab={tab} actions={<RevealAll entry={entry} appearances={all} name={shown.name} />}>
+      {!hasTimeline && params.get('tab') === 'timeline' && <NothingToPlace name={shown.name} to={`/compendium/${entry.id}`} />}
+      {tab === 'timeline' && <EntityTimeline key={entry.id} entry={entry} compendium={compendium} segments={segments} details={details} />}
+      {tab === 'overview' && (hasTimeline || params.get('tab') !== 'timeline') && <Overview entry={shown} raw={entry} parent={parent} compendium={compendium} appearances={all} />}
+      {tab === 'variants' && (
+        <>
+          <Variants entry={shown} raw={entry} names={names} appearances={all} />
+          <Meanings terms={['variant', 'universe', 'segment']} />
+        </>
+      )}
+      {tab === 'appearances' && <EntryAppearances entry={shown} appearances={all} />}
+    </PageTabs>
   )
 }
 
@@ -170,7 +192,7 @@ function HiddenVariant({ entry, parent, unlocks }: { entry: ShownEntry; parent: 
   )
 }
 
-function RevealAll({ entry, appearances, name }: { entry: Entry; appearances: ShownAppearance[]; name: string }) {
+function RevealAll({ entry, appearances, name }: { entry: FullEntry; appearances: ShownAppearance[]; name: string }) {
   const { shield, reveal } = useShield()
   const [asking, setAsking] = useState(false)
   const ids = [
@@ -207,8 +229,8 @@ function RevealAll({ entry, appearances, name }: { entry: Entry; appearances: Sh
 }
 
 function Overview({ entry, raw, parent, compendium, appearances }: {
-  entry: ShownEntry
-  raw: Entry
+  entry: ShownFullEntry
+  raw: FullEntry
   parent: Entry | null
   compendium: Compendium
   appearances: ShownAppearance[]
@@ -296,7 +318,7 @@ const RelatedList = ({ entries }: { entries: ShownEntry[] }) => (
 const SITES = { marvel: 'Marvel.com', wikipedia: 'Wikipedia', 'disney-plus': 'Disney+', other: 'Other site' } as const
 
 /** Plain links. Nothing about the other page is fetched, so nothing from it can be shown. */
-function SeeThem({ entry }: { entry: ShownEntry }) {
+function SeeThem({ entry }: { entry: ShownFullEntry }) {
   return (
     <Fold
       name={entry.type === 'character' ? 'See them elsewhere' : 'See it elsewhere'}

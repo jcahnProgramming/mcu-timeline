@@ -2,15 +2,13 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import initSqlJs from 'sql.js'
-import { loadDataset } from '../scripts/lib/validate.ts'
-import { createDatabase } from '../scripts/lib/write-db.ts'
-import { filmingForSegment, listSegments, loadCatalog } from '../src/data/queries.ts'
+import { filmingOf, listSegments, loadCatalog } from '../src/data/queries.ts'
 import { miniColumns } from '../src/pages/miniAxis.ts'
 import { coveredBy, isHidden, partName, shieldFilming, shieldSegment, shieldSegments, type Shield } from '../src/shield/shield.ts'
+import { loadSplit } from './fixtures/split-data.ts'
 
-const SQL = await initSqlJs()
-const db = new SQL.Database(await createDatabase(loadDataset(join(import.meta.dirname, '..', 'data'))))
+const loaded = await loadSplit(join(import.meta.dirname, '..', 'data'))
+const db = loaded.core
 const { watchables, recaps } = loadCatalog(db)
 const segments = listSegments(db)
 const shield = (change: Partial<Shield> = {}): Shield => ({ on: true, watched: new Set(), revealed: new Set(), ...change })
@@ -21,7 +19,7 @@ test('nothing about a hidden segment’s story is left in it', () => {
     for (const secret of [segment.name, segment.note, segment.locator, ...segment.crossovers.map(({ note }) => note)]) {
       if (secret) assert.ok(!shown.includes(JSON.stringify(secret).slice(1, -1)), `${segment.id}: ${secret}`)
     }
-    const filming = filmingForSegment(db, segment.id)!
+    const filming = filmingOf(loaded.title(segment.titleId).filming, segment.id)
     const where = JSON.stringify(shieldFilming(filming, true))
     const secrets = filming.status === 'unknown' ? [filming.note]
       : filming.status === 'known' ? filming.locations.flatMap(({ depicts, note }) => [depicts, note]) : []

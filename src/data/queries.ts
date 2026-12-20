@@ -1,6 +1,7 @@
-// Every SQL statement the app runs lives here. Components call these functions instead.
-import type { Database, SqlValue } from 'sql.js'
+// The typed data layer. Components read the data through these types and functions, and never care which file it came from:
+// see files.ts for the files and db.ts for loading them. There is no SQL in the app: the build runs it (scripts/lib/read-db.ts).
 import type { Emblem } from '../compendium/emblem.ts'
+import type { Core } from './files.ts'
 import type { SegmentDate } from './formatDate.ts'
 
 export type Placement = 'official' | 'fan-placed'
@@ -192,7 +193,10 @@ export type EntryImage = {
   file: string; width: number; height: number; alt: string; credit: string; sourceUrl: string; licence: string | null
 }
 
-/** A Compendium entry, or one variant of one. */
+/**
+ * A Compendium entry, or one variant of one, as the index has it: enough to name it, file it, find it and show its card. The
+ * rest is in its own file: see FullEntry.
+ */
 export type Entry = {
   id: string
   type: EntryType
@@ -201,15 +205,10 @@ export type Entry = {
   description: string
   descriptionRevealedBy: string | null
   aliases: { name: string; revealedBy: string | null }[]
-  playedBy: string | null
   /** A variant's home, or the universe an entry is about. Null when neither applies or no source says. */
   universe: { id: string; name: string } | null
   emblem: Emblem
   image: EntryImage | null
-  /** Empty when nobody has written it yet. */
-  bio: BioChunk[]
-  links: SeeThemLink[]
-  related: string[]
   /** Null for anything but a variant. */
   parentId: string | null
   /** Variants only: what first shows that there is such a variant. It hides all of it. */
@@ -217,137 +216,19 @@ export type Entry = {
   /** A variant with a page of its own. */
   promoted: boolean
   variants: Entry[]
+}
+
+/** All of an entry or variant, once its file is here. */
+export type FullEntry = Omit<Entry, 'variants'> & {
+  playedBy: string | null
+  /** Empty when nobody has written it yet. */
+  bio: BioChunk[]
+  links: SeeThemLink[]
+  related: string[]
+  variants: FullEntry[]
   /** Its own. An entry with variants has none: see `appearancesOf`. */
   appearances: { segmentId: string; type: AppearanceType }[]
 } & Citation
-
-type Row = Record<string, SqlValue>
-
-function all(db: Database, sql: string, params: SqlValue[] = []): Row[] {
-  const statement = db.prepare(sql, params)
-  try {
-    const rows: Row[] = []
-    while (statement.step()) rows.push(statement.getAsObject())
-    return rows
-  } finally {
-    statement.free()
-  }
-}
-
-// The columns' types and allowed values are enforced by STRICT tables and CHECKs in schema.sql.
-const text = (row: Row, column: string) => row[column] as string
-const textOrNull = (row: Row, column: string) => row[column] as string | null
-const number = (row: Row, column: string) => row[column] as number
-const numberOrNull = (row: Row, column: string) => row[column] as number | null
-
-const citation = (row: Row): Citation => ({
-  source: text(row, 'source'),
-  sourceUrl: textOrNull(row, 'source_url'),
-  locator: textOrNull(row, 'source_locator'),
-  via: textOrNull(row, 'via'),
-  viaUrl: textOrNull(row, 'via_url'),
-  verification: text(row, 'verification') as Verification,
-  verifiedBy: textOrNull(row, 'verified_by'),
-  verifiedOn: textOrNull(row, 'verified_on'),
-})
-
-/** Crossovers grouped by the watchable or segment that owns them. */
-function crossoversBy(db: Database, owner: 'watchable_id' | 'segment_id'): Map<string, Crossover[]> {
-  const rows = all(
-    db,
-    `SELECT c.${owner} AS owner, u.id, u.name, c.note
-       FROM crossovers c JOIN universes u ON u.id = c.universe_id
-      WHERE c.${owner} IS NOT NULL
-      ORDER BY u.lane_order`,
-  )
-  return groupByOwner(rows, (row) => ({
-    universeId: text(row, 'id'),
-    universeName: text(row, 'name'),
-    note: text(row, 'note'),
-  }))
-}
-
-/** Rows grouped by their `owner` column. */
-function groupByOwner<T>(rows: Row[], read: (row: Row) => T): Map<string, T[]> {
-  const groups = new Map<string, T[]>()
-  for (const row of rows) {
-    const group = groups.get(text(row, 'owner'))
-    if (group) group.push(read(row))
-    else groups.set(text(row, 'owner'), [read(row)])
-  }
-  return groups
-}
-
-/** Everything that can be ticked off, in story order, with unplaced entries last. */
-export function listWatchables(db: Database): Watchable[] {
-  const crossovers = crossoversBy(db, 'watchable_id')
-  const streaming = groupByOwner(
-    all(db, 'SELECT title_id AS owner, service FROM title_streaming ORDER BY title_id, service'),
-    (row) => text(row, 'service'),
-  )
-  const universes = groupByOwner(
-    all(
-      db,
-      `SELECT DISTINCT g.watchable_id AS owner, u.id, u.name, u.lane_order
-         FROM segments g JOIN universes u ON u.id = g.universe_id
-        ORDER BY u.lane_order`,
-    ),
-    (row) => ({ id: text(row, 'id'), name: text(row, 'name') }),
-  )
-  const rows = all(
-    db,
-    `SELECT w.id, w.name, t.id AS title_id, t.name AS title_name, t.kind, t.scope,
-            s.id AS season_id, s.name AS season_name, s.number AS season_number,
-            w.episode_number, w.release_date, w.runtime_minutes, w.note, t.note AS title_note,
-            w.story_order, w.story_placement, w.story_note,
-            src.name AS source, src.url AS source_url, w.story_source_locator AS source_locator,
-            via.name AS via, via.url AS via_url, w.story_verification AS verification,
-            w.story_verified_by AS verified_by, w.story_verified_on AS verified_on
-       FROM watchables w
-       JOIN titles t ON t.id = w.title_id
-       LEFT JOIN seasons s ON s.id = w.season_id
-       LEFT JOIN sources src ON src.id = w.story_source_id
-       LEFT JOIN sources via ON via.id = w.story_source_via_id
-      ORDER BY w.story_order IS NULL, w.story_order, w.release_date, w.id`,
-  )
-  return rows.map((row) => {
-    const seasonId = textOrNull(row, 'season_id')
-    const key = numberOrNull(row, 'story_order')
-    return {
-      id: text(row, 'id'),
-      name: text(row, 'name'),
-      titleId: text(row, 'title_id'),
-      titleName: text(row, 'title_name'),
-      kind: text(row, 'kind') as TitleKind,
-      scope: text(row, 'scope') as Scope,
-      episode:
-        seasonId === null
-          ? null
-          : {
-              seasonId,
-              seasonName: text(row, 'season_name'),
-              season: number(row, 'season_number'),
-              number: number(row, 'episode_number'),
-            },
-      releaseDate: text(row, 'release_date'),
-      runtimeMinutes: numberOrNull(row, 'runtime_minutes'),
-      storyOrder:
-        key === null
-          ? null
-          : {
-              key,
-              placement: text(row, 'story_placement') as Placement,
-              note: textOrNull(row, 'story_note'),
-              ...citation(row),
-            },
-      streaming: streaming.get(text(row, 'title_id')) ?? [],
-      universes: universes.get(text(row, 'id')) ?? [],
-      titleNote: textOrNull(row, 'title_note'),
-      note: textOrNull(row, 'note'),
-      crossovers: crossovers.get(text(row, 'id')) ?? [],
-    }
-  })
-}
 
 /** Everything a saved list or saved progress is read against. */
 export type Catalog = {
@@ -356,24 +237,6 @@ export type Catalog = {
   /** Retired ids, each with the live id that replaced it. */
   aliases: Map<string, string>
   recaps: Recap[]
-}
-
-const catalogs = new WeakMap<Database, Catalog>()
-
-/** Read once per database, because the masthead, the year panel and the checklist all need it at the same time. */
-export function loadCatalog(db: Database): Catalog {
-  let catalog = catalogs.get(db)
-  if (!catalog) {
-    const aliases = all(db, 'SELECT old_id, new_id FROM id_aliases')
-    catalog = {
-      watchables: listWatchables(db),
-      universes: listUniverses(db),
-      aliases: new Map(aliases.map((row) => [text(row, 'old_id'), text(row, 'new_id')])),
-      recaps: listRecaps(db),
-    }
-    catalogs.set(db, catalog)
-  }
-  return catalog
 }
 
 export type DataSummary = {
@@ -389,217 +252,25 @@ export type DataSummary = {
   fanPlaced: number
 }
 
-export function summarizeData(db: Database): DataSummary {
-  const [row] = all(
-    db,
-    `SELECT (SELECT count(*) FROM titles) AS titles,
-            (SELECT count(*) FROM watchables WHERE season_id IS NOT NULL) AS episodes,
-            (SELECT count(*) FROM segments) AS segments,
-            (SELECT count(*) FROM universes) AS universes,
-            (SELECT count(*) FROM places) AS places,
-            (SELECT count(*) FROM sources) AS sources,
-            (SELECT count(*) FROM entries WHERE parent_id IS NOT NULL) AS variants,
-            (SELECT count(*) FROM segments WHERE placement = 'official') AS official,
-            (SELECT count(*) FROM segments WHERE placement = 'fan-placed') AS fan_placed`,
-  )
-  const count = (column: string) => number(row!, column)
-  return {
-    titles: count('titles'),
-    episodes: count('episodes'),
-    segments: count('segments'),
-    universes: count('universes'),
-    places: count('places'),
-    sources: count('sources'),
-    variants: count('variants'),
-    official: count('official'),
-    fanPlaced: count('fan_placed'),
-  }
-}
+/** Everything that can be ticked off, in story order, with unplaced entries last. Read once, when core arrives. */
+export const loadCatalog = (core: Core): Catalog => core.catalog
 
-function segmentDate(row: Row): SegmentDate {
-  const kind = text(row, 'time_kind')
-  if (kind === 'outside-time' || kind === 'undated') return { kind }
-  const part = (edge: 'start' | 'end') => ({
-    year: number(row, `${edge}_year`),
-    month: numberOrNull(row, `${edge}_month`),
-    day: numberOrNull(row, `${edge}_day`),
-  })
-  return {
-    kind: 'dated',
-    start: part('start'),
-    end: part('end'),
-    approximate: text(row, 'date_precision') === 'approximate',
-    asStated: textOrNull(row, 'as_stated'),
-  }
-}
+/** Worked out by the build, over the whole data. */
+export const summarizeData = (core: Core): DataSummary => core.summary
 
 /** Every universe in lane order, including any with no segments yet. */
-export function listUniverses(db: Database): Universe[] {
-  return all(db, 'SELECT id, name, kind, description FROM universes ORDER BY lane_order').map((row) => ({
-    id: text(row, 'id'),
-    name: text(row, 'name'),
-    kind: text(row, 'kind') as Universe['kind'],
-    description: text(row, 'description'),
-  }))
-}
+export const listUniverses = (core: Core): Universe[] => core.catalog.universes
 
 /**
  * Every segment, or one title's: dated ones by start date, then outside time, then undated; by lane within each.
  */
-export function listSegments(db: Database, titleId: string | null = null): Segment[] {
-  const crossovers = crossoversBy(db, 'segment_id')
-  const rows = all(
-    db,
-    `SELECT g.id, g.name, g.name_linked, g.watchable_id, g.universe_id,
-            row_number() OVER (PARTITION BY g.watchable_id ORDER BY g.position) AS part,
-            count(*) OVER (PARTITION BY g.watchable_id) AS parts, u.name AS universe_name, u.designation,
-            g.time_kind, g.start_year, g.start_month, g.start_day, g.end_year, g.end_month, g.end_day,
-            g.date_precision, g.as_stated, g.placement, g.note,
-            t.id AS title_id, t.name AS title_name, t.kind AS title_kind,
-            s.number AS season_number, w.episode_number, w.name AS watchable_name,
-            src.name AS source, src.url AS source_url, g.source_locator,
-            via.name AS via, via.url AS via_url, g.verification, g.verified_by, g.verified_on
-       FROM segments g
-       JOIN universes u ON u.id = g.universe_id
-       JOIN watchables w ON w.id = g.watchable_id
-       JOIN titles t ON t.id = w.title_id
-       LEFT JOIN seasons s ON s.id = w.season_id
-       JOIN sources src ON src.id = g.source_id
-       LEFT JOIN sources via ON via.id = g.source_via_id
-      WHERE ?1 IS NULL OR t.id = ?1
-      ORDER BY CASE g.time_kind WHEN 'dated' THEN 0 WHEN 'outside-time' THEN 1 ELSE 2 END,
-               g.start_year, u.lane_order, g.start_month, g.start_day,
-               w.story_order IS NULL, w.story_order, g.position, g.id`,
-    [titleId],
-  )
-  return rows.map((row) => {
-    const season = numberOrNull(row, 'season_number')
-    return {
-      id: text(row, 'id'),
-      name: text(row, 'name'),
-      linkedName: textOrNull(row, 'name_linked') ?? text(row, 'name'),
-      part: number(row, 'part'),
-      parts: number(row, 'parts'),
-      watchableId: text(row, 'watchable_id'),
-      titleId: text(row, 'title_id'),
-      titleName: text(row, 'title_name'),
-      titleKind: text(row, 'title_kind') as TitleKind,
-      episode:
-        season === null ? null : { season, number: number(row, 'episode_number'), name: text(row, 'watchable_name') },
-      universeId: text(row, 'universe_id'),
-      universeName: text(row, 'universe_name'),
-      universeDesignation: textOrNull(row, 'designation'),
-      date: segmentDate(row),
-      placement: text(row, 'placement') as Placement,
-      note: textOrNull(row, 'note'),
-      crossovers: crossovers.get(text(row, 'id')) ?? [],
-      ...citation(row),
-    }
-  })
+export function listSegments(core: Core, titleId: string | null = null): Segment[] {
+  return titleId === null ? core.segments : core.segments.filter((segment) => segment.titleId === titleId)
 }
 
-function listRecaps(db: Database): Recap[] {
-  return all(
-    db,
-    `SELECT id, url, kind, label, channel, checked_on, coalesce(watchable_id, season_id, title_id) AS owner_id,
-            CASE WHEN watchable_id IS NOT NULL THEN 'episode' WHEN season_id IS NOT NULL THEN 'season' ELSE 'title' END AS owner_kind
-       FROM recaps
-      ORDER BY kind = 'curated', id`,
-  ).map((row) => ({
-    id: text(row, 'id'),
-    url: text(row, 'url'),
-    kind: text(row, 'kind') as Recap['kind'],
-    label: text(row, 'label'),
-    channel: text(row, 'channel'),
-    checkedOn: text(row, 'checked_on'),
-    ownerId: text(row, 'owner_id'),
-    ownerKind: text(row, 'owner_kind') as Recap['ownerKind'],
-  }))
-}
-
-const place = (row: Row): Place => ({
-  id: text(row, 'id'),
-  name: text(row, 'name'),
-  kind: text(row, 'kind') as Place['kind'],
-  city: text(row, 'city'),
-  region: text(row, 'region'),
-  country: text(row, 'country'),
-  latitude: number(row, 'latitude'),
-  longitude: number(row, 'longitude'),
-})
-
-/** Where a segment was filmed. Null if there is no such segment. */
-export function filmingForSegment(db: Database, segmentId: string): Filming | null {
-  const [segment] = all(db, 'SELECT filming_status, filming_note FROM segments WHERE id = ?', [segmentId])
-  if (!segment) return null
-  const status = text(segment, 'filming_status') as Filming['status']
-  if (status === 'not-researched') return { status }
-  if (status === 'unknown') return { status, note: text(segment, 'filming_note') }
-
-  const rows = all(
-    db,
-    `SELECT p.id, p.name, p.kind, p.city, p.region, p.country, p.latitude, p.longitude, f.depicts, f.note,
-            src.name AS source, src.url AS source_url, f.source_locator,
-            via.name AS via, via.url AS via_url, f.verification, f.verified_by, f.verified_on
-       FROM filming_locations f
-       JOIN places p ON p.id = f.place_id
-       JOIN sources src ON src.id = f.source_id
-       LEFT JOIN sources via ON via.id = f.source_via_id
-      WHERE f.segment_id = ?
-      ORDER BY f.position`,
-    [segmentId],
-  )
-  return {
-    status,
-    locations: rows.map((row) => ({
-      place: place(row),
-      depicts: textOrNull(row, 'depicts'),
-      note: textOrNull(row, 'note'),
-      ...citation(row),
-    })),
-  }
-}
-
-/** Everything filmed at a place, in story order. Empty if nothing was, or there is no such place. */
-export function segmentsFilmedAt(db: Database, placeId: string): SegmentAtPlace[] {
-  const segments = new Map(listSegments(db).map((segment) => [segment.id, segment]))
-  return all(
-    db,
-    `SELECT f.segment_id, f.depicts, f.note,
-            src.name AS source, src.url AS source_url, f.source_locator,
-            via.name AS via, via.url AS via_url, f.verification, f.verified_by, f.verified_on
-       FROM filming_locations f
-       JOIN segments g ON g.id = f.segment_id
-       JOIN watchables w ON w.id = g.watchable_id
-       JOIN sources src ON src.id = f.source_id
-       LEFT JOIN sources via ON via.id = f.source_via_id
-      WHERE f.place_id = ?
-      ORDER BY w.story_order IS NULL, w.story_order, g.position, g.id`,
-    [placeId],
-  ).map((row) => ({
-    segment: segments.get(text(row, 'segment_id'))!,
-    filming: { depicts: textOrNull(row, 'depicts'), note: textOrNull(row, 'note'), ...citation(row) },
-  }))
-}
-
-/** A place findPlace has found. */
-export function placeDetail(db: Database, id: string): PlaceDetail {
-  const [row] = all(
-    db,
-    `SELECT p.*, src.name AS source, src.url AS source_url
-       FROM places p JOIN sources src ON src.id = p.coordinates_source_id WHERE p.id = ?`,
-    [id],
-  )
-  return {
-    ...place(row!),
-    note: textOrNull(row!, 'note'),
-    coordinatesFrom: {
-      source: text(row!, 'source'),
-      url: textOrNull(row!, 'source_url'),
-      locator: textOrNull(row!, 'coordinates_source_locator'),
-    },
-  }
-}
+/** Where a segment was filmed, from its title's file. */
+export const filmingOf = (filming: ReadonlyMap<string, Filming>, segmentId: string): Filming =>
+  filming.get(segmentId) ?? { status: 'not-researched' }
 
 /** 'not-found': there are entries, but not this one. 'nothing-entered': there are none of its kind at all. */
 export type Found = {
@@ -610,41 +281,36 @@ export type Found = {
 }
 export type Lookup = Found | 'not-found' | 'nothing-entered'
 
-function lookUp(db: Database, table: 'titles' | 'places' | 'entries', select: string, id: string): Lookup {
-  // A retired id still finds the entry that replaced it.
-  const [alias] = all(db, 'SELECT new_id FROM id_aliases WHERE old_id = ?', [id])
-  const live = alias ? text(alias, 'new_id') : id
-  const [row] = all(db, select, [live])
-  if (row) return { id: live, name: text(row, 'name'), context: textOrNull(row, 'context') }
-  return all(db, `SELECT 1 FROM ${table} LIMIT 1`).length === 0 ? 'nothing-entered' : 'not-found'
-}
+/** A retired id still finds the thing that replaced it. */
+const live = (core: Core, id: string) => core.catalog.aliases.get(id) ?? id
 
 /** Names a title, season or episode. For the last two, `context` is the series. */
-export const findTitle = (db: Database, id: string): Lookup =>
-  lookUp(
-    db,
-    'titles',
-    `SELECT name, NULL AS context FROM titles WHERE id = ?1
-     UNION ALL
-     SELECT s.name, t.name FROM seasons s JOIN titles t ON t.id = s.title_id WHERE s.id = ?1
-     UNION ALL
-     SELECT w.name, t.name || ', season ' || s.number || ' episode ' || w.episode_number
-       FROM watchables w JOIN seasons s ON s.id = w.season_id JOIN titles t ON t.id = w.title_id
-      WHERE w.id = ?1`,
-    id,
-  )
+export function findTitle(core: Core, wanted: string): Lookup {
+  const id = live(core, wanted)
+  const title = core.titles.get(id)
+  if (title) return { id, name: title.name, context: null }
+  const season = core.seasons.get(id)
+  if (season) return { id, name: season.name, context: core.titles.get(season.titleId)!.name }
+  const episode = core.catalog.watchables.find((one) => one.id === id && one.episode !== null)
+  if (episode) return { id, name: episode.name, context: `${episode.titleName}, season ${episode.episode!.season} episode ${episode.episode!.number}` }
+  return core.titles.size === 0 ? 'nothing-entered' : 'not-found'
+}
 
 /** Names a filming place. `context` is where it is. */
-export const findPlace = (db: Database, id: string): Lookup =>
-  lookUp(db, 'places', `SELECT name, city || ', ' || region || ', ' || country AS context FROM places WHERE id = ?1`, id)
+export function findPlace(core: Core, wanted: string): Lookup {
+  const id = live(core, wanted)
+  const place = core.places.get(id)
+  if (place) return { id, name: place.name, context: `${place.city}, ${place.region}, ${place.country}` }
+  return core.places.size === 0 ? 'nothing-entered' : 'not-found'
+}
 
 export type Compendium = {
   /** In alphabetical order, leaving out "The", with variants inside their entry. */
   entries: Entry[]
   /** Every entry and every variant. */
   byId: Map<string, Entry>
-  /** Who and what is in each segment, in the order it was entered. */
-  inSegment: Map<string, { id: string; type: AppearanceType }[]>
+  /** The hash in each entry's file name. Only an entry has one: its variants are in it. */
+  files: ReadonlyMap<string, string>
   /** What to call the film or episode that gives something away: "Loki S1 E1". */
   watchableNames: Map<string, string>
 }
@@ -652,165 +318,13 @@ export type Compendium = {
 /** "The Avengers" is under A, and "S.H.I.E.L.D." under S. */
 export const sortingName = (name: string) => name.replace(/^(?:the|dr\.|mr\.) /i, '').replace(/^[^\p{L}\p{N}]+/u, '')
 
-const compendiums = new WeakMap<Database, Compendium>()
-
-/** Read once per database. Nothing in it has been through the shield: see shield.ts. */
-export function loadCompendium(db: Database): Compendium {
-  const known = compendiums.get(db)
-  if (known) return known
-
-  const aliases = groupByOwner(
-    all(db, 'SELECT entry_id AS owner, name, watchable_id FROM entry_aliases ORDER BY entry_id, position'),
-    (row) => ({ name: text(row, 'name'), revealedBy: textOrNull(row, 'watchable_id') }),
-  )
-  const bios = groupByOwner(
-    all(
-      db,
-      `SELECT b.entry_id AS owner, b.watchable_id, b.text, src.name AS source, src.url AS source_url, b.source_locator,
-              via.name AS via, via.url AS via_url, b.verification, b.verified_by, b.verified_on
-         FROM bio_chunks b
-         JOIN sources src ON src.id = b.source_id
-         LEFT JOIN sources via ON via.id = b.source_via_id
-        ORDER BY b.entry_id, b.position`,
-    ),
-    (row): BioChunk => ({ revealedBy: textOrNull(row, 'watchable_id'), text: text(row, 'text'), ...citation(row) }),
-  )
-  const links = groupByOwner(
-    all(db, 'SELECT entry_id AS owner, kind, label, url, checked_on FROM entry_links ORDER BY entry_id, position'),
-    (row): SeeThemLink => ({
-      kind: text(row, 'kind') as SeeThemLink['kind'], label: text(row, 'label'), url: text(row, 'url'), checkedOn: text(row, 'checked_on'),
-    }),
-  )
-  const related = groupByOwner(
-    all(db, 'SELECT entry_id AS owner, related_id FROM related_entries ORDER BY entry_id, position'),
-    (row) => text(row, 'related_id'),
-  )
-  const appearances = all(
-    db,
-    `SELECT a.segment_id, a.entry_id, a.type
-       FROM appearances a JOIN segments g ON g.id = a.segment_id JOIN watchables w ON w.id = g.watchable_id
-      ORDER BY w.story_order IS NULL, w.story_order, g.position, a.segment_id, a.position`,
-  ).map((row) => ({ segmentId: text(row, 'segment_id'), id: text(row, 'entry_id'), type: text(row, 'type') as AppearanceType }))
-  const appearancesOfEntry = Map.groupBy(appearances, ({ id }) => id)
-
-  const everyone = all(
-    db,
-    `SELECT e.*, u.name AS universe_name, src.name AS source, src.url AS source_url, via.name AS via, via.url AS via_url
-       FROM entries e
-       LEFT JOIN universes u ON u.id = e.universe_id
-       JOIN sources src ON src.id = e.source_id
-       LEFT JOIN sources via ON via.id = e.source_via_id
-      ORDER BY e.parent_id, e.position, e.id`,
-  ).map((row): Entry => {
-    const id = text(row, 'id')
-    const universeId = textOrNull(row, 'universe_id')
-    const file = textOrNull(row, 'image_file')
-    return {
-      id,
-      type: text(row, 'type') as EntryType,
-      subtype: textOrNull(row, 'subtype') as EntrySubtype | null,
-      name: text(row, 'name'),
-      description: text(row, 'description'),
-      descriptionRevealedBy: textOrNull(row, 'description_watchable_id'),
-      aliases: aliases.get(id) ?? [],
-      playedBy: textOrNull(row, 'played_by'),
-      universe: universeId === null ? null : { id: universeId, name: text(row, 'universe_name') },
-      emblem: {
-        monogram: text(row, 'monogram'), pattern: text(row, 'pattern') as Emblem['pattern'], lane: text(row, 'lane') as Emblem['lane'],
-      },
-      image:
-        file === null
-          ? null
-          : {
-              file, width: number(row, 'image_width'), height: number(row, 'image_height'), alt: text(row, 'image_alt'),
-              credit: text(row, 'image_credit'), sourceUrl: text(row, 'image_source_url'), licence: textOrNull(row, 'image_licence'),
-            },
-      bio: bios.get(id) ?? [],
-      links: links.get(id) ?? [],
-      related: related.get(id) ?? [],
-      parentId: textOrNull(row, 'parent_id'),
-      introducedBy: textOrNull(row, 'introduced_watchable_id'),
-      promoted: number(row, 'promoted') === 1,
-      variants: [],
-      appearances: (appearancesOfEntry.get(id) ?? []).map(({ segmentId, type }) => ({ segmentId, type })),
-      ...citation(row),
-    }
-  })
-  const byId = new Map(everyone.map((entry) => [entry.id, entry]))
-  for (const entry of everyone) if (entry.parentId !== null) byId.get(entry.parentId)!.variants.push(entry)
-
-  const inSegment: Compendium['inSegment'] = new Map()
-  for (const { segmentId, id, type } of appearances) {
-    const inside = inSegment.get(segmentId)
-    if (inside) inside.push({ id, type })
-    else inSegment.set(segmentId, [{ id, type }])
-  }
-
-  const compendium = {
-    entries: everyone
-      .filter((entry) => entry.parentId === null)
-      .sort((a, b) => sortingName(a.name).localeCompare(sortingName(b.name), 'en') || (a.id < b.id ? -1 : 1)),
-    byId,
-    inSegment,
-    watchableNames: new Map(
-      loadCatalog(db).watchables.map(({ id, titleName, episode }) => [id, episode ? `${titleName} S${episode.season} E${episode.number}` : titleName]),
-    ),
-  }
-  compendiums.set(db, compendium)
-  return compendium
+/** Names a Compendium entry or variant. For a variant, `context` is its entry's id. */
+export function findEntry(core: Core, compendium: Compendium, wanted: string): Lookup {
+  const id = live(core, wanted)
+  const entry = compendium.byId.get(id)
+  if (entry) return { id, name: entry.name, context: entry.parentId }
+  return compendium.byId.size === 0 ? 'nothing-entered' : 'not-found'
 }
 
-const CITED = `src.name AS source, src.url AS source_url, f.source_locator, via.name AS via, via.url AS via_url,
-            f.verification, f.verified_by, f.verified_on`
-const CITED_FROM = 'JOIN sources src ON src.id = f.source_id LEFT JOIN sources via ON via.id = f.source_via_id'
-
-const lives = new WeakMap<Database, Lives>()
-
-/** Read once per database, when someone first opens a timeline in the Compendium. */
-export function loadLives(db: Database): Lives {
-  const known = lives.get(db)
-  if (known) return known
-  const holder = (row: Row, column: 'holder' | 'from'): Holder => {
-    const kind = text(row, `${column}_kind`) as Holder['kind']
-    return kind === 'entry' ? { kind, id: text(row, `${column}_id`) } : { kind }
-  }
-  const inStoryOrder = (table: string, columns: string) =>
-    all(
-      db,
-      `SELECT f.segment_id, ${columns}, ${CITED}
-         FROM ${table} f JOIN segments g ON g.id = f.segment_id JOIN watchables w ON w.id = g.watchable_id ${CITED_FROM}
-        ORDER BY w.story_order IS NULL, w.story_order, g.position, f.segment_id, f.position`,
-    )
-  const read: Lives = {
-    events: inStoryOrder('life_events', 'f.entry_id, f.kind, f.text, f.to_universe_id').map((row) => ({
-      segmentId: text(row, 'segment_id'), entryId: text(row, 'entry_id'), kind: text(row, 'kind') as EventKind, text: text(row, 'text'),
-      to: textOrNull(row, 'to_universe_id'), ...citation(row),
-    })),
-    custody: all(db, `SELECT f.*, ${CITED} FROM custody f ${CITED_FROM} ORDER BY f.item_id, f.position`).map((row) => ({
-      segmentId: text(row, 'segment_id'), itemId: text(row, 'item_id'), holder: holder(row, 'holder'), how: text(row, 'how') as HandoverKind,
-      from: row['from_kind'] === null ? null : holder(row, 'from'), text: textOrNull(row, 'text'), orderNote: textOrNull(row, 'order_note'),
-      ...citation(row),
-    })),
-    locations: inStoryOrder('story_locations', 'f.entry_id, f.place_id').map((row) => ({
-      segmentId: text(row, 'segment_id'), entryId: text(row, 'entry_id'), placeId: text(row, 'place_id'), ...citation(row),
-    })),
-    memberships: inStoryOrder('memberships', 'f.entry_id, f.group_id, f.how').map((row) => ({
-      segmentId: text(row, 'segment_id'), entryId: text(row, 'entry_id'), groupId: text(row, 'group_id'),
-      how: text(row, 'how') as Membership['how'], ...citation(row),
-    })),
-    origins: all(db, `SELECT f.*, ${CITED} FROM variant_origins f ${CITED_FROM} ORDER BY f.entry_id`).map((row) => ({
-      id: text(row, 'entry_id'), fromId: text(row, 'from_id'), segmentId: text(row, 'segment_id'), kind: text(row, 'kind') as Origin['kind'],
-      ...citation(row),
-    })),
-    appearanceSources: new Map(
-      all(db, `SELECT f.segment_id, f.entry_id, ${CITED} FROM appearances f ${CITED_FROM}`)
-        .map((row) => [appearanceKey(text(row, 'segment_id'), text(row, 'entry_id')), citation(row)]),
-    ),
-  }
-  lives.set(db, read)
-  return read
-}
-
-/** Names a Compendium entry or variant. */
-export const findEntry = (db: Database, id: string): Lookup =>
-  lookUp(db, 'entries', 'SELECT name, parent_id AS context FROM entries WHERE id = ?1', id)
+/** The entry whose file holds this entry or variant. */
+export const fileOwner = (compendium: Compendium, id: string) => compendium.byId.get(id)?.parentId ?? id

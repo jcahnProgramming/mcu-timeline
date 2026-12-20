@@ -14,7 +14,7 @@ import { savedFilters, setDraft, useSelection, useWatched } from '../checklist/s
 import { MixedCheckbox } from '../checklist/Tick.tsx'
 import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
 import { loadCatalog, type Catalog, type Watchable } from '../data/queries.ts'
-import { useDatabase } from '../data/useDatabase.ts'
+import { useCore } from '../data/useDatabase.ts'
 import { ShieldedNote } from '../shield/Reveal.tsx'
 import { LaneCode } from '../timeline/LaneCode.tsx'
 import { laneStyle } from '../timeline/lanes.ts'
@@ -30,7 +30,7 @@ const FIRST_UP = 5
 export function BuilderPage() {
   usePageTitle('Build a list')
   return (
-    <DatabaseResult state={useDatabase(loadCatalog)}>
+    <DatabaseResult state={useCore(loadCatalog)}>
       {(catalog) =>
         catalog.watchables.length === 0 ? (
           <NotEnteredYet as="h1">The database loaded, but there is nothing in it to build a list from.</NotEnteredYet>

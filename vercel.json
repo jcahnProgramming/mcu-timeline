@@ -6,11 +6,8 @@
   "rewrites": [{ "source": "/((?!data/|assets/).*)", "destination": "/index.html" }],
   "headers": [
     {
-      "source": "/data/mcu.(.*)",
-      "headers": [
-        { "key": "Content-Type", "value": "application/gzip" },
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=31536000" }
-      ]
+      "source": "/data/(core\\.|index\\.|t/|e/|p/)(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=31536000" }]
     },
     {
       "source": "/data/images/(.*)",
@@ -23,10 +20,6 @@
     {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=31536000" }]
-    },
-    {
-      "source": "/assets/(.*).wasm",
-      "headers": [{ "key": "Content-Type", "value": "application/wasm" }]
     }
   ]
 }

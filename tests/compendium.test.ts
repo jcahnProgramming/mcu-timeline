@@ -5,28 +5,26 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { after, beforeEach, test } from 'node:test'
 import sharp from 'sharp'
-import initSqlJs from 'sql.js'
 import { MAX_IMAGE_BYTES, MAX_IMAGE_SIDE, readyImages } from '../scripts/lib/images.ts'
 import { DataError, loadDataset } from '../scripts/lib/validate.ts'
-import { createDatabase } from '../scripts/lib/write-db.ts'
 import { appearancesOf } from '../src/compendium/appearances.ts'
 import { compendiumChip, compendiumLabel, countCompendium } from '../src/compendium/counts.ts'
 import { defaultMonogram } from '../src/compendium/emblem.ts'
 import { hrefOf } from '../src/compendium/links.ts'
 import { hasStrayBrace, linkedIds, parseLinked, plainText } from '../src/compendium/markup.ts'
 import { closest, search } from '../src/compendium/search.ts'
-import { findEntry, listSegments, loadCompendium, loadLives, sortingName, type Entry } from '../src/data/queries.ts'
-import { hiddenIn, shieldEntry, shownInSegment, type Shield } from '../src/shield/shield.ts'
+import { findEntry, listSegments, sortingName, type FullEntry } from '../src/data/queries.ts'
+import { hiddenIn, shieldEntry, shieldFullEntry, shownInSegment, type Shield } from '../src/shield/shield.ts'
+import { loadSplit } from './fixtures/split-data.ts'
 
 const realData = join(import.meta.dirname, '..', 'data')
 const temp = mkdtempSync(join(tmpdir(), 'mcu-compendium-'))
 const dir = join(temp, 'data')
 
-const SQL = await initSqlJs()
-const db = new SQL.Database(await createDatabase(loadDataset(realData)))
-const compendium = loadCompendium(db)
+const loaded = await loadSplit(realData)
+const { compendium, full } = loaded
 const names = compendium.watchableNames
-const segments = listSegments(db)
+const segments = listSegments(loaded.core)
 const everyone = [...compendium.byId.values()]
 const entry = (id: string) => compendium.byId.get(id)!
 const shield = (change: Partial<Shield> = {}): Shield => ({ on: true, watched: new Set(), revealed: new Set(), ...change })
@@ -114,7 +112,7 @@ test('custody that two titles could both come first in has to say which, or say 
 })
 
 test('who had the Tesseract is in the order it happened, and what no film shows stays unknown', () => {
-  const held = loadLives(db).custody.filter(({ itemId }) => itemId === 'item-tesseract/616')
+  const held = loaded.entry('item-tesseract').lives.custody.filter(({ itemId }) => itemId === 'item-tesseract/616')
   assert.deepEqual(held.map(({ holder, how }) => [holder.kind === 'entry' ? holder.id : holder.kind, how]), [
     ['character-church-keeper', 'held'], ['character-johann-schmidt', 'taken'], ['character-johann-schmidt', 'kept'],
     ['nobody', 'lost'], ['character-howard-stark', 'found'], ['character-wendy-lawson', 'held'], ['nobody', 'lost'], ['nobody', 'kept'],
@@ -195,13 +193,13 @@ test('only counts.ts counts the Compendium', () => {
 })
 
 test('entries and variants are found by id', () => {
-  assert.deepEqual(findEntry(db, 'character-loki'), { id: 'character-loki', name: 'Loki', context: null })
-  assert.equal((findEntry(db, 'character-deadpool/dogpool') as { name: string }).name, 'Dogpool')
-  assert.equal(findEntry(db, 'character-nope'), 'not-found')
+  assert.deepEqual(findEntry(loaded.core, compendium, 'character-loki'), { id: 'character-loki', name: 'Loki', context: null })
+  assert.equal((findEntry(loaded.core, compendium, 'character-deadpool/dogpool') as { name: string }).name, 'Dogpool')
+  assert.equal(findEntry(loaded.core, compendium, 'character-nope'), 'not-found')
 })
 
 /** Everything about an entry that a title gives away, with the variants that are secrets themselves. */
-function secretsOf(one: Entry): string[] {
+function secretsOf(one: FullEntry): string[] {
   const own = [
     one.descriptionRevealedBy && one.description,
     ...one.aliases.filter(({ revealedBy }) => revealedBy).map(({ name }) => name),
@@ -213,19 +211,23 @@ function secretsOf(one: Entry): string[] {
 }
 
 test('nothing a title gives away is left in an entry until it is watched', () => {
-  for (const one of compendium.entries) {
-    const shown = shieldEntry(one, shield(), names)
+  for (const one of compendium.entries.map(({ id }) => full(id))) {
+    // The card and the page: what the index gives, and all of it once the entry's file is here.
+    const card = JSON.stringify(shieldEntry(one, shield(), names))
+    const shown = shieldFullEntry(one, shield(), names)
     // Someone who plays a variant that may be shown isn't a secret.
     const open = new Set(shown.variants.filter(({ hidden }) => !hidden).map(({ playedBy }) => playedBy))
     const text = JSON.stringify(shown)
     for (const secret of secretsOf(one)) {
-      if (!open.has(secret)) assert.ok(!text.includes(JSON.stringify(secret).slice(1, -1)), `${one.id}: ${secret}`)
+      if (open.has(secret)) continue
+      assert.ok(!text.includes(JSON.stringify(secret).slice(1, -1)), `${one.id}: ${secret}`)
+      assert.ok(!card.includes(JSON.stringify(secret).slice(1, -1)), `${one.id}'s card: ${secret}`)
     }
   }
 })
 
 test('a variant from an unwatched title says only which title it is from', () => {
-  const dogpool = shieldEntry(entry('character-deadpool/dogpool'), shield(), names)
+  const dogpool = shieldFullEntry(full('character-deadpool/dogpool'), shield(), names)
   assert.equal(dogpool.name, 'A variant from Deadpool & Wolverine')
   assert.ok(dogpool.hidden)
   assert.deepEqual([dogpool.universe, dogpool.playedBy, dogpool.description, dogpool.image, dogpool.links, dogpool.bio], [null, null, null, null, [], []])
@@ -237,10 +239,10 @@ test('a variant from an unwatched title says only which title it is from', () =>
 })
 
 test('watching the title, or revealing everything, opens the whole entry', () => {
-  const loki = entry('character-loki')
-  const whole = shieldEntry(loki, shield({ on: false }), names)
-  const watched = shieldEntry(loki, shield({ watched: new Set(['series-loki/s01/e01']) }), names)
-  const revealed = shieldEntry(loki, shield({ revealed: new Set(hiddenIn(loki, shield())) }), names)
+  const loki = full('character-loki')
+  const whole = shieldFullEntry(loki, shield({ on: false }), names)
+  const watched = shieldFullEntry(loki, shield({ watched: new Set(['series-loki/s01/e01']) }), names)
+  const revealed = shieldFullEntry(loki, shield({ revealed: new Set(hiddenIn(loki, shield())) }), names)
   for (const shown of [watched, revealed]) {
     assert.ok(shown.bio.every(({ text }) => text !== null))
     assert.deepEqual(shown.variants.map(({ name }) => name), whole.variants.map(({ name }) => name))
@@ -250,18 +252,19 @@ test('watching the title, or revealing everything, opens the whole entry', () =>
 
 test('who is in a segment is hidden with it, and a hidden variant goes by its entry’s name', () => {
   const home = segments.find(({ id }) => id === 'film-deadpool-and-wolverine-2024/wades-world')!
-  assert.deepEqual(shownInSegment(home, compendium, shield()), [])
-  const shown = shownInSegment(home, compendium, shield({ on: false })).map(({ name }) => name)
+  const { cast } = loaded.title(home.titleId)
+  assert.deepEqual(shownInSegment(home, cast, compendium, shield()), [])
+  const shown = shownInSegment(home, cast, compendium, shield({ on: false })).map(({ name }) => name)
   for (const name of ['Deadpool', 'Wolverine', 'Dogpool', 'Nicepool']) assert.ok(shown.includes(name), name)
   // The segment revealed on its own, with the variants in it still hidden.
-  const partly = shownInSegment(home, compendium, shield({ revealed: new Set([home.id]) }))
+  const partly = shownInSegment(home, cast, compendium, shield({ revealed: new Set([home.id]) }))
   assert.ok(partly.some(({ name }) => name === 'Deadpool'))
   assert.ok(partly.every(({ id, name }) => !/pool\/(dog|nice)/.test(id) && !/Dogpool|Nicepool/.test(name)))
   assert.equal(new Set(partly.map(({ id }) => id)).size, partly.length)
 })
 
 test('an entry’s appearances are in timeline order, one row a segment, and being set in a universe counts', () => {
-  const rows = (id: string) => appearancesOf(shieldEntry(entry(id), shield({ on: false }), names), segments, shield({ on: false }))
+  const rows = (id: string) => appearancesOf(shieldFullEntry(full(id), shield({ on: false }), names), segments, shield({ on: false }))
   assert.deepEqual(rows('item-tesseract').map(({ segment }) => segment.id), [
     'film-captain-america-the-first-avenger-2011/tonsberg', 'film-captain-america-the-first-avenger-2011/wartime',
     'film-captain-marvel-2019/lawson-crash', 'film-captain-marvel-2019/main', 'series-loki/s01/e01/tesseract-escape',
@@ -272,7 +275,7 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
   const deadpool = rows('character-deadpool').filter(({ segment }) => segment.id === 'film-deadpool-and-wolverine-2024/wades-world')
   assert.equal(deadpool.length, 1)
   assert.equal(deadpool[0]!.variants.length, 20)
-  const hidden = appearancesOf(shieldEntry(entry('item-tesseract'), shield(), names), segments, shield())
+  const hidden = appearancesOf(shieldFullEntry(full('item-tesseract'), shield(), names), segments, shield())
   assert.equal(hidden.length, 6)
   assert.ok(hidden.every(({ segment }) => segment.note === null && /part \d of \d/.test(segment.name)))
 })
@@ -309,7 +312,7 @@ test('a picture becomes a small WebP with nothing left of its metadata, and reac
   assert.equal(made.format, 'webp')
   assert.equal(made.exif, undefined)
   assert.ok(!Buffer.from(bytes).includes('SECRET'))
-  const loki = loadCompendium(new SQL.Database(await createDatabase(data, ready))).byId.get('character-loki')!
+  const loki = (await loadSplit(data, ready)).compendium.byId.get('character-loki')!
   assert.deepEqual(loki.image, {
     file, width, height, alt: 'Plain stripes', credit: 'The test suite', sourceUrl: 'https://example.com/stripes', licence: null,
   })

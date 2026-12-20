@@ -1,8 +1,8 @@
 // Everything set in one year, or everything with no year. The caller decides where it sits and whether it is pinned.
 import { useCallback, useId, useRef, useState, type KeyboardEvent, type Ref } from 'react'
 import { Link } from 'react-router'
-import type { Database } from 'sql.js'
 import { WatchedTick } from '../checklist/WatchedTick.tsx'
+import type { Core } from '../data/files.ts'
 import { InSegment } from '../compendium/InSegment.tsx'
 import { Linked } from '../compendium/Term.tsx'
 import { FilmingDetails } from '../components/Filming.tsx'
@@ -11,8 +11,8 @@ import { Source } from '../components/Source.tsx'
 import { NothingHere } from '../components/States.tsx'
 import { formatPrecision, formatSegmentDate, formatYear } from '../data/formatDate.ts'
 import { KIND_NAMES } from '../data/names.ts'
-import { filmingForSegment, loadCatalog, type Segment } from '../data/queries.ts'
-import { useDatabase } from '../data/useDatabase.ts'
+import { filmingOf, loadCatalog, type Segment } from '../data/queries.ts'
+import { both, useCore, useTitleDetails } from '../data/useDatabase.ts'
 import { RecapList } from '../recaps/RecapList.tsx'
 import { recapsFor } from '../recaps/recaps.ts'
 import { hidesSegment } from '../shield/shield.ts'
@@ -32,16 +32,17 @@ function parentName({ titleName, titleKind, episode }: Segment): string {
 }
 
 function Details({ segment, hidden, id }: { segment: Segment; hidden: boolean; id: string }) {
-  const state = useDatabase(
+  const recaps = useCore(
     useCallback(
-      (db: Database) => {
-        const { recaps, watchables } = loadCatalog(db)
+      (core: Core) => {
+        const { recaps, watchables } = loadCatalog(core)
         const item = watchables.find(({ id }) => id === segment.watchableId)!
-        return { filming: filmingForSegment(db, segment.id)!, recaps: recapsFor(recaps, item), watchables }
+        return { recaps: recapsFor(recaps, item), watchables }
       },
-      [segment.id, segment.watchableId],
+      [segment.watchableId],
     ),
   )
+  const state = both(recaps, useTitleDetails(segment.titleId)!)
   return (
     <dl id={id} className="yp-details">
       <dt className="cap">Source</dt>
@@ -61,19 +62,25 @@ function Details({ segment, hidden, id }: { segment: Segment; hidden: boolean; i
           </dd>
         </>
       )}
-      {/* The panel only opens once the database is ready, so there is no loading state to show here. */}
+      {/* Where it was filmed is in its title's file, which may still be on its way. */}
+      {state.status === 'loading' && (
+        <>
+          <dt className="cap">Filmed at</dt>
+          <dd className="muted">Loading…</dd>
+        </>
+      )}
       {state.status === 'failed' && (
         <>
           <dt className="cap">Filmed at</dt>
-          <dd>{state.error.message}</dd>
+          <dd>{state.error.message} <button type="button" className="text-button" onClick={state.retry}>Try again</button></dd>
         </>
       )}
       {state.status === 'ready' && (
         <>
           <dt className="cap">Filmed at</dt>
-          <dd><FilmingDetails filming={state.data.filming} hidden={hidden} /></dd>
+          <dd><FilmingDetails filming={filmingOf(state.data[1].filming, segment.id)} hidden={hidden} /></dd>
           <dt className="cap">Recap</dt>
-          <dd><RecapList recaps={state.data.recaps} watchables={state.data.watchables} /></dd>
+          <dd><RecapList recaps={state.data[0].recaps} watchables={state.data[0].watchables} /></dd>
         </>
       )}
     </dl>

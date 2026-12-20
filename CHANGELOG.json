@@ -1,6 +1,25 @@
 {
   "releases": [
     {
+      "version": "0.9.0",
+      "date": "2026-12-20",
+      "title": "Only what the page needs",
+      "sections": {
+        "New": [
+          "The site downloads only what the page in front of you needs. The timeline comes first. The Compendium’s list arrives when you open it, or when a linked name needs its card, and each title, entry and filming place has its own small file, fetched when you open it. Pointing at a name starts fetching its entry, so it is often there before you click."
+        ],
+        "Improved": [
+          "The first visit downloads about a third as much as before, and the timeline appears about twice as fast on a slow phone connection. That stays true as the Compendium grows to thousands of entries, where before the whole of it came first.",
+          "The site uses much less memory, and it no longer needs the database engine it used to download before it could show anything.",
+          "The Compendium list stays smooth with thousands of entries. Cards are drawn as you scroll towards them, and letters, kinds and search still cover every entry. With the keyboard, a “Show more” button leads on to the next cards.",
+          "When one part of a page is slow or fails, such as who is in a scene or where it was filmed, that part says so and offers Try again. The rest of the page stays.",
+          "After the data alone changes, an open tab picks up the new data as soon as it needs a file the change replaced, instead of waiting several seconds first."
+,
+          "Settings gives the size of the timeline’s and the Compendium’s data files, where it gave the size of the one database."
+        ]
+      }
+    },
+    {
       "version": "0.8.1",
       "date": "2026-12-20",
       "title": "Open tabs keep up",

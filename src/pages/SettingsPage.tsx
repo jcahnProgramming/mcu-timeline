@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import type { Database } from 'sql.js'
+import type { Core } from '../data/files.ts'
 import { Link } from 'react-router'
 import { describeFilters, sameFilters, type Filters } from '../checklist/filters.ts'
 import { NO_PROGRESS, readWatched } from '../checklist/progress.ts'
@@ -12,8 +12,8 @@ import { DatabaseResult } from '../components/States.tsx'
 import { useToast } from '../components/Toast.tsx'
 import { formatBytes } from '../data/formatBytes.ts'
 import { formatDay } from '../data/formatDate.ts'
-import { loadCatalog, loadCompendium, summarizeData } from '../data/queries.ts'
-import { useDatabase, useManifest } from '../data/useDatabase.ts'
+import { loadCatalog, summarizeData } from '../data/queries.ts'
+import { both, useCompendium, useCore, useManifest } from '../data/useDatabase.ts'
 import type { SetAside } from '../saved.ts'
 import { ShareModal } from '../share/ShareModal.tsx'
 import { ShieldSwitch } from '../shield/Reveal.tsx'
@@ -95,7 +95,7 @@ function ThemePicker() {
 
 function DefaultFilters() {
   const toast = useToast()
-  const state = useDatabase(loadCatalog)
+  const state = useCore(loadCatalog)
   const saved = useSaved(savedFilters).value.default
   const { selection } = useSelection()
   const same = saved !== null && sameFilters(saved, selection)
@@ -204,7 +204,7 @@ function SpoilerSettings() {
 }
 
 function ProgressTools() {
-  const state = useDatabase(loadCatalog)
+  const state = useCore(loadCatalog)
   const progress = useSaved(savedProgress)
   const filters = useSaved(savedFilters)
   const preferences = useSaved(savedPreferences)
@@ -292,7 +292,7 @@ function StartCardAgain() {
   )
 }
 
-const factsOf = (db: Database) => ({ ...summarizeData(db), compendium: countCompendium(loadCompendium(db).byId.values()) })
+const factsOf = (core: Core) => summarizeData(core)
 
 function DataFacts() {
   const manifest = useManifest()
@@ -300,8 +300,8 @@ function DataFacts() {
   return (
     <section className="panel settings-card" aria-labelledby="data-heading">
       <h2 id="data-heading" className="disp">Data</h2>
-      <DatabaseResult as="h2" state={useDatabase(factsOf)}>
-        {({ titles, episodes, segments, universes, places, sources, compendium, variants, official, fanPlaced }) => (
+      <DatabaseResult as="h2" state={both(useCore(factsOf), useCompendium())}>
+        {([{ titles, episodes, segments, universes, places, sources, variants, official, fanPlaced }, { byId }]) => (
           <dl>
             <dt className="cap">App</dt>
             <dd className="mono">v{__APP_VERSION__}</dd>
@@ -314,7 +314,7 @@ function DataFacts() {
               {[
                 countLabel(titles, 'title'), countLabel(episodes, 'episode'), countLabel(segments, 'segment'),
                 countLabel(universes, 'universe'), countLabel(places, 'place'), countLabel(sources, 'source'),
-                ...compendiumLabel(compendium, 'Compendium entry', 'Compendium entries').split(' · '),
+                ...compendiumLabel(countCompendium(byId.values()), 'Compendium entry', 'Compendium entries').split(' · '),
                 `${countLabel(variants, 'variant')} in all`,
               ].map((count) => count.replaceAll(' ', '\u00a0')).join(' · ')}
             </dd>
@@ -324,8 +324,11 @@ function DataFacts() {
                 ? 'No segments to place'
                 : `${shares(official, segments)[0]}% official\u00a0(${official}) · ${shares(official, segments)[1]}%\u00a0fan\u2011placed\u00a0(${fanPlaced})`}
             </dd>
-            <dt className="cap">Database</dt>
-            <dd>{facts && <span className="mono">{formatBytes(facts.bytes)}</span>}, read-only, in your browser</dd>
+            <dt className="cap">Data files</dt>
+            <dd>
+              {facts && <span className="mono">{formatBytes(facts.core.bytes + facts.index.bytes)}</span>} for the timeline and the Compendium’s
+              list, then a small file for each title, entry or place you open. Read-only, in your browser
+            </dd>
           </dl>
         )}
       </DatabaseResult>

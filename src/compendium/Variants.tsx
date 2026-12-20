@@ -1,9 +1,9 @@
 // An entry's variants as cards. One that hasn't been introduced yet is a card too, saying only which title it comes from.
 import { useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import type { Compendium, Entry } from '../data/queries.ts'
+import type { Compendium, FullEntry } from '../data/queries.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
-import type { ShownEntry } from '../shield/shield.ts'
+import type { ShownFullEntry } from '../shield/shield.ts'
 import { LaneCode } from '../timeline/LaneCode.tsx'
 import { laneStyle } from '../timeline/lanes.ts'
 import { countLabel } from '../timeline/years.ts'
@@ -16,9 +16,9 @@ import { Chunks } from './Story.tsx'
 type Names = Compendium['watchableNames']
 
 export function Variants({ entry, raw, names, appearances }: {
-  entry: ShownEntry
+  entry: ShownFullEntry
   /** The same entry before the shield, for what would unlock a hidden variant. */
-  raw: Entry
+  raw: FullEntry
   names: Names
   appearances: ShownAppearance[]
 }) {
@@ -52,7 +52,7 @@ export function Variants({ entry, raw, names, appearances }: {
 }
 
 function VariantCard({ variant, chosen, names, appearances }: {
-  variant: ShownEntry
+  variant: ShownFullEntry
   chosen: boolean
   names: Names
   appearances: ShownAppearance[]

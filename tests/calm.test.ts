@@ -2,18 +2,15 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import initSqlJs from 'sql.js'
-import { loadDataset } from '../scripts/lib/validate.ts'
-import { createDatabase } from '../scripts/lib/write-db.ts'
 import { listSegments, listUniverses, type Segment } from '../src/data/queries.ts'
 import { createSaved, type SavedStorage } from '../src/saved.ts'
 import { erasOf, nextYear } from '../src/timeline/axis.ts'
 import { bandsOf, columnOf, columnsOf, countInEra, eraOf, openingYear } from '../src/timeline/calm.ts'
 import { CALM_VIEW, parseTimelineView, pickableLanes, shownLanes, withLane } from '../src/timeline/view.ts'
 import { segmentsFor, spanOf } from '../src/timeline/years.ts'
+import { loadSplit } from './fixtures/split-data.ts'
 
-const SQL = await initSqlJs()
-const db = new SQL.Database(await createDatabase(loadDataset(join(import.meta.dirname, '..', 'data'))))
+const { core: db } = await loadSplit(join(import.meta.dirname, '..', 'data'))
 const segments = listSegments(db)
 const universes = listUniverses(db)
 const lanes = pickableLanes(universes, segments)

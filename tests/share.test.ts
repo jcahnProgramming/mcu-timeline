@@ -2,9 +2,6 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import initSqlJs from 'sql.js'
-import { loadDataset } from '../scripts/lib/validate.ts'
-import { createDatabase } from '../scripts/lib/write-db.ts'
 import { EVERYTHING, type Filters } from '../src/checklist/filters.ts'
 import { loadCatalog, type Catalog } from '../src/data/queries.ts'
 import { BitReader, BitWriter } from '../src/share/bits.ts'
@@ -12,9 +9,9 @@ import { hashId } from '../src/share/ids.ts'
 import { checkShare, encodeShare, openShare, ShareError, shareUrl, type Shared } from '../src/share/link.ts'
 import { takeProgress } from '../src/share/take.ts'
 import { syntheticWatchables, watchedShare } from './fixtures/synthetic-watchables.ts'
+import { loadSplit } from './fixtures/split-data.ts'
 
-const SQL = await initSqlJs()
-const db = new SQL.Database(await createDatabase(loadDataset(join(import.meta.dirname, '..', 'data'))))
+const { core: db } = await loadSplit(join(import.meta.dirname, '..', 'data'))
 const catalog = loadCatalog(db)
 const all = catalog.watchables.map(({ id }) => id)
 

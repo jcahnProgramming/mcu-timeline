@@ -1,5 +1,5 @@
 // The Compendium's front page: every entry by kind, by letter and by name.
-import { useEffect, useRef } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type Ref } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { compendiumChip, compendiumLabel, countCompendium } from '../compendium/counts.ts'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
@@ -7,8 +7,9 @@ import { SECTIONS, sectionOf, SectionIcon, typeName, TypeIcon, type Section } fr
 import { hrefOf, lanesOf } from '../compendium/links.ts'
 import { closest, search, type Match } from '../compendium/search.ts'
 import { DatabaseResult, NotEnteredYet, NothingFound } from '../components/States.tsx'
-import { loadCompendium, sortingName, type Compendium } from '../data/queries.ts'
-import { useDatabase } from '../data/useDatabase.ts'
+import { preloadEntry } from '../data/db.ts'
+import { sortingName, type Compendium } from '../data/queries.ts'
+import { useCompendium } from '../data/useDatabase.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
 import { hidesVariant, shieldEntry, type ShownEntry } from '../shield/shield.ts'
 import { useShield } from '../shield/ShieldProvider.tsx'
@@ -28,9 +29,9 @@ function letterOf({ name }: ShownEntry) {
 
 export function CompendiumPage() {
   usePageTitle('Compendium')
-  const state = useDatabase(loadCompendium)
+  const state = useCompendium()
   return (
-    <DatabaseResult state={state} shape="entries">
+    <DatabaseResult state={state} shape="entries" what="the Compendium">
       {(compendium) =>
         compendium.entries.length === 0 ? (
           <NotEnteredYet as="h1">The database loaded, but nobody has added anything to the Compendium yet.</NotEnteredYet>
@@ -65,12 +66,19 @@ function Browse({ compendium }: { compendium: Compendium }) {
     setParams(address, { replace: true })
   }
 
-  const promoted = compendium.entries.flatMap(({ variants }) => variants.filter((variant) => variant.promoted))
-  const hidden = promoted.filter((variant) => hidesVariant(shield, variant))
-  const listed = [...compendium.entries, ...promoted.filter((variant) => !hidden.includes(variant))]
-    .map((entry) => shieldEntry(entry, shield, compendium.watchableNames))
-    .sort((a, b) => sortingName(a.name).localeCompare(sortingName(b.name), 'en'))
-  const found = search(listed, query)
+  // Worked out again only when the data or the shield changes, not on every key pressed in the search field.
+  const { listed, hidden } = useMemo(() => {
+    const promoted = compendium.entries.flatMap(({ variants }) => variants.filter((variant) => variant.promoted))
+    const hidden = promoted.filter((variant) => hidesVariant(shield, variant))
+    const collator = new Intl.Collator('en')
+    const listed = [...compendium.entries, ...promoted.filter((variant) => !hidden.includes(variant))]
+      .map((entry) => shieldEntry(entry, shield, compendium.watchableNames))
+      .map((entry) => ({ entry, key: sortingName(entry.name) }))
+      .sort((a, b) => collator.compare(a.key, b.key))
+      .map(({ entry }) => entry)
+    return { listed, hidden }
+  }, [compendium, shield])
+  const found = useMemo(() => search(listed, query), [listed, query])
   const shown = section ? found.filter(({ entry }) => sectionOf(entry.type) === section) : found
   // A hidden variant can't be searched, but that there is one is no secret. So it counts until someone searches.
   const counted = query.trim() === '' ? [...found.map(({ entry }) => entry), ...hidden] : found.map(({ entry }) => entry)
@@ -82,6 +90,8 @@ function Browse({ compendium }: { compendium: Compendium }) {
     heading.scrollIntoView({ block: 'start' })
     heading.focus({ preventScroll: true })
   }
+  // A new search or kind starts the list again from its top.
+  const listKey = `${section ?? ''} ${query}`
 
   return (
     <div className="page compendium">
@@ -129,14 +139,7 @@ function Browse({ compendium }: { compendium: Compendium }) {
           {found.length === 0 && <Closest entries={closest(listed, query)} />}
         </NothingFound>
       ) : (
-        <div ref={list} className="comp-list">
-          {[...letters].map(([letter, matches]) => (
-            <section key={letter}>
-              <h2 data-letter={letter} tabIndex={-1} className="disp">{letter}</h2>
-              <ul>{matches.map((match) => <Card key={match.entry.id} match={match} />)}</ul>
-            </section>
-          ))}
-        </div>
+        <List key={listKey} ref={list} letters={letters} compendium={compendium} />
       )}
 
       {hiddenHere.length > 0 && (
@@ -169,10 +172,148 @@ export const Closest = ({ entries }: { entries: ShownEntry[] }) =>
     </p>
   )
 
-function Card({ match: { entry, alias } }: { match: Match }) {
+/** Cards are drawn in chunks of this many: a whole number of rows at one, two or three columns. */
+const CHUNK = 60
+/** How many chunks are drawn straight away, which fills a large screen. */
+const FIRST_CHUNKS = 1
+/** How far ahead of the screen a chunk is drawn, so that scrolling never meets one that isn't. */
+const AHEAD = '1500px 0px'
+
+type Measure = { columns: number; row: number }
+
+type Chunk = { key: string; letter: string; cards: Match[]; next: string | undefined }
+
+/**
+ * Every letter with its heading, so the A–Z strip can always go to it, and its cards in chunks. A chunk is drawn when it comes
+ * near the screen, or when the keyboard reaches it, and then stays. Until then it holds its place at about its height.
+ * Drawing one draws nothing else again: each chunk is its own component, and one observer watches every chunk still waiting.
+ */
+function List({ ref, letters, compendium }: { ref: Ref<HTMLDivElement>; letters: Map<string, Match[]>; compendium: Compendium }) {
+  const sections = useMemo(() => {
+    const all = [...letters].map(([letter, matches]) => ({
+      letter,
+      chunks: Array.from({ length: Math.ceil(matches.length / CHUNK) }, (_, i): Chunk => ({
+        key: `${letter} ${i}`, letter, cards: matches.slice(i * CHUNK, (i + 1) * CHUNK), next: undefined,
+      })),
+    }))
+    const order = all.flatMap(({ chunks }) => chunks)
+    order.forEach((chunk, i) => {
+      chunk.next = order[i + 1]?.key
+    })
+    return all
+  }, [letters])
+  const [drawn, setDrawn] = useState<ReadonlySet<string>>(() => new Set(sections.flatMap(({ chunks }) => chunks).slice(0, FIRST_CHUNKS).map(({ key }) => key)))
+  const [measure, setMeasure] = useState<Measure>({ columns: 3, row: 116 })
+  /** A chunk drawn by its button, whose first card takes the focus from it. */
+  const [focusIn, setFocusIn] = useState<string | null>(null)
+  const root = useRef<HTMLDivElement | null>(null)
+  const draw = useCallback((key: string) => setDrawn((now) => (now.has(key) ? now : new Set([...now, key]))), [])
+  const open = useCallback((key: string) => {
+    draw(key)
+    setFocusIn(key)
+  }, [draw])
+
+  useEffect(() => {
+    if (focusIn === null) return
+    root.current!.querySelector<HTMLElement>(`[data-drawn="${focusIn}"] a`)?.focus()
+    setFocusIn(null)
+  }, [focusIn, drawn])
+
+  // One observer for every chunk still waiting. Each joins it when it is put in the page and leaves when it is drawn.
+  const observer = useRef<IntersectionObserver | null>(null)
+  const waiting = useRef(new Set<Element>())
+  useEffect(() => {
+    const one = new IntersectionObserver((seen) => {
+      const near = seen.filter(({ isIntersecting }) => isIntersecting).map(({ target }) => (target as HTMLElement).dataset['chunk']!)
+      if (near.length > 0) setDrawn((now) => new Set([...now, ...near]))
+    }, { rootMargin: AHEAD })
+    for (const element of waiting.current) one.observe(element)
+    observer.current = one
+    return () => {
+      one.disconnect()
+      observer.current = null
+    }
+  }, [])
+  const watch = useCallback((element: HTMLElement | null) => {
+    if (element === null) return
+    waiting.current.add(element)
+    observer.current?.observe(element)
+    return () => {
+      waiting.current.delete(element)
+      observer.current?.unobserve(element)
+    }
+  }, [])
+
+  // How big a row of cards is here, so that a chunk not drawn yet holds about the right room. Again only when the width changes.
+  useEffect(() => {
+    const look = () => {
+      const grid = root.current?.querySelector('.comp-grid')
+      const card = grid?.querySelector('li')
+      if (!grid || !card) return
+      const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length
+      const row = card.getBoundingClientRect().height + Number.parseFloat(getComputedStyle(grid).rowGap || '0')
+      setMeasure((now) => (columns === now.columns && Math.abs(row - now.row) <= 1 ? now : { columns, row }))
+    }
+    look()
+    let width = root.current!.clientWidth
+    const resized = new ResizeObserver(() => {
+      if (root.current!.clientWidth === width) return
+      width = root.current!.clientWidth
+      look()
+    })
+    resized.observe(root.current!)
+    return () => resized.disconnect()
+  }, [])
+
+  return (
+    <div
+      ref={(element) => {
+        root.current = element
+        if (typeof ref === 'function') ref(element)
+        else if (ref) ref.current = element
+      }}
+      className="comp-list"
+    >
+      {sections.map(({ letter, chunks }) => (
+        <section key={letter}>
+          <h2 data-letter={letter} tabIndex={-1} className="disp">{letter}</h2>
+          {chunks.map((chunk) => (
+            <ChunkOf
+              key={chunk.key} chunk={chunk} drawn={drawn.has(chunk.key)} measure={measure} compendium={compendium}
+              draw={draw} open={open} watch={watch}
+            />
+          ))}
+        </section>
+      ))}
+    </div>
+  )
+}
+
+const ChunkOf = memo(function ChunkOf({ chunk: { key, letter, cards, next }, drawn, measure, compendium, draw, open, watch }: {
+  chunk: Chunk; drawn: boolean; measure: Measure; compendium: Compendium
+  draw: (key: string) => void; open: (key: string) => void; watch: (element: HTMLElement | null) => (() => void) | undefined
+}) {
+  return drawn ? (
+    // Someone moving through by keyboard gets the next chunk before they reach it.
+    <ul data-drawn={key} className="comp-grid" onFocus={() => next && draw(next)}>
+      {cards.map((match) => <Card key={match.entry.id} match={match} compendium={compendium} />)}
+    </ul>
+  ) : (
+    <div ref={watch} data-chunk={key} className="comp-wait" style={{ height: Math.ceil(cards.length / measure.columns) * measure.row }}>
+      {/* Reaching it draws its cards and goes to the first. Focus scrolls it into view, which would draw them anyway, and focus would be lost with it. */}
+      <button type="button" className="sr comp-more" onFocus={() => open(key)} onClick={() => open(key)}>
+        Show {cards.length} more under {letter}
+      </button>
+    </div>
+  )
+})
+
+function Card({ match: { entry, alias }, compendium }: { match: Match; compendium: Compendium }) {
+  // Whoever points at a card, or reaches it by keyboard, may well open it.
+  const warm = () => preloadEntry(compendium, entry.id)
   return (
     <li>
-      <Link to={hrefOf(entry)} className="comp-card panel">
+      <Link to={hrefOf(entry)} className="comp-card panel" onPointerEnter={warm} onFocus={warm}>
         <EmblemMark of={entry} size={72} />
         <span className="comp-card-text">
           <b>{entry.name}</b>

@@ -249,10 +249,6 @@
   color: var(--ink2);
   cursor: default;
 }
-.comp-list {
-  columns: 3 340px;
-  column-gap: 24px;
-}
 .comp-list section {
   margin-bottom: 20px;
 }
@@ -260,16 +256,38 @@
   margin-bottom: 8px;
   border-bottom: var(--ink-panel) solid var(--rule);
   font-size: 30px;
-  break-after: avoid;
 }
-.comp-list ul {
-  margin: 0;
+/* Each letter's cards in rows, at most three across: a 5,000-entry list can't be read down one long column after another. */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(min(340px, 100%), calc((100% - 48px) / 3)), 1fr));
+  gap: 12px 24px;
+  margin: 0 0 12px;
   padding: 0;
   list-style: none;
+  /* A chunk far from the screen is skipped when the page is laid out and painted. It stays in the page, for find and for
+     screen readers, and the browser keeps the size it last had. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }
-.comp-list li {
-  padding-bottom: 12px;
-  break-inside: avoid;
+.comp-grid li {
+  display: flex;
+}
+.comp-grid .comp-card {
+  flex: 1;
+}
+/* A chunk of cards not drawn yet keeps about its room. Its button is for the keyboard and screen readers. */
+.comp-wait {
+  position: relative;
+  margin-bottom: 12px;
+}
+.comp-more:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  white-space: normal;
+  min-height: 44px;
 }
 .comp-card,
 .comp-card:hover {

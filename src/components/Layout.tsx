@@ -116,7 +116,7 @@ export function DataVersion() {
   const state = useManifest()
   if (state.status === 'loading') return 'version loading…'
   if (state.status === 'failed') return 'version unavailable'
-  return state.manifest.file.split('.')[1]!.slice(0, 8)
+  return state.manifest.version.slice(0, 8)
 }
 
 function Footer() {

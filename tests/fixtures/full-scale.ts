@@ -1,16 +1,17 @@
 // A made-up database as big as the finished one should be: 120 films, 600 episodes and 5,000 Compendium entries, each tagged as
 // fully as the real titles are now. For measuring size and speed. Never shipped.
 // node tests/fixtures/full-scale.ts <a copy of dist>/data [films] [episodes] [entries]
+// Writes the same files the build writes, split the same way, in place of the real ones.
 //
 // Every title is a copy of a real one with other ids, dates, people and things, so its tagging is as dense as ours. Every text
 // is made of the same number of words drawn from all our texts, so that copies don't pack down to nothing.
-import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { loadDataset, type Dataset } from '../../scripts/lib/validate.ts'
 import { createDatabase } from '../../scripts/lib/write-db.ts'
-import { SCHEMA_VERSION, type Manifest } from '../../src/data/manifest.ts'
+import { splitDatabase, writeSplit } from '../../scripts/lib/split.ts'
+import initSqlJs from 'sql.js'
 import { random } from './synthetic-segments.ts'
 
 type Json = string | number | boolean | null | undefined | Json[] | { [key: string]: Json }
@@ -128,15 +129,22 @@ export function fullScale(real: Dataset, films = 120, episodes = 600, entries = 
   }
 }
 
-export function writeDatabase(out: string, bytes: Uint8Array) {
-  const packed = gzipSync(bytes, { level: 9 })
-  const manifest: Manifest = {
-    schemaVersion: SCHEMA_VERSION, file: `mcu.${createHash('sha256').update(bytes).digest('hex').slice(0, 16)}.db.gz`, bytes: packed.length, dataChanged: null,
+/** Writes the made-up data into a built site's data folder, split as the build splits it. Returns the sizes. */
+export async function writeData(out: string, data: Dataset) {
+  const started = performance.now()
+  const SQL = await initSqlJs()
+  const db = new SQL.Database(await createDatabase(data))
+  const split = splitDatabase(db)
+  db.close()
+  const manifest = writeSplit(out, split, null)
+  const packed = (path: string) => gzipSync(split.files.get(path)!, { level: 6 }).length
+  const details = [...split.files].filter(([path]) => path.includes('/'))
+  return {
+    ms: Math.round(performance.now() - started),
+    core: { raw: manifest.core.bytes, packed: packed(manifest.core.file) },
+    index: { raw: manifest.index.bytes, packed: packed(manifest.index.file) },
+    details: { count: details.length, raw: details.reduce((sum, [, json]) => sum + json.length, 0), largest: Math.max(...details.map(([, json]) => json.length)) },
   }
-  for (const name of readdirSync(out)) if (/^mcu\..*\.db(\.gz)?$/.test(name)) rmSync(join(out, name))
-  writeFileSync(join(out, manifest.file), packed)
-  writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest))
-  return packed.length
 }
 
 if (process.argv[1] && import.meta.filename === resolve(process.argv[1])) {
@@ -144,6 +152,5 @@ if (process.argv[1] && import.meta.filename === resolve(process.argv[1])) {
   if (!process.argv[2] || (out + sep).startsWith(repo + sep)) throw new Error('Give a folder outside the repo.')
   if (!existsSync(join(out, 'manifest.json'))) throw new Error(`${out} is not the data folder of a built site.`)
   const [films, episodes, entries] = process.argv.slice(3).map(Number)
-  const bytes = await createDatabase(fullScale(loadDataset(join(repo, 'data')), films, episodes, entries))
-  console.log(`${(bytes.length / 1024).toFixed(0)} KB, ${(writeDatabase(out, bytes) / 1024).toFixed(0)} KB packed`)
+  console.log(JSON.stringify(await writeData(out, fullScale(loadDataset(join(repo, 'data')), films, episodes, entries))))
 }

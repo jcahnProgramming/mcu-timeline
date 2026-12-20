@@ -1,5 +1,5 @@
 import type { AppearanceType, Segment } from '../data/queries.ts'
-import { shieldSegment, type Shield, type ShownEntry } from '../shield/shield.ts'
+import { shieldSegment, type Shield, type ShownEntry, type ShownFullEntry } from '../shield/shield.ts'
 import { spanOf } from '../timeline/years.ts'
 
 export type ShownAppearance = {
@@ -34,7 +34,7 @@ const position = (segment: Segment): [number, number, number] => {
 }
 
 /** One row per segment that an entry or any of its variants is in, in timeline order. */
-export function appearancesOf(entry: ShownEntry, segments: Segment[], shield: Shield): ShownAppearance[] {
+export function appearancesOf(entry: ShownFullEntry, segments: Segment[], shield: Shield): ShownAppearance[] {
   const tags = [entry, ...entry.variants].flatMap((owner) => owner.appearances.map((one) => ({ ...one, owner })))
   const bySegment = Map.groupBy(tags, ({ segmentId }) => segmentId)
   return segments

@@ -2,7 +2,7 @@
 // "Nothing exists here" is a fact: solid, on heavy halftone, with no call to contribute. Keep them apart.
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { retryDatabase, type LoadError, type Progress } from '../data/db.ts'
+import type { LoadError, Progress } from '../data/db.ts'
 import { formatBytes } from '../data/formatBytes.ts'
 import type { QueryState } from '../data/useDatabase.ts'
 import { reloadPage } from '../newVersion.ts'
@@ -19,12 +19,15 @@ type Heading = { as?: 'h1' | 'h2' | 'h3' }
 /** What the page under it will look like: lanes and bars, or emblems and lines. */
 type Shape = 'timeline' | 'entries'
 
-export function Loading({ progress, shape = 'timeline' }: { progress: Progress | null; shape?: Shape | undefined }) {
+/** What is on its way, in words: "the timeline", "the Compendium", "this entry". */
+type What = { what?: string | undefined }
+
+export function Loading({ progress, shape = 'timeline', what = 'the data' }: { progress: Progress | null; shape?: Shape | undefined } & What) {
   // Rounded down, so it can't say 100% or "Opening" while anything is still downloading.
   const percent = progress && Math.min(100, Math.floor((progress.received / progress.total) * 100))
-  const label = percent === 100 ? 'Opening the database…' : 'Loading the database and its engine…'
+  const label = percent === 100 ? `Opening ${what}…` : `Loading ${what}…`
   return (
-    <section className="state" aria-label="Loading the database">
+    <section className="state" aria-label={`Loading ${what}`}>
       <div className="state-strip ht">
         <span className="cap backed">Loading</span>
       </div>
@@ -41,7 +44,7 @@ export function Loading({ progress, shape = 'timeline' }: { progress: Progress |
         <div
           className="loading-track"
           role="progressbar"
-          aria-label="Download of the database and its engine"
+          aria-label={`Download of ${what}`}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent ?? undefined}
@@ -61,7 +64,7 @@ export function Loading({ progress, shape = 'timeline' }: { progress: Progress |
   )
 }
 
-export function LoadFailed({ error, as: Title = 'h1' }: { error: LoadError } & Heading) {
+export function LoadFailed({ error, retry, as: Title = 'h1' }: { error: LoadError; retry: () => void } & Heading) {
   const toast = useToast()
   const copyDetails = async () => {
     const details = [
@@ -82,11 +85,11 @@ export function LoadFailed({ error, as: Title = 'h1' }: { error: LoadError } & H
   return (
     <section className="state state-failed" role="alert">
       <div className="state-strip">
-        <span className="cap">Database failed to load</span>
+        <span className="cap">Data failed to load</span>
       </div>
       <div className="state-body">
         <Title className="disp state-title">Couldn’t load the data</Title>
-        <p>The page is working, but the database behind it didn’t open. Your watched ticks are safe on this device.</p>
+        <p>The page is working, but the data for this part of it didn’t load. Your watched ticks are safe on this device.</p>
         <div className="mono failure">
           Reason: {error.message}
           {error.request && (
@@ -97,7 +100,7 @@ export function LoadFailed({ error, as: Title = 'h1' }: { error: LoadError } & H
           )}
         </div>
         <div className="state-actions">
-          <button type="button" className="bt bt-primary" onClick={retryDatabase}>Try again</button>
+          <button type="button" className="bt bt-primary" onClick={retry}>Try again</button>
           <button type="button" className="bt" onClick={copyDetails}>Copy details</button>
         </div>
       </div>
@@ -106,13 +109,13 @@ export function LoadFailed({ error, as: Title = 'h1' }: { error: LoadError } & H
 }
 
 /** Shows the loading or failed state until the query has an answer, then hands it to `children`. */
-export function DatabaseResult<T>({ state, children, as, shape }: {
+export function DatabaseResult<T>({ state, children, as, shape, what }: {
   state: QueryState<T>
   shape?: Shape | undefined
   children: (data: T) => ReactNode
-} & Heading) {
-  if (state.status === 'loading') return <Loading progress={state.progress} shape={shape} />
-  if (state.status === 'failed') return <LoadFailed error={state.error} as={as} />
+} & Heading & What) {
+  if (state.status === 'loading') return <Loading progress={state.progress} shape={shape} what={what} />
+  if (state.status === 'failed') return <LoadFailed error={state.error} retry={state.retry} as={as} />
   return children(state.data)
 }
 

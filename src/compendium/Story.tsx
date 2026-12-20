@@ -5,14 +5,14 @@ import { Source } from '../components/Source.tsx'
 import { NotWrittenYet } from '../components/States.tsx'
 import type { Compendium } from '../data/queries.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
-import type { ShownEntry } from '../shield/shield.ts'
+import type { ShownFullEntry } from '../shield/shield.ts'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { Linked } from './Term.tsx'
 
 const HEADINGS = { character: 'Story so far', group: 'Story so far', item: 'History', concept: 'More about it', place: 'More about it' }
 
 /** The parts that are open, to be read in one go. The hidden ones wait together under them. */
-export function Story({ entry, names }: { entry: ShownEntry; names: Compendium['watchableNames'] }) {
+export function Story({ entry, names }: { entry: ShownFullEntry; names: Compendium['watchableNames'] }) {
   const { shield } = useShield()
   const { name, type, bio } = entry
   if (bio.length === 0) return <NotWrittenYet name={name} />
@@ -60,7 +60,7 @@ export function Story({ entry, names }: { entry: ShownEntry; names: Compendium['
 }
 
 export function Chunks({ entry, names, only }: {
-  entry: ShownEntry
+  entry: ShownFullEntry
   names: Compendium['watchableNames']
   /** Left out, every part is here in its place, open or not. */
   only?: 'open' | 'hidden'

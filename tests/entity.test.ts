@@ -4,10 +4,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
-import initSqlJs from 'sql.js'
-import { loadDataset } from '../scripts/lib/validate.ts'
-import { createDatabase } from '../scripts/lib/write-db.ts'
-import { listSegments, loadCatalog, loadCompendium, loadLives, type Entry } from '../src/data/queries.ts'
+import { listSegments, loadCatalog, type Entry } from '../src/data/queries.ts'
 import { fitScale, plainScale, stretchOf, wholeScale } from '../src/entity/axis.ts'
 import { describe } from '../src/entity/describe.ts'
 import { layoutBand, layoutMarks, marksOn, TARGET } from '../src/entity/layout.ts'
@@ -15,22 +12,32 @@ import { buildTimeline, busyStretches, isDated, type Item, type World } from '..
 import { TAG_WORDS } from '../src/entity/words.ts'
 import { hidesSegment, type Shield } from '../src/shield/shield.ts'
 import { BUSY, BUSY_CHARACTER, BUSY_ITEM, writeBusyData } from './fixtures/busy-entries.ts'
+import { loadSplit } from './fixtures/split-data.ts'
+import { loadLives as wholeLives } from './fixtures/whole-db.ts'
 
 const temp = mkdtempSync(join(tmpdir(), 'mcu-busy-'))
 after(() => {
   rmSync(temp, { recursive: true, force: true })
 })
 
-const SQL = await initSqlJs()
+/**
+ * The data as the app reads it, and, to check against, everything that happens across all of it: an entry's timeline is
+ * drawn from its own file alone.
+ */
 const read = async (dir: string) => {
-  const db = new SQL.Database(await createDatabase(loadDataset(dir)))
-  const { watchables, universes } = loadCatalog(db)
-  return { compendium: loadCompendium(db), lives: loadLives(db), segments: listSegments(db), watchables, universes }
+  const loaded = await loadSplit(dir)
+  const { watchables, universes } = loadCatalog(loaded.core)
+  return { loaded, compendium: loaded.compendium, lives: wholeLives(loaded.db), segments: listSegments(loaded.core), watchables, universes }
 }
+type Data = Awaited<ReturnType<typeof read>>
 const OFF: Shield = { on: false, watched: new Set(), revealed: new Set() }
 const ON: Shield = { ...OFF, on: true }
 const real = await read(join(import.meta.dirname, '..', 'data'))
-const timeline = (id: string, shield = OFF, data: Omit<World, 'shield'> = real) => buildTimeline(data.compendium.byId.get(id)!, { ...data, shield })
+const timeline = (id: string, shield = OFF, data: Data = real) => {
+  const { lives, cast } = data.loaded.entry(id)
+  const world: World = { compendium: data.compendium, lives, cast, segments: data.segments, watchables: data.watchables, universes: data.universes, shield }
+  return buildTimeline(data.loaded.full(id), world)
+}
 const rowsOf = (model: ReturnType<typeof timeline>) => [...model.rows, ...model.extras.flatMap(({ rows }) => rows)]
 const measure = (text: string) => text.length * 7
 

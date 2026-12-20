@@ -4,15 +4,13 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, beforeEach, test } from 'node:test'
-import initSqlJs from 'sql.js'
 import { DataError, loadDataset } from '../scripts/lib/validate.ts'
 import { createDatabase } from '../scripts/lib/write-db.ts'
 import { verifyReport } from '../scripts/verify-report.ts'
-import {
-  filmingForSegment, findEntry, findPlace, findTitle, listSegments, listWatchables, loadCatalog, loadCompendium, segmentsFilmedAt,
-} from '../src/data/queries.ts'
+import { filmingOf, findEntry, findPlace, findTitle, listSegments, loadCatalog } from '../src/data/queries.ts'
 import { recapsFor, recapsForAll, recapsOf } from '../src/recaps/recaps.ts'
 import { embedUrl, youtubeId } from '../src/recaps/youtube.ts'
+import { loadSplit } from './fixtures/split-data.ts'
 
 const realData = join(import.meta.dirname, '..', 'data')
 const temp = mkdtempSync(join(tmpdir(), 'mcu-data-'))
@@ -111,10 +109,8 @@ for (const [name, file, from, to, expected] of breakages) {
   })
 }
 
-async function openDatabase() {
-  const SQL = await initSqlJs()
-  return new SQL.Database(await createDatabase(loadDataset(dir)))
-}
+/** The data in the temp folder, built and split as the build does it, and read back as the app does. */
+const openData = () => loadSplit(dir)
 
 test('the same data always produces the same bytes, whatever the line endings', async () => {
   const first = await createDatabase(loadDataset(dir))
@@ -125,7 +121,7 @@ test('the same data always produces the same bytes, whatever the line endings', 
 })
 
 test('queries return every edge case in its own form', async () => {
-  const segments = new Map(listSegments(await openDatabase()).map((s) => [s.id, s]))
+  const segments = new Map(listSegments((await openData()).core).map((s) => [s.id, s]))
   const date = (id: string) => segments.get(id)?.date
 
   const arrival = date('film-eternals-2021/arrival')
@@ -145,31 +141,33 @@ test('not researched, unknown and known filming stay three different answers', a
   const text = readFileSync(path, 'utf8')
   const start = text.indexOf('    filming:')
   writeFileSync(path, text.slice(0, start) + text.slice(text.indexOf('  - id: film-captain-marvel-2019/main')))
-  const db = await openDatabase()
+  const data = await openData()
+  const filmingFor = (titleId: string, id: string) => filmingOf(data.title(titleId).filming, id)
 
-  assert.deepEqual(filmingForSegment(db, 'film-captain-marvel-2019/lawson-crash'), { status: 'not-researched' })
-  const unknown = filmingForSegment(db, 'film-captain-marvel-2019/pager')
-  assert.ok(unknown?.status === 'unknown')
+  assert.deepEqual(filmingFor('film-captain-marvel-2019', 'film-captain-marvel-2019/lawson-crash'), { status: 'not-researched' })
+  const unknown = filmingFor('film-captain-marvel-2019', 'film-captain-marvel-2019/pager')
+  assert.ok(unknown.status === 'unknown')
   assert.match(unknown.note, /Russo/)
-  const known = filmingForSegment(db, 'film-captain-america-the-first-avenger-2011/tonsberg')
-  assert.ok(known?.status === 'known')
+  const known = filmingFor('film-captain-america-the-first-avenger-2011', 'film-captain-america-the-first-avenger-2011/tonsberg')
+  assert.ok(known.status === 'known')
   assert.equal(known.locations[0]?.place.name, 'Culross')
   assert.equal(known.locations[0]?.depicts, 'Tønsberg, Norway')
   assert.equal(known.locations[0]?.verification, 'secondary')
-  assert.equal(filmingForSegment(db, 'no-such-segment'), null)
+  // Not researched is left out of the title's file, so it can't look like the other two.
+  assert.ok(!('film-captain-marvel-2019/lawson-crash' in JSON.parse(data.split.files.get([...data.split.files.keys()].find((path) => path.startsWith('t/film-captain-marvel-2019.'))!)!).filming))
 })
 
 test('one place row serves every title filmed there, in story order', async () => {
-  const db = await openDatabase()
+  const data = await openData()
   assert.deepEqual(
-    segmentsFilmedAt(db, 'place-black-park').map(({ segment }) => segment.id),
+    data.place('place-black-park').uses.map(({ segment }) => segment.id),
     [
       'film-captain-america-the-first-avenger-2011/wartime',
       'film-eternals-2021/tenochtitlan',
       'film-deadpool-and-wolverine-2024/wades-world',
     ],
   )
-  assert.deepEqual(segmentsFilmedAt(db, 'place-nope'), [])
+  assert.equal(findPlace(data.core, 'place-nope'), 'not-found')
 })
 
 test('a first-hand check reaches the page and leaves the report', async () => {
@@ -177,7 +175,7 @@ test('a first-hand check reaches the page and leaves the report', async () => {
   assert.ok(verifyReport(loadDataset(dir)).includes(id))
   edit(MARVEL, BOOK, 'ref: source-official-timeline-book, locator: pp. 54–64, verification: first-hand, verified_by: Tester, verified_on: 2026-12-20')
   assert.ok(!verifyReport(loadDataset(dir)).includes(id))
-  const segment = listSegments(await openDatabase()).find((s) => s.id === 'film-captain-marvel-2019/main')
+  const segment = listSegments((await openData()).core).find((s) => s.id === 'film-captain-marvel-2019/main')
   assert.equal(segment?.verification, 'first-hand')
   assert.equal(segment?.verifiedBy, 'Tester')
   assert.equal(segment?.verifiedOn, '2026-12-20')
@@ -189,7 +187,7 @@ test('recaps attach to a title, a season or an episode, nearest first', async ()
     `- { id: ${id}/recap-test, url: "https://youtu.be/aaaaaaaaaaa", kind: curated, label: Test, channel: Someone, checked_on: 2026-12-19 }`
   edit('titles/series-loki.yaml', 'scope: marvel-studios', `scope: marvel-studios\nrecaps:\n  ${recap('series-loki')}`)
   edit('titles/series-loki.yaml', 'name: Glorious Purpose', `name: Glorious Purpose\n        recaps:\n          ${recap('series-loki/s01/e01')}`)
-  const { recaps, watchables } = loadCatalog(await openDatabase())
+  const { recaps, watchables } = loadCatalog((await openData()).core)
   const episode = watchables.find(({ id }) => id === 'series-loki/s01/e01')!
   assert.deepEqual(recapsFor(recaps, episode).map(({ id }) => id), [
     'series-loki/s01/e01/recap-test', 'series-loki/s01/recap-marvel-season-1', 'series-loki/recap-test',
@@ -220,7 +218,7 @@ test('every way of writing a YouTube link finds its video', () => {
 
 test('an id from a web address finds its name, or says why not', async () => {
   edit('aliases.yaml', '[]', '- { old: film-old-id, new: film-captain-marvel-2019, reason: test }')
-  const db = await openDatabase()
+  const { core: db } = await openData()
   assert.deepEqual(findTitle(db, 'film-captain-marvel-2019'), { id: 'film-captain-marvel-2019', name: 'Captain Marvel', context: null })
   assert.deepEqual(findTitle(db, 'film-old-id'), { id: 'film-captain-marvel-2019', name: 'Captain Marvel', context: null })
   assert.deepEqual(findTitle(db, 'series-loki/s01'), { id: 'series-loki/s01', name: 'Season 1', context: 'Loki' })
@@ -236,10 +234,10 @@ test('an empty dataset still builds', async () => {
   rmSync(join(dir, 'titles'), { recursive: true })
   // Its entries name the films and episodes that reveal them, so they go too.
   rmSync(join(dir, 'compendium'), { recursive: true })
-  const db = await openDatabase()
-  assert.deepEqual(listWatchables(db), [])
-  assert.deepEqual(listSegments(db), [])
-  assert.equal(findTitle(db, 'film-nope'), 'nothing-entered')
-  assert.equal(findEntry(db, 'character-nope'), 'nothing-entered')
-  assert.deepEqual(loadCompendium(db).entries, [])
+  const { core, compendium } = await openData()
+  assert.deepEqual(loadCatalog(core).watchables, [])
+  assert.deepEqual(listSegments(core), [])
+  assert.equal(findTitle(core, 'film-nope'), 'nothing-entered')
+  assert.equal(findEntry(core, compendium, 'character-nope'), 'nothing-entered')
+  assert.deepEqual(compendium.entries, [])
 })

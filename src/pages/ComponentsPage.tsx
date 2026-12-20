@@ -38,7 +38,7 @@ export default function ComponentsPage() {
       )}
       <div className="component-grid">
         <Loading progress={{ received: 92_000, total: 143_360 }} />
-        <LoadFailed as="h2" error={new LoadError('The database file could not be downloaded (HTTP 404).', 'GET /data/mcu.example.db.gz')} />
+        <LoadFailed as="h2" retry={() => {}} error={new LoadError('The Compendium entry could not be downloaded (HTTP 404).', 'GET /data/e/character-example.0123456789.json')} />
         <LinkProblem as="h2" error={new ShareError('broken', 'its checksum doesn’t match its contents')} />
         <NoMatches
           filters={filters}

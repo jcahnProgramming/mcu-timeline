@@ -1,7 +1,7 @@
 // The saved list, the default filters, the watched ticks and the preferences, shared by every page and every open tab.
 import { useMemo, useSyncExternalStore } from 'react'
 import { loadCatalog, type Catalog } from '../data/queries.ts'
-import { useDatabase, type QueryState } from '../data/useDatabase.ts'
+import { useCore, type QueryState } from '../data/useDatabase.ts'
 import { createFirstVisit } from '../firstVisit.ts'
 import { createPreferences } from '../preferences.ts'
 import { createSaved, type SavedDocument } from '../saved.ts'
@@ -76,7 +76,7 @@ export function useWatched(catalog: Catalog): Watching {
 }
 
 export function useWatchedCount(): QueryState<Counts> {
-  const state = useDatabase(loadCatalog)
+  const state = useCore(loadCatalog)
   const { value: progress } = useSaved(savedProgress)
   const { value: filters } = useSaved(savedFilters)
   return useMemo(

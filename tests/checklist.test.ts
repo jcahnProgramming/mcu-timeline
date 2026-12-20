@@ -1,9 +1,6 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import initSqlJs from 'sql.js'
-import { loadDataset } from '../scripts/lib/validate.ts'
-import { createDatabase } from '../scripts/lib/write-db.ts'
 import {
   conflictsIn, EVERYTHING, filterGroups, followAliases, hasOption, matching, nextChoice, readFilters, sameFilters,
   excludedUniverses, withChoice, withSeasons, type Filters,
@@ -11,9 +8,9 @@ import {
 import { countOf, formatLeft, formatRuntime, inOrder, outline, totalsOf } from '../src/checklist/outline.ts'
 import { readWatched, setWatched, watchedCount } from '../src/checklist/progress.ts'
 import { loadCatalog, summarizeData, type Catalog, type Watchable } from '../src/data/queries.ts'
+import { loadSplit } from './fixtures/split-data.ts'
 
-const SQL = await initSqlJs()
-const db = new SQL.Database(await createDatabase(loadDataset(join(import.meta.dirname, '..', 'data'))))
+const { core: db } = await loadSplit(join(import.meta.dirname, '..', 'data'))
 const catalog = loadCatalog(db)
 const { watchables } = catalog
 const find = (id: string) => watchables.find((item) => item.id === id)!

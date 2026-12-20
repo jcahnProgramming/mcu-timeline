@@ -1,6 +1,6 @@
 // A film, series, season or episode: every part of it, where each was filmed, who says so, and how to catch up.
 import { Link, useParams } from 'react-router'
-import type { Database } from 'sql.js'
+import type { Core } from '../data/files.ts'
 import { formatMinutes, formatRuntime, inOrder, runtimeOf } from '../checklist/outline.ts'
 import { useWatched, type Watching } from '../checklist/store.ts'
 import { StoryPlace } from '../checklist/StoryPlace.tsx'
@@ -12,15 +12,15 @@ import { FilmingDetails } from '../components/Filming.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { PageTabs, useTab, type Tab } from '../components/PageTabs.tsx'
 import { Source } from '../components/Source.tsx'
-import { NotEnteredYet } from '../components/States.tsx'
+import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
 import { formatDay, formatPrecision, formatSegmentDate, formatYears } from '../data/formatDate.ts'
 import { fullName, KIND_NAMES, SCOPE_NAMES } from '../data/names.ts'
 import {
-  filmingForSegment, findTitle, listSegments, loadCatalog, loadCompendium, type Citation, type Filming, type Found, type Segment, type Watchable,
+  filmingOf, findTitle, listSegments, loadCatalog, type Citation, type Filming, type Found, type Segment, type Watchable,
 } from '../data/queries.ts'
 import { RecapList } from '../recaps/RecapList.tsx'
 import { recapsForAll } from '../recaps/recaps.ts'
-import { useDatabase } from '../data/useDatabase.ts'
+import { both, itself, useCompendium, useCore, useTitleDetails } from '../data/useDatabase.ts'
 import { hidesSegment, shieldSegments, shownInSegment, watchableName } from '../shield/shield.ts'
 import { Reveal, RevealArea, ShieldedNote } from '../shield/Reveal.tsx'
 import { useShield } from '../shield/ShieldProvider.tsx'
@@ -31,7 +31,7 @@ import { MiniTimeline } from './MiniTimeline.tsx'
 import { DetailPage } from './DetailPage.tsx'
 import './detail.css'
 
-function load(db: Database, { id }: Found) {
+function load(db: Core, { id }: Found) {
   const catalog = loadCatalog(db)
   const items = catalog.watchables
     .filter((item) => [item.id, item.titleId, item.episode?.seasonId].includes(id))
@@ -40,9 +40,8 @@ function load(db: Database, { id }: Found) {
   const segments = listSegments(db, items[0]!.titleId)
     .filter(({ watchableId }) => order.has(watchableId))
     .sort((a, b) => order.get(a.watchableId)! - order.get(b.watchableId)! || a.part - b.part)
-  const filming = new Map(segments.map((segment) => [segment.id, filmingForSegment(db, segment.id)!]))
   const story = inOrder(catalog.watchables.filter(({ storyOrder }) => storyOrder), 'story')
-  return { id, catalog, items, segments, filming, story }
+  return { id, catalog, items, segments, story }
 }
 type Loaded = ReturnType<typeof load>
 
@@ -50,7 +49,7 @@ export function TitlePage() {
   // A splat, because season and episode ids contain slashes: series-loki/s01/e01.
   const { '*': id = '' } = useParams()
   return (
-    <DetailPage id={id} find={findTitle} load={load} what="title">
+    <DetailPage id={id} source={useCore(itself)} find={findTitle} load={load} what="title">
       {(loaded) => <TitleView key={loaded.id} {...loaded} />}
     </DetailPage>
   )
@@ -63,10 +62,13 @@ function setIn(segments: Segment[]): string | null {
   return `Set ${formatYears(Math.min(...spans.map(({ start }) => start.year)), Math.max(...spans.map(({ end }) => end.year)))}`
 }
 
-function TitleView({ id, catalog, items, segments, filming, story }: Loaded) {
+function TitleView({ id, catalog, items, segments, story }: Loaded) {
   const { shield } = useShield()
   const watching = useWatched(catalog)
   const first = items[0]!
+  // Where its parts were filmed is in the title's own file. Everything else here is drawn without it.
+  const details = useTitleDetails(first.titleId)!
+  const filming = details.status === 'ready' ? new Map(segments.map(({ id }) => [id, filmingOf(details.data.filming, id)])) : null
   const { titleId, titleName, kind, scope, episode, streaming, titleNote } = first
   const level = id === titleId ? 'title' : id === episode!.seasonId ? 'season' : 'episode'
   const single = level === 'episode' || !episode
@@ -77,15 +79,15 @@ function TitleView({ id, catalog, items, segments, filming, story }: Loaded) {
   const lanes = [...new Map(items.flatMap(({ universes }) => universes).map((universe) => [universe.id, universe])).values()]
   const recaps = recapsForAll(catalog.recaps, items)
   const place = single ? story.findIndex((item) => item.id === first.id) : -1
-  const sources = sourcesUsed(items, segments, filming)
-  const places = new Set([...filming.values()].flatMap((where) => (where.status === 'known' ? where.locations.map((one) => one.place.id) : [])))
+  const sources = filming && sourcesUsed(items, segments, filming)
+  const places = filming && new Set([...filming.values()].flatMap((where) => (where.status === 'known' ? where.locations.map((one) => one.place.id) : [])))
   const tabs: Tab[] = [
     { id: 'overview', name: 'Overview', count: null },
     ...(single ? [] : [{ id: 'episodes', name: 'Episodes', count: items.length }]),
     { id: 'segments', name: 'Segments', count: segments.length },
     { id: 'recaps', name: 'Recaps', count: recaps.length },
-    { id: 'filming', name: 'Filming places', count: places.size },
-    { id: 'sources', name: 'Sources', count: sources.length },
+    { id: 'filming', name: 'Filming places', count: places?.size ?? null },
+    { id: 'sources', name: 'Sources', count: sources?.length ?? null },
   ]
   const tab = useTab(tabs)
   const all = watched === ids.length
@@ -153,7 +155,7 @@ function TitleView({ id, catalog, items, segments, filming, story }: Loaded) {
               {single ? <div><h3 className="cap">Place in the story</h3><StoryPlace item={first} /></div> : <ShieldedNote id={titleId} covers={ids} of={titleName} note={titleNote} />}
               {place >= 0 && <Neighbours before={story[place - 1]} next={story[place + 1]} />}
             </section>
-            <InThisStory id={id} name={name} segments={segments} recaps={recaps.length} />
+            <InThisStory id={id} titleId={titleId} name={name} segments={segments} recaps={recaps.length} />
           </div>
         )}
         {tab === 'episodes' && <Episodes items={items} level={level} watching={watching} />}
@@ -197,22 +199,26 @@ function TitleView({ id, catalog, items, segments, filming, story }: Loaded) {
             {segments.length === 0 ? (
               <NotEnteredYet as="h3">Filming places belong to a part of the story, and nobody has entered one for {name}.</NotEnteredYet>
             ) : (
-              <ul className="panel detail-rows">
-                {shown.map((segment) => (
-                  <li key={segment.id}>
-                    <RevealArea>
-                      <h3><Linked text={segment.linkedName} /></h3>
-                      {!single && <p className="cell-sub">{watchableName(segment)}</p>}
-                      <FilmingDetails filming={filming.get(segment.id)!} hidden={hidesSegment(shield, segment)} />
-                      {hidesSegment(shield, segment) && <Reveal id={segment.id} what="Story" of={segment.name} />}
-                    </RevealArea>
-                  </li>
-                ))}
-              </ul>
+              <DatabaseResult state={details} as="h3" what="where it was filmed">
+                {() => (
+                  <ul className="panel detail-rows">
+                    {shown.map((segment) => (
+                      <li key={segment.id}>
+                        <RevealArea>
+                          <h3><Linked text={segment.linkedName} /></h3>
+                          {!single && <p className="cell-sub">{watchableName(segment)}</p>}
+                          <FilmingDetails filming={filming!.get(segment.id)!} hidden={hidesSegment(shield, segment)} />
+                          {hidesSegment(shield, segment) && <Reveal id={segment.id} what="Story" of={segment.name} />}
+                        </RevealArea>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </DatabaseResult>
             )}
           </section>
         )}
-        {tab === 'sources' && <Sources used={sources} />}
+        {tab === 'sources' && <DatabaseResult state={details} as="h2" what="its sources">{() => <Sources used={sources!} />}</DatabaseResult>}
       </PageTabs>
       {segments.length > 0 && (
         <Meanings
@@ -234,15 +240,15 @@ function Neighbours({ before, next }: { before: Watchable | undefined; next: Wat
 }
 
 /** Everyone and everything in its parts, once each. Who is in a hidden part is hidden with it. */
-function InThisStory({ id, name, segments, recaps }: { id: string; name: string; segments: Segment[]; recaps: number }) {
+function InThisStory({ id, titleId, name, segments, recaps }: { id: string; titleId: string; name: string; segments: Segment[]; recaps: number }) {
   const { shield } = useShield()
-  const state = useDatabase(loadCompendium)
-  const compendium = state.status === 'ready' ? state.data : null
+  const state = both(useCompendium(), useTitleDetails(titleId)!)
+  const compendium = state.status === 'ready' ? state.data[0] : null
   const there = new Map(
-    compendium === null
+    state.status !== 'ready'
       ? []
       : segments
-          .flatMap((segment) => shownInSegment(segment, compendium, shield))
+          .flatMap((segment) => shownInSegment(segment, state.data[1].cast, state.data[0], shield))
           .filter(({ type }) => isThere(type))
           // Two variants can go by one name. The Segments tab tells them apart. The larger part is the one that stays.
           .sort((a, b) => byPart(b, a))
@@ -256,7 +262,11 @@ function InThisStory({ id, name, segments, recaps }: { id: string; name: string;
         {compendium !== null && there.size > 0 && (
           <Cast items={[...there.values()].sort(byPart)} compendium={compendium} most={12} />
         )}
-        {there.size === 0 && hidden.length === 0 && <p className="muted">Nobody has been entered yet.</p>}
+        {state.status === 'loading' && <p className="muted">Finding who is in it…</p>}
+        {state.status === 'failed' && (
+          <p>Couldn’t load who is in it. <button type="button" className="text-button" onClick={state.retry}>Try again</button></p>
+        )}
+        {state.status === 'ready' && there.size === 0 && hidden.length === 0 && <p className="muted">Nobody has been entered yet.</p>}
         {hidden.length > 0 && <Reveal id={hidden} what={there.size > 0 ? 'More' : 'Story'} of={name} />}
       </RevealArea>
       {recaps > 0 ? <Link to={`/title/${id}?tab=recaps`} className="bt">Watch {recaps === 1 ? 'the recap' : 'a recap'}</Link> : <p className="muted">No recap added yet.</p>}
@@ -350,7 +360,7 @@ function Part({ segment, hidden, ofMany }: { segment: Segment; hidden: boolean; 
 }
 
 /** Each source once, with what it is used for. No locators: the table has them, and they can name a scene. */
-function sourcesUsed(items: Watchable[], segments: Segment[], filming: Map<string, Filming>) {
+function sourcesUsed(items: Watchable[], segments: Segment[], filming: ReadonlyMap<string, Filming>) {
   const used = new Map<string, { cite: Citation; dates: number; places: number; story: number }>()
   const add = (cite: Citation, what: 'dates' | 'places' | 'story') => {
     const key = [cite.source, cite.via, cite.verification, cite.verifiedBy, cite.verifiedOn].join('|')

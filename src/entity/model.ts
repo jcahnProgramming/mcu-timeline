@@ -4,8 +4,8 @@
 import { byPart, isThere, TYPE_NAMES } from '../compendium/appearances.ts'
 import { formatYear, formatYears } from '../data/formatDate.ts'
 import {
-  appearanceKey, type AppearanceType, type Citation, type Compendium, type CustodyRecord, type Entry, type Holder, type Lives, type Segment,
-  type Watchable,
+  appearanceKey, type AppearanceType, type Citation, type Compendium, type CustodyRecord, type Entry, type FullEntry, type Holder, type Lives,
+  type Segment, type Watchable,
 } from '../data/queries.ts'
 import { hidesSegment, isHidden, shieldEntry, shieldSegment, watchableName, type Shield, type ShownEntry } from '../shield/shield.ts'
 import { laneStyle, type LaneStyle } from '../timeline/lanes.ts'
@@ -79,8 +79,12 @@ export type EntityTimeline = {
 }
 
 export type World = {
+  /** The index: names and emblems of anyone a row or a fact names. */
   compendium: Compendium
+  /** What happens to the entry, from its file. Anything about others that its rows need is in it too. */
   lives: Lives
+  /** For each other entry with a row: the parts they play in this entry's segments. */
+  cast: ReadonlyMap<string, { segmentId: string; type: AppearanceType }[]>
   segments: Segment[]
   watchables: Pick<Watchable, 'id' | 'releaseDate'>[]
   universes: { id: string; name: string }[]
@@ -94,7 +98,7 @@ export const LINK_NAMES: Record<Link['kind'], string> = { branch: 'Splits off', 
 const rank = (when: When) => (isDated(when) ? 0 : when === 'outside-time' ? 1 : 2)
 const inOrder = (a: When, b: When) => rank(a) - rank(b) || (isDated(a) && isDated(b) ? a.from - b.from || a.to - b.to : 0)
 
-export function buildTimeline(entry: Entry, world: World): EntityTimeline {
+export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
   const { compendium, lives, shield } = world
   const names = compendium.watchableNames
   const raw = new Map(world.segments.map((segment) => [segment.id, segment]))
@@ -144,7 +148,7 @@ export function buildTimeline(entry: Entry, world: World): EntityTimeline {
   const nameOfRow = (owner: ShownEntry) => owner.name
   const laneOf = ({ universe }: ShownEntry) => (universe === null ? null : laneStyle(universe))
 
-  function marksRow(owner: Entry, key: string, about?: string): Row {
+  function marksRow(owner: FullEntry, key: string, about?: string): Row {
     const own = shieldEntry(owner, shield, names)
     const items = owner.appearances.map(({ segmentId, type }): Item => {
       const base = common(segmentId, owner)
@@ -289,7 +293,7 @@ export function buildTimeline(entry: Entry, world: World): EntityTimeline {
   }
 
   /** The group or the place itself: the parts it is in, and what became of it. */
-  const ownRow = (owner: Entry, label: string, about: string, lasting: (segmentId: string) => boolean): Row => {
+  const ownRow = (owner: FullEntry, label: string, about: string, lasting: (segmentId: string) => boolean): Row => {
     const own = shieldEntry(owner, shield, names)
     const segmentsThere = owner.appearances.filter(({ type }) => isThere(type) && type !== 'flashback')
     const ends = (segmentId: string) => eventsOf(owner.id, segmentId).some(({ kind }) => kind === 'disbanded' || kind === 'destroyed')
@@ -309,8 +313,8 @@ export function buildTimeline(entry: Entry, world: World): EntityTimeline {
   }
 
   /** Everyone with something to say about them, the ones seen most and in the largest parts first. */
-  function people(records: Map<string, unknown[]>, of: Entry, row: (person: Entry) => Row): { rows: Row[]; unnamed: number } {
-    const size = (person: Entry) => Math.min(...person.appearances.filter(({ segmentId }) => of.appearances.some((one) => one.segmentId === segmentId))
+  function people(records: Map<string, unknown[]>, of: FullEntry, row: (person: Entry) => Row): { rows: Row[]; unnamed: number } {
+    const size = (person: Entry) => Math.min(...(world.cast.get(person.id) ?? []).filter(({ segmentId }) => of.appearances.some((one) => one.segmentId === segmentId))
       .map((one) => (one.type === 'lead' ? 0 : one.type === 'supporting' ? 1 : 2)), 3)
     const everyone = [...records.keys()].map((id) => compendium.byId.get(id)!)
     // Someone only ever seen in parts that are hidden can't be named: that they are there is part of those.
@@ -355,7 +359,7 @@ export function buildTimeline(entry: Entry, world: World): EntityTimeline {
 
   if (entry.type === 'item') {
     const custodyOf = (id: string) => lives.custody.filter(({ itemId }) => itemId === id)
-    const version = (one: Entry) => (custodyOf(one.id).length > 0 ? custodyRow(one, custodyOf(one.id), one.id) : marksRow(one, one.id))
+    const version = (one: FullEntry) => (custodyOf(one.id).length > 0 ? custodyRow(one, custodyOf(one.id), one.id) : marksRow(one, one.id))
     const main = version(self)
     const where = whereRow(self)
     return done({

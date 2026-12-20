@@ -11,7 +11,7 @@ Compendium entry in the same change, or else a line in [docs/compendium-terms.md
 
 - **Fully static and public.** No backend, API routes, serverless functions or database service. No analytics or
   tracking. No third-party requests at runtime, with one exception: YouTube embeds, through
-  `www.youtube-nocookie.com`. The SQLite `.wasm` is served from our own origin, never a CDN.
+  `www.youtube-nocookie.com`. Every data file is served from our own origin, never a CDN.
 - **No Marvel artwork.** No logos, posters, stills or official art anywhere in the repo or UI. Text titles only.
   The look is original, comic-inspired design, never Marvel's branding.
 - **No faces, silhouettes, costumes, masks, helmets, props or film symbols** in emblems or icons either.
@@ -19,15 +19,34 @@ Compendium entry in the same change, or else a line in [docs/compendium-terms.md
 
 ## How it fits together
 
-`data/*.yaml` → `scripts/build-db.ts` → `public/data/mcu.<hash>.db.gz` + `manifest.json` → `src/data/db.ts` → `src/data/queries.ts`
+`data/*.yaml` → `scripts/build-db.ts` → SQLite in memory → `scripts/lib/split.ts` → JSON files in `public/data/` → `src/data/db.ts` → `src/data/files.ts` → `src/data/queries.ts`
 
 - `data/images/compendium/` → `scripts/lib/images.ts` → `public/data/images/*.webp`, only for entries that have a picture.
 - `scripts/lib/schema.ts` defines the YAML fields, `validate.ts` the cross-file rules, `schema.sql` the tables.
-  Change a table, a column or the manifest and you must bump `SCHEMA_VERSION` in `src/data/manifest.ts`.
-- `src/data/queries.ts` is the only place in the app with SQL.
+  Change a table, a column, a file's shape (`src/data/files.ts`) or the manifest and you must bump `SCHEMA_VERSION` in `src/data/manifest.ts`.
+- The build still makes the whole database, with every check, and only then splits it. Validation always covers the whole dataset;
+  never move a check into `split.ts` or the app. The app has no SQL and no SQLite: SQL lives in `scripts/` alone.
 - `src/tokens.css` is the only file that names colours. It is `design/tokens/themes.css` word for word, plus our
   additions below the marked line. A test compares the two.
-- `src/data/db.ts` holds the one shared database and its loading state. Pages read it with `useDatabase`.
+- `src/data/db.ts` loads each piece once and keeps it in memory, with its own state. Pages read pieces with the hooks in
+  `useDatabase.ts`: `useCore`, `useCompendium`, `useTitleDetails`, `useEntryDetails`, `usePlaceDetails`, and `both` for two at once.
+
+### How the data is split
+
+| File | Holds | Fetched |
+| --- | --- | --- |
+| `core.<hash>.json` | Universes, titles, seasons, episodes, segments with their notes, recaps, places' names, sources, and the hash of every title and place file | First, by every page |
+| `index.<hash>.json` | Every Compendium entry and variant as a card: name, type, emblem, description, aliases, lanes, picture, and the hash of its entry file | When something first needs a Compendium name: a linked word, the Compendium, an entry, a cast list |
+| `t/<title id>.<hash>.json` | Filming places of each segment, and who is in each segment | On that title's page, or when a year panel or a segment shows them |
+| `e/<entry id>.<hash>.json` | One entry with all its variants: story, links, related, appearances, and every event, handover, place and membership its timeline needs | On that entry's page. Pointing at or focusing a link to it fetches it early, quietly |
+| `p/<place id>.<hash>.json` | A filming place's note, where its coordinates are from, and every scene shot there | On that place's page |
+| `manifest.json` | The data's version, and core's and the index's names and sizes | Before core, past the cache |
+
+- A piece that is slow or fails says so where it is shown, with Try again, and leaves the rest of the page drawn. Use `DatabaseResult` with `what`.
+- Anything worked out across entries is worked out in `split.ts`, over the whole database: a segment's cast, an entry's appearances, every
+  record its timeline needs. The app never joins files to rebuild it. Counts still come from `counts.ts`.
+- To add data, add YAML as below: the build puts it in the right file. A new field means `split.ts` writes it, `files.ts` reads it, and
+  `tests/split.test.ts` checks that what the app reads is what the whole database says. That test also runs on the full-scale fixture.
 
 ## After a deploy
 
@@ -38,9 +57,12 @@ script in `index.html` does the same when the app's first file or styles are wha
   that asked a moment too soon would keep the miss. A test checks. A plain reload repeats a kept miss; `fetchPastCache` doesn't.
 - A page reloads itself only when that will help: there is a newer version, or the missing file has now been fetched. Each reason counts once a tab.
 - Use `reloadPage` for a reload button, never `location.reload()`.
-- The database is packed by the build, because the host sends a `.db` as it is.
-- To check a change here: build two versions with different hashes, serve the first with the headers in `vercel.json`, open it, switch to the
-  second, then open a page not visited yet. Do it again with that page's file and the database answering 404, kept, for the first two seconds.
+- Data files are JSON, which the host compresses itself. Every one is named by its contents' hash, so one that changed has a new name.
+- A data file that answers 404 is asked for again past the cache, at 0, 1 and 3 s. If the manifest says the data has moved on, the page
+  reloads at once, once for that version, but only for a piece on screen: one fetched ahead on a hover fails quietly.
+- To check a change here: `tests/fixtures/deploy-check.ts` builds nothing itself. Give it two builds with different data and app files and a
+  third with only the data changed; it serves them with `serve.ts` and the headers in `vercel.json`, switches mid-visit, and holds each kind of
+  file back with a 404, kept, for two seconds. `tests/fixtures/leak-check.ts` opens every page with the shield on and looks for hidden text.
 
 ## Timeline
 
@@ -84,6 +106,10 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 `data/compendium/*.yaml`, one file an entry. `src/compendium/`: `markup.ts` reads `{words|id}` links, `emblem.ts` works out emblems,
 `Term.tsx` is a linked word with its card, `appearances.ts` lists where something turns up. Pages: `CompendiumPage.tsx`, `EntryPage.tsx`.
 
+- The Compendium's list draws cards in chunks of 60, per letter, as they come near the screen, and keeps them. Each chunk is its own
+  memoised component, so drawing one draws nothing else again. A chunk not drawn yet keeps its room and has a button for the keyboard.
+  `tests/fixtures/scroll-check.ts` records frame times while scrolling the 5,000-entry fixture.
+
 - Text that may hold a link is drawn with `<Linked>`. Plain `segment.name` is for labels, buttons and the timeline itself.
 - Every count of the Compendium comes from `counts.ts`. A variant with its own page is counted apart, never as an entry: "433 entries · 1 variant page".
 - An entry with variants is never listed in a segment itself. One of its variants is.
@@ -111,7 +137,8 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
   there stays visible; what it is doesn't. `tests/entity.test.ts` looks for leaks in every entry.
 - A shape is a part played, a tag is what happened, a colour is a universe. Their words are in `words.ts` and nowhere else.
 - Three states that must never look the same: nothing entered yet, nobody knows who had it (`CustodyUnknown`), and nothing to place (`NothingToPlace`).
-- `tests/fixtures/full-scale.ts` writes a database the size of the finished one into a copy of a build, for size and speed.
+- `tests/fixtures/full-scale.ts` writes data the size of the finished set into a copy of a build, split as the build splits it, for size and
+  speed. `tests/fixtures/measure.ts` measures bytes, time to draw and memory there, on a fast line and on slow 4G with a 4× slower CPU.
 - `tests/fixtures/busy-entries.ts` writes a very busy character and item outside the repo, to measure with.
 
 ## Checklist and saved data
@@ -211,7 +238,7 @@ file. Checklist progress and share links key on them.
 
 ## Data rules
 
-- The YAML files are the truth. The `.db` is a build artifact and is never committed.
+- The YAML files are the truth. The files in `public/data/` are build artifacts and are never committed.
 - Every placement has a source. `ref` is who says so. `via` is where it was actually read, if not there.
 - **Official beats fan-placed.** Official means Marvel said it: the timeline book, Disney+ timeline order,
   Marvel.com, or the title itself. The build rejects an official placement with a secondary source.

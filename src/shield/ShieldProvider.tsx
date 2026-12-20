@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 import { readWatched } from '../checklist/progress.ts'
 import { savedPreferences, savedProgress, useSaved } from '../checklist/store.ts'
 import { loadCatalog } from '../data/queries.ts'
-import { useDatabase } from '../data/useDatabase.ts'
+import { useCore } from '../data/useDatabase.ts'
 import type { Shield } from './shield.ts'
 
 type ShieldContext = { shield: Shield; reveal: (...ids: string[]) => void }
@@ -14,7 +14,7 @@ const NONE: ReadonlySet<string> = new Set()
 export function ShieldProvider({ view, children }: { view: string; children: ReactNode }) {
   const on = useSaved(savedPreferences).value.shield
   const progress = useSaved(savedProgress).value
-  const catalog = useDatabase(loadCatalog)
+  const catalog = useCore(loadCatalog)
   const now = `${on} ${view}`
   const [{ during, revealed }, setRevealed] = useState({ during: now, revealed: NONE })
   if (during !== now) setRevealed({ during: now, revealed: NONE })

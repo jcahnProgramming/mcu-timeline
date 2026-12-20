@@ -1,8 +1,9 @@
 // A word that leads to the Compendium, with a small card about it: on hover, on keyboard focus, or from the first tap.
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { loadCompendium, type Compendium, type Entry } from '../data/queries.ts'
-import { useDatabase } from '../data/useDatabase.ts'
+import { preloadEntry } from '../data/db.ts'
+import type { Compendium, Entry } from '../data/queries.ts'
+import { useCompendium } from '../data/useDatabase.ts'
 import { shieldEntry } from '../shield/shield.ts'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { EmblemMark } from './EmblemMark.tsx'
@@ -18,9 +19,9 @@ const CARD_WIDTH = 340
 /** A sheet is what touch gets: at the bottom of the screen, with a Close button. */
 type Mode = 'pointer' | 'focus' | 'sheet'
 
-/** Text with links to the Compendium. The text has to have been through the shield, like any other. */
+/** Text with links to the Compendium. The text has to have been through the shield, like any other. Until the index is here, the words are plain. */
 export function Linked({ text }: { text: string }) {
-  const state = useDatabase(loadCompendium)
+  const state = useCompendium()
   return parseLinked(text).map((part, i) => {
     if (typeof part === 'string') return part
     const entry = state.status === 'ready' ? state.data.byId.get(part.id) : undefined
@@ -58,12 +59,19 @@ export function Term({ entry, compendium, children }: { entry: Entry; compendium
         to={href}
         className="term"
         aria-haspopup="dialog"
-        onPointerEnter={(event) => event.pointerType === 'mouse' && mode === null && later('pointer', OPEN_AFTER)}
+        onPointerEnter={(event) => {
+          // Whoever points at a name may well open it.
+          preloadEntry(compendium, entry.id)
+          if (event.pointerType === 'mouse' && mode === null) later('pointer', OPEN_AFTER)
+        }}
         onPointerLeave={(event) => event.pointerType === 'mouse' && mode !== 'focus' && mode !== 'sheet' && later(null, CLOSE_AFTER)}
         onPointerDown={(event) => {
           touched.current = event.pointerType !== 'mouse'
         }}
-        onFocus={(event) => !touched.current && event.currentTarget.matches(':focus-visible') && now('focus')}
+        onFocus={(event) => {
+          preloadEntry(compendium, entry.id)
+          if (!touched.current && event.currentTarget.matches(':focus-visible')) now('focus')
+        }}
         onBlur={() => {
           if (mode === 'focus') now(null)
           touched.current = false

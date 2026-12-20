@@ -1,12 +1,14 @@
 // A real filming place, and what it stood in for.
 import { Link, useParams } from 'react-router'
-import type { Database } from 'sql.js'
+import type { Core } from '../data/files.ts'
 import { Linked } from '../compendium/Term.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Source } from '../components/Source.tsx'
-import { ComingSoon } from '../components/States.tsx'
+import { ComingSoon, DatabaseResult } from '../components/States.tsx'
+import type { PlaceDetails } from '../data/files.ts'
+import { itself, useCore, usePlaceDetails } from '../data/useDatabase.ts'
 import { formatSegmentDate } from '../data/formatDate.ts'
-import { findPlace, listUniverses, placeDetail, segmentsFilmedAt, type Found, type Place, type SegmentAtPlace } from '../data/queries.ts'
+import { findPlace, listUniverses, type Found, type Place, type SegmentAtPlace, type Universe } from '../data/queries.ts'
 import { hidesSegment, shieldSegment, watchableName } from '../shield/shield.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
 import { useShield } from '../shield/ShieldProvider.tsx'
@@ -21,7 +23,7 @@ const PLACE_KINDS: Record<Place['kind'], string> = {
   studio: 'Studio', backlot: 'Backlot set', 'on-location': 'On location',
 }
 
-const load = (db: Database, { id }: Found) => ({ place: placeDetail(db, id), uses: segmentsFilmedAt(db, id), universes: listUniverses(db) })
+const load = (core: Core, { id }: Found) => ({ id, universes: listUniverses(core) })
 
 /** As entered, to every digit, with the hemisphere spelled out. */
 const coordinate = (value: number, [positive, negative]: [string, string]) => `${Math.abs(value)}° ${value < 0 ? negative : positive}`
@@ -29,13 +31,22 @@ const coordinate = (value: number, [positive, negative]: [string, string]) => `$
 export function PlacePage() {
   const { id = '' } = useParams()
   return (
-    <DetailPage id={id} find={findPlace} load={load} what="place">
-      {(loaded) => <PlaceView {...loaded} />}
+    <DetailPage id={id} source={useCore(itself)} find={findPlace} load={load} what="place">
+      {(loaded) => <PlaceDetailsOf key={loaded.id} {...loaded} />}
     </DetailPage>
   )
 }
 
-function PlaceView({ place, uses, universes }: ReturnType<typeof load>) {
+/** What was filmed there is in the place's own file. */
+function PlaceDetailsOf({ id, universes }: ReturnType<typeof load>) {
+  return (
+    <DatabaseResult state={usePlaceDetails(id)} what="this place">
+      {(details) => <PlaceView {...details} universes={universes} />}
+    </DatabaseResult>
+  )
+}
+
+function PlaceView({ place, uses, universes }: PlaceDetails & { universes: Universe[] }) {
   const { shield } = useShield()
   const { coordinatesFrom: from } = place
   // A guide's map pin is named after the scene, so it waits until every part filmed here may be shown.

@@ -8,7 +8,7 @@ import { savedFilters, savedProgress, useSaved } from '../checklist/store.ts'
 import { DatabaseResult, LinkProblem, NotEnteredYet } from '../components/States.tsx'
 import { useToast } from '../components/Toast.tsx'
 import { loadCatalog, type Catalog } from '../data/queries.ts'
-import { useDatabase } from '../data/useDatabase.ts'
+import { useCore } from '../data/useDatabase.ts'
 import { checkShare, openShare, ShareError, type OpenedShare } from '../share/link.ts'
 import { takeProgress, type Take } from '../share/take.ts'
 import { countLabel } from '../timeline/years.ts'
@@ -30,7 +30,7 @@ export function SharedPage() {
   usePageTitle('Shared list')
   const { hash } = useLocation()
   const packed = useMemo(() => attempt(() => checkShare(hash)), [hash])
-  const state = useDatabase(loadCatalog)
+  const state = useCore(loadCatalog)
   if (packed instanceof ShareError) return <LinkProblem error={packed} />
   return (
     <DatabaseResult state={state}>

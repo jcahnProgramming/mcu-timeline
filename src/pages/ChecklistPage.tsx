@@ -16,7 +16,7 @@ import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
 import { formatDay } from '../data/formatDate.ts'
 import { fullName, KIND_NAMES } from '../data/names.ts'
 import { loadCatalog, type Catalog, type Watchable } from '../data/queries.ts'
-import { useDatabase } from '../data/useDatabase.ts'
+import { useCore } from '../data/useDatabase.ts'
 import { RecapList } from '../recaps/RecapList.tsx'
 import { recapsForAll, recapsOf } from '../recaps/recaps.ts'
 import { ShareModal } from '../share/ShareModal.tsx'
@@ -30,7 +30,7 @@ import './checklist.css'
 export function ChecklistPage() {
   usePageTitle('Checklist')
   const { list } = useSaved(savedFilters).value
-  const state = useDatabase(loadCatalog)
+  const state = useCore(loadCatalog)
   if (!list) return <Navigate to="/build" replace state={{ from: 'checklist' }} />
   return (
     <DatabaseResult state={state}>

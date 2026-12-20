@@ -1,13 +1,14 @@
-// Validates data/*.yaml and writes public/data/mcu.<hash>.db.gz plus manifest.json.
+// Validates data/*.yaml, builds the whole database to check it, and splits it into the files the app loads (scripts/lib/split.ts):
+// public/data/core.<hash>.json, index.<hash>.json, t/, e/ and p/ for titles, entries and places, plus manifest.json.
 // Usage: node scripts/build-db.ts [dataDir] [outDir]
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import initSqlJs from 'sql.js'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { SCHEMA_VERSION, type Manifest } from '../src/data/manifest.ts'
 import { readyImages } from './lib/images.ts'
 import { DataError, loadDataset } from './lib/validate.ts'
+import { splitDatabase, writeSplit } from './lib/split.ts'
 import { createDatabase } from './lib/write-db.ts'
 
 const root = join(import.meta.dirname, '..')
@@ -33,33 +34,35 @@ function lastChanged(dir: string): string | null {
   }
 }
 
-try {
+const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`
+
+if (process.argv[1] && import.meta.filename === resolve(process.argv[1])) try {
+  const started = performance.now()
   const data = loadDataset(dataDir)
   const images = await readyImages(dataDir, data)
-  const bytes = await createDatabase(data, images)
-  const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16)
-  const packed = gzipSync(bytes, { level: 9 })
-  const manifest: Manifest = {
-    schemaVersion: SCHEMA_VERSION,
-    file: `mcu.${hash}.db.gz`,
-    bytes: packed.length,
-    dataChanged: lastChanged(dataDir),
-  }
+  const SQL = await initSqlJs()
+  const db = new SQL.Database(await createDatabase(data, images))
+  const split = splitDatabase(db)
+  db.close()
+  const manifest = writeSplit(outDir, split, lastChanged(dataDir))
 
-  mkdirSync(outDir, { recursive: true })
-  for (const name of readdirSync(outDir)) {
-    if (/^mcu\.[0-9a-f]+\.db(\.gz)?$/.test(name) && name !== manifest.file) rmSync(join(outDir, name))
-  }
   // Rewritten whole, so a picture that was replaced or taken out is never published again.
   const imagesDir = join(outDir, 'images')
   rmSync(imagesDir, { recursive: true, force: true })
   if (images.size > 0) mkdirSync(imagesDir)
   for (const image of images.values()) writeFileSync(join(imagesDir, image.file), image.bytes)
-  writeFileSync(join(outDir, manifest.file), packed)
-  writeFileSync(join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
-  console.log(`build-db: ${data.titles.length} titles, ${data.entries.length} Compendium entries → ${manifest.file} (${(bytes.length / 1024).toFixed(1)} KB, ${(packed.length / 1024).toFixed(1)} KB packed)`)
+
+  const packed = (json: string) => gzipSync(json, { level: 6 }).length
+  const details = [...split.files].filter(([path]) => path.includes('/'))
+  const largest = details.reduce((most, [path, json]) => (json.length > most[1].length ? [path, json] : most), ['', ''])
+  console.log(`build-db: ${data.titles.length} titles, ${data.entries.length} Compendium entries, in ${Math.round(performance.now() - started)} ms`)
+  for (const { file } of [manifest.core, manifest.index]) {
+    const json = split.files.get(file)!
+    console.log(`build-db:   ${file}: ${kb(json.length)}, ${kb(packed(json))} packed`)
+  }
+  console.log(`build-db:   ${details.length} detail files: ${kb(details.reduce((sum, [, json]) => sum + json.length, 0))}, the largest ${largest[0]} at ${kb(largest[1].length)}`)
   for (const [id, { width, height, bytes }] of images) {
-    console.log(`build-db: picture of ${id} → WebP, ${width} × ${height}, ${(bytes.length / 1024).toFixed(1)} KB`)
+    console.log(`build-db: picture of ${id} → WebP, ${width} × ${height}, ${kb(bytes.length)}`)
   }
 } catch (error) {
   if (!(error instanceof DataError)) throw error

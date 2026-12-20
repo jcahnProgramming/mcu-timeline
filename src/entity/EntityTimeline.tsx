@@ -1,14 +1,14 @@
 // The Timeline tab of a Compendium entry. Calm first: one version on one row. Other rows, the types shown and the order are
 // behind buttons.
 import { useMemo, useRef, useState } from 'react'
-import type { Database } from 'sql.js'
 import { TYPE_NAMES } from '../compendium/appearances.ts'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { PopPanel } from '../components/PopPanel.tsx'
 import { CustodyUnknown, DatabaseResult, NotEnteredYet } from '../components/States.tsx'
-import { loadCatalog, loadLives, type AppearanceType, type Compendium, type Entry, type Segment } from '../data/queries.ts'
-import { useDatabase } from '../data/useDatabase.ts'
+import type { EntryDetails } from '../data/files.ts'
+import { loadCatalog, type AppearanceType, type Compendium, type Entry, type FullEntry, type Segment } from '../data/queries.ts'
+import { useCore } from '../data/useDatabase.ts'
 import { watchableName } from '../shield/shield.ts'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { countLabel } from '../timeline/years.ts'
@@ -27,15 +27,19 @@ import './entity.css'
 const FIRST_YEAR = -5000
 const MAIN_TYPES: AppearanceType[] = ['lead', 'supporting']
 
-const load = (db: Database) => ({ lives: loadLives(db), catalog: loadCatalog(db) })
-
-export function EntityTimeline({ entry, compendium, segments }: { entry: Entry; compendium: Compendium; segments: Segment[] }) {
-  const state = useDatabase(load)
+export function EntityTimeline({ entry, compendium, segments, details }: {
+  entry: FullEntry
+  compendium: Compendium
+  segments: Segment[]
+  /** The entry's file, with what happens to it. */
+  details: EntryDetails
+}) {
+  const state = useCore(loadCatalog)
   const { shield } = useShield()
   return (
     <DatabaseResult state={state} as="h3">
-      {({ lives, catalog: { watchables, universes } }) => {
-        const model = buildTimeline(entry, { compendium, lives, segments, watchables, universes, shield })
+      {({ watchables, universes }) => {
+        const model = buildTimeline(entry, { compendium, lives: details.lives, cast: details.cast, segments, watchables, universes, shield })
         const all = [...model.rows, ...model.extras.flatMap(({ rows }) => rows)]
         if (all.every(({ items }) => items.length === 0)) {
           return <NotEnteredYet as="h3">Nobody has tagged {entry.name} in any part of a title yet, so there is nothing to put on a timeline.</NotEnteredYet>
