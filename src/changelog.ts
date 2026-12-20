@@ -20,4 +20,3 @@ export type Release = {
 }
 
 export const releases: Release[] = changelog.releases
-export const currentVersion = changelog.releases[0]!.version

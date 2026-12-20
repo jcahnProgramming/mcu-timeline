@@ -1,4 +1,4 @@
-/* Three sizes: desktop from 1024px, tablet from 641px, and phone, where the nav moves to bottom tabs. */
+/* Three sizes: desktop from 1024px, tablet from 641px, and phone, where the nav moves to bottom tabs. The masthead goes by its own width. */
 :root {
   --tabs-height: 0px;
 }
@@ -17,87 +17,143 @@
   clip-path: inset(50%);
 }
 
+/* Above the year panel, so its menu isn't covered. */
 .masthead {
+  position: relative;
+  z-index: 3;
   border-bottom: var(--ink-panel) solid var(--rule);
   background: var(--panel);
 }
 .masthead-inner {
   display: flex;
   align-items: center;
-  gap: 24px;
-  max-width: 1440px;
+  gap: 16px;
+  max-width: 1920px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 10px 24px;
 }
 .brand,
 .brand:hover {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex: none;
+  gap: 8px;
   min-height: 44px;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
 }
 .brand .disp {
-  font-size: 34px;
+  font-size: 30px;
 }
 
 .main-nav {
   display: flex;
+  flex: none;
   gap: 4px;
 }
 .nav-link,
-.nav-link:hover {
+.nav-link:hover,
+.nav-menu > .menu-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 48px;
+  gap: 6px;
+  min-height: 44px;
   padding: 0 14px;
   border: 2px solid transparent;
+  background: transparent;
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 }
-.nav-link:hover {
+.nav-link:hover,
+.nav-menu > .menu-button:hover {
   border-color: var(--rule);
 }
-.nav-link[aria-current] {
+.nav-link[aria-current],
+.nav-menu > .menu-button[aria-current] {
   border-color: var(--rule);
   background: var(--accent);
   color: var(--accent-ink);
 }
-.nav-link svg,
-.nav-short-name {
+.main-nav svg,
+.nav-settings,
+.nav-settings:hover {
   display: none;
 }
 
+/* Quiet things on the right. Each keeps its name and a tooltip when only its icon is left. */
 .masthead-tools {
   display: flex;
   align-items: center;
+  flex: none;
   gap: 10px;
   margin-left: auto;
 }
-.watched-meter,
-.watched-meter:hover {
+.masthead-button,
+.masthead-button:hover {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  flex: none;
+  gap: 8px;
+  min-width: 44px;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 10px;
   border: 2px solid var(--rule);
   background: var(--paper);
   color: var(--ink);
-  font-size: var(--fs-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
+}
+.masthead-button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.masthead-settings[aria-current] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.masthead-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 220px;
+  height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--rule);
+  background: var(--paper);
+}
+.masthead-search:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.masthead-search input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+}
+.masthead-search-link,
+.masthead-search-link:hover {
+  display: none;
 }
 .watched-meter .mono {
+  font-size: var(--fs-mono);
   font-weight: 600;
 }
 .watched-track {
-  width: 80px;
+  width: 56px;
   height: 10px;
   border: 2px solid var(--rule);
   background: var(--panel);
@@ -106,9 +162,6 @@
   display: block;
   height: 100%;
   background: var(--st-watched);
-}
-.watched-word {
-  color: var(--ink2);
 }
 
 .site-main {
@@ -145,84 +198,64 @@
   font-weight: 600;
 }
 
-/* The masthead no longer fits in one row with "Spoiler" written out. */
-@media (max-width: 1279px) {
-  .masthead-inner {
-    gap: 12px;
+/* By the masthead's own width. Not on a phone: a container would hold the bottom tabs, which belong to the window. */
+@media (min-width: 641px) {
+  .masthead {
+    container-type: inline-size;
   }
-  .nav-link,
-  .nav-link:hover {
-    padding: 0 10px;
-  }
-  .masthead .shield-word {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .watched-track,
-  .watched-word {
+}
+@container (max-width: 1439px) {
+  .masthead-word {
     display: none;
   }
 }
-@media (max-width: 1023px) {
-  /* Wraps rather than running off the side when the count is long. */
+@container (max-width: 1279px) {
+  .masthead-search,
+  .masthead .shield-word {
+    display: none;
+  }
+  .masthead-search-link,
+  .masthead-search-link:hover {
+    display: flex;
+  }
+}
+@container (max-width: 1023px) {
   .masthead-inner {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 12px;
-    padding: 10px 16px;
+    gap: 10px;
+    padding: 8px 16px;
   }
   .brand .disp {
-    font-size: 28px;
+    font-size: 26px;
   }
-  .brand .cap {
+  .brand .cap,
+  .watched-track {
     display: none;
   }
-  .nav-name {
+  .nav-link,
+  .nav-link:hover,
+  .nav-menu > .menu-button {
+    padding: 0 10px;
+  }
+}
+/* The count is in the Watch list menu too. */
+@container (max-width: 779px) {
+  .watched-meter,
+  .watched-meter:hover {
     display: none;
   }
-  .nav-short-name {
-    display: inline;
+  .nav-link,
+  .nav-link:hover,
+  .nav-menu > .menu-button {
+    padding: 0 6px;
   }
+}
+
+@media (max-width: 1023px) {
   .site-main {
     padding: 16px 16px 0;
   }
   .site-footer-inner {
     padding: 8px 16px;
-  }
-}
-
-/* Tablet only: Settings is its icon. The name stays for screen readers. */
-@media (min-width: 641px) and (max-width: 1023px) {
-  .masthead-inner {
-    column-gap: 8px;
-  }
-  .brand .disp {
-    font-size: 24px;
-  }
-  .main-nav {
-    gap: 0;
-  }
-  .nav-link,
-  .nav-link:hover {
-    padding: 0 8px;
-  }
-  .nav-settings,
-  .nav-settings:hover {
-    padding: 0;
-    border-color: var(--rule);
-  }
-  .nav-settings svg {
-    display: block;
-  }
-  .nav-settings .nav-short-name {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
 }
 
@@ -234,55 +267,76 @@
     padding-bottom: var(--tabs-height);
   }
   .masthead-inner {
-    padding: 10px 12px;
+    gap: 8px;
+    padding: 8px 12px;
   }
   .brand .disp {
     font-size: 24px;
   }
-  .masthead-tools {
-    gap: 6px;
+  .brand .cap,
+  .watched-track,
+  .masthead-search,
+  .masthead .shield-word,
+  .masthead-settings,
+  .masthead-settings:hover {
+    display: none;
   }
-  .masthead .shield-switch,
-  .watched-meter,
-  .watched-meter:hover {
-    padding: 0 7px;
+  .masthead-tools {
+    gap: 8px;
+  }
+  .masthead-search-link,
+  .masthead-search-link:hover {
+    display: flex;
   }
   .main-nav {
     position: fixed;
     inset: auto 0 0;
-    z-index: 1;
     gap: 0;
     padding-bottom: env(safe-area-inset-bottom);
     border-top: var(--ink-panel) solid var(--rule);
     background: var(--panel);
   }
+  .nav-menu {
+    flex: 1;
+  }
   .nav-link,
-  .nav-link:hover {
+  .nav-link:hover,
+  .nav-settings:hover,
+  .nav-menu > .menu-button {
+    display: flex;
     flex: 1;
     flex-direction: column;
     gap: 2px;
+    width: 100%;
     min-height: 56px;
     padding: 0;
     border: 0;
-    font-size: 11px;
+    font-size: 12px;
   }
-  .nav-link svg {
+  .main-nav svg {
     display: block;
   }
+  .nav-menu .menu-arrow {
+    position: absolute;
+    top: 6px;
+    left: calc(50% + 16px);
+    transform: rotate(180deg);
+  }
+  /* Opens upwards, over the page and not past its edge. */
+  .nav-menu .menu-list {
+    top: auto;
+    bottom: calc(100% + 8px);
+    left: 8px;
+  }
+  .nav-menu {
+    position: static;
+  }
+  .nav-menu > .menu-button {
+    position: relative;
+  }
   /* The ring has no room outside a tab at the edge of the screen. */
-  .main-nav .nav-link:focus-visible {
+  .main-nav .nav-link:focus-visible,
+  .nav-menu > .menu-button:focus-visible {
     outline-offset: -5px;
-  }
-}
-/* Keeps the masthead to one row on the narrowest phones. */
-@media (max-width: 380px) {
-  .masthead-inner {
-    column-gap: 6px;
-  }
-  .brand .disp {
-    font-size: 22px;
-  }
-  .masthead .shield-switch {
-    gap: 4px;
   }
 }

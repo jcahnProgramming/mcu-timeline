@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { currentVersion } from '../changelog.ts'
 import { describeFilters, sameFilters, type Filters } from '../checklist/filters.ts'
 import { NO_PROGRESS, readWatched } from '../checklist/progress.ts'
 import { savedFilters, savedPreferences, savedProgress, useSaved, useSelection } from '../checklist/store.ts'
@@ -273,7 +272,7 @@ function DataFacts() {
         {({ titles, episodes, segments, universes, places, sources, entries, variants, official, fanPlaced }) => (
           <dl>
             <dt className="cap">App</dt>
-            <dd className="mono">v{currentVersion}</dd>
+            <dd className="mono">v{__APP_VERSION__}</dd>
             <dt className="cap">Data version</dt>
             <dd className="mono"><DataVersion /></dd>
             <dt className="cap">Last updated</dt>

@@ -1,6 +1,6 @@
 // The Compendium's front page: every entry by kind, by letter and by name.
-import { useRef } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
 import { SECTIONS, sectionOf, SectionIcon, typeName, TypeIcon, type Section } from '../compendium/kinds.tsx'
 import { hrefOf, lanesOf } from '../compendium/links.ts'
@@ -46,6 +46,13 @@ function Browse({ compendium }: { compendium: Compendium }) {
   const { shield } = useShield()
   const [params, setParams] = useSearchParams()
   const list = useRef<HTMLDivElement>(null)
+  const field = useRef<HTMLInputElement>(null)
+  // The masthead's search button leads here, to this field. Its key makes a second press count too.
+  const { state, key } = useLocation()
+  const toSearch = (state as { search?: boolean } | null)?.search === true
+  useEffect(() => {
+    if (toSearch) field.current!.focus()
+  }, [toSearch, key])
   const query = params.get('q') ?? ''
   const asked = params.get('type') as Section | null
   const section = asked && SECTION_IDS.includes(asked) ? asked : null
@@ -87,7 +94,7 @@ function Browse({ compendium }: { compendium: Compendium }) {
           <circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" />
         </svg>
         <span className="sr">Search the Compendium</span>
-        <input type="search" value={query} placeholder="Search names" onChange={(event) => set({ q: event.target.value })} />
+        <input ref={field} type="search" value={query} placeholder="Search names" onChange={(event) => set({ q: event.target.value })} />
       </label>
       <p className="sr" role="status">{query && countLabel(shown.length, 'match', 'matches')}</p>
 

@@ -2,7 +2,6 @@
 // "Nothing exists here" is a fact: solid, on heavy halftone, with no call to contribute. Keep them apart.
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { currentVersion } from '../changelog.ts'
 import { retryDatabase, type LoadError, type Progress } from '../data/db.ts'
 import { formatBytes } from '../data/formatBytes.ts'
 import type { QueryState } from '../data/useDatabase.ts'
@@ -68,7 +67,7 @@ export function LoadFailed({ error, as: Title = 'h1' }: { error: LoadError } & H
       `Reason: ${error.message}`,
       error.request && `Request: ${error.request}`,
       `Page: ${location.href}`,
-      `App: v${currentVersion}`,
+      `App: v${__APP_VERSION__}`,
       `Browser: ${navigator.userAgent}`,
       `Time: ${new Date().toISOString()}`,
     ]

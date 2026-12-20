@@ -58,7 +58,35 @@ export function ShieldedNote({ id, covers, of, note }: { id: string; covers: str
   )
 }
 
-/** The shield itself, in the masthead and in Settings. */
+const EYES = {
+  open: <><path d="M3 12s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z" /><circle cx="12" cy="12" r="3" /></>,
+  shut: (
+    <>
+      <path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.2 7.6C4.2 9.2 3 12 3 12s4 6 9 6c1.3 0 2.5-.4 3.6-.9" />
+      <path d="M9.9 10a3 3 0 0 0 4.1 4.1" />
+    </>
+  ),
+}
+
+const toggleShield = () => savedPreferences.update((now) => ({ ...now, shield: !now.shield }))
+
+/** The shield in the masthead. A struck-out eye while it hides things, an open one while everything shows. */
+export function ShieldToggle() {
+  const on = useSaved(savedPreferences).value.shield
+  const name = `Spoiler shield ${on ? 'on' : 'off'}`
+  return (
+    <button type="button" aria-pressed={on} aria-label={name} title={name} className="masthead-button" onClick={toggleShield}>
+      <svg
+        width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"
+      >
+        {on ? EYES.shut : EYES.open}
+      </svg>
+      <span className="shield-word">Shield {on ? 'on' : 'off'}</span>
+    </button>
+  )
+}
+
+/** The same switch, spelled out, in Settings. */
 export function ShieldSwitch() {
   const on = useSaved(savedPreferences).value.shield
   return (
@@ -67,7 +95,7 @@ export function ShieldSwitch() {
       role="switch"
       aria-checked={on}
       className="shield-switch"
-      onClick={() => savedPreferences.update((now) => ({ ...now, shield: !now.shield }))}
+      onClick={toggleShield}
     >
       <ShieldIcon />
       <span><span className="shield-word">Spoiler </span>shield</span>

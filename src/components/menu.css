@@ -1,0 +1,76 @@
+.menu {
+  position: relative;
+}
+.menu-button {
+  cursor: pointer;
+}
+.menu-arrow {
+  font-size: 16px;
+  line-height: 1;
+}
+.menu-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 240px;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 6px;
+}
+.menu-right .menu-list {
+  right: 0;
+  left: auto;
+}
+.menu-list [role^='menuitem'] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu-list [role^='menuitem']:hover {
+  background: var(--sunk);
+}
+.menu-list [role^='menuitem']:focus-visible {
+  outline-offset: -2px;
+}
+.menu-list [role^='menuitem'][aria-current] {
+  box-shadow: inset 6px 0 0 var(--accent);
+}
+.menu-list small {
+  color: var(--ink2);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+.menu-list .menu-check {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.menu-check-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--rule);
+  background: var(--panel);
+  line-height: 1;
+}
+[aria-checked='true'] > .menu-check-box {
+  background: var(--ink);
+  color: var(--on-ink);
+}

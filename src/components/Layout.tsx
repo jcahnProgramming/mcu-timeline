@@ -1,46 +1,91 @@
-import { useLayoutEffect, type ReactNode } from 'react'
-import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
-import { currentVersion } from '../changelog.ts'
+import { useLayoutEffect } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router'
 import { countOf } from '../checklist/outline.ts'
 import { SavedNotice } from '../checklist/SavedNotice.tsx'
 import { useWatchedCount } from '../checklist/store.ts'
 import { useManifest } from '../data/useDatabase.ts'
-import { ShieldSwitch } from '../shield/Reveal.tsx'
+import { ShieldToggle } from '../shield/Reveal.tsx'
 import { ShieldProvider } from '../shield/ShieldProvider.tsx'
+import { Menu } from './Menu.tsx'
 import './layout.css'
 
-type Destination = { to: string; name: string; shortName?: string; icon: ReactNode }
+const ICONS = {
+  timeline: <path d="M3 12h18M7 8v8M12 6v12M17 9v6" />,
+  list: <path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8" />,
+  compendium: <path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z" />,
+  settings: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
+    </>
+  ),
+  search: <><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></>,
+}
 
-const DESTINATIONS: Destination[] = [
-  { to: '/', name: 'Timeline', icon: <path d="M3 12h18M7 8v8M12 6v12M17 9v6" /> },
-  { to: '/checklist', name: 'Checklist', icon: <path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8" /> },
-  { to: '/build', name: 'Build a list', shortName: 'Build', icon: <path d="M4 6h16M4 12h10M4 18h6M18 14v6M15 17h6" /> },
-  {
-    to: '/compendium',
-    name: 'Compendium',
-    icon: <path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z" />,
-  },
-  {
-    to: '/settings',
-    name: 'Settings',
-    icon: <path d="M12 3v3M12 18v3M3 12h3M18 12h3M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />,
-  },
-]
+const Icon = ({ of }: { of: keyof typeof ICONS }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+    {ICONS[of]}
+  </svg>
+)
 
-/** Inline in the masthead on desktop and tablet; the same links become bottom tabs on a phone. */
+/** Both pages about the watch list. It shows as current on either. */
+function WatchListMenu() {
+  const { pathname } = useLocation()
+  const state = useWatchedCount()
+  const { watched, total, hasList } = state.status === 'ready' ? state.data : { watched: 0, total: 0, hasList: false }
+  return (
+    <Menu
+      name="Watch list" className="nav-menu" current={pathname === '/checklist' || pathname === '/build'}
+      button={<><Icon of="list" />Watch list</>}
+    >
+      <NavLink role="menuitem" to="/checklist">
+        My checklist
+        <small>{hasList ? `${countOf(watched, total)} watched, and what’s next` : 'What to watch next. Needs a list first'}</small>
+      </NavLink>
+      <NavLink role="menuitem" to="/build">Build a list<small>Choose what goes in, and in what order</small></NavLink>
+    </Menu>
+  )
+}
+
+/** Inline in the masthead on desktop and tablet. The same links become bottom tabs on a phone, with Settings among them. */
 function MainNav() {
   return (
     <nav className="main-nav" aria-label="Main">
-      {DESTINATIONS.map(({ to, name, shortName = name, icon }) => (
-        <NavLink key={to} to={to} end={to === '/'} className={`nav-link nav-${shortName.toLowerCase()}`}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-            {icon}
-          </svg>
-          <span className="nav-name">{name}</span>
-          <span className="nav-short-name">{shortName}</span>
-        </NavLink>
-      ))}
+      <NavLink to="/" end className="nav-link"><Icon of="timeline" />Timeline</NavLink>
+      <WatchListMenu />
+      <NavLink to="/compendium" className="nav-link"><Icon of="compendium" />Compendium</NavLink>
+      <NavLink to="/settings" className="nav-link nav-settings"><Icon of="settings" />Settings</NavLink>
     </nav>
+  )
+}
+
+/** Looks names up in the Compendium, which is all there is to search. Where there is no room for a field, it is a link to the one there. */
+function Search() {
+  const navigate = useNavigate()
+  return (
+    <>
+      <form
+        role="search"
+        className="masthead-search"
+        onSubmit={(event) => {
+          event.preventDefault()
+          const field = event.currentTarget.elements.namedItem('q') as HTMLInputElement
+          const query = field.value.trim()
+          if (query === '') return
+          field.value = ''
+          void navigate(`/compendium?${new URLSearchParams({ q: query })}`)
+        }}
+      >
+        <Icon of="search" />
+        <input type="search" name="q" aria-label="Search the Compendium" placeholder="Search names" autoComplete="off" />
+      </form>
+      <Link
+        to="/compendium" state={{ search: true }} className="masthead-button masthead-search-link"
+        aria-label="Search the Compendium" title="Search the Compendium"
+      >
+        <Icon of="search" />
+      </Link>
+    </>
   )
 }
 
@@ -53,14 +98,14 @@ function WatchedMeter() {
   return (
     <Link
       to="/checklist"
-      className="watched-meter"
-      aria-label={`${countOf(watched, total)} ${of} watched. ${hasList ? 'Open your checklist' : 'Build a checklist'}`}
+      className="masthead-button watched-meter"
+      title={`${countOf(watched, total)} ${of} watched`}
+      aria-label={`${countOf(watched, total, '/')} ${of} watched. ${hasList ? 'Open your checklist' : 'Build a checklist'}`}
     >
       <span className="mono">{countOf(watched, total, '/')}</span>
       <span className="watched-track">
         <span style={{ width: `${(watched / total) * 100}%` }} />
       </span>
-      <span className="watched-word">watched</span>
     </Link>
   )
 }
@@ -81,7 +126,7 @@ function Footer() {
         <span className="mono">
           data <DataVersion />
         </span>
-        <Link to="/changelog" className="mono changelog-link">v{currentVersion} · changelog</Link>
+        <Link to="/changelog" className="mono changelog-link">v{__APP_VERSION__} · changelog</Link>
       </div>
     </footer>
   )
@@ -107,8 +152,12 @@ export function Layout() {
           </Link>
           <MainNav />
           <div className="masthead-tools">
-            <ShieldSwitch />
+            <Search />
+            <ShieldToggle />
             <WatchedMeter />
+            <NavLink to="/settings" className="masthead-button masthead-settings" aria-label="Settings" title="Settings">
+              <Icon of="settings" /><span className="masthead-word">Settings</span>
+            </NavLink>
           </div>
         </div>
       </header>
