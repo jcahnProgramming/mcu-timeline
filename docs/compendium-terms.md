@@ -11,6 +11,7 @@ Give the ids of the segments, titles or universes it comes up in, in backticks. 
 
 ## Entries that still need something
 
+- **384 entries added in 0.8.0** have a one-line description and no story yet. Their pages say so.
 - **Farnum** has no story. All we have read about him is one line in a guide to filming locations.
 - **Union Allied, Krausberg, Minutemen, Farnum, Branch, Loki’s 2012 branch, the Void and the Emergence** have no links to
   other sites. We found no page about them on Marvel.com or Wikipedia.
@@ -18,4 +19,15 @@ Give the ids of the segments, titles or universes it comes up in, in backticks. 
 ## Not for the Compendium
 
 Real people, places and history, explained in the note where they come up: D. B. Cooper, the Gupta Empire, Mesopotamia, Babylon,
-Tenochtitlan, Hiroshima.
+Tenochtitlan, Hiroshima. Others who are only named or seen in passing, such as a singer or a politician, get no entry either.
+
+Left out on purpose when the first seven titles were tagged in full (0.8.0):
+
+- **Nameless roles**, such as "a guard" or "a waitress". The one exception is the church keeper, because he had the Tesseract.
+- **People who are made up inside the story**, such as characters in a film someone is watching.
+- **Names on props**: newspaper bylines, web handles, and crew members' names worked into a set (B. Hornbuckle, Wilson Broadbent, Chrissy Bisesi,
+  Debbie Berman, Chris Buongiorno).
+- **Numbered or unnamed versions**: the numbered Minutemen, and Deadpools that no credit names.
+- **Seen, but not enough to say anything**: the Nick Fury pruned at the TVA, the giant’s body in the Void, another universe’s Daredevil who is only
+  talked about there, and the hooded Loki in Salina. Who he is comes in a later episode.
+- **Models of a suit or weapon** that the story doesn’t name.

@@ -72,9 +72,9 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 `Term.tsx` is a linked word with its card, `appearances.ts` lists where something turns up. Pages: `CompendiumPage.tsx`, `EntryPage.tsx`.
 
 - Text that may hold a link is drawn with `<Linked>`. Plain `segment.name` is for labels, buttons and the timeline itself.
-- Every count of the Compendium comes from `counts.ts`. A variant with its own page is counted apart, never as an entry: "49 entries · 1 variant page".
+- Every count of the Compendium comes from `counts.ts`. A variant with its own page is counted apart, never as an entry: "433 entries · 1 variant page".
 - An entry with variants is never listed in a segment itself. One of its variants is.
-- `appears` is there; `mentions` is only talked about, and is never counted as an appearance.
+- `type: mentioned` is talked about, or seen in a photo or old footage. It isn't there, and is never counted as an appearance (`isThere`).
 - An entry with `universe` (the TVA, the Void, the Sacred Timeline…) is in every segment set there, worked out by the build.
   Don't list it in those segments.
 - A variant has no page. It is a card on its entry's page, unless it is `promoted: true`. Its address then works by itself,
@@ -83,6 +83,22 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 - `Term`'s card is in the page next to its link, in the top layer, so it works inside the phone's dialog. Esc closes it
   before anything under it.
 - See-them links are plain links. Nothing from the other site is fetched, shown or previewed.
+
+## Entity timelines
+
+`src/entity/`, on an entry's Timeline tab (`?tab=timeline`): `model.ts` works out what there is to draw, `axis.ts` places years,
+`layout.ts` stops things overlapping, `EntityPlot.tsx` draws it on a wide screen and `Spine.tsx` on a phone. Fetched early by `EntryPage`.
+
+- **A gap is unknown, and drawn as unknown.** Only three things close one, and each is a fact with a source: custody `how: kept`,
+  membership `how: still`, and a split between `left` and `joined` or `disbanded` and `reformed`. Never work one out.
+- When several handovers share a part, they are in order and evenly spaced on the axis. Words give the part's own years, never the slice's.
+- "First" is worked out: the earliest dated part they are really in. It is never in the data, and goes when something hidden comes before it.
+- It opens on one row, the main version. Other rows, types and release order are behind the controls above it.
+- Everything goes through the shield in `buildTimeline`, emblems too. Draw from its result, never from the raw entry. That something is
+  there stays visible; what it is doesn't. `tests/entity.test.ts` looks for leaks in every entry.
+- A shape is a part played, a tag is what happened, a colour is a universe. Their words are in `words.ts` and nowhere else.
+- Three states that must never look the same: nothing entered yet, nobody knows who had it (`CustodyUnknown`), and nothing to place (`NothingToPlace`).
+- `tests/fixtures/busy-entries.ts` writes a very busy character and item outside the repo, to measure with.
 
 ## Checklist and saved data
 
@@ -267,7 +283,7 @@ A segment has one home universe. List others it touches under `crossovers`. Neve
 - Patch (0.x.1), the default: fixes, small additions, refinements.
 - Minor (0.x.0): a genuinely new capability.
 - 1.0.0 is reserved for all four scopes (Marvel Studios, Marvel TV era, Sony SSU, Fox X-Men plus the older
-  Spider-Man films) placed through current releases. Don't approach it.
+  Spider-Man films) placed through current releases, with every named character, item and group fully tagged. Don't approach it.
 
 For each release, add an entry at the top, then run `npm version <version> --no-git-tag-version`. Sections are
 `New`, `Improved`, `Fixed`, `Removed` and `Data`, shown as ADDED, CHANGED, FIXED, REMOVED and DATA. `Data` is for
@@ -302,12 +318,67 @@ segments:
     note: >-                            # who the people are, with lore terms linked
       The soldier is called {Vers|character-captain-marvel}. She fights for {the Kree|group-kree}, who are at
       war with {the Skrulls|group-skrulls}. She has lost her memory, and on Earth she learns who she used to be.
-    appears: [character-captain-marvel, group-kree, group-skrulls, character-nick-fury]   # who and what is there
-    mentions: [group-avengers]          # only talked about
+    facts_source: { ref: source-mcu-wiki, locator: Captain Marvel (film) }   # for every fact below without its own `source`
+    appears:                            # everyone and everything named. See "Tag a segment in full"
+      - { id: character-captain-marvel, type: lead }
+      - { id: group-avengers, type: mentioned }
 ```
 
-New universes go in `data/universes.yaml` (and get a lane, see Timeline) and new sources in `data/sources.yaml` first. Then run
+**Then tag every segment in full. It is mandatory.** New universes go in `data/universes.yaml` (and get a lane, see Timeline) and new sources in `data/sources.yaml` first. Then run
 `npm run build-db`, which lists every problem by file and field.
+
+### Tag a segment in full
+
+**Mandatory for every segment, in every data version.** Each named character, item, group and place in the story gets a Compendium entry (a
+one-line description at least; its story can wait), and the segment says what part each plays and what happens. Cameos and guest spots too.
+
+This is `film-captain-marvel-2019/main`, cut short:
+
+```yaml
+facts_source: { ref: source-mcu-wiki, locator: Captain Marvel (film) }
+appears:
+  - { id: character-captain-marvel, type: lead }
+  - { id: item-tesseract/616, type: lead }                # a variant, when the entry has them
+  - { id: character-goose, type: supporting }
+  - { id: character-wendy-lawson, type: flashback }
+  - { id: group-avengers, type: mentioned }
+  - { id: character-cajun, type: unknown }                # a source lists them there, and none says what part
+events:                                                   # what changes someone's life. One line each, 140 characters at most
+  - { who: character-captain-marvel, kind: becomes, text: "She remembers who she is, breaks free of the Kree and uses her full power." }
+  - { who: character-norex, kind: dies, text: Yon-Rogg kills him for taking part in a trick. }
+custody:                                                  # who has each thing, in the order it happens
+  - { item: item-tesseract/616, holder: nobody, how: kept, text: "It is still in the hidden laboratory, six years on." }
+  - { item: item-tesseract/616, holder: character-captain-marvel, how: found, from: nobody, text: Carol finds it aboard the laboratory. }
+  - { item: item-tesseract/616, holder: character-goose, how: taken, from: character-captain-marvel, text: Goose swallows it whole to keep it from the Kree. }
+locations:                                                # where in the story they are, when a source says
+  - { who: item-tesseract/616, place: story-place-lawsons-laboratory }
+membership:                                               # who is in which group, when a source says
+  - { who: character-yon-rogg, group: group-starforce, how: member }
+```
+
+1. Read a full account of the part, not only its cast list. List everyone and everything named, photos and dialogue included.
+2. Give each a `type`. Look it up. **Never pick one because it seems likely**: `unknown` is a right answer, and the app shows it.
+
+   | `type` | When |
+   | --- | --- |
+   | `lead` | Top billing or the title role, and this part turns on them |
+   | `supporting` | Main cast. For a thing, group or place: the plot of this part needs it |
+   | `guest` | A named role outside the main cast |
+   | `cameo` | A source calls it a cameo, or it is a brief, uncredited turn by someone known |
+   | `voice` | Heard only |
+   | `flashback` | Only seen looking back |
+   | `mentioned` | Named, or in a photo, old footage or a picture |
+   | `unknown` | A source puts them there, and none says what part |
+
+3. Events. People: `dies`, `returns`, `missing`, `blip`, `unblip`, `crosses` (with `to:` a universe), `becomes`. Groups: `formed`,
+   `disbanded`, `reformed`. Places: `built`, `destroyed`, `restored`. Never write a first appearance: the app works it out.
+4. Custody. `holder` is an entry, `nobody` (lost or destroyed) or `unknown`. `how` is `held` (already had it), `kept` (still has it since the
+   record before, **and a source says so**), `found`, `given`, `taken`, `traded`, `created`, `copied`, `split`, `destroyed`, `restored`, `lost` or
+   `unknown`. Leave a gap a gap. When dates can't tell which title comes first, add `after: <segment id>` or `order_unknown: <why>`.
+5. Membership `how`: `member`, `joined`, `left`, or `still` (never stopped since the part before, and a source says so).
+6. Everything named in 3 to 5 must be under `appears`. Each fact takes its own `source` when `facts_source` isn't where it was read.
+
+What gets no entry is listed in [docs/compendium-terms.md](docs/compendium-terms.md): real people and places, nameless roles, crew names on props.
 
 ### A filming location
 
@@ -388,20 +459,16 @@ variants:
     introduced_by: series-loki/s01/e01            # hidden whole until this is ticked, or none
     name: Loki who got away in 2012
     description: A Loki who slipped out of custody in 2012, and out of his own future.
+    comes_from:                       # optional: the version this one split off from, and where
+      variant: character-loki/616
+      segment: series-loki/s01/e01/tesseract-escape
+      kind: branch                    # branch | copy | becomes
+      source: { ref: source-wikipedia-loki-s01e01 }
     played_by: Tom Hiddleston         # optional
     emblem: { monogram: L12 }
     source: { ref: source-wikipedia-loki-s01e01 }
     promoted: true                    # optional: gives it a page of its own
     # bio, links, aliases and image work as on an entry
-```
-
-### An appearance
-
-On the segment, list the entry's id, or the variant's if it has variants. Only what a source says is in that segment.
-
-```yaml
-appears: [character-loki/2012, item-tesseract/2012]   # there
-mentions: [concept-battle-of-new-york]                # talked about, not there
 ```
 
 ### A "see them" link

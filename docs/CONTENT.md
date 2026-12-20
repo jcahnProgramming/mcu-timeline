@@ -53,7 +53,7 @@ A lore term is any person, group, place, object or event that exists only in the
 - The words in a link must still read well alone, for anyone who doesn't open it. "The officer is {Johann Schmidt|…}, the
   leader of {Hydra|…}."
 - **Each note stands alone.** People open a single segment, so link a term even if another note does.
-- Whatever is linked also goes under the segment's `appears` or `mentions`.
+- Whatever is linked also goes under the segment's `appears`, with the part it plays. Only talked about is `type: mentioned`.
 - A new term gets an entry in the same change. If you can't write one, add it to [compendium-terms.md](compendium-terms.md) and
   explain it in the note.
 - Links work in segment names, segment notes and Compendium stories. Nowhere else.
@@ -127,5 +127,6 @@ and say so in your report. Vaguer and true beats vivid and unsupported.
 
 - Read the name alone. Would someone who hasn't seen it know who, and what happens?
 - Read the note alone. Is every name and term linked or explained?
-- Is everyone and everything in the segment under `appears`?
+- Is everyone and everything named in the segment under `appears`, with a `type` a source backs up?
+- Is each event and handover one plain line in our own words?
 - `npm run build-db`, then look at it on the timeline at desktop and phone width.

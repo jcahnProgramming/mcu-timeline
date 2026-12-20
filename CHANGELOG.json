@@ -1,6 +1,31 @@
 {
   "releases": [
     {
+      "version": "0.8.0",
+      "date": "2026-12-20",
+      "title": "Everyone has a timeline",
+      "sections": {
+        "New": [
+          "Every character, item, group and place in the Compendium has a Timeline tab. It shows each part they are in, in story order, with what happens to them there: who dies, comes back, vanishes, crosses into another universe or takes a new name.",
+          "An item’s timeline shows who had it and how it changed hands. The Tesseract goes from a church keeper to Nick Fury’s desk. Years that no title explains are marked unknown, and never filled in.",
+          "A group’s timeline shows when it was together and who was in it. A place’s shows who was there.",
+          "A shape says what part someone plays: lead, supporting, guest, cameo, voice only, flashback, or only mentioned. Where no source says, the site says that too.",
+          "Timelines open with one row. Add other versions of a character, pick which parts to show, or switch from story order to release order. “Fit to its story” gives the years when something happens the most room.",
+          "Open anything on a timeline to read what happened and where we read it. It all works with the keyboard, and on a phone the timeline runs down the page."
+        ],
+        "Improved": [
+          "Pages for titles, years and entries say what part everyone plays, with the biggest parts first. Long lists are cut short until you ask for the rest.",
+          "The spoiler shield covers the new timelines. You can see that something happens in a title you haven’t watched, but not what, or who with.",
+          "Searching the Compendium puts an exact match first.",
+          "The small code on a variant’s emblem is a question mark when nobody has said which universe it is from."
+        ],
+        "Data": [
+          "Every named character, item and group in the seven titles so far is in the Compendium, cameos and guest spots included. That took it from 49 entries to 433. Most of the new ones have one line and no story yet.",
+          "All 25 parts of the story now say who and what is in them and what part they play, along with 57 turning points and 85 records of who had what. Most of it was read in a fan-run wiki and still waits to be checked in the titles themselves."
+        ]
+      }
+    },
+    {
       "version": "0.7.1",
       "date": "2026-12-20",
       "title": "Counts that agree",
