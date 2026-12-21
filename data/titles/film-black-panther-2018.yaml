@@ -34,6 +34,11 @@ segments:
       - { id: item-heart-shaped-herb, type: supporting }
       - { id: group-jabari-tribe, type: supporting }
       - { id: character-black-panther, type: mentioned }
+    filming:
+      unknown: true
+      note: >-
+        No source we could read says how or where this was made.
+
 
   - id: film-black-panther-2018/oakland
     name: '{T''Chaka|character-tchaka} visits his brother in Oakland'
@@ -180,6 +185,11 @@ segments:
       - { id: story-place-wakanda, type: supporting }
     locations:
       - { who: character-everett-ross, place: story-place-wakanda }
+    filming:
+      unknown: true
+      note: >-
+        No source we could read says where this scene was shot.
+
 
   - id: film-black-panther-2018/killmonger
     name: '{Killmonger|character-killmonger} takes the throne'
@@ -214,6 +224,11 @@ segments:
     locations:
       - { who: character-killmonger, place: story-place-wakanda }
       - { who: character-zuri, place: story-place-wakanda }
+    filming:
+      unknown: true
+      note: >-
+        A guide puts the plane graveyard where Klaue dies at an aircraft salvage yard in Griffin, Georgia. No source gives coordinates for it.
+
 
   - id: film-black-panther-2018/jabari
     name: '{The Jabari|group-jabari-tribe} have the king'
@@ -242,6 +257,11 @@ segments:
       - { item: item-heart-shaped-herb, holder: character-black-panther, how: given, from: character-nakia, text: She brings it to heal him. }
     membership:
       - { who: character-mbaku, group: group-jabari-tribe, how: member }
+    filming:
+      unknown: true
+      note: >-
+        The guides put the snowy road to the Jabari at a quarry in Stockbridge, Georgia. No source gives coordinates for it.
+
 
   - id: film-black-panther-2018/battle
     name: '{T''Challa|character-black-panther} fights {Killmonger|character-killmonger} for Wakanda'
@@ -277,6 +297,11 @@ segments:
       - { who: character-black-panther, place: story-place-wakanda }
       - { who: character-killmonger, place: story-place-wakanda }
       - { who: character-everett-ross, place: story-place-wakanda }
+    filming:
+      unknown: true
+      note: >-
+        The guides put the battlefield at farmland in Fairburn, Georgia, which hosts events. No source gives coordinates we can cite, and it may be private land.
+
 
   - id: film-black-panther-2018/outreach
     name: '{T''Challa|character-black-panther} goes back to Oakland'
@@ -336,3 +361,7 @@ segments:
       - { who: character-bucky-barnes, kind: becomes, text: Shuri begins to free him from his Hydra programming., source: { ref: source-wikipedia-bucky-barnes } }
     locations:
       - { who: character-bucky-barnes, place: story-place-wakanda, source: { ref: source-wikipedia-bucky-barnes } }
+    filming:
+      unknown: true
+      note: >-
+        A fan guide puts the hut at the end of a lake near Fairburn, Georgia. No source gives coordinates for it.

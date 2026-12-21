@@ -236,3 +236,7 @@ segments:
       - { id: character-vulture, type: lead }
       - { id: character-mac-gargan/616, type: lead }
       - { id: character-spider-man/616, type: mentioned }
+    filming:
+      unknown: true
+      note: >-
+        No source we could read says where this scene was shot.

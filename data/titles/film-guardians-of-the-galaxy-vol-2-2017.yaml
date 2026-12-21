@@ -118,6 +118,11 @@ segments:
       - { who: character-rocket, place: story-place-berhert }
       - { who: character-baby-groot, place: story-place-berhert }
       - { who: character-nebula, place: story-place-berhert }
+    filming:
+      unknown: true
+      note: >-
+        The guides name no place for Berhert. The film's sets were built at the studio near Atlanta.
+
 
   - id: film-guardians-of-the-galaxy-vol-2-2017/contraxia
     name: '{Ayesha|character-ayesha} hires {Yondu|character-yondu}'
@@ -229,6 +234,11 @@ segments:
       - { who: character-drax, place: story-place-egos-planet }
       - { who: character-mantis, place: story-place-egos-planet }
       - { who: character-nebula, place: story-place-egos-planet }
+    filming:
+      unknown: true
+      note: >-
+        The guides name no place for Ego's planet. The film's sets were built at the studio near Atlanta.
+
 
   - id: film-guardians-of-the-galaxy-vol-2-2017/expansion
     name: '{Ego|character-ego} wants every world'
@@ -312,6 +322,11 @@ segments:
       - { who: character-kraglin, place: story-place-egos-planet }
       - { who: character-mantis, place: story-place-egos-planet }
       - { who: character-nebula, place: story-place-egos-planet }
+    filming:
+      unknown: true
+      note: >-
+        The guides name no place for the planet's core. The film's sets were built at the studio near Atlanta.
+
 
   - id: film-guardians-of-the-galaxy-vol-2-2017/funeral
     name: The Ravagers come back for {Yondu|character-yondu}
@@ -343,6 +358,11 @@ segments:
     membership:
       - { who: character-mantis, group: group-guardians-of-the-galaxy, how: joined }
       - { who: character-yondu, group: group-ravagers, how: joined }
+    filming:
+      unknown: true
+      note: >-
+        The guides name no place for the funeral.
+
 
   - id: film-guardians-of-the-galaxy-vol-2-2017/kraglin
     name: '{Kraglin|character-kraglin} takes up the arrow'
@@ -361,6 +381,11 @@ segments:
       - { id: character-yondu, type: mentioned }
     custody:
       - { item: item-yaka-arrow, holder: character-kraglin, how: taken, from: character-yondu, text: "Yondu is dead, and Kraglin takes up his arrow." }
+    filming:
+      unknown: true
+      note: >-
+        No source we could read says where this scene was shot.
+
 
   - id: film-guardians-of-the-galaxy-vol-2-2017/old-team
     name: '{Stakar|character-stakar-ogord} brings his old team together'
@@ -384,6 +409,11 @@ segments:
       - { id: group-ravagers, type: supporting, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
     membership:
       - { who: character-stakar-ogord, group: group-ravagers, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+    filming:
+      unknown: true
+      note: >-
+        No source we could read says where this scene was shot.
+
 
   - id: film-guardians-of-the-galaxy-vol-2-2017/adam
     name: '{Ayesha|character-ayesha} makes a new being'
@@ -401,6 +431,11 @@ segments:
       - { id: character-adam-warlock, type: supporting }
       - { id: group-sovereign, type: supporting }
       - { id: group-guardians-of-the-galaxy, type: mentioned }
+    filming:
+      unknown: true
+      note: >-
+        No source we could read says where this scene was shot.
+
 
   - id: film-guardians-of-the-galaxy-vol-2-2017/teenage-groot
     name: '{Groot|character-baby-groot} is a teenager'
@@ -418,3 +453,7 @@ segments:
       - { id: character-star-lord, type: supporting }
     events:
       - { who: character-baby-groot, kind: becomes, text: He has grown into a teenager. }
+    filming:
+      unknown: true
+      note: >-
+        No source we could read says where this scene was shot.

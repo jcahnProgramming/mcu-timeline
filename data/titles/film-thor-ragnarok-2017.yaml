@@ -79,6 +79,11 @@ segments:
       - { who: character-thor, place: story-place-asgard }
       - { who: character-loki/616, place: story-place-asgard }
       - { who: character-skurge, place: story-place-asgard }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says Asgard was built on the stages at Village Roadshow Studios, but not which scenes. Reshoots in Atlanta included the play.
+
 
   - id: film-thor-ragnarok-2017/new-york
     name: '{Doctor Strange|character-doctor-strange} sends the brothers to Odin'
@@ -350,6 +355,11 @@ segments:
       - { who: character-thor, kind: becomes, text: He is crowned king of Asgard. }
     custody:
       - { item: item-the-statesman, holder: group-asgardians, how: kept, text: "It carries what is left of Asgard's people.", source: { ref: source-wikipedia-thor-ragnarok } }
+    filming:
+      unknown: true
+      note: >-
+        No source we could read says where this scene was shot.
+
 
   - id: film-thor-ragnarok-2017/sanctuary-ii
     name: A huge ship blocks the way
@@ -369,6 +379,11 @@ segments:
       - { id: character-thor, type: supporting, source: { ref: source-wikipedia-mcu-thor } }
       - { id: character-loki/616, type: supporting }
       - { id: character-thanos, type: mentioned }
+    filming:
+      unknown: true
+      note: >-
+        No source we could read says where this scene was shot.
+
 
   - id: film-thor-ragnarok-2017/grandmaster
     name: '{The Grandmaster|character-grandmaster} faces his people'
