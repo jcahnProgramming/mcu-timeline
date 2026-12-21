@@ -1,0 +1,8 @@
+id: character-stanley-markowitz
+type: character
+name: Stanley Markowitz
+aliases: [Stanley Lieber]
+description: The owner of a pizza parlour near Culver University, and an old friend of Bruce Banner.
+played_by: Paul Soles
+source: { ref: source-mcu-wiki, locator: Stanley Markowitz }
+related: [character-hulk]

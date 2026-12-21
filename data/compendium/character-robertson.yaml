@@ -1,0 +1,7 @@
+id: character-robertson
+type: character
+name: Robertson
+description: A soldier who guards Samuel Sterns’s laboratory.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Robertson }
+related: [character-stoller]

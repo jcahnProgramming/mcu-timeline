@@ -1,0 +1,6 @@
+id: story-place-fort-johnson
+type: place
+name: Fort Johnson
+description: A US Army air base in the Everglades, Florida.
+source: { ref: source-mcu-wiki, locator: Fort Johnson }
+related: [character-thaddeus-ross]

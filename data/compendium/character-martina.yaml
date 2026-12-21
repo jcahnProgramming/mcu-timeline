@@ -1,0 +1,7 @@
+id: character-martina
+type: character
+name: Martina
+description: A worker at the bottling plant in Brazil, and Bruce Banner’s neighbour.
+played_by: Débora Nascimento
+source: { ref: source-mcu-wiki, locator: Martina }
+related: [character-hulk]

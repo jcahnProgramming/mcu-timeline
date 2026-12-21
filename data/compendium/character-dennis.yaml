@@ -1,0 +1,7 @@
+id: character-dennis
+type: character
+name: Dennis
+description: A petrol station cashier who sells Betty Ross a truck.
+played_by: Chris Ratz
+source: { ref: source-mcu-wiki, locator: Dennis (Cashier) }
+related: [character-betty-ross]

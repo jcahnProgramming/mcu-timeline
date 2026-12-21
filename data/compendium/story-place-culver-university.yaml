@@ -1,0 +1,6 @@
+id: story-place-culver-university
+type: place
+name: Culver University
+description: A university in Willowdale, Virginia, where Bruce Banner and Betty Ross worked together.
+source: { ref: source-mcu-wiki, locator: Culver University }
+related: [character-hulk, character-betty-ross]

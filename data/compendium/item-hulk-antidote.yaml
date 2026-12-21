@@ -1,0 +1,7 @@
+id: item-hulk-antidote
+type: item
+name: Hulk antidote
+description: A medicine meant to stop Bruce Banner turning into the Hulk.
+emblem: { pattern: checks }
+source: { ref: source-mcu-wiki, locator: Hulk Antidote }
+related: [character-samuel-sterns, character-hulk]

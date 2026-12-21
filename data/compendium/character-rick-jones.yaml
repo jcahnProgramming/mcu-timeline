@@ -1,0 +1,6 @@
+id: character-rick-jones
+type: character
+name: Rick Jones
+description: A student the US Army watches because he knows Bruce Banner.
+source: { ref: source-mcu-wiki, locator: Rick Jones }
+related: [character-hulk]

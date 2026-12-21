@@ -1,0 +1,6 @@
+id: story-place-grayburn-college
+type: place
+name: Grayburn College
+description: The college in New York where Samuel Sterns works.
+source: { ref: source-mcu-wiki, locator: Grayburn College }
+related: [character-samuel-sterns]

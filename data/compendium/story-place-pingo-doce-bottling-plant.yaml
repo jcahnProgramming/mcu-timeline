@@ -1,0 +1,6 @@
+id: story-place-pingo-doce-bottling-plant
+type: place
+name: Pingo Doce bottling plant
+description: The soft drink factory in Brazil where Bruce Banner hides under another name.
+source: { ref: source-mcu-wiki, locator: Pingo Doce Bottling Plant }
+related: [item-pingo-doce]

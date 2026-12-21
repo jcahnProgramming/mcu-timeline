@@ -1,0 +1,7 @@
+id: character-jack-mcgee
+type: character
+name: Jack McGee
+description: A student reporter who films the Hulk at Culver University.
+played_by: Nicholas Rose
+source: { ref: source-mcu-wiki, locator: Jack McGee }
+related: [character-jim-wilson]

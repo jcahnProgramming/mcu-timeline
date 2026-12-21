@@ -1,0 +1,7 @@
+id: character-doctor-milgrom
+type: character
+name: Dr. Milgrom
+description: The army doctor who treats Emil Blonsky’s broken bones.
+played_by: James Downing
+source: { ref: source-mcu-wiki, locator: Milgrom }
+related: [character-emil-blonsky]

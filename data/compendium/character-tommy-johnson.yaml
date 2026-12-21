@@ -1,0 +1,6 @@
+id: character-tommy-johnson
+type: character
+name: Tommy Johnson
+description: A soldier sent to New York to catch Bruce Banner.
+source: { ref: source-mcu-wiki, locator: Tommy Johnson }
+related: [character-emil-blonsky]

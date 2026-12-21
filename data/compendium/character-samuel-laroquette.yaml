@@ -1,0 +1,7 @@
+id: character-samuel-laroquette
+type: character
+name: Samuel LaRoquette
+description: A soldier in Emil Blonsky’s team in Brazil.
+played_by: Adrian Hein
+source: { ref: source-mcu-wiki, locator: Samuel LaRoquette }
+related: [character-emil-blonsky]

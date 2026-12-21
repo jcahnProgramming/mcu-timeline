@@ -1,0 +1,6 @@
+id: character-monte
+type: character
+name: Monte
+description: An officer in Brazil who tracks Bruce Banner on a map for the US Army.
+played_by: Matt Purdy
+source: { ref: source-mcu-wiki, locator: Monte }

@@ -1,0 +1,7 @@
+id: character-joe-greller
+type: character
+name: Joe Greller
+description: A US Army general who finds soldiers for General Ross.
+played_by: Peter Mensah
+source: { ref: source-mcu-wiki, locator: Joe Greller }
+related: [character-thaddeus-ross]

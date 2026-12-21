@@ -1,0 +1,6 @@
+id: character-karen-lee-ross
+type: character
+name: Karen Lee Ross
+description: Betty Ross’s late mother, and Thaddeus Ross’s wife.
+source: { ref: source-mcu-wiki, locator: Karen Lee Ross }
+related: [character-betty-ross, character-thaddeus-ross]

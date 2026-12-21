@@ -1,0 +1,8 @@
+id: character-sterling
+type: character
+name: Sterling
+description: An officer who tries to hold back a monster in Harlem.
+played_by: Arnold Pinnock
+emblem: { pattern: rings }
+source: { ref: source-mcu-wiki, locator: Sterling }
+related: [character-delta-4]

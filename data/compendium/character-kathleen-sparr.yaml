@@ -1,0 +1,8 @@
+id: character-kathleen-sparr
+type: character
+name: Kathleen Sparr
+description: A US Army major who helps General Ross to run the hunt for Bruce Banner.
+played_by: Christina Cabot
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Kathleen Sparr }
+related: [character-thaddeus-ross]

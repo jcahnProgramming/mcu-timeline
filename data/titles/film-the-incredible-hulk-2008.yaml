@@ -1,0 +1,303 @@
+id: film-the-incredible-hulk-2008
+name: The Incredible Hulk
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2008-06-13
+runtime_minutes: 112
+where_to_stream: [Disney+]
+story_order:
+  key: 7000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-the-incredible-hulk-2008/experiment
+    name: An experiment turns {Bruce Banner|character-hulk} into the Hulk
+    universe: universe-earth-616
+    when: { start: 2005, precision: year }
+    placement: fan-placed
+    source: { ref: source-mcu-wiki, locator: Bruce Banner Manhunt }
+    note: >-
+      Bruce thinks that he is working on a cure for radiation sickness.
+      {General Thaddeus Ross|character-thaddeus-ross} really wants {super soldiers|item-super-soldier-serum}. Bruce
+      tries it on himself, and hurts {Betty Ross|character-betty-ross}, the general’s daughter, when he changes. The
+      date is fan-placed. The film sets this five years before its main story, which Marvel’s timeline book puts in
+      Spring 2010, and the MCU Wiki gives 2005.
+    facts_source: { ref: source-mcu-wiki, locator: The Incredible Hulk }
+    appears:
+      - { id: character-hulk, type: lead }
+      - { id: character-betty-ross, type: supporting }
+      - { id: character-thaddeus-ross, type: supporting }
+      - { id: item-gamma-ray-projector, type: supporting }
+      - { id: group-project-gamma-pulse, type: supporting }
+      - { id: item-super-soldier-serum, type: supporting }
+      - { id: story-place-culver-university, type: supporting }
+      - { id: character-rick-jones, type: mentioned }
+      - { id: character-nick-fury, type: mentioned }
+      - { id: group-shield, type: mentioned }
+      - { id: group-stark-industries, type: mentioned }
+      - { id: group-project-rebirth, type: mentioned }
+    events:
+      - { who: character-hulk, kind: becomes, text: Gamma rays and the army’s serum turn him into the Hulk., source: { ref: source-mcu-wiki, locator: Bruce Banner } }
+      - { who: character-hulk, kind: missing, text: He goes on the run from the army., source: { ref: source-mcu-wiki, locator: Bruce Banner Manhunt } }
+    locations:
+      - { who: character-hulk, place: story-place-culver-university }
+      - { who: character-betty-ross, place: story-place-culver-university }
+      - { who: character-thaddeus-ross, place: story-place-culver-university }
+      - { who: item-gamma-ray-projector, place: story-place-culver-university }
+    membership:
+      - { who: character-hulk, group: group-project-gamma-pulse, how: member, source: { ref: source-mcu-wiki, locator: Project Gamma Pulse } }
+      - { who: character-betty-ross, group: group-project-gamma-pulse, how: member, source: { ref: source-mcu-wiki, locator: Project Gamma Pulse } }
+      - { who: character-thaddeus-ross, group: group-project-gamma-pulse, how: member, source: { ref: source-mcu-wiki, locator: Project Gamma Pulse } }
+    filming:
+      unknown: true
+      note: The scenes run under the opening titles, and no source we read says where they were shot.
+
+  - id: film-the-incredible-hulk-2008/brazil
+    name: '{Bruce Banner|character-hulk} is found hiding in Brazil'
+    universe: universe-earth-616
+    when: { start: 2010, precision: year, as_stated: Spring 2010 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 77–88, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Bruce works at {a bottling plant|story-place-pingo-doce-bottling-plant} and looks for a cure in his spare time.
+      A drop of his blood in a bottle tells {General Ross|character-thaddeus-ross} where he is. Ross sends soldiers
+      led by {Emil Blonsky|character-emil-blonsky}, who don’t know what they are up against.
+    facts_source: { ref: source-mcu-wiki, locator: The Incredible Hulk }
+    appears:
+      - { id: character-hulk, type: lead }
+      - { id: character-emil-blonsky, type: lead }
+      - { id: character-thaddeus-ross, type: supporting }
+      - { id: character-kathleen-sparr, type: supporting }
+      - { id: item-pingo-doce, type: supporting }
+      - { id: story-place-pingo-doce-bottling-plant, type: supporting }
+      - { id: group-socc, type: supporting }
+      - { id: character-martina, type: guest }
+      - { id: character-silva, type: guest }
+      - { id: character-marcos-de-souza, type: guest }
+      - { id: character-alves, type: guest }
+      - { id: character-bezerra, type: guest }
+      - { id: character-joe-greller, type: guest }
+      - { id: character-craig-saunders, type: guest }
+      - { id: character-john-armbruster, type: guest }
+      - { id: character-samuel-laroquette, type: guest }
+      - { id: character-monte, type: guest }
+      - { id: item-corablanca, type: guest }
+      - { id: story-place-fort-johnson, type: guest }
+      - { id: character-samuel-sterns, type: voice }
+      - { id: character-betty-ross, type: mentioned }
+    events:
+      - { who: character-silva, kind: dies, text: The Hulk kills him in the bottling plant., source: { ref: source-mcu-wiki, locator: Silva (Pingo Doce) } }
+      - { who: character-john-armbruster, kind: dies, text: The Hulk throws him across the bottling plant., source: { ref: source-mcu-wiki, locator: John Armbruster } }
+      - { who: character-samuel-laroquette, kind: dies, text: The Hulk kills him in the bottling plant., source: { ref: source-mcu-wiki, locator: Samuel LaRoquette } }
+    custody:
+      - { item: item-corablanca, holder: character-alves, how: found, text: He finds one in the Amazon and pretends at first that he hasn’t., source: { ref: source-mcu-wiki, locator: Alves } }
+      - { item: item-corablanca, holder: character-hulk, how: given, from: character-alves, text: "He tests it on his own blood, and it doesn’t work.", source: { ref: source-mcu-wiki, locator: Corablanca } }
+    locations:
+      - { who: character-hulk, place: story-place-pingo-doce-bottling-plant }
+      - { who: character-martina, place: story-place-pingo-doce-bottling-plant }
+      - { who: character-silva, place: story-place-pingo-doce-bottling-plant }
+      - { who: character-marcos-de-souza, place: story-place-pingo-doce-bottling-plant }
+      - { who: character-emil-blonsky, place: story-place-pingo-doce-bottling-plant }
+      - { who: character-craig-saunders, place: story-place-pingo-doce-bottling-plant }
+      - { who: character-john-armbruster, place: story-place-pingo-doce-bottling-plant }
+      - { who: character-samuel-laroquette, place: story-place-pingo-doce-bottling-plant }
+      - { who: character-thaddeus-ross, place: story-place-fort-johnson }
+      - { who: character-emil-blonsky, place: story-place-fort-johnson }
+      - { who: character-joe-greller, place: story-place-fort-johnson }
+      - { who: character-kathleen-sparr, place: story-place-fort-johnson }
+    membership:
+      - { who: character-thaddeus-ross, group: group-socc, how: member }
+      - { who: character-kathleen-sparr, group: group-socc, how: member }
+      - { who: character-emil-blonsky, group: group-socc, how: member }
+      - { who: character-craig-saunders, group: group-socc, how: member }
+      - { who: character-john-armbruster, group: group-socc, how: member }
+      - { who: character-samuel-laroquette, group: group-socc, how: member }
+    filming:
+      - place: place-rocinha
+        source: { ref: source-mcu-location-scout, locator: "Rocinha Favela, Rio de Janeiro Brazil" }
+        note: The view over the rooftops that opens this part. The rooms of Bruce’s home were a studio set in Toronto.
+      - place: place-rua-tavares-bastos
+        depicts: Rocinha, for the search and the chase over the rooftops
+        source: { ref: source-mcu-location-scout, locator: "Rocinha Street, Brazil" }
+      - place: place-escadaria-selaron
+        depicts: Bruce’s walk to work
+        source: { ref: source-mcu-location-scout, locator: "Escadaria Selarón, Brazil" }
+      - place: place-fabrica-bhering
+        depicts: The outside of the bottling plant
+        source: { ref: source-movie-locations-incredible-hulk }
+        note: The inside was an old glass factory in Hamilton, Ontario, since pulled down.
+      - place: place-cfb-trenton
+        depicts: Fort Johnson, Florida
+        source: { ref: source-movie-locations-incredible-hulk }
+
+  - id: film-the-incredible-hulk-2008/harlem
+    name: Bruce looks for a cure, and a new monster attacks New York
+    universe: universe-earth-616
+    when: { start: 2010, precision: year, as_stated: Spring 2010 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 77–88, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Bruce Banner|character-hulk} goes home to {Culver University|story-place-culver-university} for his old notes
+      and finds {Betty Ross|character-betty-ross}. {Her father|character-thaddeus-ross} is after them both. A
+      scientist in New York, {Samuel Sterns|character-samuel-sterns}, has {a possible cure|item-hulk-antidote}. The
+      monster is {Emil Blonsky|character-emil-blonsky}, who wanted to be as strong as the Hulk.
+    facts_source: { ref: source-mcu-wiki, locator: The Incredible Hulk }
+    appears:
+      - { id: character-hulk, type: lead }
+      - { id: character-emil-blonsky, type: lead }
+      - { id: character-betty-ross, type: lead }
+      - { id: character-thaddeus-ross, type: lead }
+      - { id: character-samuel-sterns, type: supporting }
+      - { id: character-leonard-samson, type: supporting }
+      - { id: character-kathleen-sparr, type: supporting }
+      - { id: item-super-soldier-serum, type: supporting }
+      - { id: item-hulk-antidote, type: supporting }
+      - { id: item-stark-sonic-cannon, type: supporting }
+      - { id: story-place-culver-university, type: supporting }
+      - { id: story-place-grayburn-college, type: supporting }
+      - { id: group-socc, type: supporting }
+      - { id: character-mr-harrington, type: cameo, source: { ref: source-mcu-wiki, locator: Roger Harrington } }
+      - { id: character-stanley-markowitz, type: guest }
+      - { id: character-joe-greller, type: guest }
+      - { id: character-delta-4, type: guest }
+      - { id: character-sterling, type: guest }
+      - { id: character-doctor-thomas, type: guest }
+      - { id: character-doctor-milgrom, type: guest }
+      - { id: character-dennis, type: guest }
+      - { id: character-marlo-chandler, type: guest }
+      - { id: character-jack-mcgee, type: guest }
+      - { id: character-jim-wilson, type: guest }
+      - { id: character-berry, type: guest }
+      - { id: character-tommy-johnson, type: guest }
+      - { id: character-robertson, type: guest }
+      - { id: character-stoller, type: guest }
+      - { id: item-betty-rosss-necklace, type: guest }
+      - { id: group-whih-world-news, type: guest }
+      - { id: character-karen-lee-ross, type: mentioned }
+      - { id: character-cecil, type: mentioned }
+      - { id: group-stark-industries, type: mentioned }
+      - { id: group-project-gamma-pulse, type: mentioned }
+      - { id: group-project-rebirth, type: mentioned }
+      - { id: character-abraham-erskine, type: mentioned }
+    events:
+      - { who: character-emil-blonsky, kind: becomes, text: The army’s serum makes him faster and stronger., source: { ref: source-mcu-wiki, locator: Abomination } }
+      - { who: character-emil-blonsky, kind: becomes, text: Bruce’s blood on top of the serum turns him into the Abomination., source: { ref: source-mcu-wiki, locator: Abomination } }
+      - { who: character-samuel-sterns, kind: becomes, text: "Bruce’s blood drips into a cut on his head, which starts to swell.", source: { ref: source-wikipedia-incredible-hulk } }
+      - { who: character-robertson, kind: dies, text: The Abomination throws him out of Sterns’s laboratory., source: { ref: source-mcu-wiki, locator: Robertson } }
+      - { who: character-stoller, kind: dies, text: The Abomination throws him out of Sterns’s laboratory., source: { ref: source-mcu-wiki, locator: Stoller } }
+      - { who: character-delta-4, kind: dies, text: He is killed while the Abomination tears through Harlem., source: { ref: source-mcu-wiki, locator: Duel of Harlem } }
+    custody:
+      - { item: item-hulk-antidote, holder: character-samuel-sterns, how: created, text: He makes it from the blood that Bruce posted to him., source: { ref: source-mcu-wiki, locator: Hulk Antidote } }
+      - { item: item-betty-rosss-necklace, holder: character-betty-ross, how: held, text: It was her mother’s., source: { ref: source-mcu-wiki, locator: Karen Lee Ross } }
+      - { item: item-betty-rosss-necklace, holder: unknown, how: traded, from: character-betty-ross, text: "She pawns it, because they can’t use their bank cards.", source: { ref: source-mcu-wiki, locator: Karen Lee Ross } }
+    locations:
+      - { who: character-hulk, place: story-place-culver-university }
+      - { who: character-betty-ross, place: story-place-culver-university }
+      - { who: character-thaddeus-ross, place: story-place-culver-university }
+      - { who: character-emil-blonsky, place: story-place-culver-university }
+      - { who: character-leonard-samson, place: story-place-culver-university }
+      - { who: character-marlo-chandler, place: story-place-culver-university }
+      - { who: character-jack-mcgee, place: story-place-culver-university }
+      - { who: character-jim-wilson, place: story-place-culver-university }
+      - { who: character-mr-harrington, place: story-place-culver-university }
+      - { who: item-stark-sonic-cannon, place: story-place-culver-university }
+      - { who: character-hulk, place: story-place-grayburn-college }
+      - { who: character-betty-ross, place: story-place-grayburn-college }
+      - { who: character-thaddeus-ross, place: story-place-grayburn-college }
+      - { who: character-emil-blonsky, place: story-place-grayburn-college }
+      - { who: character-kathleen-sparr, place: story-place-grayburn-college }
+      - { who: character-samuel-sterns, place: story-place-grayburn-college }
+      - { who: character-tommy-johnson, place: story-place-grayburn-college }
+      - { who: character-robertson, place: story-place-grayburn-college }
+      - { who: character-stoller, place: story-place-grayburn-college }
+      - { who: item-hulk-antidote, place: story-place-grayburn-college }
+    membership:
+      - { who: character-thaddeus-ross, group: group-socc, how: member }
+      - { who: character-kathleen-sparr, group: group-socc, how: member }
+      - { who: character-emil-blonsky, group: group-socc, how: member }
+      - { who: character-delta-4, group: group-socc, how: member }
+      - { who: character-sterling, group: group-socc, how: member }
+      - { who: character-tommy-johnson, group: group-socc, how: member }
+      - { who: character-robertson, group: group-socc, how: member }
+      - { who: character-stoller, group: group-socc, how: member }
+      - { who: character-berry, group: group-socc, how: member }
+    filming:
+      - place: place-cascatinha-taunay
+        depicts: The jungle in Guatemala where Bruce wakes up
+        source: { ref: source-mcu-location-scout, locator: "Waterfall, Guatemala" }
+      - place: place-largo-das-neves
+        depicts: The street market in Chiapas, Mexico
+        source: { ref: source-mcu-location-scout, locator: "Chiapas, Mexico" }
+      - place: place-knox-college
+        depicts: Culver University
+        source: { ref: source-movie-locations-incredible-hulk }
+      - place: place-morningside-park-toronto
+        depicts: The part of Culver University where the soldiers fight the Hulk
+        source: { ref: source-movie-locations-incredible-hulk }
+        note: The fight starts at Knox College and spills out to this park.
+      - place: place-cherry-street-bridge
+        depicts: "Two bridges: the one in Virginia where Bruce and Betty meet in the rain, and the one that they walk over near New York"
+        source: { ref: source-movie-locations-incredible-hulk }
+      - place: place-city-view-inn
+        depicts: The motel in Virginia
+        source: { ref: source-mcu-location-scout, locator: "Five Mile Fork Motel, Virginia" }
+      - place: place-convocation-hall-toronto
+        depicts: Grayburn College, where the soldiers arrive
+        source: { ref: source-movie-locations-incredible-hulk }
+      - place: place-koffler-student-services-centre
+        depicts: The way in to Sterns’s laboratory
+        source: { ref: source-mcu-location-scout, locator: "Grayburn College, Brooklyn" }
+      - place: place-363-yonge-street
+        depicts: Harlem, for the start of the fight
+        source: { ref: source-movie-locations-incredible-hulk }
+        note: The rest of the fight was shot on Main Street East in Hamilton, Ontario, and on a set.
+      - place: place-liberty-island
+        source: { ref: source-mcu-location-scout, locator: "Liberty Island, New York Harbor" }
+        note: The view of the island only. Betty was filmed in Toronto.
+
+  - id: film-the-incredible-hulk-2008/bella-coola
+    name: '{Bruce Banner|character-hulk} learns to live with the Hulk in the woods'
+    universe: universe-earth-616
+    when: { start: 2010, precision: year }
+    placement: fan-placed
+    source: { ref: source-mcu-wiki, locator: Bruce Banner }
+    note: >-
+      He has stopped trying to get rid of the Hulk, and is learning to steer him. First he posts
+      {Betty|character-betty-ross} {her mother’s necklace|item-betty-rosss-necklace}. The film says that this is 31
+      days after the fight in New York. The date is fan-placed, from that and the timeline book’s Spring 2010 for the
+      fight.
+    facts_source: { ref: source-mcu-wiki, locator: The Incredible Hulk }
+    appears:
+      - { id: character-hulk, type: lead }
+      - { id: item-betty-rosss-necklace, type: supporting }
+      - { id: character-betty-ross, type: mentioned }
+    custody:
+      - { item: item-betty-rosss-necklace, holder: character-hulk, how: found, from: unknown, text: He buys it back from the pawn shop and posts it to Betty., source: { ref: source-mcu-wiki, locator: Bruce Banner } }
+    filming:
+      - place: place-bella-coola
+        source: { ref: source-movie-locations-incredible-hulk }
+
+  - id: film-the-incredible-hulk-2008/bar
+    name: '{Tony Stark|character-iron-man} visits {General Ross|character-thaddeus-ross} in a bar'
+    universe: universe-earth-616
+    when: { start: 2010, precision: year, as_stated: Summer 2010 }
+    placement: fan-placed
+    source: { ref: source-official-timeline-book, locator: p. 89, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Ross is drowning his sorrows. Tony tells him that a team is being put together, and doesn’t name it. The date is
+      fan-placed. The same meeting is in the short film The Consultant, which Marvel’s timeline book dates to Summer
+      2010.
+    facts_source: { ref: source-mcu-wiki, locator: The Incredible Hulk }
+    appears:
+      - { id: character-thaddeus-ross, type: lead }
+      - { id: character-iron-man, type: cameo, source: { ref: source-wikipedia-incredible-hulk } }
+      - { id: group-avengers, type: mentioned }
+      - { id: character-hulk, type: mentioned }
+    filming:
+      unknown: true
+      note: The location guide doesn’t know the bar. It suspects that the scene was shot in Los Angeles during work on Iron Man 2, but has nothing to show for it.

@@ -614,3 +614,182 @@
     longitude: -118.1847279
     source: { ref: source-openstreetmap, locator: "way 659566229" }
   note: The pin is further east on the same road than the stretch that was used.
+
+- id: place-rocinha
+  name: Rocinha
+  kind: on-location
+  city: Rio de Janeiro
+  region: Rio de Janeiro
+  country: Brazil
+  coordinates:
+    latitude: -22.988611
+    longitude: -43.248333
+    source: { ref: source-wikipedia-coordinates, locator: "Rocinha" }
+
+- id: place-rua-tavares-bastos
+  name: Rua Tavares Bastos
+  kind: on-location
+  city: Rio de Janeiro
+  region: Rio de Janeiro
+  country: Brazil
+  coordinates:
+    latitude: -22.9261474
+    longitude: -43.1808762
+    source: { ref: source-openstreetmap, locator: "way 398022774" }
+  note: The street up into the Tavares Bastos favela.
+
+- id: place-escadaria-selaron
+  name: Escadaria Selarón
+  kind: on-location
+  city: Rio de Janeiro
+  region: Rio de Janeiro
+  country: Brazil
+  coordinates:
+    latitude: -22.914322
+    longitude: -43.178953
+    source: { ref: source-wikipedia-coordinates, locator: "Escadaria Selarón" }
+
+- id: place-fabrica-bhering
+  name: Fábrica Bhering
+  kind: on-location
+  city: Rio de Janeiro
+  region: Rio de Janeiro
+  country: Brazil
+  coordinates:
+    latitude: -22.9012225
+    longitude: -43.2033753
+    source: { ref: source-openstreetmap, locator: "way 434830776" }
+  note: An old chocolate factory.
+
+- id: place-cascatinha-taunay
+  name: Cascatinha Taunay
+  kind: on-location
+  city: Rio de Janeiro
+  region: Rio de Janeiro
+  country: Brazil
+  coordinates:
+    latitude: -22.9585381
+    longitude: -43.2774796
+    source: { ref: source-openstreetmap, locator: "node 9441342248" }
+  note: A waterfall in the Tijuca Forest.
+
+- id: place-largo-das-neves
+  name: Largo das Neves
+  kind: on-location
+  city: Rio de Janeiro
+  region: Rio de Janeiro
+  country: Brazil
+  coordinates:
+    latitude: -22.9163686
+    longitude: -43.1917265
+    source: { ref: source-openstreetmap, locator: "way 165269007" }
+
+- id: place-cfb-trenton
+  name: Canadian Forces Base Trenton
+  kind: on-location
+  city: Quinte West
+  region: Ontario
+  country: Canada
+  coordinates:
+    latitude: 44.119167
+    longitude: -77.528333
+    source: { ref: source-wikipedia-coordinates, locator: "CFB Trenton" }
+
+- id: place-knox-college
+  name: Knox College
+  kind: on-location
+  city: Toronto
+  region: Ontario
+  country: Canada
+  coordinates:
+    latitude: 43.661389
+    longitude: -79.396528
+    source: { ref: source-wikipedia-coordinates, locator: "Knox College, Toronto" }
+
+- id: place-convocation-hall-toronto
+  name: Convocation Hall
+  kind: on-location
+  city: Toronto
+  region: Ontario
+  country: Canada
+  coordinates:
+    latitude: 43.6608
+    longitude: -79.3954
+    source: { ref: source-wikipedia-coordinates, locator: "Convocation Hall (University of Toronto)" }
+
+- id: place-koffler-student-services-centre
+  name: Koffler Student Services Centre
+  kind: on-location
+  city: Toronto
+  region: Ontario
+  country: Canada
+  coordinates:
+    latitude: 43.6591433
+    longitude: -79.3969341
+    source: { ref: source-openstreetmap, locator: "way 8099717" }
+
+- id: place-morningside-park-toronto
+  name: Morningside Park
+  kind: on-location
+  city: Toronto
+  region: Ontario
+  country: Canada
+  coordinates:
+    latitude: 43.779
+    longitude: -79.198
+    source: { ref: source-wikipedia-coordinates, locator: "Morningside Park (Toronto)" }
+
+- id: place-cherry-street-bridge
+  name: Cherry Street Bridge
+  kind: on-location
+  city: Toronto
+  region: Ontario
+  country: Canada
+  coordinates:
+    latitude: 43.6413955
+    longitude: -79.3491412
+    source: { ref: source-openstreetmap, locator: "way 1299634604" }
+
+- id: place-363-yonge-street
+  name: "363 Yonge Street"
+  kind: on-location
+  city: Toronto
+  region: Ontario
+  country: Canada
+  coordinates:
+    latitude: 43.6583
+    longitude: -79.38147
+    source: { ref: source-openstreetmap, locator: "node 13832440749" }
+
+- id: place-city-view-inn
+  name: City View Inn
+  kind: on-location
+  city: Burlington
+  region: Ontario
+  country: Canada
+  coordinates:
+    latitude: 43.2954707
+    longitude: -79.8920926
+    source: { ref: source-openstreetmap, locator: "node 7768303054" }
+
+- id: place-bella-coola
+  name: Bella Coola
+  kind: on-location
+  city: Bella Coola
+  region: British Columbia
+  country: Canada
+  coordinates:
+    latitude: 52.366667
+    longitude: -126.75
+    source: { ref: source-wikipedia-coordinates, locator: "Bella Coola, British Columbia" }
+
+- id: place-liberty-island
+  name: Liberty Island
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.69
+    longitude: -74.045
+    source: { ref: source-wikipedia-coordinates, locator: "Liberty Island" }

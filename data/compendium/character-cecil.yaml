@@ -1,0 +1,7 @@
+id: character-cecil
+type: character
+name: Cecil
+description: A patient of Leonard Samson.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Cecil }
+related: [character-leonard-samson]

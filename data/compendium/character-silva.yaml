@@ -1,0 +1,7 @@
+id: character-silva
+type: character
+name: Silva
+description: A worker at the bottling plant in Brazil who bullies Bruce Banner.
+played_by: Pedro Salvín
+source: { ref: source-mcu-wiki, locator: Silva (Pingo Doce) }
+related: [character-hulk]

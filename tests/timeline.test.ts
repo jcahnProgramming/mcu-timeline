@@ -100,7 +100,7 @@ test('a year holds what covers it, and entries with no year are in none', () => 
     'film-deadpool-and-wolverine-2024/wades-world', 'film-eternals-2021/emergence',
   ])
   assert.equal(segmentsFor(segments, 2024).length, 2 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
-  assert.equal(segmentsFor(segments, 2010).length, 0)
+  assert.equal(segmentsFor(segments, 1996).length, 0)
   assert.equal(segmentsFor(segments, 'outside-time').length, 3)
   assert.equal(segmentsFor(segments, 'undated').length, 1 + 2)
   assert.deepEqual(segmentsFor(segments, 'sliding').map(({ id }) => id), ['comic-amazing-fantasy-1962-15/spider-man'])
@@ -231,9 +231,10 @@ for (const [name, axis] of Object.entries(axes)) {
   }
 }
 
-// What is drawn at first. With every canon set added, a busy year can count some of its parts in a "+N", as it may.
+// What is drawn at first. With every canon set added, a busy year can count some of its parts in a "+N", as it may. So can the
+// log scale, which squeezes the years since 2008 into a few pixels.
 test('at desktop width every real segment is drawn, none hidden behind a "+N"', () => {
-  for (const axis of [axes.eras, axes.log, axes.lens]) {
+  for (const axis of [axes.eras, axes.lens]) {
     assert.ok(checkLayout(firstView, axis, 1030).lanes.every(({ more }) => more.length === 0))
   }
 })

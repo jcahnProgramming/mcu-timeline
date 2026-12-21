@@ -1,0 +1,7 @@
+id: character-craig-saunders
+type: character
+name: Craig Saunders Jr.
+description: A soldier in Emil Blonsky’s team in Brazil.
+played_by: Greg Bryk
+source: { ref: source-mcu-wiki, locator: "Craig Saunders, Jr." }
+related: [character-emil-blonsky]

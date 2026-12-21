@@ -1,0 +1,7 @@
+id: character-marlo-chandler
+type: character
+name: Marlo Chandler
+description: A colleague of Betty Ross at Culver University.
+played_by: Tamsen McDonough
+source: { ref: source-mcu-wiki, locator: Marlo Chandler }
+related: [character-betty-ross]

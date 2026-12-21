@@ -1,0 +1,15 @@
+id: character-emil-blonsky
+type: character
+name: Emil Blonsky
+aliases: [{ name: Abomination, revealed_by: film-the-incredible-hulk-2008 }]
+description: A soldier from the Royal Marines, lent to the US Army to catch Bruce Banner.
+played_by: Tim Roth
+source: { ref: source-mcu-wiki, locator: Abomination }
+related: [character-thaddeus-ross, character-hulk]
+bio:
+  - revealed_by: film-the-incredible-hulk-2008
+    text: >-
+      After the Hulk beats his team in Brazil, he lets the army make him stronger, and then wants more. He makes {Samuel
+      Sterns|character-samuel-sterns} give him the Hulk’s blood, turns into the Abomination and tears through Harlem
+      until the Hulk stops him.
+    source: { ref: source-wikipedia-incredible-hulk }

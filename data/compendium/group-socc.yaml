@@ -1,0 +1,8 @@
+id: group-socc
+type: group
+name: Strategic Operations Command Center
+aliases: [SOCC]
+description: The US Army unit that hunts Bruce Banner.
+emblem: { monogram: SO }
+source: { ref: source-mcu-wiki, locator: Strategic Operations Command Center }
+related: [character-thaddeus-ross]

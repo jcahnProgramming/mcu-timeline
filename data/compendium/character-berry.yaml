@@ -1,0 +1,8 @@
+id: character-berry
+type: character
+name: Berry
+description: A US Army helicopter pilot.
+played_by: John Atkin
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Berry }
+related: [character-thaddeus-ross]

@@ -1,0 +1,7 @@
+id: item-corablanca
+type: item
+name: Corablanca
+aliases: [Callandras flower]
+description: A rare white flower from the Amazon that Bruce Banner hopes will cure him.
+source: { ref: source-mcu-wiki, locator: Corablanca }
+related: [character-hulk]

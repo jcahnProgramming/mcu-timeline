@@ -1,0 +1,7 @@
+id: character-stoller
+type: character
+name: Stoller
+description: A soldier who guards Samuel Sterns’s laboratory.
+emblem: { pattern: waves }
+source: { ref: source-mcu-wiki, locator: Stoller }
+related: [character-robertson]

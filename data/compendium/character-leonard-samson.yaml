@@ -1,0 +1,7 @@
+id: character-leonard-samson
+type: character
+name: Leonard Samson
+description: A psychiatrist at Culver University who is seeing Betty Ross.
+played_by: Ty Burrell
+source: { ref: source-mcu-wiki, locator: Leonard Samson }
+related: [character-betty-ross]

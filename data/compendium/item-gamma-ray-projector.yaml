@@ -1,0 +1,6 @@
+id: item-gamma-ray-projector
+type: item
+name: Gamma ray projector
+description: The machine that Bruce Banner uses to test his own work on himself.
+source: { ref: source-mcu-wiki, locator: Gamma Ray Projector }
+related: [character-hulk]

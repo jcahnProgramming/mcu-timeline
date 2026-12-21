@@ -1,0 +1,14 @@
+id: character-betty-ross
+type: character
+name: Betty Ross
+aliases: [Elizabeth Ross]
+description: A scientist at Culver University. Bruce Banner loves her, and her father hunts him.
+played_by: Liv Tyler
+source: { ref: source-mcu-wiki, locator: Betty Ross }
+related: [character-hulk, character-thaddeus-ross]
+bio:
+  - revealed_by: film-the-incredible-hulk-2008
+    text: >-
+      She works with {Bruce Banner|character-hulk} until the accident that makes him the Hulk, and is hurt in it. When
+      he comes home five years later she leaves everything to help him, and can calm the Hulk when nobody else can.
+    source: { ref: source-wikipedia-incredible-hulk }

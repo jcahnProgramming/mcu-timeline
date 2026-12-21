@@ -1,0 +1,7 @@
+id: character-marcos-de-souza
+type: character
+name: Marcos de Souza
+description: The manager of the bottling plant in Brazil.
+played_by: John Carvalho
+source: { ref: source-mcu-wiki, locator: Marcos de Souza }
+related: [character-hulk]

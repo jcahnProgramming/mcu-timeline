@@ -1,0 +1,7 @@
+id: character-jim-wilson
+type: character
+name: Jim Wilson
+description: A student who sees the Hulk at Culver University.
+played_by: P.J. Kerr
+source: { ref: source-mcu-wiki, locator: Jim Wilson }
+related: [character-jack-mcgee]

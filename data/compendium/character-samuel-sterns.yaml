@@ -1,0 +1,14 @@
+id: character-samuel-sterns
+type: character
+name: Samuel Sterns
+aliases: [{ name: Mr. Blue, revealed_by: film-the-incredible-hulk-2008 }]
+description: A biologist in New York who studies what gamma radiation does to blood.
+played_by: Tim Blake Nelson
+source: { ref: source-mcu-wiki, locator: Leader }
+related: [character-hulk]
+bio:
+  - revealed_by: film-the-incredible-hulk-2008
+    text: >-
+      He helps {Bruce Banner|character-hulk} over the internet under the name Mr. Blue. He also makes a large store of
+      Bruce’s blood in secret, hoping to cure diseases with it, and some of it gets into a cut on his own head.
+    source: { ref: source-wikipedia-incredible-hulk }

@@ -1,0 +1,6 @@
+id: item-stark-sonic-cannon
+type: item
+name: Stark sonic cannon
+description: A Stark Industries weapon that knocks people down with sound.
+source: { ref: source-mcu-wiki, locator: Stark Sonic Cannon }
+related: [group-stark-industries]

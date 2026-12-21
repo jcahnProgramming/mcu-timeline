@@ -1,0 +1,15 @@
+id: character-thaddeus-ross
+type: character
+name: Thaddeus Ross
+aliases: [Thunderbolt Ross]
+description: A US Army general who wants to catch the Hulk and use what is in his blood.
+played_by: William Hurt
+source: { ref: source-mcu-wiki, locator: Thaddeus Ross }
+related: [character-betty-ross, character-hulk]
+bio:
+  - revealed_by: film-the-incredible-hulk-2008
+    text: >-
+      He has {Bruce Banner|character-hulk} work on super soldiers without telling him so, and hunts him for five years
+      after it goes wrong. He gives {Emil Blonsky|character-emil-blonsky} the same kind of serum, and has to let the
+      Hulk loose to stop what Blonsky becomes.
+    source: { ref: source-wikipedia-incredible-hulk }

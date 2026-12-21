@@ -1,0 +1,6 @@
+id: character-bezerra
+type: character
+name: Bezerra
+description: The post office clerk who takes Bruce Banner’s parcel in Brazil.
+played_by: Roberto Bakker
+source: { ref: source-mcu-wiki, locator: Bezerra }

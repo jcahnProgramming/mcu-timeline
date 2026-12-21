@@ -1,0 +1,6 @@
+id: group-whih-world-news
+type: group
+name: WHiH World News
+description: A television news channel.
+emblem: { monogram: WHN }
+source: { ref: source-mcu-wiki, locator: WHiH World News }

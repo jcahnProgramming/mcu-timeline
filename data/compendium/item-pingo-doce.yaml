@@ -1,0 +1,6 @@
+id: item-pingo-doce
+type: item
+name: Pingo Doce
+description: A soft drink bottled in Brazil, at the plant where Bruce Banner works.
+source: { ref: source-mcu-wiki, locator: Pingo Doce }
+related: [story-place-pingo-doce-bottling-plant]

@@ -1,0 +1,7 @@
+id: character-delta-4
+type: character
+name: Delta 4
+description: The radio name of an officer who tries to hold back a monster in Harlem.
+played_by: Joris Jarsky
+source: { ref: source-mcu-wiki, locator: Delta 4 }
+related: [character-thaddeus-ross]

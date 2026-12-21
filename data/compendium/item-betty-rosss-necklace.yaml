@@ -1,0 +1,6 @@
+id: item-betty-rosss-necklace
+type: item
+name: Betty Ross’s necklace
+description: The only thing that Betty Ross has left from her mother.
+source: { ref: source-mcu-wiki, locator: Karen Lee Ross }
+related: [character-betty-ross, character-karen-lee-ross]

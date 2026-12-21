@@ -1,0 +1,7 @@
+id: character-alves
+type: character
+name: Alves
+description: A lorry driver who finds a rare flower for Bruce Banner.
+played_by: Ruru Sacha
+source: { ref: source-mcu-wiki, locator: Alves }
+related: [character-hulk]

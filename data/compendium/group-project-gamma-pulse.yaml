@@ -1,0 +1,6 @@
+id: group-project-gamma-pulse
+type: group
+name: Project Gamma Pulse
+description: A US Army project to make super soldiers again, with gamma radiation this time.
+source: { ref: source-mcu-wiki, locator: Project Gamma Pulse }
+related: [character-thaddeus-ross, group-project-rebirth]

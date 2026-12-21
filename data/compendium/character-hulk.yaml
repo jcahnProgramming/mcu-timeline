@@ -3,6 +3,13 @@ type: character
 name: Hulk
 aliases: [Bruce Banner]
 description: A scientist who turns into a huge, green and very strong creature. One of the Avengers.
-played_by: Mark Ruffalo
+played_by: Mark Ruffalo, and Edward Norton in The Incredible Hulk (2008)
 source: { ref: source-mcu-wiki, locator: Bruce Banner }
 related: [group-avengers]
+bio:
+  - revealed_by: film-the-incredible-hulk-2008
+    text: >-
+      An experiment at {Culver University|story-place-culver-university} goes wrong, and from then on anger or a racing
+      heart turns him into the Hulk. He spends five years on the run from {General Ross|character-thaddeus-ross}, and
+      ends them by saving New York from a monster stronger than he is.
+    source: { ref: source-wikipedia-incredible-hulk }
