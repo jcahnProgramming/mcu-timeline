@@ -65,6 +65,10 @@ for (const segment of listSegments(db)) {
     }
   }
 }
+// A real place's own name and where it is stay shown, as its page shows them, even when a hidden part cites the same words.
+for (const [name, city, region, country] of db.exec('SELECT name, city, region, country FROM places')[0]?.values ?? []) {
+  show([city, region, country].filter((part) => part !== name).join(', '))
+}
 const lives = loadLives(db)
 for (const event of lives.events) hide(event.text, `${event.segmentId}: event`)
 for (const record of lives.custody) hide(record.text, `${record.segmentId}: custody`)
