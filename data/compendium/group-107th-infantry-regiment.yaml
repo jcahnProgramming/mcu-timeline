@@ -1,0 +1,8 @@
+id: group-107th-infantry-regiment
+type: group
+name: The 107th
+aliases: [107th Infantry Regiment]
+description: Bucky Barnes’s regiment in World War II, and Steve Rogers’s father’s before him.
+emblem: { monogram: 107 }
+source: { ref: source-mcu-wiki, locator: 107th Infantry Regiment }
+related: [character-bucky-barnes, character-joseph-rogers]

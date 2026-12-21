@@ -145,13 +145,13 @@ test('a range is in every year it covers, marked as continuing after its first',
   for (const year of [1942, 1946]) assert.ok(!segmentsFor(segments, year).includes(wartime), `${year}`)
   assert.deepEqual([1943, 1944, 1945].map((year) => relationTo(wartime, year)), ['here', 'continuing', 'continuing'])
   assert.equal(yearContents(segments, universes, 1944).summary, '1 segment · 1 continuing')
-  assert.equal(yearContents(segments, universes, 1945).summary, '2 segments · 1 continuing')
+  assert.equal(yearContents(segments, universes, 1945).summary, '3 segments · 1 continuing')
 })
 
 test('an approximate window says possible, never continuing, in every year it spans', () => {
   for (const year of [2014, 2015]) assert.equal(yearContents(segments, universes, year).summary, '1 segment · 1 possible')
   // Approximate, but within one year.
-  assert.equal(yearContents(segments, universes, 2011).summary, '1 segment')
+  assert.equal(yearContents(segments, universes, 2011).summary, '2 segments')
 })
 
 test('a span of years reads the same way everywhere', () => {

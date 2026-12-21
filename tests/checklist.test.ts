@@ -258,6 +258,6 @@ test('filters and progress survive a trip through JSON, as a share link will nee
 
 test('the data summary is counted from the database', () => {
   const summary = summarizeData(db)
-  assert.deepEqual([summary.titles, summary.episodes, summary.segments, summary.places], [19, 8, 55, 89])
+  assert.deepEqual([summary.titles, summary.episodes, summary.segments, summary.places], [19, 8, 57, 96])
   assert.equal(summary.official + summary.fanPlaced, summary.segments)
 })

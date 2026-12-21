@@ -1,0 +1,7 @@
+id: story-place-whip-and-fiddle
+type: place
+name: The Whip and Fiddle
+description: A London pub where Allied soldiers drink during World War II.
+emblem: { monogram: WHF }
+source: { ref: source-mcu-wiki, locator: Whip & Fiddle }
+related: [group-howling-commandos]

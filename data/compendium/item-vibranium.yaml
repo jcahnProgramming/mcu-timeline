@@ -1,0 +1,7 @@
+id: item-vibranium
+type: item
+name: Vibranium
+description: A very rare metal that is stronger than steel, weighs far less and soaks up blows.
+emblem: { monogram: VIB }
+source: { ref: source-mcu-wiki, locator: Vibranium }
+related: [item-captain-americas-shield]

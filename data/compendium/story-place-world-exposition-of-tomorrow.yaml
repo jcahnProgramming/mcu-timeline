@@ -1,0 +1,7 @@
+id: story-place-world-exposition-of-tomorrow
+type: place
+name: The World Exposition of Tomorrow
+description: The science fair in New York where Howard Stark shows off his inventions in 1943.
+emblem: { monogram: WET }
+source: { ref: source-mcu-wiki, locator: World Exposition of Tomorrow }
+related: [character-howard-stark, story-place-stark-expo]

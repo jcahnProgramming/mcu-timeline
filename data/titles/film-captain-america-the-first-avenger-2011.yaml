@@ -33,8 +33,10 @@ segments:
       - { id: character-jan, type: guest }
       - { id: character-odin, type: mentioned }
       - { id: character-thor, type: mentioned }
-      - { id: item-schmidts-car, type: unknown }
+      - { id: item-hydra-tank, type: supporting }
+      - { id: item-schmidts-car, type: guest }
     events:
+      - { who: character-jan, kind: dies, text: Hydra’s tank breaks down the wall of the tower on top of him., source: { ref: source-mcu-wiki, locator: Landkreuzer } }
       - { who: character-church-keeper, kind: dies, text: Johann Schmidt has him killed once he has found the Tesseract. }
     custody:
       - { item: item-tesseract/616, holder: character-church-keeper, how: held, text: It is hidden in the church he looks after. }
@@ -92,6 +94,11 @@ segments:
       - { id: story-place-ssr-brooklyn-lab, type: supporting }
       - { id: story-place-hydra-headquarters, type: supporting }
       - { id: item-captain-americas-uniform, type: supporting }
+      - { id: group-107th-infantry-regiment, type: supporting }
+      - { id: item-vibranium, type: supporting }
+      - { id: story-place-world-exposition-of-tomorrow, type: supporting }
+      - { id: story-place-ssr-headquarters, type: supporting }
+      - { id: story-place-whip-and-fiddle, type: supporting }
       - { id: character-gilmore-hodge, type: guest }
       - { id: character-senator-brandt, type: guest }
       - { id: character-private-lorraine, type: guest }
@@ -108,20 +115,20 @@ segments:
       - { id: character-joseph-rogers, type: mentioned }
       - { id: character-michael-oconnell, type: mentioned }
       - { id: character-phineas-horton, type: mentioned }
-      - { id: character-henry-kaminsky, type: unknown }
-      - { id: character-little-timmy, type: unknown }
-      - { id: character-rudolph-marx, type: unknown }
-      - { id: character-synthetic-man, type: unknown }
-      - { id: group-stark-industries, type: unknown }
-      - { id: item-uso-shield, type: unknown }
-      - { id: item-steves-compass, type: unknown }
-      - { id: item-stark-transponder, type: unknown }
-      - { id: item-starks-flying-car, type: unknown }
-      - { id: item-steves-motorcycle, type: unknown }
-      - { id: item-hydra-tank, type: unknown }
-      - { id: item-triebflugel, type: unknown }
-      - { id: item-hydra-parasit, type: unknown }
-      - { id: item-schmidts-car, type: unknown }
+      - { id: character-henry-kaminsky, type: guest }
+      - { id: character-little-timmy, type: mentioned }
+      - { id: character-rudolph-marx, type: guest }
+      - { id: character-synthetic-man, type: guest }
+      - { id: group-stark-industries, type: guest }
+      - { id: item-uso-shield, type: supporting }
+      - { id: item-steves-compass, type: supporting }
+      - { id: item-stark-transponder, type: supporting }
+      - { id: item-starks-flying-car, type: guest }
+      - { id: item-steves-motorcycle, type: supporting }
+      - { id: item-hydra-tank, type: supporting }
+      - { id: item-triebflugel, type: supporting }
+      - { id: item-hydra-parasit, type: supporting }
+      - { id: item-schmidts-car, type: supporting }
     events:
       - { who: character-captain-america, kind: becomes, text: "The super-soldier experiment works, and he takes the name Captain America for a stage show." }
       - { who: character-abraham-erskine, kind: dies, text: A Hydra spy shoots him moments after the experiment. }
@@ -139,6 +146,15 @@ segments:
       - { item: item-super-soldier-serum, holder: nobody, how: destroyed, from: character-heinz-kruger, text: The vial smashes as Steve catches him. }
       - { item: item-captain-americas-shield, holder: character-howard-stark, how: created, text: He makes it out of vibranium. }
       - { item: item-captain-americas-shield, holder: character-captain-america, how: given, from: character-howard-stark, text: Steve picks it out of Howard’s workshop. }
+      - { item: item-uso-shield, holder: character-captain-america, how: held, text: "He carries it on stage, and then into the Hydra factory.", source: { ref: source-mcu-wiki, locator: "Captain America's USO Shield" } }
+      - { item: item-stark-transponder, holder: character-peggy-carter, how: held, text: She brings it on the flight over the front line., source: { ref: source-mcu-wiki, locator: "Stark Transponder" } }
+      - { item: item-stark-transponder, holder: character-captain-america, how: given, from: character-peggy-carter, text: Peggy gives it to him so that he can call for the plane., source: { ref: source-mcu-wiki, locator: "Stark Transponder" } }
+      - { item: item-stark-transponder, holder: nobody, how: destroyed, from: character-captain-america, text: "It breaks during the rescue, so everyone has to walk back.", source: { ref: source-mcu-wiki, locator: "Stark Transponder" } }
+      - { item: item-steves-compass, holder: character-captain-america, how: held, text: A newsreel shows him using it to find his way on a map., source: { ref: source-mcu-wiki, locator: "Steve Rogers' Compass" } }
+      - { item: item-steves-motorcycle, holder: character-captain-america, how: held, text: He rides it straight at Hydra’s headquarters., source: { ref: source-mcu-wiki, locator: "Steve Rogers' Motorcycle" } }
+      - { item: item-schmidts-car, holder: character-johann-schmidt, how: held, text: He has had it since the raid on Tønsberg., source: { ref: source-mcu-wiki, locator: "Johann Schmidt's Coupe" } }
+      - { item: item-schmidts-car, holder: character-arnim-zola, how: given, from: character-johann-schmidt, text: "Schmidt lets him escape in it, and asks him not to scratch it.", source: { ref: source-mcu-wiki, locator: "Johann Schmidt's Coupe" } }
+      - { item: item-schmidts-car, holder: character-johann-schmidt, how: given, from: character-arnim-zola, text: Zola brings it back when they meet again., source: { ref: source-mcu-wiki, locator: "Johann Schmidt's Coupe" } }
       - { item: item-tesseract/616, holder: character-johann-schmidt, how: kept, text: He uses it to power Hydra’s weapons all through the war. }
       - { item: item-tesseract/616, holder: nobody, how: lost, from: character-johann-schmidt, text: It burns through the floor of Hydra’s bomber and drops into the sea. }
       - { item: item-tesseract/616, holder: character-howard-stark, how: found, from: nobody, text: He brings it up from the seabed while looking for Steve. }
@@ -159,7 +175,26 @@ segments:
       - { who: character-bucky-barnes, place: story-place-krausberg }
       - { who: character-johann-schmidt, place: story-place-krausberg }
       - { who: character-arnim-zola, place: story-place-krausberg }
+      - { who: character-captain-america, place: story-place-world-exposition-of-tomorrow, source: { ref: source-mcu-wiki, locator: "World Exposition of Tomorrow" } }
+      - { who: character-bucky-barnes, place: story-place-world-exposition-of-tomorrow, source: { ref: source-mcu-wiki, locator: "World Exposition of Tomorrow" } }
+      - { who: character-connie, place: story-place-world-exposition-of-tomorrow, source: { ref: source-mcu-wiki, locator: "World Exposition of Tomorrow" } }
+      - { who: character-bonnie, place: story-place-world-exposition-of-tomorrow, source: { ref: source-mcu-wiki, locator: "World Exposition of Tomorrow" } }
+      - { who: character-howard-stark, place: story-place-world-exposition-of-tomorrow, source: { ref: source-mcu-wiki, locator: "World Exposition of Tomorrow" } }
+      - { who: character-abraham-erskine, place: story-place-world-exposition-of-tomorrow, source: { ref: source-mcu-wiki, locator: "World Exposition of Tomorrow" } }
+      - { who: character-johann-schmidt, place: story-place-hydra-headquarters }
+      - { who: character-arnim-zola, place: story-place-hydra-headquarters }
+      - { who: character-captain-america, place: story-place-hydra-headquarters }
+      - { who: character-captain-america, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
+      - { who: character-bucky-barnes, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
+      - { who: character-peggy-carter, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
+      - { who: character-dum-dum-dugan, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
+      - { who: character-gabe-jones, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
+      - { who: character-jim-morita, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
+      - { who: character-montgomery-falsworth, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
+      - { who: character-jacques-dernier, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
     membership:
+      - { who: character-bucky-barnes, group: group-107th-infantry-regiment, how: member, source: { ref: source-mcu-wiki, locator: "107th Infantry Regiment" } }
+      - { who: character-howard-stark, group: group-stark-industries, how: member, source: { ref: source-mcu-wiki, locator: "Stark Industries" } }
       - { who: character-captain-america, group: group-howling-commandos, how: joined }
       - { who: character-bucky-barnes, group: group-howling-commandos, how: joined }
       - { who: character-dum-dum-dugan, group: group-howling-commandos, how: joined }
@@ -201,6 +236,81 @@ segments:
       - place: place-crockers-folly
         depicts: The Whip and Fiddle pub, London
         source: { ref: source-mcu-location-scout, locator: "Whip and Fiddle Pub, London" }
+      - place: place-shepperton-studios
+        depicts: The World Exposition of Tomorrow
+        source: { ref: source-mcu-location-scout, locator: "Expo 1942, New York" }
+        note: The guide cites Cinefex 127. The sets were small, and the rest was added digitally.
+      - place: place-longcross-studios
+        depicts: The World Exposition of Tomorrow
+        source: { ref: source-mcu-location-scout, locator: "Expo 1942, New York" }
+        note: Some of the same scenes, says the guide, which cites Cinefex 127.
+      - place: place-universal-studios-hollywood
+        depicts: "Brooklyn, New York: the chase on foot"
+        source: { ref: source-mcu-location-scout, locator: "Brooklyn Antiques, New York" }
+        note: Shot on the backlot’s New York street.
+      - place: place-huntington-library
+        depicts: The medal ceremony he doesn’t turn up for
+        source: { ref: source-mcu-location-scout, locator: Medal Ceremony }
+      - place: place-sion
+        depicts: The Alps around Hydra’s headquarters
+        source: { ref: source-mcu-location-scout, locator: Austrian Alps }
+        note: Background shots only. The guide cites Cinefex 127.
+
+  - id: film-captain-america-the-first-avenger-2011/victory
+    name: The war in Europe ends, and his friends toast a lost captain
+    universe: universe-earth-616
+    when: { start: 1945-05, precision: month }
+    placement: fan-placed
+    source: { ref: source-mcu-location-scout, locator: "Trafalgar Square, London" }
+    note: >-
+      They are {the Howling Commandos|group-howling-commandos}, and the friend they miss is
+      {Steve Rogers|character-captain-america}. Crowds celebrate in London, and in New York children play at being
+      him. The date is fan-placed. The guide says this is VE Day, which was 8 May 1945. Marvel’s timeline book ends
+      the film’s war in March.
+    facts_source: { ref: source-mcu-wiki, locator: Howling Commandos }
+    appears:
+      - { id: group-howling-commandos, type: supporting }
+      - { id: character-dum-dum-dugan, type: supporting }
+      - { id: character-gabe-jones, type: supporting }
+      - { id: character-jim-morita, type: supporting }
+      - { id: character-montgomery-falsworth, type: supporting }
+      - { id: character-jacques-dernier, type: supporting }
+      - { id: character-captain-america, type: mentioned }
+    membership:
+      - { who: character-dum-dum-dugan, group: group-howling-commandos, how: member }
+      - { who: character-gabe-jones, group: group-howling-commandos, how: member }
+      - { who: character-jim-morita, group: group-howling-commandos, how: member }
+      - { who: character-montgomery-falsworth, group: group-howling-commandos, how: member }
+      - { who: character-jacques-dernier, group: group-howling-commandos, how: member }
+    filming:
+      - place: place-trafalgar-square
+        depicts: The crowds in London
+        source: { ref: source-mcu-location-scout, locator: "Trafalgar Square, London" }
+      - place: place-universal-studios-hollywood
+        depicts: The New York street where children play
+        source: { ref: source-mcu-location-scout, locator: "Brooklyn Antiques, New York" }
+        note: Shot on the backlot.
+
+  - id: film-captain-america-the-first-avenger-2011/arctic
+    name: Searchers find a huge old aircraft buried in the Arctic ice
+    universe: universe-earth-616
+    when: { start: 2011, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-popverse-mcu-timeline }
+    note: >-
+      They work for {S.H.I.E.L.D.|group-shield}. The wreck is {Hydra’s bomber|item-hydra-bomber} from World War II,
+      and inside it is {Captain America’s shield|item-captain-americas-shield}. The date is fan-placed. The film says
+      only "the present day", and we follow Popverse, which puts the next part in 2011. TIME’s timeline says 2012.
+    facts_source: { ref: source-mcu-wiki, locator: "The First Avenger, prologue" }
+    appears:
+      - { id: item-hydra-bomber, type: lead }
+      - { id: group-shield, type: supporting }
+      - { id: item-captain-americas-shield, type: supporting }
+    custody:
+      - { item: item-captain-americas-shield, holder: group-shield, how: found, text: They dig it out of the ice inside the wreck., source: { ref: source-mcu-wiki, locator: Captain America’s Shield } }
+    filming:
+      unknown: true
+      note: The guide thinks it was shot on a sound stage, and doesn’t say where. No better source was found.
 
   - id: film-captain-america-the-first-avenger-2011/awakening
     name: '{Captain America|character-captain-america} wakes up in modern-day New York'
@@ -219,13 +329,11 @@ segments:
       - { id: character-nick-fury, type: supporting }
       - { id: group-shield, type: supporting }
       - { id: character-peggy-carter, type: mentioned }
-      - { id: item-captain-americas-shield, type: unknown }
-      - { id: item-hydra-bomber, type: unknown }
     events:
       - { who: character-captain-america, kind: returns, text: He wakes after almost 70 years frozen in the ice. }
-    custody:
-      - { item: item-captain-americas-shield, holder: unknown, how: found, text: Searchers find it frozen inside the wreck. No source we read says who kept it. }
     filming:
       - place: place-times-square
         source: { ref: source-movie-locations-first-avenger }
-        note: Covers the Times Square scene. No source was found for where the Arctic discovery was shot.
+      - place: place-1585-broadway
+        depicts: The building he runs out of
+        source: { ref: source-mcu-location-scout, locator: "SHIELD Facility, New York" }

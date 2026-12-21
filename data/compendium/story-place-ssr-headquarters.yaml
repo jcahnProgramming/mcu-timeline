@@ -1,0 +1,7 @@
+id: story-place-ssr-headquarters
+type: place
+name: The SSR’s London headquarters
+description: The secret base under London where the SSR plans its war on Hydra.
+emblem: { monogram: SLH }
+source: { ref: source-mcu-wiki, locator: Strategic Scientific Reserve Headquarters }
+related: [group-ssr]

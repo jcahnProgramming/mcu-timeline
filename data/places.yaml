@@ -1009,3 +1009,82 @@
     longitude: -117.8970678
     source: { ref: source-openstreetmap, locator: "node 2730602141" }
   note: A petrol station.
+
+- id: place-trafalgar-square
+  name: Trafalgar Square
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.508056
+    longitude: -0.128056
+    source: { ref: source-wikipedia-coordinates, locator: "Trafalgar Square" }
+
+- id: place-shepperton-studios
+  name: Shepperton Studios
+  kind: studio
+  city: Shepperton
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.406889
+    longitude: -0.465181
+    source: { ref: source-wikipedia-coordinates, locator: "Shepperton Studios" }
+
+- id: place-longcross-studios
+  name: Longcross Studios
+  kind: studio
+  city: Longcross
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.38175
+    longitude: -0.592833
+    source: { ref: source-wikipedia-coordinates, locator: "Longcross Studios" }
+
+- id: place-sion
+  name: Sion
+  kind: on-location
+  city: Sion
+  region: Valais
+  country: Switzerland
+  coordinates:
+    latitude: 46.231111
+    longitude: 7.359444
+    source: { ref: source-wikipedia-coordinates, locator: "Sion, Switzerland" }
+  note: The position is the town’s. The mountains were filmed around it.
+
+- id: place-1585-broadway
+  name: "1585 Broadway"
+  kind: on-location
+  city: New York
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.76
+    longitude: -73.985556
+    source: { ref: source-wikipedia-coordinates, locator: "1585 Broadway" }
+
+- id: place-huntington-library
+  name: The Huntington Library
+  kind: on-location
+  city: San Marino
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.127222
+    longitude: -118.11
+    source: { ref: source-wikipedia-coordinates, locator: "Huntington Library" }
+
+- id: place-universal-studios-hollywood
+  name: Universal Studios Hollywood
+  kind: backlot
+  city: Universal City
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.136518
+    longitude: -118.356051
+    source: { ref: source-wikipedia-coordinates, locator: "Universal Studios Hollywood" }
+  note: The position is the theme park’s. The backlot, with its New York street, is next to it.
