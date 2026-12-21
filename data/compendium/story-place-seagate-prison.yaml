@@ -1,0 +1,5 @@
+id: story-place-seagate-prison
+type: place
+name: Seagate Prison
+description: A high-security prison in Georgia, in the United States.
+source: { ref: source-mcu-wiki, locator: Seagate Penitentiary }

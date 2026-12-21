@@ -1,0 +1,7 @@
+id: character-white-power-dave
+type: character
+name: White Power Dave
+description: A prisoner who picks a fight in the dining hall.
+played_by: Matt Gerald
+source: { ref: source-mcu-wiki, locator: White Power Dave }
+related: [story-place-seagate-prison]

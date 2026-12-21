@@ -1,0 +1,7 @@
+id: character-fletcher-heggs
+type: character
+name: Fletcher Heggs
+description: A prisoner with a chess piece tattooed on his face.
+played_by: Allen Maldonado
+source: { ref: source-mcu-wiki, locator: Fletcher Heggs }
+related: [story-place-seagate-prison]

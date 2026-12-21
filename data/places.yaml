@@ -1423,3 +1423,15 @@
     latitude: 34.0364246
     longitude: -118.2325991
     source: { ref: source-openstreetmap, locator: way 1209491415 }
+
+- id: place-sybil-brand-institute
+  name: Sybil Brand Institute
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.056
+    longitude: -118.168
+    source: { ref: source-wikipedia-coordinates, locator: Sybil Brand Institute }
+  note: A women’s prison that closed in the 1990s.

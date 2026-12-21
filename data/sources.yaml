@@ -410,3 +410,8 @@
   name: "Wikipedia: Agent Carter (the short film)"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Agent_Carter_(film)
+
+- id: source-wikipedia-all-hail-the-king
+  name: "Wikipedia: All Hail the King"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/All_Hail_the_King

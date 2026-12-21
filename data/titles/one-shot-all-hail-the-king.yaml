@@ -1,0 +1,65 @@
+id: one-shot-all-hail-the-king
+name: All Hail the King
+kind: one-shot
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2014-02-04
+runtime_minutes: 14
+where_to_stream: [Disney+]
+story_order:
+  key: 15000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: one-shot-all-hail-the-king/interview
+    name: A film-maker comes to prison to see {Trevor Slattery|character-trevor-slattery}
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Early 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 114, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Trevor is the actor who was paid to play {the Mandarin|character-the-mandarin} on television. He is a star in
+      {Seagate Prison|story-place-seagate-prison}, with {a prisoner|character-herman} for a butler.
+      {Jackson Norriss|character-jackson-norriss} asks him about his life, and then says who sent him:
+      {the Ten Rings|group-ten-rings}, a real army whose leader is angry about the act. He shoots the guards and takes
+      Trevor away. A later film, Shang-Chi, tells a different story about where the name came from.
+    facts_source: { ref: source-mcu-wiki, locator: Kidnapping of Trevor Slattery }
+    appears:
+      - { id: character-trevor-slattery, type: lead, source: { ref: source-wikipedia-all-hail-the-king, locator: Cast } }
+      - { id: character-jackson-norriss, type: supporting }
+      - { id: character-herman, type: supporting }
+      - { id: group-ten-rings, type: supporting }
+      - { id: story-place-seagate-prison, type: supporting }
+      - { id: character-fletcher-heggs, type: guest }
+      - { id: character-white-power-dave, type: guest }
+      - { id: concept-caged-heat, type: guest }
+      - { id: character-justin-hammer, type: cameo, source: { ref: source-wikipedia-all-hail-the-king, locator: Filming and post-production } }
+      - { id: character-the-mandarin, type: mentioned, source: { ref: source-mcu-wiki, locator: All Hail the King } }
+      - { id: character-aldrich-killian, type: mentioned, source: { ref: source-mcu-wiki, locator: All Hail the King } }
+      - { id: character-iron-man, type: mentioned, source: { ref: source-mcu-wiki, locator: All Hail the King } }
+      - { id: character-pepper-potts, type: mentioned, source: { ref: source-mcu-wiki, locator: All Hail the King } }
+      - { id: character-raza, type: mentioned, source: { ref: source-mcu-wiki, locator: All Hail the King } }
+      - { id: character-dorothy-slattery, type: mentioned, source: { ref: source-mcu-wiki, locator: All Hail the King } }
+      - { id: character-priscilla-everhart, type: mentioned, source: { ref: source-mcu-wiki, locator: All Hail the King } }
+      - { id: character-rick-hawkins, type: mentioned, source: { ref: source-mcu-wiki, locator: All Hail the King } }
+      - { id: item-hammer-drones, type: mentioned, source: { ref: source-mcu-wiki, locator: All Hail the King } }
+    events:
+      - { who: character-herman, kind: dies, text: Norriss shoots him when he tries to protect Trevor., source: { ref: source-mcu-wiki, locator: Herman } }
+    locations:
+      - { who: character-trevor-slattery, place: story-place-seagate-prison }
+      - { who: character-jackson-norriss, place: story-place-seagate-prison }
+      - { who: character-herman, place: story-place-seagate-prison }
+      - { who: character-fletcher-heggs, place: story-place-seagate-prison }
+      - { who: character-white-power-dave, place: story-place-seagate-prison }
+      - { who: character-justin-hammer, place: story-place-seagate-prison }
+    membership:
+      - { who: character-jackson-norriss, group: group-ten-rings, how: member, source: { ref: source-mcu-wiki, locator: Jackson Norriss } }
+    filming:
+      - place: place-sybil-brand-institute
+        depicts: Seagate Prison, inside and out, and the police series that Trevor starred in
+        source: { ref: source-mcu-location-scout, locator: "One-Shot: All Hail The King" }
+        note: The guide matched it to pictures of the cells. Wikipedia says only that it was a closed women’s prison in the east of the city. Justin Hammer’s scenes were shot on a set in Toronto.

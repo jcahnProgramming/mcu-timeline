@@ -1,0 +1,6 @@
+id: character-rick-hawkins
+type: character
+name: Rick Hawkins
+description: An actor in a television pilot with Trevor Slattery.
+source: { ref: source-mcu-wiki, locator: Rick Hawkins }
+related: [concept-caged-heat]

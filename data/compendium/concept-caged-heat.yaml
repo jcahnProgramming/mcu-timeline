@@ -1,0 +1,6 @@
+id: concept-caged-heat
+type: concept
+name: Caged Heat
+description: A 1980s police series starring Trevor Slattery that never got past its first episode.
+source: { ref: source-mcu-wiki, locator: Caged Heat }
+related: [character-trevor-slattery]

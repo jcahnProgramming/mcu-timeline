@@ -1,0 +1,6 @@
+id: character-priscilla-everhart
+type: character
+name: Priscilla Everhart
+description: An actor in a television pilot with Trevor Slattery.
+source: { ref: source-mcu-wiki, locator: Priscilla Everhart }
+related: [concept-caged-heat]

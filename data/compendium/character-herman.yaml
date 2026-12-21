@@ -1,0 +1,8 @@
+id: character-herman
+type: character
+name: Herman
+description: A big prisoner who looks after Trevor Slattery.
+played_by: Lester Speight
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Herman }
+related: [character-trevor-slattery]
