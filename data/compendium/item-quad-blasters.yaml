@@ -1,0 +1,6 @@
+id: item-quad-blasters
+type: item
+name: The Quad Blasters
+description: Star-Lord’s two pistols.
+source: { ref: source-mcu-wiki, locator: Quad Blasters }
+related: [character-star-lord]

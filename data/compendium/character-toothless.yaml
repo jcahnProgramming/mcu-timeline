@@ -1,0 +1,8 @@
+id: character-toothless
+type: character
+name: Toothless
+description: A prisoner in the Kyln.
+played_by: Ricky Knight
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Toothless }
+related: [story-place-kyln]

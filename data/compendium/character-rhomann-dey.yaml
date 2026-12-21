@@ -1,0 +1,7 @@
+id: character-rhomann-dey
+type: character
+name: Rhomann Dey
+description: A police officer on the planet Xandar.
+played_by: John C. Reilly
+source: { ref: source-mcu-wiki, locator: Rhomann Dey }
+related: [group-nova-corps]

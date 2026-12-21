@@ -1,0 +1,6 @@
+id: item-the-orb
+type: item
+name: The Orb
+description: A metal ball that hides something very powerful.
+source: { ref: source-mcu-wiki, locator: Orb }
+related: [item-power-stone]

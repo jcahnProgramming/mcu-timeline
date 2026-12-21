@@ -1,0 +1,5 @@
+id: group-sakaarans
+type: group
+name: The Sakaarans
+description: Insect-like soldiers who fight for whoever leads them.
+source: { ref: source-mcu-wiki, locator: Sakaarans }

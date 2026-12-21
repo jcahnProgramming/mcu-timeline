@@ -1,0 +1,6 @@
+id: story-place-hala
+type: place
+name: Hala
+description: The home planet of the Kree.
+source: { ref: source-mcu-wiki, locator: Hala }
+related: [group-kree]

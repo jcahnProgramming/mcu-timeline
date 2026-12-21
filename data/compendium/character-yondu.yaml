@@ -1,0 +1,8 @@
+id: character-yondu
+type: character
+name: Yondu
+aliases: [Yondu Udonta]
+description: A blue-skinned captain of space pirates who raised Star-Lord.
+played_by: Michael Rooker
+source: { ref: source-mcu-wiki, locator: Yondu }
+related: [group-ravagers, character-star-lord]

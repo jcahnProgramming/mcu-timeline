@@ -1,0 +1,6 @@
+id: item-hadron-enforcer
+type: item
+name: The Hadron Enforcer
+description: A huge gun that Rocket built himself.
+source: { ref: source-mcu-wiki, locator: Hadron Enforcer }
+related: [character-rocket]

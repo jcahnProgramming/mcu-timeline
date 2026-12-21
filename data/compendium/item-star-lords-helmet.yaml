@@ -1,0 +1,6 @@
+id: item-star-lords-helmet
+type: item
+name: Star-Lord’s helmet
+description: A helmet that unfolds over his face and lets him breathe in space.
+source: { ref: source-mcu-wiki, locator: Star-Lord's Helmet }
+related: [character-star-lord]

@@ -14,8 +14,11 @@ const LANE_PADDING = 20
 /** Labels stop at the first; bare shapes may go on to the second before anything is counted in a "+N". */
 const LABEL_ROWS = 8
 const MAX_ROWS = 12
-/** Labels may use every row in a lane where every shape gets one: then none is waiting for the room. 2010 alone has 12 parts. */
-const ALL_LABELLED_ROWS = MAX_ROWS
+/**
+ * A lane where every shape gets its label may be taller than that: then none is waiting for the room. The parts of one year
+ * need a row each, however far you zoom in, and 2014 alone has 16.
+ */
+const ALL_LABELLED_ROWS = 18
 const DIAMOND_WIDTH = 20
 const MIN_WIDTH = 22
 /**
@@ -105,7 +108,7 @@ function layOutLane(
 function layOutLane(
   lane: Lane, axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number, labelAll = false,
 ): Omit<LaneLayout, 'top'> | null {
-  const rows: Interval[][] = Array.from({ length: MAX_ROWS }, () => [])
+  const rows: Interval[][] = Array.from({ length: labelAll ? ALL_LABELLED_ROWS : MAX_ROWS }, () => [])
   const isFree = (row: number, left: number, right: number) =>
     !rows[row]!.some(([l, r]) => l < right + SPACING && left < r + SPACING)
   /** Crossover lines that have been promised a clear way down from a row. */

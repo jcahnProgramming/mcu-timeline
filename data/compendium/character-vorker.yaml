@@ -1,0 +1,7 @@
+id: character-vorker
+type: character
+name: Vorker
+description: A space pirate in Yondu’s crew.
+played_by: Bruce Mackinnon
+source: { ref: source-mcu-wiki, locator: Vorker }
+related: [group-ravagers]

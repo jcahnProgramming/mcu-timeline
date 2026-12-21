@@ -1,0 +1,6 @@
+id: item-yaka-arrow
+type: item
+name: The Yaka Arrow
+description: An arrow that flies wherever Yondu’s whistle sends it.
+source: { ref: source-mcu-wiki, locator: Yaka Arrow }
+related: [character-yondu]

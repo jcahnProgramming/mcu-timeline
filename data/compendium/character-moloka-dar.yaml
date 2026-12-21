@@ -1,0 +1,7 @@
+id: character-moloka-dar
+type: character
+name: Moloka Dar
+description: A prisoner in the Kyln.
+played_by: Alexis Rodney
+source: { ref: source-mcu-wiki, locator: Moloka Dar }
+related: [story-place-kyln]

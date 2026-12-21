@@ -1,0 +1,6 @@
+id: group-nova-corps
+type: group
+name: The Nova Corps
+description: The police and army of the planet Xandar.
+source: { ref: source-mcu-wiki, locator: The Nova Corps }
+related: [story-place-xandar]

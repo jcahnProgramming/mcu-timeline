@@ -1,0 +1,6 @@
+id: story-place-boot-of-jemiah
+type: place
+name: The Boot of Jemiah
+description: A noisy bar in Knowhere.
+source: { ref: source-mcu-wiki, locator: Boot of Jemiah }
+related: [story-place-knowhere]

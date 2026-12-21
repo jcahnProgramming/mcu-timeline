@@ -1,0 +1,7 @@
+id: character-gamora
+type: character
+name: Gamora
+description: A green-skinned fighter whom Thanos raised as his daughter.
+played_by: Zoe Saldaña
+source: { ref: source-mcu-wiki, locator: Gamora }
+related: [character-thanos, character-nebula, group-guardians-of-the-galaxy]

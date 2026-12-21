@@ -1,0 +1,7 @@
+id: character-kamaria
+type: character
+name: Kamaria
+description: Drax’s daughter.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Kamaria }
+related: [character-drax, character-ovette]

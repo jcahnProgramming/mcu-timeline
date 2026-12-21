@@ -1,0 +1,6 @@
+id: story-place-zen-whoberi
+type: place
+name: Zen-Whoberi
+description: Gamora’s home planet.
+source: { ref: source-mcu-wiki, locator: Zen-Whoberi }
+related: [character-gamora]

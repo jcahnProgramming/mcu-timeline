@@ -1,0 +1,6 @@
+id: item-godslayer
+type: item
+name: The Godslayer
+description: Gamora’s folding sword.
+source: { ref: source-mcu-wiki, locator: Godslayer }
+related: [character-gamora]

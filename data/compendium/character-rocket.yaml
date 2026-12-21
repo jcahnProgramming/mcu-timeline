@@ -1,0 +1,8 @@
+id: character-rocket
+type: character
+name: Rocket
+aliases: [Rocket Raccoon]
+description: A small, bad-tempered bounty hunter who looks like a raccoon and builds bombs.
+played_by: Bradley Cooper
+source: { ref: source-mcu-wiki, locator: Rocket Raccoon }
+related: [character-groot, group-guardians-of-the-galaxy]

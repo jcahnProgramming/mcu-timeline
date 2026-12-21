@@ -1,0 +1,7 @@
+id: character-meredith-quill
+type: character
+name: Meredith Quill
+description: Peter Quill’s mother, who makes him tapes of her favourite songs.
+played_by: Laura Haddock
+source: { ref: source-mcu-wiki, locator: Meredith Quill }
+related: [character-star-lord]

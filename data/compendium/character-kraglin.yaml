@@ -1,0 +1,9 @@
+id: character-kraglin
+type: character
+name: Kraglin
+aliases: [Kraglin Obfonteri]
+description: Yondu’s first mate.
+played_by: Sean Gunn
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Kraglin Obfonteri }
+related: [group-ravagers, character-yondu]

@@ -1,0 +1,6 @@
+id: item-the-milano
+type: item
+name: The Milano
+description: Star-Lord’s orange and blue spaceship.
+source: { ref: source-mcu-wiki, locator: Milano }
+related: [character-star-lord]

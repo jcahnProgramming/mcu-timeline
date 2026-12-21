@@ -1684,3 +1684,59 @@
     latitude: 38.88833333
     longitude: -77.02
     source: { ref: source-wikipedia-coordinates, locator: National Air and Space Museum }
+
+- id: place-hemel-hempstead-hospital
+  name: Hemel Hempstead Hospital
+  kind: on-location
+  city: Hemel Hempstead
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.7508659
+    longitude: -0.4707737
+    source: { ref: source-wikipedia-coordinates, locator: Hemel Hempstead Hospital }
+
+- id: place-millennium-bridge-london
+  name: Millennium Bridge
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.510173
+    longitude: -0.098438
+    source: { ref: source-wikipedia-coordinates, locator: "Millennium Bridge, London" }
+
+- id: place-lloyds-building
+  name: Lloyd’s building
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.51305556
+    longitude: -0.08236111
+    source: { ref: source-wikipedia-coordinates, locator: Lloyd’s building }
+
+- id: place-one-new-change
+  name: One New Change
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.5137
+    longitude: -0.0958
+    source: { ref: source-wikipedia-coordinates, locator: One New Change }
+  note: A shopping centre with a roof terrace next to St Paul’s Cathedral.
+
+- id: place-tilsey-farm
+  name: Tilsey Farm
+  kind: on-location
+  city: Bramley
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.1522202
+    longitude: -0.5383494
+    source: { ref: source-openstreetmap, locator: way 1017315366 }

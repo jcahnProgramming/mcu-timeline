@@ -1,0 +1,8 @@
+id: character-doctor-fitzgibbon
+type: character
+name: Doctor Fitzgibbon
+description: A doctor at a hospital in Missouri.
+played_by: Robert Firth
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Fitzgibbon (Doctor) }
+related: [character-meredith-quill]

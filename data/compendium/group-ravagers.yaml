@@ -1,0 +1,6 @@
+id: group-ravagers
+type: group
+name: The Ravagers
+description: Space pirates who steal things and sell them.
+source: { ref: source-mcu-wiki, locator: The Ravagers }
+related: [character-yondu]

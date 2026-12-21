@@ -1,0 +1,6 @@
+id: item-the-warbird
+type: item
+name: The Warbird
+description: A ship that the Ravagers use for fighting.
+source: { ref: source-mcu-wiki, locator: Warbird }
+related: [group-ravagers]

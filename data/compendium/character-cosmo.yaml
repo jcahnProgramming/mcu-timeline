@@ -1,0 +1,7 @@
+id: character-cosmo
+type: character
+name: Cosmo
+aliases: [Cosmo the Spacedog]
+description: A dog that the Soviet Union sent into space.
+emblem: { pattern: rings }
+source: { ref: source-mcu-wiki, locator: Cosmo the Spacedog }

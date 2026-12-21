@@ -1,0 +1,6 @@
+id: character-howard-the-duck
+type: character
+name: Howard the Duck
+description: A talking duck from another planet.
+played_by: Seth Green
+source: { ref: source-mcu-wiki, locator: Howard the Duck }

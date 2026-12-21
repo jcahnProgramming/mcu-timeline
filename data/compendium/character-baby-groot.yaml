@@ -1,0 +1,7 @@
+id: character-baby-groot
+type: character
+name: Baby Groot
+description: A very small, very young walking tree who likes to dance.
+played_by: Vin Diesel
+source: { ref: source-mcu-wiki, locator: Groot }
+related: [character-groot]

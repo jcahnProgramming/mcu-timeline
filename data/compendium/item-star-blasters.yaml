@@ -1,0 +1,6 @@
+id: item-star-blasters
+type: item
+name: Star Blasters
+description: The star-shaped ships of the Nova Corps.
+source: { ref: source-mcu-wiki, locator: Star Blaster }
+related: [group-nova-corps]

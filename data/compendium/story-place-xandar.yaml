@@ -1,0 +1,6 @@
+id: story-place-xandar
+type: place
+name: Xandar
+description: A rich, green planet and the home of the Nova Corps.
+source: { ref: source-mcu-wiki, locator: Xandar }
+related: [group-nova-corps]

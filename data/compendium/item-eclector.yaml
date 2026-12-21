@@ -1,0 +1,6 @@
+id: item-eclector
+type: item
+name: The Eclector
+description: Yondu’s big ship, where his crew lives.
+source: { ref: source-mcu-wiki, locator: Eclector }
+related: [character-yondu, group-ravagers]

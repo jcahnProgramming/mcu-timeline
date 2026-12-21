@@ -1,0 +1,7 @@
+id: character-steemie-blueliver
+type: character
+name: Steemie Blueliver
+description: A radio operator in Knowhere.
+played_by: Stephen Blackehart
+source: { ref: source-mcu-wiki, locator: Steemie Blueliver }
+related: [story-place-knowhere]

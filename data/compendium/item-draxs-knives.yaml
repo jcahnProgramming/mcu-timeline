@@ -1,0 +1,6 @@
+id: item-draxs-knives
+type: item
+name: Drax’s knives
+description: A pair of long knives that Drax always fights with.
+source: { ref: source-mcu-wiki, locator: Drax the Destroyer's Knives }
+related: [character-drax]

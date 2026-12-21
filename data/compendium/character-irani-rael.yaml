@@ -1,0 +1,8 @@
+id: character-irani-rael
+type: character
+name: Irani Rael
+aliases: [Nova Prime]
+description: The leader of the police force of Xandar.
+played_by: Glenn Close
+source: { ref: source-mcu-wiki, locator: Irani Rael }
+related: [group-nova-corps]

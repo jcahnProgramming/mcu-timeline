@@ -274,7 +274,8 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
     'film-captain-marvel-2019/lawson-crash', 'film-captain-marvel-2019/main', 'film-thor-2011/tesseract',
     'film-the-avengers-2012/pegasus', 'film-the-avengers-2012/recruits', 'film-the-avengers-2012/helicarrier',
     'film-the-avengers-2012/new-york', 'film-the-avengers-2012/farewell',
-    'series-loki/s01/e01/tesseract-escape', 'film-thor-the-dark-world-2013/aftermath', 'series-loki/s01/e01/tva',
+    'series-loki/s01/e01/tesseract-escape', 'film-thor-the-dark-world-2013/aftermath',
+    'film-guardians-of-the-galaxy-2014/knowhere', 'series-loki/s01/e01/tva',
   ])
   const tva = rows('group-tva')
   assert.equal(tva.find(({ segment }) => segment.id === 'series-loki/s01/e01/tva')!.type, 'setting')
@@ -282,7 +283,7 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
   assert.equal(deadpool.length, 1)
   assert.equal(deadpool[0]!.variants.length, 20)
   const hidden = appearancesOf(shieldFullEntry(full('item-tesseract'), shield(), names), segments, shield())
-  assert.equal(hidden.length, 13)
+  assert.equal(hidden.length, 14)
   assert.ok(hidden.every(({ segment }) => segment.note === null && /part \d of \d/.test(segment.name)))
 })
 

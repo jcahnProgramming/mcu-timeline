@@ -1,0 +1,6 @@
+id: item-star-lords-walkman
+type: item
+name: Star-Lord’s Walkman
+description: A 1980s cassette player with a tape called Awesome Mix Vol. 1.
+source: { ref: source-mcu-wiki, locator: Star-Lord's Walkman }
+related: [character-star-lord, character-meredith-quill]

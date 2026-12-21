@@ -1,0 +1,8 @@
+id: character-bereet
+type: character
+name: Bereet
+description: A woman with pink skin who goes out with Star-Lord.
+played_by: Melia Kreiling
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Bereet }
+related: [character-star-lord]

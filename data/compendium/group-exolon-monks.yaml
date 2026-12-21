@@ -1,0 +1,6 @@
+id: group-exolon-monks
+type: group
+name: The Exolon Monks
+description: Hooded priests who serve Ronan.
+source: { ref: source-mcu-wiki, locator: The Exolon Monks }
+related: [character-ronan]

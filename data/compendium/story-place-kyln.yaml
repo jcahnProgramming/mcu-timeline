@@ -1,0 +1,6 @@
+id: story-place-kyln
+type: place
+name: The Kyln
+description: A prison in space run by the Nova Corps.
+source: { ref: source-mcu-wiki, locator: Kyln }
+related: [group-nova-corps]

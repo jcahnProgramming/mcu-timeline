@@ -1,0 +1,7 @@
+id: group-guardians-of-the-galaxy
+type: group
+name: The Guardians of the Galaxy
+description: Five outlaws in space who become friends and then heroes.
+emblem: { monogram: GOG }
+source: { ref: source-mcu-wiki, locator: Guardians of the Galaxy }
+related: [character-star-lord, character-gamora, character-drax, character-rocket, character-groot]

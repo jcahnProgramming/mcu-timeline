@@ -1,0 +1,6 @@
+id: item-dark-aster
+type: item
+name: The Dark Aster
+description: Ronan’s warship, as big as a city.
+source: { ref: source-mcu-wiki, locator: Dark Aster }
+related: [character-ronan]

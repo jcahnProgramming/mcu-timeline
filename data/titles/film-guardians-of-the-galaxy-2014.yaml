@@ -1,0 +1,409 @@
+id: film-guardians-of-the-galaxy-2014
+name: Guardians of the Galaxy
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2014-08-01
+runtime_minutes: 122
+where_to_stream: [Disney+]
+story_order:
+  key: 17000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-guardians-of-the-galaxy-2014/taken
+    name: Pirates take young {Peter Quill|character-star-lord} into space
+    universe: universe-earth-616
+    when: { start: 1988, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-guardians-of-the-galaxy }
+    note: >-
+      Peter is eight. {His mother|character-meredith-quill} is dying in a hospital in Missouri. She gives him a present,
+      but he is too frightened to hold her hand. He runs outside, and a spaceship lifts him off the ground. It belongs
+      to {Yondu|character-yondu}, a pirate captain. The film gives the year in a caption.
+    facts_source: { ref: source-mcu-wiki, locator: Kidnapping of Peter Quill }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-meredith-quill, type: supporting }
+      - { id: character-peter-quills-grandfather, type: guest }
+      - { id: character-doctor-fitzgibbon, type: guest }
+      - { id: item-star-lords-walkman, type: guest }
+      - { id: group-ravagers, type: guest }
+      - { id: character-yondu, type: mentioned }
+    events:
+      - { who: character-meredith-quill, kind: dies, text: "She dies of cancer, with her family around her.", source: { ref: source-mcu-wiki, locator: Meredith Quill } }
+    custody:
+      - { item: item-star-lords-walkman, holder: character-star-lord, how: held, text: He listens to the tape that his mother made for him., source: { ref: source-mcu-wiki, locator: Star-Lord's Walkman } }
+    filming:
+      - place: place-hemel-hempstead-hospital
+        depicts: The hospital in Missouri, inside
+        source: { ref: source-mcu-location-scout, locator: "Hospital, St Charles, Missouri" }
+
+  - id: film-guardians-of-the-galaxy-2014/morag
+    name: '{Star-Lord|character-star-lord} steals {the Orb|item-the-orb}'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Summer 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 124–129, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Peter Quill is a grown man now, and a thief who calls himself Star-Lord. He takes a metal ball from a ruined
+      temple on {Morag|story-place-morag}, just ahead of soldiers who want it for {Ronan|character-ronan}. He keeps it
+      from {Yondu|character-yondu}, his own boss. On {Xandar|story-place-xandar} three people fight him for it:
+      {Gamora|character-gamora}, who was sent by {Thanos|character-thanos}, and two bounty hunters,
+      {Rocket|character-rocket} and {Groot|character-groot}. The police arrest all four.
+    facts_source: { ref: source-mcu-wiki, locator: Battle of Morag }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-gamora, type: supporting }
+      - { id: character-rocket, type: supporting }
+      - { id: character-groot, type: supporting }
+      - { id: character-ronan, type: supporting }
+      - { id: character-nebula, type: supporting }
+      - { id: character-yondu, type: supporting }
+      - { id: item-the-orb, type: supporting }
+      - { id: item-power-stone, type: supporting }
+      - { id: character-korath, type: supporting }
+      - { id: group-nova-corps, type: supporting }
+      - { id: story-place-morag, type: supporting }
+      - { id: story-place-xandar, type: supporting }
+      - { id: character-rhomann-dey, type: guest }
+      - { id: character-irani-rael, type: guest }
+      - { id: character-kraglin, type: guest }
+      - { id: character-the-broker, type: guest }
+      - { id: character-bereet, type: guest }
+      - { id: character-horuz, type: guest }
+      - { id: item-the-milano, type: guest }
+      - { id: item-star-lords-walkman, type: guest }
+      - { id: item-star-lords-helmet, type: guest }
+      - { id: item-quad-blasters, type: guest }
+      - { id: item-godslayer, type: guest }
+      - { id: group-sakaarans, type: guest }
+      - { id: group-ravagers, type: guest }
+      - { id: story-place-brokers-shop, type: guest }
+      - { id: item-dark-aster, type: guest }
+      - { id: item-eclector, type: guest }
+      - { id: item-necrocraft, type: guest }
+      - { id: group-exolon-monks, type: guest }
+      - { id: item-accusers-hammer, type: guest }
+      - { id: item-star-blasters, type: guest }
+      - { id: item-korath-swords, type: guest }
+      - { id: group-kree, type: guest }
+      - { id: group-accusers, type: guest }
+      - { id: story-place-hala, type: guest }
+      - { id: character-thanos, type: mentioned }
+      - { id: character-the-collector, type: mentioned }
+      - { id: character-ovette, type: mentioned }
+    events:
+      - { who: character-gamora, kind: becomes, text: "She turns on Thanos. She has a buyer for the Orb, and means to get away from him.", source: { ref: source-mcu-wiki, locator: Gamora } }
+    custody:
+      - { item: item-power-stone, holder: character-star-lord, how: found, from: nobody, text: It is inside the Orb. He has no idea., source: { ref: source-mcu-wiki, locator: Orb } }
+      - { item: item-power-stone, holder: group-nova-corps, how: taken, from: character-star-lord, text: The police take the Orb when they arrest him., source: { ref: source-mcu-wiki, locator: Orb } }
+      - { item: item-star-lords-walkman, holder: character-star-lord, how: kept, text: It is the thing he cares about most., source: { ref: source-mcu-wiki, locator: Star-Lord's Walkman } }
+      - { item: item-the-milano, holder: character-star-lord, how: held, text: "The police take him out of it, and it waits on Xandar.", source: { ref: source-mcu-wiki, locator: Milano } }
+      - { item: item-accusers-hammer, holder: character-ronan, how: held, text: He kills a Xandarian prisoner with it., source: { ref: source-mcu-wiki, locator: Universal Weapon } }
+    locations:
+      - { who: character-star-lord, place: story-place-morag }
+      - { who: character-korath, place: story-place-morag }
+      - { who: character-bereet, place: story-place-morag }
+      - { who: character-gamora, place: story-place-xandar }
+      - { who: character-rocket, place: story-place-xandar }
+      - { who: character-groot, place: story-place-xandar }
+      - { who: character-rhomann-dey, place: story-place-xandar }
+      - { who: character-irani-rael, place: story-place-xandar }
+      - { who: character-the-broker, place: story-place-xandar }
+    membership:
+      - { who: character-yondu, group: group-ravagers, how: member }
+      - { who: character-kraglin, group: group-ravagers, how: member }
+      - { who: character-horuz, group: group-ravagers, how: member }
+      - { who: character-star-lord, group: group-ravagers, how: left, source: { ref: source-mcu-wiki, locator: Star-Lord } }
+      - { who: character-rhomann-dey, group: group-nova-corps, how: member }
+      - { who: character-irani-rael, group: group-nova-corps, how: member }
+    filming:
+      unknown: true
+      note: The guides say that a railway station in Liège was the model for the square on Xandar. The scenes themselves were shot on sets in England.
+
+  - id: film-guardians-of-the-galaxy-2014/kyln
+    name: Five prisoners break out of {the Kyln|story-place-kyln}
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Summer 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 124–129, via: source-wikipedia-mcu-timeline }
+    note: >-
+      In prison {Star-Lord|character-star-lord}, {Gamora|character-gamora}, {Rocket|character-rocket} and
+      {Groot|character-groot} meet {Drax|character-drax}, who wants to kill {Ronan|character-ronan} for what he did to
+      his family. They all need to get out, and there is money in {the Orb|item-the-orb}. Rocket has a plan. It falls
+      apart at once, and it works anyway. Then Ronan’s soldiers come to look for them and leave nobody alive.
+    facts_source: { ref: source-mcu-wiki, locator: Escape from the Kyln }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-gamora, type: lead }
+      - { id: character-rocket, type: lead }
+      - { id: character-groot, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: story-place-kyln, type: supporting }
+      - { id: item-the-orb, type: supporting }
+      - { id: item-power-stone, type: supporting }
+      - { id: group-nova-corps, type: supporting }
+      - { id: character-ronan, type: supporting }
+      - { id: character-nebula, type: guest }
+      - { id: character-thanos, type: guest }
+      - { id: character-the-other, type: guest }
+      - { id: story-place-sanctuary, type: guest }
+      - { id: item-quarnyx-battery, type: guest }
+      - { id: item-star-lords-walkman, type: guest }
+      - { id: item-the-milano, type: guest }
+      - { id: character-rhomann-dey, type: guest }
+      - { id: character-moloka-dar, type: guest }
+      - { id: character-toothless, type: guest }
+      - { id: item-draxs-knives, type: guest }
+      - { id: item-quad-blasters, type: guest }
+      - { id: item-godslayer, type: guest }
+      - { id: group-sakaarans, type: guest }
+      - { id: item-star-lords-helmet, type: guest }
+      - { id: item-accusers-hammer, type: guest }
+      - { id: character-ovette, type: mentioned }
+      - { id: character-kamaria, type: mentioned }
+    events:
+      - { who: character-the-other, kind: dies, text: Ronan snaps his neck for talking down to him., source: { ref: source-mcu-wiki, locator: Escape from the Kyln } }
+      - { who: character-moloka-dar, kind: dies, text: Ronan’s soldiers kill everyone who is left in the prison., source: { ref: source-mcu-wiki, locator: Moloka Dar } }
+      - { who: character-toothless, kind: dies, text: Ronan’s soldiers kill everyone who is left in the prison., source: { ref: source-mcu-wiki, locator: Toothless } }
+    custody:
+      - { item: item-star-lords-walkman, holder: unknown, how: taken, from: character-star-lord, text: A guard takes it for himself., source: { ref: source-mcu-wiki, locator: Star-Lord's Walkman } }
+      - { item: item-star-lords-walkman, holder: character-star-lord, how: taken, from: unknown, text: He goes back into the prison for it., source: { ref: source-mcu-wiki, locator: Star-Lord's Walkman } }
+      - { item: item-power-stone, holder: character-star-lord, how: taken, from: group-nova-corps, text: They pick up the Orb with the rest of their things on the way out., source: { ref: source-mcu-wiki, locator: Orb } }
+      - { item: item-the-milano, holder: character-star-lord, how: kept, text: "It is in the prison’s hangar, and they leave in it.", source: { ref: source-mcu-wiki, locator: Milano } }
+      - { item: item-accusers-hammer, holder: character-ronan, how: kept, text: He has it with him in front of Thanos., source: { ref: source-mcu-wiki, locator: Universal Weapon } }
+    locations:
+      - { who: character-star-lord, place: story-place-kyln }
+      - { who: character-gamora, place: story-place-kyln }
+      - { who: character-rocket, place: story-place-kyln }
+      - { who: character-groot, place: story-place-kyln }
+      - { who: character-drax, place: story-place-kyln }
+      - { who: character-moloka-dar, place: story-place-kyln }
+      - { who: character-toothless, place: story-place-kyln }
+      - { who: character-thanos, place: story-place-sanctuary }
+      - { who: character-the-other, place: story-place-sanctuary }
+    membership:
+      - { who: character-rhomann-dey, group: group-nova-corps, how: member }
+    filming:
+      - place: place-shepperton-studios
+        depicts: The prison, a set on three floors
+        source: { ref: source-movie-locations-guardians-of-the-galaxy }
+        note: The same set was later turned into the Collector’s museum.
+
+  - id: film-guardians-of-the-galaxy-2014/knowhere
+    name: '{Ronan|character-ronan} gets {the Orb|item-the-orb}'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Summer 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 124–129, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {The Collector|character-the-collector} wants to buy the Orb. He opens it in his museum in
+      {Knowhere|story-place-knowhere} and shows them what it is: {the Power Stone|item-power-stone}, which can wipe out
+      whole planets. His servant {Carina|character-carina} grabs it, and it kills her. {Drax|character-drax} calls Ronan
+      so that he can fight him. Ronan wins and takes the Orb, and decides that he needs {Thanos|character-thanos} no
+      longer. {Star-Lord|character-star-lord} gives himself up to {Yondu|character-yondu} to save
+      {Gamora|character-gamora}’s life.
+    facts_source: { ref: source-mcu-wiki, locator: Skirmish on Knowhere }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-gamora, type: lead }
+      - { id: character-rocket, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-groot, type: lead }
+      - { id: character-ronan, type: supporting }
+      - { id: character-nebula, type: supporting }
+      - { id: character-the-collector, type: supporting }
+      - { id: item-power-stone, type: supporting }
+      - { id: item-the-orb, type: supporting }
+      - { id: story-place-knowhere, type: supporting }
+      - { id: character-yondu, type: supporting }
+      - { id: character-carina, type: supporting }
+      - { id: character-korath, type: guest }
+      - { id: character-thanos, type: guest }
+      - { id: character-kraglin, type: guest }
+      - { id: group-ravagers, type: guest }
+      - { id: story-place-the-collectors-museum, type: guest }
+      - { id: story-place-boot-of-jemiah, type: guest }
+      - { id: character-steemie-blueliver, type: guest }
+      - { id: item-reality-stone, type: guest }
+      - { id: item-infinity-stones, type: guest }
+      - { id: group-celestials, type: guest }
+      - { id: character-cosmo, type: guest }
+      - { id: item-star-lords-helmet, type: guest }
+      - { id: item-star-lords-walkman, type: guest }
+      - { id: item-the-milano, type: guest }
+      - { id: item-dark-aster, type: guest }
+      - { id: item-necrocraft, type: guest }
+      - { id: item-accusers-hammer, type: guest }
+      - { id: group-sakaarans, type: guest }
+      - { id: group-dark-elves, type: guest }
+      - { id: group-tivan-group, type: guest }
+      - { id: item-eclector, type: guest }
+      - { id: item-draxs-knives, type: guest }
+      - { id: item-space-stone, type: mentioned }
+      - { id: item-tesseract/616, type: mentioned }
+      - { id: item-mind-stone, type: mentioned }
+      - { id: item-time-stone, type: mentioned }
+      - { id: character-jemiah, type: mentioned }
+      - { id: character-ovette, type: mentioned }
+      - { id: character-kamaria, type: mentioned }
+      - { id: story-place-zen-whoberi, type: mentioned }
+      - { id: story-place-xandar, type: mentioned }
+      - { id: group-chitauri, type: mentioned }
+    events:
+      - { who: character-carina, kind: dies, text: "She takes hold of the Power Stone, and it tears her apart.", source: { ref: source-mcu-wiki, locator: Carina } }
+    custody:
+      - { item: item-power-stone, holder: character-the-collector, how: given, from: character-star-lord, text: He opens the Orb on his table., source: { ref: source-mcu-wiki, locator: Orb } }
+      - { item: item-power-stone, holder: character-gamora, how: taken, from: character-the-collector, text: After the blast she shuts it back in the Orb and carries it out., source: { ref: source-mcu-wiki, locator: Orb } }
+      - { item: item-power-stone, holder: character-nebula, how: taken, from: character-gamora, text: She shoots Gamora’s pod to pieces and picks up the Orb., source: { ref: source-mcu-wiki, locator: Skirmish on Knowhere } }
+      - { item: item-power-stone, holder: character-ronan, how: given, from: character-nebula, text: He takes the stone out and sets it in his hammer., source: { ref: source-mcu-wiki, locator: Universal Weapon } }
+      - { item: item-reality-stone, holder: character-the-collector, how: kept, text: It is on show in his museum., source: { ref: source-mcu-wiki, locator: Reality Stone } }
+      - { item: item-accusers-hammer, holder: character-ronan, how: kept, text: The stone makes it the most dangerous weapon there is., source: { ref: source-mcu-wiki, locator: Universal Weapon } }
+    locations:
+      - { who: character-star-lord, place: story-place-knowhere }
+      - { who: character-gamora, place: story-place-knowhere }
+      - { who: character-rocket, place: story-place-knowhere }
+      - { who: character-drax, place: story-place-knowhere }
+      - { who: character-groot, place: story-place-knowhere }
+      - { who: character-ronan, place: story-place-knowhere }
+      - { who: character-nebula, place: story-place-knowhere }
+      - { who: character-korath, place: story-place-knowhere }
+      - { who: character-steemie-blueliver, place: story-place-knowhere }
+      - { who: character-cosmo, place: story-place-knowhere }
+      - { who: character-the-collector, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+      - { who: character-carina, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+      - { who: item-reality-stone, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+    membership:
+      - { who: character-the-collector, group: group-tivan-group, how: member, source: { ref: source-mcu-wiki, locator: Tivan Group } }
+      - { who: character-carina, group: group-tivan-group, how: member, source: { ref: source-mcu-wiki, locator: Tivan Group } }
+      - { who: character-steemie-blueliver, group: group-tivan-group, how: member, source: { ref: source-mcu-wiki, locator: Tivan Group } }
+    filming:
+      - place: place-shepperton-studios
+        depicts: The Collector’s museum
+        source: { ref: source-movie-locations-guardians-of-the-galaxy }
+        note: It was built inside the set of the prison.
+
+  - id: film-guardians-of-the-galaxy-2014/xandar
+    name: '{The Guardians of the Galaxy|group-guardians-of-the-galaxy} save {Xandar|story-place-xandar}'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Summer 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 124–129, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Ronan|character-ronan} wants to destroy Xandar with {the stone|item-power-stone}. The five talk
+      {Yondu|character-yondu}’s pirates into helping, and the police too. {Groot|character-groot} saves his friends when
+      the ship falls, by growing a ball of branches round them. Then {Star-Lord|character-star-lord} catches the stone,
+      and the others hold his hand so that it doesn’t kill him. It stays with {the Nova Corps|group-nova-corps}. At last
+      he opens his mother’s present: another tape. A twig of Groot begins to grow, and to dance.
+    facts_source: { ref: source-mcu-wiki, locator: Battle of Xandar }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-gamora, type: lead }
+      - { id: character-rocket, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-groot, type: lead }
+      - { id: group-guardians-of-the-galaxy, type: supporting }
+      - { id: story-place-xandar, type: supporting }
+      - { id: character-ronan, type: supporting }
+      - { id: character-yondu, type: supporting }
+      - { id: item-power-stone, type: supporting }
+      - { id: group-nova-corps, type: supporting }
+      - { id: group-ravagers, type: supporting }
+      - { id: character-nebula, type: supporting }
+      - { id: character-korath, type: supporting }
+      - { id: character-rhomann-dey, type: supporting }
+      - { id: character-irani-rael, type: supporting }
+      - { id: item-dark-aster, type: supporting }
+      - { id: item-accusers-hammer, type: supporting }
+      - { id: character-garthan-saal, type: guest }
+      - { id: character-kraglin, type: guest }
+      - { id: character-horuz, type: guest }
+      - { id: character-vorker, type: guest }
+      - { id: character-the-broker, type: guest }
+      - { id: character-baby-groot, type: guest }
+      - { id: item-the-milano, type: guest }
+      - { id: item-the-warbird, type: guest }
+      - { id: item-hadron-enforcer, type: guest }
+      - { id: item-yaka-arrow, type: guest }
+      - { id: item-star-lords-walkman, type: guest }
+      - { id: item-star-lords-helmet, type: guest }
+      - { id: item-quad-blasters, type: guest }
+      - { id: item-godslayer, type: guest }
+      - { id: item-draxs-knives, type: guest }
+      - { id: item-necrocraft, type: guest }
+      - { id: item-star-blasters, type: guest }
+      - { id: group-sakaarans, type: guest }
+      - { id: group-exolon-monks, type: guest }
+      - { id: item-eclector, type: guest }
+      - { id: item-the-orb, type: guest }
+      - { id: character-the-collector, type: guest }
+      - { id: character-cosmo, type: guest }
+      - { id: character-howard-the-duck, type: guest }
+      - { id: story-place-the-collectors-museum, type: guest }
+      - { id: character-meredith-quill, type: mentioned }
+      - { id: character-thanos, type: mentioned }
+      - { id: group-kree, type: mentioned }
+    events:
+      - { who: group-guardians-of-the-galaxy, kind: formed, text: "Ronan calls them that to make fun of them, and they keep the name.", source: { ref: source-mcu-wiki, locator: Guardians of the Galaxy } }
+      - { who: character-groot, kind: dies, text: He breaks into pieces to protect the others from the crash., source: { ref: source-mcu-wiki, locator: Groot (Original) } }
+      - { who: character-ronan, kind: dies, text: The four of them turn the Power Stone on him., source: { ref: source-mcu-wiki, locator: Battle of Xandar } }
+      - { who: character-korath, kind: dies, text: Drax tears out the machine in his head., source: { ref: source-mcu-wiki, locator: Battle of Xandar } }
+      - { who: character-garthan-saal, kind: dies, text: He is crushed in his ship while he tries to stop Ronan’s., source: { ref: source-mcu-wiki, locator: Garthan Saal } }
+      - { who: character-horuz, kind: dies, text: He is shot down over the city., source: { ref: source-mcu-wiki, locator: Horuz } }
+      - { who: character-star-lord, kind: becomes, text: He learns that his father came from somewhere very old and unknown. That is why he could hold the stone., source: { ref: source-mcu-wiki, locator: Star-Lord } }
+    custody:
+      - { item: item-power-stone, holder: character-ronan, how: kept, text: It is in his hammer when he lands on Xandar., source: { ref: source-mcu-wiki, locator: Universal Weapon } }
+      - { item: item-accusers-hammer, holder: nobody, how: destroyed, from: character-ronan, text: "Drax breaks it with Rocket’s big gun, and the stone flies loose.", source: { ref: source-mcu-wiki, locator: Universal Weapon } }
+      - { item: item-power-stone, holder: character-star-lord, how: taken, from: character-ronan, text: He grabs it out of the air., source: { ref: source-mcu-wiki, locator: Battle of Xandar } }
+      - { item: item-power-stone, holder: group-nova-corps, how: given, from: character-star-lord, text: They lock it away. He gives Yondu a fake Orb., source: { ref: source-mcu-wiki, locator: Battle of Xandar } }
+      - { item: item-star-lords-walkman, holder: character-star-lord, how: kept, text: It plays his mother’s second tape now., source: { ref: source-mcu-wiki, locator: Star-Lord's Walkman } }
+      - { item: item-the-milano, holder: nobody, how: destroyed, from: character-star-lord, text: It breaks up in the crash., source: { ref: source-mcu-wiki, locator: Milano } }
+      - { item: item-the-milano, holder: character-star-lord, how: restored, from: nobody, text: The Nova Corps build it again for him., source: { ref: source-mcu-wiki, locator: Milano } }
+    locations:
+      - { who: character-star-lord, place: story-place-xandar }
+      - { who: character-gamora, place: story-place-xandar }
+      - { who: character-rocket, place: story-place-xandar }
+      - { who: character-drax, place: story-place-xandar }
+      - { who: character-groot, place: story-place-xandar }
+      - { who: character-ronan, place: story-place-xandar }
+      - { who: character-yondu, place: story-place-xandar }
+      - { who: character-kraglin, place: story-place-xandar }
+      - { who: character-rhomann-dey, place: story-place-xandar }
+      - { who: character-irani-rael, place: story-place-xandar }
+      - { who: character-garthan-saal, place: story-place-xandar }
+      - { who: character-the-broker, place: story-place-xandar }
+      - { who: item-power-stone, place: story-place-xandar }
+      - { who: character-the-collector, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+      - { who: character-cosmo, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+      - { who: character-howard-the-duck, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+    membership:
+      - { who: character-star-lord, group: group-guardians-of-the-galaxy, how: joined }
+      - { who: character-gamora, group: group-guardians-of-the-galaxy, how: joined }
+      - { who: character-rocket, group: group-guardians-of-the-galaxy, how: joined }
+      - { who: character-drax, group: group-guardians-of-the-galaxy, how: joined }
+      - { who: character-groot, group: group-guardians-of-the-galaxy, how: joined }
+      - { who: character-yondu, group: group-ravagers, how: member }
+      - { who: character-kraglin, group: group-ravagers, how: member }
+      - { who: character-horuz, group: group-ravagers, how: member }
+      - { who: character-vorker, group: group-ravagers, how: member }
+      - { who: character-rhomann-dey, group: group-nova-corps, how: member }
+      - { who: character-irani-rael, group: group-nova-corps, how: member }
+      - { who: character-garthan-saal, group: group-nova-corps, how: member }
+    filming:
+      - place: place-millennium-bridge-london
+        depicts: A walkway that people run along on Xandar
+        source: { ref: source-mcu-location-scout, locator: "Bridge, Xandar" }
+      - place: place-lloyds-building
+        depicts: A street on Xandar
+        source: { ref: source-mcu-location-scout, locator: "Street, Xandar" }
+      - place: place-tilsey-farm
+        depicts: The field where Yondu lands and uses his arrow
+        source: { ref: source-mcu-location-scout, locator: "Field, Xandar" }
+      - place: place-one-new-change
+        depicts: The roof where they get their ship back
+        source: { ref: source-mcu-location-scout, locator: "Landing Platform, Xandar" }

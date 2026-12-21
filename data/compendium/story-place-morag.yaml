@@ -1,0 +1,6 @@
+id: story-place-morag
+type: place
+name: Morag
+description: An empty planet whose sea goes down once every three hundred years.
+source: { ref: source-mcu-wiki, locator: Morag }
+related: [item-the-orb]

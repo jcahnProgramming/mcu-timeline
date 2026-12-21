@@ -1,0 +1,6 @@
+id: story-place-brokers-shop
+type: place
+name: The Broker’s shop
+description: A smart shop on Xandar full of rare things.
+source: { ref: source-mcu-wiki, locator: Broker's Shop }
+related: [character-the-broker, story-place-xandar]

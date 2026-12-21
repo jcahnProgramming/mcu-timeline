@@ -1,0 +1,7 @@
+id: character-groot
+type: character
+name: Groot
+description: A walking tree who says only three words.
+played_by: Vin Diesel
+source: { ref: source-mcu-wiki, locator: Groot (Original) }
+related: [character-rocket, group-guardians-of-the-galaxy]

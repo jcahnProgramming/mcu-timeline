@@ -1,0 +1,8 @@
+id: character-the-broker
+type: character
+name: The Broker
+description: A shopkeeper on Xandar who buys rare things.
+played_by: Christopher Fairbank
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Broker }
+related: [story-place-xandar]

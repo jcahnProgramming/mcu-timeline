@@ -430,3 +430,13 @@
   name: "Wikipedia: Captain America: The Winter Soldier"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier
+
+- id: source-wikipedia-guardians-of-the-galaxy
+  name: "Wikipedia: Guardians of the Galaxy"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)
+
+- id: source-movie-locations-guardians-of-the-galaxy
+  name: "The Worldwide Guide to Movie Locations: Guardians of the Galaxy"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/g/Guardians-Of-The-Galaxy.php

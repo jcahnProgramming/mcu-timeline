@@ -1,0 +1,7 @@
+id: character-horuz
+type: character
+name: Horuz
+description: A space pirate in Yondu’s crew.
+played_by: Tom Proctor
+source: { ref: source-mcu-wiki, locator: Horuz }
+related: [group-ravagers]

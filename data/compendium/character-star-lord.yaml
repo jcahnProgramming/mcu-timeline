@@ -1,0 +1,9 @@
+id: character-star-lord
+type: character
+name: Star-Lord
+aliases: [Peter Quill, Peter Jason Quill]
+description: A thief from Earth who grew up in space and loves old pop songs.
+played_by: Chris Pratt
+emblem: { pattern: rings }
+source: { ref: source-mcu-wiki, locator: Star-Lord }
+related: [group-guardians-of-the-galaxy]

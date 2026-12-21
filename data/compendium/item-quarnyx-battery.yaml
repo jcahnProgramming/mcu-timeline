@@ -1,0 +1,6 @@
+id: item-quarnyx-battery
+type: item
+name: A Quarnyx Battery
+description: A power pack that keeps a prison’s machines running.
+source: { ref: source-mcu-wiki, locator: Quarnyx Battery }
+related: [story-place-kyln]
