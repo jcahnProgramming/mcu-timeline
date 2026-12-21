@@ -488,14 +488,14 @@ segments:
     universe: universe-earth-616
     when: { start: 2016, precision: year }
     placement: fan-placed
-    source: { ref: source-mcu-wiki, locator: Ant-Man (film) }
+    source: { ref: source-mcu-wiki, locator: "Ant-Man (film), scene after the credits" }
     note: >-
       This is a scene after the credits, cut from the film Captain America: Civil War, which hasn’t been entered yet.
       Bucky’s metal arm is stuck in a machine. Steve can’t ask {Tony Stark|character-iron-man} for help, because of
       something called the accords. {Sam Wilson|character-falcon} knows somebody: {Ant-Man|character-ant-man}. No
       official source we found dates the scene, so it is placed with Civil War, as the wiki does: a year after the rest
       of this film.
-    facts_source: { ref: source-mcu-wiki, locator: Ant-Man (film) }
+    facts_source: { ref: source-mcu-wiki, locator: "Ant-Man (film), scene after the credits" }
     appears:
       - { id: character-falcon, type: lead }
       - { id: character-captain-america, type: cameo, source: { ref: source-wikipedia-ant-man, locator: Cast } }
