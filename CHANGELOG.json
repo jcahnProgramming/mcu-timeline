@@ -1,6 +1,26 @@
 {
   "releases": [
     {
+      "version": "0.11.0",
+      "date": "2026-12-21",
+      "title": "Phase 1, from start to finish",
+      "sections": {
+        "Improved": [
+          "On the Everything view, a lane may now use all its rows for names. 2010 alone has 12 parts, and zoomed in, each of them still shows its name."
+        ],
+        "Data": [
+          "Marvel Studios’ Phase 1 is complete: Iron Man, The Incredible Hulk, Iron Man 2, Thor, Captain America: The First Avenger, The Avengers, and the shorts The Consultant, A Funny Thing Happened on the Way to Thor’s Hammer and Item 47. Each has its dates, its place in Disney+’s order, and everyone and everything named in it, with the part they play.",
+          "The First Avenger was here before as a sample. It now has five parts instead of three, with the end of the war in Europe and the find in the Arctic as parts of their own, and seven more filming places. Every “role unknown” in it is settled.",
+          "Who had what, who joined which team, and who died, came back or changed, for all nine titles. The Tesseract, Captain America’s shield, Thor’s hammer and Iron Man’s first seven suits can be followed from hand to hand. Where no source says who had something, the gap stays marked as unknown.",
+          "69 new filming places, from the California desert to the Cleveland streets that stood in for New York. Eight parts have no filming place that a source could confirm, and each says so.",
+          "204 new Compendium entries, for 660 in all. Many have one line so far and say that their story isn’t written yet.",
+          "Nine parts have a date that Marvel never gave, and are marked fan-placed with the reason. They include the Hulk’s accident, the drive to the hammer in the desert and the day Captain America wakes up.",
+          "None of the nine has an official recap: Marvel’s own channel has none for these titles, so none is linked.",
+          "Loki and Spider-Man: Homecoming: 17 more roles that were unknown are settled."
+        ]
+      }
+    },
+    {
       "version": "0.10.0",
       "date": "2026-12-20",
       "title": "Every universe, the MCU first",

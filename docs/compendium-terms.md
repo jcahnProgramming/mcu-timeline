@@ -41,3 +41,15 @@ Left out when the 0.10.0 samples were tagged:
 - **The Daily Bugle**: the Elementals, the creatures Mysterio's attack on London was blamed on, have no entry yet. Tower Bridge and
   Coney Island are real places.
 - **Homecoming Prelude #1**: Crossbones was named only in a shop's listing, which isn't enough to tag him.
+
+Left out when Phase 1 was tagged (0.11.0):
+
+- **Names seen only on a document, a screen, a nameplate or a badge**: staff at Culver University, senators at the hearing, racing drivers on the
+  scoreboard, and Stephen Morton's clearance on the Helicarrier.
+- **The young boy in the Iron Man mask** in `film-iron-man-2-2010/expo`. Only people who made later films have said he is Peter Parker. The film doesn't.
+- **Damage Control on a news ticker in Iron Man.** It is founded in 2012, in `film-spider-man-homecoming-2017/salvage`.
+- **Names that come only from books or later titles**: the weapons of the Warriors Three, other things in Odin's vault, the name of Phil Coulson's
+  cellist, and the name of Dreykov's daughter.
+- **People and things without a name in the story**: Bruce Banner's dog, the bar in `film-the-incredible-hulk-2008/bar`, Pepper Potts's mother,
+  and the collar and gag that Loki is taken home in.
+- **Brands and channels** that only show a logo, and characters played by real people as themselves.

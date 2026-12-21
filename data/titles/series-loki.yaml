@@ -62,19 +62,19 @@ seasons:
               - { id: character-jasper-sitwell, type: cameo }
               - { id: character-alexander-pierce, type: cameo }
               - { id: concept-battle-of-new-york, type: mentioned }
-              - { id: group-minutemen, type: unknown }
+              - { id: group-minutemen, type: supporting }
               - { id: group-strike, type: unknown }
-              - { id: group-shield, type: unknown }
-              - { id: item-time-twister, type: unknown }
+              - { id: group-shield, type: supporting }
+              - { id: item-time-twister, type: supporting }
               - { id: item-time-collar, type: unknown }
               - { id: item-tempad, type: unknown }
-              - { id: item-timedoor, type: unknown }
+              - { id: item-timedoor, type: supporting }
               - { id: item-time-stick, type: unknown }
-              - { id: item-reset-charge, type: unknown }
+              - { id: item-reset-charge, type: supporting }
               - { id: item-captain-americas-shield, type: unknown }
               - { id: item-mjolnir, type: unknown }
-              - { id: item-arc-reactor, type: unknown }
-              - { id: item-ant-mans-suit, type: unknown }
+              - { id: item-arc-reactor, type: supporting }
+              - { id: item-ant-mans-suit, type: guest }
             events:
               - { who: character-loki/2012, kind: crosses, to: universe-tva, text: Officers arrest him in the Gobi Desert and take him out of time. }
             custody:
@@ -157,17 +157,17 @@ seasons:
               - { id: group-aim, type: mentioned }
               - { id: item-lokis-sceptre, type: mentioned }
               - { id: item-infinity-gauntlet, type: mentioned }
-              - { id: group-minutemen, type: unknown }
-              - { id: group-asgardians, type: unknown }
+              - { id: group-minutemen, type: supporting }
+              - { id: group-asgardians, type: mentioned }
               - { id: group-frost-giants, type: unknown }
-              - { id: item-space-stone, type: unknown }
-              - { id: item-time-stone, type: unknown }
-              - { id: item-reality-stone, type: unknown }
-              - { id: item-power-stone, type: unknown }
-              - { id: item-mind-stone, type: unknown }
-              - { id: item-time-stick, type: unknown }
+              - { id: item-space-stone, type: guest }
+              - { id: item-time-stone, type: guest }
+              - { id: item-reality-stone, type: guest }
+              - { id: item-power-stone, type: guest }
+              - { id: item-mind-stone, type: guest }
+              - { id: item-time-stick, type: supporting }
               - { id: item-tempad, type: unknown }
-              - { id: item-timeline-monitor, type: unknown }
+              - { id: item-timeline-monitor, type: supporting }
             custody:
               - { item: item-tesseract/2012, holder: character-casey, how: given, from: group-tva, text: It ends up among the clutter in his desk. }
               - { item: item-tesseract/2012, holder: character-loki/2012, how: taken, from: character-casey, text: "He threatens Casey to get it back, then finds it does nothing here." }
