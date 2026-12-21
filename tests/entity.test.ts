@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
 import { listSegments, loadCatalog, type Entry } from '../src/data/queries.ts'
-import { fitScale, plainScale, stretchOf, wholeScale } from '../src/entity/axis.ts'
+import { fitScale, plainScale, stretchOf, wholeScale, type Stretch } from '../src/entity/axis.ts'
 import { describe } from '../src/entity/describe.ts'
 import { layoutBand, layoutMarks, marksOn, TARGET } from '../src/entity/layout.ts'
 import { buildTimeline, busyStretches, isDated, type Item, type World } from '../src/entity/model.ts'
@@ -49,6 +49,19 @@ test('who had the Tesseract is drawn with every gap left unknown', () => {
     ['held', 'Captain Marvel'], ['held', 'Goose'], ['held', 'Nick Fury'], ['held', 'Nick Fury'],
     ['held', 'Nick Fury'], ['held', 'Loki'], ['held', 'Erik Selvig'], ['held', 'Erik Selvig'], ['held', 'Thor'], ['unknown', 'Unknown'],
   ])
+})
+
+test('things that share a year are side by side, in order, and none is drawn over another', () => {
+  for (const { id } of real.compendium.entries) {
+    for (const row of rowsOf(timeline(id)).filter(({ kind }) => kind === 'band')) {
+      const parts = row.items.filter(({ part, when }) => part !== null && isDated(when))
+      parts.forEach((item, i) => {
+        const before = parts[i - 1]
+        if (!before || before.part!.from !== item.part!.from || before.part!.to !== item.part!.to) return
+        assert.ok((before.when as Stretch).to <= (item.when as Stretch).from + 1e-9, `${id}, ${row.key}: ${before.label}, ${item.label}`)
+      })
+    }
+  }
 })
 
 test('no item has a gap filled in that its next record doesn’t vouch for', () => {

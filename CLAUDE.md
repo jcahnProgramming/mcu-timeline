@@ -62,7 +62,7 @@ script in `index.html` does the same when the app's first file or styles are wha
   reloads at once, once for that version, but only for a piece on screen: one fetched ahead on a hover fails quietly.
 - To check a change here: `tests/fixtures/deploy-check.ts` builds nothing itself. Give it two builds with different data and app files and a
   third with only the data changed; it serves them with `serve.ts` and the headers in `vercel.json`, switches mid-visit, and holds each kind of
-  file back with a 404, kept, for two seconds. `tests/fixtures/leak-check.ts` opens every page with the shield on and looks for hidden text.
+  file back with a 404, kept, for two seconds. `tests/fixtures/leak-check.ts` opens every page with the shield on and looks for hidden text. It fails if a title, entry or place was never opened.
   `scripts/check-changelog.js` fails the build if the changelog names a hidden variant or a spoiler alias.
 
 ## Timeline
@@ -135,7 +135,7 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 
 - **A gap is unknown, and drawn as unknown.** Only three things close one, and each is a fact with a source: custody `how: kept`,
   membership `how: still`, and a split between `left` and `joined` or `disbanded` and `reformed`. Never work one out.
-- When several handovers share a part, they are in order and evenly spaced on the axis. Words give the part's own years, never the slice's.
+- When several handovers share a part, or several parts share the same dates, they are in order and evenly spaced on the axis. Words give the part's own years, never the slice's.
 - "First" is worked out: the earliest dated part they are really in. It is never in the data, and goes when something hidden comes before it.
 - It opens on one row, the main version. Other rows, types and release order are behind the controls above it.
 - Everything goes through the shield in `buildTimeline`, emblems too. Draw from its result, never from the raw entry. That something is

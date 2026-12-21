@@ -108,7 +108,7 @@ segments:
       - { id: character-erik-selvig, type: supporting }
       - { id: character-the-other, type: supporting }
       - { id: group-shield, type: supporting }
-      - { id: group-avengers, type: supporting }
+      - { id: group-avengers, type: mentioned }
       - { id: item-tesseract/616, type: supporting }
       - { id: item-lokis-sceptre, type: supporting }
       - { id: item-mjolnir, type: supporting }
@@ -217,7 +217,7 @@ segments:
       - { id: character-phil-coulson, type: supporting }
       - { id: character-maria-hill, type: supporting }
       - { id: group-shield, type: supporting }
-      - { id: group-avengers, type: supporting }
+      - { id: group-avengers, type: mentioned }
       - { id: group-phase-2, type: supporting }
       - { id: item-helicarrier, type: supporting }
       - { id: item-helicarrier-detention-cell, type: supporting }

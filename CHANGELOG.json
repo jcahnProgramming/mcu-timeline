@@ -8,6 +8,9 @@
         "Improved": [
           "On the Everything view, a lane may now use all its rows for names. 2010 alone has 12 parts, and zoomed in, each of them still shows its name."
         ],
+        "Fixed": [
+          "When something changes hands in several parts of the same year, each handover now has its own place on its Compendium timeline, in order. Before, they were drawn on top of each other, and some couldn’t be seen."
+        ],
         "Data": [
           "Marvel Studios’ Phase 1 is complete: Iron Man, The Incredible Hulk, Iron Man 2, Thor, Captain America: The First Avenger, The Avengers, and the shorts The Consultant, A Funny Thing Happened on the Way to Thor’s Hammer and Item 47. Each has its dates, its place in Disney+’s order, and everyone and everything named in it, with the part they play.",
           "The First Avenger was here before as a sample. It now has five parts instead of three, with the end of the war in Europe and the find in the Arctic as parts of their own, and seven more filming places. Every “role unknown” in it is settled.",

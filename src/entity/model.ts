@@ -195,19 +195,18 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
 
   const custodyRow = (owner: Entry, records: CustodyRecord[], key: string): Row => {
     const own = shieldEntry(owner, shield, names)
+    const times = sharedOut(records.map(({ segmentId }) => whenOf(segmentId)))
     const inSegment = Map.groupBy(records, ({ segmentId }) => segmentId)
-    const items = records.map((record): Item => {
+    const items = records.map((record, i): Item => {
       const base = common(record.segmentId, owner)
-      const together = inSegment.get(record.segmentId)!
-      const turn = together.indexOf(record)
+      const turn = inSegment.get(record.segmentId)!.indexOf(record)
       const has = holder(record.holder)
       const look: SpanLook = base.hidden ? 'hidden' : record.holder.kind === 'entry' ? 'held' : record.holder.kind
       const handover = record.how === 'held' || record.how === 'kept' ? null : record.how
       const where = lives.locations.filter((one) => one.segmentId === record.segmentId && one.entryId === owner.id)
       return {
         ...base,
-        // Their order in one part is known, and nothing more exact, so they share it evenly.
-        when: isDated(base.when) ? slice(base.when, turn, together.length) : base.when,
+        when: times[i]!,
         key: `${key} ${record.segmentId} ${turn}`,
         shape: null,
         span: look,
@@ -248,13 +247,14 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
   }
 
   /** A row of where something was, or of when someone was somewhere. The stays are in order already. */
-  type Stay = { segmentId: string; label: string; who: string | null; span: SpanLook; tags: Tag[]; facts: Item['facts']; text: string[]; sources: Citation[]; sharing?: [number, number] }
+  type Stay = { segmentId: string; label: string; who: string | null; span: SpanLook; tags: Tag[]; facts: Item['facts']; text: string[]; sources: Citation[] }
   const stayRow = (owner: Entry, head: { key: string; name: string; about: string; entry: ShownEntry }, stays: Stay[], bridge: (i: number) => 'joined' | 'nobody' | null, apart = 'Gone'): Row => {
+    const times = sharedOut(stays.map(({ segmentId }) => whenOf(segmentId)))
     const items = stays.map((stay, i): Item => {
       const base = common(stay.segmentId, owner)
       return {
         ...base,
-        when: isDated(base.when) && stay.sharing ? slice(base.when, ...stay.sharing) : base.when,
+        when: times[i]!,
         key: `${head.key} ${stay.segmentId} ${i}`,
         shape: null,
         span: base.hidden ? 'hidden' : stay.span,
@@ -272,7 +272,6 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
   const whereRow = (owner: Entry): Row | null => {
     const stays = lives.locations.filter(({ entryId }) => entryId === owner.id).sort(byWhen)
     if (stays.length === 0) return null
-    const perSegment = Map.groupBy(stays, ({ segmentId }) => segmentId)
     const places = new Set(stays.map(({ placeId }) => placeId))
     return stayRow(
       owner,
@@ -281,13 +280,10 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
         // Its own emblem: a place's would show where it was before the part is watched.
         entry: shown(owner.id),
       },
-      stays.map((stay): Stay => {
-        const together = perSegment.get(stay.segmentId)!
-        return {
-          segmentId: stay.segmentId, label: who(stay.placeId).name, who: stay.placeId, span: 'held', tags: [],
-          facts: [{ label: 'Where', who: [who(stay.placeId)] }], text: [], sources: [stay], sharing: [together.indexOf(stay), together.length],
-        }
-      }),
+      stays.map((stay): Stay => ({
+        segmentId: stay.segmentId, label: who(stay.placeId).name, who: stay.placeId, span: 'held', tags: [],
+        facts: [{ label: 'Where', who: [who(stay.placeId)] }], text: [], sources: [stay],
+      })),
       () => null,
     )
   }
@@ -389,7 +385,7 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
           segmentId: one.segmentId, label: one.how === 'left' ? 'Left' : 'Member', who: null, span: one.how === 'left' ? 'nobody' : 'held',
           tags: turn === together.length - 1 ? eventTags(person.id, one.segmentId) : [],
           facts: [{ label: 'In the group', who: [{ name: { joined: 'Joins here', member: 'A member here', still: 'Still a member', left: 'Leaves here' }[one.how], entry: null }] }],
-          text: [], sources: [one, ...eventsOf(person.id, one.segmentId)], sharing: [turn, together.length],
+          text: [], sources: [one, ...eventsOf(person.id, one.segmentId)],
         }
       })
       return stayRow(person, { key: person.id, name: who(person.id).name, about: 'Member', entry: shown(person.id) }, stays, (i) =>
@@ -436,6 +432,17 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
 /** Where in a part one of several things happens: each gets an equal share of it, in order. */
 const slice = ({ from, to }: Stretch, i: number, of: number): Stretch => ({ from: from + ((to - from) * i) / of, to: from + ((to - from) * (i + 1)) / of })
 
+/**
+ * When each of a row's things is drawn. Those in one part share it evenly, and so do those in several parts set in the same
+ * stretch, such as three parts of one film in one year: their order is known, and nothing more exact.
+ */
+function sharedOut(whens: When[]): When[] {
+  const together = Map.groupBy(whens.map((when, i) => ({ when, i })).filter(({ when }) => isDated(when)), ({ when }) => `${(when as Stretch).from} ${(when as Stretch).to}`)
+  const times = [...whens]
+  for (const all of together.values()) all.forEach(({ when, i }, turn) => { times[i] = slice(when as Stretch, turn, all.length) })
+  return times
+}
+
 /** A stretch that nothing entered says anything about, or that the shield hides. */
 const stretch = (key: string, when: Stretch, span: SpanLook, lane: LaneStyle, apart = 'Gone'): Item => ({
   key, when, part: null, segment: null, hidden: span === 'hidden', reveals: [], shape: null, span, lane, who: null, tags: [], facts: [], sources: [], premiere: '',
@@ -458,7 +465,8 @@ function withFirst(row: Row): Row {
 export function busyStretches(rows: Row[]): (Stretch & { count: number })[] {
   const busy = new Map<string, Stretch & { count: number }>()
   for (const row of rows) {
-    const inRow = Map.groupBy(row.items.filter(({ part }) => part !== null), ({ segment }) => segment!.id)
+    // A band's things share a stretch between them, however many parts are set in it. Marks each have their own place.
+    const inRow = Map.groupBy(row.items.filter(({ part }) => part !== null), ({ part, segment }) => (row.kind === 'band' ? `${part!.from} ${part!.to}` : segment!.id))
     for (const [id, items] of inRow) {
       busy.set(id, { ...items[0]!.part!, count: Math.max(busy.get(id)?.count ?? 0, items.length) })
     }
