@@ -46,7 +46,7 @@ test('who had the Tesseract is drawn with every gap left unknown', () => {
   assert.deepEqual(row!.items.map(({ span, label }) => [span, label]), [
     ['unknown', 'Unknown'], ['held', 'The church keeper'], ['held', 'Johann Schmidt'], ['held', 'Johann Schmidt'], ['nobody', 'Nobody'],
     ['held', 'Howard Stark'], ['unknown', 'Unknown'], ['held', 'Dr. Wendy Lawson'], ['nobody', 'Nobody'], ['nobody', 'Nobody'],
-    ['held', 'Captain Marvel'], ['held', 'Goose'], ['held', 'Nick Fury'], ['unknown', 'Unknown'],
+    ['held', 'Captain Marvel'], ['held', 'Goose'], ['held', 'Nick Fury'], ['held', 'Nick Fury'], ['unknown', 'Unknown'],
   ])
 })
 

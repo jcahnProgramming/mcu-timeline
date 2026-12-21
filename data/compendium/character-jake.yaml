@@ -1,0 +1,7 @@
+id: character-jake
+type: character
+name: Jake
+description: A man from Puente Antiguo, in New Mexico.
+played_by: Joel McCrary
+emblem: { pattern: hatch }
+source: { ref: source-mcu-wiki, locator: Jake }

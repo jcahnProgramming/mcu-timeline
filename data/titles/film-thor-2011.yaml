@@ -1,0 +1,341 @@
+id: film-thor-2011
+name: Thor
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2011-05-06
+runtime_minutes: 114
+where_to_stream: [Disney+]
+story_order:
+  key: 9000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-thor-2011/tonsberg
+    name: '{Odin|character-odin} drives {the Frost Giants|group-frost-giants} out of Norway'
+    universe: universe-earth-616
+    when: { start: 965, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-thor }
+    note: >-
+      Odin is the king of {Asgard|story-place-asgard}, and the Vikings take him and his people for gods. He beats
+      {Laufey|character-laufey}, the giants’ king, and carries off {the weapon|item-casket-of-ancient-winters} they
+      were freezing the world with. The film gives the year in a caption.
+    facts_source: { ref: source-mcu-wiki, locator: Thor (film) }
+    appears:
+      - { id: character-odin, type: lead }
+      - { id: character-laufey, type: supporting }
+      - { id: group-frost-giants, type: supporting }
+      - { id: group-asgardians, type: supporting }
+      - { id: item-casket-of-ancient-winters, type: supporting }
+      - { id: story-place-asgard, type: supporting }
+      - { id: story-place-jotunheim, type: supporting }
+      - { id: item-gungnir, type: guest }
+      - { id: group-einherjar, type: guest }
+    custody:
+      - { item: item-casket-of-ancient-winters, holder: character-laufey, how: held, text: He uses it to freeze a village in Norway., source: { ref: source-mcu-wiki, locator: Casket of Ancient Winters } }
+      - { item: item-casket-of-ancient-winters, holder: character-odin, how: taken, from: character-laufey, text: He takes it home to Asgard and locks it in his vault., source: { ref: source-mcu-wiki, locator: Casket of Ancient Winters } }
+      - { item: item-gungnir, holder: character-odin, how: held, text: He fights Laufey with it., source: { ref: source-mcu-wiki, locator: Gungnir } }
+    locations:
+      - { who: character-odin, place: story-place-jotunheim, source: { ref: source-mcu-wiki, locator: Jotunheim } }
+      - { who: character-laufey, place: story-place-jotunheim, source: { ref: source-mcu-wiki, locator: Jotunheim } }
+      - { who: item-casket-of-ancient-winters, place: story-place-jotunheim, source: { ref: source-mcu-wiki, locator: Jotunheim } }
+    filming:
+      unknown: true
+      note: The guides say where Asgard and the giants’ world were built, and nothing about the village in Norway.
+
+  - id: film-thor-2011/childhood
+    name: Young {Thor|character-thor} and {Loki|character-loki} hear about the Frost Giants
+    universe: universe-earth-616
+    when: { undated: true }
+    placement: fan-placed
+    source: { ref: source-wikipedia-thor }
+    note: >-
+      {Odin|character-odin} tells his sons the story and says that both were born to be kings, but only one can be. No
+      source we read gives a year. It is some time after Odin’s war with {the Frost Giants|group-frost-giants}, which
+      the film puts in 965.
+    facts_source: { ref: source-mcu-wiki, locator: Thor (film) }
+    appears:
+      - { id: character-odin, type: lead }
+      - { id: character-thor, type: supporting }
+      - { id: character-loki/616, type: supporting }
+      - { id: item-casket-of-ancient-winters, type: supporting }
+      - { id: story-place-odins-vault, type: supporting }
+      - { id: group-frost-giants, type: mentioned }
+      - { id: character-laufey, type: mentioned }
+    locations:
+      - { who: character-odin, place: story-place-odins-vault }
+      - { who: character-thor, place: story-place-odins-vault }
+      - { who: character-loki/616, place: story-place-odins-vault }
+      - { who: item-casket-of-ancient-winters, place: story-place-odins-vault }
+    filming:
+      - place: place-mbs-media-campus
+        depicts: Asgard
+        source: { ref: source-movie-locations-thor }
+
+  - id: film-thor-2011/banished
+    name: '{Thor|character-thor} starts a war, and is thrown out of Asgard'
+    universe: universe-earth-616
+    when: { start: 2010, precision: year, as_stated: Spring 2010 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 77–88, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Thor is about to be made king of {Asgard|story-place-asgard} when {Frost Giants|group-frost-giants} break in. He
+      goes to their world to punish them, against the orders of {his father, Odin|character-odin}. Odin takes away his
+      strength and his {hammer|item-mjolnir}, and sends him to Earth.
+    facts_source: { ref: source-mcu-wiki, locator: Thor (film) }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-loki/616, type: lead }
+      - { id: character-odin, type: lead }
+      - { id: character-sif, type: supporting }
+      - { id: character-volstagg, type: supporting }
+      - { id: character-fandral, type: supporting }
+      - { id: character-hogun, type: supporting }
+      - { id: group-warriors-three, type: supporting }
+      - { id: character-heimdall, type: supporting }
+      - { id: character-frigga, type: supporting }
+      - { id: character-laufey, type: supporting }
+      - { id: group-frost-giants, type: supporting }
+      - { id: group-asgardians, type: supporting }
+      - { id: item-mjolnir, type: supporting }
+      - { id: item-casket-of-ancient-winters, type: supporting }
+      - { id: character-destroyer, type: supporting }
+      - { id: concept-bifrost, type: supporting }
+      - { id: story-place-asgard, type: supporting }
+      - { id: story-place-jotunheim, type: supporting }
+      - { id: story-place-himinbjorg, type: supporting }
+      - { id: story-place-odins-vault, type: supporting }
+      - { id: character-hailstrum, type: guest }
+      - { id: character-grundroth, type: guest }
+      - { id: character-raze, type: guest }
+      - { id: group-einherjar, type: guest }
+      - { id: item-gungnir, type: guest }
+      - { id: item-hofund, type: guest }
+      - { id: item-gauntlet-in-odins-vault, type: guest }
+      - { id: item-sifs-sword-and-shield, type: guest }
+      - { id: item-lokis-daggers, type: guest }
+      - { id: character-sleipnir, type: guest }
+      - { id: character-hugin-and-munin, type: guest }
+    events:
+      - { who: character-hailstrum, kind: dies, text: Thor hits him with his hammer., source: { ref: source-mcu-wiki, locator: Hailstrum } }
+      - { who: character-raze, kind: dies, text: Loki stabs him., source: { ref: source-mcu-wiki, locator: Raze } }
+      - { who: character-thor, kind: becomes, text: Odin takes his powers away and he is mortal., source: { ref: source-mcu-wiki, locator: Thor } }
+    custody:
+      - { item: item-casket-of-ancient-winters, holder: character-odin, how: kept, text: It is still in his vault when the giants try to steal it back., source: { ref: source-mcu-wiki, locator: Casket of Ancient Winters } }
+      - { item: item-gungnir, holder: character-odin, how: kept, text: It has always been the king’s., source: { ref: source-mcu-wiki, locator: Gungnir } }
+      - { item: item-hofund, holder: character-heimdall, how: held, text: He uses it as a key., source: { ref: source-mcu-wiki, locator: Hofund } }
+      - { item: item-gauntlet-in-odins-vault, holder: character-odin, how: held, text: It stands in his vault., source: { ref: source-mcu-wiki, locator: Fake Infinity Gauntlet } }
+      - { item: item-mjolnir, holder: character-thor, how: held, text: He carries it to the giants’ world., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-mjolnir, holder: character-odin, how: taken, from: character-thor, text: He says that only someone worthy will have it., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-mjolnir, holder: nobody, how: lost, from: character-odin, text: "He throws it down to Earth after his son, and it lands in the desert.", source: { ref: source-mcu-wiki, locator: Mjølnir } }
+    locations:
+      - { who: character-thor, place: story-place-asgard }
+      - { who: character-loki/616, place: story-place-asgard }
+      - { who: character-odin, place: story-place-asgard }
+      - { who: character-frigga, place: story-place-asgard }
+      - { who: character-sif, place: story-place-asgard }
+      - { who: character-volstagg, place: story-place-asgard }
+      - { who: character-fandral, place: story-place-asgard }
+      - { who: character-hogun, place: story-place-asgard }
+      - { who: character-heimdall, place: story-place-asgard }
+      - { who: character-thor, place: story-place-jotunheim }
+      - { who: character-loki/616, place: story-place-jotunheim }
+      - { who: character-sif, place: story-place-jotunheim }
+      - { who: character-volstagg, place: story-place-jotunheim }
+      - { who: character-fandral, place: story-place-jotunheim }
+      - { who: character-hogun, place: story-place-jotunheim }
+      - { who: character-laufey, place: story-place-jotunheim }
+      - { who: character-hailstrum, place: story-place-jotunheim }
+      - { who: character-raze, place: story-place-jotunheim }
+      - { who: character-grundroth, place: story-place-jotunheim }
+      - { who: item-casket-of-ancient-winters, place: story-place-odins-vault }
+      - { who: character-destroyer, place: story-place-odins-vault }
+      - { who: item-gauntlet-in-odins-vault, place: story-place-odins-vault }
+      - { who: character-heimdall, place: story-place-himinbjorg }
+      - { who: item-hofund, place: story-place-himinbjorg }
+    membership:
+      - { who: character-volstagg, group: group-warriors-three, how: member }
+      - { who: character-fandral, group: group-warriors-three, how: member }
+      - { who: character-hogun, group: group-warriors-three, how: member }
+    filming:
+      - place: place-mbs-media-campus
+        depicts: Asgard and Jotunheim
+        source: { ref: source-movie-locations-thor }
+      - place: place-torrey-pines-state-beach
+        depicts: The rainbow bridge
+        source: { ref: source-mcu-location-scout, locator: "Bifrost Bridge, Asgard" }
+        note: The horses were filmed on the beach. The bridge was added by computer.
+
+  - id: film-thor-2011/new-mexico
+    name: '{Thor|character-thor} learns to be worthy in a desert town'
+    universe: universe-earth-616
+    when: { start: 2010, precision: year, as_stated: Spring 2010 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 77–88, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Jane Foster|character-jane-foster}, a scientist, runs into him with her van and takes him in.
+      {S.H.I.E.L.D.|group-shield} has his {hammer|item-mjolnir} and he can’t lift it. At home his brother
+      {Loki|character-loki} makes himself king, and sends {a killing machine|character-destroyer} after him.
+    facts_source: { ref: source-mcu-wiki, locator: Thor (film) }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-loki/616, type: lead }
+      - { id: character-jane-foster, type: lead }
+      - { id: character-erik-selvig, type: supporting }
+      - { id: character-darcy-lewis, type: supporting }
+      - { id: character-odin, type: supporting }
+      - { id: character-frigga, type: supporting }
+      - { id: character-heimdall, type: supporting }
+      - { id: character-sif, type: supporting }
+      - { id: character-volstagg, type: supporting }
+      - { id: character-fandral, type: supporting }
+      - { id: character-hogun, type: supporting }
+      - { id: group-warriors-three, type: supporting }
+      - { id: character-laufey, type: supporting }
+      - { id: group-frost-giants, type: supporting }
+      - { id: group-asgardians, type: supporting }
+      - { id: character-phil-coulson, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: item-mjolnir, type: supporting }
+      - { id: item-gungnir, type: supporting }
+      - { id: item-casket-of-ancient-winters, type: supporting }
+      - { id: character-destroyer, type: supporting }
+      - { id: concept-bifrost, type: supporting }
+      - { id: story-place-asgard, type: supporting }
+      - { id: story-place-jotunheim, type: supporting }
+      - { id: story-place-himinbjorg, type: supporting }
+      - { id: story-place-puente-antiguo, type: supporting }
+      - { id: story-place-shield-crater-camp, type: supporting }
+      - { id: story-place-smith-motors, type: supporting }
+      - { id: character-jasper-sitwell, type: guest }
+      - { id: character-isabela-alvarez, type: guest }
+      - { id: character-grundroth, type: guest }
+      - { id: character-agent-delancey, type: guest }
+      - { id: character-agent-jackson, type: guest }
+      - { id: character-agent-garrett, type: guest }
+      - { id: character-agent-cale, type: guest }
+      - { id: character-pete, type: guest }
+      - { id: character-jake, type: guest }
+      - { id: character-kyle, type: guest }
+      - { id: item-hofund, type: guest }
+      - { id: item-sifs-sword-and-shield, type: guest }
+      - { id: item-hawkeyes-bow, type: guest }
+      - { id: story-place-odins-vault, type: guest }
+      - { id: story-place-isabelas-diner, type: guest }
+      - { id: character-hugin-and-munin, type: guest }
+      - { id: character-hawkeye, type: cameo, source: { ref: source-wikipedia-thor } }
+      - { id: character-donald-blake, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+      - { id: character-hulk, type: mentioned }
+    events:
+      - { who: character-thor, kind: becomes, text: "He offers his life for the town, and gets his hammer and his powers back.", source: { ref: source-wikipedia-thor } }
+      - { who: character-laufey, kind: dies, text: "Loki kills him beside Odin’s bed, to look like a hero.", source: { ref: source-mcu-wiki, locator: Laufey } }
+      - { who: character-grundroth, kind: dies, text: Heimdall breaks out of the ice and kills him., source: { ref: source-mcu-wiki, locator: Grundroth } }
+      - { who: character-loki/616, kind: missing, text: He lets go at the end of the broken bridge and falls into space., source: { ref: source-mcu-wiki, locator: Himinbjorg } }
+      - { who: story-place-himinbjorg, kind: destroyed, text: It falls into space when Thor breaks the bridge., source: { ref: source-mcu-wiki, locator: Himinbjorg } }
+    custody:
+      - { item: item-mjolnir, holder: character-thor, how: found, from: nobody, after: film-iron-man-2-2010/hammer, text: It flies back to his hand once he is worthy of it., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-gungnir, holder: character-loki/616, how: taken, from: character-odin, text: "He becomes king while Odin sleeps, and the spear goes with it.", source: { ref: source-mcu-wiki, locator: Gungnir } }
+      - { item: item-gungnir, holder: character-odin, how: given, from: character-loki/616, text: It goes back to him after the fight., source: { ref: source-mcu-wiki, locator: Gungnir } }
+      - { item: item-casket-of-ancient-winters, holder: character-loki/616, how: taken, from: character-odin, text: He freezes Heimdall with it., source: { ref: source-mcu-wiki, locator: Casket of Ancient Winters } }
+      - { item: item-hofund, holder: character-heimdall, how: kept, text: He cuts down two giants with it., source: { ref: source-mcu-wiki, locator: Hofund } }
+    locations:
+      - { who: character-thor, place: story-place-puente-antiguo }
+      - { who: character-jane-foster, place: story-place-puente-antiguo }
+      - { who: character-erik-selvig, place: story-place-puente-antiguo }
+      - { who: character-darcy-lewis, place: story-place-puente-antiguo }
+      - { who: character-isabela-alvarez, place: story-place-puente-antiguo }
+      - { who: character-sif, place: story-place-puente-antiguo }
+      - { who: character-volstagg, place: story-place-puente-antiguo }
+      - { who: character-fandral, place: story-place-puente-antiguo }
+      - { who: character-hogun, place: story-place-puente-antiguo }
+      - { who: character-destroyer, place: story-place-puente-antiguo }
+      - { who: character-phil-coulson, place: story-place-puente-antiguo }
+      - { who: character-agent-garrett, place: story-place-puente-antiguo }
+      - { who: character-agent-cale, place: story-place-puente-antiguo }
+      - { who: character-thor, place: story-place-shield-crater-camp }
+      - { who: item-mjolnir, place: story-place-shield-crater-camp }
+      - { who: character-phil-coulson, place: story-place-shield-crater-camp }
+      - { who: character-jasper-sitwell, place: story-place-shield-crater-camp }
+      - { who: character-hawkeye, place: story-place-shield-crater-camp }
+      - { who: character-erik-selvig, place: story-place-shield-crater-camp }
+      - { who: character-agent-delancey, place: story-place-shield-crater-camp }
+      - { who: character-agent-jackson, place: story-place-shield-crater-camp }
+      - { who: character-jane-foster, place: story-place-smith-motors }
+      - { who: character-erik-selvig, place: story-place-smith-motors }
+      - { who: character-darcy-lewis, place: story-place-smith-motors }
+      - { who: character-thor, place: story-place-smith-motors }
+      - { who: character-loki/616, place: story-place-asgard }
+      - { who: character-odin, place: story-place-asgard }
+      - { who: character-frigga, place: story-place-asgard }
+      - { who: character-heimdall, place: story-place-asgard }
+      - { who: character-laufey, place: story-place-asgard }
+      - { who: character-heimdall, place: story-place-himinbjorg }
+      - { who: character-loki/616, place: story-place-himinbjorg }
+      - { who: character-thor, place: story-place-himinbjorg }
+    membership:
+      - { who: character-volstagg, group: group-warriors-three, how: member }
+      - { who: character-fandral, group: group-warriors-three, how: member }
+      - { who: character-hogun, group: group-warriors-three, how: member }
+      - { who: character-phil-coulson, group: group-shield, how: member }
+      - { who: character-jasper-sitwell, group: group-shield, how: member }
+      - { who: character-hawkeye, group: group-shield, how: member }
+      - { who: character-agent-delancey, group: group-shield, how: member }
+      - { who: character-agent-jackson, group: group-shield, how: member }
+      - { who: character-agent-garrett, group: group-shield, how: member }
+      - { who: character-agent-cale, group: group-shield, how: member }
+    filming:
+      - place: place-cerro-pelon-ranch
+        depicts: Puente Antiguo
+        source: { ref: source-movie-locations-thor }
+        note: The whole town was built for the film.
+      - place: place-toney-anaya-building
+        depicts: The hospital
+        source: { ref: source-mcu-location-scout, locator: "County Hospital, New Mexico" }
+      - place: place-2841-cerrillos-road
+        depicts: The bar where Thor and Selvig drink
+        source: { ref: source-movie-locations-thor }
+      - place: place-mystery-mesa
+        depicts: The crater and S.H.I.E.L.D.’s camp
+        source: { ref: source-mcu-location-scout, locator: "Mjolnir Crash Site, New Mexico" }
+        note: The guide’s own map pin is about 13 km from where OpenStreetMap has Mystery Mesa. The position here is OpenStreetMap’s.
+      - place: place-mbs-media-campus
+        depicts: Asgard
+        source: { ref: source-movie-locations-thor }
+
+  - id: film-thor-2011/tesseract
+    name: '{Nick Fury|character-nick-fury} shows Selvig {the Tesseract|item-tesseract/616} (post-credits)'
+    universe: universe-earth-616
+    when: { start: 2010, precision: year, as_stated: Spring 2010 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 77–88, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The Tesseract is a glowing cube with endless power, and {S.H.I.E.L.D.|group-shield} wants
+      {Erik Selvig|character-erik-selvig} to study it. {Loki|character-loki} is in the room, and only we can see him.
+    facts_source: { ref: source-mcu-wiki, locator: Thor (film) }
+    appears:
+      - { id: character-erik-selvig, type: lead }
+      - { id: character-nick-fury, type: supporting }
+      - { id: character-loki/616, type: supporting }
+      - { id: item-tesseract/616, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: story-place-project-pegasus, type: supporting }
+    events:
+      - { who: character-loki/616, kind: returns, text: "He is alive, and has a hold over Selvig’s mind.", source: { ref: source-wikipedia-thor } }
+    custody:
+      - { item: item-tesseract/616, holder: character-nick-fury, how: kept, text: "He has it in a case, and asks Selvig to work on it.", source: { ref: source-mcu-wiki, locator: Tesseract } }
+    locations:
+      - { who: character-erik-selvig, place: story-place-project-pegasus }
+      - { who: character-nick-fury, place: story-place-project-pegasus }
+      - { who: character-loki/616, place: story-place-project-pegasus }
+      - { who: item-tesseract/616, place: story-place-project-pegasus }
+    membership:
+      - { who: character-nick-fury, group: group-shield, how: member }
+    filming:
+      unknown: true
+      note: The guides don’t say where this scene was shot. The director of The Avengers made it, apart from the rest of the film.

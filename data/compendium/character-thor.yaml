@@ -6,3 +6,10 @@ description: The Norse god of thunder, a prince of Asgard and one of the Avenger
 played_by: Chris Hemsworth
 source: { ref: source-mcu-wiki, locator: Thor }
 related: [character-loki, character-odin, group-avengers]
+bio:
+  - revealed_by: film-thor-2011
+    text: >-
+      In 2010 he is proud and quick to fight, and his father {Odin|character-odin} throws him out of Asgard for starting
+      a war. On Earth, without his powers, he meets {Jane Foster|character-jane-foster} and learns to put other people
+      first. That is what makes him worthy of {his hammer|item-mjolnir} again.
+    source: { ref: source-wikipedia-thor }

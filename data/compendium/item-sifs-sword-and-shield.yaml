@@ -1,0 +1,7 @@
+id: item-sifs-sword-and-shield
+type: item
+name: Sif’s sword and shield
+description: The weapons that Sif fights with. The sword has a second blade in its handle.
+emblem: { monogram: SS, pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Sif's Sword and Shield }
+related: [character-sif]

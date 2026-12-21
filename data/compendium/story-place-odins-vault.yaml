@@ -1,0 +1,7 @@
+id: story-place-odins-vault
+type: place
+name: Odin’s vault
+description: The guarded room under Odin’s palace where he keeps dangerous things.
+emblem: { monogram: OV }
+source: { ref: source-mcu-wiki, locator: Odin's Vault }
+related: [character-odin, story-place-asgard]

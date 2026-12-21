@@ -1,0 +1,6 @@
+id: story-place-himinbjorg
+type: place
+name: Himinbjorg
+description: The golden dome at the end of Asgard’s bridge, where Heimdall stands guard.
+source: { ref: source-mcu-wiki, locator: Himinbjorg }
+related: [character-heimdall, concept-bifrost]

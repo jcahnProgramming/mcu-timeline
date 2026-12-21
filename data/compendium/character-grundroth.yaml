@@ -1,0 +1,7 @@
+id: character-grundroth
+type: character
+name: Grundroth
+description: A Frost Giant who fights for Laufey.
+played_by: Joseph Gatt
+source: { ref: source-mcu-wiki, locator: Grundroth }
+related: [group-frost-giants, character-laufey]

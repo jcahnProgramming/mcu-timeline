@@ -1,0 +1,7 @@
+id: item-casket-of-ancient-winters
+type: item
+name: The Casket of Ancient Winters
+description: The Frost Giants’ greatest weapon, which can freeze a whole world.
+emblem: { monogram: CAW }
+source: { ref: source-mcu-wiki, locator: Casket of Ancient Winters }
+related: [group-frost-giants, character-odin]

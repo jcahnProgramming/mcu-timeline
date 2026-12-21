@@ -4,3 +4,10 @@ name: Mjolnir
 description: Thor’s hammer, which only the worthy can lift.
 source: { ref: source-mcu-wiki, locator: Mjølnir }
 related: [character-thor]
+bio:
+  - revealed_by: film-thor-2011
+    text: >-
+      {Odin|character-odin} takes it from Thor and puts a spell on it, so that only someone worthy can pick it up. It
+      lies in the New Mexico desert, where nobody can move it, until Thor offers his life for other people and it flies
+      back to him.
+    source: { ref: source-wikipedia-thor }

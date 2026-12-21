@@ -1,0 +1,6 @@
+id: story-place-puente-antiguo
+type: place
+name: Puente Antiguo
+description: A small town in the New Mexico desert.
+source: { ref: source-mcu-wiki, locator: Puente Antiguo }
+related: [character-jane-foster]

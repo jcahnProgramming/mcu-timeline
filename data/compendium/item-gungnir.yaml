@@ -1,0 +1,7 @@
+id: item-gungnir
+type: item
+name: Gungnir
+description: The spear of the kings of Asgard.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Gungnir }
+related: [character-odin]

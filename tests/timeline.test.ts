@@ -102,9 +102,9 @@ test('a year holds what covers it, and entries with no year are in none', () => 
   assert.equal(segmentsFor(segments, 2024).length, 2 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
   assert.equal(segmentsFor(segments, 1996).length, 0)
   assert.equal(segmentsFor(segments, 'outside-time').length, 3)
-  assert.equal(segmentsFor(segments, 'undated').length, 1 + 2)
+  assert.equal(segmentsFor(segments, 'undated').length, 2 + 2)
   assert.deepEqual(segmentsFor(segments, 'sliding').map(({ id }) => id), ['comic-amazing-fantasy-1962-15/spider-man'])
-  assert.equal(segmentsFor(firstView, 'sliding').length + segmentsFor(firstView, 'undated').length, 1)
+  assert.equal(segmentsFor(firstView, 'sliding').length + segmentsFor(firstView, 'undated').length, 2)
   assert.equal(nearestYear(edgeYears(segments), 2021), 2018)
 })
 

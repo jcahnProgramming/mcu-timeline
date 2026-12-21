@@ -1,0 +1,6 @@
+id: group-einherjar
+type: group
+name: The Einherjar
+description: The soldiers and guards of Asgard.
+source: { ref: source-mcu-wiki, locator: Einherjar }
+related: [character-odin]

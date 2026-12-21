@@ -1,0 +1,7 @@
+id: story-place-shield-crater-camp
+type: place
+name: S.H.I.E.L.D.’s crater camp
+description: The camp that S.H.I.E.L.D. builds around a hammer stuck in the desert.
+emblem: { monogram: SCC }
+source: { ref: source-mcu-wiki, locator: S.H.I.E.L.D. Crater Investigation Site }
+related: [group-shield, item-mjolnir]

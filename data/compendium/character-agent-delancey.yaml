@@ -1,0 +1,7 @@
+id: character-agent-delancey
+type: character
+name: Agent Delancey
+description: A S.H.I.E.L.D. agent on guard in New Mexico.
+played_by: Buddy Sosthand
+source: { ref: source-mcu-wiki, locator: Delancey }
+related: [group-shield]

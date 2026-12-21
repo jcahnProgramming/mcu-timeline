@@ -1,0 +1,6 @@
+id: story-place-isabelas-diner
+type: place
+name: Isabela’s diner
+description: The diner in Puente Antiguo where Thor finds out that he likes coffee.
+source: { ref: source-mcu-wiki, locator: Isabela's Diner }
+related: [character-isabela-alvarez, story-place-puente-antiguo]

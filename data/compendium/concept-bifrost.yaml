@@ -1,0 +1,7 @@
+id: concept-bifrost
+type: concept
+name: The Bifrost
+aliases: [The rainbow bridge]
+description: The way of travelling between worlds that the people of Asgard use.
+source: { ref: source-mcu-wiki, locator: Bifrost Bridge }
+related: [character-heimdall, story-place-asgard]

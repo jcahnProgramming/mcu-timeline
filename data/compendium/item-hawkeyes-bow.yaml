@@ -1,0 +1,7 @@
+id: item-hawkeyes-bow
+type: item
+name: Hawkeye’s bow
+description: The folding bow that Hawkeye fights with.
+emblem: { monogram: HB, pattern: dots }
+source: { ref: source-mcu-wiki, locator: Hawkeye's Bow and Quiver }
+related: [character-hawkeye]

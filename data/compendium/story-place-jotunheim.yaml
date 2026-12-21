@@ -1,0 +1,6 @@
+id: story-place-jotunheim
+type: place
+name: Jotunheim
+description: The frozen world of the Frost Giants.
+source: { ref: source-mcu-wiki, locator: Jotunheim }
+related: [group-frost-giants, character-laufey]

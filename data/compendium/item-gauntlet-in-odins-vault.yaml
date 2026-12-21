@@ -1,0 +1,7 @@
+id: item-gauntlet-in-odins-vault
+type: item
+name: The gauntlet in Odin’s vault
+description: A golden glove set with six stones, kept in Odin’s vault.
+emblem: { monogram: GV }
+source: { ref: source-mcu-wiki, locator: Fake Infinity Gauntlet }
+related: [story-place-odins-vault]

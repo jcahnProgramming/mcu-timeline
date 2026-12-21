@@ -71,7 +71,7 @@ const breakages: [name: string, file: string, from: string, to: string, expected
   ['a link to nothing', AVENGER, '{the Tesseract|item-tesseract/616}', '{the Tesseract|item-cube}', /links to "item-cube", which is not in the Compendium/],
   ['a broken link', AVENGER, '{the Tesseract|item-tesseract/616}', '{the Tesseract}', /segments\[0\]\.name: has a \{ or \} that isn't part of a link/],
   ['a link in plain text', LOKI, 'description: "The Norse', 'description: "{The|group-tva} Norse', /description: has a \{link\|like-this\}/],
-  ['an unknown reveal', LOKI, 'revealed_by: series-loki/s01/e01', 'revealed_by: film-thor-2011', /bio\[1\]\.revealed_by: "film-thor-2011" is not a film or episode here/],
+  ['an unknown reveal', LOKI, 'revealed_by: series-loki/s01/e01', 'revealed_by: film-not-entered-2011', /bio\[1\]\.revealed_by: "film-not-entered-2011" is not a film or episode here/],
   ['a reveal left out', LOKI, '  - revealed_by: none\n    text', '  - text', /bio\[0\]\.revealed_by/],
   ['an http link', LOKI, 'url: https://www.marvel.com/characters/loki\n', 'url: http://www.marvel.com/characters/loki\n', /links\[0\]\.url/],
   ['a link of the wrong kind', LOKI, 'kind: wikipedia', 'kind: marvel', /links\[2\]\.url: is not on the site that "kind" names/],
@@ -117,6 +117,7 @@ test('who had the Tesseract is in the order it happened, and what no film shows 
     ['character-church-keeper', 'held'], ['character-johann-schmidt', 'taken'], ['character-johann-schmidt', 'kept'],
     ['nobody', 'lost'], ['character-howard-stark', 'found'], ['character-wendy-lawson', 'held'], ['nobody', 'lost'], ['nobody', 'kept'],
     ['character-captain-marvel', 'found'], ['character-goose', 'taken'], ['character-nick-fury', 'given'],
+    ['character-nick-fury', 'kept'],
   ])
   // Between Howard Stark and Wendy Lawson nobody says who had it, and the record doesn't pretend to know.
   assert.equal(held[5]!.from, null)
@@ -160,7 +161,9 @@ test('a name is enough for a monogram', () => {
 
 test('search finds other names, punctuation and typing slips', () => {
   const all = compendium.entries.map((one) => shieldEntry(one, shield({ on: false }), names))
-  assert.deepEqual(search(all, 'shield').map(({ entry: { id } }) => id), ['group-shield', 'item-captain-americas-shield', 'item-uso-shield'])
+  assert.deepEqual(search(all, 'shield').map(({ entry: { id } }) => id), [
+    'group-shield', 'item-captain-americas-shield', 'story-place-shield-crater-camp', 'item-sifs-sword-and-shield', 'item-uso-shield',
+  ])
   assert.deepEqual(search(all, 'red skull').map(({ entry: { id }, alias }) => [id, alias]), [['character-johann-schmidt', 'Red Skull']])
   assert.equal(search(all, '').length, all.length)
   assert.equal(search(all, '?!').length, 0)
@@ -267,8 +270,8 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
   const rows = (id: string) => appearancesOf(shieldFullEntry(full(id), shield({ on: false }), names), segments, shield({ on: false }))
   assert.deepEqual(rows('item-tesseract').map(({ segment }) => segment.id), [
     'film-captain-america-the-first-avenger-2011/tonsberg', 'film-captain-america-the-first-avenger-2011/wartime',
-    'film-captain-marvel-2019/lawson-crash', 'film-captain-marvel-2019/main', 'series-loki/s01/e01/tesseract-escape',
-    'series-loki/s01/e01/tva',
+    'film-captain-marvel-2019/lawson-crash', 'film-captain-marvel-2019/main', 'film-thor-2011/tesseract',
+    'series-loki/s01/e01/tesseract-escape', 'series-loki/s01/e01/tva',
   ])
   const tva = rows('group-tva')
   assert.equal(tva.find(({ segment }) => segment.id === 'series-loki/s01/e01/tva')!.type, 'setting')
@@ -276,7 +279,7 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
   assert.equal(deadpool.length, 1)
   assert.equal(deadpool[0]!.variants.length, 20)
   const hidden = appearancesOf(shieldFullEntry(full('item-tesseract'), shield(), names), segments, shield())
-  assert.equal(hidden.length, 6)
+  assert.equal(hidden.length, 7)
   assert.ok(hidden.every(({ segment }) => segment.note === null && /part \d of \d/.test(segment.name)))
 })
 

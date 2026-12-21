@@ -1,0 +1,6 @@
+id: character-pete
+type: character
+name: Pete
+description: A man in New Mexico who tries to pull a hammer out of the ground.
+played_by: Matt Battaglia
+source: { ref: source-mcu-wiki, locator: Pete }

@@ -1,0 +1,7 @@
+id: character-fandral
+type: character
+name: Fandral
+description: A swordsman of Asgard who thinks well of himself, and a friend of Thor’s.
+played_by: Josh Dallas
+source: { ref: source-mcu-wiki, locator: Fandral }
+related: [group-warriors-three, character-thor]

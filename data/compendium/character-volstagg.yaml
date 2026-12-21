@@ -1,0 +1,7 @@
+id: character-volstagg
+type: character
+name: Volstagg
+description: A big, hungry warrior of Asgard, and a friend of Thor’s.
+played_by: Ray Stevenson
+source: { ref: source-mcu-wiki, locator: Volstagg }
+related: [group-warriors-three, character-thor]

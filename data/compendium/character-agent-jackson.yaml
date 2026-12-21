@@ -1,0 +1,7 @@
+id: character-agent-jackson
+type: character
+name: Agent Jackson
+description: A S.H.I.E.L.D. agent on guard in New Mexico.
+played_by: Jamie McShane
+source: { ref: source-mcu-wiki, locator: Jackson }
+related: [group-shield]

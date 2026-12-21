@@ -1,0 +1,8 @@
+id: character-raze
+type: character
+name: Raze
+description: A Frost Giant who fights for Laufey.
+played_by: Luke Massy
+emblem: { pattern: checks }
+source: { ref: source-mcu-wiki, locator: Raze }
+related: [group-frost-giants, character-laufey]

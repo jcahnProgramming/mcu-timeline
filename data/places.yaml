@@ -939,3 +939,61 @@
     latitude: 34.4626
     longitude: -118.4408
     source: { ref: source-openstreetmap, locator: "way 1491364879" }
+
+- id: place-mbs-media-campus
+  name: MBS Media Campus
+  kind: studio
+  city: Manhattan Beach
+  region: California
+  country: United States
+  coordinates:
+    latitude: 33.8986926
+    longitude: -118.3837340
+    source: { ref: source-openstreetmap, locator: "way 372872896" }
+  note: It was called Raleigh Studios Manhattan Beach.
+
+- id: place-torrey-pines-state-beach
+  name: Torrey Pines
+  kind: on-location
+  city: San Diego
+  region: California
+  country: United States
+  coordinates:
+    latitude: 32.921
+    longitude: -117.2532
+    source: { ref: source-wikipedia-coordinates, locator: "Torrey Pines State Natural Reserve" }
+  note: The position is the reserve’s. The scene was shot on the beach below it.
+
+- id: place-cerro-pelon-ranch
+  name: Cerro Pelon Ranch
+  kind: backlot
+  city: Galisteo
+  region: New Mexico
+  country: United States
+  coordinates:
+    latitude: 35.371942
+    longitude: -105.949494
+    source: { ref: source-wikipedia-coordinates, locator: "Cerro Pelon Ranch" }
+
+- id: place-toney-anaya-building
+  name: Toney Anaya Building
+  kind: on-location
+  city: Santa Fe
+  region: New Mexico
+  country: United States
+  coordinates:
+    latitude: 35.6582004
+    longitude: -105.9825418
+    source: { ref: source-openstreetmap, locator: "way 260062841" }
+
+- id: place-2841-cerrillos-road
+  name: "2841 Cerrillos Road"
+  kind: on-location
+  city: Santa Fe
+  region: New Mexico
+  country: United States
+  coordinates:
+    latitude: 35.6574107
+    longitude: -105.9883753
+    source: { ref: source-openstreetmap, locator: "way 1341575867" }
+  note: This was a club called Cheeks. Another building stands there now.

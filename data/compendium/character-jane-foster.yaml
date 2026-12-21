@@ -1,0 +1,14 @@
+id: character-jane-foster
+type: character
+name: Jane Foster
+description: A scientist who studies the sky, and finds Thor in the desert.
+played_by: Natalie Portman
+source: { ref: source-mcu-wiki, locator: Jane Foster }
+related: [character-thor, character-erik-selvig]
+bio:
+  - revealed_by: film-thor-2011
+    text: >-
+      She is looking for holes between worlds when {Thor|character-thor} drops out of one. She helps him to look for
+      {his hammer|item-mjolnir}, and he promises to come back to her. The bridge between their worlds is broken, so she
+      starts to look for another way.
+    source: { ref: source-wikipedia-thor }

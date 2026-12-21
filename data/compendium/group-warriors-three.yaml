@@ -1,0 +1,7 @@
+id: group-warriors-three
+type: group
+name: The Warriors Three
+description: "Volstagg, Fandral and Hogun: three warriors who fight beside Thor."
+emblem: { monogram: W3 }
+source: { ref: source-mcu-wiki, locator: Warriors Three }
+related: [character-volstagg, character-fandral, character-hogun]

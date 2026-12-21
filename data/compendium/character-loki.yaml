@@ -44,6 +44,12 @@ variants:
           Back in the 1970s he hijacked a plane. People still wonder who the man they call D. B. Cooper was. It was
           Loki.
         source: { ref: source-wikipedia-loki-s01e01 }
+      - revealed_by: film-thor-2011
+        text: >-
+          He finds out that he was born a Frost Giant, the son of {Laufey|character-laufey}, and that
+          {Odin|character-odin} took him in as a baby. He tricks his way to the throne of Asgard, fights Thor for it,
+          and lets himself fall into space when he loses.
+        source: { ref: source-wikipedia-thor }
       - revealed_by: series-loki/s01/e01
         text: >-
           A record of his life, shown to his 2012 self, gives away the rest. Without meaning to, he causes the death

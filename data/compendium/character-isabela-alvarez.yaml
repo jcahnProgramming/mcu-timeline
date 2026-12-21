@@ -1,0 +1,7 @@
+id: character-isabela-alvarez
+type: character
+name: Isabela Alvarez
+description: The owner of the diner in Puente Antiguo.
+played_by: Adriana Barraza
+source: { ref: source-mcu-wiki, locator: Isabela Alvarez }
+related: [story-place-puente-antiguo]

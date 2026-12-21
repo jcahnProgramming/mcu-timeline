@@ -300,6 +300,8 @@ segments:
       - { id: item-mjolnir, type: lead }
       - { id: character-nick-fury, type: mentioned }
       - { id: group-shield, type: mentioned }
+    custody:
+      - { item: item-mjolnir, holder: nobody, how: kept, after: film-thor-2011/banished, text: "It lies where it fell, and nobody can lift it.", source: { ref: source-mcu-wiki, locator: Mjølnir } }
     membership:
       - { who: character-phil-coulson, group: group-shield, how: member }
     filming:

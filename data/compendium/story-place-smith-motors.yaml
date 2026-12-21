@@ -1,0 +1,6 @@
+id: story-place-smith-motors
+type: place
+name: Smith Motors
+description: The old car showroom that Jane Foster uses as a laboratory.
+source: { ref: source-mcu-wiki, locator: Smith Motors }
+related: [character-jane-foster, story-place-puente-antiguo]

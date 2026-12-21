@@ -1,0 +1,7 @@
+id: character-darcy-lewis
+type: character
+name: Darcy Lewis
+description: A politics student who works for Jane Foster to earn credits at university.
+played_by: Kat Dennings
+source: { ref: source-mcu-wiki, locator: Darcy Lewis }
+related: [character-jane-foster]

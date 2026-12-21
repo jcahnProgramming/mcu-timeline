@@ -1,0 +1,7 @@
+id: item-lokis-daggers
+type: item
+name: Loki’s daggers
+description: The knives that Loki likes to fight with.
+emblem: { monogram: LD }
+source: { ref: source-mcu-wiki, locator: Loki's Blades }
+related: [character-loki]

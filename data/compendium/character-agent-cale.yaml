@@ -1,0 +1,7 @@
+id: character-agent-cale
+type: character
+name: Agent Cale
+description: A S.H.I.E.L.D. agent who watches the town of Puente Antiguo from a roof.
+played_by: Patrick O’Brien Demsey
+source: { ref: source-mcu-wiki, locator: Cale }
+related: [group-shield, character-agent-garrett]

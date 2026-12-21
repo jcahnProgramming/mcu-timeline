@@ -1,0 +1,6 @@
+id: character-kyle
+type: character
+name: Kyle
+description: An assistant in a pet shop in New Mexico.
+played_by: Isaac Kappy
+source: { ref: source-mcu-wiki, locator: Kyle }

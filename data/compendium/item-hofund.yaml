@@ -1,0 +1,6 @@
+id: item-hofund
+type: item
+name: Hofund
+description: Heimdall’s sword, and the key that opens the way between worlds.
+source: { ref: source-mcu-wiki, locator: Hofund }
+related: [character-heimdall, concept-bifrost]

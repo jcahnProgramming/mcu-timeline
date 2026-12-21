@@ -1,0 +1,7 @@
+id: story-place-asgard
+type: place
+name: Asgard
+description: The world where Odin is king, home of the Norse gods.
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Asgard }
+related: [group-asgardians, character-odin]

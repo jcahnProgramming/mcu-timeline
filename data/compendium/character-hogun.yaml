@@ -1,0 +1,7 @@
+id: character-hogun
+type: character
+name: Hogun
+description: A grim, quiet warrior who fights for Asgard, and a friend of Thor’s.
+played_by: Tadanobu Asano
+source: { ref: source-mcu-wiki, locator: Hogun }
+related: [group-warriors-three, character-thor]

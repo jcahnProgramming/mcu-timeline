@@ -1,0 +1,8 @@
+id: character-hailstrum
+type: character
+name: Hailstrum
+description: A very big Frost Giant who fights for Laufey.
+played_by: Joshua Cox
+emblem: { pattern: burst }
+source: { ref: source-mcu-wiki, locator: Hailstrum }
+related: [group-frost-giants, character-laufey]

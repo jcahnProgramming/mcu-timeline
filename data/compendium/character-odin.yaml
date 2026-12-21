@@ -5,3 +5,10 @@ description: The king of Asgard, home of the Norse gods, and father of Thor.
 played_by: Anthony Hopkins
 source: { ref: source-mcu-wiki, locator: Odin }
 related: [character-thor, character-loki]
+bio:
+  - revealed_by: film-thor-2011
+    text: >-
+      He beats the Frost Giants in 965 and brings a baby home from their world: {Loki|character-loki}. In 2010 he sends
+      {Thor|character-thor} to Earth to learn some sense, and then falls into a deep sleep that leaves the throne open
+      to Loki.
+    source: { ref: source-wikipedia-thor }

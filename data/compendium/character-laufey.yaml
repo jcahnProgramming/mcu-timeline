@@ -2,5 +2,6 @@ id: character-laufey
 type: character
 name: Laufey
 description: A king of the Frost Giants, the old enemies of Asgard.
+played_by: Colm Feore
 source: { ref: source-mcu-wiki, locator: Laufey }
 related: [character-loki]
