@@ -1,0 +1,8 @@
+id: item-iron-man-mark-7
+type: item
+name: The Mark VII
+aliases: [Iron Man Mark 7]
+description: Tony Stark’s seventh suit of armour. It flies to him and closes around him by itself.
+emblem: { monogram: MK7 }
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark VII" }
+related: [character-iron-man, item-iron-man-armour]

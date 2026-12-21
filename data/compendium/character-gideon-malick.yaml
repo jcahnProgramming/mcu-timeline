@@ -1,0 +1,7 @@
+id: character-gideon-malick
+type: character
+name: Gideon Malick
+description: A member of the World Security Council.
+played_by: Powers Boothe
+source: { ref: source-mcu-wiki, locator: Gideon Malick }
+related: [group-world-security-council]

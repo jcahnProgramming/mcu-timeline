@@ -1,0 +1,7 @@
+id: item-tesseract-accelerator
+type: item
+name: The Tesseract accelerator
+description: A machine that draws on the Tesseract’s energy. Erik Selvig later builds one that can open a hole in the sky.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Tesseract Accelerator }
+related: [item-tesseract, character-erik-selvig]

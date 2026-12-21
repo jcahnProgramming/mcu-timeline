@@ -1,0 +1,8 @@
+id: character-saunders
+type: character
+name: Officer Saunders
+description: A New York police officer who helps people out of the streets during the alien attack.
+played_by: Enver Gjokaj
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Saunders }
+related: [character-sergeant-silva]

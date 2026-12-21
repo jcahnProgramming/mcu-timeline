@@ -1,0 +1,6 @@
+id: story-place-sanctuary
+type: place
+name: Sanctuary
+description: The field of drifting rock in deep space where Thanos and the Chitauri are based.
+source: { ref: source-mcu-wiki, locator: Sanctuary }
+related: [character-thanos, group-chitauri]

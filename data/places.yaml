@@ -1088,3 +1088,170 @@
     longitude: -118.356051
     source: { ref: source-wikipedia-coordinates, locator: "Universal Studios Hollywood" }
   note: The position is the theme park’s. The backlot, with its New York street, is next to it.
+
+- id: place-atrisco-heritage-academy
+  name: Atrisco Heritage Academy High School
+  kind: on-location
+  city: Albuquerque
+  region: New Mexico
+  country: United States
+  coordinates:
+    latitude: 35.0225
+    longitude: -106.749444
+    source: { ref: source-wikipedia-coordinates, locator: "Atrisco Heritage Academy High School" }
+
+- id: place-neil-armstrong-test-facility
+  name: Neil A. Armstrong Test Facility
+  kind: on-location
+  city: Sandusky
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.349833
+    longitude: -82.6505
+    source: { ref: source-wikipedia-coordinates, locator: "Neil A. Armstrong Test Facility" }
+  note: NASA’s Plum Brook Station when the film was made.
+
+- id: place-albuquerque-convention-center
+  name: Albuquerque Convention Center
+  kind: on-location
+  city: Albuquerque
+  region: New Mexico
+  country: United States
+  coordinates:
+    latitude: 35.086694
+    longitude: -106.647667
+    source: { ref: source-wikipedia-coordinates, locator: "Albuquerque Convention Center" }
+
+- id: place-albuquerque-studios
+  name: Albuquerque Studios
+  kind: studio
+  city: Albuquerque
+  region: New Mexico
+  country: United States
+  coordinates:
+    latitude: 34.986667
+    longitude: -106.608611
+    source: { ref: source-wikipedia-coordinates, locator: "Albuquerque Studios" }
+
+- id: place-albuquerque-sunport
+  name: Albuquerque International Sunport
+  kind: on-location
+  city: Albuquerque
+  region: New Mexico
+  country: United States
+  coordinates:
+    latitude: 35.039333
+    longitude: -106.610778
+    source: { ref: source-wikipedia-coordinates, locator: "Albuquerque International Sunport" }
+
+- id: place-wilmington-air-park
+  name: Wilmington Air Park
+  kind: on-location
+  city: Wilmington
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 39.428056
+    longitude: -83.792222
+    source: { ref: source-wikipedia-coordinates, locator: "Wilmington Air Park" }
+
+- id: place-albuquerque-rail-yards
+  name: Albuquerque Rail Yards
+  kind: on-location
+  city: Albuquerque
+  region: New Mexico
+  country: United States
+  coordinates:
+    latitude: 35.0733534
+    longitude: -106.6503378
+    source: { ref: source-openstreetmap, locator: "way 512982810" }
+
+- id: place-cleveland-public-square
+  name: Public Square
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.499722
+    longitude: -81.693889
+    source: { ref: source-wikipedia-coordinates, locator: "Public Square, Cleveland" }
+
+- id: place-cuyahoga-county-courthouse
+  name: Cuyahoga County Courthouse
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.503333
+    longitude: -81.696944
+    source: { ref: source-wikipedia-coordinates, locator: "Cuyahoga County Courthouse" }
+
+- id: place-detroit-superior-bridge
+  name: Detroit–Superior Bridge
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.493843
+    longitude: -81.70365
+    source: { ref: source-wikipedia-coordinates, locator: "Detroit–Superior Bridge" }
+
+- id: place-east-9th-street-cleveland
+  name: East 9th Street
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.4995993
+    longitude: -81.6861679
+    source: { ref: source-openstreetmap, locator: "way 651637593" }
+
+- id: place-cleveland-trust-company-building
+  name: Cleveland Trust Company Building
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.50004
+    longitude: -81.68612
+    source: { ref: source-wikipedia-coordinates, locator: "Cleveland Trust Company Building" }
+
+- id: place-chilili
+  name: Chilili
+  kind: on-location
+  city: Chilili
+  region: New Mexico
+  country: United States
+  coordinates:
+    latitude: 34.8975
+    longitude: -106.233056
+    source: { ref: source-wikipedia-coordinates, locator: "Chilili, New Mexico" }
+  note: The position is the village’s. The scene was shot in the hills near it.
+
+- id: place-101-park-avenue
+  name: "101 Park Avenue"
+  kind: on-location
+  city: New York
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.750967
+    longitude: -73.977781
+    source: { ref: source-wikipedia-coordinates, locator: "101 Park Avenue" }
+
+- id: place-bethesda-terrace
+  name: Bethesda Terrace
+  kind: on-location
+  city: New York
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.774123
+    longitude: -73.971135
+    source: { ref: source-wikipedia-coordinates, locator: "Bethesda Terrace and Fountain" }

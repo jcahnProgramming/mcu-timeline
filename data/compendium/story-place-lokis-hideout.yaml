@@ -1,0 +1,7 @@
+id: story-place-lokis-hideout
+type: place
+name: Loki’s hideout
+description: The underground tunnels where Loki’s people build their machine.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Loki's Hideout }
+related: [character-loki]

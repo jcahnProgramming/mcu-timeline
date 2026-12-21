@@ -1,0 +1,7 @@
+id: character-tyler
+type: character
+name: Tyler
+description: A S.H.I.E.L.D. mechanic who looks after the Quinjets.
+played_by: Josh Cowdery
+source: { ref: source-mcu-wiki, locator: Tyler (S.H.I.E.L.D.) }
+related: [group-shield, item-quinjet]

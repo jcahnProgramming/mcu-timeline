@@ -1,0 +1,6 @@
+id: item-chitauri-chariots
+type: item
+name: The Chitauri chariots
+description: Small open flyers that Chitauri soldiers ride into battle.
+source: { ref: source-mcu-wiki, locator: Chitauri Chariot }
+related: [group-chitauri]

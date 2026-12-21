@@ -1,0 +1,7 @@
+id: item-life-model-decoy
+type: item
+name: Life Model Decoy
+aliases: [LMD]
+description: A robot made to pass for a real person.
+source: { ref: source-mcu-wiki, locator: Life-Model Decoy }
+related: [group-shield]

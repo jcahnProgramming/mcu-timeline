@@ -1,0 +1,8 @@
+id: character-solohob
+type: character
+name: Solohob
+aliases: [General Solohob]
+description: A Russian general who fronts for Georgi Luchkov’s arms deals.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Solohob }
+related: [character-georgi-luchkov]

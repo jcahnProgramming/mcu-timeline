@@ -27,6 +27,11 @@ bio:
       He isn’t killed but frozen. He wakes up almost 70 years later and runs out into modern Times Square, where
       {Nick Fury|character-nick-fury} tells him how long he has slept.
     source: { ref: source-wikipedia-first-avenger }
+  - revealed_by: film-the-avengers-2012
+    text: >-
+      He is still finding his feet in the 21st century when {Nick Fury|character-nick-fury} asks for his help. In the
+      battle for New York he gives the orders, and the other Avengers follow them.
+    source: { ref: source-wikipedia-the-avengers }
 links:
   - kind: marvel
     label: Captain America, on screen

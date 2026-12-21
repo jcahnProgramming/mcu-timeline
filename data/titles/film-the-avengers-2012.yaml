@@ -1,0 +1,454 @@
+id: film-the-avengers-2012
+name: The Avengers
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2012-05-04
+runtime_minutes: 143
+where_to_stream: [Disney+]
+story_order:
+  key: 11000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-the-avengers-2012/pegasus
+    name: '{Loki|character-loki} steals {the Tesseract|item-tesseract/616} from a secret base'
+    universe: universe-earth-616
+    when: { start: 2012, precision: year, as_stated: Spring 2012 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 92–97, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The base belongs to {S.H.I.E.L.D.|group-shield}, led by {Nick Fury|character-nick-fury}. Loki comes through a
+      hole in space and uses {a sceptre|item-lokis-sceptre} to control people’s minds. {Hawkeye|character-hawkeye} and
+      the scientist {Erik Selvig|character-erik-selvig} leave with him.
+    facts_source: { ref: source-mcu-wiki, locator: Destruction of Project P.E.G.A.S.U.S. }
+    appears:
+      - { id: character-loki/616, type: lead }
+      - { id: character-nick-fury, type: lead }
+      - { id: item-tesseract/616, type: lead }
+      - { id: character-maria-hill, type: supporting }
+      - { id: character-phil-coulson, type: supporting }
+      - { id: character-erik-selvig, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-the-other, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: group-chitauri, type: supporting }
+      - { id: item-lokis-sceptre, type: supporting }
+      - { id: item-tesseract-accelerator, type: supporting }
+      - { id: story-place-project-pegasus, type: supporting }
+      - { id: story-place-sanctuary, type: supporting }
+      - { id: item-lokis-helmet, type: guest, source: { ref: source-mcu-wiki, locator: Horned Helmet } }
+      - { id: group-phase-2, type: guest, source: { ref: source-mcu-wiki, locator: Horned Helmet } }
+      - { id: character-thor, type: mentioned }
+      - { id: character-thanos, type: mentioned }
+    events:
+      - { who: character-erik-selvig, kind: becomes, text: Loki’s sceptre takes over his mind., source: { ref: source-mcu-wiki, locator: Erik Selvig } }
+      - { who: character-hawkeye, kind: becomes, text: "Loki’s sceptre takes over his mind, and he turns on S.H.I.E.L.D.", source: { ref: source-mcu-wiki, locator: Hawkeye } }
+      - { who: story-place-project-pegasus, kind: destroyed, text: The energy of the open portal brings the whole base down., source: { ref: source-mcu-wiki, locator: Joint Dark Energy Mission Facility } }
+    custody:
+      - { item: item-lokis-sceptre, holder: character-the-other, how: held, text: "He has it to give, on behalf of his master.", source: { ref: source-mcu-wiki, locator: Scepter } }
+      - { item: item-lokis-sceptre, holder: character-loki/616, how: given, from: character-the-other, text: "It is his to use, along with an army, if he brings back the Tesseract.", source: { ref: source-mcu-wiki, locator: Scepter } }
+      - { item: item-tesseract/616, holder: character-nick-fury, how: kept, text: "S.H.I.E.L.D. still has it, and Selvig studies it at the base.", source: { ref: source-mcu-wiki, locator: Tesseract } }
+      - { item: item-tesseract/616, holder: character-loki/616, how: taken, from: character-nick-fury, text: He takes it from Fury’s case and drives off with it., source: { ref: source-mcu-wiki, locator: Tesseract } }
+    locations:
+      - { who: character-the-other, place: story-place-sanctuary }
+      - { who: character-loki/616, place: story-place-sanctuary }
+      - { who: character-loki/616, place: story-place-project-pegasus }
+      - { who: character-nick-fury, place: story-place-project-pegasus }
+      - { who: character-maria-hill, place: story-place-project-pegasus }
+      - { who: character-phil-coulson, place: story-place-project-pegasus }
+      - { who: character-erik-selvig, place: story-place-project-pegasus }
+      - { who: character-hawkeye, place: story-place-project-pegasus }
+      - { who: item-tesseract/616, place: story-place-project-pegasus }
+      - { who: item-tesseract-accelerator, place: story-place-project-pegasus }
+    membership:
+      - { who: character-nick-fury, group: group-shield, how: member }
+      - { who: character-maria-hill, group: group-shield, how: member }
+      - { who: character-phil-coulson, group: group-shield, how: member }
+      - { who: character-hawkeye, group: group-shield, how: member }
+    filming:
+      - place: place-atrisco-heritage-academy
+        depicts: The base from outside
+        source: { ref: source-mcu-location-scout, locator: "Joint Dark Energy Mission, Western Division" }
+      - place: place-neil-armstrong-test-facility
+        depicts: The laboratory inside the base
+        source: { ref: source-mcu-location-scout, locator: "Joint Dark Energy Mission, Western Division" }
+      - place: place-albuquerque-convention-center
+        depicts: The base’s loading dock
+        source: { ref: source-mcu-location-scout, locator: "Joint Dark Energy Mission, Western Division" }
+        note: The guide cites the book The Art of The Avengers. The tunnels of the chase are at a mushroom farm in Worthington, Pennsylvania, and we found no position for it that we can use.
+
+  - id: film-the-avengers-2012/recruits
+    name: '{Nick Fury|character-nick-fury} calls a team together, and they catch {Loki|character-loki}'
+    universe: universe-earth-616
+    when: { start: 2012, precision: year, as_stated: Spring 2012 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 92–97, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Fury needs {Iron Man|character-iron-man}, {Captain America|character-captain-america},
+      {Black Widow|character-black-widow} and {the Hulk|character-hulk}, who is Bruce Banner when he is calm. They
+      find Loki in Stuttgart, in Germany. His brother {Thor|character-thor} arrives to take him home, and fights two
+      of them first.
+    facts_source: { ref: source-mcu-wiki, locator: Skirmish in Germany }
+    appears:
+      - { id: character-nick-fury, type: lead, source: { ref: source-wikipedia-the-avengers, locator: Cast } }
+      - { id: character-iron-man, type: lead, source: { ref: source-wikipedia-the-avengers, locator: Cast } }
+      - { id: character-captain-america, type: lead, source: { ref: source-wikipedia-the-avengers, locator: Cast } }
+      - { id: character-black-widow, type: lead, source: { ref: source-wikipedia-the-avengers, locator: Cast } }
+      - { id: character-hulk, type: lead, source: { ref: source-wikipedia-the-avengers, locator: Cast } }
+      - { id: character-loki/616, type: lead, source: { ref: source-wikipedia-the-avengers, locator: Cast } }
+      - { id: character-thor, type: lead, source: { ref: source-wikipedia-the-avengers, locator: Cast } }
+      - { id: character-phil-coulson, type: supporting }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-erik-selvig, type: supporting }
+      - { id: character-the-other, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: group-avengers, type: supporting }
+      - { id: item-tesseract/616, type: supporting }
+      - { id: item-lokis-sceptre, type: supporting }
+      - { id: item-mjolnir, type: supporting }
+      - { id: item-captain-americas-shield, type: supporting }
+      - { id: item-captain-americas-uniform, type: supporting }
+      - { id: item-iron-man-mark-6, type: supporting }
+      - { id: item-arc-reactor, type: supporting }
+      - { id: item-quinjet, type: supporting }
+      - { id: item-helicarrier, type: supporting }
+      - { id: item-iridium, type: supporting }
+      - { id: item-tesseract-accelerator, type: supporting }
+      - { id: story-place-stark-tower, type: supporting }
+      - { id: story-place-lokis-hideout, type: supporting }
+      - { id: group-world-security-council, type: supporting }
+      - { id: character-heinrich-schafer, type: guest }
+      - { id: character-georgi-luchkov, type: guest }
+      - { id: character-gideon-malick, type: guest }
+      - { id: character-hawley, type: guest }
+      - { id: item-retina-extractor, type: guest }
+      - { id: item-lokis-helmet, type: guest }
+      - { id: character-hugin-and-munin, type: guest }
+      - { id: item-captain-america-cards, type: guest }
+      - { id: group-chitauri, type: guest }
+      - { id: character-jarvis, type: voice, source: { ref: source-wikipedia-the-avengers, locator: Cast } }
+      - { id: character-peggy-carter, type: flashback, source: { ref: source-mcu-wiki, locator: Attack on Hydra Facilities } }
+      - { id: character-johann-schmidt, type: flashback, source: { ref: source-mcu-wiki, locator: Attack on Hydra Facilities } }
+      - { id: character-dum-dum-dugan, type: flashback, source: { ref: source-mcu-wiki, locator: Attack on Hydra Facilities } }
+      - { id: item-hydra-bomber, type: flashback, source: { ref: source-mcu-wiki, locator: Attack on Hydra Facilities } }
+      - { id: group-hydra, type: flashback, source: { ref: source-mcu-wiki, locator: Attack on Hydra Facilities } }
+      - { id: character-odin, type: mentioned }
+      - { id: character-abraham-erskine, type: mentioned }
+      - { id: character-howard-stark, type: mentioned }
+      - { id: character-jane-foster, type: mentioned }
+      - { id: character-lermentov, type: mentioned }
+      - { id: character-solohob, type: mentioned }
+      - { id: item-life-model-decoy, type: mentioned }
+      - { id: group-project-rebirth, type: mentioned }
+      - { id: character-thanos, type: mentioned }
+      - { id: story-place-asgard, type: mentioned }
+    events:
+      - { who: character-heinrich-schafer, kind: dies, text: "Loki copies his eye with a sharp tool, in front of his guests, and kills him.", source: { ref: source-mcu-wiki, locator: Heinrich Schäfer } }
+    custody:
+      - { item: item-tesseract/616, holder: character-erik-selvig, how: given, from: character-loki/616, text: Loki has him build a machine around it., source: { ref: source-mcu-wiki, locator: Loki’s Hideout } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: given, from: group-shield, text: S.H.I.E.L.D. gives it back to him for the trip to Germany., source: { ref: source-mcu-wiki, locator: Captain America’s Shield } }
+      - { item: item-iron-man-mark-6, holder: character-iron-man, how: kept, text: It is the suit he wears until the next one is ready., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark VI" } }
+      - { item: item-iridium, holder: character-heinrich-schafer, how: held, text: He keeps it locked up in his institute., source: { ref: source-mcu-wiki, locator: Heinrich Schäfer } }
+      - { item: item-iridium, holder: character-hawkeye, how: taken, from: character-heinrich-schafer, text: He opens the vault with the copy of the scientist’s eye., source: { ref: source-mcu-wiki, locator: Iridium } }
+      - { item: item-iridium, holder: character-erik-selvig, how: given, from: character-hawkeye, text: Selvig needs it for his machine., source: { ref: source-mcu-wiki, locator: Iridium } }
+      - { item: item-captain-america-cards, holder: character-phil-coulson, how: held, text: "He has collected them for years, and wants them signed.", source: { ref: source-mcu-wiki, locator: Captain America Card Collection } }
+      - { item: item-mjolnir, holder: character-thor, how: unknown, text: He fights with it again. Nothing we read says what happened to it since 2010., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-lokis-sceptre, holder: group-shield, how: taken, from: character-loki/616, text: It goes to a laboratory on the Helicarrier when he is caught., source: { ref: source-mcu-wiki, locator: Scepter } }
+    locations:
+      - { who: character-iron-man, place: story-place-stark-tower }
+      - { who: character-pepper-potts, place: story-place-stark-tower }
+      - { who: character-phil-coulson, place: story-place-stark-tower }
+      - { who: character-loki/616, place: story-place-lokis-hideout }
+      - { who: character-hawkeye, place: story-place-lokis-hideout }
+      - { who: character-erik-selvig, place: story-place-lokis-hideout }
+      - { who: item-tesseract/616, place: story-place-lokis-hideout }
+    membership:
+      - { who: character-nick-fury, group: group-shield, how: member }
+      - { who: character-phil-coulson, group: group-shield, how: member }
+      - { who: character-black-widow, group: group-shield, how: member }
+      - { who: character-gideon-malick, group: group-world-security-council, how: member }
+      - { who: character-hawley, group: group-world-security-council, how: member }
+    filming:
+      - place: place-albuquerque-rail-yards
+        depicts: Kolkata, India, from outside
+        source: { ref: source-mcu-location-scout, locator: India Slum and Abandoned Warehouse }
+      - place: place-cleveland-public-square
+        depicts: The square in Stuttgart
+        source: { ref: source-mcu-location-scout, locator: "Stuttgart, Germany" }
+      - place: place-cuyahoga-county-courthouse
+        depicts: The party in Stuttgart
+        source: { ref: source-mcu-location-scout, locator: "Museum Party, Stuttgart" }
+      - place: place-detroit-superior-bridge
+        depicts: Loki’s hideout
+        source: { ref: source-mcu-location-scout, locator: Selvig’s Secret Lab }
+        note: Shot in the old tunnels for trams under the bridge.
+      - place: place-chilili
+        depicts: The forest where Thor fights Iron Man
+        source: { ref: source-mcu-location-scout, locator: Mountain Fight }
+        note: The guide cites Cinefex 130.
+
+  - id: film-the-avengers-2012/helicarrier
+    name: The heroes argue, and {Loki|character-loki} gets free
+    universe: universe-earth-616
+    when: { start: 2012, precision: year, as_stated: Spring 2012 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 92–97, via: source-wikipedia-mcu-timeline }
+    note: >-
+      They are on {the Helicarrier|item-helicarrier}, the flying base of {S.H.I.E.L.D.|group-shield}, and find out
+      that it has been making weapons with {the Tesseract|item-tesseract/616}. Loki’s people attack while they shout
+      at each other. {Bruce Banner|character-hulk} loses control of the Hulk, and
+      {Agent Coulson|character-phil-coulson} pays with his life for standing up to Loki.
+    facts_source: { ref: source-mcu-wiki, locator: Attack on the Helicarrier }
+    appears:
+      - { id: character-loki/616, type: lead }
+      - { id: character-iron-man, type: lead }
+      - { id: character-captain-america, type: lead }
+      - { id: character-black-widow, type: lead }
+      - { id: character-hulk, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-nick-fury, type: lead }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-phil-coulson, type: supporting }
+      - { id: character-maria-hill, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: group-avengers, type: supporting }
+      - { id: group-phase-2, type: supporting }
+      - { id: item-helicarrier, type: supporting }
+      - { id: item-helicarrier-detention-cell, type: supporting }
+      - { id: item-lokis-sceptre, type: supporting }
+      - { id: item-quinjet, type: supporting }
+      - { id: item-iron-man-mark-6, type: supporting }
+      - { id: item-captain-americas-shield, type: supporting }
+      - { id: item-mjolnir, type: supporting }
+      - { id: item-destroyer-gun, type: supporting }
+      - { id: item-hawkeyes-bow, type: supporting }
+      - { id: character-jasper-sitwell, type: guest }
+      - { id: character-escort-6-0, type: guest }
+      - { id: character-harry-the-guard, type: guest }
+      - { id: item-captain-america-cards, type: guest }
+      - { id: item-tesseract/616, type: mentioned }
+      - { id: character-destroyer, type: mentioned }
+      - { id: character-dreykov, type: mentioned }
+      - { id: character-jane-foster, type: mentioned }
+      - { id: character-erik-selvig, type: mentioned }
+      - { id: group-chitauri, type: mentioned }
+      - { id: character-odin, type: mentioned }
+      - { id: character-laufey, type: mentioned }
+      - { id: group-frost-giants, type: mentioned }
+      - { id: group-project-gamma-pulse, type: mentioned }
+      - { id: story-place-stark-tower, type: mentioned }
+      - { id: group-bilgesnipe, type: mentioned }
+    events:
+      - { who: character-hawkeye, kind: becomes, text: "Black Widow knocks him on the head, and Loki’s hold on him is gone.", source: { ref: source-mcu-wiki, locator: Hawkeye } }
+      - { who: character-phil-coulson, kind: dies, text: Loki stabs him from behind with the sceptre., source: { ref: source-mcu-wiki, locator: Phil Coulson } }
+    custody:
+      - { item: item-destroyer-gun, holder: character-phil-coulson, how: held, text: "He takes it out of storage to face Loki, and fires it as he is dying.", source: { ref: source-mcu-wiki, locator: Destroyer Armor Prototype Gun } }
+      - { item: item-lokis-sceptre, holder: character-loki/616, how: taken, from: group-shield, text: He has it back by the time he gets out of the cell., source: { ref: source-mcu-wiki, locator: Scepter } }
+      - { item: item-captain-america-cards, holder: character-nick-fury, how: taken, from: character-phil-coulson, text: He takes them from Coulson’s locker to show the team what they are fighting for., source: { ref: source-mcu-wiki, locator: Captain America Card Collection } }
+    membership:
+      - { who: character-nick-fury, group: group-shield, how: member }
+      - { who: character-maria-hill, group: group-shield, how: member }
+      - { who: character-phil-coulson, group: group-shield, how: member }
+      - { who: character-black-widow, group: group-shield, how: member }
+      - { who: character-hawkeye, group: group-shield, how: member }
+      - { who: character-jasper-sitwell, group: group-shield, how: member }
+      - { who: character-escort-6-0, group: group-shield, how: member }
+    filming:
+      - place: place-albuquerque-studios
+        depicts: Most of the Helicarrier’s rooms
+        source: { ref: source-mcu-location-scout, locator: SHIELD Helicarrier }
+      - place: place-albuquerque-sunport
+        depicts: The Helicarrier’s flight deck
+        source: { ref: source-mcu-location-scout, locator: SHIELD Helicarrier }
+        note: Built on an old runway.
+      - place: place-wilmington-air-park
+        depicts: The hangar where Thor fights the Hulk
+        source: { ref: source-mcu-location-scout, locator: SHIELD Helicarrier }
+        note: The guide cites Cinefex 130.
+      - place: place-albuquerque-rail-yards
+        depicts: The empty building that the Hulk falls into
+        source: { ref: source-mcu-location-scout, locator: India Slum and Abandoned Warehouse }
+
+  - id: film-the-avengers-2012/new-york
+    name: '{The Avengers|group-avengers} fight an alien army in New York'
+    universe: universe-earth-616
+    when: { start: 2012, precision: year, as_stated: Spring 2012 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 92–97, via: source-wikipedia-mcu-timeline }
+    note: >-
+      This is {the Battle of New York|concept-battle-of-new-york}. {Loki|character-loki} opens a hole in the sky above
+      {Stark Tower|story-place-stark-tower} and lets in {the Chitauri|group-chitauri}. Six heroes fight as one team
+      for the first time: {Iron Man|character-iron-man}, {Captain America|character-captain-america},
+      {Thor|character-thor}, {the Hulk|character-hulk}, {Black Widow|character-black-widow} and
+      {Hawkeye|character-hawkeye}. In the scene after the credits they are all too tired to talk.
+    facts_source: { ref: source-mcu-wiki, locator: Battle of New York }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-captain-america, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-hulk, type: lead }
+      - { id: character-black-widow, type: lead }
+      - { id: character-hawkeye, type: lead }
+      - { id: character-loki/616, type: lead }
+      - { id: group-avengers, type: lead }
+      - { id: character-nick-fury, type: supporting }
+      - { id: character-maria-hill, type: supporting }
+      - { id: character-erik-selvig, type: supporting }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: group-chitauri, type: supporting }
+      - { id: group-leviathans, type: supporting }
+      - { id: group-world-security-council, type: supporting }
+      - { id: concept-battle-of-new-york, type: supporting }
+      - { id: item-tesseract/616, type: supporting }
+      - { id: item-lokis-sceptre, type: supporting }
+      - { id: item-tesseract-accelerator, type: supporting }
+      - { id: item-iron-man-mark-7, type: supporting }
+      - { id: item-captain-americas-shield, type: supporting }
+      - { id: item-captain-americas-uniform, type: supporting }
+      - { id: item-mjolnir, type: supporting }
+      - { id: item-hawkeyes-bow, type: supporting }
+      - { id: item-black-widows-bite, type: supporting }
+      - { id: item-quinjet, type: supporting }
+      - { id: item-chitauri-gun, type: supporting }
+      - { id: item-chitauri-chariots, type: supporting }
+      - { id: item-arc-reactor, type: supporting }
+      - { id: story-place-stark-tower, type: supporting }
+      - { id: character-gideon-malick, type: guest }
+      - { id: character-hawley, type: guest }
+      - { id: character-sergeant-silva, type: guest }
+      - { id: character-saunders, type: guest }
+      - { id: character-beth, type: guest }
+      - { id: character-tyler, type: guest }
+      - { id: item-iron-man-mark-6, type: guest }
+      - { id: item-lokis-helmet, type: guest }
+      - { id: story-place-shawarma-palace, type: guest }
+      - { id: item-helicarrier, type: guest }
+      - { id: character-jarvis, type: voice, source: { ref: source-wikipedia-the-avengers, locator: Cast } }
+      - { id: character-phil-coulson, type: mentioned }
+    events:
+      - { who: character-erik-selvig, kind: becomes, text: "A blast knocks him out, and when he wakes his mind is his own again.", source: { ref: source-mcu-wiki, locator: Erik Selvig } }
+      - { who: group-avengers, kind: formed, text: Six heroes who couldn’t stand each other fight as a team., source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-saunders, kind: dies, text: He is killed while getting people to safety., source: { ref: source-mcu-wiki, locator: Saunders } }
+    custody:
+      - { item: item-iron-man-mark-6, holder: character-iron-man, how: kept, text: "He flies home in it, badly damaged, and takes it off.", source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark VI" } }
+      - { item: item-iron-man-mark-7, holder: character-iron-man, how: created, text: He built it. It catches him in mid-air when Loki throws him out of a window., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark VII" } }
+      - { item: item-tesseract/616, holder: character-erik-selvig, how: kept, text: It powers his machine on the roof of Stark Tower., source: { ref: source-mcu-wiki, locator: Tesseract } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: He has carried it since Germany., source: { ref: source-mcu-wiki, locator: Captain America’s Shield } }
+      - { item: item-chitauri-gun, holder: group-chitauri, how: held, text: Every soldier carries one., source: { ref: source-mcu-wiki, locator: Chitauri Gun } }
+      - { item: item-lokis-sceptre, holder: character-black-widow, how: found, text: She closes the hole in the sky with it., source: { ref: source-mcu-wiki, locator: Scepter } }
+    locations:
+      - { who: character-iron-man, place: story-place-stark-tower }
+      - { who: character-loki/616, place: story-place-stark-tower }
+      - { who: character-erik-selvig, place: story-place-stark-tower }
+      - { who: character-black-widow, place: story-place-stark-tower }
+      - { who: item-tesseract/616, place: story-place-stark-tower }
+      - { who: item-tesseract-accelerator, place: story-place-stark-tower }
+      - { who: item-lokis-sceptre, place: story-place-stark-tower }
+      - { who: character-hulk, place: story-place-stark-tower }
+      - { who: character-iron-man, place: story-place-shawarma-palace, source: { ref: source-mcu-wiki, locator: Shawarma Palace } }
+      - { who: character-captain-america, place: story-place-shawarma-palace, source: { ref: source-mcu-wiki, locator: Shawarma Palace } }
+      - { who: character-thor, place: story-place-shawarma-palace, source: { ref: source-mcu-wiki, locator: Shawarma Palace } }
+      - { who: character-hulk, place: story-place-shawarma-palace, source: { ref: source-mcu-wiki, locator: Shawarma Palace } }
+      - { who: character-black-widow, place: story-place-shawarma-palace, source: { ref: source-mcu-wiki, locator: Shawarma Palace } }
+      - { who: character-hawkeye, place: story-place-shawarma-palace, source: { ref: source-mcu-wiki, locator: Shawarma Palace } }
+    membership:
+      - { who: character-iron-man, group: group-avengers, how: joined, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-captain-america, group: group-avengers, how: joined, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-thor, group: group-avengers, how: joined, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-hulk, group: group-avengers, how: joined, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-black-widow, group: group-avengers, how: joined, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-hawkeye, group: group-avengers, how: joined, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-nick-fury, group: group-shield, how: member }
+      - { who: character-maria-hill, group: group-shield, how: member }
+      - { who: character-tyler, group: group-shield, how: member }
+      - { who: character-gideon-malick, group: group-world-security-council, how: member }
+      - { who: character-hawley, group: group-world-security-council, how: member }
+    filming:
+      - place: place-east-9th-street-cleveland
+        depicts: 42nd Street, New York
+        source: { ref: source-mcu-location-scout, locator: Battle of New York City (Cleveland) }
+      - place: place-cleveland-trust-company-building
+        depicts: The bank on 42nd Street
+        source: { ref: source-mcu-location-scout, locator: Battle of New York City (Cleveland) }
+      - place: place-101-park-avenue
+        source: { ref: source-mcu-location-scout, locator: Battle of New York City (New York) }
+        note: Where the Quinjet comes down. Most of the battle was shot in Cleveland and in studios, not in New York.
+
+  - id: film-the-avengers-2012/farewell
+    name: '{Thor|character-thor} takes {Loki|character-loki} home, and the team parts'
+    universe: universe-earth-616
+    when: { start: 2012, precision: year, as_stated: Spring 2012 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 92–97, via: source-wikipedia-mcu-timeline }
+    note: >-
+      They say goodbye in Central Park. Thor uses {the Tesseract|item-tesseract/616} to travel to
+      {Asgard|story-place-asgard}. People argue on television about whether {the Avengers|group-avengers} are heroes
+      or a danger, and {Nick Fury|character-nick-fury} is sure that they will come back when they are needed.
+    facts_source: { ref: source-mcu-wiki, locator: "Battle of New York, aftermath" }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-loki/616, type: lead }
+      - { id: group-avengers, type: lead }
+      - { id: character-iron-man, type: supporting }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-hulk, type: supporting }
+      - { id: character-erik-selvig, type: supporting }
+      - { id: character-nick-fury, type: supporting }
+      - { id: character-maria-hill, type: supporting }
+      - { id: item-tesseract/616, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: group-world-security-council, type: supporting }
+      - { id: character-pepper-potts, type: guest, source: { ref: source-mcu-wiki, locator: Shawna Lynde } }
+      - { id: character-gideon-malick, type: guest, source: { ref: source-mcu-wiki, locator: Shawna Lynde } }
+      - { id: character-beth, type: guest, source: { ref: source-mcu-wiki, locator: Shawna Lynde } }
+      - { id: character-senator-boynton, type: guest, source: { ref: source-mcu-wiki, locator: Shawna Lynde } }
+      - { id: character-shawna-lynde, type: guest, source: { ref: source-mcu-wiki, locator: Shawna Lynde } }
+      - { id: story-place-stark-tower, type: guest, source: { ref: source-mcu-wiki, locator: Shawna Lynde } }
+      - { id: story-place-asgard, type: mentioned }
+      - { id: concept-battle-of-new-york, type: mentioned }
+    custody:
+      - { item: item-tesseract/616, holder: character-thor, how: given, text: "He takes it back to Asgard, out of everyone’s reach. No source we read says who handed it to him.", source: { ref: source-mcu-wiki, locator: Tesseract } }
+    membership:
+      - { who: character-iron-man, group: group-avengers, how: member, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-captain-america, group: group-avengers, how: member, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-thor, group: group-avengers, how: member, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-hulk, group: group-avengers, how: member, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-black-widow, group: group-avengers, how: member, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-hawkeye, group: group-avengers, how: member, source: { ref: source-wikipedia-mcu-teams, locator: Avengers } }
+      - { who: character-nick-fury, group: group-shield, how: member }
+      - { who: character-maria-hill, group: group-shield, how: member }
+    filming:
+      - place: place-bethesda-terrace
+        source: { ref: source-mcu-location-scout, locator: "Bethesda Terrace, Central Park, New York" }
+
+  - id: film-the-avengers-2012/master
+    name: '{The Other|character-the-other} tells his master that he has failed (mid-credits)'
+    universe: universe-earth-616
+    when: { start: 2012, precision: year, as_stated: Spring 2012 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 92–97, via: source-wikipedia-mcu-timeline }
+    note: >-
+      His master is {Thanos|character-thanos}, who lent {Loki|character-loki} the {Chitauri|group-chitauri} army. The
+      film doesn’t name him. Marvel Studios’ president has said who he is. Damion Poitier plays him here.
+    facts_source: { ref: source-mcu-wiki, locator: Other }
+    appears:
+      - { id: character-the-other, type: lead }
+      - { id: character-thanos, type: guest, source: { ref: source-wikipedia-the-avengers, locator: Plot } }
+      - { id: story-place-sanctuary, type: supporting }
+      - { id: group-chitauri, type: mentioned }
+      - { id: character-loki/616, type: mentioned }
+    locations:
+      - { who: character-the-other, place: story-place-sanctuary }
+      - { who: character-thanos, place: story-place-sanctuary }
+    filming:
+      unknown: true
+      note: The guides don’t say where this scene was shot.

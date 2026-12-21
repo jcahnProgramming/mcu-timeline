@@ -4,3 +4,10 @@ name: Loki’s sceptre
 description: A staff that Loki uses to control people’s minds.
 source: { ref: source-mcu-wiki, locator: Scepter }
 related: [character-loki, item-mind-stone]
+bio:
+  - revealed_by: film-the-avengers-2012
+    text: >-
+      {The Other|character-the-other} gives it to {Loki|character-loki}. One touch to the chest and a person does what
+      Loki wants. It doesn’t work on {Iron Man|character-iron-man}, who has a reactor there. It can also shut down the
+      machine that opens the sky over New York, and that is how the battle ends.
+    source: { ref: source-wikipedia-the-avengers }

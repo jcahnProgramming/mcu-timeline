@@ -1,0 +1,8 @@
+id: group-phase-2
+type: group
+subtype: organisation
+name: Phase 2
+description: S.H.I.E.L.D.’s secret plan to make weapons powered by the Tesseract.
+emblem: { monogram: PH2 }
+source: { ref: source-mcu-wiki, locator: Phase 2 }
+related: [group-shield, item-tesseract]

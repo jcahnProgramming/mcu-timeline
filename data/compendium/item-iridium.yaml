@@ -1,0 +1,6 @@
+id: item-iridium
+type: item
+name: Iridium
+description: A rare metal found in meteorites. Selvig’s machine needs it to stay stable.
+source: { ref: source-mcu-wiki, locator: Iridium }
+related: [item-tesseract-accelerator]

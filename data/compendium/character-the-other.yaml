@@ -1,0 +1,7 @@
+id: character-the-other
+type: character
+name: The Other
+description: A hooded alien who speaks for Thanos and commands the Chitauri for him.
+played_by: Alexis Denisof
+source: { ref: source-mcu-wiki, locator: Other }
+related: [group-chitauri, character-thanos]

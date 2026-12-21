@@ -117,7 +117,8 @@ test('who had the Tesseract is in the order it happened, and what no film shows 
     ['character-church-keeper', 'held'], ['character-johann-schmidt', 'taken'], ['character-johann-schmidt', 'kept'],
     ['nobody', 'lost'], ['character-howard-stark', 'found'], ['character-wendy-lawson', 'held'], ['nobody', 'lost'], ['nobody', 'kept'],
     ['character-captain-marvel', 'found'], ['character-goose', 'taken'], ['character-nick-fury', 'given'],
-    ['character-nick-fury', 'kept'],
+    ['character-nick-fury', 'kept'], ['character-nick-fury', 'kept'], ['character-loki/616', 'taken'], ['character-erik-selvig', 'given'],
+    ['character-erik-selvig', 'kept'], ['character-thor', 'given'],
   ])
   // Between Howard Stark and Wendy Lawson nobody says who had it, and the record doesn't pretend to know.
   assert.equal(held[5]!.from, null)
@@ -271,6 +272,8 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
   assert.deepEqual(rows('item-tesseract').map(({ segment }) => segment.id), [
     'film-captain-america-the-first-avenger-2011/tonsberg', 'film-captain-america-the-first-avenger-2011/wartime',
     'film-captain-marvel-2019/lawson-crash', 'film-captain-marvel-2019/main', 'film-thor-2011/tesseract',
+    'film-the-avengers-2012/pegasus', 'film-the-avengers-2012/recruits', 'film-the-avengers-2012/helicarrier',
+    'film-the-avengers-2012/new-york', 'film-the-avengers-2012/farewell',
     'series-loki/s01/e01/tesseract-escape', 'series-loki/s01/e01/tva',
   ])
   const tva = rows('group-tva')
@@ -279,7 +282,7 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
   assert.equal(deadpool.length, 1)
   assert.equal(deadpool[0]!.variants.length, 20)
   const hidden = appearancesOf(shieldFullEntry(full('item-tesseract'), shield(), names), segments, shield())
-  assert.equal(hidden.length, 7)
+  assert.equal(hidden.length, 12)
   assert.ok(hidden.every(({ segment }) => segment.note === null && /part \d of \d/.test(segment.name)))
 })
 

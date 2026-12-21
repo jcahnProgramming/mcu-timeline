@@ -1,0 +1,7 @@
+id: character-maria-hill
+type: character
+name: Maria Hill
+description: Nick Fury’s second-in-command at S.H.I.E.L.D.
+played_by: Cobie Smulders
+source: { ref: source-mcu-wiki, locator: Maria Hill }
+related: [group-shield, character-nick-fury]

@@ -1,0 +1,6 @@
+id: item-helicarrier-detention-cell
+type: item
+name: The Helicarrier’s cell
+description: A glass cage built to hold the Hulk. It can be dropped out of the ship.
+source: { ref: source-mcu-wiki, locator: Helicarrier Detention Cell }
+related: [item-helicarrier]

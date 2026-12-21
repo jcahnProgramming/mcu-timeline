@@ -1,0 +1,6 @@
+id: group-leviathans
+type: group
+name: The Leviathans
+description: Huge armoured flying creatures that carry Chitauri soldiers into battle.
+source: { ref: source-mcu-wiki, locator: Leviathans }
+related: [group-chitauri]

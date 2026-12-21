@@ -1,0 +1,6 @@
+id: group-bilgesnipe
+type: group
+name: Bilgesnipe
+description: Big, scaly beasts with antlers that trample everything in their way, says Thor.
+source: { ref: source-mcu-wiki, locator: Bilgesnipe }
+related: [character-thor]

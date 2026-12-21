@@ -1,0 +1,8 @@
+id: character-sergeant-silva
+type: character
+name: Sergeant Silva
+description: A New York police sergeant who takes orders from Captain America during the alien attack.
+played_by: Robert Clohessy
+emblem: { monogram: SVA }
+source: { ref: source-mcu-wiki, locator: Silva (NYPD) }
+related: [character-saunders]

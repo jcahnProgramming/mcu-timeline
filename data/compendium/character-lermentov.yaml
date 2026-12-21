@@ -1,0 +1,6 @@
+id: character-lermentov
+type: character
+name: Lermentov
+description: A rival arms dealer of Georgi Luchkov’s.
+source: { ref: source-mcu-wiki, locator: Lermentov }
+related: [character-georgi-luchkov]

@@ -1,0 +1,8 @@
+id: character-senator-boynton
+type: character
+name: Senator Boynton
+description: A senator for New York who wants the Avengers to answer for the damage.
+played_by: James Eckhouse
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Boynton }
+related: [group-avengers]

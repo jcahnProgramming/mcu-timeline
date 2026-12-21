@@ -1,0 +1,6 @@
+id: item-retina-extractor
+type: item
+name: The retina extractor
+description: A tool that copies a person’s eye, so that someone else can open a lock with it.
+source: { ref: source-mcu-wiki, locator: Retina Extractor }
+related: [character-heinrich-schafer]

@@ -1,0 +1,9 @@
+id: character-hawley
+type: character
+name: Hawley
+aliases: [Councilwoman Hawley]
+description: A British member of the World Security Council.
+played_by: Jenny Agutter
+emblem: { pattern: hatch }
+source: { ref: source-mcu-wiki, locator: Hawley }
+related: [group-world-security-council]

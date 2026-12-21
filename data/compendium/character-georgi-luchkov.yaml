@@ -1,0 +1,7 @@
+id: character-georgi-luchkov
+type: character
+name: Georgi Luchkov
+description: A Russian general who deals in weapons on the side.
+played_by: Jerzy Skolimowski
+source: { ref: source-mcu-wiki, locator: Georgi Luchkov }
+related: [character-black-widow]

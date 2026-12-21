@@ -1,0 +1,8 @@
+id: character-harry-the-guard
+type: character
+name: Harry
+description: A night guard who finds Bruce Banner in the hole that the Hulk made.
+played_by: Harry Dean Stanton
+emblem: { monogram: HYG }
+source: { ref: source-mcu-wiki, locator: Harry }
+related: [character-hulk]

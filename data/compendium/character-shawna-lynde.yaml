@@ -1,0 +1,7 @@
+id: character-shawna-lynde
+type: character
+name: Shawna Lynde
+description: A New Yorker who tells a TV reporter that she loves Thor.
+played_by: Romy Rosemont
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Shawna Lynde }

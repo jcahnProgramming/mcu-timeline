@@ -1,0 +1,6 @@
+id: item-captain-america-cards
+type: item
+name: Phil Coulson’s Captain America cards
+description: A set of old trading cards that Phil Coulson has spent years collecting.
+source: { ref: source-mcu-wiki, locator: Captain America Card Collection }
+related: [character-phil-coulson]

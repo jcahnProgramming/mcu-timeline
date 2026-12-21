@@ -1,0 +1,7 @@
+id: character-escort-6-0
+type: character
+name: Escort 6-0
+description: A S.H.I.E.L.D. fighter pilot who is told to draw the Hulk away.
+played_by: Walter Perez
+source: { ref: source-mcu-wiki, locator: Escort 6-0 }
+related: [group-shield]

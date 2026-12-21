@@ -46,7 +46,8 @@ test('who had the Tesseract is drawn with every gap left unknown', () => {
   assert.deepEqual(row!.items.map(({ span, label }) => [span, label]), [
     ['unknown', 'Unknown'], ['held', 'The church keeper'], ['held', 'Johann Schmidt'], ['held', 'Johann Schmidt'], ['nobody', 'Nobody'],
     ['held', 'Howard Stark'], ['unknown', 'Unknown'], ['held', 'Dr. Wendy Lawson'], ['nobody', 'Nobody'], ['nobody', 'Nobody'],
-    ['held', 'Captain Marvel'], ['held', 'Goose'], ['held', 'Nick Fury'], ['held', 'Nick Fury'], ['unknown', 'Unknown'],
+    ['held', 'Captain Marvel'], ['held', 'Goose'], ['held', 'Nick Fury'], ['held', 'Nick Fury'],
+    ['held', 'Nick Fury'], ['held', 'Loki'], ['held', 'Erik Selvig'], ['held', 'Erik Selvig'], ['held', 'Thor'], ['unknown', 'Unknown'],
   ])
 })
 
@@ -124,13 +125,16 @@ test('nothing hidden is left in a timeline: no name, event, holder, handover or 
         ...item, key: '', reveals: [], who: item.who && { name: item.who.name }, segment: item.segment && { ...item.segment, id: '' },
         facts: item.facts.map(({ label, who }) => ({ label, who: who.map(({ name }) => name) })),
       })) })))
-      const open = new Set(real.segments.filter((segment) => !hidesSegment(shield, segment)).flatMap(({ id }) => secretsIn(id, entry)))
+      const shown = real.segments.filter((segment) => !hidesSegment(shield, segment))
+      const open = new Set(shown.flatMap(({ id }) => secretsIn(id, entry)))
+      // Someone can be named in the words of a part that is shown, and hold the thing in a part that isn't.
+      const openWords = shown.map(({ name, note }) => `${name} ${note ?? ''}`).join(' ')
       const segmentIds = new Set(rows.flatMap(({ items }) => items.flatMap(({ segment }) => (segment ? [segment.id] : []))))
       for (const id of segmentIds) {
         if (!hidesSegment(shield, real.segments.find((segment) => segment.id === id)!)) continue
         // A name that is on the page anyway, such as the entry's own or a title's, isn't a secret.
         for (const secret of secretsIn(id, entry)) {
-          if (open.has(secret) || rows.some(({ name, entry: { description } }) => name.includes(secret) || description?.includes(secret)) || titleNames.some((name) => name.includes(secret))) continue
+          if (open.has(secret) || openWords.includes(secret) || rows.some(({ name, entry: { description } }) => name.includes(secret) || description?.includes(secret)) || titleNames.some((name) => name.includes(secret))) continue
           const at = said.indexOf(JSON.stringify(secret).slice(1, -1))
           assert.ok(at < 0, `${entry.id}, ${id}: ${secret} in …${said.slice(Math.max(0, at - 300), at + 80)}`)
         }

@@ -1,0 +1,6 @@
+id: item-lokis-helmet
+type: item
+name: Loki’s helmet
+description: A gold helmet with two long, curved horns.
+source: { ref: source-mcu-wiki, locator: Horned Helmet }
+related: [character-loki]

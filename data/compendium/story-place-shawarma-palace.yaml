@@ -1,0 +1,6 @@
+id: story-place-shawarma-palace
+type: place
+name: Shawarma Palace
+description: A small restaurant near Stark Tower.
+source: { ref: source-mcu-wiki, locator: Shawarma Palace }
+related: [group-avengers]

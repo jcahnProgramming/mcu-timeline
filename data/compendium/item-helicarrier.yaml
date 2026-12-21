@@ -1,0 +1,6 @@
+id: item-helicarrier
+type: item
+name: The Helicarrier
+description: S.H.I.E.L.D.’s flying aircraft carrier and headquarters in the sky.
+source: { ref: source-mcu-wiki, locator: Helicarrier }
+related: [group-shield]

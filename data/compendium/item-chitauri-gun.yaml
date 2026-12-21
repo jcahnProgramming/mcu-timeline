@@ -1,0 +1,6 @@
+id: item-chitauri-gun
+type: item
+name: The Chitauri gun
+description: The energy rifle Chitauri soldiers carry.
+source: { ref: source-mcu-wiki, locator: Chitauri Gun }
+related: [group-chitauri]

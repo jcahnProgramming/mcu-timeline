@@ -1,0 +1,7 @@
+id: character-dreykov
+type: character
+name: Dreykov
+description: A man from Black Widow’s past. She feels guilty about what happened to his daughter.
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Dreykov }
+related: [character-black-widow]

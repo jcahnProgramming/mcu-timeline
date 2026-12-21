@@ -1,0 +1,6 @@
+id: item-black-widows-bite
+type: item
+name: Black Widow’s Bite
+description: Bracelets that give an enemy an electric shock.
+source: { ref: source-mcu-wiki, locator: Black Widow's Bite }
+related: [character-black-widow]
