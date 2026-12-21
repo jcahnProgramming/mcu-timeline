@@ -1,0 +1,7 @@
+id: character-zuri
+type: character
+name: Zuri
+description: An elder statesman of Wakanda, and the keeper of the heart-shaped herb.
+played_by: Forest Whitaker
+source: { ref: source-wikipedia-black-panther }
+related: [item-heart-shaped-herb]

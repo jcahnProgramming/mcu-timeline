@@ -1,0 +1,7 @@
+id: character-okoye
+type: character
+name: Okoye
+description: The head of the Dora Milaje, the king of Wakanda's guard.
+played_by: Danai Gurira
+source: { ref: source-wikipedia-black-panther }
+related: [group-dora-milaje, character-black-panther]

@@ -1,0 +1,15 @@
+id: character-killmonger
+type: character
+name: Killmonger
+aliases: [Erik Stevens, { name: "N'Jadaka", revealed_by: film-black-panther-2018 }]
+description: A soldier from America who means to take the throne of Wakanda.
+played_by: Michael B. Jordan
+source: { ref: source-wikipedia-black-panther }
+bio:
+  - revealed_by: film-black-panther-2018
+    text: >-
+      He was born N'Jadaka, the son of {N'Jobu|character-njobu}, and grew up in Oakland after his father was killed and
+      he was left behind. As Erik Stevens he became a soldier in America's secret operations. He comes to Wakanda to
+      claim the throne, and to send its weapons to people of African descent around the world.
+    source: { ref: source-wikipedia-black-panther }
+related: [character-njobu, character-black-panther]

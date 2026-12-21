@@ -1,0 +1,338 @@
+id: film-black-panther-2018
+name: Black Panther
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2018-02-16
+runtime_minutes: 134
+where_to_stream: [Disney+]
+story_order:
+  key: 31000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-black-panther-2018/origins
+    name: Five tribes become {Wakanda|story-place-wakanda}
+    universe: universe-earth-616
+    when: { undated: true }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-black-panther }
+    note: >-
+      Thousands of years ago, a meteorite of {vibranium|item-vibranium} falls in Africa, and five tribes go to war over
+      it. One warrior eats {a herb|item-heart-shaped-herb} that the metal has changed, gains great strength, and becomes
+      the first {Black Panther|character-black-panther}. He unites every tribe but {the Jabari|group-jabari-tribe}.
+      Over the centuries Wakanda builds a hidden world of its own, and lets everyone else think it is poor. The film
+      gives no year.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: story-place-wakanda, type: supporting }
+      - { id: item-vibranium, type: supporting }
+      - { id: item-heart-shaped-herb, type: supporting }
+      - { id: group-jabari-tribe, type: supporting }
+      - { id: character-black-panther, type: mentioned }
+
+  - id: film-black-panther-2018/oakland
+    name: '{T''Chaka|character-tchaka} visits his brother in Oakland'
+    universe: universe-earth-616
+    when: { start: 1992, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-black-panther }
+    note: >-
+      The film's caption says Oakland, California, in 1992. T'Chaka, king of {Wakanda|story-place-wakanda}, comes to see
+      his brother {N'Jobu|character-njobu}, who works there undercover. He accuses him of helping
+      {Ulysses Klaue|character-ulysses-klaue}, an arms dealer, steal {vibranium|item-vibranium}. N'Jobu's friend turns
+      out to be {Zuri|character-zuri}, another Wakandan, and backs the king up. Zuri tells the rest years later: N'Jobu
+      turned on him, and T'Chaka killed his brother. The king left N'Jobu's son behind in America, so that nobody would
+      know.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-tchaka, type: lead }
+      - { id: character-njobu, type: lead }
+      - { id: character-zuri, type: supporting }
+      - { id: character-killmonger, type: mentioned }
+      - { id: story-place-wakanda, type: mentioned }
+      - { id: character-ulysses-klaue, type: mentioned }
+      - { id: item-vibranium, type: mentioned }
+    events:
+      - { who: character-njobu, kind: dies, text: "He attacks Zuri, and his brother kills him." }
+    filming:
+      - place: place-sweet-auburn
+        depicts: The block of flats in Oakland where N'Jobu lives
+        source: { ref: source-movie-locations-black-panther }
+        note: The guide names the building as Wheat Street Towers, 375 Auburn Avenue NE.
+
+  - id: film-black-panther-2018/coronation
+    name: '{T''Challa|character-black-panther} becomes king'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 166–172, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {His father|character-tchaka} is dead, and T'Challa comes home to take the throne. With
+      {Okoye|character-okoye}, the head of {the Dora Milaje|group-dora-milaje}, he brings {Nakia|character-nakia} home
+      from her work as a spy, to see him crowned with {his mother|character-ramonda} and {his sister|character-shuri}
+      there. {M'Baku|character-mbaku}, the leader of {the Jabari|group-jabari-tribe}, challenges him to fight for the
+      crown without {the herb|item-heart-shaped-herb}'s strength. T'Challa wins, and talks him into yielding rather
+      than dying. Marvel's other book, The Marvel Cinematic Universe: The First Ten Years, puts this film in 2017.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-black-panther, type: lead }
+      - { id: character-okoye, type: supporting }
+      - { id: character-nakia, type: supporting }
+      - { id: character-ramonda, type: supporting }
+      - { id: character-shuri, type: supporting }
+      - { id: character-mbaku, type: supporting }
+      - { id: group-jabari-tribe, type: supporting }
+      - { id: group-dora-milaje, type: supporting }
+      - { id: item-heart-shaped-herb, type: supporting }
+      - { id: story-place-wakanda, type: supporting }
+      - { id: character-tchaka, type: mentioned }
+    events:
+      - { who: character-black-panther, kind: becomes, text: He wins the fight and is crowned king of Wakanda. }
+    locations:
+      - { who: character-black-panther, place: story-place-wakanda }
+      - { who: character-mbaku, place: story-place-wakanda }
+    membership:
+      - { who: character-okoye, group: group-dora-milaje, how: member }
+      - { who: character-mbaku, group: group-jabari-tribe, how: member }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the waterfall where they fight was a set built on a backlot north of Atlanta. A fan guide puts it
+        behind a factory in Norcross, Georgia, and another guide says the falls themselves are Iguazu Falls, changed by
+        computer. No source gives a place we can pin.
+
+  - id: film-black-panther-2018/london
+    name: '{Klaue|character-ulysses-klaue} and {Erik|character-killmonger} rob a museum'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 166–172, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Klaue and his partner Erik Stevens steal a Wakandan artefact from a museum in London. Back in Wakanda,
+      {W'Kabi|character-wkabi}, T'Challa's friend and {Okoye|character-okoye}'s husband, urges the king to bring Klaue
+      home alive.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-ulysses-klaue, type: lead }
+      - { id: character-killmonger, type: lead }
+      - { id: character-wkabi, type: supporting }
+      - { id: character-black-panther, type: supporting }
+      - { id: character-okoye, type: mentioned }
+    filming:
+      - place: place-high-museum-of-art
+        depicts: The museum in London
+        source: { ref: source-movie-locations-black-panther }
+
+  - id: film-black-panther-2018/busan
+    name: '{T''Challa|character-black-panther} catches {Klaue|character-ulysses-klaue} in Busan'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 166–172, via: source-wikipedia-mcu-timeline }
+    note: >-
+      T'Challa, {Okoye|character-okoye} and {Nakia|character-nakia} go to Busan in South Korea, where Klaue means to sell
+      the artefact to {Everett Ross|character-everett-ross} of the CIA. A gunfight breaks out, and Klaue runs, but
+      T'Challa catches him and hands him to Ross. Klaue tells Ross that Wakanda is not what it seems. Then
+      {Erik|character-killmonger} attacks to get Klaue out, and Ross is badly hurt shielding Nakia. T'Challa takes him
+      to Wakanda, where he can be saved. Erik wears a ring on a chain that T'Challa knows.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-black-panther, type: lead }
+      - { id: character-okoye, type: supporting }
+      - { id: character-nakia, type: supporting }
+      - { id: character-ulysses-klaue, type: supporting }
+      - { id: character-everett-ross, type: supporting }
+      - { id: character-killmonger, type: supporting }
+    filming:
+      - place: place-jagalchi-market
+        depicts: The market in Busan where the deal goes down
+        source: { ref: source-movie-locations-black-panther }
+        note: Wikipedia says filming in Busan began at the market.
+      - place: place-gwangan-bridge
+        depicts: The bridge in the car chase after Klaue
+        source: { ref: source-movie-locations-black-panther }
+
+  - id: film-black-panther-2018/zuri
+    name: '{Zuri|character-zuri} tells the truth about {N''Jobu|character-njobu}'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 166–172, via: source-wikipedia-mcu-timeline }
+    note: >-
+      While {Shuri|character-shuri} heals {Ross|character-everett-ross}, {T'Challa|character-black-panther} asks Zuri
+      whose ring Erik is wearing. Zuri tells him: N'Jobu wanted to give Wakanda's weapons to people of African descent
+      to fight their oppressors, and {T'Chaka|character-tchaka} killed him for it and left his son in America. That son
+      is N'Jadaka, who grew up to be Erik, a soldier who calls himself {Killmonger|character-killmonger}.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-black-panther, type: lead }
+      - { id: character-zuri, type: lead }
+      - { id: character-shuri, type: supporting }
+      - { id: character-everett-ross, type: supporting }
+      - { id: character-njobu, type: flashback }
+      - { id: character-tchaka, type: flashback }
+      - { id: character-killmonger, type: mentioned }
+      - { id: story-place-wakanda, type: supporting }
+    locations:
+      - { who: character-everett-ross, place: story-place-wakanda }
+
+  - id: film-black-panther-2018/killmonger
+    name: '{Killmonger|character-killmonger} takes the throne'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 166–172, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Killmonger kills {Klaue|character-ulysses-klaue} and brings his body to Wakanda. Before the elders he says who he
+      is, and claims the throne. He fights {T'Challa|character-black-panther} for it, kills
+      {Zuri|character-zuri}, and throws T'Challa over the waterfall, and everyone thinks the king is dead. Killmonger
+      eats {the herb|item-heart-shaped-herb} and has the rest burned, but {Nakia|character-nakia} saves one. With
+      {W'Kabi|character-wkabi} and his army behind him, he gets ready to send Wakanda's weapons to agents all over the
+      world.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-killmonger, type: lead }
+      - { id: character-black-panther, type: lead }
+      - { id: character-zuri, type: supporting }
+      - { id: character-nakia, type: supporting }
+      - { id: character-wkabi, type: supporting }
+      - { id: character-ulysses-klaue, type: supporting }
+      - { id: item-heart-shaped-herb, type: supporting }
+      - { id: story-place-wakanda, type: supporting }
+    events:
+      - { who: character-ulysses-klaue, kind: dies, text: Killmonger kills him and takes his body to Wakanda. }
+      - { who: character-zuri, kind: dies, text: Killmonger kills him. }
+      - { who: character-black-panther, kind: missing, text: "Killmonger throws him over the waterfall, and Wakanda thinks he is dead." }
+      - { who: character-killmonger, kind: becomes, text: "He wins the fight, and takes the throne and the herb's strength." }
+    custody:
+      - { item: item-heart-shaped-herb, holder: character-nakia, how: taken, text: "Killmonger has the rest burned, and she gets one away." }
+    locations:
+      - { who: character-killmonger, place: story-place-wakanda }
+      - { who: character-zuri, place: story-place-wakanda }
+
+  - id: film-black-panther-2018/jabari
+    name: '{The Jabari|group-jabari-tribe} have the king'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 166–172, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Nakia|character-nakia}, {Shuri|character-shuri}, {Ramonda|character-ramonda} and
+      {Ross|character-everett-ross} go to the Jabari for help. They find {T'Challa|character-black-panther} alive, in a
+      deep sleep: the Jabari saved him because he spared {M'Baku|character-mbaku}. Nakia's
+      {herb|item-heart-shaped-herb} heals him, and he goes back to fight.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-black-panther, type: lead }
+      - { id: character-nakia, type: supporting }
+      - { id: character-shuri, type: supporting }
+      - { id: character-ramonda, type: supporting }
+      - { id: character-everett-ross, type: supporting }
+      - { id: character-mbaku, type: supporting }
+      - { id: group-jabari-tribe, type: supporting }
+      - { id: item-heart-shaped-herb, type: supporting }
+    events:
+      - { who: character-black-panther, kind: returns, text: The herb brings him back from a deep sleep. }
+    custody:
+      - { item: item-heart-shaped-herb, holder: character-black-panther, how: given, from: character-nakia, text: She brings it to heal him. }
+    membership:
+      - { who: character-mbaku, group: group-jabari-tribe, how: member }
+
+  - id: film-black-panther-2018/battle
+    name: '{T''Challa|character-black-panther} fights {Killmonger|character-killmonger} for Wakanda'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 166–172, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Killmonger has a suit like T'Challa's now. {W'Kabi|character-wkabi}'s army fights {Shuri|character-shuri},
+      {Nakia|character-nakia} and {the Dora Milaje|group-dora-milaje}, while {Ross|character-everett-ross} flies a jet
+      from far away and shoots down the planes full of weapons. {M'Baku|character-mbaku} brings
+      {the Jabari|group-jabari-tribe}. {Okoye|character-okoye} faces her husband, and he and his army stand down. Deep in
+      the {vibranium|item-vibranium} mine T'Challa stops Killmonger's suit and stabs him. Killmonger won't be healed
+      and locked up. T'Challa shows him the sunset, and he dies.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-black-panther, type: lead }
+      - { id: character-killmonger, type: lead }
+      - { id: character-okoye, type: supporting }
+      - { id: character-wkabi, type: supporting }
+      - { id: character-shuri, type: supporting }
+      - { id: character-nakia, type: supporting }
+      - { id: character-everett-ross, type: supporting }
+      - { id: character-mbaku, type: supporting }
+      - { id: group-jabari-tribe, type: supporting }
+      - { id: group-dora-milaje, type: supporting }
+      - { id: item-black-panther-habit, type: supporting }
+      - { id: item-vibranium, type: supporting }
+      - { id: story-place-wakanda, type: supporting }
+    events:
+      - { who: character-killmonger, kind: dies, text: "He won't be healed and locked up, and dies looking at the sunset." }
+    locations:
+      - { who: character-black-panther, place: story-place-wakanda }
+      - { who: character-killmonger, place: story-place-wakanda }
+      - { who: character-everett-ross, place: story-place-wakanda }
+
+  - id: film-black-panther-2018/outreach
+    name: '{T''Challa|character-black-panther} goes back to Oakland'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 166–172, via: source-wikipedia-mcu-timeline }
+    note: >-
+      He sets up a centre to help people, in the building where {N'Jobu|character-njobu} died. {Nakia|character-nakia}
+      and {Shuri|character-shuri} will run it.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-black-panther, type: lead }
+      - { id: character-shuri, type: supporting }
+      - { id: character-nakia, type: mentioned }
+      - { id: character-njobu, type: mentioned }
+    filming:
+      - place: place-sweet-auburn
+        depicts: The building in Oakland where N'Jobu died
+        source: { ref: source-movie-locations-black-panther }
+
+  - id: film-black-panther-2018/united-nations
+    name: '{T''Challa|character-black-panther} tells the world about Wakanda'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-black-panther }
+    note: >-
+      A scene in the credits. T'Challa speaks to the United Nations and shows the world what
+      {Wakanda|story-place-wakanda} really is. No source we could read dates it. It follows the rest of the film, so it
+      is put in the same year.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-black-panther, type: lead }
+      - { id: story-place-wakanda, type: mentioned }
+    filming:
+      - place: place-atlanta-city-hall
+        depicts: The hall of the United Nations, inside
+        source: { ref: source-movie-locations-black-panther }
+
+  - id: film-black-panther-2018/white-wolf
+    name: '{Shuri|character-shuri} helps {Bucky Barnes|character-bucky-barnes}'
+    universe: universe-earth-616
+    when: { start: 2016, end: 2018, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-wikipedia-black-panther }
+    note: >-
+      The last scene in the credits. Bucky is in Wakanda, and Shuri is helping him recover from what Hydra did to his mind. He went back into
+      the ice at the end of Captain America: Civil War, and is well again by the start of Avengers: Infinity War, which
+      the timeline book puts in spring 2018. No source we could read dates this scene inside that window.
+    facts_source: { ref: source-wikipedia-black-panther }
+    appears:
+      - { id: character-bucky-barnes, type: lead }
+      - { id: character-shuri, type: supporting }
+      - { id: story-place-wakanda, type: supporting, source: { ref: source-wikipedia-bucky-barnes } }
+    events:
+      - { who: character-bucky-barnes, kind: becomes, text: Shuri begins to free him from his Hydra programming., source: { ref: source-wikipedia-bucky-barnes } }
+    locations:
+      - { who: character-bucky-barnes, place: story-place-wakanda, source: { ref: source-wikipedia-bucky-barnes } }

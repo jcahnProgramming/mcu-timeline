@@ -1,0 +1,7 @@
+id: character-njobu
+type: character
+name: N'Jobu
+description: T'Chaka's brother, who worked undercover for Wakanda in America.
+played_by: Sterling K. Brown
+source: { ref: source-wikipedia-black-panther }
+related: [character-tchaka, character-killmonger]

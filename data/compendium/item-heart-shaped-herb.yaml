@@ -1,0 +1,6 @@
+id: item-heart-shaped-herb
+type: item
+name: The heart-shaped herb
+description: A plant touched by vibranium. Eating it gives the Black Panther his strength.
+source: { ref: source-wikipedia-black-panther }
+related: [item-vibranium, character-black-panther]

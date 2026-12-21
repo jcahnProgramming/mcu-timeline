@@ -1,0 +1,7 @@
+id: character-nakia
+type: character
+name: Nakia
+description: A spy for Wakanda, and T'Challa's former love.
+played_by: Lupita Nyong'o
+source: { ref: source-wikipedia-black-panther }
+related: [character-black-panther]

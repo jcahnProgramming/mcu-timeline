@@ -2443,3 +2443,59 @@
     longitude: 153.17833333
     source: { ref: source-wikipedia-coordinates, locator: Tamborine National Park }
   note: Rainforest and waterfalls in the Gold Coast hinterland. The pin is the park as a whole.
+
+- id: place-sweet-auburn
+  name: Sweet Auburn
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.75483
+    longitude: -84.38131
+    source: { ref: source-wikipedia-coordinates, locator: Sweet Auburn }
+  note: A historic neighbourhood east of downtown Atlanta. The pin is the neighbourhood, not one building.
+
+- id: place-high-museum-of-art
+  name: High Museum of Art
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.790047
+    longitude: -84.385566
+    source: { ref: source-wikipedia-coordinates, locator: High Museum of Art }
+
+- id: place-jagalchi-market
+  name: Jagalchi Market
+  kind: on-location
+  city: Busan
+  region: Busan
+  country: South Korea
+  coordinates:
+    latitude: 35.09666667
+    longitude: 129.03
+    source: { ref: source-wikipedia-coordinates, locator: Jagalchi Market }
+
+- id: place-gwangan-bridge
+  name: Gwangan Bridge
+  kind: on-location
+  city: Busan
+  region: Busan
+  country: South Korea
+  coordinates:
+    latitude: 35.14633333
+    longitude: 129.12863889
+    source: { ref: source-wikipedia-coordinates, locator: Gwangan Bridge }
+
+- id: place-atlanta-city-hall
+  name: Atlanta City Hall
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.74888889
+    longitude: -84.39027778
+    source: { ref: source-wikipedia-coordinates, locator: Atlanta City Hall }

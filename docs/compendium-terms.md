@@ -71,9 +71,12 @@ whose plots are shorter. A named role is tagged only where a source we could rea
 - **Named in a cast list, and placed by no source we could read**: in Captain America: Civil War, Ayo of the Dora Milaje and
   Miriam Sharpe, whose son died in Sokovia. In Guardians of the Galaxy Vol. 2, the Ravagers of
   Yondu's crew (Retch, Half-Nut, Brahl, Gef, Scrote, Oblo, Narblik and Tullk), Howard the Duck and his date, and Cosmo. In Thor: Ragnarok,
-  Topaz, and the actors in the play on Asgard.
+  Topaz, and the actors in the play on Asgard. In Black Panther, Ayo, Xoliswa and the other Dora Milaje, Linda and Limbani,
+  the tribal elders, and Griot, the voice in the ship.
 - **Seen in a scene no source we could read describes**: in Guardians of the Galaxy Vol. 2, the Watchers whom Stan Lee talks to,
   and the Grandmaster, in footage during the credits.
 - **Not named where we could read it**: in Thor: Ragnarok, the sword that works the Bifrost, and the team Thor puts together.
+  In Black Panther, the first Black Panther, the artefact stolen in London, N'Jobu's ring, Killmonger's suit, the waterfall
+  and the vibranium mine.
 - **Stan Lee's parts**, as before, and the faculty member at MIT, who has no name.
 

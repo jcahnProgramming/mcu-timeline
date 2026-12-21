@@ -1,0 +1,7 @@
+id: character-wkabi
+type: character
+name: W'Kabi
+description: T'Challa's friend, Okoye's husband and the head of security for his tribe.
+played_by: Daniel Kaluuya
+source: { ref: source-wikipedia-black-panther }
+related: [character-black-panther, character-okoye]

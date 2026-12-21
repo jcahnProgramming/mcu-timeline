@@ -1,0 +1,7 @@
+id: character-mbaku
+type: character
+name: M'Baku
+description: The leader of the Jabari, Wakanda's mountain tribe.
+played_by: Winston Duke
+source: { ref: source-wikipedia-black-panther }
+related: [group-jabari-tribe]

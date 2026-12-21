@@ -1,0 +1,7 @@
+id: group-jabari-tribe
+type: group
+name: The Jabari
+aliases: [Jabari Tribe]
+description: A mountain tribe that never joined the rest of Wakanda.
+source: { ref: source-wikipedia-black-panther }
+related: [character-mbaku, story-place-wakanda]

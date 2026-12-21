@@ -1,0 +1,7 @@
+id: character-shuri
+type: character
+name: Shuri
+description: T'Challa's younger sister, who designs Wakanda's new technology.
+played_by: Letitia Wright
+source: { ref: source-wikipedia-black-panther }
+related: [character-black-panther, character-ramonda]

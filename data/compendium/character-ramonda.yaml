@@ -1,0 +1,7 @@
+id: character-ramonda
+type: character
+name: Ramonda
+description: The queen mother of Wakanda.
+played_by: Angela Bassett
+source: { ref: source-wikipedia-black-panther }
+related: [character-black-panther, character-shuri, character-tchaka]

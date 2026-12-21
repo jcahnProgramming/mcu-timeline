@@ -551,3 +551,13 @@
   name: "Wikipedia: Thor (Marvel Cinematic Universe)"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Thor_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-black-panther
+  name: "Wikipedia: Black Panther (film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Black_Panther_(film)
+
+- id: source-movie-locations-black-panther
+  name: "The Worldwide Guide to Movie Locations: Black Panther"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/b/Black-Panther.php
