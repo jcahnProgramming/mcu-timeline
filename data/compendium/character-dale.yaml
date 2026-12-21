@@ -1,0 +1,7 @@
+id: character-dale
+type: character
+name: Dale
+description: The manager of an ice cream shop in San Francisco.
+played_by: Gregg Turkington
+emblem: { pattern: rings }
+source: { ref: source-mcu-wiki, locator: Dale }

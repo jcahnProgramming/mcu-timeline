@@ -1,0 +1,8 @@
+id: character-dave
+type: character
+name: Dave
+description: The driver in Luis’s gang of burglars.
+played_by: T.I.
+emblem: { pattern: grid }
+source: { ref: source-mcu-wiki, locator: Dave }
+related: [character-luis]

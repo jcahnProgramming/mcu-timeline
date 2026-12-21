@@ -1,0 +1,6 @@
+id: story-place-quantum-realm
+type: place
+name: The Quantum Realm
+description: A place smaller than an atom, where time and space mean nothing.
+source: { ref: source-mcu-wiki, locator: Quantum Realm }
+related: [item-pym-particles]

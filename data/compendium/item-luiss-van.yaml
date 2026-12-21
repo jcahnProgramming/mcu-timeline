@@ -1,0 +1,6 @@
+id: item-luiss-van
+type: item
+name: Luis’s van
+description: An old brown van that plays La Cucaracha when it hoots.
+source: { ref: source-mcu-wiki, locator: Luis' Van }
+related: [character-luis]

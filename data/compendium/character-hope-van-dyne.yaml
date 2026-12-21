@@ -1,0 +1,7 @@
+id: character-hope-van-dyne
+type: character
+name: Hope van Dyne
+description: Hank Pym’s daughter, who runs the board of his old company.
+played_by: Evangeline Lilly
+source: { ref: source-mcu-wiki, locator: Wasp }
+related: [character-hank-pym]

@@ -1,0 +1,6 @@
+id: item-shrink-gun
+type: item
+name: Cross’s shrink gun
+description: A test version of a shrinking weapon.
+source: { ref: source-mcu-wiki, locator: Shrink Gun }
+related: [character-darren-cross]

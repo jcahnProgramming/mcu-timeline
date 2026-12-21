@@ -1,0 +1,8 @@
+id: character-kurt-goreshter
+type: character
+name: Kurt
+aliases: [Kurt Goreshter]
+description: A hacker who breaks into places with Luis.
+played_by: David Dastmalchian
+source: { ref: source-mcu-wiki, locator: Kurt }
+related: [character-luis]

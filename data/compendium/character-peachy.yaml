@@ -1,0 +1,6 @@
+id: character-peachy
+type: character
+name: Peachy
+description: A very big prisoner in San Quentin.
+played_by: Robert Crayton
+source: { ref: source-mcu-wiki, locator: Peachy }

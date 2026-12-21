@@ -1,0 +1,8 @@
+id: character-darby
+type: character
+name: Darby
+description: A girl who works in the ice cream shop with Scott Lang.
+played_by: Aislinn Williams
+emblem: { pattern: checks }
+source: { ref: source-mcu-wiki, locator: Darby }
+related: [character-dale]

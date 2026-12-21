@@ -1,0 +1,510 @@
+id: film-ant-man-2015
+name: Ant-Man
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2015-07-17
+runtime_minutes: 117
+where_to_stream: [Disney+]
+story_order:
+  key: 24000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-ant-man-2015/missile
+    name: '{Hank Pym|character-hank-pym} loses {his wife|character-janet-van-dyne} on a mission'
+    universe: universe-earth-616
+    when: { start: 1987, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-ant-man }
+    note: >-
+      A nuclear missile is on its way to America, and Hank and Janet ride on it as Ant-Man and the Wasp. They are too
+      big to get inside. Hank’s suit is broken, so Janet makes herself smaller than an atom and stops it from within.
+      She never comes back. {The Quantum Realm|story-place-quantum-realm} has her. The film shows this in a story that
+      Hank tells {Hope|character-hope-van-dyne} years later.
+    facts_source: { ref: source-mcu-wiki, locator: Destruction of the Soviet Nuclear Missile }
+    appears:
+      - { id: character-hank-pym, type: lead }
+      - { id: item-ant-mans-suit, type: supporting }
+      - { id: character-janet-van-dyne, type: cameo, source: { ref: source-wikipedia-ant-man, locator: Cast } }
+      - { id: item-pym-particles, type: guest }
+      - { id: story-place-quantum-realm, type: guest }
+      - { id: group-shield, type: guest }
+      - { id: character-hope-van-dyne, type: mentioned }
+    events:
+      - { who: character-janet-van-dyne, kind: missing, text: "She shrinks to get inside the missile, saves thousands of people, and can’t get back.", source: { ref: source-mcu-wiki, locator: Destruction of the Soviet Nuclear Missile } }
+    custody:
+      - { item: item-ant-mans-suit, holder: character-hank-pym, how: held, text: He made it. It is damaged on this mission., source: { ref: source-mcu-wiki, locator: Ant-Man Suit } }
+    membership:
+      - { who: character-hank-pym, group: group-shield, how: member, source: { ref: source-mcu-wiki, locator: Janet van Dyne } }
+      - { who: character-janet-van-dyne, group: group-shield, how: member, source: { ref: source-mcu-wiki, locator: Janet van Dyne } }
+    filming:
+      unknown: true
+      note: The guides don’t say where this scene was filmed.
+
+  - id: film-ant-man-2015/resigns
+    name: '{Hank Pym|character-hank-pym} walks out of {S.H.I.E.L.D.|group-shield}'
+    universe: universe-earth-616
+    when: { start: 1989, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-ant-man }
+    note: >-
+      He has found out that {Howard Stark|character-howard-stark} and {Mitchell Carson|character-mitchell-carson} tried
+      to copy {the particles|item-pym-particles} that make him shrink. He puts Carson’s face into a desk and says that
+      nobody will ever get them while he lives. {Peggy Carter|character-peggy-carter} watches him go.
+      {Their headquarters|story-place-triskelion} is still being built.
+    facts_source: { ref: source-mcu-wiki, locator: Hank Pym }
+    appears:
+      - { id: character-hank-pym, type: lead }
+      - { id: character-mitchell-carson, type: supporting }
+      - { id: character-howard-stark, type: supporting }
+      - { id: character-peggy-carter, type: cameo, source: { ref: source-wikipedia-ant-man, locator: Cast } }
+      - { id: group-shield, type: guest }
+      - { id: story-place-triskelion, type: guest }
+      - { id: item-pym-particles, type: guest }
+      - { id: character-janet-van-dyne, type: mentioned }
+      - { id: item-ant-mans-suit, type: mentioned }
+    custody:
+      - { item: item-pym-particles, holder: character-hank-pym, how: held, text: He refuses to hand them over., source: { ref: source-mcu-wiki, locator: Hank Pym } }
+    locations:
+      - { who: character-hank-pym, place: story-place-triskelion }
+      - { who: character-howard-stark, place: story-place-triskelion }
+      - { who: character-peggy-carter, place: story-place-triskelion }
+      - { who: character-mitchell-carson, place: story-place-triskelion }
+    membership:
+      - { who: character-hank-pym, group: group-shield, how: left }
+      - { who: character-howard-stark, group: group-shield, how: member, source: { ref: source-mcu-wiki, locator: Mitchell Carson } }
+      - { who: character-peggy-carter, group: group-shield, how: member, source: { ref: source-mcu-wiki, locator: Mitchell Carson } }
+      - { who: character-mitchell-carson, group: group-shield, how: member, source: { ref: source-mcu-wiki, locator: Mitchell Carson } }
+    filming:
+      unknown: true
+      note: The outside of the headquarters was made on computers. The guides don’t say where the office was.
+
+  - id: film-ant-man-2015/released
+    name: '{Scott Lang|character-ant-man} comes out of prison and can’t find work'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Summer 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 146–149, via: source-wikipedia-mcu-timeline }
+    note: >-
+      He went to prison for robbing his crooked boss. {Luis|character-luis} gives him a bed, but nobody keeps an
+      ex-convict on. Without money he can’t see his daughter {Cassie|character-cassie-lang}. Across town
+      {Darren Cross|character-darren-cross} shows {Hank Pym|character-hank-pym} a new weapon:
+      {a suit|item-yellowjacket-suit} that shrinks a soldier to the size of an insect. When
+      {a colleague|character-frank-pym-technologies} has doubts, Cross kills him.
+    facts_source: { ref: source-mcu-wiki, locator: Ant-Man }
+    appears:
+      - { id: character-ant-man, type: lead }
+      - { id: character-hank-pym, type: supporting }
+      - { id: character-darren-cross, type: supporting }
+      - { id: character-hope-van-dyne, type: supporting }
+      - { id: character-luis, type: supporting }
+      - { id: character-cassie-lang, type: supporting }
+      - { id: character-maggie-lang, type: supporting }
+      - { id: character-jim-paxton, type: supporting }
+      - { id: item-yellowjacket-suit, type: supporting }
+      - { id: group-pym-technologies, type: supporting }
+      - { id: character-frank-pym-technologies, type: guest }
+      - { id: character-mitchell-carson, type: guest }
+      - { id: character-kurt-goreshter, type: guest }
+      - { id: character-dave, type: guest }
+      - { id: character-dale, type: guest }
+      - { id: character-darby, type: guest }
+      - { id: character-peachy, type: guest }
+      - { id: item-cassies-rabbit, type: guest }
+      - { id: item-luiss-van, type: guest }
+      - { id: item-shrink-gun, type: guest }
+      - { id: item-pym-particles, type: guest }
+      - { id: story-place-pym-technologies-headquarters, type: guest }
+      - { id: story-place-milgrom-hotel, type: guest }
+      - { id: story-place-paxtons-house, type: guest }
+      - { id: group-vistacorp, type: mentioned }
+      - { id: character-geoff-zorick, type: mentioned }
+      - { id: item-ant-mans-suit, type: mentioned }
+      - { id: group-hydra, type: mentioned }
+      - { id: group-shield, type: mentioned }
+      - { id: group-avengers, type: mentioned }
+    events:
+      - { who: character-frank-pym-technologies, kind: dies, text: Cross shrinks him to a smear and wipes it up., source: { ref: source-mcu-wiki, locator: Frank (Pym Technologies) } }
+    custody:
+      - { item: item-yellowjacket-suit, holder: character-darren-cross, how: created, text: It isn’t finished. It can’t shrink a living thing yet., source: { ref: source-mcu-wiki, locator: Yellowjacket Suit } }
+      - { item: item-pym-particles, holder: character-darren-cross, how: copied, text: "He has worked out his own version, and it isn’t safe.", source: { ref: source-mcu-wiki, locator: Pym Particles } }
+      - { item: item-shrink-gun, holder: character-darren-cross, how: held, text: He kills Frank with it., source: { ref: source-mcu-wiki, locator: Shrink Gun } }
+      - { item: item-cassies-rabbit, holder: character-cassie-lang, how: given, text: It is her father’s birthday present., source: { ref: source-mcu-wiki, locator: Hideous Rabbit } }
+    locations:
+      - { who: character-hank-pym, place: story-place-pym-technologies-headquarters }
+      - { who: character-darren-cross, place: story-place-pym-technologies-headquarters }
+      - { who: character-hope-van-dyne, place: story-place-pym-technologies-headquarters }
+      - { who: character-mitchell-carson, place: story-place-pym-technologies-headquarters }
+      - { who: character-frank-pym-technologies, place: story-place-pym-technologies-headquarters }
+      - { who: character-ant-man, place: story-place-milgrom-hotel }
+      - { who: character-luis, place: story-place-milgrom-hotel }
+      - { who: character-kurt-goreshter, place: story-place-milgrom-hotel }
+      - { who: character-dave, place: story-place-milgrom-hotel }
+      - { who: character-ant-man, place: story-place-paxtons-house }
+      - { who: character-cassie-lang, place: story-place-paxtons-house }
+      - { who: character-maggie-lang, place: story-place-paxtons-house }
+      - { who: character-jim-paxton, place: story-place-paxtons-house }
+    membership:
+      - { who: character-darren-cross, group: group-pym-technologies, how: member, source: { ref: source-mcu-wiki, locator: Pym Technologies } }
+      - { who: character-hope-van-dyne, group: group-pym-technologies, how: member, source: { ref: source-mcu-wiki, locator: Pym Technologies } }
+      - { who: character-frank-pym-technologies, group: group-pym-technologies, how: member, source: { ref: source-mcu-wiki, locator: Pym Technologies } }
+      - { who: character-hank-pym, group: group-pym-technologies, how: left, source: { ref: source-mcu-wiki, locator: Hank Pym } }
+    filming:
+      - place: place-old-georgia-archives
+        depicts: The headquarters of Hank Pym’s old company
+        source: { ref: source-mcu-location-scout, locator: "Pym Technologies, San Francisco" }
+      - place: place-treasure-island
+        depicts: The road to the headquarters
+        source: { ref: source-mcu-location-scout, locator: "Pym Technologies, San Francisco" }
+      - place: place-vista-point
+        depicts: Where Scott and Luis talk on the way home from prison
+        source: { ref: source-mcu-location-scout, locator: Golden Gate Bridge Vista Point }
+        note: The prison itself was a jail near Atlanta.
+      - place: place-riviera-hotel
+        depicts: The hotel where Luis lives
+        source: { ref: source-mcu-location-scout, locator: "Milgrom Hotel, San Francisco" }
+
+  - id: film-ant-man-2015/robbery
+    name: '{Scott Lang|character-ant-man} steals a suit that makes him tiny'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Summer 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 146–149, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Luis|character-luis} has heard of a safe in {an old man’s house|story-place-pym-house}. There is no money in it,
+      only what looks like an old motorbike suit. Scott tries it on in the bath and shrinks to the size of an ant. He
+      takes it back and is arrested. The old man is {Hank Pym|character-hank-pym}, who had set it all up to test him,
+      and now {his ants|character-ant-thony} bring the suit to Scott’s cell.
+    facts_source: { ref: source-mcu-wiki, locator: Robbery of the Pym Residence }
+    appears:
+      - { id: character-ant-man, type: lead }
+      - { id: character-hank-pym, type: supporting }
+      - { id: character-luis, type: supporting }
+      - { id: item-ant-mans-suit, type: supporting }
+      - { id: story-place-pym-house, type: supporting }
+      - { id: character-hope-van-dyne, type: guest }
+      - { id: character-kurt-goreshter, type: guest }
+      - { id: character-dave, type: guest }
+      - { id: character-jim-paxton, type: guest }
+      - { id: character-gale, type: guest }
+      - { id: character-ant-thony, type: guest }
+      - { id: story-place-milgrom-hotel, type: guest }
+      - { id: item-luiss-van, type: guest }
+      - { id: item-pym-particles, type: guest }
+      - { id: item-ant-communicator, type: guest }
+      - { id: character-ernesto, type: flashback }
+      - { id: character-carlos, type: flashback }
+      - { id: character-emily, type: flashback }
+      - { id: character-cassie-lang, type: mentioned }
+    events:
+      - { who: character-ant-man, kind: becomes, text: He puts on Hank Pym’s suit and shrinks for the first time., source: { ref: source-mcu-wiki, locator: Ant-Man Suit } }
+    custody:
+      - { item: item-ant-mans-suit, holder: character-ant-man, how: taken, from: character-hank-pym, text: He opens the safe and carries it off., source: { ref: source-mcu-wiki, locator: Ant-Man Suit } }
+      - { item: item-ant-mans-suit, holder: character-hank-pym, how: given, from: character-ant-man, text: Scott breaks in again to put it back., source: { ref: source-mcu-wiki, locator: Escape from the San Francisco Police Station } }
+      - { item: item-ant-mans-suit, holder: character-ant-man, how: given, from: character-hank-pym, text: "Ants carry it into his cell, and he walks out under the bars.", source: { ref: source-mcu-wiki, locator: Escape from the San Francisco Police Station } }
+    locations:
+      - { who: character-ant-man, place: story-place-pym-house }
+      - { who: character-hank-pym, place: story-place-pym-house }
+      - { who: character-hope-van-dyne, place: story-place-pym-house }
+      - { who: character-ant-man, place: story-place-milgrom-hotel }
+      - { who: character-luis, place: story-place-milgrom-hotel }
+    filming:
+      - place: place-riviera-hotel
+        depicts: The hotel where he tries on the suit
+        source: { ref: source-movie-locations-ant-man }
+      - place: place-lombard-street
+        depicts: A street that he is blown over on an ant
+        source: { ref: source-mcu-location-scout, locator: Streets of San Francisco }
+      - place: place-atlanta-central-library
+        depicts: Streets of San Francisco in the chase
+        source: { ref: source-mcu-location-scout, locator: Streets of San Francisco }
+        note: The tram was filmed here too.
+      - place: place-city-cafe-fayetteville
+        depicts: The wine tasting in Luis’s story
+        source: { ref: source-mcu-location-scout, locator: Luis Story – Wine Tasting }
+      - place: place-kiwanis-park
+        depicts: The softball game in Luis’s story
+        source: { ref: source-mcu-location-scout, locator: Luis Story – Baseball Field }
+
+  - id: film-ant-man-2015/training
+    name: '{Scott Lang|character-ant-man} learns to be Ant-Man'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Summer 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 146–149, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Hank Pym|character-hank-pym} wants him to steal {Cross|character-darren-cross}’s suit before it is sold.
+      {Hope|character-hope-van-dyne} teaches him to fight and to talk to ants. She is angry that her father won’t send
+      her. Hank tells her at last how {her mother|character-janet-van-dyne} died, and why he can’t bear to lose her as
+      well. He warns Scott never to switch off the part of the suit that stops him shrinking for ever.
+    facts_source: { ref: source-mcu-wiki, locator: Hank Pym }
+    appears:
+      - { id: character-ant-man, type: lead }
+      - { id: character-hank-pym, type: lead }
+      - { id: character-hope-van-dyne, type: lead }
+      - { id: item-ant-mans-suit, type: supporting }
+      - { id: story-place-pym-house, type: supporting }
+      - { id: character-ant-thony, type: guest }
+      - { id: item-pym-discs, type: guest }
+      - { id: item-ant-communicator, type: guest }
+      - { id: item-pym-particles, type: guest }
+      - { id: character-darren-cross, type: guest }
+      - { id: item-yellowjacket-suit, type: guest }
+      - { id: character-janet-van-dyne, type: mentioned }
+      - { id: group-avengers, type: mentioned }
+      - { id: story-place-quantum-realm, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+      - { id: story-place-sokovia, type: mentioned }
+      - { id: story-place-novi-grad, type: mentioned }
+      - { id: character-cassie-lang, type: mentioned }
+      - { id: group-stark-industries, type: mentioned }
+      - { id: group-hydra, type: mentioned }
+      - { id: group-shield, type: mentioned }
+      - { id: group-pym-technologies, type: mentioned }
+    custody:
+      - { item: item-ant-mans-suit, holder: character-ant-man, how: kept, text: He runs at a keyhole in it until he gets through., source: { ref: source-mcu-wiki, locator: Ant-Man Suit } }
+      - { item: item-pym-discs, holder: character-ant-man, how: given, text: Hank gives him discs to throw., source: { ref: source-mcu-wiki, locator: Ant-Man Suit } }
+      - { item: item-ant-communicator, holder: character-ant-man, how: given, text: It lets him speak to the ants., source: { ref: source-mcu-wiki, locator: EMP Communication Device } }
+    locations:
+      - { who: character-ant-man, place: story-place-pym-house }
+      - { who: character-hank-pym, place: story-place-pym-house }
+      - { who: character-hope-van-dyne, place: story-place-pym-house }
+    filming:
+      unknown: true
+      note: The outside of Hank’s house is a real home in San Francisco, so it isn’t listed here. The rooms were built in a studio.
+
+  - id: film-ant-man-2015/compound
+    name: '{Ant-Man|character-ant-man} fights {the Falcon|character-falcon}'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Summer 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 146–149, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Hank Pym|character-hank-pym} needs {a device|item-signal-decoy} that he left in an old Stark warehouse. It turns
+      out to be {the Avengers’ new base|story-place-avengers-compound}, and Sam Wilson is on guard. Scott is polite,
+      then gets inside Sam’s wings and pulls the wires. Sam asks that {Steve|character-captain-america} never be told.
+    facts_source: { ref: source-mcu-wiki, locator: Duel at the Avengers Compound }
+    appears:
+      - { id: character-ant-man, type: lead }
+      - { id: character-falcon, type: lead }
+      - { id: story-place-avengers-compound, type: supporting }
+      - { id: item-signal-decoy, type: supporting }
+      - { id: item-ant-mans-suit, type: supporting }
+      - { id: character-hank-pym, type: guest }
+      - { id: character-hope-van-dyne, type: guest }
+      - { id: character-ant-thony, type: guest }
+      - { id: item-falcons-wings, type: guest }
+      - { id: character-captain-america, type: mentioned }
+      - { id: character-black-widow, type: mentioned }
+      - { id: group-avengers, type: mentioned }
+      - { id: group-stark-industries, type: mentioned }
+      - { id: character-howard-stark, type: mentioned }
+    custody:
+      - { item: item-signal-decoy, holder: character-ant-man, how: taken, text: He shrinks it and carries it off., source: { ref: source-mcu-wiki, locator: Signal Decoy } }
+      - { item: item-falcons-wings, holder: character-falcon, how: kept, after: film-avengers-age-of-ultron-2015/new-avengers, text: Ant-Man climbs inside and breaks them., source: { ref: source-mcu-wiki, locator: Duel at the Avengers Compound } }
+      - { item: item-ant-mans-suit, holder: character-ant-man, how: kept, text: He wins his first real fight in it., source: { ref: source-mcu-wiki, locator: Ant-Man Suit } }
+    locations:
+      - { who: character-ant-man, place: story-place-avengers-compound }
+      - { who: character-falcon, place: story-place-avengers-compound }
+      - { who: item-signal-decoy, place: story-place-avengers-compound }
+    membership:
+      - { who: character-falcon, group: group-avengers, how: member }
+    filming:
+      unknown: true
+      note: One guide says that the fight was filmed in a field near the studio outside Atlanta, but it isn’t sure which field.
+
+  - id: film-ant-man-2015/heist
+    name: '{Ant-Man|character-ant-man} breaks into {Pym Technologies|story-place-pym-technologies-headquarters}'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Summer 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 146–149, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Luis|character-luis}, {Kurt|character-kurt-goreshter} and {Dave|character-dave} help him in through the water
+      pipes, and an army of ants wrecks the computers. But {Cross|character-darren-cross} is waiting. He is selling
+      {his suit|item-yellowjacket-suit} to {Hydra|group-hydra}, and he wants the Ant-Man suit too. Scott breaks out,
+      {Hank|character-hank-pym} is shot, and the whole building shrinks to nothing. One buyer,
+      {Mitchell Carson|character-mitchell-carson}, gets away with some of {the particles|item-pym-particles}.
+    facts_source: { ref: source-mcu-wiki, locator: Infiltration into Pym Technologies Headquarters }
+    appears:
+      - { id: character-ant-man, type: lead }
+      - { id: character-hank-pym, type: supporting }
+      - { id: character-hope-van-dyne, type: supporting }
+      - { id: character-darren-cross, type: supporting }
+      - { id: character-luis, type: supporting }
+      - { id: item-yellowjacket-suit, type: supporting }
+      - { id: item-ant-mans-suit, type: supporting }
+      - { id: story-place-pym-technologies-headquarters, type: supporting }
+      - { id: item-pym-particles, type: supporting }
+      - { id: character-kurt-goreshter, type: guest }
+      - { id: character-dave, type: guest }
+      - { id: character-mitchell-carson, type: guest }
+      - { id: character-jim-paxton, type: guest }
+      - { id: character-gale, type: guest }
+      - { id: character-ant-thony, type: guest }
+      - { id: group-hydra, type: guest }
+      - { id: group-ten-rings, type: guest }
+      - { id: item-pym-discs, type: guest }
+      - { id: item-hank-pyms-tank, type: guest }
+      - { id: item-luiss-van, type: guest }
+      - { id: item-ant-communicator, type: guest }
+      - { id: item-signal-decoy, type: guest }
+      - { id: group-pym-technologies, type: guest }
+    events:
+      - { who: story-place-pym-technologies-headquarters, kind: destroyed, text: The bombs that Scott planted make it collapse in on itself until nothing is left., source: { ref: source-mcu-wiki, locator: Pym Technologies Headquarters } }
+      - { who: character-ant-thony, kind: dies, text: Cross shoots him down while Scott is riding him., source: { ref: source-mcu-wiki, locator: Ant-thony } }
+    custody:
+      - { item: item-yellowjacket-suit, holder: character-darren-cross, how: kept, text: He puts it on when the sale goes wrong., source: { ref: source-mcu-wiki, locator: Yellowjacket Suit } }
+      - { item: item-ant-mans-suit, holder: character-ant-man, how: kept, text: "Cross wants to sell it, but never gets it off him.", source: { ref: source-mcu-wiki, locator: Ant-Man Suit } }
+      - { item: item-pym-particles, holder: character-mitchell-carson, how: taken, from: character-darren-cross, text: He runs with a tube of Cross’s version., source: { ref: source-mcu-wiki, locator: Mitchell Carson } }
+      - { item: item-hank-pyms-tank, holder: character-hank-pym, how: held, text: It is a real tank. He makes it big again and drives out through the wall., source: { ref: source-mcu-wiki, locator: Shrunken Tank } }
+    locations:
+      - { who: character-ant-man, place: story-place-pym-technologies-headquarters }
+      - { who: character-hank-pym, place: story-place-pym-technologies-headquarters }
+      - { who: character-hope-van-dyne, place: story-place-pym-technologies-headquarters }
+      - { who: character-darren-cross, place: story-place-pym-technologies-headquarters }
+      - { who: character-luis, place: story-place-pym-technologies-headquarters }
+      - { who: character-mitchell-carson, place: story-place-pym-technologies-headquarters }
+    membership:
+      - { who: character-mitchell-carson, group: group-hydra, how: member, source: { ref: source-mcu-wiki, locator: Mitchell Carson } }
+      - { who: character-darren-cross, group: group-pym-technologies, how: member, source: { ref: source-mcu-wiki, locator: Pym Technologies } }
+      - { who: character-hope-van-dyne, group: group-pym-technologies, how: member, source: { ref: source-mcu-wiki, locator: Pym Technologies } }
+    filming:
+      - place: place-old-georgia-archives
+        depicts: The building that shrinks to nothing
+        source: { ref: source-mcu-location-scout, locator: "Pym Technologies, San Francisco" }
+      - place: place-treasure-island
+        depicts: The road by the water where the van waits
+        source: { ref: source-mcu-location-scout, locator: "Pym Technologies, San Francisco" }
+
+  - id: film-ant-man-2015/quantum-realm
+    name: '{Ant-Man|character-ant-man} shrinks out of the world to save {Cassie|character-cassie-lang}'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Summer 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 146–149, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Cross|character-darren-cross} goes to {the house|story-place-paxtons-house} where Scott’s daughter lives and
+      takes her prisoner. They fight on her toy railway. The only way into {Cross’s suit|item-yellowjacket-suit} is to
+      become smaller than an atom, so Scott does what {Hank|character-hank-pym} told him never to do. He falls into
+      {the Quantum Realm|story-place-quantum-realm}. Then he hears Cassie, and finds a way back. So perhaps
+      {Hank’s wife|character-janet-van-dyne} is alive too.
+    facts_source: { ref: source-mcu-wiki, locator: Duel at Jim Paxton's House }
+    appears:
+      - { id: character-ant-man, type: lead }
+      - { id: character-darren-cross, type: lead }
+      - { id: character-cassie-lang, type: supporting }
+      - { id: character-jim-paxton, type: supporting }
+      - { id: item-ant-mans-suit, type: supporting }
+      - { id: item-yellowjacket-suit, type: supporting }
+      - { id: story-place-paxtons-house, type: supporting }
+      - { id: story-place-quantum-realm, type: supporting }
+      - { id: character-maggie-lang, type: guest }
+      - { id: character-gale, type: guest }
+      - { id: character-luis, type: guest }
+      - { id: character-kurt-goreshter, type: guest }
+      - { id: character-dave, type: guest }
+      - { id: item-luiss-van, type: guest }
+      - { id: item-pym-discs, type: guest }
+      - { id: character-hope-van-dyne, type: guest }
+      - { id: character-hank-pym, type: guest }
+      - { id: item-cassies-rabbit, type: guest }
+      - { id: character-janet-van-dyne, type: mentioned }
+    events:
+      - { who: character-darren-cross, kind: missing, text: "His broken suit folds him up smaller and smaller, until there is nothing left to see.", source: { ref: source-mcu-wiki, locator: Duel at Jim Paxton's House } }
+    custody:
+      - { item: item-yellowjacket-suit, holder: nobody, how: destroyed, from: character-darren-cross, text: Scott wrecks it from the inside., source: { ref: source-mcu-wiki, locator: Yellowjacket Suit } }
+      - { item: item-ant-mans-suit, holder: character-ant-man, how: kept, text: "He mends it with one of the growing discs, just in time.", source: { ref: source-mcu-wiki, locator: Ant-Man Suit } }
+    locations:
+      - { who: character-darren-cross, place: story-place-paxtons-house }
+      - { who: character-cassie-lang, place: story-place-paxtons-house }
+      - { who: character-jim-paxton, place: story-place-paxtons-house }
+      - { who: character-maggie-lang, place: story-place-paxtons-house }
+      - { who: character-ant-man, place: story-place-quantum-realm, source: { ref: source-mcu-wiki, locator: Quantum Realm } }
+    filming:
+      unknown: true
+      note: The house is a real home near Atlanta, so it isn’t listed here.
+
+  - id: film-ant-man-2015/afterwards
+    name: '{The Avengers|group-avengers} are looking for {Ant-Man|character-ant-man}'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Summer 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 146–149, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Paxton|character-jim-paxton} keeps Scott out of prison, and he is part of {Cassie|character-cassie-lang}’s family
+      again. {Luis|character-luis} has a long story to tell, and at the end of it {Sam Wilson|character-falcon} wants to
+      find a man who can shrink. In a scene during the credits {Hank|character-hank-pym} shows
+      {Hope|character-hope-van-dyne} {a suit with wings|item-wasp-suit} that he and her mother had been making. It was
+      always going to be hers.
+    facts_source: { ref: source-mcu-wiki, locator: Ant-Man }
+    appears:
+      - { id: character-ant-man, type: lead }
+      - { id: character-luis, type: supporting }
+      - { id: character-hope-van-dyne, type: supporting }
+      - { id: character-hank-pym, type: supporting }
+      - { id: character-cassie-lang, type: supporting }
+      - { id: character-jim-paxton, type: supporting }
+      - { id: character-maggie-lang, type: supporting }
+      - { id: item-wasp-suit, type: guest }
+      - { id: character-gale, type: guest }
+      - { id: story-place-paxtons-house, type: guest }
+      - { id: story-place-pym-house, type: guest }
+      - { id: item-luiss-van, type: guest }
+      - { id: character-ignacio, type: flashback }
+      - { id: character-falcon, type: flashback }
+      - { id: group-avengers, type: mentioned }
+      - { id: character-janet-van-dyne, type: mentioned }
+      - { id: character-spider-man/616, type: mentioned }
+      - { id: story-place-quantum-realm, type: mentioned }
+    custody:
+      - { item: item-wasp-suit, holder: character-hank-pym, how: held, text: "He has kept it behind a wall, not quite finished.", source: { ref: source-mcu-wiki, locator: Wasp Suit } }
+      - { item: item-wasp-suit, holder: character-hope-van-dyne, how: given, from: character-hank-pym, text: He tells her that it is time to finish it., source: { ref: source-mcu-wiki, locator: Wasp Suit } }
+    locations:
+      - { who: character-ant-man, place: story-place-paxtons-house }
+      - { who: character-cassie-lang, place: story-place-paxtons-house }
+      - { who: character-jim-paxton, place: story-place-paxtons-house }
+      - { who: character-maggie-lang, place: story-place-paxtons-house }
+      - { who: character-hope-van-dyne, place: story-place-pym-house }
+      - { who: character-hank-pym, place: story-place-pym-house }
+      - { who: item-wasp-suit, place: story-place-pym-house }
+    membership:
+      - { who: character-falcon, group: group-avengers, how: member }
+    filming:
+      - place: place-chinatown-los-angeles
+        depicts: The street where Luis tells his story
+        source: { ref: source-mcu-location-scout, locator: Luis Story – Chinatown }
+      - place: place-buena-vista-park-burbank
+        depicts: The park in Luis’s story
+        source: { ref: source-mcu-location-scout, locator: Luis Story – Park }
+
+  - id: film-ant-man-2015/bucky-found
+    name: '{Captain America|character-captain-america} has found {Bucky|character-bucky-barnes}'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year }
+    placement: fan-placed
+    source: { ref: source-mcu-wiki, locator: Ant-Man (film) }
+    note: >-
+      This is a scene after the credits, cut from the film Captain America: Civil War, which hasn’t been entered yet.
+      Bucky’s metal arm is stuck in a machine. Steve can’t ask {Tony Stark|character-iron-man} for help, because of
+      something called the accords. {Sam Wilson|character-falcon} knows somebody: {Ant-Man|character-ant-man}. No
+      official source we found dates the scene, so it is placed with Civil War, as the wiki does: a year after the rest
+      of this film.
+    facts_source: { ref: source-mcu-wiki, locator: Ant-Man (film) }
+    appears:
+      - { id: character-falcon, type: lead }
+      - { id: character-captain-america, type: cameo, source: { ref: source-wikipedia-ant-man, locator: Cast } }
+      - { id: character-bucky-barnes, type: cameo, source: { ref: source-wikipedia-ant-man, locator: Cast } }
+      - { id: item-winter-soldiers-arm, type: guest }
+      - { id: character-iron-man, type: mentioned }
+      - { id: character-ant-man, type: mentioned }
+    custody:
+      - { item: item-winter-soldiers-arm, holder: character-bucky-barnes, how: kept, text: It is held fast in a vice., source: { ref: source-mcu-wiki, locator: Winter Soldier } }
+    filming:
+      unknown: true
+      note: The guides don’t say where this scene was filmed.

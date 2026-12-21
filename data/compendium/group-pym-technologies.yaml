@@ -1,0 +1,6 @@
+id: group-pym-technologies
+type: group
+name: Pym Technologies
+description: The company that Hank Pym started, and was thrown out of.
+source: { ref: source-mcu-wiki, locator: Pym Technologies }
+related: [character-hank-pym, character-darren-cross]

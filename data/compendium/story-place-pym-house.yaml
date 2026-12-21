@@ -1,0 +1,6 @@
+id: story-place-pym-house
+type: place
+name: Hank Pym’s house
+description: An old house in San Francisco with a very big safe in the basement.
+source: { ref: source-mcu-wiki, locator: Pym Residence }
+related: [character-hank-pym]

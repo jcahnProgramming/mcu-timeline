@@ -1,0 +1,6 @@
+id: item-yellowjacket-suit
+type: item
+name: The Yellowjacket suit
+description: Darren Cross’s own shrinking suit, built as a weapon.
+source: { ref: source-mcu-wiki, locator: The Yellowjacket suit }
+related: [character-darren-cross]

@@ -1,0 +1,7 @@
+id: character-ignacio
+type: character
+name: Ignacio
+description: Another cousin of Luis, who meets a writer in a bar.
+played_by: Danny Vasquez
+source: { ref: source-mcu-wiki, locator: Ignacio (Cousin) }
+related: [character-luis]

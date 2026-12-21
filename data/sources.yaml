@@ -445,3 +445,13 @@
   name: "Wikipedia: Avengers: Age of Ultron"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron
+
+- id: source-wikipedia-ant-man
+  name: "Wikipedia: Ant-Man (film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Ant-Man_(film)
+
+- id: source-movie-locations-ant-man
+  name: "The Worldwide Guide to Movie Locations: Ant-Man"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/a/Ant-Man.php

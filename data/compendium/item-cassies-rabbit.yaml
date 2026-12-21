@@ -1,0 +1,6 @@
+id: item-cassies-rabbit
+type: item
+name: Cassie’s ugly rabbit
+description: A toy rabbit so ugly that a child loves it at once.
+source: { ref: source-mcu-wiki, locator: Hideous Rabbit }
+related: [character-cassie-lang]

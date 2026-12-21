@@ -1,0 +1,6 @@
+id: item-wasp-suit
+type: item
+name: The new Wasp suit
+description: A shrinking suit with wings that Hank Pym never finished.
+source: { ref: source-mcu-wiki, locator: Wasp Suit }
+related: [character-hank-pym]

@@ -1,0 +1,6 @@
+id: story-place-pym-technologies-headquarters
+type: place
+name: Pym Technologies’ headquarters
+description: A big white building on an island in San Francisco Bay.
+source: { ref: source-mcu-wiki, locator: Pym Technologies Headquarters }
+related: [group-pym-technologies]

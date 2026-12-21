@@ -1,0 +1,7 @@
+id: character-cassie-lang
+type: character
+name: Cassie Lang
+description: Scott Lang’s young daughter.
+played_by: Abby Ryder Fortson
+source: { ref: source-mcu-wiki, locator: Cassie Lang }
+related: [character-ant-man]

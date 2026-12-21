@@ -1,0 +1,7 @@
+id: item-pym-particles
+type: item
+name: Pym particles
+aliases: [Cross particles]
+description: What Hank Pym discovered. They make things smaller or bigger.
+source: { ref: source-mcu-wiki, locator: Pym particles }
+related: [character-hank-pym]

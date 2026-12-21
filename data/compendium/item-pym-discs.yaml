@@ -1,0 +1,7 @@
+id: item-pym-discs
+type: item
+name: Pym’s throwing discs
+aliases: [Pym Particle Discs]
+description: Small discs that shrink or grow whatever they hit.
+source: { ref: source-mcu-wiki, locator: Pym Particles }
+related: [item-pym-particles]

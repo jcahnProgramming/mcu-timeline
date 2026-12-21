@@ -1,0 +1,8 @@
+id: character-gale
+type: character
+name: Gale
+description: A San Francisco policeman who works with Paxton.
+played_by: Wood Harris
+emblem: { pattern: grid }
+source: { ref: source-mcu-wiki, locator: Gale }
+related: [character-jim-paxton]

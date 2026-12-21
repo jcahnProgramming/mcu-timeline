@@ -1,0 +1,6 @@
+id: story-place-paxtons-house
+type: place
+name: The Paxtons’ house
+description: The house in San Francisco where Cassie Lang lives.
+source: { ref: source-mcu-wiki, locator: Jim Paxton's House }
+related: [character-cassie-lang]

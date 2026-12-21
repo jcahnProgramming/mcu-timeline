@@ -1,0 +1,6 @@
+id: group-vistacorp
+type: group
+name: VistaCorp
+description: The company that Scott Lang worked for before he went to prison.
+source: { ref: source-mcu-wiki, locator: VistaCorp }
+related: [character-geoff-zorick]

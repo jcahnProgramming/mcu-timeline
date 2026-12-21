@@ -1,0 +1,7 @@
+id: character-frank-pym-technologies
+type: character
+name: Frank
+description: One of the bosses at Pym Technologies.
+played_by: Joe Chrest
+source: { ref: source-mcu-wiki, locator: Frank (Pym Technologies) }
+related: [group-pym-technologies]

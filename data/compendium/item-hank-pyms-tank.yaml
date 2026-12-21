@@ -1,0 +1,6 @@
+id: item-hank-pyms-tank
+type: item
+name: Hank Pym’s tank key ring
+description: A key ring with a tiny tank on it.
+source: { ref: source-mcu-wiki, locator: Shrunken Tank }
+related: [character-hank-pym]

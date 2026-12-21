@@ -1,0 +1,8 @@
+id: character-janet-van-dyne
+type: character
+name: Janet van Dyne
+aliases: [{ name: Wasp, revealed_by: film-ant-man-2015 }]
+description: Hank Pym’s wife and Hope’s mother.
+played_by: Hayley Lovitt
+source: { ref: source-mcu-wiki, locator: Janet van Dyne }
+related: [character-hank-pym, character-hope-van-dyne]

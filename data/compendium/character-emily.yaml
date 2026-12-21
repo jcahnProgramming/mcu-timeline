@@ -1,0 +1,7 @@
+id: character-emily
+type: character
+name: Emily
+description: The housekeeper of a rich old man in San Francisco.
+played_by: Lyndsi LaRose
+source: { ref: source-mcu-wiki, locator: Emily (Housekeeper) }
+related: [character-carlos]

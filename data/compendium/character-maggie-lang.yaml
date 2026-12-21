@@ -1,0 +1,7 @@
+id: character-maggie-lang
+type: character
+name: Maggie Lang
+description: Cassie’s mother, who used to be married to Scott Lang.
+played_by: Judy Greer
+source: { ref: source-mcu-wiki, locator: Maggie Lang }
+related: [character-cassie-lang]

@@ -1,0 +1,8 @@
+id: character-ernesto
+type: character
+name: Ernesto
+description: Luis’s cousin, who hears about a safe worth breaking into.
+played_by: Nicholas Barrera
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Ernesto (Cousin) }
+related: [character-luis]

@@ -1,0 +1,7 @@
+id: character-jim-paxton
+type: character
+name: Jim Paxton
+description: A San Francisco policeman who is engaged to Maggie Lang.
+played_by: Bobby Cannavale
+source: { ref: source-mcu-wiki, locator: Jim Paxton }
+related: [character-maggie-lang]

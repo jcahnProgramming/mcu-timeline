@@ -1911,3 +1911,116 @@
     latitude: 52.6203
     longitude: 1.2347
     source: { ref: source-wikipedia-coordinates, locator: Sainsbury Centre for Visual Arts }
+
+- id: place-vista-point
+  name: Golden Gate Bridge Vista Point
+  kind: on-location
+  city: Sausalito
+  region: California
+  country: United States
+  coordinates:
+    latitude: 37.8322873
+    longitude: -122.4796360
+    source: { ref: source-openstreetmap, locator: node 469707993 }
+
+- id: place-riviera-hotel
+  name: Riviera Hotel
+  kind: on-location
+  city: San Francisco
+  region: California
+  country: United States
+  coordinates:
+    latitude: 37.7851342
+    longitude: -122.4126828
+    source: { ref: source-openstreetmap, locator: way 260126016 }
+
+- id: place-lombard-street
+  name: Lombard Street
+  kind: on-location
+  city: San Francisco
+  region: California
+  country: United States
+  coordinates:
+    latitude: 37.8021196
+    longitude: -122.4187160
+    source: { ref: source-openstreetmap, locator: node 4972243722 }
+  note: The pin is the steep part with the bends.
+
+- id: place-atlanta-central-library
+  name: Atlanta Central Library
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.7577445
+    longitude: -84.3884598
+    source: { ref: source-openstreetmap, locator: way 192941643 }
+  note: The scenes were shot in the streets round it, not inside.
+
+- id: place-old-georgia-archives
+  name: Old Georgia Archives Building
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.7458874
+    longitude: -84.3876320
+    source: { ref: source-openstreetmap, locator: way 563545715 }
+  note: The building has been pulled down. The pin is its address.
+
+- id: place-treasure-island
+  name: Treasure Island
+  kind: on-location
+  city: San Francisco
+  region: California
+  country: United States
+  coordinates:
+    latitude: 37.825
+    longitude: -122.371
+    source: { ref: source-wikipedia-coordinates, locator: "Treasure Island, San Francisco" }
+
+- id: place-city-cafe-fayetteville
+  name: City Café and Bakery
+  kind: on-location
+  city: Fayetteville
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.4462379
+    longitude: -84.4556613
+    source: { ref: source-openstreetmap, locator: way 1159535520 }
+
+- id: place-kiwanis-park
+  name: Kiwanis Park
+  kind: on-location
+  city: Fayetteville
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.4223078
+    longitude: -84.4677088
+    source: { ref: source-openstreetmap, locator: way 34774147 }
+
+- id: place-chinatown-los-angeles
+  name: Chinatown
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.062888
+    longitude: -118.23789
+    source: { ref: source-wikipedia-coordinates, locator: "Chinatown, Los Angeles" }
+
+- id: place-buena-vista-park-burbank
+  name: Buena Vista Park
+  kind: on-location
+  city: Burbank
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.1517407
+    longitude: -118.3288548
+    source: { ref: source-openstreetmap, locator: way 429100046 }

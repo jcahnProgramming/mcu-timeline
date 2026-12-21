@@ -13,12 +13,12 @@ export const MARK_HEIGHT = 22
 const LANE_PADDING = 20
 /** Labels stop at the first; bare shapes may go on to the second before anything is counted in a "+N". */
 const LABEL_ROWS = 8
-const MAX_ROWS = 12
+const MAX_ROWS = 16
 /**
  * A lane where every shape gets its label may be taller than that: then none is waiting for the room. The parts of one year
- * need a row each, however far you zoom in, and 2014 alone has 16.
+ * need a row each, however far you zoom in, and 2015 alone has 18.
  */
-const ALL_LABELLED_ROWS = 18
+const ALL_LABELLED_ROWS = 20
 const DIAMOND_WIDTH = 20
 const MIN_WIDTH = 22
 /**

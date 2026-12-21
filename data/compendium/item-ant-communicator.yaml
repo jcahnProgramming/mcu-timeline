@@ -1,0 +1,7 @@
+id: item-ant-communicator
+type: item
+name: Hank Pym’s ant communicator
+aliases: [EMP Communication Device]
+description: A small device worn by the ear that lets its wearer tell ants what to do.
+source: { ref: source-mcu-wiki, locator: EMP Communication Device }
+related: [character-hank-pym]

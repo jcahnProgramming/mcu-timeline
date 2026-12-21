@@ -1,0 +1,6 @@
+id: item-signal-decoy
+type: item
+name: Hank Pym’s signal decoy
+description: A device that gets a signal past anything meant to block it.
+source: { ref: source-mcu-wiki, locator: Signal Decoy }
+related: [character-hank-pym]

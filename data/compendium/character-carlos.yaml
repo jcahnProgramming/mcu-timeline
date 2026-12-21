@@ -1,0 +1,8 @@
+id: character-carlos
+type: character
+name: Carlos
+description: A man who plays softball with Luis’s cousin.
+played_by: Carlos Aviles
+emblem: { pattern: rings }
+source: { ref: source-mcu-wiki, locator: Carlos (Third Strikers) }
+related: [character-ernesto]

@@ -1,0 +1,7 @@
+id: character-luis
+type: character
+name: Luis
+description: Scott Lang’s best friend, who can’t tell a short story.
+played_by: Michael Peña
+source: { ref: source-mcu-wiki, locator: Luis }
+related: [character-ant-man]

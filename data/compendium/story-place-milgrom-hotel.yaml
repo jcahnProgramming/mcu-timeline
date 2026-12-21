@@ -1,0 +1,6 @@
+id: story-place-milgrom-hotel
+type: place
+name: The Milgrom Hotel
+description: A cheap hotel in San Francisco where Luis lives.
+source: { ref: source-mcu-wiki, locator: The Milgrom Hotel }
+related: [character-luis]
