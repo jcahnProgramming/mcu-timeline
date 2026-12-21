@@ -1,0 +1,7 @@
+id: character-rebeca
+type: character
+name: Rebeca
+description: A guest at Tony Stark’s birthday party, spelled with one C.
+played_by: Anya Monzikova
+source: { ref: source-mcu-wiki, locator: Rebeca }
+related: [character-rebecca]

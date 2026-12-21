@@ -1,0 +1,7 @@
+id: item-hammer-drones
+type: item
+name: Hammer drones
+description: Robot soldiers made at Hammer Industries.
+emblem: { monogram: HD }
+source: { ref: source-mcu-wiki, locator: Hammer Drone }
+related: [group-hammer-industries]

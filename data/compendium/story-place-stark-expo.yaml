@@ -1,0 +1,7 @@
+id: story-place-stark-expo
+type: place
+name: The Stark Expo
+description: The year-long fair of inventions that Tony Stark holds in Queens, New York.
+emblem: { monogram: SE }
+source: { ref: source-mcu-wiki, locator: Stark Expo }
+related: [group-stark-industries]

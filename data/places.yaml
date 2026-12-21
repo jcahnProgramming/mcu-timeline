@@ -793,3 +793,149 @@
     latitude: 40.69
     longitude: -74.045
     source: { ref: source-wikipedia-coordinates, locator: "Liberty Island" }
+
+- id: place-flushing-meadows-corona-park
+  name: Flushing Meadows–Corona Park
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.745833
+    longitude: -73.844722
+    source: { ref: source-wikipedia-coordinates, locator: "Flushing Meadows–Corona Park" }
+
+- id: place-pasadena-masonic-temple
+  name: Pasadena Masonic Temple
+  kind: on-location
+  city: Pasadena
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.1423902
+    longitude: -118.1424968
+    source: { ref: source-openstreetmap, locator: "way 439089950" }
+
+- id: place-circuit-de-monaco
+  name: Circuit de Monaco
+  kind: on-location
+  city: Monte Carlo
+  region: Monaco
+  country: Monaco
+  coordinates:
+    latitude: 43.734722
+    longitude: 7.420556
+    source: { ref: source-wikipedia-coordinates, locator: "Circuit de Monaco" }
+
+- id: place-hotel-de-paris-monte-carlo
+  name: Hôtel de Paris Monte-Carlo
+  kind: on-location
+  city: Monte Carlo
+  region: Monaco
+  country: Monaco
+  coordinates:
+    latitude: 43.7389
+    longitude: 7.427
+    source: { ref: source-wikipedia-coordinates, locator: "Hôtel de Paris Monte-Carlo" }
+
+- id: place-lincoln-heights-jail
+  name: Lincoln Heights Jail
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.077472
+    longitude: -118.224875
+    source: { ref: source-wikipedia-coordinates, locator: "Lincoln Heights Jail" }
+
+- id: place-van-nuys-airport
+  name: Van Nuys Airport
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.209722
+    longitude: -118.49
+    source: { ref: source-wikipedia-coordinates, locator: "Van Nuys Airport" }
+
+- id: place-spacex-hawthorne
+  name: SpaceX, Hawthorne
+  kind: on-location
+  city: Hawthorne
+  region: California
+  country: United States
+  coordinates:
+    latitude: 33.9203632
+    longitude: -118.3280267
+    source: { ref: source-openstreetmap, locator: "way 161458786" }
+
+- id: place-randys-donuts
+  name: Randy’s Donuts
+  kind: on-location
+  city: Inglewood
+  region: California
+  country: United States
+  coordinates:
+    latitude: 33.9618
+    longitude: -118.3703
+    source: { ref: source-wikipedia-coordinates, locator: "Randy's Donuts" }
+
+- id: place-yum-yum-donuts-playa-del-rey
+  name: Yum Yum Donuts, Playa del Rey
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 33.9585818
+    longitude: -118.4388748
+    source: { ref: source-openstreetmap, locator: "node 8155179188" }
+
+- id: place-munger-research-center
+  name: Munger Research Center
+  kind: on-location
+  city: San Marino
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.1285659
+    longitude: -118.1120651
+    source: { ref: source-openstreetmap, locator: "way 1505606459" }
+  note: Part of the Huntington Library.
+
+- id: place-peacock-theater
+  name: Peacock Theater
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.0444
+    longitude: -118.2675
+    source: { ref: source-wikipedia-coordinates, locator: "Peacock Theater" }
+  note: It was called the Nokia Theatre, and later the Microsoft Theater.
+
+- id: place-westdrift-golf-course
+  name: Westdrift golf course
+  kind: on-location
+  city: Manhattan Beach
+  region: California
+  country: United States
+  coordinates:
+    latitude: 33.8988835
+    longitude: -118.3865998
+    source: { ref: source-openstreetmap, locator: "way 192168936" }
+  note: The hotel beside it was a Marriott when it was filmed.
+
+- id: place-mystery-mesa
+  name: Mystery Mesa
+  kind: on-location
+  city: Santa Clarita
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.4626
+    longitude: -118.4408
+    source: { ref: source-openstreetmap, locator: "way 1491364879" }

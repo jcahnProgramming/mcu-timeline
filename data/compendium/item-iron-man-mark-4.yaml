@@ -1,0 +1,7 @@
+id: item-iron-man-mark-4
+type: item
+name: The Mark IV armour
+description: The suit of armour Tony Stark wears to open the Stark Expo.
+emblem: { monogram: M4 }
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark IV" }
+related: [item-iron-man-armour, character-iron-man]

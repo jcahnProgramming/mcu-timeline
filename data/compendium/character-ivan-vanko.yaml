@@ -1,0 +1,15 @@
+id: character-ivan-vanko
+type: character
+name: Ivan Vanko
+aliases: [Whiplash]
+description: A Russian physicist who blames the Stark family for his father’s ruined life.
+played_by: Mickey Rourke
+source: { ref: source-mcu-wiki, locator: Ivan Vanko }
+related: [character-anton-vanko, character-iron-man]
+bio:
+  - revealed_by: film-iron-man-2-2010
+    text: >-
+      His father helped to invent the arc reactor and was thrown out of America for it. Ivan attacks {Tony
+      Stark|character-iron-man} at a race in Monaco with electric whips, is broken out of jail by {Justin
+      Hammer|character-justin-hammer}, and turns Hammer’s own machines on the Stark Expo.
+    source: { ref: source-wikipedia-iron-man-2 }

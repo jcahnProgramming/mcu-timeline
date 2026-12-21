@@ -6,3 +6,9 @@ description: A former spy and assassin who becomes one of the Avengers.
 played_by: Scarlett Johansson
 source: { ref: source-mcu-wiki, locator: Natasha Romanoff }
 related: [group-avengers]
+bio:
+  - revealed_by: film-iron-man-2-2010
+    text: >-
+      She first turns up as Natalie Rushman, {Tony Stark|character-iron-man}’s new assistant. She is really an agent of
+      {S.H.I.E.L.D.|group-shield}, sent to decide whether he should be one of {the Avengers|group-avengers}.
+    source: { ref: source-wikipedia-iron-man-2 }

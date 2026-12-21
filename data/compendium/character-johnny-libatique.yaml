@@ -1,0 +1,6 @@
+id: character-johnny-libatique
+type: character
+name: Johnny Libatique
+description: The cameraman on Howard Stark’s film about the Stark Expo.
+source: { ref: source-mcu-wiki, locator: Johnny Libatique }
+related: [character-howard-stark]

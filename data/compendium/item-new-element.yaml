@@ -1,0 +1,7 @@
+id: item-new-element
+type: item
+name: Tony Stark’s new element
+description: A metal that Howard Stark imagined and his son makes, to run the reactor in his chest.
+emblem: { monogram: NE }
+source: { ref: source-mcu-wiki, locator: Tony Stark's New Element }
+related: [character-iron-man, item-arc-reactor]

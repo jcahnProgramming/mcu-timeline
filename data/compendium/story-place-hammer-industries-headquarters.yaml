@@ -1,0 +1,6 @@
+id: story-place-hammer-industries-headquarters
+type: place
+name: Hammer Industries headquarters
+description: Justin Hammer’s factory in Queens, New York.
+source: { ref: source-mcu-wiki, locator: Hammer Industries Headquarters }
+related: [group-hammer-industries]

@@ -1,0 +1,7 @@
+id: item-iron-man-mark-6
+type: item
+name: The Mark VI armour
+description: A suit of Iron Man armour made to run on a new and stronger reactor.
+emblem: { monogram: M6 }
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark VI" }
+related: [item-iron-man-armour, character-iron-man]

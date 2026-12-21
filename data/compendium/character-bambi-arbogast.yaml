@@ -1,0 +1,7 @@
+id: character-bambi-arbogast
+type: character
+name: Bambi Arbogast
+description: The secretary to whoever runs Stark Industries.
+played_by: Margy Moore
+source: { ref: source-mcu-wiki, locator: Bambi Arbogast }
+related: [group-stark-industries]

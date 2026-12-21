@@ -1,0 +1,8 @@
+id: character-senator-stern
+type: character
+name: Senator Stern
+description: A US senator who wants Tony Stark to hand over his armour.
+played_by: Garry Shandling
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Stern }
+related: [character-iron-man]

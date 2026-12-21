@@ -1,0 +1,5 @@
+id: character-chas-chamberlain
+type: character
+name: Chas Chamberlain
+description: A US airman at Edwards Air Force Base.
+source: { ref: source-mcu-wiki, locator: Chas Chamberlain }

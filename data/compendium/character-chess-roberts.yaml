@@ -1,0 +1,7 @@
+id: character-chess-roberts
+type: character
+name: Chess Roberts
+description: A television reporter at the Stark Expo.
+played_by: Olivia Munn
+source: { ref: source-mcu-wiki, locator: Chess Roberts }
+related: [group-whih-world-news]

@@ -1,0 +1,14 @@
+id: character-justin-hammer
+type: character
+name: Justin Hammer
+description: A weapons maker who would do anything to beat Tony Stark.
+played_by: Sam Rockwell
+source: { ref: source-mcu-wiki, locator: Justin Hammer }
+related: [group-hammer-industries, character-iron-man]
+bio:
+  - revealed_by: film-iron-man-2-2010
+    text: >-
+      He gets the US military’s business once {Tony Stark|character-iron-man} stops selling weapons. Wanting armour as
+      good as Tony’s, he fakes {Ivan Vanko|character-ivan-vanko}’s death and hires him, and is arrested when Vanko’s
+      robots attack a crowd.
+    source: { ref: source-wikipedia-iron-man-2 }

@@ -1,0 +1,309 @@
+id: film-iron-man-2-2010
+name: Iron Man 2
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2010-05-07
+runtime_minutes: 125
+where_to_stream: [Disney+]
+story_order:
+  key: 6000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-iron-man-2-2010/moscow
+    name: '{Ivan Vanko|character-ivan-vanko} loses his father and plans revenge'
+    universe: universe-earth-616
+    when: { start: 2008, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-iron-man-2 }
+    note: >-
+      Ivan’s father, {Anton|character-anton-vanko}, dies in Moscow while {Tony Stark|character-iron-man} is on
+      television telling the world that he is Iron Man. Ivan starts to build {a weapon|item-whiplash-harness} from his
+      father’s plans. The date is fan-placed, from that broadcast. Marvel’s timeline book puts it in 2008. A caption
+      in this film says that only six months pass before the rest of the story, which doesn’t fit the book’s Spring
+      2010.
+    facts_source: { ref: source-mcu-wiki, locator: Iron Man 2 }
+    appears:
+      - { id: character-ivan-vanko, type: lead }
+      - { id: item-whiplash-harness, type: supporting }
+      - { id: item-arc-reactor, type: supporting }
+      - { id: character-anton-vanko, type: guest }
+      - { id: character-irina, type: guest }
+      - { id: character-iron-man, type: mentioned }
+      - { id: character-howard-stark, type: mentioned }
+      - { id: group-stark-industries, type: mentioned }
+    events:
+      - { who: character-anton-vanko, kind: dies, text: "He dies at home in Moscow, with his son beside him.", source: { ref: source-mcu-wiki, locator: Anton Vanko } }
+    custody:
+      - { item: item-whiplash-harness, holder: character-ivan-vanko, how: created, text: He builds it from his father’s plans for the arc reactor., source: { ref: source-mcu-wiki, locator: "Whiplash Armor: Mark I" } }
+    filming:
+      unknown: true
+      note: The guides say that Moscow was a studio backlot in Los Angeles and don’t say which. The two views of the real city are ordinary stock pictures.
+
+  - id: film-iron-man-2-2010/monaco
+    name: Tony’s own reactor is killing him, and Whiplash attacks
+    universe: universe-earth-616
+    when: { start: 2010, precision: year, as_stated: Spring 2010 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 77–88, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The metal in {Tony Stark|character-iron-man}’s chest {reactor|item-arc-reactor} is poisoning him, and he keeps
+      it to himself. He opens {the Stark Expo|story-place-stark-expo}, refuses to give the US government his armour
+      and puts {Pepper Potts|character-pepper-potts} in charge of his company. Whiplash is
+      {Ivan Vanko|character-ivan-vanko}, who comes for him at a motor race in Monaco.
+      {Justin Hammer|character-justin-hammer}, a rival weapons maker, then breaks Ivan out of jail.
+    facts_source: { ref: source-mcu-wiki, locator: Iron Man 2 }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-ivan-vanko, type: lead }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-justin-hammer, type: supporting }
+      - { id: character-senator-stern, type: supporting }
+      - { id: item-arc-reactor, type: supporting }
+      - { id: item-iron-man-mark-4, type: supporting }
+      - { id: item-iron-man-mark-5, type: supporting }
+      - { id: item-whiplash-harness, type: supporting }
+      - { id: story-place-stark-expo, type: supporting }
+      - { id: story-place-tony-starks-mansion, type: supporting }
+      - { id: group-stark-industries, type: supporting }
+      - { id: group-hammer-industries, type: supporting }
+      - { id: character-happy-hogan, type: supporting }
+      - { id: character-christine-everhart, type: guest }
+      - { id: character-lemieux, type: guest }
+      - { id: character-bambi-arbogast, type: guest }
+      - { id: character-chess-roberts, type: guest }
+      - { id: character-jack-hammer-industries, type: guest }
+      - { id: character-noel-chevalier, type: guest }
+      - { id: group-ten-rings, type: guest }
+      - { id: group-whih-world-news, type: guest }
+      - { id: item-dum-e, type: guest }
+      - { id: item-stark-robot-u, type: guest }
+      - { id: character-jarvis, type: voice }
+      - { id: character-howard-stark, type: mentioned }
+      - { id: character-anton-vanko, type: mentioned }
+      - { id: character-obadiah-stane, type: mentioned }
+      - { id: character-irina, type: mentioned }
+    events:
+      - { who: character-noel-chevalier, kind: dies, text: Ivan Vanko breaks his neck on the way out of jail., source: { ref: source-mcu-wiki, locator: Noel Chevalier } }
+    custody:
+      - { item: item-iron-man-mark-4, holder: character-iron-man, how: created, text: It replaces the suit that was wrecked in his fight with Stane., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark IV" } }
+      - { item: item-iron-man-mark-5, holder: character-iron-man, how: created, text: "Happy Hogan brings it to him on the race track, as a suitcase.", source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark V" } }
+      - { item: item-whiplash-harness, holder: character-iron-man, how: taken, from: character-ivan-vanko, text: He pulls out its reactor and crushes it., source: { ref: source-mcu-wiki, locator: "Whiplash Armor: Mark I" } }
+    locations:
+      - { who: character-iron-man, place: story-place-stark-expo }
+      - { who: character-happy-hogan, place: story-place-stark-expo }
+      - { who: character-chess-roberts, place: story-place-stark-expo }
+      - { who: item-iron-man-mark-4, place: story-place-stark-expo }
+      - { who: character-iron-man, place: story-place-tony-starks-mansion }
+      - { who: character-pepper-potts, place: story-place-tony-starks-mansion }
+      - { who: character-black-widow, place: story-place-tony-starks-mansion }
+      - { who: character-happy-hogan, place: story-place-tony-starks-mansion }
+      - { who: character-jarvis, place: story-place-tony-starks-mansion }
+      - { who: item-dum-e, place: story-place-tony-starks-mansion }
+      - { who: item-stark-robot-u, place: story-place-tony-starks-mansion }
+    membership:
+      - { who: character-iron-man, group: group-stark-industries, how: member }
+      - { who: character-pepper-potts, group: group-stark-industries, how: member }
+      - { who: character-happy-hogan, group: group-stark-industries, how: member }
+      - { who: character-bambi-arbogast, group: group-stark-industries, how: member }
+      - { who: character-black-widow, group: group-stark-industries, how: joined, source: { ref: source-mcu-wiki, locator: Natasha Romanoff } }
+      - { who: character-justin-hammer, group: group-hammer-industries, how: member }
+      - { who: character-jack-hammer-industries, group: group-hammer-industries, how: member }
+      - { who: character-chess-roberts, group: group-whih-world-news, how: member, source: { ref: source-mcu-wiki, locator: Chess Roberts } }
+    filming:
+      - place: place-flushing-meadows-corona-park
+        depicts: The grounds of the Stark Expo
+        source: { ref: source-movie-locations-iron-man-2 }
+        note: Seen from the air. Most of the Expo was made by computer.
+      - place: place-pasadena-masonic-temple
+        depicts: The hearing in Washington, D.C.
+        source: { ref: source-movie-locations-iron-man-2 }
+      - place: place-circuit-de-monaco
+        source: { ref: source-movie-locations-iron-man-2 }
+        note: The real track, without the cast. The fight was shot on a copy built in Downey, California.
+      - place: place-hotel-de-paris-monte-carlo
+        source: { ref: source-movie-locations-iron-man-2 }
+        note: The outside only. The inside was a studio set.
+      - place: place-lincoln-heights-jail
+        depicts: The jail that Vanko escapes from
+        source: { ref: source-movie-locations-iron-man-2 }
+      - place: place-van-nuys-airport
+        depicts: The hangar where Hammer meets Vanko
+        source: { ref: source-mcu-location-scout, locator: "Airplane Hangar, Monaco" }
+
+  - id: film-iron-man-2-2010/expo
+    name: Tony cures himself and fights drones at {the Stark Expo|story-place-stark-expo}
+    universe: universe-earth-616
+    when: { start: 2010, precision: year, as_stated: Spring 2010 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 77–88, via: source-wikipedia-mcu-timeline }
+    note: >-
+      After a birthday party gets out of hand, {James Rhodes|character-war-machine} takes
+      {one of the suits|item-iron-man-mark-2} from {Tony Stark|character-iron-man} for the US Air Force.
+      {Nick Fury|character-nick-fury} hands Tony {a box|item-howard-starks-box} that belonged to his father, with a
+      cure hidden in what it holds. {Ivan Vanko|character-ivan-vanko} is supposed to be building
+      {soldiers’ armour|item-hammer-drones} for {Justin Hammer|character-justin-hammer}, but has plans of his own.
+    facts_source: { ref: source-mcu-wiki, locator: Iron Man 2 }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-ivan-vanko, type: lead }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-justin-hammer, type: supporting }
+      - { id: character-nick-fury, type: supporting }
+      - { id: character-happy-hogan, type: supporting }
+      - { id: character-senator-stern, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: item-arc-reactor, type: supporting }
+      - { id: item-new-element, type: supporting }
+      - { id: item-howard-starks-box, type: supporting }
+      - { id: item-iron-man-mark-2, type: supporting }
+      - { id: item-iron-man-mark-4, type: supporting }
+      - { id: item-iron-man-mark-6, type: supporting }
+      - { id: item-war-machine-armour, type: supporting }
+      - { id: item-whiplash-armour, type: supporting }
+      - { id: item-hammer-drones, type: supporting }
+      - { id: story-place-stark-expo, type: supporting }
+      - { id: story-place-tony-starks-mansion, type: supporting }
+      - { id: story-place-hammer-industries-headquarters, type: supporting }
+      - { id: group-hammer-industries, type: supporting }
+      - { id: group-stark-industries, type: supporting }
+      - { id: character-phil-coulson, type: guest }
+      - { id: character-christine-everhart, type: guest }
+      - { id: character-bambi-arbogast, type: guest }
+      - { id: character-general-meade, type: guest }
+      - { id: character-julius-allen, type: guest }
+      - { id: character-jack-hammer-industries, type: guest }
+      - { id: character-rebeca, type: guest }
+      - { id: character-rebecca, type: guest }
+      - { id: character-troy-mcgatlin, type: guest }
+      - { id: character-chas-chamberlain, type: guest }
+      - { id: character-chess-roberts, type: guest }
+      - { id: item-ex-wife-missile, type: guest }
+      - { id: item-dum-e, type: guest }
+      - { id: item-stark-robot-u, type: guest }
+      - { id: story-place-stark-industries-headquarters, type: guest }
+      - { id: group-whih-world-news, type: guest }
+      - { id: character-jarvis, type: voice }
+      - { id: character-howard-stark, type: mentioned }
+      - { id: character-maria-stark, type: mentioned }
+      - { id: character-anton-vanko, type: mentioned }
+      - { id: character-johnny-libatique, type: mentioned }
+      - { id: character-irina, type: mentioned }
+      - { id: group-avengers, type: mentioned }
+      - { id: character-captain-america, type: mentioned }
+    events:
+      - { who: character-war-machine, kind: becomes, text: In a suit covered with guns he becomes War Machine., source: { ref: source-mcu-wiki, locator: James Rhodes } }
+      - { who: character-troy-mcgatlin, kind: dies, text: Vanko kills him when he is left to stand guard., source: { ref: source-mcu-wiki, locator: Troy McGatlin } }
+      - { who: character-ivan-vanko, kind: dies, text: "Beaten, he sets his suit to blow up.", source: { ref: source-mcu-wiki, locator: Ivan Vanko } }
+    custody:
+      - { item: item-iron-man-mark-2, holder: character-war-machine, how: taken, from: character-iron-man, text: "He puts it on to stop Tony at the party, and flies off in it.", source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark II" } }
+      - { item: item-iron-man-mark-2, holder: character-justin-hammer, how: given, from: character-war-machine, text: The Air Force has him cover it in weapons., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark II" } }
+      - { item: item-war-machine-armour, holder: character-justin-hammer, how: created, text: He builds it on top of Tony’s silver suit., source: { ref: source-mcu-wiki, locator: "War Machine Armor: Mark I" } }
+      - { item: item-war-machine-armour, holder: character-war-machine, how: given, from: character-justin-hammer, text: He wears it on stage at the Expo and keeps it afterwards., source: { ref: source-mcu-wiki, locator: "War Machine Armor: Mark I" } }
+      - { item: item-howard-starks-box, holder: group-shield, how: held, text: They have kept it since Howard Stark died., source: { ref: source-mcu-wiki, locator: Howard Stark’s S.H.I.E.L.D. Box } }
+      - { item: item-howard-starks-box, holder: character-iron-man, how: given, from: group-shield, text: Fury leaves it with him., source: { ref: source-mcu-wiki, locator: Howard Stark’s S.H.I.E.L.D. Box } }
+      - { item: item-new-element, holder: character-iron-man, how: created, text: "He makes it in his workshop, from a pattern hidden in his father’s model of the Expo.", source: { ref: source-mcu-wiki, locator: Tony Stark’s New Element } }
+      - { item: item-arc-reactor, holder: character-iron-man, how: created, text: A new one that runs on the new element and doesn’t poison him., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark VI" } }
+      - { item: item-iron-man-mark-6, holder: character-iron-man, how: created, text: He builds it to go with the new reactor., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark VI" } }
+      - { item: item-hammer-drones, holder: character-ivan-vanko, how: created, text: He turns Hammer’s suits into robots that only he controls., source: { ref: source-mcu-wiki, locator: Ivan Vanko } }
+      - { item: item-hammer-drones, holder: nobody, how: destroyed, from: character-ivan-vanko, text: Those that are left blow themselves up., source: { ref: source-mcu-wiki, locator: "Whiplash Armor: Mark II" } }
+      - { item: item-whiplash-armour, holder: character-ivan-vanko, how: created, text: He builds it in secret at Hammer’s factory., source: { ref: source-mcu-wiki, locator: "Whiplash Armor: Mark II" } }
+      - { item: item-whiplash-armour, holder: nobody, how: destroyed, from: character-ivan-vanko, text: It blows up with him inside., source: { ref: source-mcu-wiki, locator: "Whiplash Armor: Mark II" } }
+    locations:
+      - { who: character-iron-man, place: story-place-tony-starks-mansion }
+      - { who: character-pepper-potts, place: story-place-tony-starks-mansion }
+      - { who: character-war-machine, place: story-place-tony-starks-mansion }
+      - { who: character-black-widow, place: story-place-tony-starks-mansion }
+      - { who: character-nick-fury, place: story-place-tony-starks-mansion }
+      - { who: character-phil-coulson, place: story-place-tony-starks-mansion }
+      - { who: character-jarvis, place: story-place-tony-starks-mansion }
+      - { who: character-rebeca, place: story-place-tony-starks-mansion }
+      - { who: character-rebecca, place: story-place-tony-starks-mansion }
+      - { who: item-howard-starks-box, place: story-place-tony-starks-mansion }
+      - { who: character-iron-man, place: story-place-stark-expo }
+      - { who: character-war-machine, place: story-place-stark-expo }
+      - { who: character-pepper-potts, place: story-place-stark-expo }
+      - { who: character-justin-hammer, place: story-place-stark-expo }
+      - { who: character-ivan-vanko, place: story-place-stark-expo }
+      - { who: item-hammer-drones, place: story-place-stark-expo }
+      - { who: item-whiplash-armour, place: story-place-stark-expo }
+      - { who: item-war-machine-armour, place: story-place-stark-expo }
+      - { who: item-iron-man-mark-6, place: story-place-stark-expo }
+      - { who: character-ivan-vanko, place: story-place-hammer-industries-headquarters }
+      - { who: character-justin-hammer, place: story-place-hammer-industries-headquarters }
+      - { who: character-black-widow, place: story-place-hammer-industries-headquarters }
+      - { who: character-happy-hogan, place: story-place-hammer-industries-headquarters }
+      - { who: character-troy-mcgatlin, place: story-place-hammer-industries-headquarters }
+      - { who: character-jack-hammer-industries, place: story-place-hammer-industries-headquarters }
+    membership:
+      - { who: character-black-widow, group: group-shield, how: member }
+      - { who: character-nick-fury, group: group-shield, how: member }
+      - { who: character-phil-coulson, group: group-shield, how: member }
+      - { who: character-iron-man, group: group-stark-industries, how: member }
+      - { who: character-pepper-potts, group: group-stark-industries, how: member }
+      - { who: character-happy-hogan, group: group-stark-industries, how: member }
+      - { who: character-bambi-arbogast, group: group-stark-industries, how: member }
+      - { who: character-justin-hammer, group: group-hammer-industries, how: member }
+      - { who: character-jack-hammer-industries, group: group-hammer-industries, how: member }
+      - { who: character-troy-mcgatlin, group: group-hammer-industries, how: member }
+      - { who: character-ivan-vanko, group: group-hammer-industries, how: joined, source: { ref: source-mcu-wiki, locator: Hammer Industries Headquarters } }
+    filming:
+      - place: place-point-dume
+        depicts: The cliff where Tony’s house stands
+        source: { ref: source-movie-locations-iron-man-2 }
+        note: The house was added by computer.
+      - place: place-randys-donuts
+        source: { ref: source-movie-locations-iron-man-2 }
+        note: Tony sits in the giant doughnut on the roof. The inside was another shop.
+      - place: place-yum-yum-donuts-playa-del-rey
+        depicts: The inside of Randy’s Donuts
+        source: { ref: source-mcu-location-scout, locator: "Randy’s Donuts, Inglewood" }
+      - place: place-edwards-air-force-base
+        source: { ref: source-movie-locations-iron-man-2 }
+        note: Rhodes lands here with the suit.
+      - place: place-spacex-hawthorne
+        depicts: Hammer Industries
+        source: { ref: source-movie-locations-iron-man-2 }
+        note: The fight with the guards was shot on a studio set.
+      - place: place-westdrift-golf-course
+        depicts: A golf course in Washington, D.C.
+        source: { ref: source-mcu-location-scout, locator: "Golf Course, Washington, DC" }
+      - place: place-peacock-theater
+        depicts: The outside of the Stark Expo’s main hall
+        source: { ref: source-movie-locations-iron-man-2 }
+      - place: place-munger-research-center
+        depicts: The medal ceremony in Washington, D.C.
+        source: { ref: source-movie-locations-iron-man-2 }
+
+  - id: film-iron-man-2-2010/hammer
+    name: '{Agent Coulson|character-phil-coulson} finds {a hammer|item-mjolnir} in the desert (post-credits)'
+    universe: universe-earth-616
+    when: { start: 2010, precision: year, as_stated: Spring 2010 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 77–88, via: source-wikipedia-mcu-timeline }
+    note: >-
+      It is stuck in a crater in New Mexico, and has come from another world. Coulson works for
+      {S.H.I.E.L.D.|group-shield}, and rings {Nick Fury|character-nick-fury} to say that it has been found. The film
+      Thor tells what happens to it next.
+    facts_source: { ref: source-mcu-wiki, locator: Iron Man 2 }
+    appears:
+      - { id: character-phil-coulson, type: lead }
+      - { id: item-mjolnir, type: lead }
+      - { id: character-nick-fury, type: mentioned }
+      - { id: group-shield, type: mentioned }
+    membership:
+      - { who: character-phil-coulson, group: group-shield, how: member }
+    filming:
+      - place: place-mystery-mesa
+        depicts: The crater in New Mexico
+        source: { ref: source-mcu-location-scout, locator: "Mjolnir Crash Site, New Mexico" }
+        note: The guide’s own map pin is about 13 km from where OpenStreetMap has Mystery Mesa. The position here is OpenStreetMap’s.

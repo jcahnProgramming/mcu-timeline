@@ -1,0 +1,7 @@
+id: character-general-meade
+type: character
+name: General Meade
+description: A US Air Force general, and James Rhodes’s superior.
+played_by: Eric L. Haney
+source: { ref: source-mcu-wiki, locator: Meade }
+related: [character-war-machine]

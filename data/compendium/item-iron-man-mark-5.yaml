@@ -1,0 +1,7 @@
+id: item-iron-man-mark-5
+type: item
+name: The Mark V armour
+description: A light suit of Iron Man armour that folds up into a suitcase.
+emblem: { monogram: M5 }
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark V" }
+related: [item-iron-man-armour, character-iron-man]

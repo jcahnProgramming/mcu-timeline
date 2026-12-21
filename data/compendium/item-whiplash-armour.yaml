@@ -1,0 +1,7 @@
+id: item-whiplash-armour
+type: item
+name: Whiplash’s armour
+description: A heavy flying suit with electric whips, built by Ivan Vanko.
+emblem: { monogram: WA }
+source: { ref: source-mcu-wiki, locator: "Whiplash Armor: Mark II" }
+related: [character-ivan-vanko]

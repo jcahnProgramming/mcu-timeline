@@ -1,0 +1,7 @@
+id: character-anton-vanko
+type: character
+name: Anton Vanko
+description: A Soviet scientist who once worked with Howard Stark.
+played_by: Eugene Lazarev
+source: { ref: source-mcu-wiki, locator: Anton Vanko }
+related: [character-ivan-vanko, character-howard-stark]

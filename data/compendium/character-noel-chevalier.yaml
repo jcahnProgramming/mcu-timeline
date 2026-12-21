@@ -1,0 +1,6 @@
+id: character-noel-chevalier
+type: character
+name: Noel Chevalier
+description: A prison guard in France.
+played_by: Mathew Lorenceau
+source: { ref: source-mcu-wiki, locator: Noel Chevalier }

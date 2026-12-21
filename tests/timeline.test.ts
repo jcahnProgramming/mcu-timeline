@@ -231,11 +231,15 @@ for (const [name, axis] of Object.entries(axes)) {
   }
 }
 
-// What is drawn at first. With every canon set added, a busy year can count some of its parts in a "+N", as it may. So can the
-// log scale, which squeezes the years since 2008 into a few pixels.
-test('at desktop width every real segment is drawn, none hidden behind a "+N"', () => {
+// What is drawn at first. A stretch with a year as full as 2010 can count some of its parts in a "+N", its near neighbours
+// included, and nothing else does.
+// The log scale squeezes all the years since 2008 into a few pixels, so there it is the stretch that is full.
+test('at desktop width a real segment is only hidden behind a "+N" near a very full year', () => {
   for (const axis of [axes.eras, axes.lens]) {
-    assert.ok(checkLayout(firstView, axis, 1030).lanes.every(({ more }) => more.length === 0))
+    for (const { from, to, count } of checkLayout(firstView, axis, 1030).lanes.flatMap(({ more }) => more)) {
+      const years = Array.from({ length: to - from + 7 }, (_, i) => segmentsFor(firstView, from - 3 + i).length)
+      assert.ok(Math.max(...years) > 5, `${count} hidden from ${from} to ${to}`)
+    }
   }
 })
 

@@ -1,0 +1,7 @@
+id: item-war-machine-armour
+type: item
+name: War Machine’s first armour
+description: A silver suit of Tony Stark’s, loaded with guns by Hammer Industries.
+emblem: { monogram: WM }
+source: { ref: source-mcu-wiki, locator: "War Machine Armor: Mark I" }
+related: [item-iron-man-mark-2, character-war-machine]

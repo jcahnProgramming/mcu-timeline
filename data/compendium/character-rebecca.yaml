@@ -1,0 +1,7 @@
+id: character-rebecca
+type: character
+name: Rebecca
+description: A guest at Tony Stark’s birthday party.
+played_by: Helena Mattsson
+source: { ref: source-mcu-wiki, locator: Rebecca }
+related: [character-rebeca]

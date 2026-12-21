@@ -1,0 +1,8 @@
+id: character-jack-hammer-industries
+type: character
+name: Jack
+description: Justin Hammer’s personal assistant.
+played_by: Jack White
+emblem: { pattern: grid }
+source: { ref: source-mcu-wiki, locator: Jack (Hammer Industries) }
+related: [character-justin-hammer]

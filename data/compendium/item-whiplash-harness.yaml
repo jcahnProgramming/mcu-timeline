@@ -1,0 +1,7 @@
+id: item-whiplash-harness
+type: item
+name: Whiplash’s harness
+description: A set of electric whips that Ivan Vanko builds and runs off his own small reactor.
+emblem: { monogram: WH }
+source: { ref: source-mcu-wiki, locator: "Whiplash Armor: Mark I" }
+related: [character-ivan-vanko]

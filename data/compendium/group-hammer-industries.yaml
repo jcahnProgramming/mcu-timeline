@@ -1,0 +1,7 @@
+id: group-hammer-industries
+type: group
+subtype: organisation
+name: Hammer Industries
+description: Justin Hammer’s weapons company, and a rival of Stark Industries.
+source: { ref: source-mcu-wiki, locator: Hammer Industries }
+related: [character-justin-hammer]

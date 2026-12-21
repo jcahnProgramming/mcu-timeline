@@ -1,0 +1,7 @@
+id: item-ex-wife-missile
+type: item
+name: The Ex-Wife
+description: A small missile that Justin Hammer is very proud of.
+emblem: { monogram: EW }
+source: { ref: source-mcu-wiki, locator: Ex-Wife Missile }
+related: [group-hammer-industries]

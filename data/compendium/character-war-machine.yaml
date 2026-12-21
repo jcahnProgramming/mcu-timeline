@@ -6,3 +6,10 @@ description: A US Air Force officer who fights in armour built by Tony Stark.
 played_by: Don Cheadle, and Terrence Howard in Iron Man (2008)
 source: { ref: source-mcu-wiki, locator: James Rhodes }
 related: [character-iron-man, group-avengers]
+bio:
+  - revealed_by: film-iron-man-2-2010
+    text: >-
+      He takes a suit of armour from {Tony Stark|character-iron-man}, his best friend, when Tony gets drunk in his own
+      and puts people in danger. {Hammer Industries|group-hammer-industries} covers it in guns, and he fights in it as
+      War Machine.
+    source: { ref: source-wikipedia-iron-man-2 }
