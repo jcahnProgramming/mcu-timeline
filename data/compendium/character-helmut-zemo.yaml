@@ -1,0 +1,20 @@
+id: character-helmut-zemo
+type: character
+name: Helmut Zemo
+aliases: [Baron Zemo]
+description: A colonel from Sokovia who blames the Avengers for the deaths of his family.
+played_by: Daniel Brühl
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Helmut Zemo }
+related: [story-place-sokovia, group-avengers, group-winter-soldier-program]
+bio:
+  - revealed_by: film-captain-america-civil-war-2016
+    text: >-
+      His family is killed when the Avengers fight {Ultron|character-ultron} in {Sokovia|story-place-sokovia}, and he
+      blames the Avengers. Rather than fight them, he sets out to turn them on each other.
+      He frames {Bucky Barnes|character-bucky-barnes} for a bombing, and then shows Tony Stark how his parents died.
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Helmut Zemo }
+  - revealed_by: film-captain-america-civil-war-2016
+    text: >-
+      When it has worked, he tries to kill himself. {T’Challa|character-black-panther} stops him and hands him over,
+      and {Everett Ross|character-everett-ross} has him locked up.
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Helmut Zemo }

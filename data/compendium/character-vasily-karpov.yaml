@@ -1,0 +1,7 @@
+id: character-vasily-karpov
+type: character
+name: Vasily Karpov
+description: A Hydra officer who gives orders to a brainwashed soldier from a base in Siberia.
+played_by: Gene Farber
+source: { ref: source-wikipedia-civil-war, locator: Cast }
+related: [group-hydra, group-winter-soldier-program]

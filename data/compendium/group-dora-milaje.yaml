@@ -1,0 +1,7 @@
+id: group-dora-milaje
+type: group
+subtype: organisation
+name: The Dora Milaje
+description: The women warriors who guard the king of Wakanda.
+source: { ref: source-wikipedia-mcu-teams, locator: Dora Milaje }
+related: [story-place-wakanda, character-black-panther]

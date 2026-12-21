@@ -1,0 +1,6 @@
+id: item-steves-phone
+type: item
+name: Steve Rogers’s phone
+description: An old flip phone that Steve Rogers sends Tony Stark, so that Tony can call him if he is needed.
+source: { ref: source-wikipedia-tony-stark, locator: "Captain America: Civil War" }
+related: [character-captain-america, character-iron-man]

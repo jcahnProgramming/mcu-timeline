@@ -64,4 +64,11 @@ Left out when Phase 2 was tagged (0.11.1):
   `film-ant-man-2015/heist`, the writer in Luis's story, and the numbered lambs that Darren Cross tests on.
 - **Stan Lee's parts**, as in Phase 1, and newsreaders who play themselves.
 - **Scenes that were cut, or shown only in China's version of Iron Man 3.**
-- **The accords** that `film-ant-man-2015/bucky-found` mentions. They belong to a film that isn't entered yet.
+
+Left out when Phase 3 was tagged (0.11.2). The MCU wiki now turns automated readers away, so most of Phase 3 was read on Wikipedia,
+whose plots are shorter. A named role is tagged only where a source we could read puts it in a scene:
+
+- **Named in a cast list, and placed by no source we could read**: in Captain America: Civil War, Ayo of the Dora Milaje and
+  Miriam Sharpe, whose son died in Sokovia.
+- **Stan Lee's parts**, as before, and the faculty member at MIT, who has no name.
+

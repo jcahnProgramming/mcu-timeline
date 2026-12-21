@@ -153,7 +153,7 @@ segments:
     events:
       - { who: character-jackson-brice, kind: dies, text: Toomes fires the wrong weapon at him. }
     custody:
-      - { item: item-spider-man-suit, holder: character-spider-man/616, how: held, text: Tony Stark made it for him. }
+      - { item: item-spider-man-suit, holder: character-spider-man/616, how: kept, after: film-captain-america-civil-war-2016/sides, text: Tony Stark made it for him before the fight in Germany., source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: Homecoming" } }
       - { item: item-spider-man-suit, holder: character-iron-man, how: taken, from: character-spider-man/616, text: Tony takes it back after the disaster on the ferry. }
       - { item: item-spider-man-suit, holder: character-spider-man/616, how: given, from: character-iron-man, text: Peter finds it waiting on his bed. }
       - { item: item-homemade-spider-suit, holder: character-spider-man/616, how: held, text: He goes back to it when he loses the Stark-made one. }

@@ -5,3 +5,15 @@ aliases: [T’Challa]
 description: The king and protector of Wakanda, a hidden African nation.
 played_by: Chadwick Boseman
 source: { ref: source-mcu-wiki, locator: T'Challa }
+bio:
+  - revealed_by: film-captain-america-civil-war-2016
+    text: >-
+      His father, {T’Chaka|character-tchaka}, is killed by a bomb at the United Nations, and T’Challa hunts the man he
+      is told set it. When he learns that {Zemo|character-helmut-zemo} did it to break up the Avengers, he gives up his
+      revenge, and stops Zemo from taking his own life.
+    source: { ref: source-wikipedia-tchalla }
+  - revealed_by: film-captain-america-civil-war-2016
+    text: >-
+      Afterwards he lets {Bucky Barnes|character-bucky-barnes} rest in {Wakanda|story-place-wakanda} until his mind
+      can be mended.
+    source: { ref: source-wikipedia-tchalla }

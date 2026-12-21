@@ -1,0 +1,7 @@
+id: item-black-panther-habit
+type: item
+name: The Black Panther’s suit
+aliases: [Panther habit]
+description: A suit woven from vibranium, worn by the Black Panther of Wakanda.
+source: { ref: source-wikipedia-tchalla }
+related: [character-black-panther, item-vibranium]

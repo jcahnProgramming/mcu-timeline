@@ -1,0 +1,8 @@
+id: character-everett-ross
+type: character
+name: Everett Ross
+aliases: [Everett K. Ross]
+description: An American government agent who works on cases that involve people with powers.
+played_by: Martin Freeman
+source: { ref: source-wikipedia-everett-ross }
+related: [character-thaddeus-ross, character-black-panther]

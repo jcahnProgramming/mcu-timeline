@@ -1,0 +1,7 @@
+id: character-tchaka
+type: character
+name: T’Chaka
+description: A king of Wakanda, and the father of T’Challa.
+played_by: John Kani
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: T'Chaka }
+related: [character-black-panther, story-place-wakanda]

@@ -1,0 +1,7 @@
+id: concept-sokovia-accords
+type: concept
+name: The Sokovia Accords
+aliases: [The Accords]
+description: An agreement between countries that puts people with powers under the control of a United Nations panel.
+source: { ref: source-wikipedia-civil-war, locator: Plot }
+related: [story-place-sokovia, group-avengers, character-thaddeus-ross]

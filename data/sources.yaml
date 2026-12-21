@@ -455,3 +455,69 @@
   name: "The Worldwide Guide to Movie Locations: Ant-Man"
   authority: secondary
   url: https://www.movie-locations.com/movies/a/Ant-Man.php
+
+# Phase 3 (0.11.2). The MCU wiki answers automated readers with an error now, so most facts here were read on Wikipedia.
+- id: source-wikipedia-civil-war
+  name: "Wikipedia: Captain America: Civil War"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Captain_America:_Civil_War
+
+- id: source-movie-locations-civil-war
+  name: "The Worldwide Guide to Movie Locations: Captain America: Civil War"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/c/Captain-America-Civil-War.php
+
+- id: source-wikipedia-everett-ross
+  name: "Wikipedia: Everett K. Ross"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Everett_K._Ross
+
+- id: source-wikipedia-raft
+  name: "Wikipedia: Raft (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Raft_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-tchalla
+  name: "Wikipedia: T'Challa (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/T%27Challa_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-tony-stark
+  name: "Wikipedia: Tony Stark (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Tony_Stark_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-steve-rogers
+  name: "Wikipedia: Steve Rogers (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Steve_Rogers_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-peggy-carter
+  name: "Wikipedia: Peggy Carter (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Peggy_Carter_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-bucky-barnes
+  name: "Wikipedia: Bucky Barnes (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Bucky_Barnes_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-james-rhodes
+  name: "Wikipedia: James Rhodes (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/James_Rhodes_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-sam-wilson
+  name: "Wikipedia: Sam Wilson (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Sam_Wilson_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-scott-lang
+  name: "Wikipedia: Scott Lang (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Scott_Lang_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-peter-parker
+  name: "Wikipedia: Peter Parker (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Peter_Parker_(Marvel_Cinematic_Universe)

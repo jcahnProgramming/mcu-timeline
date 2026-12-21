@@ -1,0 +1,6 @@
+id: item-redwing
+type: item
+name: Redwing
+description: A small flying drone that Sam Wilson carries on his back.
+source: { ref: source-wikipedia-civil-war, locator: Cast }
+related: [character-falcon, item-falcons-wings]

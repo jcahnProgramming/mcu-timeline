@@ -2024,3 +2024,211 @@
     latitude: 34.1517407
     longitude: -118.3288548
     source: { ref: source-openstreetmap, locator: way 429100046 }
+
+- id: place-atlanta-civic-center
+  name: Atlanta Civic Center
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.76699
+    longitude: -84.38157
+    source: { ref: source-wikipedia-coordinates, locator: Atlanta Civic Center }
+
+- id: place-the-gulch-atlanta
+  name: The Gulch
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.755
+    longitude: -84.395
+    source: { ref: source-wikipedia-coordinates, locator: The Gulch (Atlanta) }
+  note: An empty stretch of land in the middle of the city. The pin is the middle of it.
+
+- id: place-richard-b-russell-federal-building
+  name: Richard B. Russell Federal Building
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.7532
+    longitude: -84.3961
+    source: { ref: source-wikipedia-coordinates, locator: Richard B. Russell Federal Building }
+
+- id: place-porsche-experience-center-atlanta
+  name: Porsche Experience Center Atlanta
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.6520391
+    longitude: -84.3985561
+    source: { ref: source-openstreetmap, locator: node 9903869275 }
+  note: The North American headquarters of Porsche, next to the airport.
+
+- id: place-peachtree-christian-church
+  name: Peachtree Christian Church
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.7969962
+    longitude: -84.389715
+    source: { ref: source-openstreetmap, locator: way 1392541250 }
+
+- id: place-clayton-state-university
+  name: Clayton State University
+  kind: on-location
+  city: Morrow
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.59444
+    longitude: -84.32833
+    source: { ref: source-wikipedia-coordinates, locator: Clayton State University }
+  note: The scenes were filmed in the James M. Baker University Center. The pin is the campus.
+
+- id: place-leipzig-halle-airport
+  name: Leipzig/Halle Airport
+  kind: on-location
+  city: Schkeuditz
+  region: Saxony
+  country: Germany
+  coordinates:
+    latitude: 51.42389
+    longitude: 12.23639
+    source: { ref: source-wikipedia-coordinates, locator: Leipzig/Halle Airport }
+
+- id: place-the-center-potsdamer-platz
+  name: The Center Potsdamer Platz
+  kind: on-location
+  city: Berlin
+  region: Berlin
+  country: Germany
+  coordinates:
+    latitude: 52.51
+    longitude: 13.37361
+    source: { ref: source-wikipedia-coordinates, locator: The Center Potsdamer Platz }
+  note: Called the Sony Center when the film was made.
+
+- id: place-henriette-herz-park
+  name: Henriette-Herz-Park
+  kind: on-location
+  city: Berlin
+  region: Berlin
+  country: Germany
+  coordinates:
+    latitude: 52.511
+    longitude: 13.3734
+    source: { ref: source-wikipedia-coordinates, locator: Henriette Herz Park }
+
+- id: place-leipziger-strasse
+  name: Leipziger Straße
+  kind: on-location
+  city: Berlin
+  region: Berlin
+  country: Germany
+  coordinates:
+    latitude: 52.5103
+    longitude: 13.3903
+    source: { ref: source-wikipedia-coordinates, locator: Leipziger Straße }
+  note: The pin is the street, not the spot by Jerusalemer Straße where the market was built.
+
+- id: place-icc-berlin
+  name: Internationales Congress Centrum Berlin
+  kind: on-location
+  city: Berlin
+  region: Berlin
+  country: Germany
+  coordinates:
+    latitude: 52.50444
+    longitude: 13.28056
+    source: { ref: source-wikipedia-coordinates, locator: Internationales Congress Centrum Berlin }
+
+- id: place-messedamm
+  name: Messedamm
+  kind: on-location
+  city: Berlin
+  region: Berlin
+  country: Germany
+  coordinates:
+    latitude: 52.5050759
+    longitude: 13.2798536
+    source: { ref: source-openstreetmap, locator: way 682553856 }
+  note: A road that runs under the congress centre. The pin is one stretch of it.
+
+- id: place-crown-prince-bridge
+  name: Kronprinzenbrücke
+  kind: on-location
+  city: Berlin
+  region: Berlin
+  country: Germany
+  coordinates:
+    latitude: 52.5218
+    longitude: 13.3757
+    source: { ref: source-wikipedia-coordinates, locator: Crown Prince Bridge }
+
+- id: place-berlin-victory-column
+  name: Berlin Victory Column
+  kind: on-location
+  city: Berlin
+  region: Berlin
+  country: Germany
+  coordinates:
+    latitude: 52.51444
+    longitude: 13.35
+    source: { ref: source-wikipedia-coordinates, locator: Berlin Victory Column }
+
+- id: place-paul-loebe-house
+  name: Paul-Löbe-Haus
+  kind: on-location
+  city: Berlin
+  region: Berlin
+  country: Germany
+  coordinates:
+    latitude: 52.52028
+    longitude: 13.37472
+    source: { ref: source-wikipedia-coordinates, locator: Paul Löbe House }
+  note: Offices of the German parliament.
+
+- id: place-vienna-international-centre
+  name: Vienna International Centre
+  kind: on-location
+  city: Vienna
+  region: Vienna
+  country: Austria
+  coordinates:
+    latitude: 48.23472
+    longitude: 16.41694
+    source: { ref: source-wikipedia-coordinates, locator: Vienna International Centre }
+  note: The United Nations offices in Vienna.
+
+- id: place-vik-i-myrdal
+  name: Vík í Mýrdal
+  kind: on-location
+  city: Vík
+  region: Southern Region
+  country: Iceland
+  coordinates:
+    latitude: 63.41944
+    longitude: -19.00972
+    source: { ref: source-wikipedia-coordinates, locator: Vík í Mýrdal }
+  note: The pin is the village.
+
+- id: place-hafursey
+  name: Hafursey
+  kind: on-location
+  city: Mýrdalssandur
+  region: Southern Region
+  country: Iceland
+  coordinates:
+    latitude: 63.5167
+    longitude: -18.8
+    source: { ref: source-wikipedia-coordinates, locator: Hafursey }
+  note: A mountain on the sands east of Vík.

@@ -1,0 +1,7 @@
+id: item-trigger-words-book
+type: item
+subtype: book
+name: Hydra’s book of trigger words
+description: A Hydra notebook that holds the words that switch on a brainwashed soldier.
+source: { ref: source-wikipedia-civil-war, locator: Plot }
+related: [group-hydra, group-winter-soldier-program]

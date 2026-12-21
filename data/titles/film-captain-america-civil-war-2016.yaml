@@ -1,0 +1,577 @@
+id: film-captain-america-civil-war-2016
+name: "Captain America: Civil War"
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2016-05-06
+runtime_minutes: 147
+where_to_stream: [Disney+]
+story_order:
+  key: 29000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-captain-america-civil-war-2016/1991
+    name: '{Hydra|group-hydra} sends {Bucky Barnes|character-bucky-barnes} after a car'
+    universe: universe-earth-616
+    when: { start: 1991, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-civil-war }
+    note: >-
+      Bucky has been brainwashed. {Vasily Karpov|character-vasily-karpov} sends him out from
+      {a base in Siberia|story-place-hydra-siberian-facility} to stop a car carrying
+      {super-soldier serum|item-super-soldier-serum}. In the car are {Howard Stark|character-howard-stark} and his wife
+      {Maria|character-maria-stark}. Bucky kills them both and makes it look like a road accident. The film shows the
+      start of this at the beginning, and the rest only near the end.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-bucky-barnes, type: lead }
+      - { id: character-vasily-karpov, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Vasily Karpov } }
+      - { id: character-howard-stark, type: supporting, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: character-maria-stark, type: supporting, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: group-hydra, type: supporting }
+      - { id: group-winter-soldier-program, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Vasily Karpov } }
+      - { id: item-super-soldier-serum, type: supporting }
+      - { id: story-place-hydra-siberian-facility, type: supporting }
+      - { id: item-winter-soldiers-arm, type: guest, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+    events:
+      - { who: character-howard-stark, kind: dies, text: "Bucky kills him on the road, and it is passed off as a car crash.", source: { ref: source-wikipedia-bucky-barnes } }
+      - { who: character-maria-stark, kind: dies, text: She is killed with her husband., source: { ref: source-wikipedia-bucky-barnes } }
+    custody:
+      - { item: item-super-soldier-serum, holder: unknown, how: created, text: "More has been made by 1991, and a case of it is in the Starks’ car. No source we read says who made it." }
+      - { item: item-super-soldier-serum, holder: character-bucky-barnes, how: taken, from: unknown, text: He takes the case from the car., source: { ref: source-wikipedia-bucky-barnes } }
+      - { item: item-winter-soldiers-arm, holder: character-bucky-barnes, how: held, text: He has the metal arm in 1991., source: { ref: source-wikipedia-civil-war, locator: Cast } }
+    locations:
+      - { who: character-bucky-barnes, place: story-place-hydra-siberian-facility }
+      - { who: character-vasily-karpov, place: story-place-hydra-siberian-facility }
+    membership:
+      - { who: character-vasily-karpov, group: group-hydra, how: member, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Vasily Karpov } }
+      - { who: character-bucky-barnes, group: group-winter-soldier-program, how: member, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Vasily Karpov } }
+    filming:
+      - place: place-vik-i-myrdal
+        depicts: The snow in Siberia
+        source: { ref: source-movie-locations-civil-war }
+      - place: place-hafursey
+        depicts: Background shots of Siberia
+        source: { ref: source-mcu-location-scout, locator: "Siberia, Russia" }
+        note: The guide says these were plates for the effects, not scenes with the actors.
+
+  - id: film-captain-america-civil-war-2016/lagos
+    name: '{Captain America|character-captain-america}’s team stops a raid in Lagos'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      It is about a year after the fight with {Ultron|character-ultron} in {Sokovia|story-place-sokovia}.
+      {Black Widow|character-black-widow}, {the Falcon|character-falcon} and
+      {Wanda Maximoff|character-scarlet-witch} are with him. {Brock Rumlow|character-brock-rumlow}, once of
+      {Hydra|group-hydra}, tries to steal a germ weapon from a laboratory in the Nigerian city, then blows himself up
+      next to Steve. Wanda lifts the blast away, and it hits a building instead. Aid workers from Wakanda, a small
+      African country, are among the dead.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-brock-rumlow, type: supporting }
+      - { id: group-avengers, type: supporting }
+      - { id: item-captain-americas-shield, type: guest, source: { ref: source-wikipedia-steve-rogers } }
+      - { id: item-falcons-wings, type: guest, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: item-redwing, type: guest, source: { ref: source-mcu-location-scout, locator: "Lagos, Nigeria (San Juan)" } }
+      - { id: group-hydra, type: mentioned }
+      - { id: character-ultron, type: mentioned }
+      - { id: story-place-sokovia, type: mentioned }
+    events:
+      - { who: character-brock-rumlow, kind: dies, text: He sets off a bomb on himself to kill Steve., source: { ref: source-wikipedia-civil-war, locator: Plot } }
+    custody:
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: held, text: "He carries it in Lagos. No source we read says how it came back to him after 2014.", source: { ref: source-wikipedia-steve-rogers } }
+      - { item: item-falcons-wings, holder: character-falcon, how: held, text: "A new set, with a drone that flies off it.", source: { ref: source-wikipedia-sam-wilson } }
+      - { item: item-redwing, holder: character-falcon, how: held, text: He sends it after the getaway truck., source: { ref: source-mcu-location-scout, locator: "Lagos, Nigeria (San Juan)" } }
+    membership:
+      - { who: character-captain-america, group: group-avengers, how: member }
+      - { who: character-black-widow, group: group-avengers, how: member }
+      - { who: character-falcon, group: group-avengers, how: member }
+      - { who: character-scarlet-witch, group: group-avengers, how: member }
+    filming:
+      - place: place-atlanta-civic-center
+        depicts: The laboratory in Lagos
+        source: { ref: source-movie-locations-civil-war }
+      - place: place-the-gulch-atlanta
+        depicts: The market in Lagos, built on empty land
+        source: { ref: source-mcu-location-scout, locator: "Lagos, Nigeria (Atlanta)" }
+      - place: place-richard-b-russell-federal-building
+        depicts: The building hit by the blast
+        source: { ref: source-mcu-location-scout, locator: "Lagos, Nigeria (Atlanta)" }
+        note: >-
+          The guides disagree about Puerto Rico. One says that a shoot there for Lagos fell through. The other shows
+          the chase in the streets of San Juan.
+
+  - id: film-captain-america-civil-war-2016/accords
+    name: The Avengers are asked to sign {the Accords|concept-sokovia-accords}
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Thaddeus Ross|character-thaddeus-ross}, now the American Secretary of State, tells the team that 117 countries
+      want a United Nations panel to say when they may act. {Tony Stark|character-iron-man} agrees: he made
+      {Ultron|character-ultron}, and blames himself for what happened in {Sokovia|story-place-sokovia}.
+      {Steve Rogers|character-captain-america} won’t hand his judgement to politicians. {The Vision|character-vision}
+      and {James Rhodes|character-war-machine} side with Tony.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: concept-sokovia-accords, type: lead }
+      - { id: character-captain-america, type: lead }
+      - { id: character-iron-man, type: lead }
+      - { id: character-thaddeus-ross, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-vision, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: story-place-avengers-compound, type: supporting, source: { ref: source-mcu-location-scout, locator: "Avengers Compound, Upstate New York" } }
+      - { id: group-avengers, type: supporting }
+      - { id: item-mind-stone, type: guest, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: character-ultron, type: mentioned }
+      - { id: story-place-sokovia, type: mentioned }
+    custody:
+      - { item: item-mind-stone, holder: character-vision, how: kept, text: It is still set in his forehead., source: { ref: source-wikipedia-infinity-stones, locator: Mind Stone } }
+    locations:
+      - { who: character-captain-america, place: story-place-avengers-compound }
+      - { who: character-black-widow, place: story-place-avengers-compound }
+      - { who: character-scarlet-witch, place: story-place-avengers-compound }
+      - { who: character-vision, place: story-place-avengers-compound }
+      - { who: character-thaddeus-ross, place: story-place-avengers-compound }
+    membership:
+      - { who: character-iron-man, group: group-avengers, how: member }
+      - { who: character-vision, group: group-avengers, how: member, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { who: character-war-machine, group: group-avengers, how: member, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+    filming:
+      - place: place-porsche-experience-center-atlanta
+        depicts: The Avengers’ base in New York State, inside and out
+        source: { ref: source-movie-locations-civil-war }
+      - place: place-atlanta-civic-center
+        depicts: A lecture hall at MIT where Tony speaks
+        source: { ref: source-mcu-location-scout, locator: MIT Auditorium }
+
+  - id: film-captain-america-civil-war-2016/funeral
+    name: '{Steve Rogers|character-captain-america} goes to {Peggy Carter|character-peggy-carter}’s funeral'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Peggy dies in her sleep in London. Steve and {Sam Wilson|character-falcon} go to the funeral, and Steve learns
+      that {Sharon Carter|character-agent-13}, who once guarded him in secret, is her niece. Sharon now works for the
+      CIA. The film shows Peggy only in pictures.
+    facts_source: { ref: source-wikipedia-peggy-carter }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-agent-13, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-peggy-carter, type: mentioned, source: { ref: source-wikipedia-peggy-carter } }
+    events:
+      - { who: character-peggy-carter, kind: dies, text: She dies in her sleep in London., source: { ref: source-wikipedia-peggy-carter } }
+    filming:
+      - place: place-peachtree-christian-church
+        depicts: A church in London
+        source: { ref: source-movie-locations-civil-war }
+
+  - id: film-captain-america-civil-war-2016/vienna
+    name: A bomb kills {the king of Wakanda|character-tchaka} in Vienna
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Countries meet at the United Nations in Vienna to sign {the Accords|concept-sokovia-accords}, and
+      {Black Widow|character-black-widow} is there for the Avengers. A bomb goes off, and T’Chaka is among the dead.
+      Cameras seem to show {Bucky Barnes|character-bucky-barnes}, and the king’s son,
+      {T’Challa|character-black-panther}, swears to kill him. {Sharon Carter|character-agent-13} tells
+      {Steve|character-captain-america} where Bucky is, and that he is to be shot on sight.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-tchaka, type: supporting }
+      - { id: character-black-panther, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: concept-sokovia-accords, type: supporting }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-falcon, type: supporting, source: { ref: source-mcu-location-scout, locator: "Bar, Vienna" } }
+      - { id: character-agent-13, type: supporting }
+      - { id: character-bucky-barnes, type: mentioned }
+      - { id: story-place-wakanda, type: mentioned }
+    events:
+      - { who: character-tchaka, kind: dies, text: He is killed by a bomb at the signing., source: { ref: source-wikipedia-mcu-characters-m-z, locator: "T'Chaka" } }
+    filming:
+      - place: place-the-center-potsdamer-platz
+        depicts: The outside of the UN building in Vienna, and the crowd before the blast
+        source: { ref: source-movie-locations-civil-war }
+      - place: place-henriette-herz-park
+        depicts: The park where T’Challa swears to take revenge
+        source: { ref: source-movie-locations-civil-war }
+      - place: place-vienna-international-centre
+        depicts: The UN building, seen from outside
+        source: { ref: source-mcu-location-scout, locator: "United Nations, Vienna" }
+        note: Only the first view of the building.
+
+  - id: film-captain-america-civil-war-2016/zemo
+    name: '{Helmut Zemo|character-helmut-zemo} hunts down an old {Hydra|group-hydra} officer'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The officer is {Vasily Karpov|character-vasily-karpov}. Zemo questions and kills him, and takes
+      {a book|item-trigger-words-book} of the words that switch on {Bucky Barnes|character-bucky-barnes}’s
+      brainwashing. Zemo blames the Avengers for his family’s deaths in {Sokovia|story-place-sokovia}. The bombing in
+      Vienna was his work.
+    facts_source: { ref: source-wikipedia-mcu-characters-m-z, locator: Helmut Zemo }
+    appears:
+      - { id: character-helmut-zemo, type: lead }
+      - { id: character-vasily-karpov, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Vasily Karpov } }
+      - { id: item-trigger-words-book, type: supporting }
+      - { id: group-hydra, type: supporting }
+      - { id: character-bucky-barnes, type: mentioned }
+      - { id: story-place-sokovia, type: mentioned }
+      - { id: group-avengers, type: mentioned }
+    events:
+      - { who: character-vasily-karpov, kind: dies, text: Zemo kills him once he has what he came for., source: { ref: source-wikipedia-mcu-characters-a-l, locator: Vasily Karpov } }
+    custody:
+      - { item: item-trigger-words-book, holder: character-vasily-karpov, how: held }
+      - { item: item-trigger-words-book, holder: character-helmut-zemo, how: taken, from: character-vasily-karpov, source: { ref: source-wikipedia-civil-war, locator: Plot } }
+    membership:
+      - { who: character-vasily-karpov, group: group-hydra, how: member, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Vasily Karpov } }
+    filming:
+      unknown: true
+      note: The guides we read don’t say where this scene was filmed.
+
+  - id: film-captain-america-civil-war-2016/bucharest
+    name: '{Steve|character-captain-america} finds {Bucky|character-bucky-barnes} before the police do'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Bucky is living quietly in Bucharest, in Romania. Steve and {Sam Wilson|character-falcon} try to keep him from
+      the police and from {T’Challa|character-black-panther}, who hunts him as the Black Panther. All four are caught,
+      with the help of {James Rhodes|character-war-machine}.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-bucky-barnes, type: lead }
+      - { id: character-black-panther, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: item-black-panther-habit, type: supporting, source: { ref: source-wikipedia-tchalla } }
+      - { id: item-winter-soldiers-arm, type: guest, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: item-captain-americas-shield, type: guest, source: { ref: source-wikipedia-steve-rogers } }
+      - { id: item-war-machine-armour, type: guest, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+    custody:
+      - { item: item-black-panther-habit, holder: character-black-panther, how: held, text: "It is woven from vibranium, and has claws.", source: { ref: source-wikipedia-tchalla } }
+      - { item: item-war-machine-armour, holder: character-war-machine, how: held, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+    filming:
+      - place: place-leipziger-strasse
+        depicts: The market in Bucharest where Bucky buys fruit
+        source: { ref: source-mcu-location-scout, locator: "Bucharest, Romania" }
+      - place: place-icc-berlin
+        depicts: Bucky’s block of flats and the rooftop fight
+        source: { ref: source-mcu-location-scout, locator: "Rooftop Fight, Bucharest" }
+        note: The block itself was added with effects.
+      - place: place-messedamm
+        depicts: The tunnel where the Black Panther chases Bucky
+        source: { ref: source-movie-locations-civil-war }
+
+  - id: film-captain-america-civil-war-2016/berlin
+    name: '{Zemo|character-helmut-zemo} turns {Bucky|character-bucky-barnes} loose in Berlin'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Bucky is held at a centre for fighting terror, run with {Everett Ross|character-everett-ross}. Zemo kills
+      {the psychiatrist|character-theo-broussard} sent to question him, and takes his place. He reads out the words
+      from {his book|item-trigger-words-book}, asks Bucky where a base in Siberia is, and leaves him fighting
+      everyone while he slips away. {Steve|character-captain-america} carries Bucky off. When Bucky comes round, he
+      says that Zemo was the bomber, and that other brainwashed soldiers are kept frozen at that base.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-bucky-barnes, type: lead }
+      - { id: character-helmut-zemo, type: lead }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-iron-man, type: supporting, source: { ref: source-mcu-location-scout, locator: "Joint Counter Terrorist Centre, Berlin" } }
+      - { id: character-black-widow, type: supporting, source: { ref: source-mcu-location-scout, locator: "Joint Counter Terrorist Centre, Berlin" } }
+      - { id: character-black-panther, type: supporting, source: { ref: source-mcu-location-scout, locator: "Joint Counter Terrorist Centre, Berlin" } }
+      - { id: character-agent-13, type: supporting, source: { ref: source-mcu-location-scout, locator: "Joint Counter Terrorist Centre, Berlin" } }
+      - { id: character-everett-ross, type: supporting, source: { ref: source-wikipedia-everett-ross } }
+      - { id: item-trigger-words-book, type: supporting }
+      - { id: character-theo-broussard, type: cameo, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: item-winter-soldiers-arm, type: guest, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: story-place-hydra-siberian-facility, type: mentioned }
+      - { id: group-winter-soldier-program, type: mentioned }
+    events:
+      - { who: character-theo-broussard, kind: dies, text: Zemo kills him and goes in his place., source: { ref: source-wikipedia-civil-war, locator: Cast } }
+    custody:
+      - { item: item-trigger-words-book, holder: character-helmut-zemo, how: kept, text: He reads the words to Bucky from it., source: { ref: source-wikipedia-civil-war, locator: Plot } }
+    filming:
+      - place: place-clayton-state-university
+        depicts: The hall of the centre in Berlin, where Bucky fights his way out
+        source: { ref: source-movie-locations-civil-war }
+      - place: place-paul-loebe-house
+        depicts: The outside of the centre
+        source: { ref: source-mcu-location-scout, locator: Paul-Löbe-Haus }
+      - place: place-crown-prince-bridge
+        depicts: The armoured convoy taking Bucky to the centre
+        source: { ref: source-movie-locations-civil-war }
+      - place: place-berlin-victory-column
+        depicts: A view of Berlin from the air
+        source: { ref: source-mcu-location-scout, locator: "Berlin, Germany" }
+
+  - id: film-captain-america-civil-war-2016/sides
+    name: '{Steve|character-captain-america} and {Tony|character-iron-man} each gather a side'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Steve and {Sam|character-falcon} go after {Zemo|character-helmut-zemo} without leave, and bring in
+      {Wanda Maximoff|character-scarlet-witch}, {Clint Barton|character-hawkeye} and {Scott Lang|character-ant-man}.
+      {Thaddeus Ross|character-thaddeus-ross} lets Tony put together a team to stop them:
+      {Black Widow|character-black-widow}, {T’Challa|character-black-panther}, {James Rhodes|character-war-machine},
+      {the Vision|character-vision} and a teenager from Queens, {Peter Parker|character-spider-man/616}. Tony makes him
+      {a new suit|item-spider-man-suit}.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-iron-man, type: lead }
+      - { id: character-spider-man/616, type: supporting }
+      - { id: character-may-parker/616, type: supporting, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: character-falcon, type: supporting }
+      - { id: character-bucky-barnes, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-ant-man, type: supporting }
+      - { id: character-thaddeus-ross, type: supporting }
+      - { id: character-agent-13, type: supporting, source: { ref: source-mcu-location-scout, locator: "Underpass, Berlin" } }
+      - { id: item-spider-man-suit, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Captain America: Civil War" } }
+      - { id: character-black-widow, type: mentioned }
+      - { id: character-black-panther, type: mentioned }
+      - { id: character-war-machine, type: mentioned }
+      - { id: character-vision, type: mentioned }
+      - { id: character-helmut-zemo, type: mentioned }
+    custody:
+      - { item: item-spider-man-suit, holder: character-iron-man, how: created, text: He makes it for Peter after seeing his homemade one., source: { ref: source-wikipedia-peter-parker, locator: "Captain America: Civil War" } }
+      - { item: item-spider-man-suit, holder: character-spider-man/616, how: given, from: character-iron-man, source: { ref: source-wikipedia-peter-parker, locator: "Captain America: Civil War" } }
+    filming:
+      unknown: true
+      note: >-
+        A guide names a block of flats in Queens for the outside of Peter’s home, and a house near Atlanta for the
+        inside. Both are homes, so neither is listed. The other places in these scenes aren’t named.
+
+  - id: film-captain-america-civil-war-2016/airport
+    name: The two sides of the Avengers fight at an airport
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Tony’s team catches Steve’s at the airport of Leipzig and Halle, in Germany. {Scott Lang|character-ant-man} shows
+      that {his suit|item-ant-mans-suit} can make him giant as well as tiny. {Black Widow|character-black-widow} lets
+      {Steve|character-captain-america} and {Bucky|character-bucky-barnes} get away. {The Vision|character-vision}
+      fires at Sam and hits {James Rhodes|character-war-machine} by mistake, who falls from the sky and can’t walk.
+      The rest of Steve’s side are locked up.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-iron-man, type: lead }
+      - { id: character-bucky-barnes, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-ant-man, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-black-panther, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-vision, type: supporting }
+      - { id: character-spider-man/616, type: supporting }
+      - { id: item-ant-mans-suit, type: supporting, source: { ref: source-wikipedia-scott-lang } }
+      - { id: item-captain-americas-shield, type: guest, source: { ref: source-wikipedia-steve-rogers } }
+      - { id: item-spider-man-suit, type: guest, source: { ref: source-wikipedia-peter-parker, locator: "Captain America: Civil War" } }
+      - { id: item-black-panther-habit, type: guest, source: { ref: source-wikipedia-tchalla } }
+      - { id: item-war-machine-armour, type: guest, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: item-falcons-wings, type: guest, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: item-winter-soldiers-arm, type: guest, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { id: item-mind-stone, type: guest, source: { ref: source-wikipedia-civil-war, locator: Cast } }
+    events:
+      - { who: character-war-machine, kind: becomes, text: "A shot from the Vision brings him down. He lives, but his legs are paralysed.", source: { ref: source-wikipedia-james-rhodes } }
+      - { who: character-ant-man, kind: becomes, text: He makes himself giant for the first time., source: { ref: source-wikipedia-scott-lang } }
+    custody:
+      - { item: item-ant-mans-suit, holder: character-ant-man, how: held, text: "A newer version than in his first film.", source: { ref: source-wikipedia-civil-war, locator: Cast } }
+      - { item: item-war-machine-armour, holder: character-war-machine, how: kept, text: He is wearing it when he falls., source: { ref: source-wikipedia-james-rhodes } }
+    filming:
+      - place: place-leipzig-halle-airport
+        depicts: The walkway at the terminal where Spider-Man fights Bucky and Sam
+        source: { ref: source-mcu-location-scout, locator: "Leipzig/Halle Airport, Germany" }
+        note: >-
+          The guides disagree about how much was filmed here. One says the airfield was in Atlanta, with the airport
+          added on computers.
+
+  - id: film-captain-america-civil-war-2016/raft
+    name: '{Tony|character-iron-man} visits {the Raft|story-place-the-raft} and learns the truth'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Sam Wilson|character-falcon}, {Wanda Maximoff|character-scarlet-witch}, {Clint Barton|character-hawkeye} and
+      {Scott Lang|character-ant-man} are held in the prison at sea. Tony has found out that
+      {Zemo|character-helmut-zemo} set {Bucky|character-bucky-barnes} up, and he gets Sam to say where
+      {Steve|character-captain-america} has gone. {Black Widow|character-black-widow} goes into hiding.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-falcon, type: supporting }
+      - { id: story-place-the-raft, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-ant-man, type: supporting }
+      - { id: character-black-widow, type: guest }
+      - { id: character-captain-america, type: mentioned }
+      - { id: character-bucky-barnes, type: mentioned }
+      - { id: character-helmut-zemo, type: mentioned }
+    events:
+      - { who: character-black-widow, kind: missing, text: She is wanted for letting Steve go and disappears., source: { ref: source-wikipedia-civil-war, locator: Plot } }
+    locations:
+      - { who: character-falcon, place: story-place-the-raft }
+      - { who: character-scarlet-witch, place: story-place-the-raft }
+      - { who: character-hawkeye, place: story-place-the-raft }
+      - { who: character-ant-man, place: story-place-the-raft }
+      - { who: character-iron-man, place: story-place-the-raft }
+    filming:
+      unknown: true
+      note: The prison is made up, and the guides we read don’t say where its rooms were built.
+
+  - id: film-captain-america-civil-war-2016/siberia
+    name: '{Tony|character-iron-man} turns on {Steve|character-captain-america} in Siberia'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Tony comes to {the Hydra base|story-place-hydra-siberian-facility} alone and makes peace with Steve and
+      {Bucky|character-bucky-barnes}, without knowing that {T’Challa|character-black-panther} has followed him.
+      {Zemo|character-helmut-zemo} has already killed the frozen soldiers. He shows them film of the night in 1991 when
+      Bucky killed Tony’s parents. Steve had known. In the fight that follows Tony blows off
+      {Bucky’s metal arm|item-winter-soldiers-arm}, and Steve wrecks Tony’s suit. He leaves
+      {his shield|item-captain-americas-shield} behind. T’Challa stops Zemo from killing himself, and hands him over.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-captain-america, type: lead }
+      - { id: character-bucky-barnes, type: lead }
+      - { id: character-helmut-zemo, type: supporting }
+      - { id: character-black-panther, type: supporting }
+      - { id: story-place-hydra-siberian-facility, type: supporting }
+      - { id: item-captain-americas-shield, type: supporting }
+      - { id: item-winter-soldiers-arm, type: supporting }
+      - { id: item-iron-man-armour, type: supporting }
+      - { id: group-winter-soldier-program, type: supporting }
+      - { id: character-howard-stark, type: flashback }
+      - { id: character-maria-stark, type: flashback }
+      - { id: character-everett-ross, type: guest, source: { ref: source-wikipedia-everett-ross } }
+      - { id: story-place-sokovia, type: mentioned }
+    custody:
+      - { item: item-winter-soldiers-arm, holder: nobody, how: destroyed, from: character-bucky-barnes, after: film-ant-man-2015/bucky-found, text: Tony blasts it off at the shoulder., source: { ref: source-wikipedia-civil-war, locator: Plot } }
+      - { item: item-iron-man-armour, holder: character-iron-man, how: held, text: Steve leaves the suit he is wearing too broken to fly., source: { ref: source-wikipedia-civil-war, locator: Plot } }
+      - { item: item-captain-americas-shield, holder: nobody, how: lost, from: character-captain-america, text: "He drops it by Tony and leaves. No source we read says who picked it up.", source: { ref: source-wikipedia-steve-rogers } }
+    locations:
+      - { who: character-iron-man, place: story-place-hydra-siberian-facility }
+      - { who: character-captain-america, place: story-place-hydra-siberian-facility }
+      - { who: character-bucky-barnes, place: story-place-hydra-siberian-facility }
+      - { who: character-helmut-zemo, place: story-place-hydra-siberian-facility }
+      - { who: character-black-panther, place: story-place-hydra-siberian-facility }
+      - { who: item-captain-americas-shield, place: story-place-hydra-siberian-facility }
+    filming:
+      unknown: true
+      note: The guides we read name filming places only for the snow outside, and those belong to the scene in 1991.
+
+  - id: film-captain-america-civil-war-2016/aftermath
+    name: '{Steve|character-captain-america} breaks his friends out of {the Raft|story-place-the-raft}'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: "pp. 166, 172", via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Tony Stark|character-iron-man} builds {braces|item-rhodes-leg-braces} that let
+      {James Rhodes|character-war-machine} walk again. A letter comes from Steve, with {a phone|item-steves-phone} to
+      call if Tony ever needs him. Then Steve frees {Sam|character-falcon}, {Wanda|character-scarlet-witch},
+      {Clint|character-hawkeye} and {Scott|character-ant-man}. Wikipedia’s copy of Marvel’s timeline book puts these
+      last scenes in the summer, after the rest of the film.
+    facts_source: { ref: source-wikipedia-tony-stark, locator: "Captain America: Civil War" }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-captain-america, type: lead }
+      - { id: character-war-machine, type: supporting }
+      - { id: item-rhodes-leg-braces, type: supporting }
+      - { id: item-steves-phone, type: supporting }
+      - { id: story-place-the-raft, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-ant-man, type: supporting }
+      - { id: character-thaddeus-ross, type: guest, source: { ref: source-wikipedia-tony-stark, locator: "Captain America: Civil War" } }
+    custody:
+      - { item: item-rhodes-leg-braces, holder: character-iron-man, how: created, source: { ref: source-wikipedia-tony-stark, locator: "Captain America: Civil War" } }
+      - { item: item-rhodes-leg-braces, holder: character-war-machine, how: given, from: character-iron-man, text: He takes his first steps in them., source: { ref: source-wikipedia-civil-war, locator: Plot } }
+      - { item: item-steves-phone, holder: character-iron-man, how: given, from: character-captain-america, text: It comes in the post with a letter., source: { ref: source-wikipedia-tony-stark, locator: "Captain America: Civil War" } }
+    filming:
+      unknown: true
+      note: The guides we read don’t say where these scenes were filmed.
+
+  - id: film-captain-america-civil-war-2016/frozen
+    name: '{Bucky|character-bucky-barnes} chooses to be frozen in Wakanda (mid-credits)'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-civil-war, locator: Plot }
+    note: >-
+      {T’Challa|character-black-panther} has given him shelter in {Wakanda|story-place-wakanda}. Bucky can’t trust his
+      own mind, so he goes back into a deep freeze until a cure is found. No official source we read dates this scene.
+      It comes just after the end of the film, which Marvel’s timeline book puts in summer 2016, so we place it in 2016.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-bucky-barnes, type: lead }
+      - { id: story-place-wakanda, type: supporting }
+      - { id: character-black-panther, type: supporting, source: { ref: source-wikipedia-tchalla } }
+    locations:
+      - { who: character-bucky-barnes, place: story-place-wakanda }
+    filming:
+      unknown: true
+      note: A guide says only that the jungle behind them was filmed in Brazil, for the effects, and names no place.
+
+  - id: film-captain-america-civil-war-2016/web-shooters
+    name: '{Peter Parker|character-spider-man/616} tries out new web-shooters (post-credits)'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-civil-war, locator: Plot }
+    note: >-
+      Tony built {them|item-web-shooters} for him, and Peter plays with what they can do. No official source we read
+      dates this scene. It comes after the fight in Germany, and Marvel’s timeline book puts Peter’s own film in the
+      autumn of 2016, so we place it in 2016.
+    facts_source: { ref: source-wikipedia-civil-war, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: item-web-shooters, type: lead }
+      - { id: character-iron-man, type: mentioned }
+    custody:
+      - { item: item-web-shooters, holder: character-spider-man/616, how: given, from: character-iron-man, text: Tony made them for him., source: { ref: source-wikipedia-civil-war, locator: Plot } }
+    filming:
+      unknown: true
+      note: The guides we read don’t say where this scene was filmed.

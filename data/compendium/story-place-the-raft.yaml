@@ -1,0 +1,6 @@
+id: story-place-the-raft
+type: place
+name: The Raft
+description: A secret prison at sea for people with powers.
+source: { ref: source-wikipedia-raft }
+related: [concept-sokovia-accords]
