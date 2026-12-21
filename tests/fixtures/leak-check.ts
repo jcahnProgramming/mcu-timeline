@@ -1,12 +1,12 @@
 // Opens every page of a built site in a real browser, with the spoiler shield on and nothing watched, and looks for anything
 // the shield hides: in the text, in every attribute, in the tab's title and in the accessibility tree. Never shipped.
-// node tests/fixtures/leak-check.ts <dist> [--browser <path>] [--data <data folder>]
+// node tests/fixtures/leak-check.ts <dist> [--browser <path>] [--data <data folder>] [--jobs 12] [--list <file for the addresses opened>]
 //
 // What is hidden is read from the whole database with the old queries (tests/fixtures/whole-db.ts), not from the split
 // files, so a piece that carries too much is caught. A hidden string that is also shown somewhere on purpose, such as a
 // name that is an entry's own, isn't a secret. Pages are found by following every link from the start pages, tabs included;
 // on the timeline every era and year is opened, with every universe shown, and its year panel too.
-import { existsSync } from 'node:fs'
+import { existsSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { BROWSERS, launch, type Cdp } from './measure.ts'
@@ -21,6 +21,8 @@ const flag = (name: string) => {
 }
 const browser = flag('browser') ?? BROWSERS.find((path) => existsSync(path))!
 const dataDir = flag('data') ?? join(resolve(import.meta.dirname, '..', '..'), 'data')
+const jobs = Number(flag('jobs') ?? 12)
+const listFile = flag('list')
 const [dist] = args as [string]
 
 // What the shield hides with nothing watched, and what is shown anyway.
@@ -120,53 +122,71 @@ async function look(page: Cdp, where: string) {
 }
 
 const server = await serve({ root: dist, port: 4400 })
-const { page, stop } = await launch(browser)
-const evaluate = async <T,>(expression: string) =>
-  (await page.send<{ result: { value: T } }>('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value
-/** Waits until nothing is loading: no request out, and no loading state on the page. */
-let inFlight = 0
-let lastActivity = Date.now()
-page.on('Network.requestWillBeSent', () => {
-  inFlight++
-  lastActivity = Date.now()
-})
-for (const event of ['Network.loadingFinished', 'Network.loadingFailed']) {
-  page.on(event, () => {
-    inFlight--
+const SETS = JSON.stringify(db.exec('SELECT id FROM canon_sets')[0]!.values.flat())
+
+/** One browser with the shield on, nothing watched and every canon set and universe on the timeline. */
+async function openBrowser() {
+  const { page, stop } = await launch(browser)
+  const evaluate = async <T,>(expression: string) =>
+    (await page.send<{ result: { value: T } }>('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value
+  const out = new Set<string>()
+  let lastActivity = Date.now()
+  page.on('Network.requestWillBeSent', ({ requestId }) => {
+    out.add(requestId)
     lastActivity = Date.now()
   })
-}
-const settle = async () => {
-  for (let waited = 0; waited < 20_000; waited += 50) {
-    const busy = await evaluate<boolean>(`!!document.querySelector('.state [aria-label^="Loading"], .state-loading, .loading-line')`)
-    if (inFlight <= 0 && Date.now() - lastActivity > 250 && !busy) return
-    await sleep(50)
+  for (const event of ['Network.loadingFinished', 'Network.loadingFailed']) {
+    page.on(event, ({ requestId }) => {
+      out.delete(requestId)
+      lastActivity = Date.now()
+    })
   }
-  console.error('  still loading after 20 s')
-}
-const go = async (path: string) => {
-  await evaluate(`history.pushState(null, '', ${JSON.stringify(path)}); dispatchEvent(new PopStateEvent('popstate')); window.scrollTo(0, 0)`)
-  await sleep(50)
-  await settle()
-}
-
-try {
-  await page.send('Network.enable')
-  await page.send('Page.enable')
-  await page.send('Runtime.enable')
-  await page.send('Accessibility.enable')
+  /** Waits until nothing is loading and the page has stopped changing. */
+  const settle = async () => {
+    let before = -1
+    for (const start = Date.now(); Date.now() - start < 20_000; await sleep(50)) {
+      const size = await evaluate<number>(`document.querySelector('.state [aria-label^="Loading"], .state-loading, .loading-line') ? -1 : document.documentElement.outerHTML.length`)
+      if (size >= 0 && size === before && out.size === 0 && Date.now() - lastActivity > 200) return
+      before = size
+    }
+    unsettled.push(await evaluate<string>('location.pathname + location.search'))
+  }
+  const go = async (path: string) => {
+    await evaluate(`history.pushState(null, '', ${JSON.stringify(path)}); dispatchEvent(new PopStateEvent('popstate')); window.scrollTo(0, 0)`)
+    // The old page stays up until the new one is ready, so wait for the new one's own open tab. Pages without tabs have none.
+    if (/^\/(title|compendium)\//.test(path)) {
+      for (let i = 0; i < 100; i++) {
+        if (await evaluate<boolean>(`(() => {
+          const path = ${JSON.stringify(path.split('&')[0])}
+          const links = [...document.querySelectorAll('.page-tabs a')]
+          const own = links.find((a) => a.getAttribute('href') === path) ?? links.find((a) => a.getAttribute('href') === path.split('?')[0])
+          return own?.getAttribute('aria-current') === 'page'
+        })()`)) break
+        if (i === 99) noTab.push(path)
+        await sleep(20)
+      }
+    } else await sleep(100)
+    await settle()
+  }
+  for (const domain of ['Network', 'Page', 'Runtime', 'Accessibility']) await page.send(`${domain}.enable`)
   await page.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
-  // Every canon set and universe on the timeline, and the shield on. Nothing is watched in a fresh profile.
   await page.send('Page.addScriptToEvaluateOnNewDocument', {
-    source: `if (!sessionStorage.getItem('leak-check')) { sessionStorage.setItem('leak-check', '1'); localStorage.setItem('mcu-timeline:timeline', JSON.stringify({ version: 2, universes: 'all', sets: ${JSON.stringify(db.exec('SELECT id FROM canon_sets')[0]!.values.flat())}, everything: false })); localStorage.setItem('mcu-timeline:preferences', JSON.stringify({ version: 1, shield: true, hideWatched: false })) }`,
+    source: `if (!sessionStorage.getItem('leak-check')) { sessionStorage.setItem('leak-check', '1'); localStorage.setItem('mcu-timeline:timeline', JSON.stringify({ version: 2, universes: 'all', sets: ${SETS}, everything: false })); localStorage.setItem('mcu-timeline:preferences', JSON.stringify({ version: 1, shield: true, hideWatched: false })) }`,
   })
   await page.send('Page.navigate', { url: server.url + '/' })
   for (let i = 0; i < 200 && !(await evaluate<boolean>(`!!document.querySelector('.calm-row, .calm-year')`)); i++) await sleep(100)
   await settle()
   if (!(await evaluate<boolean>(`JSON.parse(localStorage.getItem('mcu-timeline:preferences')).shield === true`))) throw new Error('The shield is off')
+  return { page, stop, evaluate, settle, go }
+}
+type Tab = Awaited<ReturnType<typeof openBrowser>>
+const unsettled: string[] = []
+const noTab: string[] = []
+let looked = 0
+let pages = 0
 
-  // The timeline: every era, every year in it, and its year panel.
-  let looked = 0
+/** The timeline: every era, every year in it, and its year panel. Then the full timeline, every label at once. */
+async function timelines({ page, evaluate, settle }: Tab) {
   const eras = await evaluate<number>(`document.querySelectorAll('.era-tabs button').length`)
   for (let era = 0; era < eras; era++) {
     await evaluate(`document.querySelectorAll('.era-tabs button')[${era}]?.click()`)
@@ -188,49 +208,69 @@ try {
   }
   console.error(`timeline: ${eras} eras, ${looked} views`)
 
-  // Every page a link leads to, from the start pages, with every tab.
-  // The Compendium with every canon set, so entries only the Spider-Verse, tie-ins or comics have are reached too.
-  const queue = ['/', '/compendium', '/compendium?canon=all', '/checklist', '/build', '/settings', '/changelog', '/proof']
-  const seen = new Set(queue)
-  let pages = 0
-  while (queue.length > 0) {
-    const path = queue.shift()!
-    await go(path)
-    if (path === '/compendium') {
-      // Draws every batch of the list.
-      for (let i = 0; i < 400; i++) {
-        const left = await evaluate<number>(`window.scrollBy(0, 1500), document.querySelectorAll('[data-chunk]').length`)
-        await sleep(30)
-        if (left === 0) break
-      }
-      await settle()
-    }
-    await look(page, path)
-    pages++
-    const links = await evaluate<string[]>(`[...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))`)
-    for (const link of links) {
-      if (!link.startsWith('/') || link.startsWith('//') || link.startsWith('/data/') || link.startsWith('/assets/')) continue
-      const next = link.split('#')[0]!
-      if (!seen.has(next)) {
-        seen.add(next)
-        queue.push(next)
-      }
-    }
-    if (pages % 100 === 0) console.error(`  ${pages} pages, ${queue.length} to go`)
-  }
-
   // The full timeline, every label at once.
   await evaluate(`localStorage.setItem('mcu-timeline:timeline', JSON.stringify({ version: 1, universes: 'all', everything: true }))`)
   await page.send('Page.navigate', { url: server.url + '/' })
   for (let i = 0; i < 200 && !(await evaluate<boolean>(`!!document.querySelector('.stage')`)); i++) await sleep(100)
   await settle()
   await look(page, '/ everything view')
+}
 
+// Every page a link leads to, from the start pages, with every tab. All the browsers take from one queue.
+// The Compendium with every canon set, so entries only the Spider-Verse, tie-ins or comics have are reached too.
+const queue = ['/compendium', '/compendium?canon=all', '/', '/checklist', '/build', '/settings', '/changelog', '/proof']
+const seen = new Set(queue)
+let busy = 0
+async function crawl({ page, evaluate, settle, go }: Tab) {
+  while (queue.length > 0 || busy > 0) {
+    const path = queue.shift()
+    if (path === undefined) {
+      await sleep(50)
+      continue
+    }
+    busy++
+    try {
+      await go(path)
+      if (path.split('?')[0] === '/compendium') {
+        // Draws every batch of the list.
+        for (let i = 0; i < 400; i++) {
+          const left = await evaluate<number>(`window.scrollBy(0, 1500), document.querySelectorAll('[data-chunk]').length`)
+          await sleep(30)
+          if (left === 0) break
+        }
+        await settle()
+      }
+      await look(page, path)
+      const links = await evaluate<string[]>(`[...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))`)
+      for (const link of links) {
+        if (!link.startsWith('/') || link.startsWith('//') || link.startsWith('/data/') || link.startsWith('/assets/')) continue
+        const next = link.split('#')[0]!
+        if (!seen.has(next)) {
+          seen.add(next)
+          queue.push(next)
+        }
+      }
+      if (++pages % 200 === 0) console.error(`  ${pages} pages, ${queue.length} to go`)
+    } finally {
+      busy--
+    }
+  }
+}
+
+const tabs = await Promise.all(Array.from({ length: jobs }, openBrowser))
+try {
+  await Promise.all(tabs.map((tab, i) => (i === 0 ? timelines(tab) : crawl(tab))))
+  if (listFile) writeFileSync(listFile, [...seen].sort().join('\n') + '\n')
+  // Every title, entry and place has a page, and a link that leads there. One that was never opened wasn't checked.
+  const titles = db.exec('SELECT id FROM titles')[0]!.values.flat().map((id) => `/title/${id}`)
+  const missed = [...titles, ...compendium.entries.map((entry) => `/compendium/${entry.id}`), ...db.exec('SELECT id FROM places')[0]!.values.flat().map((id) => `/place/${id}`)].filter((path) => !seen.has(path))
   console.log(`${pages} pages, ${looked} timeline views and the everything view; ${secrets.size} hidden strings looked for`)
+  console.log(`never opened: ${missed.length}; never settled: ${unsettled.length}; tab never opened: ${noTab.length}`)
+  for (const path of [...missed, ...unsettled, ...noTab].slice(0, 30)) console.log(`  ${path}`)
   if (found.length === 0) console.log('nothing hidden was found')
   for (const one of found.slice(0, 50)) console.log(`LEAK ${one.page} (${one.where}): ${one.why}: “${one.secret.slice(0, 80)}”`)
-  process.exitCode = found.length === 0 ? 0 : 1
+  process.exitCode = found.length + missed.length + unsettled.length === 0 ? 0 : 1
 } finally {
-  await stop()
+  await Promise.all(tabs.map((tab) => tab.stop()))
   await server.close()
 }
