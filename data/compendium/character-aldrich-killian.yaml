@@ -5,3 +5,14 @@ description: The scientist who founded A.I.M., a private research company.
 played_by: Guy Pearce
 source: { ref: source-mcu-wiki, locator: Aldrich Killian }
 related: [group-aim, character-maya-hansen]
+bio:
+  - revealed_by: film-iron-man-3-2013
+    text: >-
+      {Tony Stark|character-iron-man} once left him waiting on a roof for a meeting that never came. Thirteen
+      years later he is rich, and sells a treatment that can regrow a lost arm but can also make people blow up.
+    source: { ref: source-wikipedia-iron-man-3 }
+  - revealed_by: film-iron-man-3-2013
+    text: >-
+      He hides those explosions behind a made-up terrorist. He kidnaps {Pepper Potts|character-pepper-potts} and
+      the American president, and it is Pepper who kills him.
+    source: { ref: source-wikipedia-iron-man-3 }

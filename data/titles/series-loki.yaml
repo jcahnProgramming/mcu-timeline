@@ -63,16 +63,16 @@ seasons:
               - { id: character-alexander-pierce, type: cameo }
               - { id: concept-battle-of-new-york, type: mentioned }
               - { id: group-minutemen, type: supporting }
-              - { id: group-strike, type: unknown }
+              - { id: group-strike, type: guest, source: { ref: source-mcu-wiki, locator: STRIKE } }
               - { id: group-shield, type: supporting }
               - { id: item-time-twister, type: supporting }
-              - { id: item-time-collar, type: unknown }
+              - { id: item-time-collar, type: guest, source: { ref: source-mcu-wiki, locator: Time Collar } }
               - { id: item-tempad, type: unknown }
               - { id: item-timedoor, type: supporting }
               - { id: item-time-stick, type: unknown }
               - { id: item-reset-charge, type: supporting }
-              - { id: item-captain-americas-shield, type: unknown }
-              - { id: item-mjolnir, type: unknown }
+              - { id: item-captain-americas-shield, type: guest, source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+              - { id: item-mjolnir, type: guest, source: { ref: source-mcu-wiki, locator: Mjølnir } }
               - { id: item-arc-reactor, type: supporting }
               - { id: item-ant-mans-suit, type: guest }
             events:
@@ -209,7 +209,7 @@ seasons:
               - { id: group-minutemen, type: supporting }
               - { id: character-hunter-u-92, type: guest }
               - { id: concept-branch, type: mentioned }
-              - { id: item-kablooie, type: unknown }
+              - { id: item-kablooie, type: guest, source: { ref: source-mcu-wiki, locator: Kablooie } }
               - { id: item-tempad, type: unknown }
               - { id: item-timedoor, type: unknown }
             custody:

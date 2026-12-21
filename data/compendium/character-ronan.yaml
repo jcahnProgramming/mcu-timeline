@@ -6,3 +6,10 @@ description: The Kree commander who leads the Accusers.
 played_by: Lee Pace
 source: { ref: source-mcu-wiki, locator: Ronan the Accuser }
 related: [group-accusers, group-kree]
+bio:
+  - revealed_by: film-guardians-of-the-galaxy-2014
+    text: >-
+      He belongs to {the Kree|group-kree}, and won’t accept that their war with the planet Xandar is over. He
+      agrees to fetch {the Power Stone|item-power-stone} for {Thanos|character-thanos}, then keeps it. {The
+      Guardians|group-guardians-of-the-galaxy} turn it against him, and he is destroyed.
+    source: { ref: source-wikipedia-guardians-of-the-galaxy }

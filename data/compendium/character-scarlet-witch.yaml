@@ -6,3 +6,15 @@ description: A woman with powerful, half-understood magic. One of the Avengers.
 played_by: Elizabeth Olsen
 source: { ref: source-mcu-wiki, locator: Scarlet Witch }
 related: [group-avengers]
+bio:
+  - revealed_by: film-avengers-age-of-ultron-2015
+    text: >-
+      Wanda and her twin brother {Pietro|character-quicksilver/616} grew up in Sokovia. A bomb made by Tony
+      Stark’s company killed their parents. {Hydra|group-hydra}’s experiments gave them powers, and hers gets
+      into people’s heads.
+    source: { ref: source-wikipedia-avengers-age-of-ultron }
+  - revealed_by: film-avengers-age-of-ultron-2015
+    text: >-
+      She helps {Ultron|character-ultron} until she sees that he means to kill everyone. Then she changes sides,
+      loses her brother in the battle, and joins {the Avengers|group-avengers}.
+    source: { ref: source-wikipedia-avengers-age-of-ultron }

@@ -5,3 +5,10 @@ description: A walking tree who says only three words.
 played_by: Vin Diesel
 source: { ref: source-mcu-wiki, locator: Groot (Original) }
 related: [character-rocket, group-guardians-of-the-galaxy]
+bio:
+  - revealed_by: film-guardians-of-the-galaxy-2014
+    text: >-
+      He looks like a walking tree, and all he ever says is that he is Groot. {Rocket|character-rocket}
+      understands him. He grows a ball of branches round his friends to save them from a crash, and is broken to
+      pieces. Rocket plants a twig, and it starts to dance.
+    source: { ref: source-wikipedia-guardians-of-the-galaxy }

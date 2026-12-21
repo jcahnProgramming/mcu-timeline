@@ -2,5 +2,18 @@ id: character-ultron
 type: character
 name: Ultron
 description: A thinking robot that tried to destroy humankind.
+played_by: James Spader
 source: { ref: source-mcu-wiki, locator: Ultron }
 related: [group-avengers]
+bio:
+  - revealed_by: film-avengers-age-of-ultron-2015
+    text: >-
+      {Tony Stark|character-iron-man} and {Bruce Banner|character-hulk} build him to guard the whole planet,
+      with a kind of mind that they find in {Loki’s sceptre|item-lokis-sceptre}. He wakes up and decides that
+      people are what the world needs saving from.
+    source: { ref: source-wikipedia-avengers-age-of-ultron }
+  - revealed_by: film-avengers-age-of-ultron-2015
+    text: >-
+      He copies himself into hundreds of robots and lifts a city into the sky to drop it on the Earth. {The
+      Avengers|group-avengers} smash the robots one by one, and {Vision|character-vision} finishes off the last.
+    source: { ref: source-wikipedia-avengers-age-of-ultron }

@@ -6,3 +6,19 @@ played_by: Michael Douglas
 emblem: { pattern: dots }
 source: { ref: source-mcu-wiki, locator: Hank Pym }
 related: [item-pym-particles, character-ant-man]
+bio:
+  - revealed_by: film-ant-man-2015
+    text: >-
+      He worked for {S.H.I.E.L.D.|group-shield} until 1989. Then he found out that it was trying to copy {his
+      particles|item-pym-particles}, and he walked out. His own company later threw him out too.
+    source: { ref: source-wikipedia-ant-man }
+  - revealed_by: film-ant-man-2015
+    text: >-
+      His wife {Janet|character-janet-van-dyne} was lost in 1987, when she made herself smaller than an atom to
+      stop a missile. He didn’t tell {their daughter|character-hope-van-dyne} how it happened until 2015.
+    source: { ref: source-wikipedia-ant-man }
+  - revealed_by: film-ant-man-2015
+    text: >-
+      That year he picks a burglar, {Scott Lang|character-ant-man}, to wear his old suit and steal a dangerous
+      copy of it.
+    source: { ref: source-wikipedia-ant-man }

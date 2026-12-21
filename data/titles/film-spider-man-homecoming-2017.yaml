@@ -131,25 +131,25 @@ segments:
       - { id: group-howling-commandos, type: mentioned }
       - { id: item-hulkbuster, type: mentioned }
       - { id: item-thors-belt, type: mentioned }
-      - { id: character-murph, type: unknown }
+      - { id: character-murph, type: guest, source: { ref: source-mcu-wiki, locator: Murph } }
       - { id: character-kramer, type: unknown }
-      - { id: character-douglas, type: unknown }
-      - { id: character-ultron, type: unknown }
+      - { id: character-douglas, type: guest, source: { ref: source-mcu-wiki, locator: Douglas } }
+      - { id: character-ultron, type: mentioned, source: { ref: source-mcu-wiki, locator: Ultron } }
       - { id: group-stark-industries, type: unknown }
-      - { id: item-web-shooters, type: unknown }
-      - { id: item-web-fluid, type: unknown }
-      - { id: item-spider-drone, type: unknown }
-      - { id: item-spider-tracer, type: unknown }
-      - { id: item-anti-gravity-gun, type: unknown }
-      - { id: item-ultron-gun, type: unknown }
-      - { id: item-phase-shifter, type: unknown }
-      - { id: item-cutting-torch, type: unknown }
+      - { id: item-web-shooters, type: guest, source: { ref: source-mcu-wiki, locator: Web-Shooters } }
+      - { id: item-web-fluid, type: guest, source: { ref: source-mcu-wiki, locator: Synthetic Webbing } }
+      - { id: item-spider-drone, type: guest, source: { ref: source-mcu-wiki, locator: Spider-Drone } }
+      - { id: item-spider-tracer, type: guest, source: { ref: source-mcu-wiki, locator: Spider-Tracer } }
+      - { id: item-anti-gravity-gun, type: guest, source: { ref: source-mcu-wiki, locator: Anti-Gravity Gun } }
+      - { id: item-ultron-gun, type: guest, source: { ref: source-mcu-wiki, locator: Ultron Blaster Gun } }
+      - { id: item-phase-shifter, type: guest, source: { ref: source-mcu-wiki, locator: Matter Phase Shifter } }
+      - { id: item-cutting-torch, type: guest, source: { ref: source-mcu-wiki, locator: Chitauri Blowtorch } }
       - { id: item-ferry-gun, type: unknown }
-      - { id: item-dum-e, type: unknown }
-      - { id: item-stark-robot-u, type: unknown }
+      - { id: item-dum-e, type: guest, source: { ref: source-mcu-wiki, locator: "D.U.M.-E." } }
+      - { id: item-stark-robot-u, type: guest, source: { ref: source-mcu-wiki, locator: "U." } }
       - { id: item-quinjet, type: unknown }
-      - { id: item-arc-reactor, type: unknown }
-      - { id: story-place-avengers-compound, type: unknown }
+      - { id: item-arc-reactor, type: guest, source: { ref: source-mcu-wiki, locator: Arc Reactor } }
+      - { id: story-place-avengers-compound, type: guest, source: { ref: source-mcu-wiki, locator: Avengers Compound } }
     events:
       - { who: character-jackson-brice, kind: dies, text: Toomes fires the wrong weapon at him. }
     custody:

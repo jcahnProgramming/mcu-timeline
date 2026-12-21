@@ -4,3 +4,15 @@ name: Vision
 description: An artificial man, one of the Avengers.
 source: { ref: source-mcu-wiki, locator: Vision }
 related: [group-avengers]
+bio:
+  - revealed_by: film-avengers-age-of-ultron-2015
+    text: >-
+      {Ultron|character-ultron} has his body made in Seoul and means to live in it himself. {Tony
+      Stark|character-iron-man} puts what is left of his helper {Jarvis|character-jarvis} into it instead, and
+      {Thor|character-thor} brings it to life with lightning.
+    source: { ref: source-wikipedia-avengers-age-of-ultron }
+  - revealed_by: film-avengers-age-of-ultron-2015
+    text: >-
+      He is neither Ultron nor Jarvis but someone new. {The Mind Stone|item-mind-stone} is in his forehead, and
+      he is good enough to lift Thor’s hammer. He joins {the Avengers|group-avengers}.
+    source: { ref: source-wikipedia-avengers-age-of-ultron }

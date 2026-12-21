@@ -53,7 +53,7 @@ seasons:
             appears:
               - { id: character-daredevil/616, type: lead }
               - { id: character-jack-murdock, type: supporting }
-              - { id: group-rand-enterprises, type: unknown }
+              - { id: group-rand-enterprises, type: guest, source: { ref: source-mcu-wiki, locator: Rand Enterprises } }
             filming:
               - place: place-samuel-marx-triangle
                 depicts: The New York street where young Matt is blinded
@@ -108,8 +108,8 @@ seasons:
               - { id: character-ben-urich, type: mentioned }
               - { id: character-carl-creel, type: mentioned }
               - { id: group-avengers, type: mentioned }
-              - { id: group-the-hand, type: unknown }
-              - { id: item-steel-serpent, type: unknown }
+              - { id: group-the-hand, type: guest, source: { ref: source-mcu-wiki, locator: Hand } }
+              - { id: item-steel-serpent, type: guest, source: { ref: source-mcu-wiki, locator: Steel Serpent } }
               - { id: item-daredevils-first-suit, type: unknown }
             events:
               - { who: character-daniel-fisher, kind: dies, text: "Karen wakes up beside his body, with the knife in her hand." }

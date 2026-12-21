@@ -6,3 +6,14 @@ description: The scientist who took over Hank Pym’s company.
 played_by: Corey Stoll
 source: { ref: source-mcu-wiki, locator: Yellowjacket }
 related: [character-hank-pym, item-yellowjacket-suit]
+bio:
+  - revealed_by: film-ant-man-2015
+    text: >-
+      He was {Hank Pym|character-hank-pym}’s student, and pushed him out of his own company. He makes {a
+      shrinking suit|item-yellowjacket-suit} of his own and tries to sell it to {Hydra|group-hydra}.
+    source: { ref: source-wikipedia-ant-man }
+  - revealed_by: film-ant-man-2015
+    text: >-
+      He puts the suit on himself and takes a child prisoner. {Ant-Man|character-ant-man} breaks it from the
+      inside, and he shrinks away to nothing.
+    source: { ref: source-wikipedia-ant-man }

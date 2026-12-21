@@ -6,3 +6,15 @@ description: A former thief with a suit that shrinks him or makes him huge.
 played_by: Paul Rudd
 source: { ref: source-mcu-wiki, locator: Ant-Man }
 related: [group-avengers]
+bio:
+  - revealed_by: film-ant-man-2015
+    text: >-
+      Scott Lang goes to prison for robbing his crooked boss. When he comes out nobody will give him work, so he
+      breaks into a safe, and all he finds is {an odd suit|item-ant-mans-suit}. It belongs to {Hank
+      Pym|character-hank-pym}, who wanted him to take it.
+    source: { ref: source-wikipedia-ant-man }
+  - revealed_by: film-ant-man-2015
+    text: >-
+      To save his daughter {Cassie|character-cassie-lang} he shrinks until he is smaller than an atom. Hank
+      thought that nobody could come back from that. He does.
+    source: { ref: source-wikipedia-ant-man }

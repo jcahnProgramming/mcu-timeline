@@ -6,3 +6,14 @@ played_by: Christopher Eccleston
 emblem: { pattern: bars }
 source: { ref: source-mcu-wiki, locator: Malekith }
 related: [group-dark-elves, item-reality-stone]
+bio:
+  - revealed_by: film-thor-the-dark-world-2013
+    text: >-
+      He once tried to turn the whole universe dark with {the Aether|item-reality-stone}, lost, and slept for
+      thousands of years. In 2013 he wakes up and attacks Asgard to get it back.
+    source: { ref: source-wikipedia-thor-the-dark-world }
+  - revealed_by: film-thor-the-dark-world-2013
+    text: >-
+      {Thor|character-thor} fights him in London, through holes between the worlds. He is crushed by his own
+      ship.
+    source: { ref: source-wikipedia-thor-the-dark-world }

@@ -7,3 +7,15 @@ played_by: Chris Pratt
 emblem: { pattern: rings }
 source: { ref: source-mcu-wiki, locator: Star-Lord }
 related: [group-guardians-of-the-galaxy]
+bio:
+  - revealed_by: film-guardians-of-the-galaxy-2014
+    text: >-
+      Peter Quill is taken from Earth by space pirates in 1988, on the night his mother dies.
+      {Yondu|character-yondu}, their captain, brings him up as a thief.
+    source: { ref: source-wikipedia-guardians-of-the-galaxy }
+  - revealed_by: film-guardians-of-the-galaxy-2014
+    text: >-
+      In 2014 he steals a metal ball that everyone wants, and ends up in prison with four strangers. They break
+      out, find that {the Power Stone|item-power-stone} is inside it, and save a planet together as {the
+      Guardians of the Galaxy|group-guardians-of-the-galaxy}.
+    source: { ref: source-wikipedia-guardians-of-the-galaxy }

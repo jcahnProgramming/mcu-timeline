@@ -41,8 +41,8 @@ segments:
       - { id: character-pepper-potts, type: mentioned }
       - { id: character-spider-man/616, type: mentioned }
       - { id: group-stark-industries, type: unknown }
-      - { id: item-cables-time-device, type: unknown }
-      - { id: story-place-avengers-compound, type: unknown }
+      - { id: item-cables-time-device, type: guest, source: { ref: source-mcu-wiki, locator: Cable's Time-Travel Device } }
+      - { id: story-place-avengers-compound, type: guest, source: { ref: source-mcu-wiki, locator: Avengers Compound } }
     events:
       - { who: character-deadpool/10005, kind: crosses, to: universe-earth-616, text: He comes from his own universe to apply to the Avengers. }
       - { who: character-deadpool/10005, kind: crosses, to: universe-earth-10005, text: "Turned down, he goes home." }
@@ -119,16 +119,16 @@ segments:
       - { id: character-deadpool/kingpool, type: unknown }
       - { id: character-deadpool/shortpool, type: unknown }
       - { id: character-deadpool/foolpool, type: unknown }
-      - { id: group-minutemen, type: unknown }
-      - { id: group-paradoxs-crew, type: unknown }
-      - { id: item-deadpools-suit, type: unknown }
-      - { id: item-deadpools-swords, type: unknown }
+      - { id: group-minutemen, type: guest, source: { ref: source-mcu-wiki, locator: Minutemen } }
+      - { id: group-paradoxs-crew, type: guest, source: { ref: source-mcu-wiki, locator: Mr. Paradox's Crew } }
+      - { id: item-deadpools-suit, type: guest, source: { ref: source-mcu-wiki, locator: Deadpool Suit } }
+      - { id: item-deadpools-swords, type: guest, source: { ref: source-mcu-wiki, locator: Mr. Paradox's Crew } }
       - { id: item-deadpools-guns, type: unknown }
-      - { id: item-wolverines-suit, type: unknown }
-      - { id: item-adamantium, type: unknown }
-      - { id: item-sling-ring, type: unknown }
-      - { id: item-timedoor, type: unknown }
-      - { id: item-time-stick, type: unknown }
+      - { id: item-wolverines-suit, type: guest, source: { ref: source-mcu-wiki, locator: Wolverine Suit } }
+      - { id: item-adamantium, type: guest, source: { ref: source-mcu-wiki, locator: Adamantium } }
+      - { id: item-sling-ring, type: guest, source: { ref: source-mcu-wiki, locator: Time Stone } }
+      - { id: item-timedoor, type: guest, source: { ref: source-mcu-wiki, locator: Mr. Paradox's Crew } }
+      - { id: item-time-stick, type: guest, source: { ref: source-mcu-wiki, locator: Mr. Paradox's Crew } }
     events:
       - { who: character-wolverine/worst, kind: crosses, to: universe-earth-10005, text: "He comes out of the Void into Wade’s universe, and stays there." }
       - { who: character-deadpool/dogpool, kind: crosses, to: universe-earth-10005, text: "She follows the Deadpools out of the Void, and Wade takes her home." }
@@ -199,9 +199,9 @@ segments:
       - { id: group-avengers, type: mentioned }
       - { id: group-howling-commandos, type: mentioned }
       - { id: group-minutemen, type: unknown }
-      - { id: group-paradoxs-crew, type: unknown }
+      - { id: group-paradoxs-crew, type: guest, source: { ref: source-mcu-wiki, locator: Mr. Paradox's Crew } }
       - { id: item-timeline-monitor, type: unknown }
-      - { id: item-deadpools-suit, type: unknown }
+      - { id: item-deadpools-suit, type: guest, source: { ref: source-mcu-wiki, locator: Deadpool Suit } }
       - { id: item-time-stick, type: unknown }
       - { id: item-baby-knife, type: unknown }
     events:
@@ -264,31 +264,31 @@ segments:
       - { id: character-beast, type: mentioned }
       - { id: character-doctor-strange, type: mentioned }
       - { id: item-magnetos-helmet, type: mentioned }
-      - { id: character-lady-deathstrike, type: unknown }
-      - { id: character-bullseye, type: unknown }
-      - { id: character-psylocke, type: unknown }
-      - { id: character-quill, type: unknown }
-      - { id: character-callisto, type: unknown }
-      - { id: character-arclight, type: unknown }
-      - { id: character-azazel, type: unknown }
-      - { id: character-the-russian, type: unknown }
+      - { id: character-lady-deathstrike, type: guest, source: { ref: source-mcu-wiki, locator: Lady Deathstrike } }
+      - { id: character-bullseye, type: guest, source: { ref: source-mcu-wiki, locator: Bullseye/Forehead Scar Bullseye } }
+      - { id: character-psylocke, type: guest, source: { ref: source-mcu-wiki, locator: Psylocke } }
+      - { id: character-quill, type: guest, source: { ref: source-mcu-wiki, locator: Quill } }
+      - { id: character-callisto, type: guest, source: { ref: source-mcu-wiki, locator: Callisto } }
+      - { id: character-arclight, type: guest, source: { ref: source-mcu-wiki, locator: Arclight } }
+      - { id: character-azazel, type: guest, source: { ref: source-mcu-wiki, locator: Azazel } }
+      - { id: character-the-russian, type: guest, source: { ref: source-mcu-wiki, locator: Russian } }
       - { id: group-fantastic-four, type: unknown }
       - { id: item-deadpools-swords, type: unknown }
       - { id: item-deadpools-guns, type: unknown }
       - { id: item-wolverines-suit, type: unknown }
-      - { id: item-adamantium, type: unknown }
+      - { id: item-adamantium, type: guest, source: { ref: source-mcu-wiki, locator: Adamantium } }
       - { id: item-blades-sword, type: unknown }
-      - { id: item-blades-glaive, type: unknown }
-      - { id: item-gambits-cards, type: unknown }
+      - { id: item-blades-glaive, type: guest, source: { ref: source-mcu-wiki, locator: Blade's Glaive } }
+      - { id: item-gambits-cards, type: guest, source: { ref: source-mcu-wiki, locator: Gambit's Playing Cards } }
       - { id: item-gambits-staff, type: unknown }
-      - { id: item-elektras-sai, type: unknown }
-      - { id: item-punishers-weapons, type: unknown }
+      - { id: item-elektras-sai, type: guest, source: { ref: source-mcu-wiki, locator: Elektra's Twin Sai } }
+      - { id: item-punishers-weapons, type: guest, source: { ref: source-mcu-wiki, locator: Punisher's Arsenal } }
       - { id: item-fantasticar, type: unknown }
       - { id: item-magnet-truck, type: unknown }
       - { id: item-prison-ball, type: unknown }
-      - { id: item-xaviers-wheelchair, type: unknown }
-      - { id: item-time-stone, type: unknown }
-      - { id: item-reality-stone, type: unknown }
+      - { id: item-xaviers-wheelchair, type: guest, source: { ref: source-mcu-wiki, locator: Charles Xavier's Wheelchair } }
+      - { id: item-time-stone, type: guest, source: { ref: source-mcu-wiki, locator: Time Stone } }
+      - { id: item-reality-stone, type: guest, source: { ref: source-mcu-wiki, locator: Time Stone } }
       - { id: item-infinity-stones, type: unknown }
     events:
       - { who: character-deadpool/10005, kind: crosses, to: universe-the-void, text: Mr. Paradox has him thrown into the Void. }

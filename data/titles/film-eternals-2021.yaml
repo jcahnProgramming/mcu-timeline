@@ -41,7 +41,7 @@ segments:
       - { id: group-celestials, type: mentioned }
       - { id: character-arishem, type: voice }
       - { id: item-eternals-armour, type: unknown }
-      - { id: item-golden-dagger, type: unknown }
+      - { id: item-golden-dagger, type: guest, source: { ref: source-mcu-wiki, locator: Golden Dagger } }
     custody:
       - { item: item-the-domo, holder: group-eternals, how: held, text: It carries all ten of them to Earth. }
     membership:
@@ -88,7 +88,7 @@ segments:
       - { id: character-phastos, type: supporting }
       - { id: character-makkari, type: supporting }
       - { id: character-druig, type: supporting }
-      - { id: character-enkidu, type: unknown }
+      - { id: character-enkidu, type: guest, source: { ref: source-mcu-wiki, locator: Enkidu } }
       - { id: item-eternals-armour, type: unknown }
     events:
       - { who: character-enkidu, kind: dies, text: "Gilgamesh kills it, and Sprite turns the fight into a legend." }
@@ -125,7 +125,7 @@ segments:
     appears:
       - { id: character-sersi, type: lead }
       - { id: character-ikaris, type: lead }
-      - { id: group-eternals, type: unknown }
+      - { id: group-eternals, type: guest, source: { ref: source-mcu-wiki, locator: Eternals } }
     membership:
       - { who: character-sersi, group: group-eternals, how: still }
       - { who: character-ikaris, group: group-eternals, how: still }
@@ -254,14 +254,14 @@ segments:
       - { id: character-black-roger, type: mentioned }
       - { id: group-avengers, type: mentioned }
       - { id: group-frost-giants, type: mentioned }
-      - { id: character-ted, type: unknown }
-      - { id: character-nezarr, type: unknown }
+      - { id: character-ted, type: guest, source: { ref: source-mcu-wiki, locator: Ted (London) } }
+      - { id: character-nezarr, type: flashback, source: { ref: source-mcu-wiki, locator: Nezarr the Calculator } }
       - { id: character-hargen, type: unknown }
-      - { id: character-jemiah, type: unknown }
-      - { id: item-kingos-jet, type: unknown }
-      - { id: item-excalibur, type: unknown }
-      - { id: item-emerald-tablet, type: unknown }
-      - { id: item-eternals-armour, type: unknown }
+      - { id: character-jemiah, type: flashback, source: { ref: source-mcu-wiki, locator: Jemiah the Analyzer } }
+      - { id: item-kingos-jet, type: guest, source: { ref: source-mcu-wiki, locator: Kingo's Jet } }
+      - { id: item-excalibur, type: guest, source: { ref: source-mcu-wiki, locator: Excalibur } }
+      - { id: item-emerald-tablet, type: guest, source: { ref: source-mcu-wiki, locator: Emerald Tablet } }
+      - { id: item-eternals-armour, type: guest, source: { ref: source-mcu-wiki, locator: Celestial Armor } }
     events:
       - { who: character-ajak, kind: dies, text: "Ikaris leaves her to the Deviants, to stop her interfering." }
       - { who: character-gilgamesh, kind: dies, text: Kro kills him while he is protecting Thena. }

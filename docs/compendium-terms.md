@@ -53,3 +53,15 @@ Left out when Phase 1 was tagged (0.11.0):
 - **People and things without a name in the story**: Bruce Banner's dog, the bar in `film-the-incredible-hulk-2008/bar`, Pepper Potts's mother,
   and the collar and gag that Loki is taken home in.
 - **Brands and channels** that only show a logo, and characters played by real people as themselves.
+
+Left out when Phase 2 was tagged (0.11.1):
+
+- **Names seen only on a document, a screen or a badge**: officers and victims in Iron Man 3's files, the people Project Insight was aimed at, and
+  the prisoners' records in Guardians of the Galaxy.
+- **Names that come only from books or later titles**: the weapons of the Warriors Three, and Redwing, the drone on Falcon's pack in
+  `film-ant-man-2015/compound`, which nobody in the film names.
+- **People and things without a name in the story**: the guards of the space prison, the Kree ambassador, the buyers in
+  `film-ant-man-2015/heist`, the writer in Luis's story, and the numbered lambs that Darren Cross tests on.
+- **Stan Lee's parts**, as in Phase 1, and newsreaders who play themselves.
+- **Scenes that were cut, or shown only in China's version of Iron Man 3.**
+- **The accords** that `film-ant-man-2015/bucky-found` mentions. They belong to a film that isn't entered yet.

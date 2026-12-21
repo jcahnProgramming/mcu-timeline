@@ -5,3 +5,14 @@ description: A powerful American official who oversees S.H.I.E.L.D.
 played_by: Robert Redford
 source: { ref: source-mcu-wiki, locator: Alexander Pierce/New York Time Heist }
 related: [group-shield]
+bio:
+  - revealed_by: film-captain-america-the-winter-soldier-2014
+    text: >-
+      He is one of the leaders of {Hydra|group-hydra}, which has been hiding inside {S.H.I.E.L.D.|group-shield}
+      for decades. His three flying warships are meant to kill millions of people before they can cause trouble.
+    source: { ref: source-wikipedia-captain-america-the-winter-soldier }
+  - revealed_by: film-captain-america-the-winter-soldier-2014
+    text: >-
+      {Captain America|character-captain-america} stops the ships, and {Nick Fury|character-nick-fury}, whom
+      everyone thought dead, shoots him.
+    source: { ref: source-wikipedia-captain-america-the-winter-soldier }

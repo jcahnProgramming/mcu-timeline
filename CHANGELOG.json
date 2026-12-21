@@ -1,6 +1,28 @@
 {
   "releases": [
     {
+      "version": "0.11.1",
+      "date": "2026-12-21",
+      "title": "Phase 2, from start to finish",
+      "sections": {
+        "Improved": [
+          "On the Everything view, a lane may be a few rows taller before anything is counted in a “+N”. 2015 alone now has 18 parts, and without this, older years such as 1989 would have been hidden to make room. The lane is about 100 pixels taller. The calm view is as it was.",
+          "On the Everything view, one part left over by itself is now drawn as itself, not as a “+1”."
+        ],
+        "Data": [
+          "Marvel Studios’ Phase 2 is complete: Iron Man 3, Thor: The Dark World, the second Captain America film, Guardians of the Galaxy, Avengers: Age of Ultron, Ant-Man, and the shorts Agent Carter and All Hail the King. Each has its dates, its place in Disney+’s order, and everyone and everything named in it, with the part they play.",
+          "52 new parts on the timeline. 45 have a date from Marvel’s timeline book or from the title itself. Seven have a date that Marvel never gave, and are marked fan-placed with the reason: an ancient war in The Dark World and Loki’s sentence after The Avengers, two parts from Captain America’s past, and the scenes after the credits of Iron Man 3, Age of Ultron and Ant-Man.",
+          "Story order follows Disney+. That puts The Dark World before Iron Man 3, and Agent Carter right after The First Avenger.",
+          "Who had what, who joined or left which team, and who died, came back or changed, for all eight titles. The Infinity Stones, Loki’s sceptre, Thor’s hammer, Captain America’s shield and Iron Man’s armour carry on from Phase 1. Where no source says who had something, the gap stays marked as unknown: nobody says who got the shield out of the river in 2014.",
+          "67 new filming places, from Iceland and the Italian Alps to an archive in Atlanta that has since been pulled down. Where no source could say where a part was filmed, the part says so. Homes that people live in are left out.",
+          "264 new Compendium entries, for 924 in all. 14 of the main figures now have a short story, hidden until you have watched the title it comes from. The rest have one line and say that their story isn’t written yet.",
+          "Quicksilver now has two versions, the MCU’s and the one from Fox’s X-Men films. They were one entry before.",
+          "76 roles that were marked unknown are settled, in Captain Marvel, Deadpool & Wolverine, Eternals, Spider-Man: Homecoming, Loki and Daredevil. 59 are left, because no source we read says what part they play. Phase 2 adds none.",
+          "None of the eight has an official recap. Marvel’s channel has videos about two of the characters, but they go on into much later films, so they aren’t linked."
+        ]
+      }
+    },
+    {
       "version": "0.11.0",
       "date": "2026-12-21",
       "title": "Phase 1, from start to finish",

@@ -114,22 +114,22 @@ segments:
       - { id: character-marie-danvers, type: mentioned }
       - { id: character-katherine-fury, type: mentioned }
       - { id: character-mr-snoofers, type: mentioned }
-      - { id: character-spider, type: unknown }
-      - { id: character-cajun, type: unknown }
-      - { id: character-charley, type: unknown }
-      - { id: character-agent-johnson, type: unknown }
-      - { id: character-officer-ficke, type: unknown }
-      - { id: character-officer-good, type: unknown }
+      - { id: character-spider, type: flashback, source: { ref: source-mcu-wiki, locator: Spider } }
+      - { id: character-cajun, type: flashback, source: { ref: source-mcu-wiki, locator: Cajun } }
+      - { id: character-charley, type: guest, source: { ref: source-mcu-wiki, locator: Charley } }
+      - { id: character-agent-johnson, type: guest, source: { ref: source-mcu-wiki, locator: Johnson (Project P.E.G.A.S.U.S.) } }
+      - { id: character-officer-ficke, type: guest, source: { ref: source-mcu-wiki, locator: Ficke } }
+      - { id: character-officer-good, type: guest, source: { ref: source-mcu-wiki, locator: Good } }
       - { id: group-torfans, type: unknown }
       - { id: group-flerkens, type: unknown }
-      - { id: item-starforce-uniform, type: unknown }
-      - { id: item-korath-swords, type: unknown }
-      - { id: item-yon-rogg-gauntlets, type: unknown }
-      - { id: item-bron-char-gauntlets, type: unknown }
+      - { id: item-starforce-uniform, type: guest, source: { ref: source-mcu-wiki, locator: Starforce Uniform } }
+      - { id: item-korath-swords, type: guest, source: { ref: source-mcu-wiki, locator: Kree Energy Swords } }
+      - { id: item-yon-rogg-gauntlets, type: guest, source: { ref: source-mcu-wiki, locator: Magnitron Gauntlets } }
+      - { id: item-bron-char-gauntlets, type: guest, source: { ref: source-mcu-wiki, locator: Kree Energy Gauntlets } }
       - { id: item-accusers-hammer, type: unknown }
-      - { id: item-kree-translator, type: unknown }
-      - { id: item-starforce-ship, type: unknown }
-      - { id: item-skrull-battleship, type: unknown }
+      - { id: item-kree-translator, type: guest, source: { ref: source-mcu-wiki, locator: Translator Implant } }
+      - { id: item-starforce-ship, type: guest, source: { ref: source-mcu-wiki, locator: Helion } }
+      - { id: item-skrull-battleship, type: guest, source: { ref: source-mcu-wiki, locator: Skrull Battleship } }
     events:
       - { who: character-captain-marvel, kind: returns, text: She comes back to the friends who thought she was dead. }
       - { who: character-captain-marvel, kind: becomes, text: "She remembers who she is, breaks free of the Kree and uses her full power." }
@@ -211,7 +211,7 @@ segments:
       - { id: character-hulk, type: cameo }
       - { id: character-war-machine, type: cameo }
       - { id: character-nick-fury, type: mentioned }
-      - { id: story-place-avengers-compound, type: unknown }
+      - { id: story-place-avengers-compound, type: guest, source: { ref: source-mcu-wiki, locator: Captain Marvel (film) } }
       - { id: item-rhodes-leg-braces, type: unknown }
     events:
       - { who: character-nick-fury, kind: blip, text: "He is one of those who vanished, which is why the Avengers have his pager." }

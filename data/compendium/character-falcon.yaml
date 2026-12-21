@@ -6,3 +6,14 @@ description: A former airman who fights with a pair of mechanical wings.
 played_by: Anthony Mackie
 source: { ref: source-mcu-wiki, locator: Sam Wilson }
 related: [group-avengers]
+bio:
+  - revealed_by: film-captain-america-the-winter-soldier-2014
+    text: >-
+      Sam Wilson flew with {a pair of wings|item-falcons-wings} in the US Air Force, and now helps soldiers who
+      have come home. He meets {Captain America|character-captain-america} on a morning run. When Steve has
+      nobody left to trust, Sam gets the wings back and fights beside him.
+    source: { ref: source-wikipedia-captain-america-the-winter-soldier }
+  - revealed_by: film-avengers-age-of-ultron-2015
+    text: >-
+      In 2015 he joins {the Avengers|group-avengers}.
+    source: { ref: source-wikipedia-avengers-age-of-ultron }

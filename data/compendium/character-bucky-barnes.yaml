@@ -6,3 +6,14 @@ description: Steve Rogers’s best friend since childhood, a sergeant in the US 
 played_by: Sebastian Stan
 source: { ref: source-mcu-wiki, locator: Bucky Barnes }
 related: [character-captain-america, group-howling-commandos]
+bio:
+  - revealed_by: film-captain-america-the-winter-soldier-2014
+    text: >-
+      He falls from a train in 1945, and everyone thinks he is dead. {Hydra|group-hydra} finds him, gives him {a
+      metal arm|item-winter-soldiers-arm}, wipes his memory and keeps him frozen between murders.
+    source: { ref: source-mcu-wiki, locator: Bucky Barnes }
+  - revealed_by: film-captain-america-the-winter-soldier-2014
+    text: >-
+      In 2014 he is sent to kill {Steve|character-captain-america}, who won’t fight him. He pulls Steve out of
+      the river, and goes to a museum to read about himself.
+    source: { ref: source-mcu-wiki, locator: Bucky Barnes }
