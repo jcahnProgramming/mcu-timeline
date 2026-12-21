@@ -1,0 +1,8 @@
+id: character-felix-blake
+type: character
+name: Felix Blake
+aliases: [Agent Blake]
+description: A stern S.H.I.E.L.D. agent.
+played_by: Titus Welliver
+source: { ref: source-mcu-wiki, locator: Felix Blake }
+related: [group-shield, character-jasper-sitwell]

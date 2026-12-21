@@ -1,0 +1,57 @@
+id: one-shot-item-47
+name: Item 47
+kind: one-shot
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2012-09-25
+runtime_minutes: 12
+where_to_stream: [Disney+]
+story_order:
+  key: 12000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: one-shot-item-47/robberies
+    name: A broke young couple rob banks with {an alien gun|item-chitauri-gun}
+    universe: universe-earth-616
+    when: { start: 2012, precision: year, as_stated: Spring 2012 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 97, via: source-wikipedia-mcu-timeline }
+    note: >-
+      They are {Bennie Pollack|character-benjamin-pollack} and {Claire Weiss|character-claire-weiss}, and the gun was
+      left behind after {the Battle of New York|concept-battle-of-new-york}. {S.H.I.E.L.D.|group-shield} sends
+      {Agent Sitwell|character-jasper-sitwell} to stop them. He sees that Bennie got a dead gun working, and offers
+      the two of them jobs instead.
+    facts_source: { ref: source-mcu-wiki, locator: Benjamin Pollack }
+    appears:
+      - { id: character-benjamin-pollack, type: lead }
+      - { id: character-claire-weiss, type: lead }
+      - { id: character-jasper-sitwell, type: lead }
+      - { id: item-chitauri-gun, type: lead }
+      - { id: character-felix-blake, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: concept-battle-of-new-york, type: mentioned }
+      - { id: character-phil-coulson, type: mentioned }
+      - { id: character-nick-fury, type: mentioned }
+      - { id: group-chitauri, type: mentioned }
+    custody:
+      - { item: item-chitauri-gun, holder: character-benjamin-pollack, how: found, after: film-the-avengers-2012/new-york, text: "It falls into their laps after the battle, and he repairs it.", source: { ref: source-mcu-wiki, locator: Chitauri Gun } }
+      - { item: item-chitauri-gun, holder: group-shield, how: taken, from: character-benjamin-pollack, text: "Sitwell brings it in, with the two robbers.", source: { ref: source-mcu-wiki, locator: Chitauri Gun } }
+    membership:
+      - { who: character-jasper-sitwell, group: group-shield, how: member }
+      - { who: character-felix-blake, group: group-shield, how: member }
+      - { who: character-benjamin-pollack, group: group-shield, how: joined }
+      - { who: character-claire-weiss, group: group-shield, how: joined }
+    filming:
+      - place: place-farmers-and-merchants-bank
+        depicts: Every bank they rob, in five states
+        source: { ref: source-mcu-location-scout, locator: "One-Shot: Item 47" }
+        note: The street scenes were shot around the corner, on East 4th Street.
+      - place: place-mbs-media-campus
+        depicts: The street where Claire gets out of the car
+        source: { ref: source-mcu-location-scout, locator: "One-Shot: Item 47" }
+        note: The guide works this out from a sign on the wall.

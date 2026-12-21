@@ -1,0 +1,7 @@
+id: character-claire-weiss
+type: character
+name: Claire Weiss
+description: Bennie Pollack’s girlfriend, who wants the two of them to rob banks.
+played_by: Lizzy Caplan
+source: { ref: source-mcu-wiki, locator: Claire Weiss }
+related: [character-benjamin-pollack]

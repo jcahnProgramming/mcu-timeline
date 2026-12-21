@@ -1,0 +1,8 @@
+id: character-benjamin-pollack
+type: character
+name: Benjamin Pollack
+aliases: [Bennie]
+description: A young man who gets a dead alien gun to work again.
+played_by: Jesse Bradford
+source: { ref: source-mcu-wiki, locator: Benjamin Pollack }
+related: [character-claire-weiss, item-chitauri-gun]

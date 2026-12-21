@@ -1255,3 +1255,14 @@
     latitude: 40.774123
     longitude: -73.971135
     source: { ref: source-wikipedia-coordinates, locator: "Bethesda Terrace and Fountain" }
+
+- id: place-farmers-and-merchants-bank
+  name: Farmers and Merchants Bank
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.0483
+    longitude: -118.2476
+    source: { ref: source-wikipedia-coordinates, locator: "Farmers and Merchants Bank of Los Angeles" }
