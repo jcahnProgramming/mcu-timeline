@@ -1,0 +1,40 @@
+id: one-shot-a-funny-thing-happened-on-the-way-to-thors-hammer
+name: "A Funny Thing Happened on the Way to Thor’s Hammer"
+kind: one-shot
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2011-10-25
+runtime_minutes: 4
+where_to_stream: [Disney+]
+story_order:
+  key: 8000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: one-shot-a-funny-thing-happened-on-the-way-to-thors-hammer/robbery
+    name: '{Agent Coulson|character-phil-coulson} walks into a petrol station robbery'
+    universe: universe-earth-616
+    when: { start: 2010, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-one-shots }
+    note: >-
+      Coulson works for {S.H.I.E.L.D.|group-shield} and is on his way to New Mexico, to look at a mysterious hammer in
+      the desert. He stops for doughnuts at the wrong moment. The date is fan-placed. This is the drive that ends in
+      the last scene of Iron Man 2, which Marvel’s timeline book puts in Spring 2010.
+    facts_source: { ref: source-mcu-wiki, locator: A Funny Thing Happened on the Way to Thor’s Hammer }
+    appears:
+      - { id: character-phil-coulson, type: lead }
+      - { id: group-roxxon, type: supporting }
+      - { id: group-shield, type: mentioned }
+      - { id: story-place-puente-antiguo, type: mentioned }
+    membership:
+      - { who: character-phil-coulson, group: group-shield, how: member }
+    filming:
+      - place: place-13030-pearblossom-highway
+        depicts: The petrol station
+        source: { ref: source-mcu-location-scout, locator: "One-Shot: A Funny Thing Happened on the Way to Thor’s Hammer" }
+        note: The desert roads were shot nearby.

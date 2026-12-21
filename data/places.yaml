@@ -997,3 +997,15 @@
     longitude: -105.9883753
     source: { ref: source-openstreetmap, locator: "way 1341575867" }
   note: This was a club called Cheeks. Another building stands there now.
+
+- id: place-13030-pearblossom-highway
+  name: "13030 Pearblossom Highway"
+  kind: on-location
+  city: Pearblossom
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.5060691
+    longitude: -117.8970678
+    source: { ref: source-openstreetmap, locator: "node 2730602141" }
+  note: A petrol station.

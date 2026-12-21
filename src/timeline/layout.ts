@@ -13,9 +13,9 @@ export const MARK_HEIGHT = 22
 const LANE_PADDING = 20
 /** Labels stop at the first; bare shapes may go on to the second before anything is counted in a "+N". */
 const LABEL_ROWS = 8
-/** Labels may use this many in a lane where every shape gets one. A fuller lane needs the rows for its shapes. */
-const ALL_LABELLED_ROWS = 10
 const MAX_ROWS = 12
+/** Labels may use every row in a lane where every shape gets one: then none is waiting for the room. 2010 alone has 12 parts. */
+const ALL_LABELLED_ROWS = MAX_ROWS
 const DIAMOND_WIDTH = 20
 const MIN_WIDTH = 22
 /**
