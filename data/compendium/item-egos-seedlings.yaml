@@ -1,0 +1,7 @@
+id: item-egos-seedlings
+type: item
+name: Ego's seedlings
+description: Seeds that Ego planted on thousands of worlds.
+emblem: { monogram: SDL }
+source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+related: [character-ego]

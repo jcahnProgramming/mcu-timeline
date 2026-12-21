@@ -1,0 +1,7 @@
+id: character-taserface
+type: character
+name: Taserface
+description: A Ravager in Yondu's crew, proud of a name that nobody else takes seriously.
+played_by: Chris Sullivan
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Taserface }
+related: [group-ravagers, character-yondu]

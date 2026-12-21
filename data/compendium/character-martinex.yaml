@@ -1,0 +1,8 @@
+id: character-martinex
+type: character
+name: Martinex
+description: A member of Stakar Ogord's old team of Ravagers.
+emblem: { monogram: MTX }
+played_by: Michael Rosenbaum
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Martinex }
+related: [character-stakar-ogord]

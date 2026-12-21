@@ -1,0 +1,5 @@
+id: story-place-berhert
+type: place
+name: Berhert
+description: A planet near Sovereign.
+source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }

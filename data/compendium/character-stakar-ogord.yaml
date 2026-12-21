@@ -1,0 +1,7 @@
+id: character-stakar-ogord
+type: character
+name: Stakar Ogord
+description: A legendary captain of the Ravagers, who once took Yondu in.
+played_by: Sylvester Stallone
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord }
+related: [group-ravagers, character-yondu, character-martinex]

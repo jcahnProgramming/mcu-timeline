@@ -2335,3 +2335,27 @@
     longitude: -0.08944
     source: { ref: source-wikipedia-coordinates, locator: CityPoint }
   note: An office tower at 1 Ropemaker Street, in the City of London.
+
+- id: place-taff-road
+  name: Taff Road
+  kind: on-location
+  city: Taylorsville
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 34.0764903
+    longitude: -84.9122327
+    source: { ref: source-openstreetmap, locator: way 9018221 }
+  note: A country road in Bartow County. The pin is the road as OpenStreetMap places it, not the exact stretch that was filmed.
+
+- id: place-east-main-street-cartersville
+  name: East Main Street, Cartersville
+  kind: on-location
+  city: Cartersville
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 34.1653519
+    longitude: -84.7950275
+    source: { ref: source-openstreetmap, locator: way 196862659 }
+  note: The main street of the town's historic centre.

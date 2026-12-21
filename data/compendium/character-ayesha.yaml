@@ -1,0 +1,7 @@
+id: character-ayesha
+type: character
+name: Ayesha
+description: The proud high priestess of the golden-skinned Sovereign.
+played_by: Elizabeth Debicki
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ayesha }
+related: [group-sovereign, character-adam-warlock]

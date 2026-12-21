@@ -1,0 +1,420 @@
+id: film-guardians-of-the-galaxy-vol-2-2017
+name: Guardians of the Galaxy Vol. 2
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2017-05-05
+runtime_minutes: 136
+where_to_stream: [Disney+]
+story_order:
+  key: 18000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-guardians-of-the-galaxy-vol-2-2017/missouri
+    name: '{Ego|character-ego} and {Meredith Quill|character-meredith-quill} fall in love'
+    universe: universe-earth-616
+    when: { start: 1980, precision: year }
+    placement: fan-placed
+    source: { ref: source-mcu-location-scout, locator: "Country Road, Missouri 1980" }
+    note: >-
+      Long before the rest of the film, a young Ego drives through the countryside of Missouri with Meredith, the
+      woman who will be {Star-Lord|character-star-lord}'s mother. Wikipedia's account of the film gives no year for this
+      scene. The year here is from the title of a fan guide's page about it, "Country Road, Missouri 1980". No official source we
+      could read dates it.
+    facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    appears:
+      - { id: character-ego, type: lead }
+      - { id: character-meredith-quill, type: lead }
+      - { id: character-star-lord, type: mentioned }
+    filming:
+      - place: place-taff-road
+        depicts: The country road in Missouri where Ego and Meredith drive
+        source: { ref: source-mcu-location-scout, locator: "Country Road, Missouri 1980" }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/sovereign
+    name: The Guardians steal from {the Sovereign|group-sovereign}
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Fall 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 132–135, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {The Guardians of the Galaxy|group-guardians-of-the-galaxy} are famous now. {Ayesha|character-ayesha}, the
+      Sovereign's high priestess, hires them to guard {the Anulax Batteries|item-anulax-batteries} from
+      {the Abilisk|character-abilisk}, a monster from another dimension. Their pay is {Nebula|character-nebula},
+      {Gamora|character-gamora}'s sister, who was caught trying to steal the batteries. Then
+      {Rocket|character-rocket} steals some of them himself, and the Sovereign send their drones after the ship.
+    facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-gamora, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-rocket, type: lead }
+      - { id: character-baby-groot, type: lead }
+      - { id: group-guardians-of-the-galaxy, type: supporting }
+      - { id: character-ayesha, type: supporting }
+      - { id: group-sovereign, type: supporting }
+      - { id: item-anulax-batteries, type: supporting }
+      - { id: character-abilisk, type: supporting }
+      - { id: character-nebula, type: supporting }
+      - { id: story-place-sovereign, type: supporting }
+      - { id: item-omnicraft, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ayesha } }
+    custody:
+      - { item: item-anulax-batteries, holder: group-sovereign, how: held, text: They hire the Guardians to keep the batteries safe. }
+      - { item: item-anulax-batteries, holder: character-rocket, how: taken, from: group-sovereign, text: "He steals some of them, to sell later." }
+    locations:
+      - { who: character-star-lord, place: story-place-sovereign }
+      - { who: character-gamora, place: story-place-sovereign }
+      - { who: character-drax, place: story-place-sovereign }
+      - { who: character-rocket, place: story-place-sovereign }
+      - { who: character-baby-groot, place: story-place-sovereign }
+      - { who: character-ayesha, place: story-place-sovereign }
+      - { who: character-nebula, place: story-place-sovereign }
+    membership:
+      - { who: character-star-lord, group: group-guardians-of-the-galaxy, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+      - { who: character-gamora, group: group-guardians-of-the-galaxy, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+      - { who: character-drax, group: group-guardians-of-the-galaxy, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+      - { who: character-rocket, group: group-guardians-of-the-galaxy, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+      - { who: character-baby-groot, group: group-guardians-of-the-galaxy, how: member }
+      - { who: character-ayesha, group: group-sovereign, how: member }
+    filming:
+      - place: place-trilith-studios
+        depicts: The planet of the Sovereign, a set on the stages
+        source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/berhert
+    name: '{Star-Lord|character-star-lord} meets his father'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Fall 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 132–135, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Someone destroys the drones, and the Guardians crash on {Berhert|story-place-berhert}. Their rescuer is
+      {Ego|character-ego}, Peter Quill's father, with {Mantis|character-mantis}, who serves him. Ego asks his son to his
+      own planet. Peter goes, with {Gamora|character-gamora} and {Drax|character-drax}.
+      {Rocket|character-rocket} and {Baby Groot|character-baby-groot} stay to mend the ship and guard
+      {Nebula|character-nebula}.
+    facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-ego, type: lead }
+      - { id: character-gamora, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-rocket, type: lead }
+      - { id: character-baby-groot, type: lead }
+      - { id: character-mantis, type: supporting }
+      - { id: character-nebula, type: supporting }
+      - { id: story-place-berhert, type: supporting }
+      - { id: item-omnicraft, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ego } }
+      - { id: story-place-egos-planet, type: mentioned }
+    locations:
+      - { who: character-star-lord, place: story-place-berhert }
+      - { who: character-ego, place: story-place-berhert }
+      - { who: character-mantis, place: story-place-berhert }
+      - { who: character-rocket, place: story-place-berhert }
+      - { who: character-baby-groot, place: story-place-berhert }
+      - { who: character-nebula, place: story-place-berhert }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/contraxia
+    name: '{Ayesha|character-ayesha} hires {Yondu|character-yondu}'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Fall 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 132–135, via: source-wikipedia-mcu-timeline }
+    note: >-
+      On {Contraxia|story-place-contraxia}, {Stakar Ogord|character-stakar-ogord} and
+      {Martinex|character-martinex} remind Yondu that he is in exile: the other {Ravagers|group-ravagers} cast him
+      out for trading in children. The Sovereign hire Yondu and his crew to bring them the Guardians.
+    facts_source: { ref: source-wikipedia-mcu-characters-m-z, locator: Martinex }
+    appears:
+      - { id: character-yondu, type: lead }
+      - { id: character-ayesha, type: supporting }
+      - { id: character-stakar-ogord, type: supporting }
+      - { id: character-martinex, type: supporting }
+      - { id: group-ravagers, type: supporting }
+      - { id: story-place-contraxia, type: supporting }
+      - { id: group-sovereign, type: supporting, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+      - { id: group-guardians-of-the-galaxy, type: mentioned, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+    locations:
+      - { who: character-yondu, place: story-place-contraxia }
+      - { who: character-stakar-ogord, place: story-place-contraxia }
+      - { who: character-martinex, place: story-place-contraxia }
+    membership:
+      - { who: character-stakar-ogord, group: group-ravagers, how: member, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord } }
+      - { who: character-martinex, group: group-ravagers, how: member }
+    filming:
+      - place: place-trilith-studios
+        depicts: The Iron Lotus on Contraxia, a set on the stages
+        source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/mutiny
+    name: '{Taserface|character-taserface} takes over the ship'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Fall 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 132–135, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Yondu|character-yondu}'s crew catch {Rocket|character-rocket} on Berhert. But Yondu won't give up Peter, whom he
+      raised, and Taserface turns the crew against him, with help from {Nebula|character-nebula}, who shoots Yondu.
+      Taserface kills everyone still loyal and locks Yondu and Rocket up. {Kraglin|character-kraglin} regrets it, and
+      helps {Baby Groot|character-baby-groot} set them free. With {his arrow|item-yaka-arrow}, Yondu kills the rest of the
+      crew, and they leave the ship to blow up. Nebula goes off to kill {Gamora|character-gamora}, whom she blames for
+      what {Thanos|character-thanos} did to her.
+    facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    appears:
+      - { id: character-yondu, type: lead }
+      - { id: character-rocket, type: lead }
+      - { id: character-baby-groot, type: lead }
+      - { id: character-taserface, type: supporting }
+      - { id: character-kraglin, type: supporting }
+      - { id: character-nebula, type: supporting }
+      - { id: group-ravagers, type: supporting }
+      - { id: item-eclector, type: supporting, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+      - { id: item-yaka-arrow, type: supporting }
+      - { id: story-place-berhert, type: supporting }
+      - { id: group-sovereign, type: guest, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Taserface } }
+      - { id: character-gamora, type: mentioned }
+      - { id: character-thanos, type: mentioned }
+    events:
+      - { who: character-taserface, kind: dies, text: "He tells the Sovereign where the escaping ship is going, just before his own ship blows up.", source: { ref: source-wikipedia-mcu-characters-m-z, locator: Taserface } }
+    custody:
+      - { item: item-eclector, holder: character-taserface, how: taken, from: character-yondu, text: He takes over Yondu's ship and locks Yondu up in it., source: { ref: source-wikipedia-mcu-characters-m-z, locator: Taserface } }
+      - { item: item-eclector, holder: nobody, how: destroyed, from: character-taserface, text: Yondu wrecks the main engine and the ship blows up., source: { ref: source-wikipedia-mcu-characters-m-z, locator: Taserface } }
+      - { item: item-yaka-arrow, holder: character-yondu, how: held, text: He gets free and uses it against the mutineers., source: { ref: source-wikipedia-mcu-characters-m-z, locator: Taserface } }
+    locations:
+      - { who: character-rocket, place: story-place-berhert }
+    membership:
+      - { who: character-taserface, group: group-ravagers, how: member, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Taserface } }
+      - { who: character-kraglin, group: group-ravagers, how: member, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Kraglin Obfonteri } }
+    filming:
+      - place: place-trilith-studios
+        depicts: The Ravagers' ship, built in sections on the stages
+        source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/egos-planet
+    name: '{Ego|character-ego} shows his son who he is'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Fall 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 132–135, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Ego is a {Celestial|group-celestials}. He made {his planet|story-place-egos-planet} around his own mind, and
+      took a man's shape to travel. He loved {Meredith|character-meredith-quill}, and paid
+      {Yondu|character-yondu} to fetch the boy when she died, but the boy never came. He teaches
+      {Peter|character-star-lord} to use the power he got from him, while {Mantis|character-mantis} grows close to
+      {Drax|character-drax} and tries to warn him. {Nebula|character-nebula} arrives to kill
+      {Gamora|character-gamora}. They fight, make an uneasy peace, and find a cave full of bones.
+    facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-ego, type: lead }
+      - { id: character-gamora, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-mantis, type: supporting }
+      - { id: character-nebula, type: supporting }
+      - { id: story-place-egos-planet, type: supporting }
+      - { id: group-celestials, type: mentioned }
+      - { id: character-meredith-quill, type: mentioned }
+      - { id: character-yondu, type: mentioned }
+    events:
+      - { who: character-star-lord, kind: becomes, text: "His father teaches him to use the power of a Celestial, which he was born with." }
+    locations:
+      - { who: character-star-lord, place: story-place-egos-planet }
+      - { who: character-ego, place: story-place-egos-planet }
+      - { who: character-gamora, place: story-place-egos-planet }
+      - { who: character-drax, place: story-place-egos-planet }
+      - { who: character-mantis, place: story-place-egos-planet }
+      - { who: character-nebula, place: story-place-egos-planet }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/expansion
+    name: '{Ego|character-ego} wants every world'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Fall 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 132–135, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Ego tells {Peter|character-star-lord} the rest. He planted {seedlings|item-egos-seedlings} on thousands of worlds
+      to turn them into more of himself, and that takes the power of two Celestials. He had other children, and killed
+      every one without his power. And he gave {Meredith|character-meredith-quill} the tumour that killed her. Peter
+      turns on him. Ego drains his power to wake the seedlings, and they begin to swallow their worlds, Earth among them.
+    facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-ego, type: lead }
+      - { id: item-egos-seedlings, type: supporting }
+      - { id: story-place-egos-planet, type: supporting }
+      - { id: character-meredith-quill, type: mentioned }
+      - { id: character-peter-quills-grandfather, type: guest, source: { ref: source-mcu-location-scout, locator: "Ross's Diner, Missouri" } }
+    custody:
+      - { item: item-egos-seedlings, holder: character-ego, how: held, text: "They are his, planted on world after world, and they wake when he drains his son's power." }
+    locations:
+      - { who: character-star-lord, place: story-place-egos-planet }
+      - { who: character-ego, place: story-place-egos-planet }
+    filming:
+      - place: place-east-main-street-cartersville
+        depicts: A town in Missouri, where a seedling grows into a blob and rolls through the streets
+        source: { ref: source-movie-locations-guardians-of-the-galaxy-vol-2 }
+        note: >-
+          The guides also name a diner in Cartersville where the blob stops, and a closed Dairy Queen in Stone Mountain,
+          Georgia, where it first breaks out. Neither has coordinates from a source we can cite, so neither is listed.
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/core
+    name: The Guardians destroy {Ego|character-ego}
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Fall 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 132–135, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Rocket|character-rocket}, {Yondu|character-yondu}, {Baby Groot|character-baby-groot} and
+      {Kraglin|character-kraglin} arrive, and they all save {Peter|character-star-lord} together. At the planet's core,
+      Yondu says he kept Peter to save him from Ego. {The Sovereign|group-sovereign} attack again. Rocket makes a bomb
+      from {the stolen batteries|item-anulax-batteries}, and Groot carries it to Ego's brain while Peter holds his father
+      off. The bomb kills Ego and breaks up the planet, and Peter loses his power. Yondu gives his life to get him away.
+    facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-ego, type: lead }
+      - { id: character-yondu, type: lead }
+      - { id: character-rocket, type: lead }
+      - { id: character-baby-groot, type: lead }
+      - { id: character-gamora, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-kraglin, type: supporting }
+      - { id: character-mantis, type: supporting }
+      - { id: character-nebula, type: supporting }
+      - { id: group-sovereign, type: supporting }
+      - { id: item-anulax-batteries, type: supporting }
+      - { id: item-omnicraft, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ayesha } }
+      - { id: item-egos-seedlings, type: supporting }
+      - { id: story-place-egos-planet, type: supporting }
+      - { id: item-yaka-arrow, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Kraglin Obfonteri } }
+    events:
+      - { who: character-ego, kind: dies, text: The bomb goes off at his brain. }
+      - { who: story-place-egos-planet, kind: destroyed, text: The planet falls apart when Ego dies. }
+      - { who: character-star-lord, kind: becomes, text: The power he had from his father goes when Ego dies. }
+      - { who: character-yondu, kind: dies, text: "He saves Peter, and dies in space." }
+    custody:
+      - { item: item-anulax-batteries, holder: nobody, how: destroyed, from: character-rocket, text: He builds them into the bomb that kills Ego. }
+      - { item: item-egos-seedlings, holder: nobody, how: destroyed, from: character-ego, text: "Ego is dead, and the seedlings with him.", source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ego } }
+      - { item: item-yaka-arrow, holder: character-yondu, how: kept, text: He has it with him to the end., source: { ref: source-wikipedia-mcu-characters-a-l, locator: Kraglin Obfonteri } }
+    locations:
+      - { who: character-star-lord, place: story-place-egos-planet }
+      - { who: character-ego, place: story-place-egos-planet }
+      - { who: character-yondu, place: story-place-egos-planet }
+      - { who: character-rocket, place: story-place-egos-planet }
+      - { who: character-baby-groot, place: story-place-egos-planet }
+      - { who: character-gamora, place: story-place-egos-planet }
+      - { who: character-drax, place: story-place-egos-planet }
+      - { who: character-kraglin, place: story-place-egos-planet }
+      - { who: character-mantis, place: story-place-egos-planet }
+      - { who: character-nebula, place: story-place-egos-planet }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/funeral
+    name: The Ravagers come back for {Yondu|character-yondu}
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Fall 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 132–135, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Nebula|character-nebula} is at peace with {Gamora|character-gamora} now, but she leaves to hunt
+      {Thanos|character-thanos}. {The Guardians|group-guardians-of-the-galaxy}, with {Mantis|character-mantis} one of
+      them now, hold a funeral for Yondu. Dozens of {Ravager|group-ravagers} ships arrive, with
+      {Stakar|character-stakar-ogord} and {Martinex|character-martinex}, to honour him and take him back as one of
+      their own.
+    facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    appears:
+      - { id: character-yondu, type: supporting }
+      - { id: character-star-lord, type: lead }
+      - { id: character-gamora, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-rocket, type: lead }
+      - { id: character-baby-groot, type: lead }
+      - { id: character-mantis, type: supporting }
+      - { id: character-nebula, type: supporting }
+      - { id: group-guardians-of-the-galaxy, type: supporting }
+      - { id: group-ravagers, type: supporting }
+      - { id: character-stakar-ogord, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord } }
+      - { id: character-martinex, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Martinex } }
+      - { id: character-thanos, type: mentioned }
+    membership:
+      - { who: character-mantis, group: group-guardians-of-the-galaxy, how: joined }
+      - { who: character-yondu, group: group-ravagers, how: joined }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/kraglin
+    name: '{Kraglin|character-kraglin} takes up the arrow'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    note: >-
+      A scene in the credits. Kraglin has {Yondu|character-yondu}'s {arrow|item-yaka-arrow} now, and a fin like
+      Yondu's to steer it. No source we could read dates it. It follows Yondu's
+      death, so it is put in the same year as the film.
+    facts_source: { ref: source-wikipedia-mcu-characters-a-l, locator: Kraglin Obfonteri }
+    appears:
+      - { id: character-kraglin, type: lead }
+      - { id: item-yaka-arrow, type: supporting }
+      - { id: character-yondu, type: mentioned }
+    custody:
+      - { item: item-yaka-arrow, holder: character-kraglin, how: taken, from: character-yondu, text: "Yondu is dead, and Kraglin takes up his arrow." }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/old-team
+    name: '{Stakar|character-stakar-ogord} brings his old team together'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    note: >-
+      A scene in the credits. Moved by Yondu's death, Stakar and {Martinex|character-martinex} meet their old team again:
+      {Charlie-27|character-charlie-27}, {Aleta Ogord|character-aleta-ogord}, {Mainframe|character-mainframe} and
+      {Krugarr|character-krugarr}. No source we could read dates it. It follows the funeral, so it is put in the same
+      year as the film.
+    facts_source: { ref: source-wikipedia-mcu-characters-m-z, locator: Martinex }
+    appears:
+      - { id: character-stakar-ogord, type: lead }
+      - { id: character-martinex, type: supporting }
+      - { id: character-charlie-27, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord } }
+      - { id: character-aleta-ogord, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord } }
+      - { id: character-mainframe, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord } }
+      - { id: character-krugarr, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord } }
+      - { id: group-ravagers, type: supporting, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+    membership:
+      - { who: character-stakar-ogord, group: group-ravagers, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/adam
+    name: '{Ayesha|character-ayesha} makes a new being'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    note: >-
+      A scene in the credits. Her fleet is gone, so Ayesha makes {Adam|character-adam-warlock}, a perfect
+      {Sovereign|group-sovereign}, to destroy {the Guardians|group-guardians-of-the-galaxy}. No source we could read
+      dates it. It follows the battle, so it is put in the same year as the film.
+    facts_source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ayesha }
+    appears:
+      - { id: character-ayesha, type: lead }
+      - { id: character-adam-warlock, type: supporting }
+      - { id: group-sovereign, type: supporting }
+      - { id: group-guardians-of-the-galaxy, type: mentioned }
+
+  - id: film-guardians-of-the-galaxy-vol-2-2017/teenage-groot
+    name: '{Groot|character-baby-groot} is a teenager'
+    universe: universe-earth-616
+    when: { start: 2015, end: 2018, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    note: >-
+      The last scene in the credits. Groot has grown into a teenager, and {Star-Lord|character-star-lord} is with
+      him. The director says it is "years after" the film, and Groot is the same in
+      Avengers: Infinity War, which the timeline book puts in spring 2018. So it is somewhere between the two.
+    facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+    appears:
+      - { id: character-baby-groot, type: lead }
+      - { id: character-star-lord, type: supporting }
+    events:
+      - { who: character-baby-groot, kind: becomes, text: He has grown into a teenager. }

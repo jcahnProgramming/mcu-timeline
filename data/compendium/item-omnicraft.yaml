@@ -1,0 +1,6 @@
+id: item-omnicraft
+type: item
+name: Omnicraft
+description: The Sovereign's fleet of drone ships.
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ayesha }
+related: [group-sovereign]

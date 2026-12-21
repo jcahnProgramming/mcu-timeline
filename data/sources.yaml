@@ -531,3 +531,13 @@
   name: "The Worldwide Guide to Movie Locations: Doctor Strange"
   authority: secondary
   url: https://www.movie-locations.com/movies/d/Doctor-Strange.php
+
+- id: source-wikipedia-guardians-of-the-galaxy-vol-2
+  name: "Wikipedia: Guardians of the Galaxy Vol. 2"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2
+
+- id: source-movie-locations-guardians-of-the-galaxy-vol-2
+  name: "The Worldwide Guide to Movie Locations: Guardians of the Galaxy Vol. 2"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/g/Guardians-Of-The-Galaxy-2.php

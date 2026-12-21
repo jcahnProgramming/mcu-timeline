@@ -1,0 +1,19 @@
+id: character-ego
+type: character
+name: Ego
+description: A Celestial who takes a human shape and tells Star-Lord that he is his father.
+played_by: Kurt Russell
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ego }
+bio:
+  - revealed_by: none
+    text: >-
+      Ego is a {Celestial|group-celestials}, very old and very powerful. He made a planet around his own mind, and
+      walks among other people in a body like a man's.
+    source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ego }
+  - revealed_by: film-guardians-of-the-galaxy-vol-2-2017
+    text: >-
+      He wants every world to become part of him. He planted seedlings on thousands of planets, and fathered children
+      to wake them, because it takes two Celestials. He killed every child who didn't have his power. He also gave
+      {Meredith Quill|character-meredith-quill} the tumour that killed her. His son destroys him.
+    source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+related: [character-star-lord, character-mantis, story-place-egos-planet]

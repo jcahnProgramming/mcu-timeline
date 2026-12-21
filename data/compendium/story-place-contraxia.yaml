@@ -1,0 +1,5 @@
+id: story-place-contraxia
+type: place
+name: Contraxia
+description: A planet of pleasure houses, where Ravagers meet.
+source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }

@@ -1,0 +1,6 @@
+id: group-sovereign
+type: group
+name: The Sovereign
+description: A golden-skinned people who mean to be perfect.
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ayesha }
+related: [character-ayesha, story-place-sovereign]

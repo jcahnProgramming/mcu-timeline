@@ -1,0 +1,8 @@
+id: character-charlie-27
+type: character
+name: Charlie-27
+description: A member of Stakar Ogord's old team of Ravagers.
+emblem: { monogram: C27 }
+played_by: Ving Rhames
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord }
+related: [character-stakar-ogord]

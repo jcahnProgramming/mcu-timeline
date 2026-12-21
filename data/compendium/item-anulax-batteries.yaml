@@ -1,0 +1,6 @@
+id: item-anulax-batteries
+type: item
+name: The Anulax Batteries
+description: Valuable batteries that belong to the Sovereign.
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ayesha }
+related: [group-sovereign]

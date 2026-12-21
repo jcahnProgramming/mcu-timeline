@@ -149,8 +149,9 @@ test('a range is in every year it covers, marked as continuing after its first',
 })
 
 test('an approximate window says possible, never continuing, in every year it spans', () => {
-  for (const [year, all] of [[2014, 15], [2015, 18]] as const) {
-    assert.equal(yearContents(segments, universes, year).summary, `${all} segments · 1 possible`)
+  // 2015 also has the window from 2015 to 2018 when Groot is a teenager.
+  for (const [year, all, possible] of [[2014, 26, 1], [2015, 19, 2]] as const) {
+    assert.equal(yearContents(segments, universes, year).summary, `${all} segments · ${possible} possible`)
   }
   // Approximate, but within one year.
   assert.equal(yearContents(segments, universes, 2011).summary, '2 segments')

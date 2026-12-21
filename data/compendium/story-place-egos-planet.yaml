@@ -1,0 +1,6 @@
+id: story-place-egos-planet
+type: place
+name: Ego's planet
+description: A world that Ego made around himself.
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ego }
+related: [character-ego]

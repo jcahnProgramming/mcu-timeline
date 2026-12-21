@@ -1,0 +1,8 @@
+id: character-adam-warlock
+type: character
+name: Adam Warlock
+aliases: [Adam]
+description: A perfect being made by the Sovereign to hunt the Guardians.
+emblem: { monogram: AW }
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Adam Warlock }
+related: [character-ayesha, group-sovereign]

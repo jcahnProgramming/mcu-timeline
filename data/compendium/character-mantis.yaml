@@ -1,0 +1,14 @@
+id: character-mantis
+type: character
+name: Mantis
+description: An empath who can feel what other people feel.
+emblem: { monogram: MTS }
+played_by: Pom Klementieff
+source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+bio:
+  - revealed_by: film-guardians-of-the-galaxy-vol-2-2017
+    text: >-
+      She grew up as {Ego|character-ego}'s servant, and tries to warn {Drax|character-drax} about him. When Ego is
+      gone, she joins {the Guardians|group-guardians-of-the-galaxy}.
+    source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+related: [character-ego, group-guardians-of-the-galaxy]

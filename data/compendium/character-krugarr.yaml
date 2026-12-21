@@ -1,0 +1,7 @@
+id: character-krugarr
+type: character
+name: Krugarr
+description: A member of Stakar Ogord's old team of Ravagers.
+emblem: { monogram: KGR }
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord }
+related: [character-stakar-ogord]

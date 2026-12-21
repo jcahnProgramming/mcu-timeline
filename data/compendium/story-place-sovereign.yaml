@@ -1,0 +1,7 @@
+id: story-place-sovereign
+type: place
+name: Sovereign (planet)
+description: The golden home planet of the Sovereign people.
+emblem: { monogram: SVP }
+source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+related: [group-sovereign]

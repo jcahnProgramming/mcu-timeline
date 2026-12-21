@@ -1,0 +1,7 @@
+id: character-mainframe
+type: character
+name: Mainframe
+description: A member of Stakar Ogord's old team of Ravagers.
+emblem: { monogram: MFR }
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord }
+related: [character-stakar-ogord]

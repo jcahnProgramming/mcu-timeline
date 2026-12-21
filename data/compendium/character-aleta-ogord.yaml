@@ -1,0 +1,8 @@
+id: character-aleta-ogord
+type: character
+name: Aleta Ogord
+description: A member of Stakar Ogord's old team of Ravagers.
+emblem: { monogram: ALO }
+played_by: Michelle Yeoh
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord }
+related: [character-stakar-ogord]

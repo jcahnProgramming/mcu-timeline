@@ -1,0 +1,6 @@
+id: character-abilisk
+type: character
+name: The Abilisk
+description: A huge monster from another dimension.
+emblem: { monogram: ABL }
+source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
