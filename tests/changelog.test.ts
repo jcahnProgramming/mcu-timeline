@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { checkChangelog, checkSpoilers, hiddenNames, readCompendium } from '../scripts/check-changelog.js'
+import { checkChangelog, checkSpoilers, hiddenNames, publicNames, readCompendium, readTitles } from '../scripts/check-changelog.js'
 
 const release = (extra: object = {}) => ({
   version: '0.1.0', date: '2026-12-19', title: 'T', sections: { New: ['x'] }, ...extra,
@@ -64,8 +64,54 @@ test('the changelog check fails on a hidden name, whatever its case or quotes, a
   assert.equal(checkSpoilers(log('Deadpool and Wade Wilson. Dogpoolish is not a name.'), hidden).length, 0)
 })
 
+// A hidden alias can be part of a public name: a film's title, or another entry's name.
+const bucky = [
+  { id: 'character-bucky-barnes', name: 'Bucky Barnes', aliases: [{ name: 'The Winter Soldier', revealed_by: 'film-captain-america-the-winter-soldier-2014' }] },
+  { id: 'item-winter-soldiers-arm', name: 'The Winter Soldier’s arm' },
+  ...entries,
+]
+const titles = [
+  { id: 'film-captain-america-the-winter-soldier-2014', name: 'Captain America: The Winter Soldier' },
+  { id: 'series-loki', name: 'Loki', seasons: [{ episodes: [{ name: 'Glorious Purpose' }] }] },
+  { id: 'film-red-skull', name: 'Red Skull' },
+]
+
+test('a hidden name that is exactly a title’s name is shown, so it isn’t hidden', () => {
+  const hidden = hiddenNames(bucky, titles)
+  assert.deepEqual([...hidden.keys()].sort(), ['dogpool', 'mary puppins', 'the winter soldier'])
+  assert.ok(publicNames(bucky, titles).includes('Glorious Purpose'))
+})
+
+test('the changelog may use a public title or entry name whole, even when it holds a hidden name', () => {
+  const hidden = hiddenNames(bucky, titles)
+  const shown = publicNames(bucky, titles)
+  const check = (...lines: string[]) => checkSpoilers(log(...lines), hidden, shown)
+  assert.deepEqual(check('Captain America: The Winter Soldier is complete.'), [])
+  assert.deepEqual(check('“captain america: the winter soldier” and The Winter Soldier’s arm have pages.'), [])
+  assert.deepEqual(check('Captain America: The Winter Soldier, then Captain America: The Winter Soldier again.'), [])
+})
+
+test('a hidden name used by itself still fails, next to a public name or without one', () => {
+  const hidden = hiddenNames(bucky, titles)
+  const shown = publicNames(bucky, titles)
+  const check = (...lines: string[]) => checkSpoilers(log(...lines), hidden, shown).join()
+  assert.match(check('Bucky is the Winter Soldier.'), /names “The Winter Soldier”/)
+  assert.match(check('In Captain America: The Winter Soldier, the Winter Soldier is Bucky.'), /The Winter Soldier/)
+  assert.match(check('The Winter Soldier: a film.'), /The Winter Soldier/)
+  assert.match(check('Captain America: The Winter Soldier introduces Dogpool.'), /Dogpool/)
+  // Without the public names, the title is caught too, as before.
+  assert.match(checkSpoilers(log('Captain America: The Winter Soldier'), hidden).join(), /The Winter Soldier/)
+})
+
 test('the real changelog names nothing the shield hides, and its old 0.6.0 wording did', () => {
-  const hidden = hiddenNames(readCompendium(join(import.meta.dirname, '..', 'data', 'compendium')))
-  assert.deepEqual(checkSpoilers(readFileSync(join(import.meta.dirname, '..', 'CHANGELOG.json'), 'utf8'), hidden), [])
+  const root = join(import.meta.dirname, '..')
+  const compendium = readCompendium(join(root, 'data', 'compendium'))
+  const titleFiles = readTitles(join(root, 'data', 'titles'))
+  const hidden = hiddenNames(compendium, titleFiles)
+  const changelog = readFileSync(join(root, 'CHANGELOG.json'), 'utf8')
+  assert.deepEqual(checkSpoilers(changelog, hidden, publicNames(compendium, titleFiles)), [])
   assert.match(checkSpoilers(log(OLD_0_6_0), hidden).join(), /Dogpool/)
+  // The Winter Soldier is hidden in the real data, and the film's name may still be written.
+  assert.ok(hidden.has('the winter soldier'))
+  assert.deepEqual(checkSpoilers(log('Captain America: The Winter Soldier'), hidden, publicNames(compendium, titleFiles)), [])
 })

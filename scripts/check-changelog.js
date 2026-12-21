@@ -89,47 +89,83 @@ const fold = (text) => text.normalize('NFKC').replace(/[‘’]/g, "'").replace(
  * - the name and aliases of a variant with `introduced_by` (the whole variant is hidden), and
  * - an alias with `revealed_by`.
  *
- * Entries' own names are never hidden, and neither is a public alias or a variant with `introduced_by: none`. A hidden name
- * that is also one of those is shown anyway, so it isn't counted.
+ * Entries' own names are never hidden, and neither is a public alias, a variant with `introduced_by: none`, or the name of
+ * a title, season or episode. A hidden name that is exactly one of those is shown anyway, so it isn't counted.
  */
-export function hiddenNames(entries) {
+export function hiddenNames(entries, titles = []) {
   const hidden = new Map()
-  const shown = new Set()
   for (const entry of entries) {
-    shown.add(fold(entry.name))
     for (const alias of entry.aliases ?? []) {
       if (typeof alias === 'object' && alias.revealed_by) hidden.set(fold(alias.name), { name: alias.name, why: `${entry.id}, an alias revealed by ${alias.revealed_by}` })
-      else shown.add(fold(nameOf(alias)))
     }
     for (const variant of entry.variants ?? []) {
-      const names = [variant.name, ...(variant.aliases ?? []).map(nameOf)].filter(Boolean)
-      if (variant.introduced_by && variant.introduced_by !== 'none') {
-        for (const name of names) hidden.set(fold(name), { name, why: `${variant.id}, a variant introduced by ${variant.introduced_by}` })
-      } else {
-        for (const name of names) shown.add(fold(name))
+      if (!variant.introduced_by || variant.introduced_by === 'none') continue
+      for (const name of [variant.name, ...(variant.aliases ?? []).map(nameOf)].filter(Boolean)) {
+        hidden.set(fold(name), { name, why: `${variant.id}, a variant introduced by ${variant.introduced_by}` })
       }
     }
   }
-  for (const name of shown) hidden.delete(name)
+  for (const name of publicNames(entries, titles)) hidden.delete(fold(name))
   return hidden
+}
+
+/**
+ * Every name that anyone may read with nothing ticked: entries' names, public aliases, public variants, and the names of
+ * titles, seasons and episodes. A hidden name may be part of one ("The Winter Soldier" in "Captain America: The Winter
+ * Soldier"), and the changelog may still use the public name whole.
+ */
+export function publicNames(entries, titles = []) {
+  const shown = new Set()
+  for (const entry of entries) {
+    shown.add(entry.name)
+    for (const alias of entry.aliases ?? []) if (!(typeof alias === 'object' && alias.revealed_by)) shown.add(nameOf(alias))
+    for (const variant of entry.variants ?? []) {
+      if (variant.introduced_by && variant.introduced_by !== 'none') continue
+      for (const name of [variant.name, ...(variant.aliases ?? []).map(nameOf)]) shown.add(name)
+    }
+  }
+  for (const title of titles) {
+    shown.add(title.name)
+    for (const season of title.seasons ?? []) {
+      for (const episode of season.episodes ?? []) shown.add(episode.name)
+    }
+  }
+  return [...shown].filter(isText)
 }
 
 export function readCompendium(dir) {
   return readdirSync(dir).filter((file) => file.endsWith('.yaml')).map((file) => parse(readFileSync(join(dir, file), 'utf8')))
 }
 
-/** Every place the changelog's text names a hidden name, as a whole word or words, ignoring case and quote style. */
-export function checkSpoilers(text, hidden) {
+/** Titles are one file each, like the Compendium. */
+export const readTitles = readCompendium
+
+const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const wholeWords = (name, flags = 'u') => new RegExp(`(?<![\\p{L}\\p{N}])${escape(name)}(?![\\p{L}\\p{N}])`, flags)
+
+/**
+ * Every place the changelog's text names a hidden name, as a whole word or words, ignoring case and quote style.
+ *
+ * `shown` are the public names (see `publicNames`). Where the text uses one whole, and it holds a hidden name, that
+ * stretch is passed over: "Captain America: The Winter Soldier" names a film. The hidden name by itself still fails.
+ */
+export function checkSpoilers(text, hidden, shown = []) {
   const changelog = JSON.parse(text)
   const problems = []
-  const words = [...hidden.keys()].map((name) => [name, new RegExp(`(?<![\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u')])
+  const words = [...hidden.keys()].map((name) => [name, wholeWords(name)])
+  const covers = [...new Set(shown.map(fold))]
+    .filter((name) => !hidden.has(name) && words.some(([, pattern]) => pattern.test(name)))
+    .sort((a, b) => b.length - a.length)
+    .map((name) => wholeWords(name, 'gu'))
   for (const [i, release] of (changelog.releases ?? []).entries()) {
     const texts = [['title', release.title], ...Object.entries(release.sections ?? {}).flatMap(([section, lines]) =>
       (Array.isArray(lines) ? lines : []).map((line, n) => [`sections.${section}[${n}]`, line]))]
     for (const [where, line] of texts) {
       if (typeof line !== 'string') continue
+      // A public name is blanked to one character that is not a letter, so the words either side stay apart.
+      const read = covers.reduce((folded, pattern) => folded.replace(pattern, '\u0000'), fold(line))
       for (const [name, pattern] of words) {
-        if (pattern.test(fold(line))) {
+        if (pattern.test(read)) {
           problems.push(`releases[${i}] (${release.version}) ${where} names “${hidden.get(name).name}”, which the spoiler shield hides (${hidden.get(name).why})`)
         }
       }
@@ -146,7 +182,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
     const text = readFileSync(path, 'utf8')
     problems = checkChangelog(text, version)
-    if (problems.length === 0) problems = checkSpoilers(text, hiddenNames(readCompendium(join(root, 'data', 'compendium'))))
+    if (problems.length === 0) {
+      const entries = readCompendium(join(root, 'data', 'compendium'))
+      const titles = readTitles(join(root, 'data', 'titles'))
+      problems = checkSpoilers(text, hiddenNames(entries, titles), publicNames(entries, titles))
+    }
   } catch (error) {
     problems = [error.code === 'ENOENT' ? `file not found: ${error.path}` : error.message]
   }
