@@ -1,0 +1,7 @@
+id: story-place-ssr-new-york-office
+type: place
+name: The SSR’s New York office
+description: The office where the SSR’s agents work after the war.
+emblem: { monogram: NYO }
+source: { ref: source-mcu-wiki, locator: Strategic Scientific Reserve New York Office }
+related: [group-ssr]

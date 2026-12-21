@@ -1,0 +1,70 @@
+id: one-shot-agent-carter
+name: Agent Carter
+kind: one-shot
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2013-09-03
+runtime_minutes: 15
+where_to_stream: [Disney+]
+story_order:
+  key: 3000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: one-shot-agent-carter/zodiac
+    name: '{Peggy Carter|character-peggy-carter} takes a mission nobody gave her'
+    universe: universe-earth-616
+    when: { start: 1946, precision: year }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 39, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The war has been over for a year. Peggy works for {the SSR|group-ssr}, a spy agency, where
+      {her boss|character-john-flynn} leaves her with the paperwork. One night a call comes in for a team of agents, and
+      she goes alone. She comes back with {the Zodiac|item-zodiac}, which the men have been after for a long time. He is
+      telling her off when {Howard Stark|character-howard-stark} rings: he wants her to run a new agency with him,
+      {S.H.I.E.L.D.|group-shield}. In a scene during the credits he sits by a pool with
+      {Dum Dum Dugan|character-dum-dum-dugan}, an old friend from the war.
+    facts_source: { ref: source-mcu-wiki, locator: Infiltration into the Zodiac Storage Facility }
+    appears:
+      - { id: character-peggy-carter, type: lead }
+      - { id: character-john-flynn, type: supporting }
+      - { id: character-howard-stark, type: supporting }
+      - { id: item-zodiac, type: supporting }
+      - { id: group-ssr, type: supporting }
+      - { id: group-shield, type: guest }
+      - { id: character-dum-dum-dugan, type: guest }
+      - { id: character-johnson-ssr, type: guest }
+      - { id: character-miller-ssr, type: guest }
+      - { id: character-wilkes-ssr, type: guest }
+      - { id: story-place-ssr-new-york-office, type: guest }
+      - { id: character-captain-america, type: flashback, source: { ref: source-mcu-wiki, locator: Agent Carter (One-Shot) } }
+      - { id: item-captain-americas-uniform, type: flashback, source: { ref: source-mcu-wiki, locator: Agent Carter (One-Shot) } }
+      - { id: item-hydra-bomber, type: flashback, source: { ref: source-mcu-wiki, locator: Agent Carter (One-Shot) } }
+      - { id: character-chester-phillips, type: mentioned, source: { ref: source-mcu-wiki, locator: Agent Carter (One-Shot) } }
+    custody:
+      - { item: item-zodiac, holder: unknown, how: held, text: A gang guards it in a vault in Brooklyn. Nothing we read says who they are., source: { ref: source-mcu-wiki, locator: Zodiac } }
+      - { item: item-zodiac, holder: character-peggy-carter, how: taken, from: unknown, text: "She fights her way in, and out again with it.", source: { ref: source-mcu-wiki, locator: Infiltration into the Zodiac Storage Facility } }
+      - { item: item-zodiac, holder: group-ssr, how: given, from: character-peggy-carter, text: She brings it back to the office., source: { ref: source-mcu-wiki, locator: Zodiac } }
+    locations:
+      - { who: character-peggy-carter, place: story-place-ssr-new-york-office }
+      - { who: character-john-flynn, place: story-place-ssr-new-york-office }
+      - { who: character-johnson-ssr, place: story-place-ssr-new-york-office }
+      - { who: character-miller-ssr, place: story-place-ssr-new-york-office }
+      - { who: character-wilkes-ssr, place: story-place-ssr-new-york-office }
+    membership:
+      - { who: character-john-flynn, group: group-ssr, how: member }
+      - { who: character-johnson-ssr, group: group-ssr, how: member }
+      - { who: character-miller-ssr, group: group-ssr, how: member }
+      - { who: character-wilkes-ssr, group: group-ssr, how: member }
+      - { who: character-peggy-carter, group: group-ssr, how: member }
+      - { who: character-peggy-carter, group: group-ssr, how: left, source: { ref: source-mcu-wiki, locator: John Flynn } }
+      - { who: character-peggy-carter, group: group-shield, how: joined, source: { ref: source-mcu-wiki, locator: John Flynn } }
+    filming:
+      - place: place-635-mateo-street
+        depicts: The SSR’s office, and the building where the Zodiac is kept
+        source: { ref: source-mcu-location-scout, locator: "One-Shot: Agent Carter" }
+        note: "Both are the same building: its second floor and its loading dock. Howard Stark’s house is a private home, so we leave it out."

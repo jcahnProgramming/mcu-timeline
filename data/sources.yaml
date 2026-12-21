@@ -405,3 +405,8 @@
   name: "The Worldwide Guide to Movie Locations: Iron Man 3"
   authority: secondary
   url: https://www.movie-locations.com/movies/i/Iron-Man-3.php
+
+- id: source-wikipedia-agent-carter-short
+  name: "Wikipedia: Agent Carter (the short film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Agent_Carter_(film)

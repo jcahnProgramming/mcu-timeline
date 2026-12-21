@@ -1,0 +1,7 @@
+id: character-john-flynn
+type: character
+name: John Flynn
+description: The agent in charge of the SSR’s office in New York after the war.
+played_by: Bradley Whitford
+source: { ref: source-mcu-wiki, locator: John Flynn }
+related: [group-ssr]

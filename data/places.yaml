@@ -1412,3 +1412,14 @@
     longitude: -77.9603839
     source: { ref: source-openstreetmap, locator: way 111697211 }
   note: The pin is the building at 437 North Main Street.
+
+- id: place-635-mateo-street
+  name: 635 Mateo Street
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.0364246
+    longitude: -118.2325991
+    source: { ref: source-openstreetmap, locator: way 1209491415 }

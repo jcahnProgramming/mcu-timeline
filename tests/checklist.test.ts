@@ -37,7 +37,7 @@ const mcu = matching(watchables, EVERYTHING, catalog.canonSets)
 
 test('story order and release order on the real data', () => {
   assert.deepEqual(inOrder(watchables, 'story').map((w) => w.titleName), [
-    'Captain America: The First Avenger', 'Captain Marvel', 'Iron Man', 'Iron Man 2', 'The Incredible Hulk',
+    'Captain America: The First Avenger', 'Agent Carter', 'Captain Marvel', 'Iron Man', 'Iron Man 2', 'The Incredible Hulk',
     'A Funny Thing Happened on the Way to Thor’s Hammer', 'Thor', 'The Consultant', 'The Avengers', 'Item 47',
     'Iron Man 3', 'Daredevil',
     'Spider-Man: Homecoming', 'Loki', 'Eternals', 'Deadpool & Wolverine',
@@ -47,7 +47,8 @@ test('story order and release order on the real data', () => {
   ])
   assert.deepEqual(inOrder(mcu, 'release').map((w) => w.titleName), [
     'Iron Man', 'The Incredible Hulk', 'Iron Man 2', 'Thor', 'Captain America: The First Avenger', 'The Consultant',
-    'A Funny Thing Happened on the Way to Thor’s Hammer', 'The Avengers', 'Item 47', 'Iron Man 3', 'Daredevil',
+    'A Funny Thing Happened on the Way to Thor’s Hammer', 'The Avengers', 'Item 47', 'Iron Man 3', 'Agent Carter',
+    'Daredevil',
     'Spider-Man: Homecoming',
     'Captain Marvel', 'Loki', 'Eternals', 'Deadpool & Wolverine',
   ])
@@ -86,8 +87,8 @@ test('a series is one row with its seasons, unless another title comes in the mi
 test('totals for everything count the unknown runtime instead of guessing it', () => {
   assert.equal(find(DAREDEVIL).runtimeMinutes, null)
   const totals = totalsOf(mcu)
-  assert.deepEqual(totals, { titles: 16, episodes: 2, runtime: { minutes: 1487, unknown: 1, pages: 0, unpaged: 0, games: 0 } })
-  assert.equal(formatRuntime(totals.runtime), '24 h 47 m + 1 runtime unknown')
+  assert.deepEqual(totals, { titles: 17, episodes: 2, runtime: { minutes: 1502, unknown: 1, pages: 0, unpaged: 0, games: 0 } })
+  assert.equal(formatRuntime(totals.runtime), '25 h 2 m + 1 runtime unknown')
 })
 
 test('only the MCU is in a list before a canon set is chosen; other sets come in when asked for', () => {
@@ -106,8 +107,8 @@ test('only the MCU is in a list before a canon set is chosen; other sets come in
 
 test('totals keep minutes, pages and games apart, and never guess', () => {
   const all = totalsOf(watchables)
-  assert.deepEqual({ ...all, runtime: { ...all.runtime, minutes: Math.round(all.runtime.minutes * 60) } }, { titles: 20, episodes: 8, runtime: { minutes: 1604 * 60 + 215, unknown: 1, pages: 11, unpaged: 1, games: 0 } })
-  assert.equal(formatRuntime(all.runtime), '26 h 48 m + 1 runtime unknown + 11 pages + 1 page count unknown')
+  assert.deepEqual({ ...all, runtime: { ...all.runtime, minutes: Math.round(all.runtime.minutes * 60) } }, { titles: 21, episodes: 8, runtime: { minutes: 1619 * 60 + 215, unknown: 1, pages: 11, unpaged: 1, games: 0 } })
+  assert.equal(formatRuntime(all.runtime), '27 h 3 m + 1 runtime unknown + 11 pages + 1 page count unknown')
   assert.equal(formatMinutes(24 / 60), '24 s')
   assert.equal(formatMinutes(72 / 60), '1 m 12 s')
 })
@@ -132,7 +133,7 @@ test('a chip goes include, exclude, any', () => {
 
 test('includes add up within a group, and groups narrow each other', () => {
   const pick = (filters: Partial<Filters>) => ids(matching(watchables, { ...EVERYTHING, ...filters }, catalog.canonSets))
-  assert.equal(pick({}).length, 16)
+  assert.equal(pick({}).length, 17)
   assert.deepEqual(pick({ types: { series: 'in' } }), [DAREDEVIL, LOKI])
   assert.equal(pick({ types: { series: 'in', film: 'in' } }).length, 13)
   assert.deepEqual(pick({ types: { series: 'in' }, scopes: { 'marvel-tv': 'in' } }), [DAREDEVIL])
@@ -195,7 +196,7 @@ test('what each universe leaves out on the real data', () => {
       noted: kept.filter((id) => excludedUniverses(find(id), filters).length > 0),
     }
   }
-  assert.deepEqual(result(SACRED), { removed: 14, noted: [DEADPOOL, LOKI] })
+  assert.deepEqual(result(SACRED), { removed: 15, noted: [DEADPOOL, LOKI] })
   assert.deepEqual(result('universe-loki-2012-branch'), { removed: 0, noted: [LOKI] })
   assert.deepEqual(result(FOX), { removed: 0, noted: [DEADPOOL] })
   assert.deepEqual(result(TVA), { removed: 0, noted: [DEADPOOL, LOKI] })
@@ -260,6 +261,6 @@ test('filters and progress survive a trip through JSON, as a share link will nee
 
 test('the data summary is counted from the database', () => {
   const summary = summarizeData(db)
-  assert.deepEqual([summary.titles, summary.episodes, summary.segments, summary.places], [22, 8, 72, 125])
+  assert.deepEqual([summary.titles, summary.episodes, summary.segments, summary.places], [23, 8, 73, 126])
   assert.equal(summary.official + summary.fanPlaced, summary.segments)
 })

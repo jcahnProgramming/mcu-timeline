@@ -1,0 +1,6 @@
+id: item-zodiac
+type: item
+name: The Zodiac
+description: A small bottle of something so dangerous that spies fight over it.
+source: { ref: source-mcu-wiki, locator: Zodiac }
+related: [group-ssr]

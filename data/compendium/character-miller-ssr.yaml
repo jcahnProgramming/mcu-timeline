@@ -1,0 +1,6 @@
+id: character-miller-ssr
+type: character
+name: Agent Miller
+description: An agent at the SSR’s office in New York.
+source: { ref: source-mcu-wiki, locator: Miller (SSR) }
+related: [group-ssr]
