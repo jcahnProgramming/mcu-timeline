@@ -1,0 +1,462 @@
+id: film-iron-man-3-2013
+name: Iron Man 3
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2013-05-03
+runtime_minutes: 130
+where_to_stream: [Disney+]
+story_order:
+  key: 14000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-iron-man-3-2013/bern
+    name: Tony leaves {Aldrich Killian|character-aldrich-killian} waiting on a roof
+    universe: universe-earth-616
+    when: { start: 1999-12-31, precision: day }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-iron-man-3 }
+    note: >-
+      It is the last night of 1999, at a science conference in Bern, Switzerland. {Tony Stark|character-iron-man}
+      promises to meet Killian and never comes, because he would rather hear about the work of
+      {Maya Hansen|character-maya-hansen}. She has made {Extremis|item-extremis}, which helps living things to grow back
+      what they lose. Her plants still tend to blow up.
+    facts_source: { ref: source-mcu-wiki, locator: Aldrich Killian’s False Flag Attacks }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-aldrich-killian, type: supporting }
+      - { id: character-maya-hansen, type: supporting }
+      - { id: item-extremis, type: supporting }
+      - { id: character-happy-hogan, type: supporting }
+      - { id: group-aim, type: supporting }
+      - { id: character-doctor-wu, type: guest }
+      - { id: character-ho-yinsen, type: cameo, source: { ref: source-wikipedia-iron-man-3, locator: Cast } }
+    custody:
+      - { item: item-extremis, holder: character-maya-hansen, how: created, text: "It works on plants, until they explode.", source: { ref: source-mcu-wiki, locator: Extremis } }
+    membership:
+      - { who: character-aldrich-killian, group: group-aim, how: member, source: { ref: source-mcu-wiki, locator: Aldrich Killian } }
+    filming:
+      - place: place-bellevue-palace-bern
+        source: { ref: source-mcu-location-scout, locator: "Bern, Switzerland (1999)" }
+        note: Only a view of the outside, which was bought in.
+      - place: place-miami-beach-resort
+        depicts: The rooms and the party inside the hotel
+        source: { ref: source-mcu-location-scout, locator: "Bern, Switzerland (1999)" }
+        note: Another guide, The Worldwide Guide to Movie Locations, says the party was at the Cape Fear Club in Wilmington, North Carolina.
+
+  - id: film-iron-man-3-2013/chinese-theatre
+    name: Tony can’t sleep, and a bomb badly hurts {Happy Hogan|character-happy-hogan}
+    universe: universe-earth-616
+    when: { start: 2013-12-22, precision: day }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 106–109, via: source-mcu-wiki }
+    note: >-
+      {Tony Stark|character-iron-man} has panic attacks when he thinks of
+      {the Battle of New York|concept-battle-of-new-york}, and builds suit after suit at night. On television
+      {the Mandarin|character-the-mandarin} says that he is behind a row of bombs. Happy, who now looks after security
+      at {Pepper Potts|character-pepper-potts}’s company, follows a guard of {Aldrich Killian|character-aldrich-killian}
+      to a cinema in Hollywood. A man there glows and blows up. Marvel’s timeline book gives the day of the blast. An
+      older Marvel book, The First 10 Years, puts the film in 2012.
+    facts_source: { ref: source-mcu-wiki, locator: Destruction of the Chinese Theatre }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: character-happy-hogan, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-aldrich-killian, type: supporting }
+      - { id: character-eric-savin, type: supporting }
+      - { id: character-the-mandarin, type: supporting }
+      - { id: item-extremis, type: supporting }
+      - { id: item-iron-man-mark-42, type: supporting }
+      - { id: item-iron-patriot-armour, type: supporting }
+      - { id: group-stark-industries, type: supporting }
+      - { id: story-place-tony-starks-mansion, type: supporting }
+      - { id: group-extremis-soldiers, type: supporting }
+      - { id: story-place-stark-industries-headquarters, type: guest }
+      - { id: character-jack-taggart, type: guest }
+      - { id: character-president-ellis, type: guest }
+      - { id: character-bambi-arbogast, type: guest }
+      - { id: character-erin, type: guest }
+      - { id: item-iron-man-mark-7, type: guest }
+      - { id: item-iron-legion, type: guest }
+      - { id: item-arc-reactor, type: guest }
+      - { id: item-dum-e, type: guest }
+      - { id: item-stark-robot-u, type: guest }
+      - { id: group-aim, type: guest }
+      - { id: character-jarvis, type: voice }
+      - { id: group-ten-rings, type: mentioned }
+      - { id: concept-battle-of-new-york, type: mentioned }
+      - { id: group-chitauri, type: mentioned }
+      - { id: group-avengers, type: mentioned }
+      - { id: character-thor, type: mentioned }
+      - { id: group-shield, type: mentioned }
+      - { id: item-war-machine-armour, type: mentioned }
+    events:
+      - { who: character-war-machine, kind: becomes, text: "The government paints his armour red, white and blue and calls him Iron Patriot.", source: { ref: source-mcu-wiki, locator: James Rhodes } }
+      - { who: character-jack-taggart, kind: dies, text: "The Extremis in his body goes wrong, and he explodes.", source: { ref: source-mcu-wiki, locator: Jack Taggart } }
+    custody:
+      - { item: item-iron-man-mark-7, holder: character-iron-man, how: kept, text: It was mended after New York. He flies to lunch in it., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark VII" } }
+      - { item: item-iron-man-mark-42, holder: character-iron-man, how: created, text: "It comes to him piece by piece, by way of chips in his arm.", source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLII" } }
+      - { item: item-iron-legion, holder: character-iron-man, how: created, text: "He builds more than thirty suits after New York, for every kind of trouble.", source: { ref: source-mcu-wiki, locator: Iron Legion } }
+      - { item: item-iron-patriot-armour, holder: character-war-machine, how: held, text: Tony built it for him. A.I.M. has changed and painted it., source: { ref: source-mcu-wiki, locator: "War Machine Armor: Mark II" } }
+      - { item: item-extremis, holder: character-aldrich-killian, how: unknown, text: His company now owns it. He shows it to Pepper as a gift to medicine., source: { ref: source-mcu-wiki, locator: Extremis } }
+    locations:
+      - { who: character-iron-man, place: story-place-tony-starks-mansion }
+      - { who: character-pepper-potts, place: story-place-tony-starks-mansion }
+      - { who: character-jarvis, place: story-place-tony-starks-mansion }
+      - { who: item-iron-man-mark-42, place: story-place-tony-starks-mansion }
+      - { who: item-iron-legion, place: story-place-tony-starks-mansion }
+      - { who: item-dum-e, place: story-place-tony-starks-mansion }
+      - { who: item-stark-robot-u, place: story-place-tony-starks-mansion }
+    membership:
+      - { who: character-pepper-potts, group: group-stark-industries, how: member }
+      - { who: character-happy-hogan, group: group-stark-industries, how: member }
+      - { who: character-bambi-arbogast, group: group-stark-industries, how: member }
+      - { who: character-aldrich-killian, group: group-aim, how: member }
+      - { who: character-eric-savin, group: group-aim, how: member }
+      - { who: character-jack-taggart, group: group-aim, how: member }
+      - { who: character-eric-savin, group: group-extremis-soldiers, how: member, source: { ref: source-mcu-wiki, locator: Extremis Soldiers } }
+      - { who: character-jack-taggart, group: group-extremis-soldiers, how: member, source: { ref: source-mcu-wiki, locator: Extremis Soldiers } }
+    filming:
+      - place: place-grauman-chinese-theatre
+        source: { ref: source-mcu-location-scout, locator: "Chinese Theatre, Hollywood" }
+        note: The wide views are the real cinema. The blast was shot on a copy, in a factory in Wilmington, North Carolina.
+      - place: place-sas-institute
+        depicts: The lobby of Pepper’s company in California
+        source: { ref: source-mcu-location-scout, locator: "Stark Industries, California" }
+        note: Another guide, The Worldwide Guide to Movie Locations, says it was the office of Epic Games, also in Cary.
+      - place: place-point-dume
+        depicts: The cliff where Tony’s house stands
+        source: { ref: source-mcu-location-scout, locator: "Stark Estate, Malibu" }
+        note: The house was added by computer. Its rooms were sets in Wilmington, North Carolina.
+
+  - id: film-iron-man-3-2013/malibu
+    name: Helicopters shoot Tony’s house into the sea
+    universe: universe-earth-616
+    when: { start: 2013-12-23, precision: day }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 106–109, via: source-mcu-wiki }
+    note: >-
+      {Tony Stark|character-iron-man} dares {the Mandarin|character-the-mandarin} to come for him, and gives his address
+      on television. {Eric Savin|character-eric-savin} brings the helicopters. {Pepper Potts|character-pepper-potts}
+      gets out with {Maya Hansen|character-maya-hansen}, who came to warn them. Tony goes down with the house, and
+      everyone takes him for dead.
+    facts_source: { ref: source-mcu-wiki, locator: Destruction of Tony Stark’s Mansion }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: character-maya-hansen, type: supporting }
+      - { id: character-eric-savin, type: supporting }
+      - { id: character-the-mandarin, type: supporting }
+      - { id: item-iron-man-mark-42, type: supporting }
+      - { id: story-place-tony-starks-mansion, type: supporting }
+      - { id: character-happy-hogan, type: guest }
+      - { id: group-extremis-soldiers, type: guest }
+      - { id: item-iron-man-mark-4, type: guest }
+      - { id: item-iron-man-mark-5, type: guest }
+      - { id: item-iron-man-mark-6, type: guest }
+      - { id: item-iron-man-mark-7, type: guest }
+      - { id: item-dum-e, type: guest }
+      - { id: item-stark-robot-u, type: guest }
+      - { id: character-jarvis, type: voice }
+      - { id: character-aldrich-killian, type: mentioned }
+      - { id: group-ten-rings, type: mentioned }
+      - { id: character-chad-davis, type: mentioned }
+    events:
+      - { who: story-place-tony-starks-mansion, kind: destroyed, text: "Missiles break it apart, and it slides off the cliff.", source: { ref: source-mcu-wiki, locator: Destruction of Tony Stark’s Mansion } }
+    custody:
+      - { item: item-iron-man-mark-42, holder: character-pepper-potts, how: given, from: character-iron-man, text: "Tony sends it to her as the wall comes in, and she carries him out of the way.", source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLII" } }
+      - { item: item-iron-man-mark-42, holder: character-iron-man, how: taken, from: character-pepper-potts, text: He calls it back once she and Maya are safe., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLII" } }
+      - { item: item-iron-man-mark-4, holder: nobody, how: destroyed, from: character-iron-man, text: It goes with the house., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark IV" } }
+      - { item: item-iron-man-mark-5, holder: nobody, how: destroyed, from: character-iron-man, text: It goes with the house., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark V" } }
+      - { item: item-iron-man-mark-6, holder: nobody, how: destroyed, from: character-iron-man, text: It goes with the house., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark VI" } }
+      - { item: item-iron-man-mark-7, holder: nobody, how: destroyed, from: character-iron-man, text: "It goes with the house. Pepper finds its helmet, with a message from Tony.", source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark VII" } }
+    locations:
+      - { who: character-iron-man, place: story-place-tony-starks-mansion }
+      - { who: character-pepper-potts, place: story-place-tony-starks-mansion }
+      - { who: character-maya-hansen, place: story-place-tony-starks-mansion }
+      - { who: character-jarvis, place: story-place-tony-starks-mansion }
+      - { who: item-iron-man-mark-42, place: story-place-tony-starks-mansion }
+      - { who: item-iron-man-mark-4, place: story-place-tony-starks-mansion }
+      - { who: item-iron-man-mark-5, place: story-place-tony-starks-mansion }
+      - { who: item-iron-man-mark-6, place: story-place-tony-starks-mansion }
+      - { who: item-iron-man-mark-7, place: story-place-tony-starks-mansion }
+      - { who: item-dum-e, place: story-place-tony-starks-mansion }
+      - { who: item-stark-robot-u, place: story-place-tony-starks-mansion }
+    membership:
+      - { who: character-eric-savin, group: group-extremis-soldiers, how: member, source: { ref: source-mcu-wiki, locator: Extremis Soldiers } }
+    filming:
+      - place: place-point-dume
+        depicts: The cliff where Tony’s house stands
+        source: { ref: source-mcu-location-scout, locator: "Stark Estate, Malibu" }
+        note: The house was added by computer. Its rooms were sets in Wilmington, North Carolina.
+      - place: place-new-hanover-medical-center
+        depicts: The hospital in Los Angeles where Happy is
+        source: { ref: source-mcu-location-scout, locator: "Mercy Hospital, Los Angeles" }
+
+  - id: film-iron-man-3-2013/rose-hill
+    name: Tony, without power, is helped by a boy in Tennessee
+    universe: universe-earth-616
+    when: { start: 2013-12-23, precision: day }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 106–109, via: source-mcu-wiki }
+    note: >-
+      {His new suit|item-iron-man-mark-42} flies {Tony Stark|character-iron-man} to {Rose Hill|story-place-rose-hill}
+      and runs flat. {Harley Keener|character-harley-keener} hides it in his garage. {A soldier|character-chad-davis}
+      died there in a blast like the Mandarin’s, before the first of the Mandarin’s bombs. His mother has a file that
+      shows why, and {Eric Savin|character-eric-savin} and {Ellen Brandt|character-ellen-brandt} come to get it.
+    facts_source: { ref: source-mcu-wiki, locator: Battle of Rose Hill }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-harley-keener, type: supporting }
+      - { id: character-ellen-brandt, type: supporting }
+      - { id: character-eric-savin, type: supporting }
+      - { id: item-iron-man-mark-42, type: supporting }
+      - { id: story-place-rose-hill, type: supporting }
+      - { id: group-extremis-soldiers, type: supporting }
+      - { id: item-extremis, type: supporting }
+      - { id: character-mrs-davis, type: guest }
+      - { id: story-place-walkers-bar, type: guest }
+      - { id: item-harleys-potato-gun, type: guest }
+      - { id: character-gary-the-cameraman, type: guest }
+      - { id: character-david-the-host, type: guest }
+      - { id: character-jarvis, type: voice }
+      - { id: character-chad-davis, type: mentioned }
+      - { id: character-pepper-potts, type: mentioned }
+      - { id: character-the-mandarin, type: mentioned }
+      - { id: group-aim, type: mentioned }
+      - { id: character-aldrich-killian, type: mentioned }
+      - { id: concept-battle-of-new-york, type: mentioned }
+    events:
+      - { who: character-ellen-brandt, kind: dies, text: Tony fills a kitchen with gas and blows her up., source: { ref: source-mcu-wiki, locator: Ellen Brandt } }
+    custody:
+      - { item: item-iron-man-mark-42, holder: character-harley-keener, how: given, from: character-iron-man, text: Tony leaves it in his garage to charge., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLII" } }
+    locations:
+      - { who: character-iron-man, place: story-place-rose-hill }
+      - { who: character-harley-keener, place: story-place-rose-hill }
+      - { who: character-ellen-brandt, place: story-place-rose-hill }
+      - { who: character-eric-savin, place: story-place-rose-hill }
+      - { who: character-mrs-davis, place: story-place-rose-hill }
+      - { who: item-iron-man-mark-42, place: story-place-rose-hill }
+      - { who: character-iron-man, place: story-place-walkers-bar, source: { ref: source-mcu-wiki, locator: Walker’s } }
+      - { who: character-ellen-brandt, place: story-place-walkers-bar, source: { ref: source-mcu-wiki, locator: Walker’s } }
+      - { who: character-mrs-davis, place: story-place-walkers-bar, source: { ref: source-mcu-wiki, locator: Walker’s } }
+    membership:
+      - { who: character-ellen-brandt, group: group-extremis-soldiers, how: member, source: { ref: source-mcu-wiki, locator: Extremis Soldiers } }
+      - { who: character-eric-savin, group: group-extremis-soldiers, how: member, source: { ref: source-mcu-wiki, locator: Extremis Soldiers } }
+    filming:
+      - place: place-rose-hill-north-carolina
+        depicts: The main street, the bar and the diner of Rose Hill, Tennessee
+        source: { ref: source-mcu-location-scout, locator: "Rose Hill, Tennessee" }
+        note: A real town of the same name, in another state. The water tower that falls was a real one too, and has since been taken down.
+      - place: place-kenan-memorial-auditorium
+        depicts: The hall with the Christmas beauty contest
+        source: { ref: source-mcu-location-scout, locator: "Hamilton County Memorial Hall, Rose Hill" }
+
+  - id: film-iron-man-3-2013/miami
+    name: Tony finds out who {the Mandarin|character-the-mandarin} really is
+    universe: universe-earth-616
+    when: { start: 2013-12-24, precision: day }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 106–109, via: source-mcu-wiki }
+    note: >-
+      {Tony Stark|character-iron-man} breaks into {a mansion in Miami|story-place-aldrich-killians-mansion} with weapons
+      made from a hardware shop. The Mandarin turns out to be an actor, {Trevor Slattery|character-trevor-slattery}.
+      {Aldrich Killian|character-aldrich-killian} hired him to hide that {Extremis|item-extremis} makes people explode.
+      Killian has caught {Pepper Potts|character-pepper-potts} and {James Rhodes|character-war-machine}, and sends
+      {Eric Savin|character-eric-savin} in Rhodes’s armour to seize the president on his plane.
+    facts_source: { ref: source-mcu-wiki, locator: Infiltration into Aldrich Killian’s Mansion }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-aldrich-killian, type: supporting }
+      - { id: character-trevor-slattery, type: supporting }
+      - { id: character-the-mandarin, type: supporting }
+      - { id: character-maya-hansen, type: supporting }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-eric-savin, type: supporting }
+      - { id: character-president-ellis, type: supporting }
+      - { id: character-vice-president-rodriguez, type: supporting }
+      - { id: item-extremis, type: supporting }
+      - { id: item-iron-man-mark-42, type: supporting }
+      - { id: item-iron-patriot-armour, type: supporting }
+      - { id: story-place-aldrich-killians-mansion, type: supporting }
+      - { id: group-extremis-soldiers, type: supporting }
+      - { id: group-aim, type: supporting }
+      - { id: character-harley-keener, type: guest }
+      - { id: character-heather, type: guest }
+      - { id: character-vanessa-in-miami, type: guest }
+      - { id: character-thomas-richards, type: guest }
+      - { id: item-iron-man-mark-42-headset, type: guest }
+      - { id: item-tonys-homemade-weapons, type: guest }
+      - { id: character-jarvis, type: voice }
+      - { id: group-ten-rings, type: mentioned }
+      - { id: group-roxxon, type: mentioned }
+      - { id: character-ellen-brandt, type: mentioned }
+      - { id: character-chad-davis, type: mentioned }
+      - { id: story-place-norco, type: mentioned }
+    events:
+      - { who: character-maya-hansen, kind: dies, text: Killian shoots her when she turns against him., source: { ref: source-mcu-wiki, locator: Maya Hansen } }
+      - { who: character-eric-savin, kind: dies, text: Tony’s suit burns a hole through him on the president’s plane., source: { ref: source-mcu-wiki, locator: Eric Savin } }
+    custody:
+      - { item: item-tonys-homemade-weapons, holder: character-iron-man, how: created, text: He buys the parts in a shop and builds them on the way., source: { ref: source-mcu-wiki, locator: Tony Stark’s Handmade Weapons } }
+      - { item: item-iron-patriot-armour, holder: character-eric-savin, how: taken, from: character-war-machine, text: "Killian heats it until Rhodes has to climb out, and Savin puts it on.", source: { ref: source-mcu-wiki, locator: "War Machine Armor: Mark II" } }
+      - { item: item-iron-patriot-armour, holder: character-president-ellis, how: given, from: character-eric-savin, text: Savin shuts him inside it and sends it to the harbour., source: { ref: source-mcu-wiki, locator: Matthew Ellis } }
+      - { item: item-iron-man-mark-42, holder: character-iron-man, how: taken, from: character-harley-keener, text: It breaks out of the garage and flies to him in pieces., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLII" } }
+      - { item: item-iron-man-mark-42-headset, holder: character-iron-man, how: created, text: He is on a boat with Rhodes while the suit catches everyone who fell from the plane., source: { ref: source-mcu-wiki, locator: Iron Man Mark XLII Telepresence Headset } }
+    locations:
+      - { who: character-iron-man, place: story-place-aldrich-killians-mansion }
+      - { who: character-aldrich-killian, place: story-place-aldrich-killians-mansion }
+      - { who: character-trevor-slattery, place: story-place-aldrich-killians-mansion }
+      - { who: character-maya-hansen, place: story-place-aldrich-killians-mansion }
+      - { who: character-pepper-potts, place: story-place-aldrich-killians-mansion }
+      - { who: character-war-machine, place: story-place-aldrich-killians-mansion }
+      - { who: character-eric-savin, place: story-place-aldrich-killians-mansion }
+      - { who: character-vanessa-in-miami, place: story-place-aldrich-killians-mansion }
+      - { who: item-iron-patriot-armour, place: story-place-aldrich-killians-mansion }
+    membership:
+      - { who: character-aldrich-killian, group: group-aim, how: member }
+      - { who: character-maya-hansen, group: group-aim, how: member }
+      - { who: character-eric-savin, group: group-aim, how: member }
+      - { who: character-trevor-slattery, group: group-aim, how: member }
+      - { who: character-eric-savin, group: group-extremis-soldiers, how: member, source: { ref: source-mcu-wiki, locator: Extremis Soldiers } }
+    filming:
+      - place: place-vizcaya-museum-and-gardens
+        depicts: The outside of Killian’s mansion
+        source: { ref: source-mcu-location-scout, locator: "Killian’s Mansion, Miami" }
+        note: The rooms were in another house in Miami Beach.
+      - place: place-terranea-resort
+        depicts: The hotel where Pepper and Maya hide
+        source: { ref: source-mcu-location-scout, locator: California Resort }
+      - place: place-cape-fear-club
+        depicts: The vice president’s house
+        source: { ref: source-mcu-location-scout, locator: "Vice President’s House, Washington, DC" }
+      - place: place-wilmington-international-airport
+        depicts: The air base where the president boards his plane
+        source: { ref: source-mcu-location-scout, locator: "Andrews Air Force Base, Washington, DC" }
+        note: The plane was added by computer.
+      - place: place-oak-island
+        depicts: The sky over Florida
+        source: { ref: source-mcu-location-scout, locator: Barrel Of Monkeys Rescue }
+        note: Skydivers were filmed as they fell. The people landing in the water were filmed on a river in Wilmington.
+
+  - id: film-iron-man-3-2013/norco
+    name: Forty suits fight on an oil tanker to save Pepper
+    universe: universe-earth-616
+    when: { start: 2013-12-25, precision: day }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 106–109, via: source-mcu-wiki }
+    note: >-
+      {Aldrich Killian|character-aldrich-killian} wants to kill {President Ellis|character-president-ellis} live on
+      television, aboard {the Norco|story-place-norco}. {Tony Stark|character-iron-man} and
+      {James Rhodes|character-war-machine} arrive without armour, until Tony calls in
+      {every suit he has|item-iron-legion}. {Pepper Potts|character-pepper-potts}, who has been given
+      {Extremis|item-extremis} too, ends the fight herself. Tony then blows up all his suits as a promise to her.
+    facts_source: { ref: source-mcu-wiki, locator: Battle on the Norco }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: character-aldrich-killian, type: supporting }
+      - { id: character-president-ellis, type: supporting }
+      - { id: item-iron-legion, type: supporting }
+      - { id: item-iron-man-mark-42, type: supporting }
+      - { id: item-iron-patriot-armour, type: supporting }
+      - { id: item-extremis, type: supporting }
+      - { id: group-extremis-soldiers, type: supporting }
+      - { id: story-place-norco, type: supporting }
+      - { id: group-aim, type: supporting }
+      - { id: character-vice-president-rodriguez, type: guest }
+      - { id: character-trevor-slattery, type: guest }
+      - { id: item-iron-man-mark-17, type: guest }
+      - { id: item-iron-man-mark-35, type: guest }
+      - { id: item-iron-man-mark-38, type: guest }
+      - { id: character-jarvis, type: voice }
+      - { id: character-the-mandarin, type: mentioned }
+      - { id: group-roxxon, type: mentioned }
+    events:
+      - { who: character-pepper-potts, kind: becomes, text: Killian’s treatment gives her great strength and heat for a while., source: { ref: source-mcu-wiki, locator: Pepper Potts } }
+      - { who: character-aldrich-killian, kind: dies, text: Pepper kills him with a piece of one of Tony’s suits., source: { ref: source-mcu-wiki, locator: Aldrich Killian } }
+    custody:
+      - { item: item-iron-patriot-armour, holder: character-war-machine, how: taken, from: character-president-ellis, text: "He gets the president down, and flies him out in it.", source: { ref: source-mcu-wiki, locator: "War Machine Armor: Mark II" } }
+      - { item: item-iron-man-mark-42, holder: character-aldrich-killian, how: given, from: character-iron-man, text: Tony makes it close around Killian., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLII" } }
+      - { item: item-iron-man-mark-42, holder: nobody, how: destroyed, from: character-aldrich-killian, text: Tony blows it up with Killian inside., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLII" } }
+      - { item: item-iron-man-mark-17, holder: nobody, how: destroyed, text: "It goes up with the rest, like fireworks.", source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XVII" } }
+      - { item: item-iron-man-mark-35, holder: nobody, how: destroyed, text: It is lost in the battle., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XXXV" } }
+      - { item: item-iron-man-mark-38, holder: nobody, how: destroyed, text: "It goes up with the rest, like fireworks.", source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XXXVIII" } }
+      - { item: item-iron-legion, holder: nobody, how: destroyed, from: character-iron-man, text: Tony has Jarvis blow up every suit that is left., source: { ref: source-mcu-wiki, locator: Iron Legion } }
+    locations:
+      - { who: character-iron-man, place: story-place-norco }
+      - { who: character-war-machine, place: story-place-norco }
+      - { who: character-pepper-potts, place: story-place-norco }
+      - { who: character-aldrich-killian, place: story-place-norco }
+      - { who: character-president-ellis, place: story-place-norco }
+      - { who: item-iron-legion, place: story-place-norco }
+      - { who: item-iron-man-mark-42, place: story-place-norco }
+      - { who: item-iron-patriot-armour, place: story-place-norco }
+      - { who: item-iron-man-mark-17, place: story-place-norco }
+      - { who: item-iron-man-mark-35, place: story-place-norco }
+      - { who: item-iron-man-mark-38, place: story-place-norco }
+    membership:
+      - { who: character-aldrich-killian, group: group-aim, how: member }
+    filming:
+      - place: place-port-of-wilmington
+        depicts: The harbour where the tanker is kept
+        source: { ref: source-mcu-location-scout, locator: Roxxon Oil Refinery }
+
+  - id: film-iron-man-3-2013/surgery
+    name: Tony has the metal taken out of his chest
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Early 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 106–109, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Tony Stark|character-iron-man} cures {Pepper Potts|character-pepper-potts}, and then doctors remove the splinters
+      near his heart. He no longer needs {the reactor|item-arc-reactor} he has worn since he was a prisoner, and throws
+      it into the sea where his house was. {Happy Hogan|character-happy-hogan} wakes up, and
+      {Harley Keener|character-harley-keener} finds his garage full of new tools.
+    facts_source: { ref: source-wikipedia-iron-man-3, locator: Plot }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: item-arc-reactor, type: supporting }
+      - { id: character-happy-hogan, type: guest }
+      - { id: character-harley-keener, type: guest }
+      - { id: character-doctor-wu, type: guest }
+      - { id: item-dum-e, type: guest }
+      - { id: item-stark-robot-u, type: guest }
+      - { id: item-extremis, type: mentioned }
+      - { id: story-place-tony-starks-mansion, type: mentioned }
+    events:
+      - { who: character-iron-man, kind: becomes, text: "He no longer has a reactor in his chest, and says that he is Iron Man all the same.", source: { ref: source-mcu-wiki, locator: Tony Stark } }
+      - { who: character-pepper-potts, kind: becomes, text: Tony finds a way to take the Extremis out of her., source: { ref: source-mcu-wiki, locator: Pepper Potts } }
+    custody:
+      - { item: item-arc-reactor, holder: nobody, how: lost, from: character-iron-man, text: He throws it off the cliff into the sea., source: { ref: source-mcu-wiki, locator: Arc Reactor } }
+    filming:
+      - place: place-point-dume
+        depicts: The cliff where Tony’s house stood
+        source: { ref: source-mcu-location-scout, locator: "Stark Estate, Malibu" }
+
+  - id: film-iron-man-3-2013/banner
+    name: Tony tells {Bruce Banner|character-hulk} all of it (post-credits)
+    universe: universe-earth-616
+    when: { start: 2014, precision: year }
+    placement: fan-placed
+    source: { ref: source-mcu-wiki, locator: "2014, the page for that year" }
+    note: >-
+      No official year was found for this scene. The fan-written MCU Wiki puts it in January 2014, a few days after
+      {Tony Stark|character-iron-man} has his operation, because he has been telling the whole story. Banner fell asleep
+      near the start of it.
+    facts_source: { ref: source-mcu-wiki, locator: Iron Man 3 }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-hulk, type: cameo, source: { ref: source-wikipedia-iron-man-3, locator: Cast } }
+      - { id: story-place-stark-tower, type: guest }
+    filming:
+      unknown: true
+      note: The guides don’t say where this scene was filmed.

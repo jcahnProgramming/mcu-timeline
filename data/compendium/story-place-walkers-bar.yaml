@@ -1,0 +1,6 @@
+id: story-place-walkers-bar
+type: place
+name: Walker’s
+description: A bar in Rose Hill, Tennessee.
+source: { ref: source-mcu-wiki, locator: Walker’s }
+related: [story-place-rose-hill]

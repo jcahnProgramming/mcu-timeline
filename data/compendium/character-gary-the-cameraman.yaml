@@ -1,0 +1,7 @@
+id: character-gary-the-cameraman
+type: character
+name: Gary
+description: A television cameraman, and a big fan of Tony Stark.
+played_by: Adam Pally
+source: { ref: source-mcu-wiki, locator: Gary (Cameraman) }
+related: [character-iron-man]

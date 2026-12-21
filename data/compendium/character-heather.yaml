@@ -1,0 +1,6 @@
+id: character-heather
+type: character
+name: Heather
+description: A member of the crew on the US president’s plane.
+played_by: Sarah Farooqui
+source: { ref: source-mcu-wiki, locator: Heather (Flight Attendant) }

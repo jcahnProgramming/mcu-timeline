@@ -1,0 +1,7 @@
+id: character-eric-savin
+type: character
+name: Eric Savin
+description: A former US Army officer who guards Aldrich Killian.
+played_by: James Badge Dale
+source: { ref: source-mcu-wiki, locator: Eric Savin }
+related: [character-aldrich-killian, group-extremis-soldiers]

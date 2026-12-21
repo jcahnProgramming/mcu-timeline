@@ -1,0 +1,6 @@
+id: item-harleys-potato-gun
+type: item
+name: Harley’s potato gun
+description: A gun that a boy built to fire potatoes.
+source: { ref: source-mcu-wiki, locator: Harley Keener }
+related: [character-harley-keener]

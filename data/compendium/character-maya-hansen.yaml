@@ -1,0 +1,7 @@
+id: character-maya-hansen
+type: character
+name: Maya Hansen
+description: A plant and gene scientist who invented Extremis.
+played_by: Rebecca Hall
+source: { ref: source-mcu-wiki, locator: Maya Hansen }
+related: [item-extremis, group-aim]

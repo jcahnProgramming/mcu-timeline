@@ -1,0 +1,7 @@
+id: character-thomas-richards
+type: character
+name: Thomas Richards
+description: An accountant at the oil company Roxxon.
+played_by: Tom Virtue
+source: { ref: source-mcu-wiki, locator: Thomas Richards }
+related: [group-roxxon]

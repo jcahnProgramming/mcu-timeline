@@ -1,0 +1,6 @@
+id: story-place-norco
+type: place
+name: The Norco
+description: A damaged oil tanker of the company Roxxon, kept in a harbour.
+source: { ref: source-mcu-wiki, locator: Norco }
+related: [group-roxxon]

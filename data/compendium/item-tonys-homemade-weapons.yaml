@@ -1,0 +1,7 @@
+id: item-tonys-homemade-weapons
+type: item
+name: Tony’s homemade weapons
+description: Gadgets Tony Stark puts together from things in a hardware shop.
+emblem: { monogram: HW }
+source: { ref: source-mcu-wiki, locator: Tony Stark’s Handmade Weapons }
+related: [character-iron-man]

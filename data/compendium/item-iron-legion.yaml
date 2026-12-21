@@ -1,0 +1,6 @@
+id: item-iron-legion
+type: item
+name: The Iron Legion
+description: Tony Stark’s suits of armour that can fly and fight with nobody inside.
+source: { ref: source-mcu-wiki, locator: Iron Legion }
+related: [item-iron-man-armour, character-jarvis]

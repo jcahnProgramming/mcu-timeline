@@ -1,0 +1,7 @@
+id: character-ellen-brandt
+type: character
+name: Ellen Brandt
+description: A former US soldier who works for A.I.M.
+played_by: Stéphanie Szostak
+source: { ref: source-mcu-wiki, locator: Ellen Brandt }
+related: [group-extremis-soldiers]

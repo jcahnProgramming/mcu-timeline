@@ -1,7 +1,7 @@
 id: character-war-machine
 type: character
 name: War Machine
-aliases: [James Rhodes, Rhodey]
+aliases: [James Rhodes, Rhodey, Iron Patriot]
 description: A US Air Force officer who fights in armour built by Tony Stark.
 played_by: Don Cheadle, and Terrence Howard in Iron Man (2008)
 source: { ref: source-mcu-wiki, locator: James Rhodes }

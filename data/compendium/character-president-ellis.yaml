@@ -1,0 +1,7 @@
+id: character-president-ellis
+type: character
+name: President Ellis
+aliases: [Matthew Ellis]
+description: The president of the United States in 2013.
+played_by: William Sadler
+source: { ref: source-mcu-wiki, locator: Matthew Ellis }

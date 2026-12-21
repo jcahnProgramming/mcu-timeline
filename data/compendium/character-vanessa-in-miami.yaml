@@ -1,0 +1,6 @@
+id: character-vanessa-in-miami
+type: character
+name: Vanessa
+description: A guest at a mansion in Miami.
+played_by: Luciana Faulhaber
+source: { ref: source-mcu-wiki, locator: Vanessa (Prostitute) }

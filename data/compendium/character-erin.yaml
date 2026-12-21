@@ -1,0 +1,6 @@
+id: character-erin
+type: character
+name: Erin
+description: A girl who asks Tony Stark to sign her drawing.
+played_by: Bronte D’Esposito
+source: { ref: source-mcu-wiki, locator: Erin }

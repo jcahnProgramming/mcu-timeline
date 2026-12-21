@@ -395,3 +395,13 @@
   name: "The Worldwide Guide to Movie Locations: Thor"
   authority: secondary
   url: https://www.movie-locations.com/movies/t/Thor-2011.php
+
+- id: source-wikipedia-iron-man-3
+  name: "Wikipedia: Iron Man 3"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Iron_Man_3
+
+- id: source-movie-locations-iron-man-3
+  name: "The Worldwide Guide to Movie Locations: Iron Man 3"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/i/Iron-Man-3.php

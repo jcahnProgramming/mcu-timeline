@@ -1,0 +1,6 @@
+id: character-david-the-host
+type: character
+name: David
+description: The host of a Christmas beauty contest in Tennessee.
+played_by: Bobby Tisdale
+source: { ref: source-mcu-wiki, locator: David (Emcee) }

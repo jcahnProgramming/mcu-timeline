@@ -1,0 +1,8 @@
+id: item-iron-man-mark-35
+type: item
+name: Red Snapper
+aliases: [Mark XXXV, Iron Man Mark 35]
+description: One of Tony Stark’s many suits, built for disasters. It has a claw.
+emblem: { monogram: M35 }
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XXXV" }
+related: [item-iron-legion]

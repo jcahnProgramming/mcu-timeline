@@ -1,0 +1,6 @@
+id: story-place-aldrich-killians-mansion
+type: place
+name: Aldrich Killian’s mansion
+description: A grand house in Miami that belongs to A.I.M.
+source: { ref: source-mcu-wiki, locator: Aldrich Killian’s Mansion }
+related: [character-aldrich-killian, group-aim]

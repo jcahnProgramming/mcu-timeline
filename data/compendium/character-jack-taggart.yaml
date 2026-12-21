@@ -1,0 +1,7 @@
+id: character-jack-taggart
+type: character
+name: Jack Taggart
+description: A former US soldier who meets Eric Savin in Hollywood.
+played_by: Ashley Hamilton
+source: { ref: source-mcu-wiki, locator: Jack Taggart }
+related: [character-eric-savin]

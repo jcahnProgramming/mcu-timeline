@@ -1,0 +1,7 @@
+id: character-doctor-wu
+type: character
+name: Doctor Wu
+description: A Chinese heart surgeon.
+played_by: Wang Xueqi
+emblem: { monogram: WU }
+source: { ref: source-mcu-wiki, locator: Wu }

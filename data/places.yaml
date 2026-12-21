@@ -1266,3 +1266,149 @@
     latitude: 34.0483
     longitude: -118.2476
     source: { ref: source-wikipedia-coordinates, locator: "Farmers and Merchants Bank of Los Angeles" }
+
+- id: place-bellevue-palace-bern
+  name: Hotel Bellevue Palace
+  kind: on-location
+  city: Bern
+  region: Canton of Bern
+  country: Switzerland
+  coordinates:
+    latitude: 46.9465303
+    longitude: 7.446704
+    source: { ref: source-openstreetmap, locator: node 3078036623 }
+
+- id: place-miami-beach-resort
+  name: Miami Beach Resort & Spa
+  kind: on-location
+  city: Miami Beach
+  region: Florida
+  country: United States
+  coordinates:
+    latitude: 25.8239491
+    longitude: -80.1215638
+    source: { ref: source-openstreetmap, locator: way 134467794 }
+
+- id: place-grauman-chinese-theatre
+  name: Chinese Theatre
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.10194444
+    longitude: -118.34097222
+    source: { ref: source-wikipedia-coordinates, locator: Grauman’s Chinese Theatre }
+
+- id: place-vizcaya-museum-and-gardens
+  name: Vizcaya Museum and Gardens
+  kind: on-location
+  city: Miami
+  region: Florida
+  country: United States
+  coordinates:
+    latitude: 25.74361111
+    longitude: -80.21027778
+    source: { ref: source-wikipedia-coordinates, locator: Vizcaya Museum and Gardens }
+
+- id: place-rose-hill-north-carolina
+  name: East Church Street, Rose Hill
+  kind: on-location
+  city: Rose Hill
+  region: North Carolina
+  country: United States
+  coordinates:
+    latitude: 34.8255995
+    longitude: -78.0214274
+    source: { ref: source-openstreetmap, locator: way 16529889 }
+
+- id: place-cape-fear-club
+  name: Cape Fear Club
+  kind: on-location
+  city: Wilmington
+  region: North Carolina
+  country: United States
+  coordinates:
+    latitude: 34.2374988
+    longitude: -77.9473186
+    source: { ref: source-openstreetmap, locator: way 687365530 }
+
+- id: place-port-of-wilmington
+  name: Port of Wilmington
+  kind: on-location
+  city: Wilmington
+  region: North Carolina
+  country: United States
+  coordinates:
+    latitude: 34.197846
+    longitude: -77.9525933
+    source: { ref: source-openstreetmap, locator: way 490406416 }
+
+- id: place-wilmington-international-airport
+  name: Wilmington International Airport
+  kind: on-location
+  city: Wilmington
+  region: North Carolina
+  country: United States
+  coordinates:
+    latitude: 34.27055556
+    longitude: -77.9025
+    source: { ref: source-wikipedia-coordinates, locator: Wilmington International Airport }
+
+- id: place-oak-island
+  name: Oak Island
+  kind: on-location
+  city: Oak Island
+  region: North Carolina
+  country: United States
+  coordinates:
+    latitude: 33.91333333
+    longitude: -78.09138889
+    source: { ref: source-wikipedia-coordinates, locator: "Oak Island, North Carolina" }
+  note: The pin is the town. The jumps were filmed in the air above it.
+
+- id: place-terranea-resort
+  name: Terranea Resort
+  kind: on-location
+  city: Rancho Palos Verdes
+  region: California
+  country: United States
+  coordinates:
+    latitude: 33.7397558
+    longitude: -118.3978141
+    source: { ref: source-openstreetmap, locator: way 874492158 }
+
+- id: place-sas-institute
+  name: SAS campus
+  kind: on-location
+  city: Cary
+  region: North Carolina
+  country: United States
+  coordinates:
+    latitude: 35.82694444
+    longitude: -78.76222222
+    source: { ref: source-wikipedia-coordinates, locator: SAS Institute }
+  note: The headquarters of a software company. The pin is the campus.
+
+- id: place-new-hanover-medical-center
+  name: New Hanover Regional Medical Center
+  kind: on-location
+  city: Wilmington
+  region: North Carolina
+  country: United States
+  coordinates:
+    latitude: 34.2050891
+    longitude: -77.9210562
+    source: { ref: source-openstreetmap, locator: way 351759668 }
+
+- id: place-kenan-memorial-auditorium
+  name: Kenan Memorial Auditorium
+  kind: on-location
+  city: Kenansville
+  region: North Carolina
+  country: United States
+  coordinates:
+    latitude: 34.9653361
+    longitude: -77.9603839
+    source: { ref: source-openstreetmap, locator: way 111697211 }
+  note: The pin is the building at 437 North Main Street.

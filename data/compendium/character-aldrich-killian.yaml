@@ -1,0 +1,7 @@
+id: character-aldrich-killian
+type: character
+name: Aldrich Killian
+description: The scientist who founded A.I.M., a private research company.
+played_by: Guy Pearce
+source: { ref: source-mcu-wiki, locator: Aldrich Killian }
+related: [group-aim, character-maya-hansen]

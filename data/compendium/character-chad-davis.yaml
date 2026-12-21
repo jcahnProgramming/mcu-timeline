@@ -1,0 +1,7 @@
+id: character-chad-davis
+type: character
+name: Chad Davis
+description: A soldier from a family in Rose Hill, Tennessee.
+played_by: James Rackley
+source: { ref: source-mcu-wiki, locator: Chad Davis }
+related: [character-mrs-davis]

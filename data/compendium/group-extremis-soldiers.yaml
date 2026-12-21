@@ -1,0 +1,6 @@
+id: group-extremis-soldiers
+type: group
+name: The Extremis soldiers
+description: Injured soldiers who were given Extremis, and can burn through steel.
+source: { ref: source-mcu-wiki, locator: Extremis Soldiers }
+related: [item-extremis, group-aim]

@@ -1,0 +1,8 @@
+id: character-vice-president-rodriguez
+type: character
+name: Vice President Rodriguez
+aliases: [Gil Rodriguez]
+description: The vice president of the United States in 2013.
+played_by: Miguel Ferrer
+source: { ref: source-mcu-wiki, locator: Gil Rodriguez }
+related: [character-president-ellis]

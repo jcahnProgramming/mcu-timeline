@@ -1,0 +1,7 @@
+id: item-iron-man-mark-42-headset
+type: item
+name: The Mark 42 headset
+description: A headset that lets Tony Stark steer his armour from far away.
+emblem: { monogram: M4H }
+source: { ref: source-mcu-wiki, locator: Iron Man Mark XLII Telepresence Headset }
+related: [item-iron-man-mark-42]

@@ -1,0 +1,6 @@
+id: item-extremis
+type: item
+name: Extremis
+description: A treatment that rewrites the body, so that lost limbs grow back.
+source: { ref: source-mcu-wiki, locator: Extremis }
+related: [character-maya-hansen, group-aim]

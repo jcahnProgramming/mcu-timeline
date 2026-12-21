@@ -1,0 +1,7 @@
+id: item-iron-patriot-armour
+type: item
+name: The Iron Patriot armour
+description: James Rhodes’s second suit of armour, painted in the colours of the US flag.
+emblem: { monogram: IP }
+source: { ref: source-mcu-wiki, locator: "War Machine Armor: Mark II" }
+related: [character-war-machine, item-war-machine-armour]

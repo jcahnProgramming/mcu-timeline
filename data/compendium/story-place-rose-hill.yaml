@@ -1,0 +1,5 @@
+id: story-place-rose-hill
+type: place
+name: Rose Hill
+description: A small town in Tennessee.
+source: { ref: source-mcu-wiki, locator: Rose Hill }
