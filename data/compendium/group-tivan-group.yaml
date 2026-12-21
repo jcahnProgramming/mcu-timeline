@@ -1,0 +1,6 @@
+id: group-tivan-group
+type: group
+name: The Tivan Group
+description: The Collector’s company, which runs a mining colony in space.
+source: { ref: source-mcu-wiki, locator: The Tivan Group }
+related: [character-the-collector, story-place-knowhere]

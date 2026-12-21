@@ -1,0 +1,7 @@
+id: group-dark-elves
+type: group
+name: The Dark Elves
+description: An ancient people who lived before there was any light.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: The Dark Elves }
+related: [character-malekith, story-place-svartalfheim]

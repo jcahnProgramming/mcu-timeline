@@ -1,0 +1,6 @@
+id: story-place-svartalfheim
+type: place
+name: Svartalfheim
+description: The dark, dead home world of the Dark Elves.
+source: { ref: source-mcu-wiki, locator: Svartalfheim }
+related: [group-dark-elves]

@@ -1,0 +1,6 @@
+id: story-place-nornheim
+type: place
+name: Nornheim
+description: A world that Asgard protects.
+source: { ref: source-mcu-wiki, locator: Nornheim }
+related: [story-place-asgard]

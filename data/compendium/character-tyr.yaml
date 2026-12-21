@@ -1,0 +1,7 @@
+id: character-tyr
+type: character
+name: Tyr
+description: The commander of Asgard’s soldiers.
+played_by: Clive Russell
+source: { ref: source-mcu-wiki, locator: Tyr }
+related: [group-einherjar]

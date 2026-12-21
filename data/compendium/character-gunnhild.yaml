@@ -1,0 +1,7 @@
+id: character-gunnhild
+type: character
+name: Gunnhild
+description: A daughter of Volstagg, a warrior of Asgard.
+played_by: Rosie O’Sullivan
+source: { ref: source-mcu-wiki, locator: Gunnhild }
+related: [character-volstagg]

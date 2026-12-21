@@ -1,0 +1,6 @@
+id: character-elaine-foster
+type: character
+name: Elaine Foster
+description: Jane Foster’s mother.
+source: { ref: source-mcu-wiki, locator: Elaine Foster }
+related: [character-jane-foster]

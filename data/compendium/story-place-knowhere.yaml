@@ -1,0 +1,6 @@
+id: story-place-knowhere
+type: place
+name: Knowhere
+description: A mining town inside the cut-off head of a giant being, out in space.
+source: { ref: source-mcu-wiki, locator: Knowhere }
+related: [group-celestials]

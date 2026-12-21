@@ -1,0 +1,5 @@
+id: group-marauders
+type: group
+name: The Marauders
+description: Raiders from many worlds who rob places that nobody protects.
+source: { ref: source-mcu-wiki, locator: The Marauders }

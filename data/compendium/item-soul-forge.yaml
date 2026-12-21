@@ -1,0 +1,6 @@
+id: item-soul-forge
+type: item
+name: The soul forge
+description: A healing table in Asgard that shows what is wrong inside someone.
+source: { ref: source-mcu-wiki, locator: Soul Forge }
+related: [character-eir]

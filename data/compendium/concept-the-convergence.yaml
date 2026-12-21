@@ -1,0 +1,6 @@
+id: concept-the-convergence
+type: concept
+name: The Convergence
+description: A time when nine worlds line up, once every five thousand years, and holes open between them.
+source: { ref: source-mcu-wiki, locator: Convergence }
+related: [concept-the-nine-realms]

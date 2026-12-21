@@ -1,0 +1,6 @@
+id: story-place-nidavellir
+type: place
+name: Nidavellir
+description: A star where dwarves make weapons, one of the Nine Realms.
+source: { ref: source-mcu-wiki, locator: Nidavellir }
+related: [concept-the-nine-realms]

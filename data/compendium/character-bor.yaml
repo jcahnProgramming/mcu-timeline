@@ -1,0 +1,7 @@
+id: character-bor
+type: character
+name: Bor
+description: A king of Asgard long ago, and Odin’s father.
+played_by: Tony Curran
+source: { ref: source-mcu-wiki, locator: Bor }
+related: [character-odin, story-place-asgard]

@@ -1,0 +1,7 @@
+id: character-hildegund
+type: character
+name: Hildegund
+description: The wife of Volstagg, a warrior of Asgard.
+played_by: Claire Brown
+source: { ref: source-mcu-wiki, locator: Hildegund }
+related: [character-volstagg]

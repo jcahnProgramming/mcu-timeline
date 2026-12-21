@@ -1,0 +1,8 @@
+id: character-malekith
+type: character
+name: Malekith
+description: The leader of the Dark Elves, who wants to put out every light there is.
+played_by: Christopher Eccleston
+emblem: { pattern: bars }
+source: { ref: source-mcu-wiki, locator: Malekith }
+related: [group-dark-elves, item-reality-stone]

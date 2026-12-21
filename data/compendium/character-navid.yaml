@@ -1,0 +1,6 @@
+id: character-navid
+type: character
+name: Navid
+description: A boy who plays in an empty factory in London.
+played_by: Obada Alassadi
+source: { ref: source-mcu-wiki, locator: Navid }

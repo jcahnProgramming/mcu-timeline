@@ -1,0 +1,6 @@
+id: story-place-ria
+type: place
+name: Ria
+description: The home world of the Kronans, which Asgard protects.
+source: { ref: source-mcu-wiki, locator: Ria }
+related: [group-kronans]

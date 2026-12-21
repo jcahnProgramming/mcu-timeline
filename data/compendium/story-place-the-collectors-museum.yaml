@@ -1,0 +1,6 @@
+id: story-place-the-collectors-museum
+type: place
+name: The Collector’s museum
+description: A hall in Knowhere full of glass cases with rare things and creatures.
+source: { ref: source-mcu-wiki, locator: Collector's Museum }
+related: [character-the-collector, story-place-knowhere]

@@ -1,0 +1,6 @@
+id: concept-yggdrasil
+type: concept
+name: Yggdrasil
+description: The great tree that Asgard’s people picture the nine worlds hanging on.
+source: { ref: source-mcu-wiki, locator: Yggdrasil }
+related: [concept-the-nine-realms]

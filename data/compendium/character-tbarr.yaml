@@ -1,0 +1,6 @@
+id: character-tbarr
+type: character
+name: T’barr
+description: The horse that Sif rides into battle.
+source: { ref: source-mcu-wiki, locator: T'barr }
+related: [character-sif]

@@ -1,0 +1,6 @@
+id: story-place-harokin
+type: place
+name: Harokin
+description: A place where Asgard’s soldiers once won a famous battle.
+source: { ref: source-mcu-wiki, locator: Harokin }
+related: [story-place-asgard]

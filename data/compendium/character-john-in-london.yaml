@@ -1,0 +1,6 @@
+id: character-john-in-london
+type: character
+name: John
+description: A boy who plays in an empty factory in London.
+played_by: Ramone Morgan
+source: { ref: source-mcu-wiki, locator: "Thor: The Dark World" }

@@ -166,7 +166,7 @@ test('a span of years reads the same way everywhere', () => {
 test('the year spine covers an era without gaps, and one long run is one row', () => {
   const rows = spineRows(segments, -5000, 1)
   assert.deepEqual(rows.map(({ from, to, segments }) => [from, to, segments.length]), [
-    [-5000, -5000, 1], [-4999, -576, 0], [-575, -525, 1], [-524, -1, 0],
+    [-5000, -5000, 1], [-4999, -2989, 0], [-2988, -2988, 1], [-2987, -576, 0], [-575, -525, 1], [-524, -1, 0],
   ])
   const recent = spineRows(segments, 2008, 2027)
   assert.equal(recent[0]!.from, 2008)
@@ -240,7 +240,7 @@ test('at desktop width a real segment is only hidden behind a "+N" near a very f
   for (const axis of [axes.eras, axes.lens]) {
     for (const { from, to, count } of checkLayout(firstView, axis, 1030).lanes.flatMap(({ more }) => more)) {
       const years = Array.from({ length: to - from + 7 }, (_, i) => segmentsFor(firstView, from - 3 + i).length)
-      assert.ok(Math.max(...years) > 5, `${count} hidden from ${from} to ${to}`)
+      assert.ok(Math.max(...years) > 5, `${count} hidden from ${from} to ${to}, near ${years}`)
     }
   }
 })
@@ -252,5 +252,12 @@ test('zoomed all the way in, every real segment has its label, and none is cut s
     for (const { segment, label, text, labelWidth } of marks) {
       assert.ok(label !== 'none' && measure(text) <= labelWidth, segment.id)
     }
+  }
+})
+
+test('a single year left over alone is drawn in the row of the "+N" chips, as itself', () => {
+  for (const width of [1030, 2060]) {
+    const { lanes } = checkLayout(firstView, axes.eras, width)
+    for (const { more } of lanes) assert.ok(more.every(({ count, from, to }) => count > 1 || from !== to))
   }
 })

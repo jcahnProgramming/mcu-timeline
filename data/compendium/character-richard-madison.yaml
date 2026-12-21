@@ -1,0 +1,7 @@
+id: character-richard-madison
+type: character
+name: Richard Madison
+description: A man who takes Jane Foster to lunch in London.
+played_by: Chris O’Dowd
+source: { ref: source-mcu-wiki, locator: Richard Madison }
+related: [character-jane-foster]

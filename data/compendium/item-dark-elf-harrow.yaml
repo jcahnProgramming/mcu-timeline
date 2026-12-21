@@ -1,0 +1,6 @@
+id: item-dark-elf-harrow
+type: item
+name: Dark Elf harrows
+description: Thin, sharp fighter ships that fly without being seen.
+source: { ref: source-mcu-wiki, locator: Dark Elf Harrow }
+related: [group-dark-elves]

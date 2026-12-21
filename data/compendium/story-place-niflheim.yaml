@@ -1,0 +1,6 @@
+id: story-place-niflheim
+type: place
+name: Niflheim
+description: A cold, misty world, one of the Nine Realms.
+source: { ref: source-mcu-wiki, locator: Niflheim }
+related: [concept-the-nine-realms]

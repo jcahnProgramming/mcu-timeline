@@ -1,0 +1,7 @@
+id: character-ian-boothby
+type: character
+name: Ian Boothby
+description: An intern who works for Darcy Lewis in London.
+played_by: Jonathan Howard
+source: { ref: source-mcu-wiki, locator: Ian Boothby }
+related: [character-darcy-lewis]

@@ -1,0 +1,7 @@
+id: character-maddie
+type: character
+name: Maddie
+description: A girl who plays in an empty factory in London.
+played_by: Imaan Chentouf
+emblem: { pattern: waves }
+source: { ref: source-mcu-wiki, locator: Maddie }

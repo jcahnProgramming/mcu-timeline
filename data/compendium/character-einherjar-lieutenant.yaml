@@ -1,0 +1,7 @@
+id: character-einherjar-lieutenant
+type: character
+name: The Einherjar lieutenant
+description: A soldier who serves King Bor of Asgard.
+played_by: Richard Brake
+source: { ref: source-mcu-wiki, locator: Einherjar Lieutenant }
+related: [group-einherjar]

@@ -1,0 +1,6 @@
+id: item-book-of-yggdrasil
+type: item
+name: The Book of Yggdrasil
+description: A very old book with the history of the nine worlds.
+source: { ref: source-mcu-wiki, locator: Book of Yggdrasil }
+related: [concept-yggdrasil]

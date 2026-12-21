@@ -1,0 +1,7 @@
+id: character-eir
+type: character
+name: Eir
+description: A healer in Asgard.
+played_by: Alice Krige
+source: { ref: source-mcu-wiki, locator: Eir }
+related: [group-asgardians]

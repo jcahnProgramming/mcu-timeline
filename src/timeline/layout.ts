@@ -125,7 +125,7 @@ function layOutLane(
 
   const marks: Mark[] = []
   const cut: { mark: Mark; box: Interval; full: number }[] = []
-  const leftOver: { from: number; to: number; x: number }[] = []
+  const leftOver: { from: number; to: number; x: number; mark: Omit<Mark, 'row'> }[] = []
   let beyond = null as Beyond | null
 
   // Segments whose crossover drops to a lane below go last, so they can go under whatever else is in that year.
@@ -197,7 +197,10 @@ function layOutLane(
       if (row !== null) break
     }
     if (labelAll && (row === null || bare.includes(chosen))) return null
-    if (row === null) leftOver.push({ from: start.year, to: end.year, x: (boxLeft + boxRight) / 2 })
+    if (row === null) {
+      const mark: Omit<Mark, 'row'> = { segment, shape, left, right, label: 'none', text, labelWidth: 0, from: start.year, to: end.year }
+      leftOver.push({ from: start.year, to: end.year, x: (boxLeft + boxRight) / 2, mark })
+    }
     else {
       const { label, text } = chosen
       const full = measure(text)
@@ -224,21 +227,25 @@ function layOutLane(
     box[mark.label === 'right' ? 1 : 0] += mark.label === 'right' ? extra : -extra
   }
 
-  const more: (More & { edge: number })[] = []
-  for (const { from, to, x } of leftOver.sort((a, b) => a.x - b.x)) {
-    const last = more.at(-1)
+  const gathered: (More & { edge: number; only: Omit<Mark, 'row'> })[] = []
+  for (const { from, to, x, mark } of leftOver.sort((a, b) => a.x - b.x)) {
+    const last = gathered.at(-1)
     if (last && x - MORE_WIDTH / 2 < last.edge) {
       last.count++
       last.from = Math.min(last.from, from)
       last.to = Math.max(last.to, to)
     } else {
       const centre = Math.max(MORE_WIDTH / 2, Math.min(width - MORE_WIDTH / 2, x))
-      more.push({ from, to, count: 1, x: centre / width, edge: centre + MORE_WIDTH / 2 + SPACING })
+      gathered.push({ from, to, count: 1, x: centre / width, edge: centre + MORE_WIDTH / 2 + SPACING, only: mark })
     }
   }
 
   const used = rows.findLastIndex((row) => row.length > 0) + 1
-  const rowCount = Math.max(1, used) + (more.length > 0 ? 1 : 0)
+  // The chips have a row of their own. A single year left over alone is drawn there itself: it takes less room than a "+1".
+  const alone = ({ count, only }: (typeof gathered)[number]) => count === 1 && only.shape === 'single'
+  for (const chip of gathered) if (alone(chip)) marks.push({ ...chip.only, row: used })
+  const more = gathered.filter((chip) => !alone(chip))
+  const rowCount = Math.max(1, used) + (gathered.length > 0 ? 1 : 0)
   return {
     lane,
     marks,

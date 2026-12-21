@@ -1,0 +1,6 @@
+id: item-hridgandr
+type: item
+name: Hridgandr
+description: The spiked mace of Hogun, a warrior who fights for Asgard.
+source: { ref: source-mcu-wiki, locator: Hridgandr }
+related: [character-hogun]

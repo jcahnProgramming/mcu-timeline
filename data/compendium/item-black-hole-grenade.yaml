@@ -1,0 +1,6 @@
+id: item-black-hole-grenade
+type: item
+name: Black hole grenades
+description: Small bombs that swallow whatever is near them.
+source: { ref: source-mcu-wiki, locator: Black Hole Grenade }
+related: [group-dark-elves]

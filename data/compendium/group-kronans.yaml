@@ -1,0 +1,5 @@
+id: group-kronans
+type: group
+name: The Kronans
+description: A people who look like walking heaps of rock.
+source: { ref: source-mcu-wiki, locator: The Kronans }

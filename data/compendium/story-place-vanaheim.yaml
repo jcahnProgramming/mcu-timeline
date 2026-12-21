@@ -1,0 +1,6 @@
+id: story-place-vanaheim
+type: place
+name: Vanaheim
+description: A green world of forests, home of the Vanir.
+source: { ref: source-mcu-wiki, locator: Vanaheim }
+related: [group-vanir]

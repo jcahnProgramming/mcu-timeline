@@ -1,0 +1,6 @@
+id: story-place-asgards-dungeons
+type: place
+name: Asgard’s dungeons
+description: The prison under the palace of Asgard.
+source: { ref: source-mcu-wiki, locator: Asgardian Dungeons }
+related: [story-place-asgard]

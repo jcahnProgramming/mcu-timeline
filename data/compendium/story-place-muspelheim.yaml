@@ -1,0 +1,6 @@
+id: story-place-muspelheim
+type: place
+name: Muspelheim
+description: A burning world, one of the Nine Realms.
+source: { ref: source-mcu-wiki, locator: Muspelheim }
+related: [concept-the-nine-realms]

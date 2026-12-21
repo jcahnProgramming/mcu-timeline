@@ -1435,3 +1435,93 @@
     longitude: -118.168
     source: { ref: source-wikipedia-coordinates, locator: Sybil Brand Institute }
   note: A women’s prison that closed in the 1990s.
+
+- id: place-landmannalaugar
+  name: Landmannalaugar
+  kind: on-location
+  city: Fjallabak Nature Reserve
+  region: Southern Region
+  country: Iceland
+  coordinates:
+    latitude: 63.983
+    longitude: -19.067
+    source: { ref: source-wikipedia-coordinates, locator: Landmannalaugar }
+
+- id: place-oxo-tower
+  name: OXO Tower
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.508272
+    longitude: -0.108547
+    source: { ref: source-wikipedia-coordinates, locator: Oxo Tower }
+
+- id: place-old-vinyl-factory
+  name: The Old Vinyl Factory
+  kind: on-location
+  city: Hayes
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.50527778
+    longitude: -0.42583333
+    source: { ref: source-wikipedia-coordinates, locator: Old Vinyl Factory }
+  note: The old record factory of EMI. It has since been rebuilt as homes and offices.
+
+- id: place-blythe-house
+  name: Blythe House
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.4964
+    longitude: -0.2135
+    source: { ref: source-wikipedia-coordinates, locator: Blythe House }
+
+- id: place-stonehenge
+  name: Stonehenge
+  kind: on-location
+  city: Salisbury Plain
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.17888889
+    longitude: -1.82611111
+    source: { ref: source-wikipedia-coordinates, locator: Stonehenge }
+
+- id: place-old-royal-naval-college
+  name: Old Royal Naval College
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.48361111
+    longitude: -0.00583333
+    source: { ref: source-wikipedia-coordinates, locator: Old Royal Naval College }
+
+- id: place-charing-cross-tube-station
+  name: Charing Cross Tube station
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.50805556
+    longitude: -0.12472222
+    source: { ref: source-wikipedia-coordinates, locator: Charing Cross tube station }
+
+- id: place-30-st-mary-axe
+  name: 30 St Mary Axe
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.51444444
+    longitude: -0.08027778
+    source: { ref: source-wikipedia-coordinates, locator: The Gherkin }
+  note: The office tower better known as the Gherkin.

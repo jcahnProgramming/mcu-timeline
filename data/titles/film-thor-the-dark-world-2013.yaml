@@ -1,0 +1,505 @@
+id: film-thor-the-dark-world-2013
+name: "Thor: The Dark World"
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2013-11-08
+runtime_minutes: 112
+where_to_stream: [Disney+]
+story_order:
+  key: 13000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-thor-the-dark-world-2013/first-war
+    name: '{Bor|character-bor} takes a terrible weapon from {the Dark Elves|group-dark-elves}'
+    universe: universe-earth-616
+    when: { start: -2988, precision: year, as_stated: Five thousand years ago }
+    placement: fan-placed
+    source: { ref: source-mcu-wiki, locator: First Battle of Svartalfheim }
+    note: >-
+      Every five thousand years {the Convergence|concept-the-convergence} opens holes between worlds.
+      {Malekith|character-malekith} wants to use it to spread {a red power called the Aether|item-reality-stone} and
+      make everything dark again. Bor, king of {Asgard|story-place-asgard}, stops him and has it hidden. The film says
+      only that it was five thousand years ago. The fans’ wiki counts back from 2013 to get the year.
+    facts_source: { ref: source-mcu-wiki, locator: First Battle of Svartalfheim }
+    appears:
+      - { id: character-malekith, type: lead }
+      - { id: character-bor, type: lead }
+      - { id: group-dark-elves, type: supporting }
+      - { id: group-einherjar, type: supporting }
+      - { id: item-reality-stone, type: supporting }
+      - { id: concept-the-convergence, type: supporting }
+      - { id: character-kurse, type: supporting }
+      - { id: story-place-svartalfheim, type: supporting }
+      - { id: concept-bifrost, type: supporting }
+      - { id: character-einherjar-lieutenant, type: guest }
+      - { id: item-malekiths-ark, type: guest }
+      - { id: item-dark-elf-harrow, type: guest }
+      - { id: item-kurse-stone, type: guest }
+      - { id: item-gungnir, type: guest }
+      - { id: group-asgardians, type: guest }
+      - { id: story-place-asgard, type: guest }
+      - { id: concept-the-nine-realms, type: guest }
+      - { id: character-odin, type: mentioned }
+    custody:
+      - { item: item-reality-stone, holder: character-malekith, how: held, text: He means to set it free while the worlds are lined up., source: { ref: source-mcu-wiki, locator: Reality Stone } }
+      - { item: item-reality-stone, holder: group-asgardians, how: taken, from: character-malekith, text: "Bor snatches it away with the bridge of light and has it hidden, since it can’t be destroyed.", source: { ref: source-mcu-wiki, locator: Reality Stone } }
+    locations:
+      - { who: character-malekith, place: story-place-svartalfheim }
+      - { who: character-bor, place: story-place-svartalfheim }
+      - { who: character-kurse, place: story-place-svartalfheim }
+      - { who: character-einherjar-lieutenant, place: story-place-svartalfheim }
+    membership:
+      - { who: character-malekith, group: group-dark-elves, how: member }
+      - { who: character-kurse, group: group-dark-elves, how: member }
+      - { who: character-einherjar-lieutenant, group: group-einherjar, how: member }
+    filming:
+      - place: place-landmannalaugar
+        depicts: Svartalfheim, home of the Dark Elves
+        source: { ref: source-movie-locations-thor-the-dark-world }
+        note: Wikipedia lists other places in Iceland where the crew worked, without saying which scenes.
+
+  - id: film-thor-the-dark-world-2013/loki-sentenced
+    name: '{Loki|character-loki/616} is locked up for life'
+    universe: universe-earth-616
+    when: { start: 2012, precision: year }
+    placement: fan-placed
+    source: { ref: source-mcu-wiki, locator: Loki }
+    note: >-
+      After his attack on New York, Loki is brought home in chains to {Asgard|story-place-asgard}. {Odin|character-odin}
+      would have had him killed. {Frigga|character-frigga}, who raised him, begs for his life, so he goes to
+      {the dungeons|story-place-asgards-dungeons} instead. The film gives no date. It comes straight after The Avengers,
+      which the official timeline book puts in spring 2012.
+    facts_source: { ref: source-mcu-wiki, locator: Loki }
+    appears:
+      - { id: character-loki/616, type: lead }
+      - { id: character-odin, type: supporting }
+      - { id: character-frigga, type: supporting }
+      - { id: story-place-asgards-dungeons, type: supporting }
+      - { id: story-place-asgard, type: guest }
+      - { id: group-einherjar, type: guest }
+      - { id: character-thor, type: mentioned }
+      - { id: character-laufey, type: mentioned }
+      - { id: story-place-jotunheim, type: mentioned }
+      - { id: concept-battle-of-new-york, type: mentioned }
+      - { id: group-frost-giants, type: mentioned }
+    locations:
+      - { who: character-loki/616, place: story-place-asgard }
+      - { who: character-odin, place: story-place-asgard }
+      - { who: character-frigga, place: story-place-asgard }
+    filming:
+      unknown: true
+      note: The guides don’t say where these scenes in Asgard were shot. Wikipedia names Shepperton and Longcross Studios for the film as a whole.
+
+  - id: film-thor-the-dark-world-2013/vanaheim
+    name: '{Thor|character-thor} ends a war on Vanaheim'
+    universe: universe-earth-616
+    when: { start: 2013, precision: year, as_stated: Fall 2013 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 100–103, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Raiders|group-marauders} have been robbing the nine worlds since the bridge from {Asgard|story-place-asgard}
+      broke. Thor and his friends beat them in {Hogun|character-hogun}’s home, {Vanaheim|story-place-vanaheim}, and that
+      makes it peace everywhere. Back in Asgard there is a feast, but Thor slips out. He asks
+      {Heimdall|character-heimdall}, who sees everything, how {Jane Foster|character-jane-foster} is.
+    facts_source: { ref: source-mcu-wiki, locator: Battle of Vanaheim }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-sif, type: supporting }
+      - { id: character-volstagg, type: supporting }
+      - { id: character-fandral, type: supporting }
+      - { id: character-hogun, type: supporting }
+      - { id: character-heimdall, type: supporting }
+      - { id: character-odin, type: supporting }
+      - { id: group-marauders, type: supporting }
+      - { id: story-place-vanaheim, type: supporting }
+      - { id: story-place-asgard, type: supporting }
+      - { id: item-mjolnir, type: supporting }
+      - { id: group-warriors-three, type: supporting }
+      - { id: concept-bifrost, type: supporting }
+      - { id: group-vanir, type: guest }
+      - { id: group-kronans, type: guest }
+      - { id: character-duhg, type: guest }
+      - { id: character-tbarr, type: guest }
+      - { id: character-hildegund, type: guest }
+      - { id: character-gunnhild, type: guest }
+      - { id: story-place-himinbjorg, type: guest }
+      - { id: group-einherjar, type: guest }
+      - { id: item-sifs-sword-and-shield, type: guest }
+      - { id: item-hofund, type: guest }
+      - { id: concept-the-nine-realms, type: guest }
+      - { id: character-hugin-and-munin, type: guest }
+      - { id: character-jane-foster, type: mentioned }
+      - { id: character-loki/616, type: mentioned }
+      - { id: story-place-nornheim, type: mentioned }
+      - { id: story-place-ria, type: mentioned }
+      - { id: story-place-harokin, type: mentioned }
+    custody:
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: He knocks a rock giant to gravel with one blow., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+    locations:
+      - { who: character-thor, place: story-place-vanaheim }
+      - { who: character-sif, place: story-place-vanaheim }
+      - { who: character-volstagg, place: story-place-vanaheim }
+      - { who: character-fandral, place: story-place-vanaheim }
+      - { who: character-hogun, place: story-place-vanaheim }
+      - { who: character-duhg, place: story-place-vanaheim }
+      - { who: character-heimdall, place: story-place-himinbjorg }
+      - { who: character-thor, place: story-place-himinbjorg }
+    membership:
+      - { who: character-volstagg, group: group-warriors-three, how: member, source: { ref: source-mcu-wiki, locator: Warriors Three } }
+      - { who: character-fandral, group: group-warriors-three, how: member, source: { ref: source-mcu-wiki, locator: Warriors Three } }
+      - { who: character-hogun, group: group-warriors-three, how: member, source: { ref: source-mcu-wiki, locator: Warriors Three } }
+      - { who: character-duhg, group: group-marauders, how: member, source: { ref: source-mcu-wiki, locator: Duhg } }
+    filming:
+      - place: place-bourne-wood
+        depicts: Vanaheim, where the battle is
+        source: { ref: source-mcu-location-scout, locator: Vanaheim }
+
+  - id: film-thor-the-dark-world-2013/aether
+    name: '{Jane Foster|character-jane-foster} finds the Aether'
+    universe: universe-earth-616
+    when: { start: 2013, precision: year, as_stated: Fall 2013 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 100–103, via: source-wikipedia-mcu-timeline }
+    note: >-
+      In London, {Darcy Lewis|character-darcy-lewis} takes Jane to an empty factory where things float and vanish.
+      {The holes between worlds|concept-the-convergence} are opening again. Jane falls through one and touches
+      {a red liquid|item-reality-stone} that gets into her body. {Thor|character-thor} comes back for her after two
+      years away and takes her to {Asgard|story-place-asgard}, where nobody can get it out. Far off,
+      {Malekith|character-malekith} wakes up.
+    facts_source: { ref: source-mcu-wiki, locator: Reality Stone }
+    appears:
+      - { id: character-jane-foster, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-darcy-lewis, type: supporting }
+      - { id: character-odin, type: supporting }
+      - { id: character-malekith, type: supporting }
+      - { id: character-kurse, type: supporting }
+      - { id: item-reality-stone, type: supporting }
+      - { id: character-frigga, type: supporting }
+      - { id: concept-the-convergence, type: supporting }
+      - { id: story-place-asgard, type: supporting }
+      - { id: group-dark-elves, type: supporting }
+      - { id: group-asgardians, type: supporting }
+      - { id: character-ian-boothby, type: guest }
+      - { id: character-richard-madison, type: guest }
+      - { id: character-eir, type: guest }
+      - { id: character-john-in-london, type: guest }
+      - { id: character-navid, type: guest }
+      - { id: character-maddie, type: guest }
+      - { id: character-heimdall, type: guest }
+      - { id: character-loki/616, type: guest }
+      - { id: item-malekiths-ark, type: guest }
+      - { id: item-phase-meter, type: guest }
+      - { id: item-soul-forge, type: guest }
+      - { id: item-book-of-yggdrasil, type: guest }
+      - { id: item-kurse-stone, type: guest }
+      - { id: concept-yggdrasil, type: guest }
+      - { id: concept-the-nine-realms, type: guest }
+      - { id: story-place-asgards-dungeons, type: guest }
+      - { id: concept-bifrost, type: guest }
+      - { id: character-erik-selvig, type: mentioned }
+      - { id: character-elaine-foster, type: mentioned }
+      - { id: character-bor, type: mentioned }
+      - { id: group-shield, type: mentioned }
+      - { id: concept-battle-of-new-york, type: mentioned }
+      - { id: item-infinity-stones, type: mentioned }
+      - { id: story-place-puente-antiguo, type: mentioned }
+    events:
+      - { who: character-jane-foster, kind: becomes, text: "The red liquid lives in her now. It throws back anyone who tries to grab her, and it is slowly killing her.", source: { ref: source-mcu-wiki, locator: Reality Stone } }
+    custody:
+      - { item: item-reality-stone, holder: character-jane-foster, how: found, from: group-asgardians, text: "She touches the pillar where it was hidden, and it flows into her.", source: { ref: source-mcu-wiki, locator: Reality Stone } }
+      - { item: item-kurse-stone, holder: character-kurse, how: held, text: "He takes the last one with him, to use when he is inside Asgard’s prison.", source: { ref: source-mcu-wiki, locator: Kurse Stone } }
+    locations:
+      - { who: character-jane-foster, place: story-place-asgard }
+      - { who: character-thor, place: story-place-asgard }
+      - { who: character-odin, place: story-place-asgard }
+      - { who: character-eir, place: story-place-asgard }
+      - { who: character-frigga, place: story-place-asgard }
+      - { who: character-loki/616, place: story-place-asgards-dungeons }
+    membership:
+      - { who: character-malekith, group: group-dark-elves, how: member }
+      - { who: character-kurse, group: group-dark-elves, how: member }
+    filming:
+      - place: place-oxo-tower
+        depicts: The restaurant where Jane has lunch with Richard
+        source: { ref: source-mcu-location-scout, locator: "OXO Restaurant, London" }
+      - place: place-old-vinyl-factory
+        depicts: The empty factory where things float
+        source: { ref: source-mcu-location-scout, locator: "Warehouse/Container Yards, London" }
+
+  - id: film-thor-the-dark-world-2013/asgard-attacked
+    name: '{The Dark Elves|group-dark-elves} attack {Asgard|story-place-asgard}'
+    universe: universe-earth-616
+    when: { start: 2013, precision: year, as_stated: Fall 2013 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 100–103, via: source-wikipedia-mcu-timeline }
+    note: >-
+      One of {Malekith|character-malekith}’s men gets himself locked in {Asgard’s prison|story-place-asgards-dungeons}.
+      There he turns into a monster called {Kurse|character-kurse} and lets everyone out. While the guards are busy,
+      ships break into the palace. Malekith wants {Jane|character-jane-foster} and what is inside her.
+      {Frigga|character-frigga} hides her with a trick of light and fights him herself.
+    facts_source: { ref: source-mcu-wiki, locator: Sacking of Asgard }
+    appears:
+      - { id: character-malekith, type: lead }
+      - { id: character-frigga, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-kurse, type: supporting }
+      - { id: character-jane-foster, type: supporting }
+      - { id: character-odin, type: supporting }
+      - { id: group-dark-elves, type: supporting }
+      - { id: item-reality-stone, type: supporting }
+      - { id: story-place-asgards-dungeons, type: supporting }
+      - { id: item-kurse-stone, type: supporting }
+      - { id: story-place-asgard, type: supporting }
+      - { id: character-loki/616, type: guest }
+      - { id: character-heimdall, type: guest }
+      - { id: character-sif, type: guest }
+      - { id: character-volstagg, type: guest }
+      - { id: character-fandral, type: guest }
+      - { id: group-warriors-three, type: guest }
+      - { id: group-einherjar, type: guest }
+      - { id: character-tyr, type: guest }
+      - { id: group-marauders, type: guest }
+      - { id: character-duhg, type: guest }
+      - { id: item-gungnir, type: guest }
+      - { id: item-mjolnir, type: guest }
+      - { id: item-dark-elf-harrow, type: guest }
+      - { id: item-black-hole-grenade, type: guest }
+      - { id: story-place-himinbjorg, type: guest }
+      - { id: item-hofund, type: guest }
+      - { id: item-asgardian-skiff, type: guest }
+    events:
+      - { who: character-kurse, kind: becomes, text: "He breaks the stone in his hand, and it turns him into a burning giant.", source: { ref: source-mcu-wiki, locator: Kurse } }
+      - { who: character-frigga, kind: dies, text: Kurse kills her when she won’t say where Jane is., source: { ref: source-mcu-wiki, locator: Frigga } }
+      - { who: character-duhg, kind: dies, text: Volstagg kills him in the riot., source: { ref: source-mcu-wiki, locator: Duhg } }
+    custody:
+      - { item: item-reality-stone, holder: character-jane-foster, how: kept, text: Malekith leaves without it., source: { ref: source-mcu-wiki, locator: Reality Stone } }
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: He burns half of Malekith’s face with lightning from it., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-gungnir, holder: character-odin, how: kept, text: He goes into the battle with it., source: { ref: source-mcu-wiki, locator: Gungnir } }
+      - { item: item-kurse-stone, holder: nobody, how: destroyed, from: character-kurse, text: It melts into his body., source: { ref: source-mcu-wiki, locator: Kurse Stone } }
+    locations:
+      - { who: character-malekith, place: story-place-asgard }
+      - { who: character-frigga, place: story-place-asgard }
+      - { who: character-thor, place: story-place-asgard }
+      - { who: character-kurse, place: story-place-asgard }
+      - { who: character-jane-foster, place: story-place-asgard }
+      - { who: character-odin, place: story-place-asgard }
+      - { who: character-heimdall, place: story-place-asgard }
+      - { who: character-sif, place: story-place-asgard }
+      - { who: character-volstagg, place: story-place-asgard }
+      - { who: character-fandral, place: story-place-asgard }
+      - { who: character-tyr, place: story-place-asgard }
+      - { who: character-loki/616, place: story-place-asgards-dungeons }
+      - { who: character-duhg, place: story-place-asgards-dungeons }
+    membership:
+      - { who: character-malekith, group: group-dark-elves, how: member }
+      - { who: character-kurse, group: group-dark-elves, how: member }
+      - { who: character-duhg, group: group-marauders, how: member, source: { ref: source-mcu-wiki, locator: Duhg } }
+      - { who: character-tyr, group: group-einherjar, how: member, source: { ref: source-mcu-wiki, locator: Tyr } }
+    filming:
+      unknown: true
+      note: The guides say which waterfalls in Iceland the look of Asgard was drawn from, and nothing about where these scenes were shot.
+
+  - id: film-thor-the-dark-world-2013/svartalfheim
+    name: '{Thor|character-thor} breaks {Loki|character-loki/616} out to trick the Dark Elves'
+    universe: universe-earth-616
+    when: { start: 2013, precision: year, as_stated: Fall 2013 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 100–103, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Odin|character-odin} wants to sit and wait for {Malekith|character-malekith}. Thor won’t. He frees his brother,
+      who knows a secret way out of {Asgard|story-place-asgard}, and they take {Jane|character-jane-foster} to the
+      elves’ dead world, {Svartalfheim|story-place-svartalfheim}. Loki pretends to switch sides. Malekith draws
+      {the red liquid|item-reality-stone} out of Jane, and Thor finds that it can’t be destroyed.
+    facts_source: { ref: source-mcu-wiki, locator: Second Battle of Svartalfheim }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-loki/616, type: lead }
+      - { id: character-jane-foster, type: supporting }
+      - { id: character-malekith, type: supporting }
+      - { id: character-kurse, type: supporting }
+      - { id: item-reality-stone, type: supporting }
+      - { id: character-heimdall, type: supporting }
+      - { id: character-sif, type: supporting }
+      - { id: character-volstagg, type: supporting }
+      - { id: character-fandral, type: supporting }
+      - { id: character-odin, type: supporting }
+      - { id: story-place-svartalfheim, type: supporting }
+      - { id: group-dark-elves, type: supporting }
+      - { id: story-place-asgard, type: supporting }
+      - { id: item-black-hole-grenade, type: supporting }
+      - { id: item-mjolnir, type: guest }
+      - { id: item-dark-elf-harrow, type: guest }
+      - { id: item-malekiths-ark, type: guest }
+      - { id: group-warriors-three, type: guest }
+      - { id: character-tyr, type: guest }
+      - { id: group-einherjar, type: guest }
+      - { id: story-place-asgards-dungeons, type: guest }
+      - { id: character-richard-madison, type: guest }
+      - { id: story-place-himinbjorg, type: guest }
+      - { id: item-asgardian-skiff, type: guest }
+      - { id: character-frigga, type: mentioned }
+      - { id: character-captain-america, type: mentioned }
+      - { id: item-captain-americas-shield, type: mentioned }
+      - { id: item-captain-americas-uniform, type: mentioned }
+    events:
+      - { who: character-kurse, kind: dies, text: Loki sets off a bomb on his belt while they fight., source: { ref: source-mcu-wiki, locator: Kurse } }
+      - { who: character-loki/616, kind: missing, text: "Kurse stabs him, and he seems to die in Thor’s arms.", source: { ref: source-mcu-wiki, locator: Loki } }
+    custody:
+      - { item: item-reality-stone, holder: character-malekith, how: taken, from: character-jane-foster, text: He draws it out of her and into himself., source: { ref: source-mcu-wiki, locator: Reality Stone } }
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: "He tries to smash the Aether with it, and fails.", source: { ref: source-mcu-wiki, locator: Mjølnir } }
+    locations:
+      - { who: character-thor, place: story-place-svartalfheim }
+      - { who: character-loki/616, place: story-place-svartalfheim }
+      - { who: character-jane-foster, place: story-place-svartalfheim }
+      - { who: character-malekith, place: story-place-svartalfheim }
+      - { who: character-kurse, place: story-place-svartalfheim }
+    membership:
+      - { who: character-malekith, group: group-dark-elves, how: member }
+      - { who: character-kurse, group: group-dark-elves, how: member }
+    filming:
+      - place: place-landmannalaugar
+        depicts: Svartalfheim, a desert of black sand
+        source: { ref: source-movie-locations-thor-the-dark-world }
+
+  - id: film-thor-the-dark-world-2013/greenwich
+    name: '{Thor|character-thor} fights {Malekith|character-malekith} from world to world'
+    universe: universe-earth-616
+    when: { start: 2013, precision: year, as_stated: Fall 2013 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 100–103, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Darcy|character-darcy-lewis} and her intern {Ian|character-ian-boothby} fetch
+      {Erik Selvig|character-erik-selvig}, who was locked up for running about naked at Stonehenge. He knows where
+      {the holes between worlds|concept-the-convergence} will all line up: Greenwich, in London. Thor and Malekith
+      tumble through them from one world to the next, while Selvig and {Jane|character-jane-foster} use
+      {his metal poles|item-gravimetric-spikes} to send bits of Malekith somewhere else.
+    facts_source: { ref: source-mcu-wiki, locator: Battle of Greenwich }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-malekith, type: lead }
+      - { id: character-jane-foster, type: supporting }
+      - { id: character-erik-selvig, type: supporting }
+      - { id: character-darcy-lewis, type: supporting }
+      - { id: character-ian-boothby, type: supporting }
+      - { id: item-reality-stone, type: supporting }
+      - { id: group-dark-elves, type: supporting }
+      - { id: concept-the-convergence, type: supporting }
+      - { id: item-gravimetric-spikes, type: supporting }
+      - { id: item-malekiths-ark, type: supporting }
+      - { id: story-place-svartalfheim, type: supporting }
+      - { id: item-mjolnir, type: guest }
+      - { id: group-frost-beasts, type: guest }
+      - { id: story-place-jotunheim, type: guest }
+      - { id: story-place-muspelheim, type: guest }
+      - { id: story-place-niflheim, type: guest }
+      - { id: story-place-vanaheim, type: guest }
+      - { id: concept-the-nine-realms, type: guest }
+      - { id: character-loki/616, type: mentioned }
+      - { id: group-shield, type: mentioned }
+      - { id: story-place-nidavellir, type: mentioned }
+      - { id: concept-battle-of-new-york, type: mentioned }
+    events:
+      - { who: character-malekith, kind: dies, text: "His own ship falls on him, back on his dead world.", source: { ref: source-mcu-wiki, locator: Malekith } }
+    custody:
+      - { item: item-reality-stone, holder: character-malekith, how: kept, text: "He sets it loose in the sky over London, but Thor stops him.", source: { ref: source-mcu-wiki, locator: Reality Stone } }
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: It flies all over London looking for him while he falls from world to world., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-gravimetric-spikes, holder: character-erik-selvig, how: held, text: He built them to hold the holes between worlds steady., source: { ref: source-mcu-wiki, locator: Gravimetric Spike } }
+      - { item: item-gravimetric-spikes, holder: character-thor, how: taken, from: character-erik-selvig, text: He drives them into Malekith., source: { ref: source-mcu-wiki, locator: Gravimetric Spike } }
+      - { item: item-malekiths-ark, holder: character-malekith, how: held, text: He comes to Greenwich in it., source: { ref: source-mcu-wiki, locator: Ark (Svartalfheim) } }
+      - { item: item-malekiths-ark, holder: nobody, how: destroyed, from: character-malekith, text: Selvig sends it back to Svartalfheim as it falls., source: { ref: source-mcu-wiki, locator: Ark (Svartalfheim) } }
+    locations:
+      - { who: character-malekith, place: story-place-svartalfheim }
+      - { who: item-malekiths-ark, place: story-place-svartalfheim }
+      - { who: character-thor, place: story-place-jotunheim, source: { ref: source-mcu-wiki, locator: Frost Beasts } }
+      - { who: character-malekith, place: story-place-jotunheim, source: { ref: source-mcu-wiki, locator: Frost Beasts } }
+    membership:
+      - { who: character-malekith, group: group-dark-elves, how: member }
+    filming:
+      - place: place-blythe-house
+        depicts: The hospital where Selvig is kept
+        source: { ref: source-mcu-location-scout, locator: "Psychiatric Hospital, London" }
+      - place: place-stonehenge
+        depicts: Itself
+        source: { ref: source-mcu-location-scout, locator: "Stonehenge, Salisbury" }
+        note: Selvig is seen here on the television news.
+      - place: place-old-royal-naval-college
+        depicts: The place where the worlds line up
+        source: { ref: source-mcu-location-scout, locator: "Greenwich, London" }
+      - place: place-30-st-mary-axe
+        depicts: A tower that Thor and Malekith slide down
+        source: { ref: source-mcu-location-scout, locator: Fight – The Gherkin }
+      - place: place-charing-cross-tube-station
+        depicts: The station where Thor gets on a train
+        source: { ref: source-mcu-location-scout, locator: "Charing Cross Station, London" }
+        note: He is told that Greenwich is three stops away.
+
+  - id: film-thor-the-dark-world-2013/aftermath
+    name: '{Thor|character-thor} turns down the throne of {Asgard|story-place-asgard}'
+    universe: universe-earth-616
+    when: { start: 2013, precision: year, as_stated: Fall 2013 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 100–103, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Thor tells {his father|character-odin} that he would rather be a good man than a great king. But it is
+      {Loki|character-loki/616} who sits there in Odin’s shape, and this film doesn’t say where Odin is.
+      {Sif|character-sif} and {Volstagg|character-volstagg} bring {the Aether|item-reality-stone} to
+      {the Collector|character-the-collector} for safe keeping, since {the Tesseract|item-tesseract/616} is already in
+      Asgard. Thor goes back to {Jane|character-jane-foster} in London.
+    facts_source: { ref: source-mcu-wiki, locator: "Thor: The Dark World" }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-loki/616, type: lead }
+      - { id: character-jane-foster, type: supporting }
+      - { id: character-the-collector, type: supporting }
+      - { id: character-sif, type: supporting }
+      - { id: character-volstagg, type: supporting }
+      - { id: item-reality-stone, type: supporting }
+      - { id: story-place-asgard, type: supporting }
+      - { id: group-asgardians, type: supporting }
+      - { id: story-place-the-collectors-museum, type: supporting }
+      - { id: character-carina, type: guest }
+      - { id: character-darcy-lewis, type: guest }
+      - { id: character-erik-selvig, type: guest }
+      - { id: character-ian-boothby, type: guest }
+      - { id: story-place-knowhere, type: guest }
+      - { id: item-mjolnir, type: guest }
+      - { id: item-gungnir, type: guest }
+      - { id: group-tivan-group, type: guest }
+      - { id: group-frost-beasts, type: guest }
+      - { id: character-odin, type: mentioned }
+      - { id: item-tesseract/616, type: mentioned }
+      - { id: item-infinity-stones, type: mentioned }
+      - { id: character-frigga, type: mentioned }
+      - { id: character-malekith, type: mentioned }
+      - { id: group-celestials, type: mentioned }
+    events:
+      - { who: character-loki/616, kind: returns, text: "He is alive after all, and looks like Odin to everyone else.", source: { ref: source-mcu-wiki, locator: Loki } }
+      - { who: character-odin, kind: missing, text: Loki has taken his place. The film doesn’t say what became of him., source: { ref: source-mcu-wiki, locator: Loki } }
+    custody:
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: "He offers to give it back, and is told that it is his.", source: { ref: source-mcu-wiki, locator: Loki } }
+      - { item: item-gungnir, holder: character-loki/616, how: taken, from: character-odin, text: The king’s spear goes with the throne he has stolen., source: { ref: source-mcu-wiki, locator: Gungnir } }
+      - { item: item-reality-stone, holder: group-asgardians, how: unknown, from: character-malekith, text: They have it in a box by now. Nothing we read says who caught it., source: { ref: source-mcu-wiki, locator: Reality Stone } }
+      - { item: item-reality-stone, holder: character-the-collector, how: given, from: group-asgardians, text: Sif and Volstagg ask him to look after it., source: { ref: source-mcu-wiki, locator: Reality Stone } }
+      - { item: item-tesseract/616, holder: group-asgardians, how: given, from: character-thor, text: "It mended the bridge of light, and is now locked away in Asgard.", source: { ref: source-mcu-wiki, locator: Tesseract } }
+    locations:
+      - { who: character-thor, place: story-place-asgard }
+      - { who: character-loki/616, place: story-place-asgard }
+      - { who: item-tesseract/616, place: story-place-asgard }
+      - { who: character-the-collector, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+      - { who: character-carina, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+      - { who: character-sif, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+      - { who: character-volstagg, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+      - { who: item-reality-stone, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
+    membership:
+      - { who: character-the-collector, group: group-tivan-group, how: member, source: { ref: source-mcu-wiki, locator: Tivan Group } }
+      - { who: character-carina, group: group-tivan-group, how: member, source: { ref: source-mcu-wiki, locator: Tivan Group } }
+    filming:
+      unknown: true
+      note: Jane’s flat is a private home, so we leave it out. Nothing we read says where the scenes in Asgard and in the museum were shot.

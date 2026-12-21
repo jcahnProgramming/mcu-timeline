@@ -1,0 +1,6 @@
+id: item-asgardian-skiff
+type: item
+name: Asgard’s skiffs
+description: Small flying boats with guns.
+source: { ref: source-mcu-wiki, locator: Asgardian Skiff }
+related: [story-place-asgard]

@@ -1,0 +1,6 @@
+id: item-malekiths-ark
+type: item
+name: Malekith’s ark
+description: A giant warship in which the last Dark Elves sleep and travel.
+source: { ref: source-mcu-wiki, locator: Ark (Svartalfheim) }
+related: [group-dark-elves]

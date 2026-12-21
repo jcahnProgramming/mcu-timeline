@@ -1,0 +1,6 @@
+id: item-kurse-stone
+type: item
+name: The Kurse stone
+description: A stone that turns a Dark Elf into a monster, and kills him in the end.
+source: { ref: source-mcu-wiki, locator: Kurse Stone }
+related: [group-dark-elves]

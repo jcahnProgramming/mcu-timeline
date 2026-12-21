@@ -1,0 +1,8 @@
+id: character-the-collector
+type: character
+name: The Collector
+aliases: [Taneleer Tivan]
+description: A rich dealer who fills a museum with rare things and living creatures.
+played_by: Benicio del Toro
+source: { ref: source-mcu-wiki, locator: Collector }
+related: [story-place-the-collectors-museum]

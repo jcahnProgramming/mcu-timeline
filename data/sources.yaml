@@ -415,3 +415,13 @@
   name: "Wikipedia: All Hail the King"
   authority: secondary
   url: https://en.wikipedia.org/wiki/All_Hail_the_King
+
+- id: source-wikipedia-thor-the-dark-world
+  name: "Wikipedia: Thor: The Dark World"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Thor:_The_Dark_World
+
+- id: source-movie-locations-thor-the-dark-world
+  name: "The Worldwide Guide to Movie Locations: Thor: The Dark World"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/t/Thor-The-Dark-World.php

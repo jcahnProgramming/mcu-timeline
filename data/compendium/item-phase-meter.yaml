@@ -1,0 +1,6 @@
+id: item-phase-meter
+type: item
+name: The phase meter
+description: A gadget that picks up strange energy between worlds.
+source: { ref: source-mcu-wiki, locator: Phase Meter }
+related: [character-jane-foster]

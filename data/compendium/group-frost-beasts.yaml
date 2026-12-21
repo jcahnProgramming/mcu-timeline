@@ -1,0 +1,6 @@
+id: group-frost-beasts
+type: group
+name: Frost beasts
+description: Huge, toothy animals from the frozen world of Jotunheim.
+source: { ref: source-mcu-wiki, locator: Frost beasts }
+related: [story-place-jotunheim]

@@ -1,0 +1,6 @@
+id: item-fimbuldraugr
+type: item
+name: Fimbuldraugr
+description: The thin sword of Fandral, a warrior of Asgard.
+source: { ref: source-mcu-wiki, locator: Fimbuldraugr }
+related: [character-fandral]

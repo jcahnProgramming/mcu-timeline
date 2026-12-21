@@ -1,0 +1,6 @@
+id: group-vanir
+type: group
+name: The Vanir
+description: The people of Vanaheim, who look like humans and live for ages.
+source: { ref: source-mcu-wiki, locator: The Vanir }
+related: [story-place-vanaheim]
