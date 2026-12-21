@@ -1,0 +1,7 @@
+id: item-the-statesman
+type: item
+name: The Statesman
+description: The Grandmaster's great ship.
+emblem: { monogram: STM }
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-grandmaster]

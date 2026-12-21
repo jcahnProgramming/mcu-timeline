@@ -1,0 +1,6 @@
+id: item-eternal-flame
+type: item
+name: The Eternal Flame
+description: A fire that burns in Odin's vault.
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [story-place-odins-vault, item-crown-of-surtur]

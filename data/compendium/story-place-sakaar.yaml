@@ -1,0 +1,6 @@
+id: story-place-sakaar
+type: place
+name: Sakaar
+description: A planet of rubbish, ringed by wormholes.
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-grandmaster]

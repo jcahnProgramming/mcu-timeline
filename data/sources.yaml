@@ -541,3 +541,13 @@
   name: "The Worldwide Guide to Movie Locations: Guardians of the Galaxy Vol. 2"
   authority: secondary
   url: https://www.movie-locations.com/movies/g/Guardians-Of-The-Galaxy-2.php
+
+- id: source-wikipedia-thor-ragnarok
+  name: "Wikipedia: Thor: Ragnarok"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Thor:_Ragnarok
+
+- id: source-wikipedia-mcu-thor
+  name: "Wikipedia: Thor (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Thor_(Marvel_Cinematic_Universe)

@@ -1,0 +1,7 @@
+id: group-valkyries
+type: group
+name: The Valkyries
+description: A legendary force of women warriors of Asgard.
+emblem: { monogram: VKS }
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-valkyrie]

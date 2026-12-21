@@ -48,6 +48,7 @@ test('who had the Tesseract is drawn with every gap left unknown', () => {
     ['held', 'Howard Stark'], ['unknown', 'Unknown'], ['held', 'Dr. Wendy Lawson'], ['nobody', 'Nobody'], ['nobody', 'Nobody'],
     ['held', 'Captain Marvel'], ['held', 'Goose'], ['held', 'Nick Fury'], ['held', 'Nick Fury'],
     ['held', 'Nick Fury'], ['held', 'Loki'], ['held', 'Erik Selvig'], ['held', 'Erik Selvig'], ['held', 'Thor'], ['held', 'The Asgardians'], ['unknown', 'Unknown'],
+    ['held', 'Loki'], ['unknown', 'Unknown'],
   ])
 })
 

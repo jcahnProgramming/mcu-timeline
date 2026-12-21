@@ -1,0 +1,6 @@
+id: item-crown-of-surtur
+type: item
+name: The crown of Surtur
+description: The crown of the fire demon Surtur.
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-surtur, item-eternal-flame]

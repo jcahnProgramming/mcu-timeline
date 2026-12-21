@@ -1,0 +1,7 @@
+id: character-korg
+type: character
+name: Korg
+description: A Kronan gladiator who makes friends with Thor on Sakaar.
+played_by: Taika Waititi
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [group-kronans, character-miek]

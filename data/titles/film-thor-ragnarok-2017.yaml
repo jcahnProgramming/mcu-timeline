@@ -1,0 +1,393 @@
+id: film-thor-ragnarok-2017
+name: "Thor: Ragnarok"
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2017-11-03
+runtime_minutes: 130
+where_to_stream: [Disney+]
+story_order:
+  key: 39000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-thor-ragnarok-2017/muspelheim
+    name: '{Thor|character-thor} takes the crown of {Surtur|character-surtur}'
+    universe: universe-earth-616
+    when: { start: 2017, precision: year, as_stated: Fall 2017 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 181–186, via: source-wikipedia-mcu-timeline }
+    note: >-
+      It is two years since Sokovia. Surtur, a fire demon, holds Thor prisoner in
+      {Muspelheim|story-place-muspelheim}. He says that {Odin|character-odin} has left {Asgard|story-place-asgard}, and
+      that {Ragnarok|concept-ragnarok}, the end of Asgard, will come when {his crown|item-crown-of-surtur} meets
+      {the Eternal Flame|item-eternal-flame} in Odin's vault. Thor breaks free, beats him and takes the crown, and
+      thinks he has stopped it.
+    facts_source: { ref: source-wikipedia-thor-ragnarok }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-surtur, type: supporting }
+      - { id: item-crown-of-surtur, type: supporting }
+      - { id: story-place-muspelheim, type: supporting }
+      - { id: concept-ragnarok, type: mentioned }
+      - { id: item-eternal-flame, type: mentioned }
+      - { id: character-odin, type: mentioned }
+      - { id: story-place-asgard, type: mentioned }
+    custody:
+      - { item: item-crown-of-surtur, holder: character-surtur, how: held, text: He wears it. }
+      - { item: item-crown-of-surtur, holder: character-thor, how: taken, from: character-surtur, text: Thor beats him and takes it to Asgard. }
+    locations:
+      - { who: character-thor, place: story-place-muspelheim }
+      - { who: character-surtur, place: story-place-muspelheim }
+    filming:
+      unknown: true
+      note: >-
+        Muspelheim is a digital world. Wikipedia lists second-unit filming on Dirk Hartog Island in Western Australia,
+        but a fan guide says the island was only photographed, for reference. Neither says that a scene was shot there.
+
+  - id: film-thor-ragnarok-2017/asgard
+    name: '{Thor|character-thor} finds {Loki|character-loki/616} on the throne'
+    universe: universe-earth-616
+    when: { start: 2017, precision: year, as_stated: Fall 2017 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 181–186, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Back on Asgard, {Heimdall|character-heimdall} is gone, and {Skurge|character-skurge} keeps
+      {the Bifrost|concept-bifrost} instead. Loki is alive after all, and has been ruling in the shape of
+      {Odin|character-odin}, whom he put under a spell. Thor makes him show himself, and makes him help find their
+      father.
+    facts_source: { ref: source-wikipedia-thor-ragnarok }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-loki/616, type: lead }
+      - { id: character-skurge, type: supporting }
+      - { id: story-place-asgard, type: supporting }
+      - { id: concept-bifrost, type: supporting }
+      - { id: group-asgardians, type: supporting, source: { ref: source-wikipedia-mcu-loki } }
+      - { id: item-crown-of-surtur, type: supporting, source: { ref: source-wikipedia-mcu-thor } }
+      - { id: character-heimdall, type: mentioned }
+      - { id: character-odin, type: mentioned }
+    events:
+      - { who: character-loki/616, kind: returns, text: "He is alive, and has been ruling Asgard in Odin's shape.", source: { ref: source-wikipedia-mcu-thor } }
+    custody:
+      - { item: item-crown-of-surtur, holder: character-thor, how: kept, text: He brings it back with him to Asgard., source: { ref: source-wikipedia-mcu-thor } }
+    locations:
+      - { who: character-thor, place: story-place-asgard }
+      - { who: character-loki/616, place: story-place-asgard }
+      - { who: character-skurge, place: story-place-asgard }
+
+  - id: film-thor-ragnarok-2017/new-york
+    name: '{Doctor Strange|character-doctor-strange} sends the brothers to Odin'
+    universe: universe-earth-616
+    when: { start: 2017, precision: year, as_stated: Fall 2017 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 181–186, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Thor|character-thor} takes {Loki|character-loki/616} to New York, where Loki left
+      {Odin|character-odin}. Strange sees Loki as a threat, and traps him in a portal for a while, before he drops
+      him into {the Sanctum|story-place-new-york-sanctum}. Then he sends them both through another portal, to Norway.
+      The same meeting is a scene in the credits of Doctor Strange.
+    facts_source: { ref: source-wikipedia-mcu-loki }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-loki/616, type: supporting }
+      - { id: character-doctor-strange, type: supporting }
+      - { id: story-place-new-york-sanctum, type: supporting }
+      - { id: character-odin, type: mentioned }
+    locations:
+      - { who: character-loki/616, place: story-place-new-york-sanctum }
+      - { who: character-doctor-strange, place: story-place-new-york-sanctum }
+    filming:
+      - place: place-brisbane-cbd
+        depicts: New York, where the brothers look for Odin
+        source: { ref: source-wikipedia-thor-ragnarok }
+        note: >-
+          Wikipedia says the centre of Brisbane stood in for New York. A fan guide puts the empty lot where the brothers
+          look for Odin at the corner of Margaret and Albert Streets.
+
+  - id: film-thor-ragnarok-2017/norway
+    name: '{Odin|character-odin} dies, and {Hela|character-hela} comes back'
+    universe: universe-earth-616
+    when: { start: 2017, precision: year, as_stated: Fall 2017 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 181–186, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Odin is dying, in Norway. He tells his sons that {Ragnarok|concept-ragnarok} will come anyway, and that
+      his death will free his firstborn, Hela, whom they never knew about. He dies, and she appears. She destroys
+      {Mjolnir|item-mjolnir}, and follows {Thor|character-thor} and {Loki|character-loki/616} into
+      {the Bifrost|concept-bifrost}, where she knocks them out into space.
+    facts_source: { ref: source-wikipedia-thor-ragnarok }
+    appears:
+      - { id: character-odin, type: supporting }
+      - { id: character-thor, type: lead }
+      - { id: character-loki/616, type: lead }
+      - { id: character-hela, type: lead }
+      - { id: item-mjolnir, type: supporting }
+      - { id: concept-bifrost, type: supporting }
+      - { id: concept-ragnarok, type: mentioned }
+      - { id: story-place-hel, type: mentioned }
+    events:
+      - { who: character-odin, kind: dies, text: He dies in Norway. }
+      - { who: character-hela, kind: returns, text: His death frees her from the prison where he shut her away. }
+    custody:
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: He has it with him when Hela appears., source: { ref: source-wikipedia-mcu-thor } }
+      - { item: item-mjolnir, holder: nobody, how: destroyed, from: character-thor, text: Hela catches it and breaks it to pieces. }
+    filming:
+      unknown: true
+      note: >-
+        A fan guide quotes the effects team as saying the meadow was a field in Atlanta, and guesses which one. The
+        cliffs were added from photographs of Norway.
+
+  - id: film-thor-ragnarok-2017/hela
+    name: '{Hela|character-hela} takes {Asgard|story-place-asgard}'
+    universe: universe-earth-616
+    when: { start: 2017, precision: year, as_stated: Fall 2017 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 181–186, via: source-wikipedia-mcu-timeline }
+    note: >-
+      She defeats Asgard's army and kills {the Warriors Three|group-warriors-three}. She raises the dead who once fought
+      for her, and her giant wolf {Fenris|character-fenris}, and {Skurge|character-skurge} agrees to be her
+      executioner to save himself. She means to use {the Bifrost|concept-bifrost} to conquer more worlds, but
+      {Heimdall|character-heimdall} takes the sword that works it, and hides the people who can't fight.
+    facts_source: { ref: source-wikipedia-thor-ragnarok }
+    appears:
+      - { id: character-hela, type: lead }
+      - { id: character-skurge, type: supporting }
+      - { id: character-heimdall, type: supporting }
+      - { id: group-warriors-three, type: supporting }
+      - { id: character-hogun, type: supporting }
+      - { id: character-fandral, type: supporting }
+      - { id: character-volstagg, type: supporting }
+      - { id: character-fenris, type: supporting }
+      - { id: group-asgardians, type: supporting }
+      - { id: story-place-asgard, type: supporting }
+      - { id: concept-bifrost, type: supporting }
+    events:
+      - { who: character-hogun, kind: dies, text: Hela kills the Warriors Three. }
+      - { who: character-fandral, kind: dies, text: Hela kills the Warriors Three. }
+      - { who: character-volstagg, kind: dies, text: Hela kills the Warriors Three. }
+      - { who: character-fenris, kind: returns, text: Hela raises the wolf from the dead with the rest of her old army. }
+      - { who: character-skurge, kind: becomes, text: He agrees to be Hela's executioner to stay alive. }
+    locations:
+      - { who: character-hela, place: story-place-asgard }
+      - { who: character-skurge, place: story-place-asgard }
+      - { who: character-heimdall, place: story-place-asgard }
+      - { who: character-hogun, place: story-place-asgard }
+      - { who: character-fandral, place: story-place-asgard }
+      - { who: character-volstagg, place: story-place-asgard }
+    membership:
+      - { who: character-hogun, group: group-warriors-three, how: member }
+      - { who: character-fandral, group: group-warriors-three, how: member }
+      - { who: character-volstagg, group: group-warriors-three, how: member }
+    filming:
+      - place: place-tamborine-national-park
+        depicts: The forest and waterfall where Heimdall hides the people of Asgard
+        source: { ref: source-mcu-location-scout, locator: "Heimdall Hideout, Asgard" }
+
+  - id: film-thor-ragnarok-2017/sakaar
+    name: '{Thor|character-thor} fights {the Hulk|character-hulk} on {Sakaar|story-place-sakaar}'
+    universe: universe-earth-616
+    when: { start: 2017, precision: year, as_stated: Fall 2017 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 181–186, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Thor lands on a planet of rubbish ringed by wormholes. A slave trader called Scrapper 142 brings him down with
+      {an obedience disk|item-obedience-disk} and sells him to {the Grandmaster|character-grandmaster} to fight.
+      {Loki|character-loki/616} landed first, and is in the Grandmaster's good books already. Thor sees that 142 is
+      {a Valkyrie|character-valkyrie}, one of {the warriors|group-valkyries} who died fighting
+      {Hela|character-hela} long ago. In {the Contest of Champions|concept-contest-of-champions} he faces his friend
+      the Hulk, the Grandmaster's champion. Thor calls down lightning and is winning, until the Grandmaster cheats.
+    facts_source: { ref: source-wikipedia-thor-ragnarok }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-hulk, type: lead }
+      - { id: character-valkyrie, type: lead }
+      - { id: character-loki/616, type: supporting }
+      - { id: character-grandmaster, type: supporting }
+      - { id: story-place-sakaar, type: supporting }
+      - { id: item-obedience-disk, type: supporting }
+      - { id: concept-contest-of-champions, type: supporting }
+      - { id: character-korg, type: supporting, source: { ref: source-wikipedia-mcu-thor } }
+      - { id: character-miek, type: supporting, source: { ref: source-wikipedia-mcu-thor } }
+      - { id: group-valkyries, type: mentioned }
+      - { id: character-hela, type: mentioned }
+    locations:
+      - { who: character-thor, place: story-place-sakaar }
+      - { who: character-hulk, place: story-place-sakaar }
+      - { who: character-valkyrie, place: story-place-sakaar }
+      - { who: character-loki/616, place: story-place-sakaar }
+      - { who: character-grandmaster, place: story-place-sakaar }
+      - { who: character-korg, place: story-place-sakaar }
+      - { who: character-miek, place: story-place-sakaar }
+    filming:
+      - place: place-village-roadshow-studios
+        depicts: Sakaar, built on the stages
+        source: { ref: source-wikipedia-thor-ragnarok }
+
+  - id: film-thor-ragnarok-2017/escape
+    name: '{Bruce Banner|character-hulk} comes back, and they get away'
+    universe: universe-earth-616
+    when: { start: 2017, precision: year, as_stated: Fall 2017 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 181–186, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Thor|character-thor} finds {the Quinjet|item-quinjet} that brought the Hulk to Sakaar. The Hulk smashes it by
+      accident, but a recording of {Natasha Romanoff|character-black-widow} turns him back into Bruce Banner for the
+      first time since Sokovia. {Valkyrie|character-valkyrie} decides to help, and {Loki|character-loki/616} helps them
+      steal a ship. They set the gladiators free, and {Korg|character-korg} and {Miek|character-miek} start a revolution.
+      Loki tries to betray his brother again, and Thor is ready for him and leaves him behind. Thor, Banner and Valkyrie
+      fly through a wormhole to Asgard.
+    facts_source: { ref: source-wikipedia-thor-ragnarok }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-hulk, type: lead }
+      - { id: character-valkyrie, type: lead }
+      - { id: character-loki/616, type: supporting }
+      - { id: character-korg, type: supporting }
+      - { id: character-miek, type: supporting }
+      - { id: item-quinjet, type: supporting }
+      - { id: character-black-widow, type: mentioned }
+      - { id: character-grandmaster, type: supporting, source: { ref: source-wikipedia-mcu-loki } }
+      - { id: item-the-statesman, type: supporting, source: { ref: source-wikipedia-mcu-loki } }
+      - { id: story-place-sakaar, type: supporting }
+    events:
+      - { who: character-hulk, kind: becomes, text: A recording of Natasha turns him back into Bruce Banner for the first time in two years. }
+      - { who: character-valkyrie, kind: becomes, text: She decides to help Thor save Asgard. }
+    custody:
+      - { item: item-the-statesman, holder: character-grandmaster, how: held, text: It is his., source: { ref: source-wikipedia-mcu-loki } }
+      - { item: item-the-statesman, holder: character-loki/616, how: taken, from: character-grandmaster, text: "Loki, Korg, Miek and other gladiators get away in it.", source: { ref: source-wikipedia-mcu-loki } }
+    locations:
+      - { who: character-thor, place: story-place-sakaar }
+      - { who: character-hulk, place: story-place-sakaar }
+      - { who: character-valkyrie, place: story-place-sakaar }
+      - { who: character-loki/616, place: story-place-sakaar }
+      - { who: character-korg, place: story-place-sakaar }
+      - { who: character-miek, place: story-place-sakaar }
+    filming:
+      - place: place-village-roadshow-studios
+        depicts: Sakaar, built on the stages
+        source: { ref: source-wikipedia-thor-ragnarok }
+
+  - id: film-thor-ragnarok-2017/ragnarok
+    name: '{Asgard|story-place-asgard} falls'
+    universe: universe-earth-616
+    when: { start: 2017, precision: year, as_stated: Fall 2017 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 181–186, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Hela|character-hela}'s army attacks {Heimdall|character-heimdall} and the people on the bridge. Banner, as
+      {the Hulk|character-hulk} again, beats {Fenris|character-fenris}. {Loki|character-loki/616} arrives with the
+      gladiators in {the Grandmaster's ship|item-the-statesman}, and {Skurge|character-skurge} turns on Hela and dies
+      saving the people. {Thor|character-thor} loses his right eye. In a vision, {Odin|character-odin} helps him see
+      that only {Ragnarok|concept-ragnarok} can stop her. He sends Loki to put {Surtur|character-surtur}'s
+      {crown|item-crown-of-surtur} in {the Eternal Flame|item-eternal-flame}, and Surtur rises and destroys Asgard,
+      with Hela in it. Loki takes {the Tesseract|item-tesseract/616} from {the vault|story-place-odins-vault} on the
+      way out.
+    facts_source: { ref: source-wikipedia-thor-ragnarok }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-hela, type: lead }
+      - { id: character-loki/616, type: lead }
+      - { id: character-hulk, type: lead }
+      - { id: character-valkyrie, type: lead }
+      - { id: character-heimdall, type: supporting }
+      - { id: character-skurge, type: supporting }
+      - { id: character-fenris, type: supporting }
+      - { id: character-surtur, type: supporting }
+      - { id: character-korg, type: supporting, source: { ref: source-wikipedia-mcu-loki } }
+      - { id: character-miek, type: supporting, source: { ref: source-wikipedia-mcu-loki } }
+      - { id: group-asgardians, type: supporting }
+      - { id: item-the-statesman, type: supporting }
+      - { id: item-crown-of-surtur, type: supporting }
+      - { id: item-eternal-flame, type: supporting }
+      - { id: item-tesseract/616, type: supporting, source: { ref: source-wikipedia-mcu-loki } }
+      - { id: story-place-odins-vault, type: supporting, source: { ref: source-wikipedia-mcu-loki } }
+      - { id: story-place-asgard, type: supporting }
+      - { id: concept-bifrost, type: supporting }
+      - { id: concept-ragnarok, type: supporting }
+      - { id: character-odin, type: guest }
+    events:
+      - { who: character-skurge, kind: dies, text: "He is sorry for what he did, and gives his life to save the people." }
+      - { who: character-thor, kind: becomes, text: "He loses his right eye, and finds a power in himself that he didn't know he had.", source: { ref: source-wikipedia-mcu-thor } }
+      - { who: character-surtur, kind: returns, text: The crown meets the Eternal Flame and he rises again as a giant. }
+      - { who: character-hela, kind: dies, text: Surtur kills her as he destroys Asgard. }
+      - { who: story-place-asgard, kind: destroyed, text: Surtur destroys it. The people get away in the Grandmaster's ship. }
+    custody:
+      - { item: item-crown-of-surtur, holder: character-loki/616, how: given, from: character-thor, text: Thor sends him to put it in the Eternal Flame., source: { ref: source-wikipedia-mcu-thor } }
+      - { item: item-tesseract/616, holder: character-loki/616, how: taken, text: He takes it from Odin's vault while he is there., source: { ref: source-wikipedia-mcu-loki } }
+      - { item: item-the-statesman, holder: group-asgardians, how: given, from: character-loki/616, text: "Loki brings it to the bridge, and the people of Asgard escape in it.", source: { ref: source-wikipedia-mcu-thor } }
+    locations:
+      - { who: character-thor, place: story-place-asgard }
+      - { who: character-hela, place: story-place-asgard }
+      - { who: character-loki/616, place: story-place-odins-vault }
+      - { who: item-eternal-flame, place: story-place-odins-vault }
+      - { who: item-tesseract/616, place: story-place-odins-vault }
+    filming:
+      - place: place-village-roadshow-studios
+        depicts: Asgard, built on the stages
+        source: { ref: source-wikipedia-thor-ragnarok }
+
+  - id: film-thor-ragnarok-2017/statesman
+    name: '{Thor|character-thor} is king of a people without a home'
+    universe: universe-earth-616
+    when: { start: 2017, precision: year, as_stated: Fall 2017 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 181–186, via: source-wikipedia-mcu-timeline }
+    note: >-
+      On board {the Statesman|item-the-statesman}, Thor is king now. He makes his peace with
+      {Loki|character-loki/616}, and decides to take {his people|group-asgardians} to Earth.
+    facts_source: { ref: source-wikipedia-thor-ragnarok }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-loki/616, type: supporting }
+      - { id: item-the-statesman, type: supporting }
+      - { id: group-asgardians, type: supporting }
+    events:
+      - { who: character-thor, kind: becomes, text: He is crowned king of Asgard. }
+    custody:
+      - { item: item-the-statesman, holder: group-asgardians, how: kept, text: "It carries what is left of Asgard's people.", source: { ref: source-wikipedia-thor-ragnarok } }
+
+  - id: film-thor-ragnarok-2017/sanctuary-ii
+    name: A huge ship blocks the way
+    universe: universe-earth-616
+    when: { start: 2017, end: 2018, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-wikipedia-thor-ragnarok }
+    note: >-
+      A scene in the credits. A huge ship stops {the Statesman|item-the-statesman}. The producer says it is
+      {Sanctuary II|item-sanctuary-ii}, which belongs to {Thanos|character-thanos}. The timeline book puts this film in
+      autumn 2017, and Avengers: Infinity War, which picks up from here, in spring 2018. No source we could read says
+      which side of the new year this falls, so it is placed somewhere across the two.
+    facts_source: { ref: source-wikipedia-thor-ragnarok }
+    appears:
+      - { id: item-the-statesman, type: supporting }
+      - { id: item-sanctuary-ii, type: supporting }
+      - { id: character-thor, type: supporting, source: { ref: source-wikipedia-mcu-thor } }
+      - { id: character-loki/616, type: supporting }
+      - { id: character-thanos, type: mentioned }
+
+  - id: film-thor-ragnarok-2017/grandmaster
+    name: '{The Grandmaster|character-grandmaster} faces his people'
+    universe: universe-earth-616
+    when: { start: 2017, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-thor-ragnarok }
+    note: >-
+      The last scene in the credits. The Grandmaster has lost {Sakaar|story-place-sakaar}, and his old subjects confront
+      him. No source we could read dates it. It follows the revolution, so it is put in the same year
+      as the film.
+    facts_source: { ref: source-wikipedia-thor-ragnarok }
+    appears:
+      - { id: character-grandmaster, type: lead }
+      - { id: story-place-sakaar, type: supporting }
+    locations:
+      - { who: character-grandmaster, place: story-place-sakaar }
+    filming:
+      unknown: true
+      note: >-
+        A fan guide says the rubbish heap was shot at a quarry in Oxenford, Queensland. There are two quarries there
+        and it doesn't say which, so we have no coordinates to give.

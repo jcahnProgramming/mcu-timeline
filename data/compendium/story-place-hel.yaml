@@ -1,0 +1,6 @@
+id: story-place-hel
+type: place
+name: Hel
+description: The prison where Hela was shut away.
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-hela]

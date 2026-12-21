@@ -1,0 +1,7 @@
+id: character-miek
+type: character
+name: Miek
+description: A gladiator on Sakaar, and Korg's friend.
+emblem: { monogram: MK }
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-korg]

@@ -1,0 +1,6 @@
+id: character-surtur
+type: character
+name: Surtur
+description: A fire demon who rules Muspelheim, and is meant to destroy Asgard.
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [story-place-muspelheim, item-crown-of-surtur, concept-ragnarok]

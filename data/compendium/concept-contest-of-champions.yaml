@@ -1,0 +1,7 @@
+id: concept-contest-of-champions
+type: concept
+subtype: event
+name: The Contest of Champions
+description: The Grandmaster's fights between gladiators on Sakaar.
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-grandmaster, story-place-sakaar]

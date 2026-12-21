@@ -1,0 +1,8 @@
+id: character-grandmaster
+type: character
+name: The Grandmaster
+description: The ruler of Sakaar, who enjoys playing with lesser beings.
+emblem: { monogram: GM }
+played_by: Jeff Goldblum
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [story-place-sakaar, character-topaz]

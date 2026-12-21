@@ -1,0 +1,6 @@
+id: item-obedience-disk
+type: item
+name: Obedience disk
+description: A device that slave traders on Sakaar use to bring someone down.
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [story-place-sakaar]

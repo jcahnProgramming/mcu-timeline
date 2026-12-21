@@ -1,0 +1,6 @@
+id: character-fenris
+type: character
+name: Fenris
+description: Hela's giant wolf.
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-hela]

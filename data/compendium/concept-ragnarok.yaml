@@ -1,0 +1,8 @@
+id: concept-ragnarok
+type: concept
+subtype: event
+name: Ragnarok
+aliases: [Ragnarök]
+description: The end of Asgard, foretold long ago.
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-surtur, story-place-asgard]

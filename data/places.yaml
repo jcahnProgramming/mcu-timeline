@@ -2407,3 +2407,39 @@
     longitude: -84.3667
     source: { ref: source-wikipedia-coordinates, locator: Waldorf Astoria Atlanta Buckhead }
   note: A hotel at 3376 Peachtree Road NE. It was the Mandarin Oriental when the film was made.
+
+- id: place-village-roadshow-studios
+  name: Village Roadshow Studios
+  kind: studio
+  city: Oxenford
+  region: Queensland
+  country: Australia
+  coordinates:
+    latitude: -27.910695
+    longitude: 153.3118566
+    source: { ref: source-openstreetmap, locator: way 43596512 }
+  note: Film studios on the Gold Coast, next to the theme park.
+
+- id: place-brisbane-cbd
+  name: Brisbane central business district
+  kind: on-location
+  city: Brisbane
+  region: Queensland
+  country: Australia
+  coordinates:
+    latitude: -27.4677
+    longitude: 153.0261
+    source: { ref: source-wikipedia-coordinates, locator: Brisbane central business district }
+  note: The pin is the middle of the district, not one street.
+
+- id: place-tamborine-national-park
+  name: Tamborine National Park
+  kind: on-location
+  city: Tamborine Mountain
+  region: Queensland
+  country: Australia
+  coordinates:
+    latitude: -27.86027778
+    longitude: 153.17833333
+    source: { ref: source-wikipedia-coordinates, locator: Tamborine National Park }
+  note: Rainforest and waterfalls in the Gold Coast hinterland. The pin is the park as a whole.

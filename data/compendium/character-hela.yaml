@@ -1,0 +1,15 @@
+id: character-hela
+type: character
+name: Hela
+description: The goddess of death, who once led Asgard's armies.
+emblem: { monogram: HLA }
+played_by: Cate Blanchett
+source: { ref: source-wikipedia-thor-ragnarok }
+bio:
+  - revealed_by: film-thor-ragnarok-2017
+    text: >-
+      She is {Odin|character-odin}'s firstborn. She conquered {the Nine Realms|concept-the-nine-realms} with him, but
+      she grew too bloodthirsty for him. He shut her away in {Hel|story-place-hel} and wrote her out of history. His
+      death sets her free, and only {Ragnarok|concept-ragnarok} can stop her.
+    source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-odin, character-thor, character-skurge]

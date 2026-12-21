@@ -1,0 +1,7 @@
+id: character-skurge
+type: character
+name: Skurge
+description: An Asgardian warrior who keeps the Bifrost while Heimdall is away.
+played_by: Karl Urban
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-hela, concept-bifrost]

@@ -1,0 +1,8 @@
+id: character-topaz
+type: character
+name: Topaz
+description: The Grandmaster's chief enforcer.
+emblem: { monogram: TOZ }
+played_by: Rachel House
+source: { ref: source-wikipedia-thor-ragnarok }
+related: [character-grandmaster]
