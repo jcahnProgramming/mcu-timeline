@@ -1,0 +1,7 @@
+id: character-captain-taylor
+type: character
+name: Captain Taylor
+description: A US Air Force captain in the control room at Edwards Air Force Base.
+played_by: James Bethea
+source: { ref: source-mcu-wiki, locator: Taylor (Airman) }
+related: [character-julius-allen]

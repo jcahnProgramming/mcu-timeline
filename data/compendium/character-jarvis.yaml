@@ -1,0 +1,8 @@
+id: character-jarvis
+type: character
+name: J.A.R.V.I.S.
+description: The computer mind that runs Tony Stark’s house and his armour.
+played_by: Paul Bettany
+emblem: { monogram: JV }
+source: { ref: source-mcu-wiki, locator: J.A.R.V.I.S. }
+related: [character-iron-man, item-iron-man-armour]

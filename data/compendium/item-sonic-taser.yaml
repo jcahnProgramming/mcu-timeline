@@ -1,0 +1,6 @@
+id: item-sonic-taser
+type: item
+name: The sonic taser
+description: A hand-held device that paralyses people for a few minutes with sound.
+source: { ref: source-mcu-wiki, locator: Sonic Taser }
+related: [group-stark-industries, character-obadiah-stane]

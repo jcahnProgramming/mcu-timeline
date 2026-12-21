@@ -1,0 +1,7 @@
+id: character-ahmed
+type: character
+name: Ahmed
+description: A member of the Ten Rings in Afghanistan.
+played_by: Ahmed Ahmed
+source: { ref: source-mcu-wiki, locator: Ahmed }
+related: [group-ten-rings]

@@ -1,0 +1,284 @@
+id: film-iron-man-2008
+name: Iron Man
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2008-05-02
+runtime_minutes: 126
+where_to_stream: [Disney+]
+story_order:
+  key: 5000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+segments:
+  - id: film-iron-man-2008/kidnapping
+    name: Weapons maker {Tony Stark|character-iron-man} is captured in Afghanistan
+    universe: universe-earth-616
+    when: { start: 2008, precision: year, as_stated: Early–Spring 2008 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 70–73, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Tony runs {Stark Industries|group-stark-industries}. He is there to show the US military a new missile when
+      {the Ten Rings|group-ten-rings} attack his convoy. The film also goes back to the night before he flies out, when he skips
+      his own award dinner in Las Vegas.
+    facts_source: { ref: source-mcu-wiki, locator: Iron Man (film) }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-obadiah-stane, type: supporting }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: character-christine-everhart, type: supporting }
+      - { id: group-ten-rings, type: supporting }
+      - { id: group-stark-industries, type: supporting }
+      - { id: item-jericho-missile, type: supporting }
+      - { id: story-place-tony-starks-mansion, type: supporting }
+      - { id: character-happy-hogan, type: guest }
+      - { id: character-william-gabriel, type: guest }
+      - { id: character-sullivian, type: guest }
+      - { id: character-jimmy-ryan, type: guest }
+      - { id: character-adam-pratt, type: guest }
+      - { id: character-ramirez, type: guest }
+      - { id: character-trixie, type: guest }
+      - { id: character-finch, type: guest }
+      - { id: item-apogee-award, type: guest }
+      - { id: character-jarvis, type: voice }
+      - { id: character-howard-stark, type: mentioned }
+      - { id: character-maria-stark, type: mentioned }
+      - { id: character-larry, type: mentioned }
+    events:
+      - { who: character-jimmy-ryan, kind: dies, text: He is shot as he gets out of the car., source: { ref: source-mcu-wiki, locator: Jimmy Ryan } }
+      - { who: character-adam-pratt, kind: dies, text: He is shot as he gets out of the car., source: { ref: source-mcu-wiki, locator: Adam Pratt } }
+      - { who: character-ramirez, kind: dies, text: She is shot as she gets out of the car., source: { ref: source-mcu-wiki, locator: Ramirez } }
+      - { who: character-iron-man, kind: missing, text: One of his own company’s missiles wounds him and the Ten Rings carry him off. }
+    custody:
+      - { item: item-apogee-award, holder: character-obadiah-stane, how: given, text: "He accepts it on stage, because Tony hasn’t turned up.", source: { ref: source-mcu-wiki, locator: Apogee Award } }
+      - { item: item-apogee-award, holder: character-war-machine, how: given, from: character-obadiah-stane, text: He takes it to Tony at the gambling tables., source: { ref: source-mcu-wiki, locator: Apogee Award } }
+      - { item: item-apogee-award, holder: character-iron-man, how: given, from: character-war-machine, text: "He gives it away on his way out, to a man dressed as a Roman.", source: { ref: source-mcu-wiki, locator: Apogee Award } }
+    membership:
+      - { who: character-iron-man, group: group-stark-industries, how: member }
+      - { who: character-obadiah-stane, group: group-stark-industries, how: member }
+      - { who: character-pepper-potts, group: group-stark-industries, how: member }
+    filming:
+      - place: place-alabama-hills
+        depicts: Kunar Province, Afghanistan, where the missile is shown and the convoy is attacked
+        source: { ref: source-mcu-location-scout, locator: "HumVee Attack, Afghanistan" }
+      - place: place-caesars-palace
+        source: { ref: source-mcu-location-scout, locator: "Caesars Palace, Las Vegas" }
+        note: The craps table, and the way out of the casino.
+      - place: place-biltmore-los-angeles
+        depicts: The hall in Las Vegas where the award is given
+        source: { ref: source-mcu-location-scout, locator: "Apogee Awards, Las Vegas" }
+      - place: place-mugu-rock
+        depicts: The coast road where Tony races his driver to the airfield
+        source: { ref: source-mcu-location-scout, locator: "Coastal Highway, Malibu" }
+      - place: place-edwards-air-force-base
+        depicts: The Stark Industries airfield, and Bagram Air Base in Afghanistan
+        source: { ref: source-mcu-location-scout, locator: Edwards Air Force Base }
+
+  - id: film-iron-man-2008/escape
+    name: Tony builds {a suit of armour|item-iron-man-mark-1} to break out of a cave
+    universe: universe-earth-616
+    when: { start: 2008, precision: year, as_stated: Early–Spring 2008 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 70–73, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Tony Stark|character-iron-man} is held for three months. {The Ten Rings|group-ten-rings} order him to build a missile.
+      Instead he and another prisoner, {Ho Yinsen|character-ho-yinsen}, secretly build the armour, and
+      {a tiny reactor|item-first-chest-arc-reactor} that keeps metal splinters away from his heart.
+    facts_source: { ref: source-mcu-wiki, locator: Iron Man (film) }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-ho-yinsen, type: supporting }
+      - { id: group-ten-rings, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: item-iron-man-mark-1, type: supporting }
+      - { id: item-first-chest-arc-reactor, type: supporting }
+      - { id: story-place-ten-rings-cave, type: supporting }
+      - { id: character-raza, type: guest }
+      - { id: character-abu-bakaar, type: guest }
+      - { id: character-ahmed, type: guest }
+      - { id: character-omar, type: guest }
+      - { id: character-khalid, type: guest }
+      - { id: item-jericho-missile, type: mentioned }
+      - { id: item-stark-industries-arc-reactor, type: mentioned }
+    events:
+      - { who: character-ho-yinsen, kind: dies, text: He runs at the guards to buy time while the armour starts up. }
+      - { who: character-iron-man, kind: returns, text: A US Air Force search party finds him walking in the desert. }
+    custody:
+      - { item: item-first-chest-arc-reactor, holder: character-iron-man, how: created, text: He builds it in the cave and wears it in his chest. }
+      - { item: item-iron-man-mark-1, holder: character-iron-man, how: created, text: He and Yinsen build it in the cave. }
+      - { item: item-iron-man-mark-1, holder: nobody, how: lost, from: character-iron-man, text: It falls to pieces when he crashes in the desert. }
+    locations:
+      - { who: character-iron-man, place: story-place-ten-rings-cave }
+      - { who: character-ho-yinsen, place: story-place-ten-rings-cave }
+      - { who: character-raza, place: story-place-ten-rings-cave }
+      - { who: character-abu-bakaar, place: story-place-ten-rings-cave }
+      - { who: item-iron-man-mark-1, place: story-place-ten-rings-cave }
+    membership:
+      - { who: character-raza, group: group-ten-rings, how: member }
+      - { who: character-abu-bakaar, group: group-ten-rings, how: member }
+      - { who: character-ahmed, group: group-ten-rings, how: member }
+      - { who: character-omar, group: group-ten-rings, how: member }
+      - { who: character-khalid, group: group-ten-rings, how: member }
+    filming:
+      - place: place-alabama-hills
+        depicts: The camp outside the cave
+        source: { ref: source-mcu-location-scout, locator: Afghan Cave }
+        note: The guide puts the cave mouth near Lone Pine, some way from the hills themselves. The inside was a studio set at Playa Vista, Los Angeles.
+      - place: place-olancha-dunes
+        depicts: The desert where Tony crashes
+        source: { ref: source-movie-locations-iron-man }
+
+  - id: film-iron-man-2008/iron-man
+    name: Tony Stark becomes {Iron Man|character-iron-man} and fights a traitor
+    universe: universe-earth-616
+    when: { start: 2008, precision: year, as_stated: Early–Spring 2008 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 70–73, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Home again, Tony stops his company making weapons and builds better armour. The traitor is
+      {Obadiah Stane|character-obadiah-stane}, who helps to run {Stark Industries|group-stark-industries} and has been
+      selling its weapons to {the Ten Rings|group-ten-rings}.
+    facts_source: { ref: source-mcu-wiki, locator: Iron Man (film) }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-obadiah-stane, type: lead }
+      - { id: character-pepper-potts, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-christine-everhart, type: supporting }
+      - { id: group-stark-industries, type: supporting }
+      - { id: group-ten-rings, type: supporting }
+      - { id: item-iron-man-mark-2, type: supporting }
+      - { id: item-iron-man-mark-3, type: supporting }
+      - { id: item-iron-man-mark-1, type: supporting }
+      - { id: item-iron-monger-armour, type: supporting }
+      - { id: item-arc-reactor, type: supporting }
+      - { id: item-first-chest-arc-reactor, type: supporting }
+      - { id: item-stark-industries-arc-reactor, type: supporting }
+      - { id: item-sonic-taser, type: supporting }
+      - { id: item-jericho-missile, type: supporting }
+      - { id: item-dum-e, type: supporting }
+      - { id: story-place-tony-starks-mansion, type: supporting }
+      - { id: story-place-stark-industries-headquarters, type: supporting }
+      - { id: story-place-gulmira, type: supporting }
+      - { id: story-place-ten-rings-cave, type: supporting }
+      - { id: item-stark-robot-u, type: guest }
+      - { id: character-phil-coulson, type: guest }
+      - { id: group-shield, type: supporting }
+      - { id: character-happy-hogan, type: guest }
+      - { id: character-raza, type: guest }
+      - { id: character-abu-bakaar, type: guest }
+      - { id: character-william-ginter-riva, type: cameo, source: { ref: source-wikipedia-iron-man-film } }
+      - { id: character-julius-allen, type: guest }
+      - { id: character-whiplash-one, type: guest }
+      - { id: character-whiplash-two, type: guest }
+      - { id: character-colonel-craig, type: guest }
+      - { id: character-kenneth-smith, type: guest }
+      - { id: character-lacy, type: guest }
+      - { id: character-captain-taylor, type: guest }
+      - { id: character-david-owens, type: guest }
+      - { id: character-dalton, type: guest }
+      - { id: character-ralph-the-airman, type: guest }
+      - { id: character-ralph-mays, type: guest }
+      - { id: character-ronald-coultrap, type: guest }
+      - { id: character-anthony-the-airman, type: guest }
+      - { id: character-amira-ahmed, type: guest }
+      - { id: character-ezil, type: guest }
+      - { id: character-ben-the-reporter, type: guest }
+      - { id: character-jarvis, type: voice }
+      - { id: character-ho-yinsen, type: mentioned }
+      - { id: character-howard-stark, type: mentioned }
+      - { id: group-roxxon, type: mentioned }
+    events:
+      - { who: character-iron-man, kind: becomes, text: "The papers name the man in the armour Iron Man, and he tells the world that it is him." }
+      - { who: character-obadiah-stane, kind: dies, text: Knocked out by a surge of power he falls into the huge reactor under him. }
+    custody:
+      - { item: item-first-chest-arc-reactor, holder: character-iron-man, how: kept, text: He still wears it when he comes home. }
+      - { item: item-first-chest-arc-reactor, holder: character-pepper-potts, how: given, from: character-iron-man, text: "Told to throw it away, she has it put in a glass case instead.", source: { ref: source-wikipedia-iron-man-film } }
+      - { item: item-first-chest-arc-reactor, holder: character-iron-man, how: given, from: character-pepper-potts, text: "It is her present to him, and saves his life when Stane takes the newer one.", source: { ref: source-mcu-wiki, locator: Theft of the Arc Reactor } }
+      - { item: item-arc-reactor, holder: character-iron-man, how: created, text: "He makes a second, stronger one for his chest." }
+      - { item: item-arc-reactor, holder: character-obadiah-stane, how: taken, from: character-iron-man, text: He paralyses Tony and pulls it out of his chest., source: { ref: source-mcu-wiki, locator: Theft of the Arc Reactor } }
+      - { item: item-iron-man-mark-1, holder: group-ten-rings, how: found, from: nobody, text: They dig the pieces out of the desert and put them back together., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark I" } }
+      - { item: item-iron-man-mark-1, holder: character-obadiah-stane, how: taken, from: group-ten-rings, text: He has the men guarding it shot and copies it., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark I" } }
+      - { item: item-iron-man-mark-2, holder: character-iron-man, how: created, text: "It flies well, but ices up when it goes too high.", source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark II" } }
+      - { item: item-iron-man-mark-3, holder: character-iron-man, how: created, text: A new metal cures the icing. He wears it to Gulmira., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark III" } }
+      - { item: item-iron-monger-armour, holder: character-obadiah-stane, how: created, text: His engineers build it from the first suit and he runs it on Tony’s reactor. }
+      - { item: item-iron-monger-armour, holder: nobody, how: destroyed, from: character-obadiah-stane, text: "It goes into the reactor with him, and both blow up." }
+      - { item: item-sonic-taser, holder: character-obadiah-stane, how: held, text: He uses it on Raza and then on Tony., source: { ref: source-mcu-wiki, locator: Sonic Taser } }
+    locations:
+      - { who: character-iron-man, place: story-place-tony-starks-mansion }
+      - { who: character-jarvis, place: story-place-tony-starks-mansion }
+      - { who: item-dum-e, place: story-place-tony-starks-mansion }
+      - { who: item-iron-man-mark-2, place: story-place-tony-starks-mansion }
+      - { who: item-first-chest-arc-reactor, place: story-place-tony-starks-mansion }
+      - { who: character-iron-man, place: story-place-gulmira }
+      - { who: character-abu-bakaar, place: story-place-gulmira }
+      - { who: character-ezil, place: story-place-gulmira }
+      - { who: item-iron-man-mark-3, place: story-place-gulmira }
+      - { who: character-obadiah-stane, place: story-place-ten-rings-cave, source: { ref: source-mcu-wiki, locator: Assassination of Ten Rings Operatives } }
+      - { who: character-obadiah-stane, place: story-place-stark-industries-headquarters }
+      - { who: character-pepper-potts, place: story-place-stark-industries-headquarters }
+      - { who: character-phil-coulson, place: story-place-stark-industries-headquarters }
+      - { who: item-stark-industries-arc-reactor, place: story-place-stark-industries-headquarters }
+      - { who: item-iron-monger-armour, place: story-place-stark-industries-headquarters }
+    membership:
+      - { who: character-phil-coulson, group: group-shield, how: member }
+      - { who: character-raza, group: group-ten-rings, how: member }
+      - { who: character-abu-bakaar, group: group-ten-rings, how: member }
+      - { who: character-william-ginter-riva, group: group-stark-industries, how: member }
+      - { who: character-pepper-potts, group: group-stark-industries, how: member }
+      - { who: character-iron-man, group: group-stark-industries, how: member }
+      - { who: character-obadiah-stane, group: group-stark-industries, how: member }
+    filming:
+      - place: place-discovery-irvine
+        depicts: Stark Industries, for the press conference and the front hall
+        source: { ref: source-movie-locations-iron-man }
+        note: Stane’s office was a studio set. The building is set down in Long Beach by computer.
+      - place: place-edwards-air-force-base
+        source: { ref: source-mcu-location-scout, locator: Edwards Air Force Base }
+        note: The base also plays itself.
+      - place: place-point-dume
+        depicts: The cliff where Tony’s house stands
+        source: { ref: source-movie-locations-iron-man }
+        note: The house was added by computer. The rooms were studio sets.
+      - place: place-santa-monica-pier
+        source: { ref: source-movie-locations-iron-man }
+        note: Tony flies past it on his first night flight.
+      - place: place-walt-disney-concert-hall
+        source: { ref: source-movie-locations-iron-man }
+        note: The charity party.
+      - place: place-blue-cloud-movie-ranch
+        depicts: Gulmira, and the Ten Rings’ camp where Stane collects the armour
+        source: { ref: source-mcu-location-scout, locator: "Gulmira, Afghanistan" }
+      - place: place-shoreline-drive-long-beach
+        depicts: The road where the last fight starts
+        source: { ref: source-mcu-location-scout, locator: "Shoreline Drive, Long Beach" }
+
+  - id: film-iron-man-2008/fury
+    name: '{Nick Fury|character-nick-fury} tells Tony about {the Avengers|group-avengers} (post-credits)'
+    universe: universe-earth-616
+    when: { start: 2008, precision: year, as_stated: Early–Spring 2008 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 70–73, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Fury runs {S.H.I.E.L.D.|group-shield}. He is waiting in the house when {Tony Stark|character-iron-man} comes home, and
+      says that Tony isn’t the only superhero in the world. The team is only a plan so far.
+    facts_source: { ref: source-mcu-wiki, locator: Iron Man (film) }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-nick-fury, type: cameo, source: { ref: source-wikipedia-iron-man-film } }
+      - { id: story-place-tony-starks-mansion, type: supporting }
+      - { id: character-jarvis, type: voice }
+      - { id: group-avengers, type: mentioned }
+      - { id: group-shield, type: mentioned }
+    locations:
+      - { who: character-iron-man, place: story-place-tony-starks-mansion }
+      - { who: character-nick-fury, place: story-place-tony-starks-mansion }
+    membership:
+      - { who: character-nick-fury, group: group-shield, how: member }
+    filming:
+      unknown: true
+      note: No source we read says where this scene was shot. The guides say that the rooms of Tony’s house were studio sets at Playa Vista, Los Angeles.

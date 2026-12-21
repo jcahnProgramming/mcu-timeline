@@ -1,0 +1,7 @@
+id: item-stark-industries-arc-reactor
+type: item
+name: The Stark Industries arc reactor
+description: The huge arc reactor that powers Stark Industries’ main building.
+emblem: { monogram: SR }
+source: { ref: source-mcu-wiki, locator: Arc Reactor }
+related: [item-arc-reactor, group-stark-industries]

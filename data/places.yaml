@@ -489,3 +489,128 @@
     latitude: 40.7085852
     longitude: -73.9533447
     source: { ref: source-openstreetmap, locator: way 279661687 (363 South 4th Street) }
+
+- id: place-alabama-hills
+  name: Alabama Hills
+  kind: on-location
+  city: Lone Pine
+  region: California
+  country: United States
+  coordinates:
+    latitude: 36.6146556
+    longitude: -118.0959218
+    source: { ref: source-wikipedia-coordinates, locator: "Alabama Hills" }
+
+- id: place-olancha-dunes
+  name: Olancha Dunes
+  kind: on-location
+  city: Olancha
+  region: California
+  country: United States
+  coordinates:
+    latitude: 36.2964847
+    longitude: -117.9725080
+    source: { ref: source-openstreetmap, locator: "way 1122440730" }
+
+- id: place-caesars-palace
+  name: Caesars Palace
+  kind: on-location
+  city: Paradise
+  region: Nevada
+  country: United States
+  coordinates:
+    latitude: 36.117778
+    longitude: -115.175
+    source: { ref: source-wikipedia-coordinates, locator: "Caesars Palace" }
+
+- id: place-biltmore-los-angeles
+  name: The Biltmore Los Angeles
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.048908
+    longitude: -118.253295
+    source: { ref: source-wikipedia-coordinates, locator: "The Biltmore Los Angeles" }
+  note: Also called the Millennium Biltmore Hotel.
+
+- id: place-mugu-rock
+  name: Pacific Coast Highway at Mugu Rock
+  kind: on-location
+  city: Point Mugu
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.0861219
+    longitude: -119.0605257
+    source: { ref: source-openstreetmap, locator: "node 892884033" }
+  note: The pin is the rock. The road runs past it.
+
+- id: place-santa-monica-pier
+  name: Santa Monica Pier
+  kind: on-location
+  city: Santa Monica
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.008611
+    longitude: -118.498611
+    source: { ref: source-wikipedia-coordinates, locator: "Santa Monica Pier" }
+
+- id: place-point-dume
+  name: Point Dume
+  kind: on-location
+  city: Malibu
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.000872
+    longitude: -118.806839
+    source: { ref: source-wikipedia-coordinates, locator: "Point Dume" }
+
+- id: place-walt-disney-concert-hall
+  name: Walt Disney Concert Hall
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.055278
+    longitude: -118.25
+    source: { ref: source-wikipedia-coordinates, locator: "Walt Disney Concert Hall" }
+
+- id: place-discovery-irvine
+  name: Discovery, Irvine
+  kind: on-location
+  city: Irvine
+  region: California
+  country: United States
+  coordinates:
+    latitude: 33.6636372
+    longitude: -117.7579681
+    source: { ref: source-openstreetmap, locator: "way 673706872" }
+  note: An office building on this street. One guide calls it the Massimo building and another the Nikken headquarters.
+
+- id: place-blue-cloud-movie-ranch
+  name: Blue Cloud Movie Ranch
+  kind: on-location
+  city: Santa Clarita
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.4699891
+    longitude: -118.4849090
+    source: { ref: source-openstreetmap, locator: "way 472618376 (20019 Blue Cloud Road)" }
+
+- id: place-shoreline-drive-long-beach
+  name: Shoreline Drive
+  kind: on-location
+  city: Long Beach
+  region: California
+  country: United States
+  coordinates:
+    latitude: 33.7637211
+    longitude: -118.1847279
+    source: { ref: source-openstreetmap, locator: "way 659566229" }
+  note: The pin is further east on the same road than the stretch that was used.

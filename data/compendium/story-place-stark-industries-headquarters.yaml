@@ -1,0 +1,6 @@
+id: story-place-stark-industries-headquarters
+type: place
+name: Stark Industries’ headquarters
+description: The company’s main buildings in Long Beach, California.
+source: { ref: source-mcu-wiki, locator: Stark Industries Headquarters }
+related: [group-stark-industries, item-stark-industries-arc-reactor]

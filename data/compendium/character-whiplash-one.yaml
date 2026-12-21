@@ -1,0 +1,9 @@
+id: character-whiplash-one
+type: character
+name: Whiplash One
+aliases: [Scott Campbell]
+description: The call sign of a US Air Force fighter pilot.
+played_by: Tim Rigby
+emblem: { monogram: WO }
+source: { ref: source-mcu-wiki, locator: Whiplash 1 }
+related: [character-whiplash-two]

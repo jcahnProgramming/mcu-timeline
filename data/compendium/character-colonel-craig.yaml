@@ -1,0 +1,7 @@
+id: character-colonel-craig
+type: character
+name: Colonel Craig
+description: A US Air Force officer in the control room at Edwards Air Force Base.
+played_by: Thomas Craig Plumer
+source: { ref: source-mcu-wiki, locator: Craig (Colonel) }
+related: [character-julius-allen]

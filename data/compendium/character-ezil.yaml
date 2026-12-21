@@ -1,0 +1,7 @@
+id: character-ezil
+type: character
+name: Ezil
+description: A boy from the Afghan town of Gulmira.
+played_by: Javan Tahir
+source: { ref: source-mcu-wiki, locator: Ezil }
+related: [story-place-gulmira]

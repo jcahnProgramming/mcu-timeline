@@ -1,0 +1,14 @@
+id: item-first-chest-arc-reactor
+type: item
+name: Tony Stark’s first chest reactor
+description: The first arc reactor small enough to wear, built out of scrap.
+emblem: { monogram: CR }
+source: { ref: source-mcu-wiki, locator: Arc Reactor }
+related: [item-arc-reactor, character-iron-man]
+bio:
+  - revealed_by: film-iron-man-2008
+    text: >-
+      Tony builds it in a cave, to stop pieces of metal from reaching his heart. He replaces it at home, and {Pepper
+      Potts|character-pepper-potts} gives it back to him in a glass case. When his new one is stolen, the old one keeps
+      him alive.
+    source: { ref: source-wikipedia-iron-man-film }

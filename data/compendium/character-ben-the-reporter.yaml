@@ -1,0 +1,8 @@
+id: character-ben-the-reporter
+type: character
+name: Ben, the reporter
+description: A reporter at Tony Stark’s press conference.
+played_by: Ben Newmark
+emblem: { monogram: BR }
+source: { ref: source-mcu-wiki, locator: Ben (Reporter) }
+related: [character-iron-man]

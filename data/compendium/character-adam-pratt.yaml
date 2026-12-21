@@ -1,0 +1,7 @@
+id: character-adam-pratt
+type: character
+name: Adam Pratt
+description: A US airman in Tony Stark’s escort in Afghanistan.
+played_by: Garrett Noel
+source: { ref: source-mcu-wiki, locator: Adam Pratt }
+related: [character-jimmy-ryan, character-ramirez]

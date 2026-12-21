@@ -1,0 +1,7 @@
+id: item-iron-monger-armour
+type: item
+name: The Iron Monger armour
+description: A giant suit of armour, copied from Tony Stark’s first one.
+emblem: { monogram: IM }
+source: { ref: source-mcu-wiki, locator: Iron Monger Armor }
+related: [character-obadiah-stane, item-iron-man-mark-1]

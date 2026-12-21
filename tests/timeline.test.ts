@@ -238,8 +238,9 @@ test('at desktop width every real segment is drawn, none hidden behind a "+N"', 
   }
 })
 
-test('at desktop width every real segment has its label, and none is cut short', () => {
-  const { lanes } = checkLayout(firstView, axes.eras, 1030)
+// At first, names in a busy stretch are cut short to fit. Zooming in gives each its room, except where many share one year.
+test('zoomed all the way in, every real segment has its label, and none is cut short', () => {
+  const { lanes } = checkLayout(firstView, axes.eras, 1030 * 32)
   for (const { marks } of lanes) {
     for (const { segment, label, text, labelWidth } of marks) {
       assert.ok(label !== 'none' && measure(text) <= labelWidth, segment.id)

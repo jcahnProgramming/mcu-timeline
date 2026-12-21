@@ -1,0 +1,6 @@
+id: character-david-owens
+type: character
+name: David Owens
+description: A US airman in the control room at Edwards Air Force Base.
+source: { ref: source-mcu-wiki, locator: David Owens }
+related: [character-julius-allen]

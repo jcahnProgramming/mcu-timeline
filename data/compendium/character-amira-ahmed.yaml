@@ -1,0 +1,7 @@
+id: character-amira-ahmed
+type: character
+name: Amira Ahmed
+description: A television reporter who covers the fighting around Gulmira.
+played_by: Nazanin Boniadi
+source: { ref: source-mcu-wiki, locator: Amira Ahmed }
+related: [story-place-gulmira]

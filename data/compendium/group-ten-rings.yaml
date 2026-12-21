@@ -1,0 +1,8 @@
+id: group-ten-rings
+type: group
+subtype: organisation
+name: The Ten Rings
+description: An armed group that takes towns and trades in stolen weapons.
+emblem: { monogram: TR, pattern: dots }
+source: { ref: source-mcu-wiki, locator: Ten Rings (Organization) }
+related: [character-raza]

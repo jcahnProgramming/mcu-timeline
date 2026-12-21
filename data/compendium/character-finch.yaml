@@ -1,0 +1,6 @@
+id: character-finch
+type: character
+name: General Finch
+description: A US Army general who is a guest at Tony Stark’s award dinner.
+source: { ref: source-mcu-wiki, locator: Finch }
+related: [character-obadiah-stane]

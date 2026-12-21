@@ -1,0 +1,6 @@
+id: story-place-tony-starks-mansion
+type: place
+name: Tony Stark’s mansion
+description: Tony Stark’s house and workshop on the cliffs at Malibu, California.
+source: { ref: source-mcu-wiki, locator: Tony Stark's Mansion }
+related: [character-iron-man, character-jarvis]

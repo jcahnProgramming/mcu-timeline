@@ -1,0 +1,7 @@
+id: item-jericho-missile
+type: item
+name: The Jericho missile
+description: A Stark Industries missile that splits into many smaller ones.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Jericho }
+related: [group-stark-industries, character-iron-man]

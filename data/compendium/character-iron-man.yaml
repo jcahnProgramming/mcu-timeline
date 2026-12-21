@@ -11,6 +11,12 @@ bio:
       Tony Stark is a billionaire and a brilliant engineer, and one of {the Avengers|group-avengers}. He designs his
       own suits of armour.
     source: { ref: source-wikipedia-homecoming }
+  - revealed_by: film-iron-man-2008
+    text: >-
+      In 2008 he makes weapons for a living, until {the Ten Rings|group-ten-rings} kidnap him with help from inside his
+      own company. He builds his first suit of armour to get out, gives up making weapons, and tells the world that he
+      is Iron Man.
+    source: { ref: source-wikipedia-iron-man-film }
   - revealed_by: film-spider-man-homecoming-2017
     text: >-
       After the Battle of New York he and the US government set up {Damage Control|group-damage-control}, which puts

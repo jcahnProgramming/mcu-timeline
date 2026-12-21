@@ -1,0 +1,7 @@
+id: character-christine-everhart
+type: character
+name: Christine Everhart
+description: A magazine reporter who asks Tony Stark hard questions.
+played_by: Leslie Bibb
+source: { ref: source-mcu-wiki, locator: Christine Everhart }
+related: [character-iron-man]

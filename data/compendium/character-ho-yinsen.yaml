@@ -1,0 +1,14 @@
+id: character-ho-yinsen
+type: character
+name: Ho Yinsen
+description: A doctor and scientist held prisoner in the same cave as Tony Stark.
+played_by: Shaun Toub
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Ho Yinsen }
+related: [character-iron-man, group-ten-rings]
+bio:
+  - revealed_by: film-iron-man-2008
+    text: >-
+      He saves {Tony Stark|character-iron-man} by putting a magnet in his chest, and helps him to build a suit of
+      armour. When their guards find out, he runs at them to win Tony a few minutes, and is killed.
+    source: { ref: source-wikipedia-iron-man-film }

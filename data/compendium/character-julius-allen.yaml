@@ -1,0 +1,7 @@
+id: character-julius-allen
+type: character
+name: Julius Allen
+description: A US Air Force major who watches the skies from a control room.
+played_by: Tim Guinee
+source: { ref: source-mcu-wiki, locator: Julius Allen }
+related: [character-war-machine]

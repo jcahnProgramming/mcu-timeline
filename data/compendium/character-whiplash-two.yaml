@@ -1,0 +1,8 @@
+id: character-whiplash-two
+type: character
+name: Whiplash Two
+description: The call sign of a US Air Force fighter pilot who flies with Whiplash One.
+played_by: Russell Richardson
+emblem: { monogram: WT }
+source: { ref: source-mcu-wiki, locator: Whiplash 2 }
+related: [character-whiplash-one]

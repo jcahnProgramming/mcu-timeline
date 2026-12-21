@@ -6,3 +6,9 @@ description: The head of Stark Industries, and the love of Tony Stark’s life.
 played_by: Gwyneth Paltrow
 source: { ref: source-mcu-wiki, locator: Pepper Potts }
 related: [character-iron-man, group-stark-industries]
+bio:
+  - revealed_by: film-iron-man-2008
+    text: >-
+      She is {Tony Stark|character-iron-man}’s assistant. She copies the files that prove what {Obadiah
+      Stane|character-obadiah-stane} has done, and sets off the blast that stops him.
+    source: { ref: source-wikipedia-iron-man-film }

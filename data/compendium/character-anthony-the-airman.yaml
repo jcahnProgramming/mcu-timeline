@@ -1,0 +1,7 @@
+id: character-anthony-the-airman
+type: character
+name: Anthony, the airman
+description: A US airman on a tour led by James Rhodes.
+emblem: { monogram: AA }
+source: { ref: source-mcu-wiki, locator: Anthony }
+related: [character-war-machine]

@@ -1,0 +1,9 @@
+id: character-raza
+type: character
+name: Raza
+aliases: [Raza Hamidmi al-Wazar]
+description: The leader of a Ten Rings cell in Afghanistan.
+played_by: Faran Tahir
+emblem: { pattern: rings }
+source: { ref: source-mcu-wiki, locator: Raza Hamidmi al-Wazar }
+related: [group-ten-rings]

@@ -1,0 +1,15 @@
+id: character-obadiah-stane
+type: character
+name: Obadiah Stane
+aliases: [{ name: Iron Monger, revealed_by: film-iron-man-2008 }]
+description: Howard Stark’s old business partner, who helps to run Stark Industries.
+played_by: Jeff Bridges
+source: { ref: source-mcu-wiki, locator: Iron Monger }
+related: [group-stark-industries, character-iron-man]
+bio:
+  - revealed_by: film-iron-man-2008
+    text: >-
+      He sells weapons to {the Ten Rings|group-ten-rings} in secret, and pays them to kill {Tony
+      Stark|character-iron-man} so that the company will be his. When that fails he has a giant suit of armour made,
+      steals the reactor out of Tony’s chest to run it, and dies fighting him.
+    source: { ref: source-wikipedia-iron-man-film }

@@ -1,0 +1,7 @@
+id: item-iron-man-mark-1
+type: item
+name: The Mark I armour
+description: The first suit of Iron Man armour, a heavy one put together from scrap.
+emblem: { monogram: M1 }
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark I" }
+related: [item-iron-man-armour, character-iron-man]

@@ -1,0 +1,7 @@
+id: item-iron-man-mark-2
+type: item
+name: The Mark II armour
+description: A silver suit of Iron Man armour, and the first one made to fly well.
+emblem: { monogram: M2 }
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark II" }
+related: [item-iron-man-armour, character-iron-man]

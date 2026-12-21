@@ -1,0 +1,7 @@
+id: character-kenneth-smith
+type: character
+name: Kenneth Smith
+description: A US Air Force officer in the control room at Edwards Air Force Base.
+played_by: Marvin Jordan
+source: { ref: source-mcu-wiki, locator: Kenneth Smith }
+related: [character-julius-allen]

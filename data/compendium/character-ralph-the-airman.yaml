@@ -1,0 +1,7 @@
+id: character-ralph-the-airman
+type: character
+name: Ralph, the airman
+description: A US airman who sits at a radar screen next to Major Allen.
+emblem: { monogram: RA }
+source: { ref: source-mcu-wiki, locator: Ralph (Airman) }
+related: [character-julius-allen]

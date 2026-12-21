@@ -1,0 +1,6 @@
+id: character-maria-stark
+type: character
+name: Maria Stark
+description: Tony Stark’s mother, and Howard Stark’s wife.
+source: { ref: source-mcu-wiki, locator: Maria Stark }
+related: [character-howard-stark, character-iron-man]

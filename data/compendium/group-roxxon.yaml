@@ -1,0 +1,7 @@
+id: group-roxxon
+type: group
+subtype: organisation
+name: Roxxon
+aliases: [Roxxon Corporation]
+description: A huge oil and energy company.
+source: { ref: source-mcu-wiki, locator: Roxxon Corporation }

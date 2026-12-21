@@ -1,0 +1,7 @@
+id: character-jimmy-ryan
+type: character
+name: Jimmy Ryan
+description: A young US airman in Tony Stark’s escort in Afghanistan.
+played_by: Kevin Foster
+source: { ref: source-mcu-wiki, locator: Jimmy Ryan }
+related: [character-adam-pratt, character-ramirez]

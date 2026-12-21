@@ -1,0 +1,7 @@
+id: character-lacy
+type: character
+name: Lacy
+description: A US Air Force sergeant who watches a radar screen.
+played_by: Micah A. Hauptman
+source: { ref: source-mcu-wiki, locator: Lacy }
+related: [character-julius-allen]

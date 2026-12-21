@@ -344,3 +344,54 @@
   authority: secondary
   url: https://tombrevoort.com/2019/03/03/lee-ditko-amazing-fantasy-15/
   note: Marvel's executive editor, writing on his own blog about the original art.
+
+# ---- MCU Phase 1 (0.11.0) ----
+- id: source-wikipedia-iron-man-film
+  name: "Wikipedia: Iron Man (2008 film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Iron_Man_(2008_film)
+
+- id: source-wikipedia-incredible-hulk
+  name: "Wikipedia: The Incredible Hulk (film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/The_Incredible_Hulk_(film)
+
+- id: source-wikipedia-iron-man-2
+  name: "Wikipedia: Iron Man 2"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Iron_Man_2
+
+- id: source-wikipedia-thor
+  name: "Wikipedia: Thor (film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Thor_(film)
+
+- id: source-wikipedia-the-avengers
+  name: "Wikipedia: The Avengers (2012 film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/The_Avengers_(2012_film)
+
+- id: source-wikipedia-one-shots
+  name: "Wikipedia: Marvel One-Shots"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Marvel_One-Shots
+
+- id: source-movie-locations-iron-man
+  name: "The Worldwide Guide to Movie Locations: Iron Man"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/i/Iron-Man.php
+
+- id: source-movie-locations-iron-man-2
+  name: "The Worldwide Guide to Movie Locations: Iron Man 2"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/i/Iron-Man-2.php
+
+- id: source-movie-locations-incredible-hulk
+  name: "The Worldwide Guide to Movie Locations: The Incredible Hulk"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/i/Incredible-Hulk.php
+
+- id: source-movie-locations-thor
+  name: "The Worldwide Guide to Movie Locations: Thor"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/t/Thor-2011.php

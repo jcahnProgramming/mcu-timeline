@@ -1,0 +1,6 @@
+id: story-place-ten-rings-cave
+type: place
+name: The Ten Rings’ cave
+description: A cave and camp in the mountains of Afghanistan, used by the Ten Rings.
+source: { ref: source-mcu-wiki, locator: Ten Rings Base }
+related: [group-ten-rings]

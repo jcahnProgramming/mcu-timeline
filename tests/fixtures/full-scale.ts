@@ -22,7 +22,9 @@ const repo = resolve(import.meta.dirname, '..', '..')
 const PROSE = new Set(['name', 'note', 'text', 'description', 'depicts', 'label', 'locator', 'played_by', 'order_unknown'])
 const EPISODES_PER_SEASON = 10
 
-export function fullScale(real: Dataset, films = 120, episodes = 600, entries = 5000): Dataset {
+export function fullScale(real: Dataset, films = 120, episodes = 600, atLeast = 5000): Dataset {
+  // Never fewer than there really are: a title's copy names people from anywhere in the list, so the first copy has to be whole.
+  const entries = Math.max(atLeast, real.entries.length)
   const next = random()
   const words: string[] = []
   const collect = (value: Json, key = ''): void => {

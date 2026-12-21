@@ -1,0 +1,7 @@
+id: character-william-gabriel
+type: character
+name: William Gabriel
+description: A US Air Force general who meets Tony Stark in Afghanistan.
+played_by: Bill Smitrovich
+source: { ref: source-mcu-wiki, locator: William Gabriel }
+related: [character-war-machine]

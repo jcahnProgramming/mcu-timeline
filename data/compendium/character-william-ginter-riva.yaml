@@ -1,0 +1,7 @@
+id: character-william-ginter-riva
+type: character
+name: William Ginter Riva
+description: A scientist at Stark Industries who works for Obadiah Stane.
+played_by: Peter Billingsley
+source: { ref: source-mcu-wiki, locator: William Ginter Riva }
+related: [character-obadiah-stane, group-stark-industries]

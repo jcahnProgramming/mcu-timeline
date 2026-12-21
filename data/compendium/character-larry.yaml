@@ -1,0 +1,6 @@
+id: character-larry
+type: character
+name: Larry
+description: A dealer who sells paintings to Tony Stark.
+source: { ref: source-mcu-wiki, locator: Larry (Art Broker) }
+related: [character-iron-man]

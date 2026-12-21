@@ -1,0 +1,7 @@
+id: item-iron-man-mark-3
+type: item
+name: The Mark III armour
+description: The first red and gold suit of Iron Man armour.
+emblem: { monogram: M3 }
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark III" }
+related: [item-iron-man-armour, character-iron-man]

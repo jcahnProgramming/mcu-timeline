@@ -1,0 +1,7 @@
+id: character-trixie
+type: character
+name: Trixie
+description: A flight attendant on Tony Stark’s private jet.
+played_by: Jeannine Kaspar
+source: { ref: source-mcu-wiki, locator: Trixie }
+related: [character-iron-man]

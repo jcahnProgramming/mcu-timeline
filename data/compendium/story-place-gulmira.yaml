@@ -1,0 +1,6 @@
+id: story-place-gulmira
+type: place
+name: Gulmira
+description: A small Afghan town, and Ho Yinsen’s home.
+source: { ref: source-mcu-wiki, locator: Gulmira }
+related: [character-ho-yinsen]
