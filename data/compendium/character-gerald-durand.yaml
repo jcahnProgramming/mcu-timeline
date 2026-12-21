@@ -1,0 +1,7 @@
+id: character-gerald-durand
+type: character
+name: Gerald Durand
+description: A pirate who works with Batroc.
+played_by: Zack Duhame
+source: { ref: source-mcu-wiki, locator: Gerald Durand }
+related: [character-batroc]

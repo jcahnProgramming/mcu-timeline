@@ -1,0 +1,5 @@
+id: item-photostatic-veil
+type: item
+name: The photostatic veil
+description: A thin mask that copies someone’s face and voice.
+source: { ref: source-mcu-wiki, locator: Photostatic Veil }

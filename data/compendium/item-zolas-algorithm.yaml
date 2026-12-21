@@ -1,0 +1,6 @@
+id: item-zolas-algorithm
+type: item
+name: Zola’s algorithm
+description: A computer program that reads people’s records and works out who may cause trouble.
+source: { ref: source-mcu-wiki, locator: Zola’s algorithm }
+related: [character-arnim-zola]

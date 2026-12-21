@@ -1,0 +1,7 @@
+id: character-doctor-list
+type: character
+name: Doctor List
+description: A scientist who works for Baron Strucker.
+played_by: Henry Goodman
+source: { ref: source-mcu-wiki, locator: List }
+related: [character-baron-strucker]

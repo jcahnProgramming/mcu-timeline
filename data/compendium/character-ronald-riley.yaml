@@ -1,0 +1,7 @@
+id: character-ronald-riley
+type: character
+name: Riley
+aliases: [Ronald Riley]
+description: A US airman and a friend of Sam Wilson.
+source: { ref: source-mcu-wiki, locator: Ronald Riley }
+related: [character-falcon]

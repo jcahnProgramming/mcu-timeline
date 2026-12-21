@@ -1,0 +1,6 @@
+id: story-place-hydra-research-base
+type: place
+name: Hydra’s base in Sokovia
+description: A castle full of stolen weapons.
+source: { ref: source-mcu-wiki, locator: Hydra Research Base }
+related: [group-hydra, story-place-sokovia]

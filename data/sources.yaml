@@ -425,3 +425,8 @@
   name: "The Worldwide Guide to Movie Locations: Thor: The Dark World"
   authority: secondary
   url: https://www.movie-locations.com/movies/t/Thor-The-Dark-World.php
+
+- id: source-wikipedia-captain-america-the-winter-soldier
+  name: "Wikipedia: Captain America: The Winter Soldier"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier

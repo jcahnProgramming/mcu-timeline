@@ -1,0 +1,7 @@
+id: character-jack-rollins
+type: character
+name: Jack Rollins
+description: A member of STRIKE, a S.H.I.E.L.D. combat team.
+played_by: Callan Mulvey
+source: { ref: source-mcu-wiki, locator: Jack Rollins }
+related: [group-strike, character-brock-rumlow]

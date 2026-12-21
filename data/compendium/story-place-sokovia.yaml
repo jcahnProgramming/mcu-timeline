@@ -1,0 +1,5 @@
+id: story-place-sokovia
+type: place
+name: Sokovia
+description: A small, poor country in Eastern Europe.
+source: { ref: source-mcu-wiki, locator: Sokovia }

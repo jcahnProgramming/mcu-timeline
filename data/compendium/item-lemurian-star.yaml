@@ -1,0 +1,6 @@
+id: item-lemurian-star
+type: item
+name: The Lemurian Star
+description: A S.H.I.E.L.D. ship that launches satellites.
+source: { ref: source-mcu-wiki, locator: The Lemurian Star }
+related: [group-shield]

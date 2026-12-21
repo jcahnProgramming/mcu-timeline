@@ -1,0 +1,6 @@
+id: item-memory-suppressing-machine
+type: item
+name: The memory machine
+description: A chair that wipes out memories with electric shocks.
+source: { ref: source-mcu-wiki, locator: Memory Suppressing Machine }
+related: [group-winter-soldier-program]

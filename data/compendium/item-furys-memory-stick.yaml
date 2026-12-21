@@ -1,0 +1,6 @@
+id: item-furys-memory-stick
+type: item
+name: Fury’s memory stick
+description: A computer stick with S.H.I.E.L.D. files that nobody can open.
+source: { ref: source-mcu-wiki, locator: "Captain America: The Winter Soldier" }
+related: [character-nick-fury]

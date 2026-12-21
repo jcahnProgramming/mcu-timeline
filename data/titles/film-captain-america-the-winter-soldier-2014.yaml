@@ -1,0 +1,613 @@
+id: film-captain-america-the-winter-soldier-2014
+name: "Captain America: The Winter Soldier"
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2014-04-04
+runtime_minutes: 136
+where_to_stream: [Disney+]
+story_order:
+  key: 16000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-captain-america-the-winter-soldier-2014/after-the-funeral
+    name: '{Bucky|character-bucky-barnes} offers {Steve|character-captain-america} a home'
+    universe: universe-earth-616
+    when: { start: 1936, precision: year }
+    placement: fan-placed
+    source: { ref: source-mcu-wiki, locator: Sarah Rogers }
+    note: >-
+      Steve has just buried {his mother|character-sarah-rogers}, and says that he can manage alone. Bucky tells him that
+      he doesn’t have to: he will be with him “to the end of the line”. Steve remembers it in 2014. The film gives no
+      year. A S.H.I.E.L.D. file made to promote The Avengers has her die in October 1936, and an older comic says 1924,
+      when Steve was a boy.
+    facts_source: { ref: source-mcu-wiki, locator: Sarah Rogers }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-bucky-barnes, type: lead }
+      - { id: character-sarah-rogers, type: mentioned }
+      - { id: character-joseph-rogers, type: mentioned }
+    filming:
+      unknown: true
+      note: The guides don’t say where this memory was filmed.
+
+  - id: film-captain-america-the-winter-soldier-2014/bucky-captured
+    name: Hydra turns {Bucky|character-bucky-barnes} into a killer
+    universe: universe-earth-616
+    when: { start: 1945, end: 1949, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-mcu-wiki, locator: Winter Soldier (Bucky Barnes) }
+    note: >-
+      Bucky fell from a train in 1945, and Steve thought he was dead. Soldiers found him in the snow with one arm gone.
+      {Arnim Zola|character-arnim-zola} gives him {a metal one|item-winter-soldiers-arm} and has his memory wiped.
+      Between jobs he is frozen, so he hardly ages. The film shows it as something he remembers. The fans’ wiki puts it
+      somewhere between 1945 and 1949.
+    facts_source: { ref: source-mcu-wiki, locator: Winter Soldier (Bucky Barnes) }
+    appears:
+      - { id: character-bucky-barnes, type: lead }
+      - { id: character-arnim-zola, type: supporting }
+      - { id: item-winter-soldiers-arm, type: supporting }
+      - { id: group-hydra, type: supporting }
+      - { id: group-winter-soldier-program, type: supporting }
+      - { id: story-place-hydra-siberian-facility, type: guest }
+      - { id: item-memory-suppressing-machine, type: guest }
+      - { id: character-captain-america, type: mentioned }
+      - { id: group-howling-commandos, type: mentioned }
+    events:
+      - { who: character-bucky-barnes, kind: becomes, text: "He is made into the Winter Soldier, a killer who does what he is told.", source: { ref: source-mcu-wiki, locator: Winter Soldier (Bucky Barnes) } }
+    custody:
+      - { item: item-winter-soldiers-arm, holder: character-bucky-barnes, how: created, text: Hydra puts it on where his left arm was., source: { ref: source-mcu-wiki, locator: Winter Soldier's Prosthetic Arm } }
+    locations:
+      - { who: character-bucky-barnes, place: story-place-hydra-siberian-facility, source: { ref: source-mcu-wiki, locator: Hydra Siberian Facility } }
+      - { who: character-arnim-zola, place: story-place-hydra-siberian-facility, source: { ref: source-mcu-wiki, locator: Hydra Siberian Facility } }
+    membership:
+      - { who: character-arnim-zola, group: group-hydra, how: still, source: { ref: source-mcu-wiki, locator: Arnim Zola } }
+      - { who: character-bucky-barnes, group: group-winter-soldier-program, how: joined, source: { ref: source-mcu-wiki, locator: Winter Soldier Program } }
+    filming:
+      unknown: true
+      note: The guides don’t say where these memories were filmed.
+
+  - id: film-captain-america-the-winter-soldier-2014/lemurian-star
+    name: '{Captain America|character-captain-america} frees a captured ship'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Spring 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 114–124, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Steve lives in Washington now. On a run he meets {Sam Wilson|character-falcon}, who was a soldier too. That night
+      he helps take back {a S.H.I.E.L.D. ship|item-lemurian-star} from {pirates|character-batroc}, and finds that
+      {Natasha|character-black-widow} was sent for something else: {files|item-furys-memory-stick}.
+      {Nick Fury|character-nick-fury} shows him why. {Three huge flying ships|item-insight-helicarriers} are about to
+      start shooting people before they do anything wrong. Steve hates the idea.
+    facts_source: { ref: source-mcu-wiki, locator: "Captain America: The Winter Soldier" }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-nick-fury, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-brock-rumlow, type: supporting }
+      - { id: character-batroc, type: supporting }
+      - { id: item-lemurian-star, type: supporting }
+      - { id: group-project-insight, type: supporting }
+      - { id: item-insight-helicarriers, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: group-strike, type: supporting }
+      - { id: story-place-triskelion, type: supporting }
+      - { id: item-furys-memory-stick, type: supporting }
+      - { id: character-jasper-sitwell, type: guest }
+      - { id: character-maria-hill, type: guest }
+      - { id: character-jack-rollins, type: guest }
+      - { id: character-peggy-carter, type: guest }
+      - { id: character-gerald-durand, type: guest }
+      - { id: character-ferdinand-lopez, type: guest }
+      - { id: character-garcia, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: item-captain-americas-uniform, type: guest }
+      - { id: item-steves-compass, type: guest }
+      - { id: item-steves-notebook, type: guest }
+      - { id: item-steves-motorcycle, type: guest }
+      - { id: item-quinjet, type: guest }
+      - { id: item-black-widows-bite, type: guest }
+      - { id: character-alexander-pierce, type: guest }
+      - { id: group-world-security-council, type: guest }
+      - { id: character-councilman-singh, type: guest }
+      - { id: character-councilman-rockwell, type: guest }
+      - { id: character-councilman-yen, type: guest }
+      - { id: character-hawley, type: guest }
+      - { id: character-johann-schmidt, type: flashback }
+      - { id: character-ronald-riley, type: mentioned }
+      - { id: character-bucky-barnes, type: mentioned }
+      - { id: group-howling-commandos, type: mentioned }
+      - { id: character-kristen, type: mentioned }
+      - { id: concept-battle-of-new-york, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+      - { id: group-avengers, type: mentioned }
+      - { id: character-dum-dum-dugan, type: mentioned }
+      - { id: character-gabe-jones, type: mentioned }
+      - { id: character-jim-morita, type: mentioned }
+      - { id: character-montgomery-falsworth, type: mentioned }
+      - { id: character-jacques-dernier, type: mentioned }
+      - { id: character-chester-phillips, type: mentioned }
+      - { id: character-khalid, type: mentioned }
+      - { id: group-ssr, type: mentioned }
+    custody:
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: "He uses it on the ship, repainted in darker colours.", source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+      - { item: item-furys-memory-stick, holder: character-black-widow, how: found, text: She copies the ship’s files onto it., source: { ref: source-mcu-wiki, locator: "Captain America: The Winter Soldier" } }
+      - { item: item-furys-memory-stick, holder: character-nick-fury, how: given, from: character-black-widow, text: "He can’t open what is on it, though he runs the place.", source: { ref: source-mcu-wiki, locator: "Captain America: The Winter Soldier" } }
+      - { item: item-steves-compass, holder: character-captain-america, how: unknown, text: He looks at it in a museum. It still has Peggy’s picture in it., source: { ref: source-mcu-wiki, locator: Steve Rogers' Compass } }
+      - { item: item-insight-helicarriers, holder: group-shield, how: held, text: "They wait under the river, almost ready.", source: { ref: source-mcu-wiki, locator: Project Insight } }
+    locations:
+      - { who: character-nick-fury, place: story-place-triskelion }
+      - { who: character-alexander-pierce, place: story-place-triskelion }
+      - { who: item-insight-helicarriers, place: story-place-triskelion }
+    membership:
+      - { who: character-captain-america, group: group-shield, how: member }
+      - { who: character-black-widow, group: group-shield, how: member }
+      - { who: character-nick-fury, group: group-shield, how: member }
+      - { who: character-maria-hill, group: group-shield, how: member }
+      - { who: character-jasper-sitwell, group: group-shield, how: member }
+      - { who: character-brock-rumlow, group: group-shield, how: member }
+      - { who: character-jack-rollins, group: group-shield, how: member }
+      - { who: character-brock-rumlow, group: group-strike, how: member }
+      - { who: character-jack-rollins, group: group-strike, how: member }
+      - { who: character-councilman-singh, group: group-world-security-council, how: member }
+      - { who: character-councilman-rockwell, group: group-world-security-council, how: member }
+      - { who: character-councilman-yen, group: group-world-security-council, how: member }
+      - { who: character-hawley, group: group-world-security-council, how: member }
+    filming:
+      - place: place-tidal-basin
+        depicts: Where Steve runs past Sam
+        source: { ref: source-mcu-location-scout, locator: "Washington, DC" }
+        note: They also run past the Lincoln Memorial.
+      - place: place-cleveland-museum-of-art
+        depicts: The great hall of the Triskelion
+        source: { ref: source-mcu-location-scout, locator: "Triskelion, Washington, DC" }
+      - place: place-national-air-and-space-museum
+        depicts: The museum with the Captain America show
+        source: { ref: source-mcu-location-scout, locator: "Smithsonian, Washington, DC" }
+        note: The show itself was built in Cleveland.
+      - place: place-cleveland-history-center
+        depicts: The Captain America show in the museum
+        source: { ref: source-mcu-location-scout, locator: "Smithsonian, Washington, DC" }
+      - place: place-pilgrim-church-cleveland
+        depicts: The office where Sam’s support group meets
+        source: { ref: source-mcu-location-scout, locator: "Veterans Affairs Office, Washington, DC" }
+
+  - id: film-captain-america-the-winter-soldier-2014/fury-attacked
+    name: Someone tries to kill {Nick Fury|character-nick-fury}
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Spring 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 114–124, via: source-wikipedia-mcu-timeline }
+    note: >-
+      False policemen shoot up {Fury’s car|item-furys-car}, and a masked man with {a metal arm|item-winter-soldiers-arm}
+      blows it up. Fury makes it to {Steve’s flat|story-place-steves-apartment} and gives him
+      {the files|item-furys-memory-stick}. Then he is shot through the wall. {A neighbour|character-agent-13} turns out
+      to be an agent who watches over Steve. Doctors can’t save Fury, or so it looks.
+    facts_source: { ref: source-mcu-wiki, locator: Attack on Nick Fury }
+    appears:
+      - { id: character-nick-fury, type: lead }
+      - { id: character-captain-america, type: lead }
+      - { id: character-bucky-barnes, type: supporting }
+      - { id: item-winter-soldiers-arm, type: supporting }
+      - { id: item-furys-car, type: supporting }
+      - { id: item-furys-memory-stick, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: character-alexander-pierce, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-maria-hill, type: supporting }
+      - { id: group-hydra, type: supporting }
+      - { id: character-agent-13, type: guest }
+      - { id: story-place-steves-apartment, type: guest }
+      - { id: item-mouse-hole, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: character-brock-rumlow, type: guest }
+      - { id: character-doctor-fine, type: guest }
+      - { id: group-project-insight, type: guest }
+      - { id: story-place-triskelion, type: guest }
+      - { id: group-world-security-council, type: guest }
+      - { id: item-lemurian-star, type: mentioned }
+      - { id: character-batroc, type: mentioned }
+      - { id: character-katherine-fury, type: mentioned }
+    events:
+      - { who: character-nick-fury, kind: missing, text: "His heart stops in the operating room, and everyone thinks he is dead.", source: { ref: source-mcu-wiki, locator: Nick Fury } }
+    custody:
+      - { item: item-furys-memory-stick, holder: character-captain-america, how: given, from: character-nick-fury, text: Fury tells him to trust no one., source: { ref: source-mcu-wiki, locator: "Captain America: The Winter Soldier" } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: "He throws it at the masked man, who catches it and throws it back.", source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+      - { item: item-winter-soldiers-arm, holder: character-bucky-barnes, how: held, text: It stops the shield dead., source: { ref: source-mcu-wiki, locator: Winter Soldier's Prosthetic Arm } }
+      - { item: item-furys-car, holder: character-nick-fury, how: held, text: He is alone in it when they attack., source: { ref: source-mcu-wiki, locator: Nick Fury's SUV } }
+      - { item: item-furys-car, holder: nobody, how: destroyed, from: character-nick-fury, text: "A bomb flips it over, and he cuts his way out through the road.", source: { ref: source-mcu-wiki, locator: Nick Fury's SUV } }
+    locations:
+      - { who: character-nick-fury, place: story-place-steves-apartment, source: { ref: source-mcu-wiki, locator: Steve Rogers' Apartment } }
+      - { who: character-captain-america, place: story-place-steves-apartment, source: { ref: source-mcu-wiki, locator: Steve Rogers' Apartment } }
+      - { who: character-agent-13, place: story-place-steves-apartment, source: { ref: source-mcu-wiki, locator: Steve Rogers' Apartment } }
+    membership:
+      - { who: character-nick-fury, group: group-shield, how: member }
+      - { who: character-captain-america, group: group-shield, how: member }
+      - { who: character-black-widow, group: group-shield, how: member }
+      - { who: character-maria-hill, group: group-shield, how: member }
+      - { who: character-agent-13, group: group-shield, how: member }
+    filming:
+      - place: place-200-public-square
+        depicts: The street where the car flips over
+        source: { ref: source-mcu-location-scout, locator: "SUV Ambush, Washington, DC" }
+        note: The chase runs through the streets around it.
+      - place: place-st-vincent-medical-center
+        depicts: The hospital where they operate on Fury
+        source: { ref: source-mcu-location-scout, locator: "Hospital, Washington, DC" }
+
+  - id: film-captain-america-the-winter-soldier-2014/hunted
+    name: '{Steve|character-captain-america} and {Natasha|character-black-widow} find what hides in S.H.I.E.L.D.'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Spring 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 114–124, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Alexander Pierce|character-alexander-pierce} wants to know what Fury said, and Steve won’t tell him. Now
+      {S.H.I.E.L.D.|group-shield} is after him. He and Natasha follow {the files|item-furys-memory-stick} to
+      {the camp|story-place-camp-lehigh} where he trained in the war. In the cellar, old computers start to talk. They
+      are {Arnim Zola|character-arnim-zola}, or what is left of him, and he says that {Hydra|group-hydra} has been
+      growing inside S.H.I.E.L.D. since the war.
+    facts_source: { ref: source-mcu-wiki, locator: Chase of Captain America }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-black-widow, type: lead }
+      - { id: character-alexander-pierce, type: supporting }
+      - { id: character-brock-rumlow, type: supporting }
+      - { id: character-arnim-zola, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: group-hydra, type: supporting }
+      - { id: group-strike, type: supporting }
+      - { id: story-place-camp-lehigh, type: supporting }
+      - { id: character-bucky-barnes, type: supporting }
+      - { id: item-furys-memory-stick, type: supporting }
+      - { id: item-zolas-algorithm, type: supporting }
+      - { id: character-jack-rollins, type: guest }
+      - { id: character-falcon, type: guest }
+      - { id: story-place-triskelion, type: guest }
+      - { id: item-quinjet, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: item-steves-motorcycle, type: guest }
+      - { id: item-taser-disk, type: guest }
+      - { id: character-renata, type: guest }
+      - { id: character-aaron-apple-store, type: guest }
+      - { id: story-place-alexander-pierces-house, type: guest }
+      - { id: story-place-sam-wilsons-house, type: guest }
+      - { id: character-jasper-sitwell, type: guest }
+      - { id: character-councilman-singh, type: guest }
+      - { id: character-councilman-rockwell, type: guest }
+      - { id: character-councilman-yen, type: guest }
+      - { id: character-hawley, type: guest }
+      - { id: character-johann-schmidt, type: flashback }
+      - { id: character-nick-fury, type: mentioned }
+      - { id: group-project-insight, type: mentioned }
+      - { id: character-howard-stark, type: mentioned }
+      - { id: character-maria-stark, type: mentioned }
+      - { id: character-peggy-carter, type: mentioned }
+      - { id: character-chester-phillips, type: mentioned }
+      - { id: group-winter-soldier-program, type: mentioned }
+      - { id: group-ssr, type: mentioned }
+    events:
+      - { who: character-arnim-zola, kind: dies, text: A S.H.I.E.L.D. missile destroys the computers he lives in. He says that his body died in 1972., source: { ref: source-mcu-wiki, locator: Arnim Zola } }
+      - { who: character-renata, kind: dies, text: Pierce shoots her because she sees the masked man in his kitchen., source: { ref: source-mcu-wiki, locator: Renata } }
+    custody:
+      - { item: item-furys-memory-stick, holder: nobody, how: lost, from: character-captain-america, text: He hides it behind the sweets in a hospital snack machine., source: { ref: source-mcu-wiki, locator: "Captain America: The Winter Soldier" } }
+      - { item: item-furys-memory-stick, holder: character-black-widow, how: found, from: nobody, text: She gets to it before he comes back., source: { ref: source-mcu-wiki, locator: "Captain America: The Winter Soldier" } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: He breaks his fall with it when he jumps out of a lift., source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+    locations:
+      - { who: character-alexander-pierce, place: story-place-triskelion }
+      - { who: character-brock-rumlow, place: story-place-triskelion }
+      - { who: character-jack-rollins, place: story-place-triskelion }
+      - { who: character-captain-america, place: story-place-camp-lehigh }
+      - { who: character-black-widow, place: story-place-camp-lehigh }
+      - { who: character-arnim-zola, place: story-place-camp-lehigh }
+      - { who: character-renata, place: story-place-alexander-pierces-house }
+      - { who: character-bucky-barnes, place: story-place-alexander-pierces-house }
+      - { who: character-alexander-pierce, place: story-place-alexander-pierces-house }
+      - { who: character-falcon, place: story-place-sam-wilsons-house }
+      - { who: character-captain-america, place: story-place-sam-wilsons-house }
+      - { who: character-black-widow, place: story-place-sam-wilsons-house }
+    membership:
+      - { who: character-captain-america, group: group-shield, how: left, source: { ref: source-mcu-wiki, locator: Chase of Captain America } }
+      - { who: character-black-widow, group: group-shield, how: left, source: { ref: source-mcu-wiki, locator: Chase of Captain America } }
+      - { who: character-arnim-zola, group: group-hydra, how: still }
+      - { who: character-alexander-pierce, group: group-hydra, how: member }
+      - { who: character-brock-rumlow, group: group-hydra, how: member }
+      - { who: character-jack-rollins, group: group-hydra, how: member }
+      - { who: character-brock-rumlow, group: group-strike, how: member }
+      - { who: character-jack-rollins, group: group-strike, how: member }
+    filming:
+      - place: place-cleveland-museum-of-art
+        depicts: The hall where Steve lands after he jumps from the lift
+        source: { ref: source-mcu-location-scout, locator: "Triskelion, Washington, DC" }
+      - place: place-hope-memorial-bridge
+        depicts: The bridge where Steve brings down a plane
+        source: { ref: source-mcu-location-scout, locator: "Triskelion, Washington, DC" }
+        note: Pictures of it were joined with pictures of the real bridge in Washington.
+      - place: place-tower-city-center
+        depicts: The shopping centre where they hide
+        source: { ref: source-mcu-location-scout, locator: "Shopping Mall, Washington, DC" }
+      - place: place-westfield-topanga
+        depicts: The computer shop where they open the files
+        source: { ref: source-mcu-location-scout, locator: "Shopping Mall, Washington, DC" }
+      - place: place-camp-garfield
+        depicts: Camp Lehigh
+        source: { ref: source-mcu-location-scout, locator: "Camp Lehigh, New Jersey" }
+
+  - id: film-captain-america-the-winter-soldier-2014/unmasked
+    name: '{Captain America|character-captain-america} knows the man behind the mask'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Spring 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 114–124, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Sam Wilson|character-falcon} joins them. Up on a roof, {Jasper Sitwell|character-jasper-sitwell} admits that
+      {the flying ships|item-insight-helicarriers} will kill everyone who might ever stand up to {Hydra|group-hydra}.
+      Then the masked man attacks on a motorway. His mask comes off, and he is {Bucky|character-bucky-barnes}, Steve’s
+      friend from the war. He doesn’t know his own name. {Maria Hill|character-maria-hill} gets the others away to
+      {a hideout|story-place-dam-hideout}, where {Fury|character-nick-fury} is waiting, alive.
+    facts_source: { ref: source-mcu-wiki, locator: "Battle of Washington, D.C." }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-bucky-barnes, type: lead }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-jasper-sitwell, type: supporting }
+      - { id: character-maria-hill, type: supporting }
+      - { id: character-nick-fury, type: supporting }
+      - { id: character-alexander-pierce, type: supporting }
+      - { id: character-brock-rumlow, type: supporting }
+      - { id: group-hydra, type: supporting }
+      - { id: group-strike, type: supporting }
+      - { id: item-insight-helicarriers, type: supporting }
+      - { id: item-zolas-algorithm, type: supporting }
+      - { id: item-winter-soldiers-arm, type: supporting }
+      - { id: item-falcons-wings, type: supporting }
+      - { id: character-senator-stern, type: guest }
+      - { id: character-doctor-fine, type: guest }
+      - { id: item-mouse-hole, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: story-place-dam-hideout, type: guest }
+      - { id: story-place-ideal-federal-savings-bank, type: guest }
+      - { id: item-memory-suppressing-machine, type: guest }
+      - { id: character-jack-rollins, type: guest }
+      - { id: item-taser-disk, type: guest }
+      - { id: item-captain-americas-uniform, type: guest }
+      - { id: group-project-insight, type: guest }
+      - { id: character-hulk, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+      - { id: character-doctor-strange, type: mentioned }
+      - { id: character-lillian, type: mentioned }
+      - { id: character-arnim-zola, type: mentioned }
+      - { id: character-ronald-riley, type: mentioned }
+      - { id: group-shield, type: mentioned }
+      - { id: group-winter-soldier-program, type: mentioned }
+      - { id: group-howling-commandos, type: mentioned }
+    events:
+      - { who: character-jasper-sitwell, kind: dies, text: The masked man throws him out of a moving car., source: { ref: source-mcu-wiki, locator: Jasper Sitwell } }
+      - { who: character-nick-fury, kind: returns, text: He took something that slowed his heart to one beat a minute., source: { ref: source-mcu-wiki, locator: Nick Fury } }
+      - { who: character-bucky-barnes, kind: returns, text: Steve sees that the friend he lost in the war is alive., source: { ref: source-mcu-wiki, locator: Winter Soldier (Bucky Barnes) } }
+    custody:
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: He hides behind it from a machine gun., source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+      - { item: item-winter-soldiers-arm, holder: character-bucky-barnes, how: kept, text: Steve’s shield can’t cut it., source: { ref: source-mcu-wiki, locator: Winter Soldier's Prosthetic Arm } }
+      - { item: item-falcons-wings, holder: character-falcon, how: taken, text: They steal the last set from an army base for him., source: { ref: source-mcu-wiki, locator: EXO-7 Falcon } }
+    locations:
+      - { who: character-nick-fury, place: story-place-dam-hideout, source: { ref: source-mcu-wiki, locator: S.H.I.E.L.D. Dam Facility } }
+      - { who: character-maria-hill, place: story-place-dam-hideout, source: { ref: source-mcu-wiki, locator: S.H.I.E.L.D. Dam Facility } }
+      - { who: character-captain-america, place: story-place-dam-hideout, source: { ref: source-mcu-wiki, locator: S.H.I.E.L.D. Dam Facility } }
+      - { who: character-black-widow, place: story-place-dam-hideout, source: { ref: source-mcu-wiki, locator: S.H.I.E.L.D. Dam Facility } }
+      - { who: character-falcon, place: story-place-dam-hideout, source: { ref: source-mcu-wiki, locator: S.H.I.E.L.D. Dam Facility } }
+      - { who: character-bucky-barnes, place: story-place-ideal-federal-savings-bank }
+      - { who: character-alexander-pierce, place: story-place-ideal-federal-savings-bank }
+      - { who: character-brock-rumlow, place: story-place-ideal-federal-savings-bank }
+      - { who: item-memory-suppressing-machine, place: story-place-ideal-federal-savings-bank }
+    membership:
+      - { who: character-jasper-sitwell, group: group-hydra, how: member }
+      - { who: character-senator-stern, group: group-hydra, how: member }
+      - { who: character-alexander-pierce, group: group-hydra, how: member }
+      - { who: character-brock-rumlow, group: group-hydra, how: member }
+      - { who: character-jack-rollins, group: group-hydra, how: member }
+      - { who: character-bucky-barnes, group: group-winter-soldier-program, how: member }
+    filming:
+      - place: place-willard-hotel
+        depicts: Outside the restaurant where Sitwell has lunch
+        source: { ref: source-mcu-location-scout, locator: "The Willard Hotel, Washington, DC" }
+      - place: place-cleveland-memorial-shoreway
+        depicts: The motorway where the masked man attacks
+        source: { ref: source-mcu-location-scout, locator: "Beltway Brawl, Washington, DC" }
+        note: The street fight was filmed under it.
+      - place: place-lake-view-cemetery
+        depicts: The dam with the hideout
+        source: { ref: source-mcu-location-scout, locator: "Dam Spillway, Washington, DC" }
+        note: The rooms inside were filmed at a water plant in Columbus.
+      - place: place-cleveland-trust-company-building
+        depicts: The outside of the bank
+        source: { ref: source-mcu-location-scout, locator: "Bank, Washington, DC" }
+
+  - id: film-captain-america-the-winter-soldier-2014/triskelion
+    name: '{Captain America|character-captain-america} brings down S.H.I.E.L.D.'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Spring 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 114–124, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Over the loudspeakers Steve tells everyone in {the Triskelion|story-place-triskelion} who
+      {Alexander Pierce|character-alexander-pierce} works for: {Hydra|group-hydra}. The three ships still take off. He
+      and {Falcon|character-falcon} have to change a chip in each before they fire. {Natasha|character-black-widow},
+      disguised as {one of the council|character-hawley}, puts all of S.H.I.E.L.D.’s secrets on the internet. On the
+      last ship, {Bucky|character-bucky-barnes} is in the way. Steve won’t fight him to the end.
+    facts_source: { ref: source-mcu-wiki, locator: Battle at the Triskelion }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-bucky-barnes, type: lead }
+      - { id: character-falcon, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-nick-fury, type: supporting }
+      - { id: character-maria-hill, type: supporting }
+      - { id: character-alexander-pierce, type: supporting }
+      - { id: character-brock-rumlow, type: supporting }
+      - { id: character-agent-13, type: supporting }
+      - { id: group-shield, type: supporting }
+      - { id: group-hydra, type: supporting }
+      - { id: group-strike, type: supporting }
+      - { id: story-place-triskelion, type: supporting }
+      - { id: item-insight-helicarriers, type: supporting }
+      - { id: group-project-insight, type: supporting }
+      - { id: item-falcons-wings, type: supporting }
+      - { id: item-zolas-algorithm, type: supporting }
+      - { id: group-world-security-council, type: supporting }
+      - { id: character-cameron-klein, type: guest }
+      - { id: character-agent-moore, type: guest }
+      - { id: character-major-russo, type: guest }
+      - { id: character-jack-rollins, type: guest }
+      - { id: character-councilman-singh, type: guest }
+      - { id: character-councilman-rockwell, type: guest }
+      - { id: character-councilman-yen, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: item-captain-americas-uniform, type: guest }
+      - { id: item-winter-soldiers-arm, type: guest }
+      - { id: item-photostatic-veil, type: guest }
+      - { id: item-taser-disk, type: guest }
+      - { id: item-quinjet, type: guest }
+      - { id: character-hawley, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+    events:
+      - { who: character-alexander-pierce, kind: dies, text: Fury shoots him., source: { ref: source-mcu-wiki, locator: Alexander Pierce } }
+      - { who: character-councilman-singh, kind: dies, text: Pierce kills him with the badge on his jacket., source: { ref: source-mcu-wiki, locator: Singh } }
+      - { who: character-councilman-rockwell, kind: dies, text: Pierce kills him with the badge on his jacket., source: { ref: source-mcu-wiki, locator: Powell Rockwell } }
+      - { who: character-councilman-yen, kind: dies, text: Pierce kills him with the badge on his jacket., source: { ref: source-mcu-wiki, locator: Yen } }
+      - { who: group-shield, kind: disbanded, text: "With its secrets out and Hydra in its ranks, it can’t go on.", source: { ref: source-mcu-wiki, locator: Battle at the Triskelion } }
+      - { who: story-place-triskelion, kind: destroyed, text: One of the falling ships tears through a tower. It is badly damaged., source: { ref: source-mcu-wiki, locator: Triskelion } }
+    custody:
+      - { item: item-insight-helicarriers, holder: nobody, how: destroyed, from: group-shield, text: "With the new chips in, they shoot each other down.", source: { ref: source-mcu-wiki, locator: Project Insight } }
+      - { item: item-falcons-wings, holder: character-falcon, how: kept, text: He flies between the ships., source: { ref: source-mcu-wiki, locator: EXO-7 Falcon } }
+      - { item: item-falcons-wings, holder: nobody, how: destroyed, from: character-falcon, text: Bucky tears a wing off., source: { ref: source-mcu-wiki, locator: EXO-7 Falcon } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: He takes it into the last ship., source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+      - { item: item-captain-americas-shield, holder: nobody, how: lost, from: character-captain-america, text: He lets it fall into the river rather than fight his friend., source: { ref: source-mcu-wiki, locator: "Captain America: The Winter Soldier" } }
+      - { item: item-winter-soldiers-arm, holder: character-bucky-barnes, how: kept, text: He fights Steve with it on the last ship., source: { ref: source-mcu-wiki, locator: Winter Soldier's Prosthetic Arm } }
+    locations:
+      - { who: character-captain-america, place: story-place-triskelion }
+      - { who: character-bucky-barnes, place: story-place-triskelion }
+      - { who: character-falcon, place: story-place-triskelion }
+      - { who: character-black-widow, place: story-place-triskelion }
+      - { who: character-nick-fury, place: story-place-triskelion }
+      - { who: character-maria-hill, place: story-place-triskelion }
+      - { who: character-alexander-pierce, place: story-place-triskelion }
+      - { who: character-brock-rumlow, place: story-place-triskelion }
+      - { who: character-agent-13, place: story-place-triskelion }
+      - { who: character-cameron-klein, place: story-place-triskelion }
+      - { who: character-agent-moore, place: story-place-triskelion }
+      - { who: character-councilman-singh, place: story-place-triskelion }
+      - { who: character-councilman-rockwell, place: story-place-triskelion }
+      - { who: character-councilman-yen, place: story-place-triskelion }
+      - { who: item-insight-helicarriers, place: story-place-triskelion }
+    membership:
+      - { who: character-agent-13, group: group-shield, how: member }
+      - { who: character-cameron-klein, group: group-shield, how: member }
+      - { who: character-agent-moore, group: group-shield, how: member }
+      - { who: character-nick-fury, group: group-shield, how: member }
+      - { who: character-maria-hill, group: group-shield, how: member }
+      - { who: character-alexander-pierce, group: group-hydra, how: member }
+      - { who: character-brock-rumlow, group: group-hydra, how: member }
+      - { who: character-jack-rollins, group: group-hydra, how: member }
+      - { who: character-major-russo, group: group-hydra, how: member }
+      - { who: character-councilman-singh, group: group-world-security-council, how: member }
+      - { who: character-councilman-rockwell, group: group-world-security-council, how: member }
+      - { who: character-councilman-yen, group: group-world-security-council, how: member }
+    filming:
+      - place: place-cleveland-museum-of-art
+        depicts: The great hall of the Triskelion
+        source: { ref: source-mcu-location-scout, locator: "Triskelion, Washington, DC" }
+        note: The decks of the ships were car parks in Los Angeles with green screens.
+
+  - id: film-captain-america-the-winter-soldier-2014/after
+    name: '{Steve|character-captain-america} goes looking for {Bucky|character-bucky-barnes}'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Spring 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 114–124, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Someone pulled Steve out of the river: Bucky, who then walked away. {Natasha|character-black-widow} answers
+      questions in front of Congress. {Fury|character-nick-fury} burns what he owned and goes to Europe to hunt
+      {Hydra|group-hydra}. She gives Steve a file on his friend, and {Sam|character-falcon} offers to help find him.
+      Bucky goes to the museum in ordinary clothes and reads about himself.
+    facts_source: { ref: source-mcu-wiki, locator: Hydra Uprising }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-bucky-barnes, type: supporting }
+      - { id: character-nick-fury, type: supporting }
+      - { id: character-maria-hill, type: guest }
+      - { id: character-agent-13, type: guest }
+      - { id: character-brock-rumlow, type: guest }
+      - { id: character-senator-stern, type: guest }
+      - { id: group-hydra, type: mentioned }
+      - { id: group-shield, type: mentioned }
+      - { id: group-winter-soldier-program, type: mentioned }
+      - { id: group-stark-industries, type: mentioned }
+      - { id: group-howling-commandos, type: mentioned }
+    events:
+      - { who: character-bucky-barnes, kind: returns, text: "He has dragged Steve out of the river, and has begun to remember.", source: { ref: source-mcu-wiki, locator: Winter Soldier (Bucky Barnes) } }
+    membership:
+      - { who: character-nick-fury, group: group-shield, how: left, source: { ref: source-mcu-wiki, locator: Hydra Uprising } }
+      - { who: character-maria-hill, group: group-shield, how: left, source: { ref: source-mcu-wiki, locator: Hydra Uprising } }
+      - { who: character-agent-13, group: group-shield, how: left, source: { ref: source-mcu-wiki, locator: Hydra Uprising } }
+      - { who: character-bucky-barnes, group: group-winter-soldier-program, how: left, source: { ref: source-mcu-wiki, locator: Winter Soldier (Bucky Barnes) } }
+      - { who: character-senator-stern, group: group-hydra, how: member }
+      - { who: character-brock-rumlow, group: group-hydra, how: member }
+    filming:
+      - place: place-st-vincent-medical-center
+        depicts: The hospital where Steve wakes up
+        source: { ref: source-mcu-location-scout, locator: "Hospital, Washington, DC" }
+      - place: place-lake-view-cemetery
+        depicts: The graveyard where Fury has a gravestone
+        source: { ref: source-mcu-location-scout, locator: "Cemetery, Washington, DC" }
+      - place: place-cleveland-history-center
+        depicts: The museum where Bucky reads about himself
+        source: { ref: source-mcu-location-scout, locator: "Smithsonian, Washington, DC" }
+
+  - id: film-captain-america-the-winter-soldier-2014/strucker
+    name: '{Baron Strucker|character-baron-strucker} has {Loki’s sceptre|item-lokis-sceptre}'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year, as_stated: Spring 2014 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 114–124, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Hydra|group-hydra} has lost {S.H.I.E.L.D.|group-shield}, but it has other branches. In
+      {a castle in Sokovia|story-place-hydra-research-base}, Strucker has used the sceptre on volunteers. Only two
+      lived, and they are in cells: {a boy who runs too fast to see|character-quicksilver/616} and
+      {a girl who moves things with her mind|character-scarlet-witch}.
+    facts_source: { ref: source-mcu-wiki, locator: Scepter }
+    appears:
+      - { id: character-baron-strucker, type: lead }
+      - { id: item-lokis-sceptre, type: supporting }
+      - { id: character-quicksilver/616, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: group-hydra, type: supporting }
+      - { id: character-doctor-list, type: guest }
+      - { id: story-place-hydra-research-base, type: guest }
+      - { id: group-shield, type: mentioned }
+      - { id: story-place-sokovia, type: mentioned }
+    events:
+      - { who: character-quicksilver/616, kind: becomes, text: The sceptre has made him faster than anyone can see., source: { ref: source-mcu-wiki, locator: Quicksilver } }
+      - { who: character-scarlet-witch, kind: becomes, text: The sceptre has woken a power in her. She can lift things without touching them., source: { ref: source-mcu-wiki, locator: Scarlet Witch } }
+    custody:
+      - { item: item-lokis-sceptre, holder: character-baron-strucker, how: unknown, text: He has it in Sokovia. The film doesn’t show how Hydra got it., source: { ref: source-mcu-wiki, locator: Scepter } }
+    locations:
+      - { who: character-baron-strucker, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
+      - { who: character-doctor-list, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
+      - { who: character-quicksilver/616, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
+      - { who: character-scarlet-witch, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
+      - { who: item-lokis-sceptre, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
+    membership:
+      - { who: character-baron-strucker, group: group-hydra, how: member }
+      - { who: character-doctor-list, group: group-hydra, how: member }
+    filming:
+      unknown: true
+      note: The guides don’t say where this scene was filmed.

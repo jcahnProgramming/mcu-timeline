@@ -1,0 +1,8 @@
+id: character-major-russo
+type: character
+name: Major Russo
+description: An officer on one of S.H.I.E.L.D.’s flying warships.
+played_by: Jon Sklaroff
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Russo (Hydra) }
+related: [item-insight-helicarriers]

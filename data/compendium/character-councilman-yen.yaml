@@ -1,0 +1,7 @@
+id: character-councilman-yen
+type: character
+name: Councilman Yen
+description: A member of the World Security Council.
+played_by: Chin Han
+source: { ref: source-mcu-wiki, locator: Yen }
+related: [group-world-security-council]

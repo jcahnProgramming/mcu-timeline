@@ -1,0 +1,6 @@
+id: story-place-sam-wilsons-house
+type: place
+name: Sam Wilson’s house
+description: A small house in Washington where friends can hide.
+source: { ref: source-mcu-wiki, locator: Sam Wilson's Duplex }
+related: [character-falcon]

@@ -1,0 +1,8 @@
+id: character-councilman-rockwell
+type: character
+name: Councilman Rockwell
+aliases: [Powell Rockwell]
+description: A member of the World Security Council.
+played_by: Alan Dale
+source: { ref: source-mcu-wiki, locator: Powell Rockwell }
+related: [group-world-security-council]

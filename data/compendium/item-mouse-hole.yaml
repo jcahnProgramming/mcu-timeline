@@ -1,0 +1,6 @@
+id: item-mouse-hole
+type: item
+name: The Mouse Hole
+description: A small laser that cuts a way out through a floor.
+source: { ref: source-mcu-wiki, locator: Mouse Hole }
+related: [group-shield]

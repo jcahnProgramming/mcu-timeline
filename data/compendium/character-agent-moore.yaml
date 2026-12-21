@@ -1,0 +1,7 @@
+id: character-agent-moore
+type: character
+name: Agent Moore
+description: A radio operator at S.H.I.E.L.D.’s headquarters.
+played_by: Danny Pudi
+source: { ref: source-mcu-wiki, locator: Moore (S.H.I.E.L.D.) }
+related: [group-shield]

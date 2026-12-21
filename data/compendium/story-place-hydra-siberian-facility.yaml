@@ -1,0 +1,6 @@
+id: story-place-hydra-siberian-facility
+type: place
+name: Hydra’s base in Siberia
+description: A secret base deep in the snow in Russia.
+source: { ref: source-mcu-wiki, locator: Hydra Siberian Facility }
+related: [group-winter-soldier-program]

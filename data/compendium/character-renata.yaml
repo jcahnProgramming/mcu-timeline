@@ -1,0 +1,7 @@
+id: character-renata
+type: character
+name: Renata
+description: Alexander Pierce’s housekeeper.
+played_by: Branka Katic
+source: { ref: source-mcu-wiki, locator: Renata }
+related: [character-alexander-pierce]

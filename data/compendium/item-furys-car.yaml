@@ -1,0 +1,6 @@
+id: item-furys-car
+type: item
+name: Nick Fury’s car
+description: A black car with thick armour that talks to its driver.
+source: { ref: source-mcu-wiki, locator: Nick Fury's SUV }
+related: [character-nick-fury]

@@ -1525,3 +1525,162 @@
     longitude: -0.08027778
     source: { ref: source-wikipedia-coordinates, locator: The Gherkin }
   note: The office tower better known as the Gherkin.
+
+- id: place-tidal-basin
+  name: Tidal Basin
+  kind: on-location
+  city: Washington
+  region: District of Columbia
+  country: United States
+  coordinates:
+    latitude: 38.88416667
+    longitude: -77.03916667
+    source: { ref: source-wikipedia-coordinates, locator: Tidal Basin }
+
+- id: place-cleveland-museum-of-art
+  name: Cleveland Museum of Art
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.50888889
+    longitude: -81.61166667
+    source: { ref: source-wikipedia-coordinates, locator: Cleveland Museum of Art }
+
+- id: place-cleveland-history-center
+  name: Cleveland History Center
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.5135183
+    longitude: -81.6111490
+    source: { ref: source-openstreetmap, locator: way 426846219 }
+  note: The museum of the Western Reserve Historical Society.
+
+- id: place-pilgrim-church-cleveland
+  name: Pilgrim Congregational Church
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.47694444
+    longitude: -81.69194444
+    source: { ref: source-wikipedia-coordinates, locator: Pilgrim Congregational Church (Cleveland) }
+
+- id: place-200-public-square
+  name: 200 Public Square
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.4999675
+    longitude: -81.6918270
+    source: { ref: source-openstreetmap, locator: way 112985831 }
+  note: The chase before it uses the streets around it.
+
+- id: place-st-vincent-medical-center
+  name: St. Vincent Medical Center
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.063802
+    longitude: -118.273689
+    source: { ref: source-wikipedia-coordinates, locator: St. Vincent Medical Center (Los Angeles) }
+
+- id: place-hope-memorial-bridge
+  name: Hope Memorial Bridge
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.489407
+    longitude: -81.693554
+    source: { ref: source-wikipedia-coordinates, locator: Hope Memorial Bridge }
+  note: Also known as the Lorain-Carnegie Bridge.
+
+- id: place-tower-city-center
+  name: Tower City Center
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.49777778
+    longitude: -81.69416667
+    source: { ref: source-wikipedia-coordinates, locator: Tower City Center }
+
+- id: place-westfield-topanga
+  name: Westfield Topanga
+  kind: on-location
+  city: Los Angeles
+  region: California
+  country: United States
+  coordinates:
+    latitude: 34.1907380
+    longitude: -118.6031857
+    source: { ref: source-openstreetmap, locator: relation 5973981 }
+
+- id: place-camp-garfield
+  name: Camp James A. Garfield
+  kind: on-location
+  city: Ravenna
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.203
+    longitude: -81.066
+    source: { ref: source-wikipedia-coordinates, locator: Camp James A. Garfield }
+  note: It was called Camp Ravenna when the film was made.
+
+- id: place-willard-hotel
+  name: Willard InterContinental
+  kind: on-location
+  city: Washington
+  region: District of Columbia
+  country: United States
+  coordinates:
+    latitude: 38.89666667
+    longitude: -77.03222222
+    source: { ref: source-wikipedia-coordinates, locator: Willard InterContinental Washington }
+
+- id: place-cleveland-memorial-shoreway
+  name: Cleveland Memorial Shoreway
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.5002751
+    longitude: -81.7030861
+    source: { ref: source-openstreetmap, locator: way 1340478568 }
+
+- id: place-lake-view-cemetery
+  name: Lake View Cemetery
+  kind: on-location
+  city: Cleveland
+  region: Ohio
+  country: United States
+  coordinates:
+    latitude: 41.5149986
+    longitude: -81.5876572
+    source: { ref: source-openstreetmap, locator: way 97009667 }
+  note: There is a dam in its grounds.
+
+- id: place-national-air-and-space-museum
+  name: National Air and Space Museum
+  kind: on-location
+  city: Washington
+  region: District of Columbia
+  country: United States
+  coordinates:
+    latitude: 38.88833333
+    longitude: -77.02
+    source: { ref: source-wikipedia-coordinates, locator: National Air and Space Museum }

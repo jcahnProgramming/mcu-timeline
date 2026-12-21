@@ -1,0 +1,7 @@
+id: character-councilman-singh
+type: character
+name: Councilman Singh
+description: A member of the World Security Council.
+played_by: Bernard White
+source: { ref: source-mcu-wiki, locator: Singh }
+related: [group-world-security-council]

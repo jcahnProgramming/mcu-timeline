@@ -1,0 +1,6 @@
+id: item-winter-soldiers-arm
+type: item
+name: The Winter Soldier’s metal arm
+description: A strong metal arm that can catch a thrown shield.
+source: { ref: source-mcu-wiki, locator: Winter Soldier's Prosthetic Arm }
+related: [group-winter-soldier-program]

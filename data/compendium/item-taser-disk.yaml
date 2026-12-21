@@ -1,0 +1,5 @@
+id: item-taser-disk
+type: item
+name: Taser disks
+description: Small discs that give a shock to whoever they stick to.
+source: { ref: source-mcu-wiki, locator: Taser Disk }

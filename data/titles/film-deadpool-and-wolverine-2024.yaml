@@ -256,7 +256,7 @@ segments:
       - { id: group-tva, type: mentioned }
       - { id: character-magneto, type: mentioned }
       - { id: character-punisher, type: mentioned }
-      - { id: character-quicksilver, type: mentioned }
+      - { id: character-quicksilver/10005, type: mentioned }
       - { id: character-mister-fantastic, type: mentioned }
       - { id: character-cyclops, type: mentioned }
       - { id: character-jean-grey, type: mentioned }

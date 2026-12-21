@@ -145,11 +145,11 @@ test('a range is in every year it covers, marked as continuing after its first',
   for (const year of [1942, 1946]) assert.ok(!segmentsFor(segments, year).includes(wartime), `${year}`)
   assert.deepEqual([1943, 1944, 1945].map((year) => relationTo(wartime, year)), ['here', 'continuing', 'continuing'])
   assert.equal(yearContents(segments, universes, 1944).summary, '1 segment · 1 continuing')
-  assert.equal(yearContents(segments, universes, 1945).summary, '3 segments · 1 continuing')
+  assert.equal(yearContents(segments, universes, 1945).summary, '4 segments · 1 continuing · 1 possible')
 })
 
 test('an approximate window says possible, never continuing, in every year it spans', () => {
-  for (const [year, all] of [[2014, 4], [2015, 1]] as const) {
+  for (const [year, all] of [[2014, 11], [2015, 1]] as const) {
     assert.equal(yearContents(segments, universes, year).summary, `${all} ${all === 1 ? 'segment' : 'segments'} · 1 possible`)
   }
   // Approximate, but within one year.
@@ -233,14 +233,14 @@ for (const [name, axis] of Object.entries(axes)) {
   }
 }
 
-// What is drawn at first. A stretch with a year as full as 2010 can count some of its parts in a "+N", its near neighbours
-// included, and nothing else does.
+// What is drawn at first. A stretch of a few years with more than ten parts in it can count some of them in a "+N", and
+// nothing else does: 2010, or the end of the war, where a year is only 3 px wide.
 // The log scale squeezes all the years since 2008 into a few pixels, so there it is the stretch that is full.
-test('at desktop width a real segment is only hidden behind a "+N" near a very full year', () => {
+test('at desktop width a real segment is only hidden behind a "+N" in a very full stretch', () => {
   for (const axis of [axes.eras, axes.lens]) {
     for (const { from, to, count } of checkLayout(firstView, axis, 1030).lanes.flatMap(({ more }) => more)) {
       const years = Array.from({ length: to - from + 7 }, (_, i) => segmentsFor(firstView, from - 3 + i).length)
-      assert.ok(Math.max(...years) > 5, `${count} hidden from ${from} to ${to}, near ${years}`)
+      assert.ok(years.reduce((a, b) => a + b) > 10, `${count} hidden from ${from} to ${to}, near ${years}`)
     }
   }
 })

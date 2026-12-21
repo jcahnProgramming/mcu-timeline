@@ -1,0 +1,8 @@
+id: character-garcia
+type: character
+name: Garcia
+description: A former soldier who goes to Sam Wilson’s support group.
+played_by: Angela Russo-Otstot
+emblem: { pattern: stripes }
+source: { ref: source-mcu-wiki, locator: Garcia (Veteran) }
+related: [character-falcon]

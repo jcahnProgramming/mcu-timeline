@@ -1,0 +1,7 @@
+id: item-falcons-wings
+type: item
+name: Falcon’s wings
+aliases: [EXO-7 Falcon]
+description: A backpack with folding metal wings and a jet engine.
+source: { ref: source-mcu-wiki, locator: EXO-7 Falcon }
+related: [character-falcon]

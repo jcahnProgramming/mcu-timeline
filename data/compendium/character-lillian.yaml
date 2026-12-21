@@ -1,0 +1,6 @@
+id: character-lillian
+type: character
+name: Lillian
+description: A woman in S.H.I.E.L.D.’s accounts department.
+source: { ref: source-mcu-wiki, locator: Lillian (Accounting) }
+related: [group-shield]

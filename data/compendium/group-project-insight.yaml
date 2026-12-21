@@ -1,0 +1,6 @@
+id: group-project-insight
+type: group
+name: Project Insight
+description: A S.H.I.E.L.D. plan for three flying warships that stop threats before they happen.
+source: { ref: source-mcu-wiki, locator: Project Insight }
+related: [group-shield, item-insight-helicarriers]

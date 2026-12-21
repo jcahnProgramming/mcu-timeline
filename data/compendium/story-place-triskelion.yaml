@@ -1,0 +1,6 @@
+id: story-place-triskelion
+type: place
+name: The Triskelion
+description: S.H.I.E.L.D.’s headquarters, on an island in Washington.
+source: { ref: source-mcu-wiki, locator: The Triskelion }
+related: [group-shield]

@@ -1,0 +1,6 @@
+id: story-place-dam-hideout
+type: place
+name: The hideout at the dam
+description: A secret underground base next to a dam.
+source: { ref: source-mcu-wiki, locator: S.H.I.E.L.D. Dam Facility }
+related: [character-nick-fury]

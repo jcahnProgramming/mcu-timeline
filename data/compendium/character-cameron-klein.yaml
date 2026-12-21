@@ -1,0 +1,7 @@
+id: character-cameron-klein
+type: character
+name: Cameron Klein
+description: A technician who works for S.H.I.E.L.D.
+played_by: Aaron Himelstein
+source: { ref: source-mcu-wiki, locator: Cameron Klein }
+related: [group-shield]

@@ -1,6 +1,24 @@
 id: character-quicksilver
 type: character
 name: Quicksilver
-description: A mutant who runs faster than the eye can follow.
+description: Someone who runs faster than the eye can follow. More than one version of him exists.
 emblem: { pattern: dots }
-source: { ref: source-mcu-wiki, locator: Quicksilver/Quicksilver Pruned }
+source: { ref: source-mcu-wiki, locator: Quicksilver }
+related: [character-scarlet-witch]
+variants:
+  - id: character-quicksilver/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Pietro Maximoff of the Sacred Timeline
+    description: A young man from Sokovia with a twin sister, Wanda.
+    played_by: Aaron Taylor-Johnson
+    emblem: { monogram: PM }
+    source: { ref: source-mcu-wiki, locator: Quicksilver }
+
+  - id: character-quicksilver/10005
+    universe: universe-earth-10005
+    introduced_by: none
+    name: Quicksilver of the Fox X-Men universe
+    description: A mutant who runs faster than the eye can follow.
+    emblem: { monogram: QS }
+    source: { ref: source-mcu-wiki, locator: Quicksilver/Quicksilver Pruned }

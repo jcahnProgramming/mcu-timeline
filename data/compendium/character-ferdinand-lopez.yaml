@@ -1,0 +1,7 @@
+id: character-ferdinand-lopez
+type: character
+name: Ferdinand Lopez
+description: A pirate who works with Batroc.
+played_by: Adetokumboh M’Cormack
+source: { ref: source-mcu-wiki, locator: Ferdinand Lopez }
+related: [character-batroc]

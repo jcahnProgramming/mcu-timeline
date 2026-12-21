@@ -1,0 +1,8 @@
+id: character-baron-strucker
+type: character
+name: Baron Strucker
+aliases: [Wolfgang von Strucker]
+description: A scientist who leads a part of Hydra in Europe.
+played_by: Thomas Kretschmann
+source: { ref: source-mcu-wiki, locator: Baron Strucker }
+related: [group-hydra]

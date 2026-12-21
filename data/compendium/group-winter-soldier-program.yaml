@@ -1,0 +1,7 @@
+id: group-winter-soldier-program
+type: group
+name: The Winter Soldier Program
+description: A secret plan to turn a prisoner into a perfect killer.
+emblem: { monogram: WSP }
+source: { ref: source-mcu-wiki, locator: The Winter Soldier Program }
+related: [group-hydra]

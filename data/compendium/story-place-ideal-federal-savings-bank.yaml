@@ -1,0 +1,6 @@
+id: story-place-ideal-federal-savings-bank
+type: place
+name: The Ideal Federal Savings Bank
+description: A closed bank in Washington with a big vault.
+source: { ref: source-mcu-wiki, locator: The Ideal Federal Savings Bank }
+related: [group-hydra]

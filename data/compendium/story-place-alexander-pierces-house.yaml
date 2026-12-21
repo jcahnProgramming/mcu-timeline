@@ -1,0 +1,6 @@
+id: story-place-alexander-pierces-house
+type: place
+name: Alexander Pierce’s house
+description: A smart house in Washington.
+source: { ref: source-mcu-wiki, locator: Alexander Pierce's Residence }
+related: [character-alexander-pierce]

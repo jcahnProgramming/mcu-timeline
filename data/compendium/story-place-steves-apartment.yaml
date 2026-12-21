@@ -1,0 +1,6 @@
+id: story-place-steves-apartment
+type: place
+name: Steve Rogers’s flat
+description: Where Steve Rogers lives in Washington.
+source: { ref: source-mcu-wiki, locator: Steve Rogers' Apartment }
+related: [character-captain-america]

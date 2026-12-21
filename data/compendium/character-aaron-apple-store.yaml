@@ -1,0 +1,6 @@
+id: character-aaron-apple-store
+type: character
+name: Aaron
+description: A helpful man who works in a computer shop.
+played_by: D.C. Pierson
+source: { ref: source-mcu-wiki, locator: Aaron (Apple Inc.) }

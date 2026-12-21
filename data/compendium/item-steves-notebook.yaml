@@ -1,0 +1,6 @@
+id: item-steves-notebook
+type: item
+name: Steve’s notebook
+description: A list of things Steve Rogers wants to catch up on.
+source: { ref: source-mcu-wiki, locator: "Captain America: The Winter Soldier" }
+related: [character-captain-america]
