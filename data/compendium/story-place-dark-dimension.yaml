@@ -1,0 +1,6 @@
+id: story-place-dark-dimension
+type: place
+name: The Dark Dimension
+description: A dimension where there is no time, ruled by Dormammu.
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [character-dormammu]

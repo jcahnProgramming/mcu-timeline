@@ -1,0 +1,7 @@
+id: group-zealots
+type: group
+name: Kaecilius’s followers
+aliases: [The Zealots]
+description: Sorcerers who left Kamar-Taj with Kaecilius, and draw power from the Dark Dimension.
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [character-kaecilius, character-dormammu]

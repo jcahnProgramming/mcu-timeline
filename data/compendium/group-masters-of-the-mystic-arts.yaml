@@ -1,0 +1,7 @@
+id: group-masters-of-the-mystic-arts
+type: group
+subtype: organisation
+name: The Masters of the Mystic Arts
+description: Sorcerers who protect Earth from dangers from other dimensions.
+source: { ref: source-wikipedia-mcu-teams, locator: Masters of the Mystic Arts }
+related: [story-place-kamar-taj, character-ancient-one]

@@ -521,3 +521,13 @@
   name: "Wikipedia: Peter Parker (Marvel Cinematic Universe)"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Peter_Parker_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-doctor-strange
+  name: "Wikipedia: Doctor Strange (2016 film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)
+
+- id: source-movie-locations-doctor-strange
+  name: "The Worldwide Guide to Movie Locations: Doctor Strange"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/d/Doctor-Strange.php

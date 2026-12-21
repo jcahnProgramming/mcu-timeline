@@ -1,0 +1,7 @@
+id: character-daniel-drumm
+type: character
+name: Daniel Drumm
+description: A Master of the Mystic Arts who guards the Sanctum in New York.
+played_by: Mark Anthony Brighton
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Daniel Drumm }
+related: [group-masters-of-the-mystic-arts, story-place-new-york-sanctum]

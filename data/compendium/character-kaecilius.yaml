@@ -1,0 +1,7 @@
+id: character-kaecilius
+type: character
+name: Kaecilius
+description: A sorcerer who turned against the Ancient One, his teacher, and leads a band of followers.
+played_by: Mads Mikkelsen
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [group-zealots, character-ancient-one, character-dormammu]

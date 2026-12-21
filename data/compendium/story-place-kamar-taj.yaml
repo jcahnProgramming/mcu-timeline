@@ -1,0 +1,6 @@
+id: story-place-kamar-taj
+type: place
+name: Kamar-Taj
+description: A hidden school of sorcery in Kathmandu, in Nepal.
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [group-masters-of-the-mystic-arts]

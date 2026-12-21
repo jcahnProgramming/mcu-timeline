@@ -1,0 +1,6 @@
+id: item-cloak-of-levitation
+type: item
+name: The Cloak of Levitation
+description: A red cloak that flies, and chooses who wears it.
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [character-doctor-strange]

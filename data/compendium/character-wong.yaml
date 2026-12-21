@@ -1,0 +1,7 @@
+id: character-wong
+type: character
+name: Wong
+description: A sorcerer who guards the library at Kamar-Taj.
+played_by: Benedict Wong
+source: { ref: source-wikipedia-doctor-strange, locator: Cast }
+related: [group-masters-of-the-mystic-arts, story-place-kamar-taj, character-doctor-strange]

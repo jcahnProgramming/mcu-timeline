@@ -16,9 +16,24 @@ const LABEL_ROWS = 8
 const MAX_ROWS = 16
 /**
  * A lane where every shape gets its label may be taller than that: then none is waiting for the room. The parts of one year
- * need a row each, however far you zoom in, and 2015 alone has 18.
+ * need a row each, however far you zoom in, so a lane whose busiest year has more than this may have a row for each, and a
+ * few to spare for the years either side. 2016 alone has 25.
  */
 const ALL_LABELLED_ROWS = 20
+const SPARE_ROWS = 4
+
+/** The most segments in any one year of the lane, counting a range or window in every year it covers. */
+function busiestYear(segments: Segment[]): number {
+  const counts = new Map<number, number>()
+  for (const segment of segments) {
+    const span = spanOf(segment)
+    if (!span) continue
+    // A long range shares each year with others, but only its own row: one count is enough past a few years.
+    const last = Math.min(span.end.year, span.start.year + 10)
+    for (let year = span.start.year; year <= last; year = nextYear(year)) counts.set(year, (counts.get(year) ?? 0) + 1)
+  }
+  return Math.max(0, ...counts.values())
+}
 const DIAMOND_WIDTH = 20
 const MIN_WIDTH = 22
 /**
@@ -108,7 +123,8 @@ function layOutLane(
 function layOutLane(
   lane: Lane, axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number, labelAll = false,
 ): Omit<LaneLayout, 'top'> | null {
-  const rows: Interval[][] = Array.from({ length: labelAll ? ALL_LABELLED_ROWS : MAX_ROWS }, () => [])
+  const allLabelled = Math.max(ALL_LABELLED_ROWS, busiestYear(lane.segments) + SPARE_ROWS)
+  const rows: Interval[][] = Array.from({ length: labelAll ? allLabelled : MAX_ROWS }, () => [])
   const isFree = (row: number, left: number, right: number) =>
     !rows[row]!.some(([l, r]) => l < right + SPACING && left < r + SPACING)
   /** Crossover lines that have been promised a clear way down from a row. */
@@ -193,7 +209,7 @@ function layOutLane(
     let row: number | null = null
     for (const line of lines.down.has(segment) ? [left * width, null] : [null]) {
       for (const option of options) {
-        row = claimRow(option.left, option.right, line, bare.includes(option) ? MAX_ROWS : labelAll ? ALL_LABELLED_ROWS : LABEL_ROWS)
+        row = claimRow(option.left, option.right, line, bare.includes(option) ? MAX_ROWS : labelAll ? allLabelled : LABEL_ROWS)
         chosen = option
         if (row !== null) break
       }

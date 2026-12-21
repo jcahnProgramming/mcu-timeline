@@ -1,0 +1,7 @@
+id: item-eye-of-agamotto
+type: item
+name: The Eye of Agamotto
+description: A pendant that holds an Infinity Stone, made by the first great sorcerer of Earth.
+emblem: { monogram: EYE }
+source: { ref: source-wikipedia-infinity-stones, locator: Time Stone }
+related: [item-time-stone, story-place-kamar-taj]

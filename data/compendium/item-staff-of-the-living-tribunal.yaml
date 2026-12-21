@@ -1,0 +1,6 @@
+id: item-staff-of-the-living-tribunal
+type: item
+name: The Staff of the Living Tribunal
+description: The staff that Karl Mordo fights with.
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Karl Mordo }
+related: [character-mordo]

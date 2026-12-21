@@ -1,0 +1,6 @@
+id: story-place-london-sanctum
+type: place
+name: The London Sanctum
+description: One of three buildings whose power shields Earth from other dimensions.
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [story-place-new-york-sanctum, story-place-hong-kong-sanctum]

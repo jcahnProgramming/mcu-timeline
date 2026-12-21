@@ -1,0 +1,7 @@
+id: character-dormammu
+type: character
+name: Dormammu
+description: A huge being who rules the Dark Dimension and wants to swallow other worlds into it.
+emblem: { monogram: DMM }
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Dormammu }
+related: [story-place-dark-dimension]

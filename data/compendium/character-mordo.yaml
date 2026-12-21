@@ -1,0 +1,8 @@
+id: character-mordo
+type: character
+name: Karl Mordo
+aliases: [Mordo]
+description: A sorcerer at Kamar-Taj who trains new students, and holds hard to the rules.
+played_by: Chiwetel Ejiofor
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Karl Mordo }
+related: [group-masters-of-the-mystic-arts, character-ancient-one, item-staff-of-the-living-tribunal]

@@ -1,0 +1,7 @@
+id: character-nicodemus-west
+type: character
+name: Nicodemus West
+description: A surgeon in New York who competes with Stephen Strange.
+played_by: Michael Stuhlbarg
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Nicodemus West }
+related: [character-doctor-strange]

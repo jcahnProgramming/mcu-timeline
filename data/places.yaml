@@ -2232,3 +2232,106 @@
     longitude: -18.8
     source: { ref: source-wikipedia-coordinates, locator: Hafursey }
   note: A mountain on the sands east of Vík.
+
+- id: place-pashupatinath-temple
+  name: Pashupatinath Temple
+  kind: on-location
+  city: Kathmandu
+  region: Bagmati
+  country: Nepal
+  coordinates:
+    latitude: 27.70972
+    longitude: 85.34861
+    source: { ref: source-wikipedia-coordinates, locator: Pashupatinath Temple }
+
+- id: place-swayambhunath
+  name: Swayambhunath
+  kind: on-location
+  city: Kathmandu
+  region: Bagmati
+  country: Nepal
+  coordinates:
+    latitude: 27.715
+    longitude: 85.29
+    source: { ref: source-wikipedia-coordinates, locator: Swayambhunath }
+
+- id: place-patan-durbar-square
+  name: Patan Durbar Square
+  kind: on-location
+  city: Lalitpur
+  region: Bagmati
+  country: Nepal
+  coordinates:
+    latitude: 27.6734
+    longitude: 85.325
+    source: { ref: source-wikipedia-coordinates, locator: Patan Durbar Square }
+
+- id: place-thamel
+  name: Thamel
+  kind: on-location
+  city: Kathmandu
+  region: Bagmati
+  country: Nepal
+  coordinates:
+    latitude: 27.71516
+    longitude: 85.31022
+    source: { ref: source-wikipedia-coordinates, locator: Thamel }
+  note: A district of narrow streets. The pin is the middle of it.
+
+- id: place-exeter-college-oxford
+  name: Exeter College, Oxford
+  kind: on-location
+  city: Oxford
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.753871
+    longitude: -1.256046
+    source: { ref: source-wikipedia-coordinates, locator: "Exeter College, Oxford" }
+  note: The scene was filmed in the chapel. The pin is the college.
+
+- id: place-great-scotland-yard
+  name: Great Scotland Yard
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.5064
+    longitude: -0.1256
+    source: { ref: source-wikipedia-coordinates, locator: Great Scotland Yard }
+
+- id: place-whitehall-court
+  name: Whitehall Court
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.5057
+    longitude: -0.1241
+    source: { ref: source-wikipedia-coordinates, locator: Whitehall Court }
+
+- id: place-northumberland-avenue
+  name: Northumberland Avenue
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.5068
+    longitude: -0.1242
+    source: { ref: source-wikipedia-coordinates, locator: Northumberland Avenue }
+  note: The pin is the street.
+
+- id: place-citypoint-london
+  name: CityPoint
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.51944
+    longitude: -0.08944
+    source: { ref: source-wikipedia-coordinates, locator: CityPoint }
+  note: An office tower at 1 Ropemaker Street, in the City of London.

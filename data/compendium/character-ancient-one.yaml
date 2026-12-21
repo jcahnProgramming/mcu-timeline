@@ -1,0 +1,7 @@
+id: character-ancient-one
+type: character
+name: The Ancient One
+description: A sorcerer of great age who leads the Masters of the Mystic Arts and teaches at Kamar-Taj.
+played_by: Tilda Swinton
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ancient One }
+related: [group-masters-of-the-mystic-arts, story-place-kamar-taj, character-doctor-strange]

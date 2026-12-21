@@ -1,0 +1,6 @@
+id: story-place-hong-kong-sanctum
+type: place
+name: The Hong Kong Sanctum
+description: One of three buildings whose power shields Earth from other dimensions.
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [story-place-new-york-sanctum, story-place-london-sanctum]

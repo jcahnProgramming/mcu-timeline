@@ -1,0 +1,7 @@
+id: story-place-new-york-sanctum
+type: place
+name: The New York Sanctum
+aliases: [The Sanctum Sanctorum]
+description: A house of sorcerers in Greenwich Village, one of three buildings that shield Earth from other dimensions.
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [story-place-london-sanctum, story-place-hong-kong-sanctum, group-masters-of-the-mystic-arts]

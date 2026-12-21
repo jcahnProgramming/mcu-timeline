@@ -1,0 +1,8 @@
+id: item-ancient-ones-book
+type: item
+subtype: book
+name: The Ancient One’s book
+aliases: [The Book of Cagliostro]
+description: An old book of spells in the library at Kamar-Taj.
+source: { ref: source-movie-locations-doctor-strange }
+related: [character-ancient-one, story-place-kamar-taj]

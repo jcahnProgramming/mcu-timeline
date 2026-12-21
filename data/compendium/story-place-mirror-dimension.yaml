@@ -1,0 +1,6 @@
+id: story-place-mirror-dimension
+type: place
+name: The Mirror Dimension
+description: A copy of the world that sorcerers can step into, where nothing they break is broken in the real one.
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [group-masters-of-the-mystic-arts]

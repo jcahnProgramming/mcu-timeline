@@ -1,0 +1,7 @@
+id: character-jonathan-pangborn
+type: character
+name: Jonathan Pangborn
+description: A man who could not walk until he went to Kamar-Taj, and walks again.
+played_by: Benjamin Bratt
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [story-place-kamar-taj]

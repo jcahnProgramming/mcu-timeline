@@ -1,0 +1,7 @@
+id: character-christine-palmer
+type: character
+name: Christine Palmer
+description: An emergency surgeon in New York who works with Stephen Strange, and once loved him.
+played_by: Rachel McAdams
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Christine Palmer }
+related: [character-doctor-strange]

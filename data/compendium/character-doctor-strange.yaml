@@ -3,4 +3,18 @@ type: character
 name: Doctor Strange
 aliases: [Stephen Strange]
 description: A surgeon who became one of Earth’s most powerful sorcerers.
+played_by: Benedict Cumberbatch
 source: { ref: source-mcu-wiki, locator: Doctor Strange }
+bio:
+  - revealed_by: none
+    text: >-
+      Stephen Strange is a proud and brilliant brain surgeon in New York, until a car crash ruins his hands. He goes
+      to Nepal looking for a cure.
+    source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+  - revealed_by: film-doctor-strange-2016
+    text: >-
+      At {Kamar-Taj|story-place-kamar-taj} {the Ancient One|character-ancient-one} teaches him sorcery. When she is
+      killed, he uses {the Eye of Agamotto|item-eye-of-agamotto} to turn back time, and tricks
+      {Dormammu|character-dormammu} into leaving Earth alone. Then he settles in
+      {the New York Sanctum|story-place-new-york-sanctum} to guard it.
+    source: { ref: source-wikipedia-doctor-strange, locator: Plot }

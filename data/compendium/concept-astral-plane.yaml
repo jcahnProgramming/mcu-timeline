@@ -1,0 +1,6 @@
+id: concept-astral-plane
+type: concept
+name: The astral plane
+description: A place the mind can go when it leaves the body.
+source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+related: [character-ancient-one]
