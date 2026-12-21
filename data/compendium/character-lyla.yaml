@@ -1,0 +1,7 @@
+id: character-lyla
+type: character
+name: Lyla
+description: A computer helper with a face, who works with Miguel O’Hara.
+played_by: Greta Lee
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-spider-man]

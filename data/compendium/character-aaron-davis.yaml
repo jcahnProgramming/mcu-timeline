@@ -2,5 +2,21 @@ id: character-aaron-davis
 type: character
 name: Aaron Davis
 description: A small-time criminal in Queens who is shopping for a gun.
-played_by: Donald Glover
 source: { ref: source-mcu-wiki, locator: Aaron Davis }
+variants:
+  - id: character-aaron-davis/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Aaron Davis of the Sacred Timeline
+    description: A small-time criminal in Queens who is shopping for a gun.
+    played_by: Donald Glover
+    source: { ref: source-mcu-wiki, locator: Aaron Davis }
+
+  - id: character-aaron-davis/1610
+    universe: universe-spider-verse-earth-1610
+    introduced_by: none
+    name: Aaron Davis of Miles’s world
+    aliases: [{ name: The Prowler, revealed_by: film-spider-man-into-the-spider-verse-2018 }]
+    description: Miles Morales’s uncle, who takes him painting in an old subway station.
+    played_by: Mahershala Ali
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }

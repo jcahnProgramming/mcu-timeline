@@ -1,4 +1,5 @@
 // A film, series, season or episode: every part of it, where each was filmed, who says so, and how to catch up.
+import { Fragment } from 'react'
 import { Link, useParams } from 'react-router'
 import type { Core } from '../data/files.ts'
 import { formatMinutes, formatRuntime, inOrder, runtimeOf } from '../checklist/outline.ts'
@@ -13,10 +14,11 @@ import { Meanings } from '../components/Meanings.tsx'
 import { PageTabs, useTab, type Tab } from '../components/PageTabs.tsx'
 import { Source } from '../components/Source.tsx'
 import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
-import { formatDay, formatPrecision, formatSegmentDate, formatYears } from '../data/formatDate.ts'
+import { formatDay, formatMonth, formatPrecision, formatSegmentDate, formatYears } from '../data/formatDate.ts'
 import { fullName, KIND_NAMES, SCOPE_NAMES } from '../data/names.ts'
+import { CANON_STATUSES, VERBS } from '../data/kinds.ts'
 import {
-  filmingOf, findTitle, listSegments, loadCatalog, type Citation, type Filming, type Found, type Segment, type Watchable,
+  filmingOf, findTitle, listSegments, loadCatalog, titleFacts, type TitleFacts, type Citation, type Filming, type Found, type Segment, type Watchable,
 } from '../data/queries.ts'
 import { RecapList } from '../recaps/RecapList.tsx'
 import { recapsForAll } from '../recaps/recaps.ts'
@@ -33,6 +35,9 @@ import './detail.css'
 
 function load(db: Core, { id }: Found) {
   const catalog = loadCatalog(db)
+  // A comic run is ticked by its issues, so it has none of its own: its page lists them.
+  const asRun = titleFacts(db, id)
+  if (asRun?.run) return { shape: 'run' as const, id, catalog, facts: asRun }
   const items = catalog.watchables
     .filter((item) => [item.id, item.titleId, item.episode?.seasonId].includes(id))
     .sort((a, b) => (a.episode?.season ?? 0) - (b.episode?.season ?? 0) || (a.episode?.number ?? 0) - (b.episode?.number ?? 0))
@@ -41,16 +46,16 @@ function load(db: Core, { id }: Found) {
     .filter(({ watchableId }) => order.has(watchableId))
     .sort((a, b) => order.get(a.watchableId)! - order.get(b.watchableId)! || a.part - b.part)
   const story = inOrder(catalog.watchables.filter(({ storyOrder }) => storyOrder), 'story')
-  return { id, catalog, items, segments, story }
+  return { shape: 'title' as const, id, catalog, items, segments, story, facts: titleFacts(db, items[0]!.titleId)! }
 }
-type Loaded = ReturnType<typeof load>
+type Loaded = Extract<ReturnType<typeof load>, { shape: 'title' }>
 
 export function TitlePage() {
   // A splat, because season and episode ids contain slashes: series-loki/s01/e01.
   const { '*': id = '' } = useParams()
   return (
     <DetailPage id={id} source={useCore(itself)} find={findTitle} load={load} what="title">
-      {(loaded) => <TitleView key={loaded.id} {...loaded} />}
+      {(loaded) => (loaded.shape === 'run' ? <RunView key={loaded.id} {...loaded} /> : <TitleView key={loaded.id} {...loaded} />)}
     </DetailPage>
   )
 }
@@ -62,7 +67,7 @@ function setIn(segments: Segment[]): string | null {
   return `Set ${formatYears(Math.min(...spans.map(({ start }) => start.year)), Math.max(...spans.map(({ end }) => end.year)))}`
 }
 
-function TitleView({ id, catalog, items, segments, story }: Loaded) {
+function TitleView({ id, catalog, items, segments, story, facts: about }: Loaded) {
   const { shield } = useShield()
   const watching = useWatched(catalog)
   const first = items[0]!
@@ -91,10 +96,17 @@ function TitleView({ id, catalog, items, segments, story }: Loaded) {
   ]
   const tab = useTab(tabs)
   const all = watched === ids.length
+  const verb = VERBS[first.verb]
+  const length =
+    first.verb === 'read'
+      ? single && first.pages !== null ? countLabel(first.pages, 'page') : single ? 'Pages unknown' : formatRuntime(runtimeOf(items))
+      : first.verb === 'play' ? null
+        : single ? (first.runtimeMinutes === null ? 'Runtime unknown' : formatMinutes(first.runtimeMinutes)) : formatRuntime(runtimeOf(items))
   const facts = [
     place >= 0 && `#${place + 1} of ${story.length} in story order so far`,
-    single ? `Released ${formatDay(first.releaseDate)}` : `${countLabel(items.length, 'episode')} entered`,
-    single ? (first.runtimeMinutes === null ? 'Runtime unknown' : formatMinutes(first.runtimeMinutes)) : formatRuntime(runtimeOf(items)),
+    single ? `${first.verb === 'read' ? 'Published' : 'Released'} ${formatDay(first.releaseDate)}` : `${countLabel(items.length, 'episode')} entered`,
+    about.issue?.coverDate && `Cover date ${formatMonth(about.issue.coverDate)}`,
+    length,
     setIn(segments),
   ].filter(Boolean)
 
@@ -113,27 +125,32 @@ function TitleView({ id, catalog, items, segments, story }: Loaded) {
             {lanes.map((universe) => <li key={universe.id}><LaneCode lane={laneStyle(universe)} /> {universe.name}</li>)}
             <li>{level === 'title' ? KIND_NAMES[kind] : level}</li>
             <li>{SCOPE_NAMES[scope]}</li>
+            <li className="canon-badge">{about.canonSet.name}</li>
           </ul>
           {level !== 'title' && (
             <p className="title-of">{titleName}{level === 'episode' && `, season ${episode!.season} episode ${episode!.number}`}</p>
           )}
+          {about.issue && <IssueOf issue={about.issue} />}
           <h1 className="disp">{name}</h1>
           <p className="mono title-facts">{facts.join(' · ')}</p>
+          <CanonLine facts={about} />
         </div>
         <div className="title-side">
           <button
             type="button" className={all ? 'bt title-watched' : 'bt bt-primary title-watched'}
             aria-pressed={all || (watched > 0 && 'mixed')}
-            aria-label={single ? `Mark ${fullName(first)} watched` : `Mark all of ${level === 'season' ? `${titleName} ${name}` : name} watched`}
+            aria-label={single ? `Mark ${fullName(first)} ${verb.done}` : `Mark all of ${level === 'season' ? `${titleName} ${name}` : name} ${verb.done}`}
             onClick={() => watching.mark(ids, !all)}
           >
-            <span aria-hidden="true">✓ {all ? (single ? 'Watched' : 'All watched') : single ? 'Mark watched' : 'Mark all watched'}</span>
+            <span aria-hidden="true">✓ {all ? (single ? verb.Done : `All ${verb.done}`) : single ? `Mark ${verb.done}` : `Mark all ${verb.done}`}</span>
           </button>
-          {!single && <p className="title-count mono muted">{watched === 0 ? 'None' : watched} of {ids.length} watched</p>}
-          <p className="title-stream">
-            <span className="cap">Stream</span>{' '}
-            {streaming.length === 0 ? <span className="stream stream-none">Not entered</span> : streaming.map((service) => <span key={service} className="stream">{service}</span>)}
-          </p>
+          {!single && <p className="title-count mono muted">{watched === 0 ? 'None' : watched} of {ids.length} {verb.done}</p>}
+          {first.verb === 'watch' && (
+            <p className="title-stream">
+              <span className="cap">Stream</span>{' '}
+              {streaming.length === 0 ? <span className="stream stream-none">Not entered</span> : streaming.map((service) => <span key={service} className="stream">{service}</span>)}
+            </p>
+          )}
         </div>
       </header>
 
@@ -156,6 +173,7 @@ function TitleView({ id, catalog, items, segments, story }: Loaded) {
               {place >= 0 && <Neighbours before={story[place - 1]} next={story[place + 1]} />}
             </section>
             <InThisStory id={id} titleId={titleId} name={name} segments={segments} recaps={recaps.length} />
+            {level === 'title' && <Credits credits={about.credits} />}
           </div>
         )}
         {tab === 'episodes' && <Episodes items={items} level={level} watching={watching} />}
@@ -226,6 +244,88 @@ function TitleView({ id, catalog, items, segments, story }: Loaded) {
           universes={catalog.universes.filter(({ id }) => lanes.some((lane) => lane.id === id))}
         />
       )}
+    </div>
+  )
+}
+
+/** "The Amazing Spider-Man, vol. 1, #15", leading to the run's page. */
+function IssueOf({ issue }: { issue: NonNullable<TitleFacts['issue']> }) {
+  return (
+    <p className="title-of">
+      <Link to={`/title/${issue.run.id}`}>{issue.run.name}</Link>, vol. {issue.run.volume}, #{issue.number}
+    </p>
+  )
+}
+
+/** Where it stands as canon, and who says so. Shown for every title, so a tie-in never passes as the main story unremarked. */
+function CanonLine({ facts: { canon, canonSet } }: { facts: TitleFacts }) {
+  return (
+    <div className="title-canon">
+      <p>
+        <span className="canon-badge">{CANON_STATUSES[canon.status]}</span>{' '}
+        <span className="muted">· {canon.status === 'core' ? canonSet.name : `listed under ${canonSet.name}`}</span>
+      </p>
+      {canon.note && <p className="title-canon-note">{canon.note}</p>}
+      <p className="cell-sub">Source: <Source cite={canon} /></p>
+    </div>
+  )
+}
+
+/** Credits as text, in the order they are billed. Nothing when none are entered. */
+function Credits({ credits }: { credits: TitleFacts['credits'] }) {
+  if (credits.length === 0) return null
+  const roles = Map.groupBy(credits, ({ role }) => role)
+  return (
+    <section className="panel detail-card" aria-labelledby="credits">
+      <h2 id="credits" className="disp section-title">Credits</h2>
+      <dl className="entry-facts">
+        {[...roles].map(([role, people]) => <Fragment key={role}><dt>{role}</dt><dd>{people.map(({ name }) => name).join(', ')}</dd></Fragment>)}
+      </dl>
+    </section>
+  )
+}
+
+/** A comic run: its issues in the order they came out, each with its own page. */
+function RunView({ catalog, facts }: Extract<ReturnType<typeof load>, { shape: 'run' }>) {
+  const watching = useWatched(catalog)
+  const issues = facts.run!.issues
+  return (
+    <div className="page">
+      <nav aria-label="Breadcrumb" className="crumbs">
+        <Link to="/">Timeline</Link> <span aria-hidden="true">/</span> <span>{facts.name}</span>
+      </nav>
+      <header className="panel-reg detail-head title-head">
+        <div>
+          <ul className="badges" aria-label="Type">
+            <li>{KIND_NAMES[facts.kind]}</li>
+            <li className="canon-badge">{facts.canonSet.name}</li>
+          </ul>
+          <h1 className="disp">{facts.name}</h1>
+          <p className="mono title-facts">
+            {[`Volume ${facts.run!.volume}`, facts.run!.publisher, `${countLabel(issues.length, 'issue')} entered`].filter(Boolean).join(' · ')}
+          </p>
+          <CanonLine facts={facts} />
+        </div>
+      </header>
+      <section className="detail-section title-narrow" aria-labelledby="issues">
+        <h2 id="issues" className="disp section-title">Issues</h2>
+        {issues.length === 0 ? (
+          <NotEnteredYet as="h3">Nobody has entered an issue of {facts.name} yet.</NotEnteredYet>
+        ) : (
+          <ul className="panel detail-rows">
+            {issues.map((item) => (
+              <li key={item.id} className="run-issue">
+                <Tick label={`Mark ${item.name} read`} state={watching.ids.has(item.id) ? 'all' : 'none'} onChange={(on) => watching.mark([item.id], on)} />
+                <span>
+                  <Link to={`/title/${item.id}`}>#{item.issue!.number} · {item.name}</Link>
+                  <span className="cell-sub mono"> {formatDay(item.releaseDate)}{item.pages !== null && ` · ${countLabel(item.pages, 'page')}`}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <Credits credits={facts.credits} />
     </div>
   )
 }

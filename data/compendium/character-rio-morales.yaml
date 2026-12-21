@@ -1,0 +1,7 @@
+id: character-rio-morales
+type: character
+name: Rio Morales
+description: Miles Morales’s mother, a nurse.
+played_by: Luna Lauren Vélez
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-spider-man, character-jefferson-davis]

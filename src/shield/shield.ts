@@ -98,11 +98,14 @@ export const hidesVariant = (shield: Shield, { id, introducedBy }: Pick<Entry, '
 export function shieldEntry(entry: Entry, shield: Shield, names: Compendium['watchableNames']): ShownEntry {
   const { id, type, subtype, parentId, introducedBy, promoted, descriptionRevealedBy } = entry
   const kept = { id, type, subtype, parentId, introducedBy, promoted, descriptionRevealedBy }
+  // Where a variant is from would say what it is: a hidden one has no universe and no canon set of its own.
+  const places = { homes: entry.homes, canonSets: entry.canonSets }
   const shows = (part: string, revealedBy: string | null) => revealedBy === null || !isHidden(shield, part, [revealedBy])
   if (hidesVariant(shield, entry)) {
     return {
       ...kept,
       hidden: true,
+      homes: [], canonSets: [],
       name: `A variant from ${names.get(introducedBy!) ?? 'another title'}`,
       description: null, aliases: [], universe: null, emblem: HIDDEN_EMBLEM, image: null, variants: [],
     }
@@ -110,6 +113,7 @@ export function shieldEntry(entry: Entry, shield: Shield, names: Compendium['wat
   const described = shows(`${id}#description`, descriptionRevealedBy)
   return {
     ...kept,
+    ...places,
     hidden: false,
     name: entry.name,
     universe: entry.universe,

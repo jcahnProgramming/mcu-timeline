@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useState } from 'react'
 import { savedTimeline } from '../checklist/store.ts'
 import { Meanings } from '../components/Meanings.tsx'
 import { PopPanel } from '../components/PopPanel.tsx'
-import type { Universe } from '../data/queries.ts'
+import type { CanonSet, Segment, Universe } from '../data/queries.ts'
 import type { Screen } from '../useScreen.ts'
 import { AXIS_KINDS, type AxisKind } from './axis.ts'
 import { CalmKey, Key } from './Key.tsx'
@@ -17,8 +17,10 @@ const AXIS_NAMES: Record<AxisKind, string> = { eras: 'Era breaks', log: 'Log sca
 
 export type ZoomControls = { canZoomIn: boolean; canZoomOut: boolean; by: (direction: -1 | 1) => void; fit: () => void }
 
-export function ViewOptions({ mode, view, lanes, shown, universes, present, axisKind, onAxis, zoom }: {
+export function ViewOptions({ mode, view, lanes, shown, universes, present, axisKind, onAxis, zoom, picker }: {
   mode: Screen
+  /** What the universe checks need beyond the lanes: every canon set, universe and segment. */
+  picker: { canonSets: CanonSet[]; universes: Universe[]; segments: Segment[] }
   view: TimelineView
   lanes: Lane[]
   shown: Lane[]
@@ -71,12 +73,12 @@ export function ViewOptions({ mode, view, lanes, shown, universes, present, axis
         </div>
         <p className="muted">Everything is the full timeline: every universe and every label at once.</p>
       </section>
-      {lanes.length > 1 && (
+      {(lanes.length > 1 || picker.canonSets.length > 1) && (
         <section>
           <h2 className="cap">Universes</h2>
           {view.everything
-            ? <p className="muted">Everything always shows all {lanes.length}.</p>
-            : <UniverseChecks lanes={lanes} shown={shown} />}
+            ? <p className="muted">Everything always shows all {lanes.length} in the canon sets you have added.</p>
+            : <UniverseChecks lanes={lanes} shown={shown} {...picker} />}
         </section>
       )}
       {mode === 'desktop' && (

@@ -1,0 +1,7 @@
+id: character-tombstone
+type: character
+name: Tombstone
+description: The Kingpin’s silent, heavily armed bodyguard in Miles Morales’s world.
+played_by: Marvin “Krondon” Jones III
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-wilson-fisk]

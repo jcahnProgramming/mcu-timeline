@@ -1,0 +1,8 @@
+id: character-olivia-octavius
+type: character
+name: Olivia Octavius
+aliases: [{ name: Doctor Octopus, revealed_by: film-spider-man-into-the-spider-verse-2018 }, Liv]
+description: The head scientist of Alchemax in Miles Morales’s world.
+played_by: Kathryn Hahn
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [group-alchemax, character-wilson-fisk]

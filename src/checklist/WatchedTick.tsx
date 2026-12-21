@@ -1,3 +1,4 @@
+import { VERBS } from '../data/kinds.ts'
 import { loadCatalog, type Catalog } from '../data/queries.ts'
 import { useCore } from '../data/useDatabase.ts'
 import { useWatched } from './store.ts'
@@ -12,5 +13,6 @@ export function WatchedTick({ id, name }: { id: string; name: string }) {
 
 function Ready({ catalog, id, name }: { catalog: Catalog; id: string; name: string }) {
   const { ids, mark } = useWatched(catalog)
-  return <Tick label={`Mark ${name} watched`} state={ids.has(id) ? 'all' : 'none'} onChange={(on) => mark([id], on)} />
+  const item = catalog.watchables.find((one) => one.id === id)
+  return <Tick label={`Mark ${name} ${item ? VERBS[item.verb].done : 'watched'}`} state={ids.has(id) ? 'all' : 'none'} onChange={(on) => mark([id], on)} />
 }

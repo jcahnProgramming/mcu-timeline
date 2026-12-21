@@ -8,11 +8,16 @@ import { buildLanes, DESIGN_LANES } from '../src/timeline/lanes.ts'
 import { labelLimits, layOut, rowTop } from '../src/timeline/layout.ts'
 import { countLabel, edgeYears, nearestYear, relationTo, segmentsFor, spineRows, stepYear, yearContents } from '../src/timeline/years.ts'
 import { syntheticSegments } from './fixtures/synthetic-segments.ts'
+import { CALM_VIEW, segmentInView, setsInView, universesInView } from '../src/timeline/view.ts'
 import { loadSplit } from './fixtures/split-data.ts'
 
 const { core: db } = await loadSplit(join(import.meta.dirname, '..', 'data'))
 const segments = listSegments(db)
 const universes = listUniverses(db)
+/** What the timeline draws before anyone adds a canon set: the MCU, and what Marvel counts as MCU. */
+const inView = setsInView(db.catalog.canonSets, CALM_VIEW)
+const firstView = segments.filter((segment) =>
+  segmentInView(segment, inView, new Set(universesInView(universes, inView, CALM_VIEW).map(({ id }) => id))))
 
 /** The formula in design/README.md §1, on a 1000 px plot. */
 const readme = (y: number) =>
@@ -84,19 +89,22 @@ test('every universe in the data has a lane in the design', () => {
 
 test('lanes follow the data, and every segment is in exactly one', () => {
   const lanes = buildLanes(universes, segments)
-  assert.deepEqual(lanes.map(({ code }) => code), ['616', 'LOKI', '10005', '∞', '?'])
+  assert.deepEqual(lanes.map(({ code }) => code), ['616', 'LOKI', '10005', '∞', 'SV', 'C616', '?'])
   assert.equal(lanes.reduce((sum, lane) => sum + lane.segments.length, 0), segments.length)
-  const unknown = buildLanes([...universes, { id: 'universe-new', name: 'Some New Place', kind: 'universe', description: 'A test' }], segments)
+  const unknown = buildLanes([...universes, { ...universes[0]!, id: 'universe-new', name: 'Some New Place', description: 'A test' }], segments)
   assert.ok(unknown.some(({ code, token }) => code === 'SNP' && token === '--ink'))
 })
 
 test('a year holds what covers it, and entries with no year are in none', () => {
-  assert.deepEqual(segmentsFor(segments, 2024).map(({ id }) => id).sort(), [
+  assert.deepEqual(segmentsFor(firstView, 2024).map(({ id }) => id).sort(), [
     'film-deadpool-and-wolverine-2024/wades-world', 'film-eternals-2021/emergence',
   ])
+  assert.equal(segmentsFor(segments, 2024).length, 2 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
   assert.equal(segmentsFor(segments, 2010).length, 0)
   assert.equal(segmentsFor(segments, 'outside-time').length, 3)
-  assert.equal(segmentsFor(segments, 'undated').length, 1)
+  assert.equal(segmentsFor(segments, 'undated').length, 1 + 2)
+  assert.deepEqual(segmentsFor(segments, 'sliding').map(({ id }) => id), ['comic-amazing-fantasy-1962-15/spider-man'])
+  assert.equal(segmentsFor(firstView, 'sliding').length + segmentsFor(firstView, 'undated').length, 1)
   assert.equal(nearestYear(edgeYears(segments), 2021), 2018)
 })
 
@@ -223,14 +231,15 @@ for (const [name, axis] of Object.entries(axes)) {
   }
 }
 
+// What is drawn at first. With every canon set added, a busy year can count some of its parts in a "+N", as it may.
 test('at desktop width every real segment is drawn, none hidden behind a "+N"', () => {
   for (const axis of [axes.eras, axes.log, axes.lens]) {
-    assert.ok(checkLayout(segments, axis, 1030).lanes.every(({ more }) => more.length === 0))
+    assert.ok(checkLayout(firstView, axis, 1030).lanes.every(({ more }) => more.length === 0))
   }
 })
 
 test('at desktop width every real segment has its label, and none is cut short', () => {
-  const { lanes } = checkLayout(segments, axes.eras, 1030)
+  const { lanes } = checkLayout(firstView, axes.eras, 1030)
   for (const { marks } of lanes) {
     for (const { segment, label, text, labelWidth } of marks) {
       assert.ok(label !== 'none' && measure(text) <= labelWidth, segment.id)

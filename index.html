@@ -27,7 +27,9 @@
         var percent = 100
         try {
           var saved = JSON.parse(localStorage.getItem('mcu-timeline:size'))
-          if (saved && saved.version === 1 && [85, 90, 100, 110, 125, 150].indexOf(saved.percent) >= 0) percent = saved.percent
+          // Version 1 went up to 150%: anything above 100 comes down to it, as src/size.ts converts it.
+          var stored = saved && saved.version === 1 && typeof saved.percent === 'number' && saved.percent > 100 ? 100 : saved && saved.percent
+          if (saved && (saved.version === 1 || saved.version === 2) && [70, 75, 80, 85, 90, 95, 100].indexOf(stored) >= 0) percent = stored
         } catch (error) {}
         if (percent !== 100) root.style.fontSize = percent + '%'
         function fit() {

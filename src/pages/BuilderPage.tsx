@@ -99,6 +99,9 @@ function Chips({ group, filters, catalog, onChange }: {
         {group.options.map(({ id, name }, i) => {
           const titles = titleCount(catalog.watchables.filter((item) => hasOption(item, group.id, id)))
           const choice = choices[i]!
+          // A canon set left alone keeps its default: the MCU in, the others out, apart from what Marvel counts as MCU.
+          const set = group.id === 'sets' ? catalog.canonSets.find((one) => one.id === id) : undefined
+          const byDefault = set && choice === 'any' ? (set.on ? 'in to start with' : 'not added') : null
           return (
             <button
               key={id}
@@ -106,11 +109,11 @@ function Chips({ group, filters, catalog, onChange }: {
               className={`chip chip-${choice}`}
               // aria-pressed only knows pressed or not, so the name carries which of the three it is.
               aria-pressed={choice === 'in'}
-              aria-label={`${name}, ${titles === 0 ? 'none entered yet' : countLabel(titles, 'title')}: ${CHOICE_NAMES[choice]}`}
+              aria-label={`${name}, ${titles === 0 ? 'none entered yet' : countLabel(titles, 'title')}: ${byDefault ?? CHOICE_NAMES[choice]}`}
               onClick={() => onChange(group.id, id, name)}
             >
               <span aria-hidden="true">{CHOICE_MARKS[choice]}</span>
-              <span className="chip-name">{name}</span>
+              <span className="chip-name">{name}{byDefault && <span className="chip-default"> · {byDefault}</span>}</span>
               <span className={titles === 0 ? 'chip-none' : 'mono'}>{titles === 0 ? 'none yet' : titles}</span>
             </button>
           )
@@ -274,14 +277,14 @@ function Builder({ catalog }: { catalog: Catalog }) {
   const explanation = useRef<HTMLDivElement>(null)
   const [announcement, setAnnouncement] = useState('')
 
-  const items = matching(catalog.watchables, filters)
+  const items = matching(catalog.watchables, filters, catalog.canonSets)
   const totals = totalsOf(items)
   const ordered = inOrder(items, filters.order)
   const { ids: watchedIds } = useWatched(catalog)
   const unplaced = items.filter(({ storyOrder }) => !storyOrder).length
   const isPreset = (preset: Filters) => sameFilters(filters, { ...preset, order: filters.order })
   const changes = choiceNames(selection, catalog)
-  const letThrough = new Set(matchingChips(catalog.watchables, filters).map(({ titleId }) => titleId))
+  const letThrough = new Set(matchingChips(catalog.watchables, filters, catalog.canonSets).map(({ titleId }) => titleId))
   const shows = showsIn(catalog)
   const showsIncluded = shows.filter(({ id }) => items.some(({ titleId }) => titleId === id)).length
 
@@ -289,7 +292,7 @@ function Builder({ catalog }: { catalog: Catalog }) {
   const change = (edit: (filters: Filters) => Filters, what: string) => {
     const next = edit(followAliases(selection, catalog))
     setDraft(next)
-    setAnnouncement(`${what}. ${totalsLabel(totalsOf(matching(catalog.watchables, readFilters(next, catalog).filters)))}.`)
+    setAnnouncement(`${what}. ${totalsLabel(totalsOf(matching(catalog.watchables, readFilters(next, catalog).filters, catalog.canonSets)))}.`)
   }
   const build = () => {
     savedFilters.update((saved) => ({ ...saved, list: selection }))
@@ -300,7 +303,7 @@ function Builder({ catalog }: { catalog: Catalog }) {
     <div ref={explanation} tabIndex={-1} className="builder-conflicts">
       <Conflicts
         catalog={catalog}
-        conflicts={conflictsIn(catalog.watchables, filters)}
+        conflicts={conflictsIn(catalog.watchables, filters, catalog.canonSets)}
         onChange={(edit, what) => {
           // The button pressed may be gone afterwards, and focus with it.
           totalsCard.current!.focus({ preventScroll: true })
@@ -340,7 +343,7 @@ function Builder({ catalog }: { catalog: Catalog }) {
       <fieldset className="picks">
         <legend className="cap">1 · Start from</legend>
         {PRESETS.map((preset) => {
-          const { titles, runtime } = totalsOf(matching(catalog.watchables, preset.filters))
+          const { titles, runtime } = totalsOf(matching(catalog.watchables, preset.filters, catalog.canonSets))
           return (
             <Card
               key={preset.id} group="start" name={preset.name} about={preset.about} checked={isPreset(preset.filters)}

@@ -42,7 +42,7 @@ export type Counts = { watched: number; total: number; hasList: boolean }
 /** The masthead's count: of the saved list, or of everything entered until there is one. */
 export function watchedCount(progress: Progress, list: Filters | null, catalog: Catalog): Counts {
   const { ids } = readWatched(progress, catalog)
-  const items = matching(catalog.watchables, readFilters(list ?? EVERYTHING, catalog).filters)
+  const items = matching(catalog.watchables, readFilters(list ?? EVERYTHING, catalog).filters, catalog.canonSets)
   return { watched: items.filter(({ id }) => ids.has(id)).length, total: items.length, hasList: list !== null }
 }
 

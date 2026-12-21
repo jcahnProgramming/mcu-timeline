@@ -32,6 +32,7 @@ const PICKY: Filters = {
   types: { film: 'in', short: 'out' },
   scopes: { 'marvel-studios': 'in' },
   universes: { 'universe-the-void': 'out', 'universe-from-the-future': 'in' },
+  sets: {},
   skippedSeasons: ['series-daredevil/s01'],
 }
 /** Today's data, all watched, in story order. Never edit this line: it stands for every link already sent. */
@@ -91,8 +92,16 @@ test('a link cut short anywhere, or changed anywhere, is broken', () => {
   assert.equal(kindOf('%E0%A4%A'), 'broken')
 })
 
+test('a list that chooses canon sets is written as version 2, and comes back the same', () => {
+  const sets: Filters = { ...PICKY, sets: { 'canon-spider-verse': 'in', 'canon-mcu-tie-ins': 'out' } }
+  const code = encodeShare({ filters: sets, progress: null })
+  assert.match(code, /^2\./)
+  assert.deepEqual(open(code).filters, sets)
+  assert.match(encodeShare({ filters: PICKY, progress: null }), /^1\./)
+})
+
 test('a newer format says so, and no contents is not the same as damaged contents', () => {
-  assert.equal(kindOf(SENT.replace(/^1/, '2')), 'future')
+  assert.equal(kindOf(SENT.replace(/^1/, '3')), 'future')
   assert.equal(kindOf('17.anything-at-all'), 'future')
   assert.equal(kindOf(''), 'empty')
 })

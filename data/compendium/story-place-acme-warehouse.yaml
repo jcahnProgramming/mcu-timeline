@@ -1,0 +1,6 @@
+id: story-place-acme-warehouse
+type: place
+name: The Acme Warehouse
+description: An empty warehouse on the waterfront of the comics’ New York.
+source: { ref: source-spiderfan-amazing-fantasy-15 }
+related: [character-spider-man]

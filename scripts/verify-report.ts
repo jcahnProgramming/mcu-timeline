@@ -3,12 +3,13 @@
 // Usage: node scripts/verify-report.ts [dataDir]
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import type { Citation, Segment, StoryOrder } from './lib/schema.ts'
+import { watchablesOf, type Citation, type Segment, type StoryOrder } from './lib/schema.ts'
 import { DataError, loadDataset, type Dataset } from './lib/validate.ts'
 
 function describeWhen(when: Segment['when']): string {
   if ('outside_time' in when) return 'outside time'
   if ('undated' in when) return 'undated'
+  if ('sliding' in when) return 'sliding timescale'
   return when.end ? `${when.start} to ${when.end}` : when.start
 }
 
@@ -29,7 +30,7 @@ export function verifyReport({ titles, sources, places }: Dataset): string {
     const filming: string[][] = []
     const facts = new Map<string, number>()
     const watchables: { id: string; story_order?: StoryOrder | undefined; segments: Segment[] }[] =
-      title.kind === 'series' ? title.seasons.flatMap((season) => season.episodes) : [title]
+      watchablesOf(title)
 
     for (const { id, story_order: order, segments } of watchables) {
       if (order?.placement === 'official' && order.source.verification === 'secondary') {

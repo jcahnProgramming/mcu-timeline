@@ -1,0 +1,8 @@
+id: character-mysterio
+type: character
+name: Mysterio
+aliases: [Quentin Beck]
+description: Quentin Beck, a man who calls himself Mysterio.
+played_by: Jake Gyllenhaal
+source: { ref: source-wikipedia-daily-bugle }
+related: [character-spider-man, character-j-jonah-jameson]

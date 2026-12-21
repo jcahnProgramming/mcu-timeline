@@ -56,16 +56,18 @@ export function CalmTitle({ main, mode, years: { noYear, era, isLast, opensAt } 
       <h1 className="disp page-title">{noYear ? 'No year' : era.name.replace(' (dense)', '')}</h1>
       <p className="muted">
         {noYear
-          ? 'Parts set outside time, and parts nobody has given a date.'
+          ? 'Parts set outside time, comics whose years slide, and parts nobody has given a date.'
           : `${isLast ? `Start at ${opensAt}. ` : ''}${mode === 'phone' ? 'Tap a year to see what’s set then.' : 'Move with ← →, or pick any year.'}`}
       </p>
     </>
   )
 }
 
-export function Calm({ mode, segments, lanes, shown, start, present, zoom, state }: {
+export function Calm({ mode, all, universes, lanes, shown, start, present, zoom, state }: {
   mode: Screen
-  segments: Segment[]
+  /** Every segment, in every canon set, for saying there is more elsewhere. */
+  all: Segment[]
+  universes: Universe[]
   lanes: Lane[]
   shown: Lane[]
   start: number
@@ -121,7 +123,12 @@ export function Calm({ mode, segments, lanes, shown, start, present, zoom, state
     setYear((picked.find((one) => one.segments.length > 0) ?? picked[0]!).from)
   }
 
-  const hiddenIn = (selection: Selection) => segmentsFor(segments, selection).length - segmentsFor(inside, selection).length
+  const hiddenIn = (selection: Selection) => segmentsFor(all, selection).length - segmentsFor(inside, selection).length
+  /** Shows every universe, and adds the canon sets of what is set then and isn't in view. */
+  const showAllFor = (selection: Selection) => () => {
+    const shownIds = new Set(segmentsFor(inside, selection).map(({ id }) => id))
+    showAllUniverses([...new Set(segmentsFor(all, selection).filter(({ id }) => !shownIds.has(id)).map(({ canonSet }) => canonSet))], universes)
+  }
   const yearFrom = (selection: Selection, direction: -1 | 1) =>
     typeof selection === 'number' ? stepYear(selection, direction, start, present, edges) : null
   const yearPanel = panel && (
@@ -132,7 +139,7 @@ export function Calm({ mode, segments, lanes, shown, start, present, zoom, state
       pinned
       inModal={mode === 'phone'}
       titleCount={titleCount}
-      elsewhere={{ count: hiddenIn(panel.selection), onShow: showAllUniverses }}
+      elsewhere={{ count: hiddenIn(panel.selection), onShow: showAllFor(panel.selection) }}
       nearest={typeof panel.selection === 'number' ? nearestYear(edges, panel.selection) : null}
       previous={yearFrom(panel.selection, -1)}
       next={yearFrom(panel.selection, 1)}
@@ -178,7 +185,7 @@ export function Calm({ mode, segments, lanes, shown, start, present, zoom, state
             onOpen={goToYear}
             onStep={step}
             onPanel={(event: MouseEvent<HTMLButtonElement>) => pin(year, pointOf(event), event.currentTarget)}
-            onShowAll={showAllUniverses}
+            onShowAll={showAllFor(column.from === column.to ? column.from : year)}
             onNoYear={() => pickEra(null)}
           />
         )}

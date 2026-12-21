@@ -202,6 +202,13 @@ function NoYearChips({ lane, onPick }: { lane: Lane; onPick: (selection: Selecti
       </button>
     )
   }
+  if (lane.kind === 'sliding' && lane.segments.length > 0) {
+    return (
+      <button type="button" className="no-year-chip" aria-haspopup="dialog" onClick={(event) => onPick('sliding', event)}>
+        <span>{lane.code} · {lane.segments.length}</span> <span>sliding timescale</span>
+      </button>
+    )
+  }
   if (lane.kind !== 'outside-time' || lane.segments.length === 0) return null
   return (
     <button type="button" className="no-year-chip" aria-haspopup="dialog" onClick={(event) => onPick('outside-time', event)}>

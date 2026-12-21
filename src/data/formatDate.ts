@@ -3,6 +3,8 @@ export type DateParts = { year: number; month: number | null; day: number | null
 export type SegmentDate =
   | { kind: 'dated'; start: DateParts; end: DateParts; approximate: boolean; asStated: string | null }
   | { kind: 'outside-time' }
+  /** In a universe whose history slides along: placed by when its title came out, never by a year in the story. */
+  | { kind: 'sliding'; published: string }
   | { kind: 'undated' }
 
 const MONTHS = [
@@ -29,6 +31,7 @@ function formatParts({ year, month, day }: DateParts): string {
 export function formatSegmentDate(date: SegmentDate): string {
   if (date.kind === 'outside-time') return 'Outside time'
   if (date.kind === 'undated') return 'Date unknown'
+  if (date.kind === 'sliding') return `Sliding timescale · published ${formatDay(date.published)}`
   const start = formatParts(date.start)
   const end = formatParts(date.end)
   const range = start === end ? start : `${start} – ${end}`
@@ -49,3 +52,7 @@ export function formatPrecision(date: SegmentDate): string | null {
 /** A real-world date: "2026-12-19" → "19 Dec 2026". */
 export const formatDay = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+
+/** A month as printed on a cover: "1962-08" → "Aug 1962". */
+export const formatMonth = (yearMonth: string) =>
+  new Date(`${yearMonth}-01`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' })

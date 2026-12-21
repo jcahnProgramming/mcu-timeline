@@ -1,0 +1,42 @@
+id: comic-amazing-fantasy-1962-15
+name: "Amazing Fantasy #15"
+kind: comic-issue
+scope: marvel-comics
+canon_set: canon-comics
+canon:
+  status: core
+  source: { ref: source-wikipedia-amazing-fantasy }
+  note: Spider-Man’s first story, in Marvel’s main comics universe.
+release_date: 1962-06-05
+comic: { run: comic-series-amazing-fantasy-1962, issue: 15, cover_date: 1962-08 }
+pages: 11
+credits:
+  - { role: Writer, name: Stan Lee }
+  - { role: Pencils and inks, name: Steve Ditko }
+  - { role: Letters, name: Artie Simek }
+  - { role: Cover, name: Jack Kirby }
+  - { role: Cover inks, name: Steve Ditko }
+note: The page count is of the Spider-Man story alone. The issue holds other stories too, which are not entered.
+segments:
+  - id: comic-amazing-fantasy-1962-15/spider-man
+    name: "{Peter Parker|character-spider-man} gets the powers of a spider"
+    universe: universe-comics-earth-616
+    when: { sliding: true }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-amazing-fantasy }
+    note: >-
+      Peter is a shy teenager in Queens. A spider bites him at a science show, and he uses his new powers to make money
+      as an entertainer. The comics’ years slide along with the present, so this story has no year; it is placed by
+      when it came out.
+    facts_source: { ref: source-spiderfan-amazing-fantasy-15 }
+    appears:
+      - { id: character-spider-man/comics-616, type: lead }
+      - { id: character-ben-parker/comics-616, type: supporting }
+      - { id: character-may-parker/comics-616, type: supporting }
+      - { id: character-crusher-hogan, type: guest }
+      - { id: character-flash-thompson/comics-616, type: guest }
+      - { id: story-place-midtown-high-comics, type: supporting }
+      - { id: story-place-acme-warehouse, type: supporting }
+    events:
+      - { who: character-spider-man/comics-616, kind: becomes, text: "A spider that has taken in radiation bites him, and he gets its powers." }
+      - { who: character-ben-parker/comics-616, kind: dies, text: "A burglar kills him. It is a man Peter could have stopped, and let go." }

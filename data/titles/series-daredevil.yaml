@@ -2,6 +2,13 @@ id: series-daredevil
 name: Daredevil
 kind: series
 scope: marvel-tv
+canon_set: canon-marvel-tv
+canon:
+  status: treated-as-mcu
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+  note: >-
+    Made by Marvel Television for Netflix, not by Marvel Studios. Marvel lists its first season in its own order of the
+    MCU on Disney+.
 release_date: 2015-04-10
 where_to_stream: [Disney+]
 note: The Netflix series (2015–2018). Only season 1, episode 1 has been entered so far.
@@ -44,7 +51,7 @@ seasons:
               article cited here says these flashbacks can't be dated.
             facts_source: { ref: source-mcu-wiki, locator: Into the Ring }
             appears:
-              - { id: character-daredevil, type: lead }
+              - { id: character-daredevil/616, type: lead }
               - { id: character-jack-murdock, type: supporting }
               - { id: group-rand-enterprises, type: unknown }
             filming:
@@ -66,7 +73,7 @@ seasons:
               The fan article cited here argues for 2014, from a line about two years having passed.
             facts_source: { ref: source-mcu-wiki, locator: Into the Ring }
             appears:
-              - { id: character-daredevil, type: lead }
+              - { id: character-daredevil/616, type: lead }
               - { id: character-foggy-nelson, type: lead }
               - { id: character-karen-page, type: lead }
               - { id: character-wesley, type: supporting }
@@ -90,7 +97,7 @@ seasons:
               - { id: character-daniel-fisher, type: guest }
               - { id: group-russian-mob, type: guest }
               - { id: group-new-york-bulletin, type: guest }
-              - { id: character-wilson-fisk, type: voice }
+              - { id: character-wilson-fisk/616, type: voice }
               - { id: concept-battle-of-new-york, type: mentioned }
               - { id: character-jack-murdock, type: mentioned }
               - { id: character-bess-mahoney, type: mentioned }
@@ -112,11 +119,11 @@ seasons:
             custody:
               - { item: item-pension-file, holder: character-karen-page, how: held, text: She kept a copy and hid it. }
               - { item: item-pension-file, holder: character-rance, how: taken, from: character-karen-page, text: He is waiting when she goes home to fetch it. }
-              - { item: item-pension-file, holder: character-daredevil, how: taken, from: character-rance, text: The masked man beats him and takes it. }
-              - { item: item-pension-file, holder: group-new-york-bulletin, how: given, from: character-daredevil, text: "He leaves it, with Rance, outside the newspaper’s office." }
+              - { item: item-pension-file, holder: character-daredevil/616, how: taken, from: character-rance, text: The masked man beats him and takes it. }
+              - { item: item-pension-file, holder: group-new-york-bulletin, how: given, from: character-daredevil/616, text: "He leaves it, with Rance, outside the newspaper’s office." }
             membership:
               - { who: character-foggy-nelson, group: group-nelson-and-murdock, how: joined }
-              - { who: character-daredevil, group: group-nelson-and-murdock, how: joined }
+              - { who: character-daredevil/616, group: group-nelson-and-murdock, how: joined }
               - { who: character-karen-page, group: group-nelson-and-murdock, how: joined }
               - { who: character-nobu, group: group-the-hand, how: member }
               - { who: character-madame-gao, group: group-the-hand, how: member }

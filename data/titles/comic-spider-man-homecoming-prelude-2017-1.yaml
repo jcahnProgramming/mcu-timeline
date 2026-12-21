@@ -1,0 +1,39 @@
+id: comic-spider-man-homecoming-prelude-2017-1
+name: "Marvel’s Spider-Man: Homecoming Prelude #1"
+kind: comic-issue
+scope: marvel-comics
+canon_set: canon-mcu-tie-ins
+canon:
+  status: disputed
+  source: { ref: source-cbr-mcu-tie-in-comics }
+  note: >-
+    Will Corona Pilgrim, who wrote many of these comics, has said the tie-ins made with Marvel Studios are canon. No
+    Marvel Studios source places this one in the story, and James Gunn said a film of his contradicted the Guardians
+    of the Galaxy prelude. So we list it apart, as a tie-in.
+release_date: 2017-03-01
+comic: { run: comic-series-spider-man-homecoming-prelude-2017, issue: 1 }
+credits:
+  - { role: Writer, name: Will Corona Pilgrim }
+  - { role: Artist, name: Todd Nauck }
+  - { role: Colours, name: Vero Gandini }
+  - { role: Letters, name: VC’s Travis Lanham }
+note: Pages are left out, because no source we read gives the count for this issue.
+segments:
+  - id: comic-spider-man-homecoming-prelude-2017-1/civil-war
+    name: "{Peter Parker|character-spider-man} remembers the fight at the airport"
+    universe: universe-earth-616
+    when: { start: 2016, precision: year }
+    placement: fan-placed
+    source: { ref: source-multiverse-of-color-homecoming-prelude }
+    note: >-
+      The comic retells Peter’s part in the fight between {the Avengers|group-avengers} in Captain America: Civil
+      War, which Marvel’s timeline puts in 2016. Nobody from Marvel dates the comic itself, so the year is ours.
+    facts_source: { ref: source-multiverse-of-color-homecoming-prelude }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-iron-man, type: supporting }
+      - { id: character-may-parker/616, type: supporting }
+      - { id: character-captain-america, type: unknown }
+      - { id: character-scarlet-witch, type: unknown }
+      - { id: group-avengers, type: unknown }
+      - { id: item-homemade-spider-suit, type: unknown, source: { ref: source-atomic-empire-homecoming-prelude } }

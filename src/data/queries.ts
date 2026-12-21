@@ -1,12 +1,13 @@
 // The typed data layer. Components read the data through these types and functions, and never care which file it came from:
 // see files.ts for the files and db.ts for loading them. There is no SQL in the app: the build runs it (scripts/lib/read-db.ts).
 import type { Emblem } from '../compendium/emblem.ts'
-import type { Core } from './files.ts'
+import { citation, type Core } from './files.ts'
 import type { SegmentDate } from './formatDate.ts'
 
+import type { CanonStatus, DesignationStatus, Scope, TitleKind, TypeId, Verb } from './kinds.ts'
+export type { CanonStatus, DesignationStatus, Scope, TitleKind, TypeId, Verb } from './kinds.ts'
+
 export type Placement = 'official' | 'fan-placed'
-export type TitleKind = 'film' | 'series' | 'special' | 'short' | 'one-shot'
-export type Scope = 'marvel-studios' | 'marvel-tv' | 'sony-ssu' | 'fox'
 
 /** first-hand = checked in the source itself; secondary = read somewhere else, so far. */
 export type Verification = 'secondary' | 'first-hand'
@@ -25,15 +26,37 @@ export type Citation = {
 
 export type Crossover = { universeId: string; universeName: string; note: string }
 
+/** A family of titles and universes, such as the MCU or the comics. `on`: shown to someone who hasn't chosen. */
+export type CanonSet = { id: string; name: string; description: string; on: boolean }
+
+/** A universe's number and how sure we are of it. Universes without one have none: it is never made up. */
+export type Designation = {
+  name: string
+  status: DesignationStatus
+  note: string | null
+  /** Other numbers it has been given, each with its own standing. */
+  aliases: ({ name: string; status: DesignationStatus; note: string | null } & Citation)[]
+} & Citation
+
 export type Universe = {
   id: string
   name: string
-  kind: 'universe' | 'branch' | 'outside-time'
+  /** sliding-time: a history that slides along, as the comics' does. Its stories are placed by when they were published. */
+  kind: 'universe' | 'branch' | 'outside-time' | 'sliding-time'
   /** What it is, in a line. Never what happens in it, because the shield doesn't hide this. */
   description: string
+  canonSet: string
+  /** Offered without adding its canon set. */
+  on: boolean
+  designation: Designation | null
+  /** Universes with the same number that are other histories, such as the MCU's Earth-616 and the comics'. */
+  distinctFrom: string[]
 }
 
-/** Something you can tick off: a film, special or short, or one episode. */
+/** Where a title stands as canon, and who says so. */
+export type TitleCanon = { status: CanonStatus; note: string | null } & Citation
+
+/** Something you can tick off: a film, special, short, comic issue, novel or game, or one episode. */
 export type Watchable = {
   id: string
   name: string
@@ -41,12 +64,22 @@ export type Watchable = {
   titleId: string
   titleName: string
   kind: TitleKind
+  /** The builder's Type chip. */
+  type: TypeId
+  /** Whether it is watched, read or played. */
+  verb: Verb
   scope: Scope
+  canonSet: string
+  canon: TitleCanon
   /** Null for anything that isn't an episode. */
   episode: { seasonId: string; seasonName: string; season: number; number: number } | null
+  /** A comic issue's run and number as printed. */
+  issue: { runId: string; number: string } | null
   releaseDate: string
-  /** Null when sources disagree or nobody has entered it. Never guess one. */
+  /** Null when sources disagree, nobody has entered it, or it isn't watched. Never guess one. May hold seconds, as a fraction. */
   runtimeMinutes: number | null
+  /** Something read: its pages, when a source says. Null otherwise. */
+  pages: number | null
   /** Null when nobody has placed it in story order yet. */
   storyOrder: ({ key: number; placement: Placement; note: string | null } & Citation) | null
   /** Where the film or series can be watched. Empty when that hasn't been entered. */
@@ -79,6 +112,9 @@ export type Segment = {
   universeId: string
   universeName: string
   universeDesignation: string | null
+  /** The canon set of its title, and where that title stands as canon. */
+  canonSet: string
+  canonStatus: CanonStatus
   date: SegmentDate
   placement: Placement
   note: string | null
@@ -207,6 +243,10 @@ export type Entry = {
   aliases: { name: string; revealedBy: string | null }[]
   /** A variant's home, or the universe an entry is about. Null when neither applies or no source says. */
   universe: { id: string; name: string } | null
+  /** Universes it is from: its own, or else where the segments it is in are set. Empty when it is in none yet. */
+  homes: string[]
+  /** The canon sets of the titles it is in, and of its homes. Empty when it is in none yet. */
+  canonSets: string[]
   emblem: Emblem
   image: EntryImage | null
   /** Null for anything but a variant. */
@@ -233,6 +273,8 @@ export type FullEntry = Omit<Entry, 'variants'> & {
 /** Everything a saved list or saved progress is read against. */
 export type Catalog = {
   watchables: Watchable[]
+  /** In order. */
+  canonSets: CanonSet[]
   universes: Universe[]
   /** Retired ids, each with the live id that replaced it. */
   aliases: Map<string, string>
@@ -328,3 +370,41 @@ export function findEntry(core: Core, compendium: Compendium, wanted: string): L
 
 /** The entry whose file holds this entry or variant. */
 export const fileOwner = (compendium: Compendium, id: string) => compendium.byId.get(id)?.parentId ?? id
+
+/** What a title page says about the title itself beyond its watchables: where it stands as canon, its credits, its comic run. */
+export type TitleFacts = {
+  id: string
+  name: string
+  kind: TitleKind
+  canonSet: CanonSet
+  canon: TitleCanon
+  /** As printed or billed, plain text: "Writer", "Stan Lee". */
+  credits: { role: string; name: string }[]
+  /** A comic issue: its run, number and cover date. */
+  issue: { run: { id: string; name: string; volume: number; publisher: string | null }; number: string; coverDate: string | null } | null
+  /** A run: its volume and publisher, and its issues in order. */
+  run: { volume: number; publisher: string | null; issues: Watchable[] } | null
+}
+
+export function titleFacts(core: Core, id: string): TitleFacts | null {
+  const title = core.titles.get(id)
+  if (!title) return null
+  const runOf = (runId: string) => {
+    const run = core.titles.get(runId)!
+    return { id: runId, name: run.name, volume: run.run!.volume, publisher: run.run!.publisher }
+  }
+  return {
+    id, name: title.name, kind: title.kind,
+    canonSet: core.canonSetById.get(title.set)!,
+    canon: { status: title.canon[0], note: title.canon[1], ...citation(core.sources, title.canon[2]) },
+    credits: (title.credits ?? []).map(([role, name]) => ({ role, name })),
+    issue: title.comic ? { run: runOf(title.comic.run), number: title.comic.issue, coverDate: title.comic.cover ?? null } : null,
+    run: title.run
+      ? {
+          volume: title.run.volume, publisher: title.run.publisher,
+          issues: core.catalog.watchables.filter(({ issue }) => issue?.runId === id)
+            .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate) || a.issue!.number.localeCompare(b.issue!.number, 'en', { numeric: true })),
+        }
+      : null,
+  }
+}

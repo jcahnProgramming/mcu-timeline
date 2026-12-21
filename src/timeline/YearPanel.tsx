@@ -24,7 +24,9 @@ import { countLabel, type Relation, type Selection, type YearContents } from './
 import './year-panel.css'
 
 const selectionName = (selection: Selection) =>
-  typeof selection === 'number' ? formatYear(selection) : selection === 'undated' ? 'Date unknown' : 'Outside time'
+  typeof selection === 'number'
+    ? formatYear(selection)
+    : selection === 'undated' ? 'Date unknown' : selection === 'sliding' ? 'Sliding timescale' : 'Outside time'
 
 function parentName({ titleName, titleKind, episode }: Segment): string {
   if (!episode) return `${titleName} · ${KIND_NAMES[titleKind]}`
@@ -267,8 +269,8 @@ export function YearPanel({
         ))}
         {elsewhere && elsewhere.count > 0 && (
           <p className="yp-elsewhere">
-            {elsewhere.count} more in universes you aren’t showing.{' '}
-            <button type="button" className="text-button" onClick={elsewhere.onShow}>Show all universes</button>
+            {elsewhere.count} more in universes or canon sets you aren’t showing.{' '}
+            <button type="button" className="text-button" onClick={elsewhere.onShow}>Show them</button>
           </p>
         )}
         {total > 0 && (

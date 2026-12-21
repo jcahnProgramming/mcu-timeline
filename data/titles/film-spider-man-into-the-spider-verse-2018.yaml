@@ -1,0 +1,119 @@
+id: film-spider-man-into-the-spider-verse-2018
+name: "Spider-Man: Into the Spider-Verse"
+kind: animated-film
+scope: sony-animation
+canon_set: canon-spider-verse
+canon:
+  status: core
+  source: { ref: source-wikipedia-itsv }
+  note: The first of Sony Pictures Animation’s Spider-Verse films. It is set apart from the MCU.
+release_date: 2018-12-14
+runtime_minutes: 117
+credits:
+  - { role: Directed by, name: Bob Persichetti }
+  - { role: Directed by, name: Peter Ramsey }
+  - { role: Directed by, name: Rodney Rothman }
+  - { role: Screenplay by, name: Phil Lord }
+  - { role: Screenplay by, name: Rodney Rothman }
+  - { role: Story by, name: Phil Lord }
+segments:
+  - id: film-spider-man-into-the-spider-verse-2018/main
+    name: "{Miles Morales|character-spider-man} meets Spider-People from other worlds"
+    universe: universe-spider-verse-earth-1610
+    when: { undated: true }
+    placement: fan-placed
+    source: { ref: source-wikipedia-itsv, locator: Plot }
+    note: >-
+      Miles is a teenager in Brooklyn. {The Kingpin|character-wilson-fisk} has built
+      {a machine|item-kingpins-collider} to reach other universes, and it pulls Spider-People from five of them into
+      Miles’s world. No source we read gives a year: the film never says, and no Marvel or Sony source places it.
+    crossovers:
+      - universe: universe-spider-verse-earth-616b
+        note: Peter B. Parker comes from this world, and goes back to it.
+      - universe: universe-spider-verse-earth-65
+        note: Gwen Stacy comes from this world, and goes back to it.
+      - universe: universe-spider-verse-noir
+        note: Spider-Man Noir comes from this world, and goes back to it.
+      - universe: universe-spider-verse-peni-parker
+        note: Peni Parker comes from this world, and goes back to it.
+      - universe: universe-spider-verse-spider-ham
+        note: Spider-Ham comes from this world, and goes back to it.
+    facts_source: { ref: source-wikipedia-itsv, locator: Plot; Voice cast }
+    appears:
+      - { id: character-spider-man/miles-morales, type: lead }
+      - { id: character-spider-man/peter-b-parker, type: lead }
+      - { id: character-spider-man/gwen-stacy-65, type: lead }
+      - { id: character-spider-man/peter-parker-1610, type: supporting }
+      - { id: character-spider-man/noir, type: supporting }
+      - { id: character-spider-man/peni-parker, type: supporting }
+      - { id: character-spider-man/spider-ham, type: supporting }
+      - { id: character-wilson-fisk/1610, type: supporting }
+      - { id: character-aaron-davis/1610, type: supporting }
+      - { id: character-jefferson-davis, type: supporting }
+      - { id: character-rio-morales, type: supporting }
+      - { id: character-may-parker/1610, type: supporting }
+      - { id: character-olivia-octavius, type: supporting }
+      - { id: character-mary-jane-watson/1610, type: guest }
+      - { id: character-mary-jane-watson/616b, type: unknown }
+      - { id: character-norman-osborn, type: guest }
+      - { id: character-tombstone, type: guest }
+      - { id: character-mac-gargan/1610, type: guest }
+      - { id: character-vanessa-fisk, type: guest }
+      - { id: character-richard-fisk, type: unknown }
+      - { id: character-ben-parker/spider-verse, type: flashback }
+      - { id: character-stan, type: cameo }
+      - { id: character-ganke-lee, type: unknown }
+      - { id: character-daredevil/65, type: cameo }
+      - { id: item-sp-dr, type: supporting }
+      - { id: item-kingpins-collider, type: supporting }
+      - { id: item-collider-drive, type: supporting }
+      - { id: group-alchemax, type: supporting }
+      - { id: story-place-parker-house-1610, type: supporting }
+    events:
+      - { who: character-spider-man/miles-morales, kind: becomes, text: "A radioactive spider bites him in an old subway station, and he gets its powers." }
+      - { who: character-spider-man/peter-parker-1610, kind: dies, text: "The Kingpin kills him while Miles watches." }
+      - { who: character-spider-man/peter-b-parker, kind: crosses, to: universe-spider-verse-earth-1610, text: "The collider pulls him into Miles’s world." }
+      - { who: character-spider-man/gwen-stacy-65, kind: crosses, to: universe-spider-verse-earth-1610, text: "The collider pulls her into Miles’s world." }
+      - { who: character-spider-man/noir, kind: crosses, to: universe-spider-verse-earth-1610, text: "The collider pulls him into Miles’s world." }
+      - { who: character-spider-man/peni-parker, kind: crosses, to: universe-spider-verse-earth-1610, text: "The collider pulls her into Miles’s world." }
+      - { who: character-spider-man/spider-ham, kind: crosses, to: universe-spider-verse-earth-1610, text: "The collider pulls him into Miles’s world." }
+      - { who: character-aaron-davis/1610, kind: dies, text: "He won’t harm Miles once he knows who Spider-Man is, and the Kingpin shoots him." }
+      - { who: character-spider-man/miles-morales, kind: becomes, text: "He takes control of his powers, makes a suit of his own and becomes his world’s Spider-Man." }
+      - { who: character-spider-man/peter-b-parker, kind: crosses, to: universe-spider-verse-earth-616b, text: "The new drive sends him home." }
+      - { who: character-spider-man/gwen-stacy-65, kind: crosses, to: universe-spider-verse-earth-65, text: "The new drive sends her home." }
+      - { who: character-spider-man/noir, kind: crosses, to: universe-spider-verse-noir, text: "The new drive sends him home." }
+      - { who: character-spider-man/peni-parker, kind: crosses, to: universe-spider-verse-peni-parker, text: "The new drive sends her home." }
+      - { who: character-spider-man/spider-ham, kind: crosses, to: universe-spider-verse-spider-ham, text: "The new drive sends him home." }
+    custody:
+      - { item: item-kingpins-collider, holder: character-wilson-fisk/1610, how: created, text: "He has it built under Brooklyn." }
+      - { item: item-collider-drive, holder: character-spider-man/miles-morales, how: given, from: character-spider-man/peter-parker-1610, text: "Badly hurt, Peter gives it to Miles and tells him to stop the collider." }
+      - { item: item-collider-drive, holder: nobody, how: destroyed, from: character-spider-man/miles-morales, text: "Miles damages it by accident while trying to use his new powers." }
+      - { item: item-collider-drive, holder: unknown, how: created, text: "A new drive is made, using what was taken from Alchemax. The source we read doesn’t say by whom." }
+      - { item: item-kingpins-collider, holder: nobody, how: destroyed, from: character-wilson-fisk/1610, text: "Miles throws the Kingpin at its off switch and it is destroyed." }
+    locations:
+      - { who: character-spider-man/noir, place: story-place-parker-house-1610 }
+      - { who: character-spider-man/peni-parker, place: story-place-parker-house-1610 }
+      - { who: character-spider-man/spider-ham, place: story-place-parker-house-1610 }
+      - { who: character-may-parker/1610, place: story-place-parker-house-1610 }
+    membership:
+      - { who: character-olivia-octavius, group: group-alchemax, how: member }
+
+  - id: film-spider-man-into-the-spider-verse-2018/after-the-credits
+    name: "{Miguel O’Hara|character-spider-man} visits the world of the 1967 cartoon"
+    universe: universe-spider-verse-earth-928
+    when: { undated: true }
+    placement: fan-placed
+    source: { ref: source-wikipedia-itsv, locator: Plot }
+    note: >-
+      A scene after the credits. Miguel is the Spider-Man of a future New York. With the help of
+      {Lyla|character-lyla}, he goes to another world and argues with its Spider-Man. No source we read gives a year.
+    crossovers:
+      - universe: universe-spider-verse-earth-67
+        note: Miguel goes to this world.
+    facts_source: { ref: source-the-wrap-itsv-post-credits }
+    appears:
+      - { id: character-spider-man/miguel-ohara, type: cameo, source: { ref: source-wikipedia-itsv, locator: Voice cast } }
+      - { id: character-lyla, type: cameo, source: { ref: source-wikipedia-itsv, locator: Voice cast } }
+      - { id: character-spider-man/1967, type: cameo, source: { ref: source-wikipedia-itsv, locator: Voice cast } }
+    events:
+      - { who: character-spider-man/miguel-ohara, kind: crosses, to: universe-spider-verse-earth-67, text: "He travels to the world of the 1967 cartoon." }

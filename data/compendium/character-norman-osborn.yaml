@@ -1,0 +1,8 @@
+id: character-norman-osborn
+type: character
+name: Norman Osborn
+aliases: [Green Goblin]
+description: A huge green fighter who works for the Kingpin in Miles Morales’s world.
+played_by: Jorma Taccone
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-wilson-fisk]

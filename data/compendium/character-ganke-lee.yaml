@@ -1,0 +1,6 @@
+id: character-ganke-lee
+type: character
+name: Ganke Lee
+description: Miles Morales’s best friend and roommate at school.
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-spider-man]

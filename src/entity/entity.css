@@ -811,7 +811,7 @@
   align-content: center;
   gap: 0.125rem;
   width: 100%;
-  min-height: 3.75rem;
+  min-height: max(44px, 3.75rem);
   padding: 0.25rem;
   border: 0;
   background: transparent;
@@ -885,7 +885,7 @@
   position: static;
   width: 100%;
   height: auto;
-  min-height: 3.5rem;
+  min-height: max(44px, 3.5rem);
   margin-top: -0.125rem;
 }
 .ent-stack-none {

@@ -1,0 +1,7 @@
+id: character-vanessa-fisk
+type: character
+name: Vanessa Fisk
+description: The Kingpin’s wife in Miles Morales’s world, who has died.
+played_by: Lake Bell
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-wilson-fisk, character-richard-fisk]

@@ -1,0 +1,6 @@
+id: character-crusher-hogan
+type: character
+name: Crusher Hogan
+description: A wrestler who offers money to anyone who can last three minutes in the ring with him.
+source: { ref: source-wikipedia-amazing-fantasy }
+related: [character-spider-man]

@@ -66,7 +66,7 @@
   min-width: 15rem;
 }
 .title-watched {
-  min-height: 3.25rem;
+  min-height: max(44px, 3.25rem);
   font-size: 1.0625rem;
 }
 .title-watched[aria-pressed='true'],
@@ -451,4 +451,18 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0.125rem;
   }
+}
+.title-canon {
+  margin-top: 0.5rem;
+}
+.title-canon p {
+  margin: 0.25rem 0;
+}
+.title-canon-note {
+  max-width: 42rem;
+}
+.run-issue {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }

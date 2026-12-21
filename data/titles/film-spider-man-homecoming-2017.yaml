@@ -2,6 +2,10 @@ id: film-spider-man-homecoming-2017
 name: "Spider-Man: Homecoming"
 kind: film
 scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
 release_date: 2017-07-07
 runtime_minutes: 133
 where_to_stream: [Disney+]
@@ -53,21 +57,21 @@ segments:
       2020. Marvel's timeline book calls that a mistake and says four years passed, so we use the book's date.
     facts_source: { ref: source-mcu-wiki, locator: "Spider-Man: Homecoming" }
     appears:
-      - { id: character-spider-man, type: lead }
+      - { id: character-spider-man/616, type: lead }
       - { id: character-vulture, type: lead }
       - { id: item-spider-man-suit, type: lead }
       - { id: character-iron-man, type: supporting }
-      - { id: character-may-parker, type: supporting }
+      - { id: character-may-parker/616, type: supporting }
       - { id: character-happy-hogan, type: supporting }
       - { id: character-ned-leeds, type: supporting }
       - { id: character-mj, type: supporting }
       - { id: character-liz, type: supporting }
-      - { id: character-flash-thompson, type: supporting }
-      - { id: character-aaron-davis, type: supporting }
+      - { id: character-flash-thompson/616, type: supporting }
+      - { id: character-aaron-davis/616, type: supporting }
       - { id: character-herman-schultz, type: supporting }
       - { id: character-jackson-brice, type: supporting }
       - { id: character-phineas-mason, type: supporting }
-      - { id: character-mac-gargan, type: supporting }
+      - { id: character-mac-gargan/616, type: supporting }
       - { id: character-pepper-potts, type: supporting }
       - { id: group-toomes-crew, type: supporting }
       - { id: group-damage-control, type: supporting }
@@ -149,22 +153,22 @@ segments:
     events:
       - { who: character-jackson-brice, kind: dies, text: Toomes fires the wrong weapon at him. }
     custody:
-      - { item: item-spider-man-suit, holder: character-spider-man, how: held, text: Tony Stark made it for him. }
-      - { item: item-spider-man-suit, holder: character-iron-man, how: taken, from: character-spider-man, text: Tony takes it back after the disaster on the ferry. }
-      - { item: item-spider-man-suit, holder: character-spider-man, how: given, from: character-iron-man, text: Peter finds it waiting on his bed. }
-      - { item: item-homemade-spider-suit, holder: character-spider-man, how: held, text: He goes back to it when he loses the Stark-made one. }
+      - { item: item-spider-man-suit, holder: character-spider-man/616, how: held, text: Tony Stark made it for him. }
+      - { item: item-spider-man-suit, holder: character-iron-man, how: taken, from: character-spider-man/616, text: Tony takes it back after the disaster on the ferry. }
+      - { item: item-spider-man-suit, holder: character-spider-man/616, how: given, from: character-iron-man, text: Peter finds it waiting on his bed. }
+      - { item: item-homemade-spider-suit, holder: character-spider-man/616, how: held, text: He goes back to it when he loses the Stark-made one. }
       - { item: item-shocker-gauntlet, holder: character-jackson-brice, how: held }
       - { item: item-shocker-gauntlet, holder: character-vulture, how: taken, from: character-jackson-brice }
       - { item: item-shocker-gauntlet, holder: character-herman-schultz, how: given, from: character-vulture, text: Toomes hands Schultz a dead man’s weapon and his nickname. }
       - { item: item-shocker-gauntlet, holder: character-tiny-mckeever, how: found, text: He picks it up after the fight outside the school. }
-      - { item: item-alien-energy-core, holder: character-spider-man, how: found, text: He and Ned pry it out of a weapon the sellers left behind. }
-      - { item: item-alien-energy-core, holder: character-ned-leeds, how: given, from: character-spider-man, text: Ned is still carrying it at the Washington Monument. }
+      - { item: item-alien-energy-core, holder: character-spider-man/616, how: found, text: He and Ned pry it out of a weapon the sellers left behind. }
+      - { item: item-alien-energy-core, holder: character-ned-leeds, how: given, from: character-spider-man/616, text: Ned is still carrying it at the Washington Monument. }
       - { item: item-alien-energy-core, holder: nobody, how: destroyed, from: character-ned-leeds, text: It blows up with the school team in the lift. }
       - { item: item-vulture-suit, holder: character-vulture, how: held }
       - { item: item-vulture-suit, holder: nobody, how: destroyed, from: character-vulture, text: It breaks down and explodes on the beach. }
       - { item: item-iron-spider, holder: character-iron-man, how: created, text: "He offers it to Peter, who turns it down." }
     locations:
-      - { who: character-spider-man, place: story-place-avengers-compound }
+      - { who: character-spider-man/616, place: story-place-avengers-compound }
       - { who: character-iron-man, place: story-place-avengers-compound }
       - { who: character-happy-hogan, place: story-place-avengers-compound }
       - { who: character-pepper-potts, place: story-place-avengers-compound }

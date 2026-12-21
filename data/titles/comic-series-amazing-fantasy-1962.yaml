@@ -1,0 +1,12 @@
+id: comic-series-amazing-fantasy-1962
+name: Amazing Fantasy
+kind: comic-series
+scope: marvel-comics
+canon_set: canon-comics
+canon:
+  status: core
+  source: { ref: source-wikipedia-amazing-fantasy }
+release_date: 1962-06-05
+volume: 1
+publisher: Marvel Comics
+note: Only issue 15, the first Spider-Man story, has been entered.

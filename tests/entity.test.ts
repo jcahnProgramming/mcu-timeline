@@ -97,7 +97,8 @@ test('every entry makes a timeline, and every tag and shape on it has words', ()
   }
 })
 
-const titleNames = real.watchables.map(({ titleName }) => titleName)
+// Titles and universes are never hidden, so their names aren't secrets: "Miles Morales’s world" is on every lane.
+const titleNames = [...real.watchables.map(({ titleName }) => titleName), ...real.universes.map(({ name }) => name)]
 
 /** Every word of the data that one segment gives away. */
 function secretsIn(segmentId: string, owner: Entry): string[] {
@@ -130,7 +131,8 @@ test('nothing hidden is left in a timeline: no name, event, holder, handover or 
         // A name that is on the page anyway, such as the entry's own or a title's, isn't a secret.
         for (const secret of secretsIn(id, entry)) {
           if (open.has(secret) || rows.some(({ name, entry: { description } }) => name.includes(secret) || description?.includes(secret)) || titleNames.some((name) => name.includes(secret))) continue
-          assert.ok(!said.includes(JSON.stringify(secret).slice(1, -1)), `${entry.id}, ${id}: ${secret}`)
+          const at = said.indexOf(JSON.stringify(secret).slice(1, -1))
+          assert.ok(at < 0, `${entry.id}, ${id}: ${secret} in …${said.slice(Math.max(0, at - 300), at + 80)}`)
         }
       }
       for (const { items } of rows) {

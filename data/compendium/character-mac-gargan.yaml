@@ -2,6 +2,22 @@ id: character-mac-gargan
 type: character
 name: Mac Gargan
 description: A criminal with a scorpion tattoo who buys weapons.
-played_by: Michael Mando
 source: { ref: source-mcu-wiki, locator: Mac Gargan }
 related: [character-vulture]
+variants:
+  - id: character-mac-gargan/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Mac Gargan of the Sacred Timeline
+    description: A criminal with a scorpion tattoo who buys weapons.
+    played_by: Michael Mando
+    source: { ref: source-mcu-wiki, locator: Mac Gargan }
+
+  - id: character-mac-gargan/1610
+    universe: universe-spider-verse-earth-1610
+    introduced_by: none
+    name: The Scorpion of Miles’s world
+    aliases: [Scorpion]
+    description: A fighter with a scorpion’s tail who works for the Kingpin.
+    played_by: Joaquín Cosío
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }

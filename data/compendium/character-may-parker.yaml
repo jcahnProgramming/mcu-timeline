@@ -3,6 +3,31 @@ type: character
 name: May Parker
 aliases: [Aunt May]
 description: Peter Parker’s aunt, who is bringing him up.
-played_by: Marisa Tomei
 source: { ref: source-mcu-wiki, locator: May Parker }
 related: [character-spider-man]
+variants:
+  - id: character-may-parker/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: May Parker of the Sacred Timeline
+    description: Peter Parker’s aunt, who is bringing him up.
+    played_by: Marisa Tomei
+    emblem: { monogram: MP }
+    source: { ref: source-mcu-wiki, locator: May Parker }
+
+  - id: character-may-parker/1610
+    universe: universe-spider-verse-earth-1610
+    introduced_by: none
+    name: May Parker of Miles’s world
+    description: The aunt of the Peter Parker of Miles’s world, who takes in the Spider-People.
+    played_by: Lily Tomlin
+    emblem: { monogram: MY }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-may-parker/comics-616
+    universe: universe-comics-earth-616
+    introduced_by: none
+    name: May Parker of the comics
+    description: The aunt who brings up Peter Parker with her husband, Ben.
+    emblem: { monogram: AM }
+    source: { ref: source-wikipedia-amazing-fantasy }

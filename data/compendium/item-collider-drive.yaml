@@ -1,0 +1,6 @@
+id: item-collider-drive
+type: item
+name: The collider drive
+description: A small flash drive meant to make the Kingpin’s collider shut itself down.
+source: { ref: source-wikipedia-itsv, locator: Plot }
+related: [item-kingpins-collider]

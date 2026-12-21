@@ -7,8 +7,9 @@
 //   happens to it), and per filming place. Fetched when a page needs that one.
 //
 // Fields that are usually empty are left out, and citations name their source by id: core has the sources.
+import { TITLE_KINDS } from './kinds.ts'
 import type {
-  AppearanceType, BioChunk, Catalog, Citation, Compendium, CustodyRecord, DataSummary, EntryImage, EntrySubtype, EntryType, EventKind,
+  AppearanceType, BioChunk, CanonSet, CanonStatus, Catalog, Designation, DesignationStatus, Citation, Compendium, CustodyRecord, DataSummary, EntryImage, EntrySubtype, EntryType, EventKind,
   Filming, FullEntry, HandoverKind, Holder, LifeEvent, Lives, Membership, Origin, Place, PlaceDetail, Placement, Recap, Scope,
   SeeThemLink, Segment, SegmentAtPlace, StoryLocation, TitleKind, Universe, Watchable, Entry,
 } from './queries.ts'
@@ -21,13 +22,25 @@ export type Cite = { s: string; l?: string; v?: string; f?: 1; b?: string; o?: s
 export type CoreFile = {
   /** Every source, by id: its name and address. */
   sources: Record<string, [name: string, url: string | null]>
-  /** In lane order. */
-  universes: (Universe & { designation?: string })[]
-  titles: { id: string; name: string; kind: TitleKind; scope: Scope; note?: string; streaming?: string[]; h: string }[]
+  /** In order. `on` is there only when it is on. */
+  canonSets: { id: string; name: string; description: string; on?: 1 }[]
+  /** In lane order: by canon set, then within it. `off` is there only when the universe waits to be asked for. */
+  universes: {
+    id: string; name: string; kind: Universe['kind']; description: string; set: string; off?: 1
+    designation?: { name: string; status: DesignationStatus; note?: string; cite: Cite; aka?: [name: string, status: DesignationStatus, note: string | null, cite: Cite][] }
+    distinct?: string[]
+  }[]
+  titles: {
+    id: string; name: string; kind: TitleKind; scope: Scope; set: string; canon: [status: CanonStatus, note: string | null, cite: Cite]
+    date: string; note?: string; streaming?: string[]; credits?: [role: string, name: string][]
+    /** A comic issue: its run and its number. A run: its volume and publisher. */
+    comic?: { run: string; issue: string; cover?: string }; run?: { volume: number; publisher: string | null }
+    h: string
+  }[]
   seasons: { id: string; titleId: string; number: number; name: string }[]
   /** In story order, unplaced last, as the checklist lists them. */
   watchables: {
-    id: string; name: string; titleId: string; seasonId?: string; number?: number; releaseDate: string; runtime?: number; note?: string
+    id: string; name: string; titleId: string; seasonId?: string; number?: number; releaseDate: string; runtime?: number; secs?: number; pages?: number; note?: string
     story?: { key: number; placement: Placement; note?: string; cite: Cite }
     crossovers?: { universeId: string; note: string }[]
   }[]
@@ -46,6 +59,8 @@ export type CoreFile = {
 export type IndexEntry = {
   id: string; type: EntryType; sub?: EntrySubtype; name: string; desc: string; descBy?: string
   aka?: [name: string, revealedBy: string | null][]; uni?: string; em: [monogram: string, pattern: string, lane: string]
+  /** Where it is from: its own universe, or else the universes of the segments it is in. And the canon sets of what it is in. */
+  homes?: string[]; sets?: string[]
   img?: EntryImage; intro?: string; promoted?: 1; variants?: IndexEntry[]; h?: string
 }
 /** Entries in the Compendium's order: by name, leaving out "The". */
@@ -99,22 +114,33 @@ export const titleFile = (id: string, hash: string) => `t/${id}.${hash}.json`
 export const entryFile = (id: string, hash: string) => `e/${id}.${hash}.json`
 export const placeFile = (id: string, hash: string) => `p/${id}.${hash}.json`
 
-export type TitleRow = { id: string; name: string; h: string }
+export type TitleRow = CoreFile['titles'][number]
 export type Core = {
   catalog: Catalog
+  canonSetById: ReadonlyMap<string, CanonSet>
   segments: Segment[]
   summary: DataSummary
   titles: ReadonlyMap<string, TitleRow>
   seasons: ReadonlyMap<string, { name: string; titleId: string }>
   places: ReadonlyMap<string, Place & { h: string }>
   sources: Sources
-  universeById: ReadonlyMap<string, Universe & { designation?: string }>
+  universeById: ReadonlyMap<string, Universe>
   segmentById: ReadonlyMap<string, Segment>
 }
 
 export function readCore(file: CoreFile): Core {
   const sources: Sources = new Map(Object.entries(file.sources).map(([id, [name, url]]) => [id, { name, url }]))
-  const universeById = new Map(file.universes.map((universe) => [universe.id, universe]))
+  const canonSets: CanonSet[] = file.canonSets.map(({ id, name, description, on }) => ({ id, name, description, on: on === 1 }))
+  const universes: Universe[] = file.universes.map((one) => ({
+    id: one.id, name: one.name, kind: one.kind, description: one.description, canonSet: one.set, on: one.off !== 1, distinctFrom: one.distinct ?? [],
+    designation: one.designation
+      ? ({
+          name: one.designation.name, status: one.designation.status, note: one.designation.note ?? null, ...citation(sources, one.designation.cite),
+          aliases: (one.designation.aka ?? []).map(([name, status, note, cite]) => ({ name, status, note, ...citation(sources, cite) })),
+        } satisfies Designation)
+      : null,
+  }))
+  const universeById = new Map(universes.map((universe) => [universe.id, universe]))
   const laneOrder = new Map(file.universes.map(({ id }, i) => [id, i]))
   const titles = new Map(file.titles.map((title) => [title.id, title]))
   const seasons = new Map(file.seasons.map((season) => [season.id, season]))
@@ -131,7 +157,8 @@ export function readCore(file: CoreFile): Core {
       id: one.id, name: one.name, linkedName: one.linked ?? one.name, part: one.part, parts: one.parts, watchableId: one.watchableId,
       titleId: title.id, titleName: title.name, titleKind: title.kind,
       episode: season === null ? null : { season: season.number, number: watchable.number!, name: watchable.name },
-      universeId: universe.id, universeName: universe.name, universeDesignation: universe.designation ?? null,
+      universeId: universe.id, universeName: universe.name, universeDesignation: universe.designation?.name ?? null,
+      canonSet: title.set, canonStatus: title.canon[0],
       date: one.date, placement: one.placement, note: one.note ?? null, crossovers: crossovers(one.crossovers),
       ...citation(sources, one.cite),
     }
@@ -143,8 +170,11 @@ export function readCore(file: CoreFile): Core {
     const lanes = [...new Set((universesOf.get(one.id) ?? []).map(({ universeId }) => universeId))].sort((a, b) => laneOrder.get(a)! - laneOrder.get(b)!)
     return {
       id: one.id, name: one.name, titleId: title.id, titleName: title.name, kind: title.kind, scope: title.scope,
+      type: TITLE_KINDS[title.kind].type, verb: TITLE_KINDS[title.kind].verb, canonSet: title.set,
+      canon: { status: title.canon[0], note: title.canon[1], ...citation(sources, title.canon[2]) },
       episode: season === null ? null : { seasonId: one.seasonId!, seasonName: season.name, season: season.number, number: one.number! },
-      releaseDate: one.releaseDate, runtimeMinutes: one.runtime ?? null,
+      issue: title.comic ? { runId: title.comic.run, number: title.comic.issue } : null,
+      releaseDate: one.releaseDate, runtimeMinutes: one.runtime ?? (one.secs === undefined ? null : one.secs / 60), pages: one.pages ?? null,
       storyOrder: one.story ? { key: one.story.key, placement: one.story.placement, note: one.story.note ?? null, ...citation(sources, one.story.cite) } : null,
       streaming: title.streaming ?? [],
       universes: lanes.map((id) => ({ id, name: universeById.get(id)!.name })),
@@ -154,7 +184,8 @@ export function readCore(file: CoreFile): Core {
   return {
     catalog: {
       watchables,
-      universes: file.universes.map(({ id, name, kind, description }) => ({ id, name, kind, description })),
+      canonSets,
+      universes,
       aliases: new Map(file.aliases),
       recaps: file.recaps,
     },
@@ -164,6 +195,7 @@ export function readCore(file: CoreFile): Core {
     seasons,
     places: new Map(file.places.map((place) => [place.id, place])),
     sources,
+    canonSetById: new Map(canonSets.map((set) => [set.id, set])),
     universeById,
     segmentById: new Map(segments.map((segment) => [segment.id, segment])),
   }
@@ -177,6 +209,7 @@ export function readIndex(file: IndexFile, core: Core): Compendium {
       id: one.id, type: one.type, subtype: one.sub ?? null, name: one.name, description: one.desc, descriptionRevealedBy: one.descBy ?? null,
       aliases: (one.aka ?? []).map(([name, revealedBy]) => ({ name, revealedBy })),
       universe: one.uni === undefined ? null : { id: one.uni, name: core.universeById.get(one.uni)!.name },
+      homes: one.homes ?? [], canonSets: one.sets ?? [],
       emblem: { monogram: one.em[0], pattern: one.em[1] as Entry['emblem']['pattern'], lane: one.em[2] as Entry['emblem']['lane'] },
       image: one.img ?? null, parentId, introducedBy: one.intro ?? null, promoted: one.promoted === 1, variants: [],
     }

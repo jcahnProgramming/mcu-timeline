@@ -92,7 +92,7 @@
 }
 .builder-toggle {
   width: 100%;
-  min-height: 3.25rem;
+  min-height: max(44px, 3.25rem);
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -321,4 +321,8 @@
   .totals {
     position: static;
   }
+}
+.chip-default {
+  color: var(--ink2);
+  font-weight: 400;
 }

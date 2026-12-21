@@ -1,0 +1,6 @@
+id: character-richard-fisk
+type: character
+name: Richard Fisk
+description: The Kingpin’s son in Miles Morales’s world, who has died.
+source: { ref: source-wikipedia-itsv, locator: Plot }
+related: [character-wilson-fisk, character-vanessa-fisk]

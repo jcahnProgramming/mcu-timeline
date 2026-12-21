@@ -1,0 +1,7 @@
+id: group-alchemax
+type: group
+subtype: organisation
+name: Alchemax
+description: A science company in Miles Morales’s world, paid for by the Kingpin.
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-olivia-octavius, character-wilson-fisk]

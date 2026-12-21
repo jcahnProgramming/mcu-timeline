@@ -1,6 +1,38 @@
 {
   "releases": [
     {
+      "version": "0.10.0",
+      "date": "2026-12-20",
+      "title": "Every universe, the MCU first",
+      "sections": {
+        "New": [
+          "Canon sets. Titles and universes now belong to a set: the MCU, its tie-ins, the Marvel TV era, the Spider-Verse films, the main comics and others. A first visit still shows the MCU alone. “Show other universes” on the timeline lists every universe grouped by its set, and “Add” puts a whole set on the timeline at once. The choice is kept on this device.",
+          "Universes show their numbers, such as Earth-1610, with a note on who gave it: the title itself, Marvel’s handbooks, or fans. A number fans gave is always labelled as fans’.",
+          "The MCU’s Sacred Timeline and the main comics universe are now two separate universes. Both are called Earth-616, and each page says the other is a different history.",
+          "New kinds of title: animated films and series, web series, comic issues and runs, novels and games. Each is watched, read or played, and the checklist and title pages say which. A comic issue’s page gives its run, volume, number, cover date, page count where known, and its credits in plain text. A run’s page lists its issues to tick off.",
+          "Every title says how canon it is, with its source: core, counted as MCU by Marvel, contradicted, disputed or not stated.",
+          "The main comics run on a sliding timescale, so issues have no years on the timeline. They sit in their own “Sliding timescale” group, in publication order, and nothing invents a year for them.",
+          "The Builder and Checklist have a Canon filter. The MCU is in to start with; any other set has to be added. A share link that chooses a set carries it, and every other link is written exactly as before, so older copies of the site still open it.",
+          "The Compendium can be filtered by canon set and by universe, and says how many entries the filter leaves out. Cards and entry pages show which sets and universes something is in, and variants are grouped by canon set."
+        ],
+        "Improved": [
+          "Interface size now only makes things smaller, from 70% to 100%, which is the default. Moving the slider previews a size. “Apply size” puts it on every page and says “Saved”, and “Reset to default” goes back to 100%. Until you apply, Settings says “Not applied yet”. A size saved above 100% before this version becomes 100%.",
+          "If your browser has its own minimum font size, Settings tells you, because that keeps small text from getting any smaller.",
+          "Totals keep minutes, pages and games apart and never add them together. A game’s length is never guessed, and a very short episode shows its seconds."
+        ],
+        "Fixed": [
+          "“Last updated” in Settings said it wasn’t recorded on the live site. It now shows the date the data last changed.",
+          "At small sizes, the phone tabs, menu buttons, year rows, folds and watched ticks are at least 44 pixels tall again."
+        ],
+        "Data": [
+          "Spider-Man: Into the Spider-Verse, tagged in full: each Spider-Person, their worlds and those worlds’ numbers, and everyone and everything named.",
+          "Spider-Man is now one entry, with its versions from the MCU, the Spider-Verse worlds and the comics as variants. Aaron Davis, May Parker, Wilson Fisk, Flash Thompson, Mac Gargan and Matt Murdock have variants too.",
+          "Two MCU tie-ins: the Spider-Man: Homecoming Prelude comic and The Daily Bugle web series, with all six episodes. Neither has an official place on the timeline, so both are fan-placed, with the reason.",
+          "From the main comics: Amazing Fantasy #15 (1962), with its run."
+        ]
+      }
+    },
+    {
       "version": "0.9.1",
       "date": "2026-12-20",
       "title": "Your size",

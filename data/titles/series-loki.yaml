@@ -2,6 +2,10 @@ id: series-loki
 name: Loki
 kind: series
 scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
 release_date: 2021-06-09
 where_to_stream: [Disney+]
 note: Only season 1, episode 1 has been entered so far.

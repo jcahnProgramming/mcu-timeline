@@ -1,5 +1,5 @@
 // Screenshots of a built site, for a visual pass: every page given, at each width, theme and interface size. Never shipped.
-// node tests/fixtures/visual.ts <dist> <out folder> --pages /,/compendium --widths 390,1440 --themes newsprint,midnight --sizes 100,150
+// node tests/fixtures/visual.ts <dist> <out folder> --pages /,/compendium --widths 390,1440 --themes newsprint,midnight --sizes 70,100
 //   [--full] [--port 4600] [--browser <path>]
 //
 // Each picture is named <size>-<theme>-<width>-<page>.png. --full takes the whole page, not only the first screen. A size

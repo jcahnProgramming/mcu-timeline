@@ -7,7 +7,7 @@ import { createPreferences } from '../preferences.ts'
 import { createSaved, type SavedDocument } from '../saved.ts'
 import { createSize } from '../size.ts'
 import { createTimelineView } from '../timeline/view.ts'
-import { EVERYTHING, FILTERS_VERSION, NO_FILTERS, parseSavedFilters, type Filters } from './filters.ts'
+import { EVERYTHING, FILTER_UPGRADES, FILTERS_VERSION, NO_FILTERS, parseSavedFilters, type Filters } from './filters.ts'
 import {
   NO_PROGRESS, parseProgress, PROGRESS_VERSION, readWatched, setWatched, watchedCount, type Counts, type Watched,
 } from './progress.ts'
@@ -15,7 +15,7 @@ import {
 const storage = () => localStorage
 
 export const savedFilters = createSaved({
-  key: 'mcu-timeline:filters', version: FILTERS_VERSION, empty: NO_FILTERS, parse: parseSavedFilters, storage,
+  key: 'mcu-timeline:filters', version: FILTERS_VERSION, empty: NO_FILTERS, parse: parseSavedFilters, storage, upgrade: FILTER_UPGRADES,
 })
 export const savedProgress = createSaved({
   key: 'mcu-timeline:progress', version: PROGRESS_VERSION, empty: NO_PROGRESS, parse: parseProgress, storage,

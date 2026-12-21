@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { EMBLEM_LANES, PATTERNS } from '../../src/compendium/emblem.ts'
 import { hasStrayBrace, plainText } from '../../src/compendium/markup.ts'
 import { youtubeId } from '../../src/recaps/youtube.ts'
+import { CANON_STATUSES, DESIGNATION_STATUSES, KIND_IDS, kindsShaped, SCOPES, TITLE_KINDS } from '../../src/data/kinds.ts'
 import { endsBeforeStart, parseDate } from './dates.ts'
 
 const SLUG = '[a-z0-9]+(?:-[a-z0-9]+)*'
@@ -10,6 +11,7 @@ const id = (pattern: string, example: string) =>
   z.string().regex(new RegExp(`^${pattern}$`), `must look like "${example}"`)
 
 const universeId = id(`universe-${SLUG}`, 'universe-earth-616')
+const canonSetId = id(`canon-${SLUG}`, 'canon-mcu')
 const sourceId = id(`source-${SLUG}`, 'source-official-timeline-book')
 const text = z
   .string()
@@ -44,20 +46,15 @@ export const sourceSchema = z.strictObject({
   note: text.optional(),
 })
 
-export const universeSchema = z
-  .strictObject({
-    id: universeId,
-    name: text,
-    kind: z.enum(['universe', 'branch', 'outside-time']),
-    parent: universeId.optional(),
-    designation: text.nullable(),
-    lane_order: z.int(),
-    description: text,
-  })
-  .refine((u) => (u.kind === 'branch') === (u.parent !== undefined), {
-    path: ['parent'],
-    error: 'is required for kind "branch" and not allowed for any other kind',
-  })
+/** A family of titles and universes that hang together: the MCU, the Spider-Verse films, the comics. */
+export const canonSetSchema = z.strictObject({
+  id: canonSetId,
+  name: text,
+  description: text.max(140, 'must be 140 characters or fewer: it is one line'),
+  /** On: shown to someone who has chosen nothing. Off: one click away, in the universe picker and the builder. */
+  default: z.boolean(),
+  order: z.int(),
+})
 
 export const aliasSchema = z.strictObject({ old: text, new: text, reason: text })
 
@@ -86,6 +83,43 @@ const citation = z
         ctx.addIssue({ code: 'custom', path: [field], message: 'is only allowed when verification is "first-hand"' })
       }
     }
+  })
+
+/** A universe's number, such as Earth-1610, how sure we are of it, and who says so. Never invent one: leave it null. */
+const designationSchema = z.strictObject({
+  name: z.string().trim().regex(/^Earth-[0-9A-Z]+$/, 'must look like "Earth-1610"'),
+  status: z.enum(Object.keys(DESIGNATION_STATUSES) as [keyof typeof DESIGNATION_STATUSES]),
+  source: citation,
+  note: text.optional(),
+  /** Other numbers it has been given, each with its own standing and source: the MCU's old handbook number, Earth-199999. */
+  aliases: z.array(z.strictObject({
+    name: z.string().trim().regex(/^Earth-[0-9A-Z]+$/, 'must look like "Earth-199999"'),
+    status: z.enum(Object.keys(DESIGNATION_STATUSES) as [keyof typeof DESIGNATION_STATUSES]),
+    source: citation,
+    note: text.optional(),
+  })).default([]),
+})
+
+export const universeSchema = z
+  .strictObject({
+    id: universeId,
+    name: text,
+    /** sliding-time: the comics' kind of history, which slides along so that it always ends about now. It holds only {sliding: true}. */
+    kind: z.enum(['universe', 'branch', 'outside-time', 'sliding-time']),
+    parent: universeId.optional(),
+    designation: designationSchema.nullable(),
+    /** Universes that share its number but are not the same place, such as the MCU's Earth-616 and the comics'. Both must say so. */
+    distinct_from: z.array(universeId).default([]),
+    canon_set: canonSetId,
+    /** Off for a universe that waits to be asked for even in a set that is on. Left out: as its canon set. */
+    default: z.boolean().optional(),
+    /** Its place among the universes of its canon set. */
+    lane_order: z.int(),
+    description: text,
+  })
+  .refine((u) => (u.kind === 'branch') === (u.parent !== undefined), {
+    path: ['parent'],
+    error: 'is required for kind "branch" and not allowed for any other kind',
   })
 
 /** One row per real place, however many titles used it. The only home for coordinates. */
@@ -150,6 +184,8 @@ const when = z.union(
     datedWhen,
     z.strictObject({ outside_time: z.literal(true) }),
     z.strictObject({ undated: z.literal(true) }),
+    // In a universe whose history slides along (the comics): placed by when it was published, never by a year in the story.
+    z.strictObject({ sliding: z.literal(true) }),
   ],
   {
     error: (issue) => {
@@ -161,7 +197,7 @@ const when = z.union(
           return dated.error.issues.map((i) => `${i.path.join('.')} ${i.message}`.trim()).join('; ')
         }
       }
-      return 'must be {start, end?, precision}, {outside_time: true} or {undated: true}'
+      return 'must be {start, end?, precision}, {outside_time: true}, {sliding: true} or {undated: true}'
     },
   },
 )
@@ -318,16 +354,35 @@ const storyOrderSchema = z
 /** What films and episodes have in common: they are the things you can tick off. */
 const watchableFields = {
   runtime_minutes: z.int().positive().optional(),
+  /** For something under a few minutes long, such as a web video: its length in seconds instead. Never both. */
+  runtime_seconds: z.int().positive().optional(),
   story_order: storyOrderSchema.optional(), // absent = not placed yet
   crossovers: z.array(crossover).default([]),
   segments: z.array(segmentSchema).default([]),
 }
 
+/** Where a title stands as canon, and who says so. Contradicted and disputed say what, in the note. */
+const canonSchema = z
+  .strictObject({
+    status: z.enum(Object.keys(CANON_STATUSES) as [keyof typeof CANON_STATUSES]),
+    source: citation,
+    note: text.optional(),
+  })
+  .refine((c) => (c.status !== 'contradicted' && c.status !== 'disputed') || c.note !== undefined, {
+    path: ['note'], error: 'is required when status is "contradicted" or "disputed": say what contradicts it, or who disagrees',
+  })
+
+/** Who made it, as plain text: "Writer: Stan Lee". Never a picture or a cover. */
+const creditSchema = z.strictObject({ role: text, name: text })
+
 const titleFields = {
   name: text,
-  scope: z.enum(['marvel-studios', 'marvel-tv', 'sony-ssu', 'fox']),
+  scope: z.enum(Object.keys(SCOPES) as [keyof typeof SCOPES]),
+  canon_set: canonSetId,
+  canon: canonSchema,
   release_date: releaseDate,
   where_to_stream: z.array(text).default([]),
+  credits: z.array(creditSchema).default([]),
   note: text.optional(),
   recaps: z.array(recapSchema).default([]),
 }
@@ -351,21 +406,72 @@ const seasonSchema = z.strictObject({
   episodes: z.array(episodeSchema).min(1, 'must list at least one episode'),
 })
 
+const kindIn = (shape: 'standalone' | 'episodes' | 'run') => {
+  const kinds = kindsShaped(shape)
+  return z.enum(kinds as [string, ...string[]])
+}
+const prefixes = (shape: 'standalone' | 'episodes' | 'run') =>
+  [...new Set(kindsShaped(shape).map((kind) => TITLE_KINDS[kind].prefix))].join('|')
+
+/** A film, special, short, comic issue, novel or game: the title itself is ticked off. */
 const standaloneSchema = z.strictObject({
-  id: id(`(?:film|special|short|one-shot)-${SLUG}`, 'film-iron-man-2008'),
-  kind: z.enum(['film', 'special', 'short', 'one-shot']),
+  id: id(`(?:${prefixes('standalone')})-${SLUG}`, 'film-iron-man-2008'),
+  kind: kindIn('standalone'),
   ...titleFields,
   ...watchableFields,
+  /** Comic issues only: the series or run it is in, and its number as printed, which may be "½" or "1.MU". */
+  comic: z.strictObject({
+    run: id(`comic-series-${SLUG}`, 'comic-series-amazing-fantasy-1962'),
+    issue: z.coerce.string().trim().min(1, 'must not be empty'),
+    /** The month printed on the cover, which is usually later than it went on sale. */
+    cover_date: z.coerce.string().regex(/^\d{4}-\d{2}$/, 'must be YYYY-MM').optional(),
+  }).optional(),
+  /** Comic issues and novels: how many pages, when a source says. Never estimate it. */
+  pages: z.int().positive().optional(),
 })
 
+/** A series of any kind: its seasons hold the episodes that are ticked off. */
 const seriesSchema = z.strictObject({
-  id: id(`series-${SLUG}`, 'series-loki'),
-  kind: z.literal('series'),
+  id: id(`(?:${prefixes('episodes')})-${SLUG}`, 'series-loki'),
+  kind: kindIn('episodes'),
   ...titleFields,
   seasons: z.array(seasonSchema).min(1, 'must list at least one season'),
 })
 
-export const titleSchema = z.discriminatedUnion('kind', [standaloneSchema, seriesSchema])
+/** A comic series or run. It holds nothing to tick off: each of its issues is a title that names it. */
+const runSchema = z.strictObject({
+  id: id(`comic-series-${SLUG}`, 'comic-series-amazing-fantasy-1962'),
+  kind: kindIn('run'),
+  ...titleFields,
+  /** Volume 1 unless the publisher started the numbering again. */
+  volume: z.int().positive(),
+  publisher: text,
+})
+
+// Each kind has one shape, so the kind picks the schema and every problem keeps its own field's path.
+export const titleSchema = z
+  .discriminatedUnion('kind', [standaloneSchema, seriesSchema, runSchema], { error: () => `kind must be one of ${KIND_IDS.join(', ')}` })
+  .superRefine((t, ctx) => {
+    const timed = (w: { runtime_minutes?: number | undefined; runtime_seconds?: number | undefined }, at: (string | number)[]) => {
+      if (w.runtime_minutes !== undefined && w.runtime_seconds !== undefined) {
+        ctx.addIssue({ code: 'custom', path: [...at, 'runtime_seconds'], message: 'can\'t be given with runtime_minutes: use one' })
+      }
+      if ((w.runtime_minutes !== undefined || w.runtime_seconds !== undefined) && TITLE_KINDS[t.kind as keyof typeof TITLE_KINDS].verb !== 'watch') {
+        ctx.addIssue({ code: 'custom', path: [...at, 'runtime_minutes'], message: 'is only for something watched' })
+      }
+    }
+    if ('seasons' in t) t.seasons.forEach((season, si) => season.episodes.forEach((episode, ei) => timed(episode, ['seasons', si, 'episodes', ei])))
+    else if (t.kind !== 'comic-series') timed(t as Parameters<typeof timed>[0], [])
+    if ('comic' in t && t.comic !== undefined && t.kind !== 'comic-issue') {
+      ctx.addIssue({ code: 'custom', path: ['comic'], message: 'is only for a comic issue' })
+    }
+    if (t.kind === 'comic-issue' && !('comic' in t && t.comic)) {
+      ctx.addIssue({ code: 'custom', path: ['comic'], message: 'is required for a comic issue: its run and its number' })
+    }
+    if ('pages' in t && t.pages !== undefined && TITLE_KINDS[t.kind as keyof typeof TITLE_KINDS].verb !== 'read') {
+      ctx.addIssue({ code: 'custom', path: ['pages'], message: 'is only for something read' })
+    }
+  })
 
 /** Null: safe for anyone, always shown. Otherwise the film or episode that gives it away. "none" is written out on purpose. */
 const revealedBy = watchableRef.transform((s) => (s === 'none' ? null : s))
@@ -486,6 +592,7 @@ export type EntryImage = z.infer<typeof imageSchema>
 export type Source = z.infer<typeof sourceSchema>
 export type Place = z.infer<typeof placeSchema>
 export type Universe = z.infer<typeof universeSchema>
+export type CanonSet = z.infer<typeof canonSetSchema>
 export type Alias = z.infer<typeof aliasSchema>
 export type Title = z.infer<typeof titleSchema>
 export type Segment = z.infer<typeof segmentSchema>
@@ -495,3 +602,12 @@ export type Crossover = z.infer<typeof crossover>
 export type Citation = z.infer<typeof citation>
 export type Custody = z.infer<typeof custodySchema>
 export type Membership = z.infer<typeof membershipSchema>
+export type StandaloneTitle = z.infer<typeof standaloneSchema>
+export type SeriesTitle = z.infer<typeof seriesSchema>
+export type RunTitle = z.infer<typeof runSchema>
+export const isSeries = (title: Title): title is SeriesTitle => 'seasons' in title
+export const isRun = (title: Title): title is RunTitle => title.kind === 'comic-series'
+export const isStandalone = (title: Title): title is StandaloneTitle => !isSeries(title) && !isRun(title)
+/** What is ticked off: the title itself, its episodes, or nothing for a run, whose issues are titles of their own. */
+export const watchablesOf = (title: Title): (StandaloneTitle | SeriesTitle['seasons'][number]['episodes'][number])[] =>
+  isSeries(title) ? title.seasons.flatMap(({ episodes }) => episodes) : isStandalone(title) ? [title] : []

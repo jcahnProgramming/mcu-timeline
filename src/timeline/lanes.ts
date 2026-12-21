@@ -22,6 +22,15 @@ export const DESIGN_LANES: DesignLane[] = [
   { code: 'TV', name: 'Marvel TV era', token: '--lane-tv', universes: [] },
   { code: '828', name: 'Earth-828', token: '--lane-e828', universes: [] },
   { code: 'FOX', name: 'Other Fox films', token: '--lane-foxother', universes: [] },
+  {
+    code: 'SV', name: 'Spider-Verse worlds', token: '--lane-spiderverse',
+    universes: [
+      'universe-spider-verse-earth-1610', 'universe-spider-verse-earth-616b', 'universe-spider-verse-earth-65', 'universe-spider-verse-noir',
+      'universe-spider-verse-peni-parker', 'universe-spider-verse-spider-ham', 'universe-spider-verse-earth-928', 'universe-spider-verse-earth-67',
+    ],
+  },
+  // A sliding-time universe: its lane holds stories in the order they were published, in the No-year column.
+  { code: 'C616', name: 'Main comics universe', token: '--lane-comics', universes: ['universe-comics-earth-616'] },
   { code: '∞', name: 'Outside time', token: '--lane-outside', universes: ['universe-tva', 'universe-the-void'] },
 ]
 const DATE_UNKNOWN = { code: '?', name: 'Date unknown', token: '--lane-unknown' }
@@ -46,8 +55,8 @@ export type Lane = LaneStyle & {
   id: string
   name: string
   universes: Universe[]
-  /** Only dated lanes have anything on the plot. The other two fill the No-year column. */
-  kind: 'dated' | 'outside-time' | 'undated'
+  /** Only dated lanes have anything on the plot. The others fill the No-year column. sliding: in publication order. */
+  kind: 'dated' | 'outside-time' | 'sliding' | 'undated'
   segments: Segment[]
 }
 
@@ -68,7 +77,7 @@ export function buildLanes(universes: Universe[], segments: Segment[]): Lane[] {
         id,
         name: universe.name,
         universes: [universe],
-        kind: universe.kind === 'outside-time' ? 'outside-time' : 'dated',
+        kind: universe.kind === 'outside-time' ? 'outside-time' : universe.kind === 'sliding-time' ? 'sliding' : 'dated',
         segments: [],
       }
       lanes.set(id, lane)

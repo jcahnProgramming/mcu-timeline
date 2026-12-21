@@ -1,12 +1,14 @@
 // Every entry's emblem, worked out from its id and name unless its file says otherwise. Same entry in, same emblem out.
 import { laneStyle } from '../timeline/lanes.ts'
 
-export const PATTERNS = ['dots', 'stripes', 'rings', 'checks', 'burst', 'grid', 'hatch'] as const
+/** The first seven are handed out by id. The rest are only used when an entry's file asks, so adding one moves no emblem. */
+export const PATTERNS = ['dots', 'stripes', 'rings', 'checks', 'burst', 'grid', 'hatch', 'waves', 'bars'] as const
+const AUTO_PATTERNS = PATTERNS.slice(0, 7)
 export type Pattern = (typeof PATTERNS)[number]
 
 /** The lane colours in tokens.css, without their "--lane-". */
 export const EMBLEM_LANES = [
-  '616', 'loki', 'x10005', 'ssu', 'raimi', 'webb', 'whatif', 'tv', 'e828', 'foxother', 'outside', 'unknown',
+  '616', 'loki', 'x10005', 'ssu', 'raimi', 'webb', 'whatif', 'tv', 'e828', 'foxother', 'outside', 'unknown', 'spiderverse', 'comics',
 ] as const
 export type EmblemLane = (typeof EMBLEM_LANES)[number]
 
@@ -27,7 +29,7 @@ export function defaultMonogram(name: string): string {
 function patternAt(id: string, step: number): Pattern {
   let hash = 0x811c9dc5
   for (const character of id) hash = Math.imul(hash ^ character.codePointAt(0)!, 0x01000193) >>> 0
-  return PATTERNS[(hash + step) % PATTERNS.length]!
+  return AUTO_PATTERNS[(hash + step) % AUTO_PATTERNS.length]!
 }
 
 type Emblemed = { name: string; emblem?: { [K in keyof Emblem]?: Emblem[K] | undefined } | undefined }

@@ -8,13 +8,15 @@ import { linkedIds } from '../../src/compendium/markup.ts'
 import { hashedPart, hashId } from '../../src/share/ids.ts'
 import { checkCustodyOrder, checkFacts, type PlacedSegment } from './facts.ts'
 import { imageFiles, imageProblems } from './images.ts'
+import { TITLE_KINDS } from '../../src/data/kinds.ts'
 import {
-  aliasSchema, entrySchema, placeSchema, sourceSchema, titleSchema, universeSchema,
-  type Alias, type Citation, type Crossover, type Entry, type Place, type Recap, type Segment, type Source,
+  aliasSchema, canonSetSchema, isRun, isSeries, entrySchema, placeSchema, sourceSchema, titleSchema, universeSchema,
+  type Alias, type CanonSet, type Citation, type Crossover, type Entry, type Place, type Recap, type Segment, type Source,
   type StoryOrder, type Title, type Universe,
 } from './schema.ts'
 
 export type Dataset = {
+  canonSets: CanonSet[]
   sources: Source[]
   places: Place[]
   universes: Universe[]
@@ -68,6 +70,7 @@ export function loadDataset(dir: string): Dataset {
 
   const sources = read('sources.yaml', z.array(sourceSchema)) ?? []
   const places = read('places.yaml', z.array(placeSchema)) ?? []
+  const canonSets = read('canon-sets.yaml', z.array(canonSetSchema)) ?? []
   const universes = read('universes.yaml', z.array(universeSchema)) ?? []
   const aliases = read('aliases.yaml', z.array(aliasSchema)) ?? []
 
@@ -99,6 +102,14 @@ export function loadDataset(dir: string): Dataset {
   }
 
   sources.forEach((s, i) => claim(s.id, 'sources.yaml', `[${i}].id`))
+  canonSets.forEach((c, i) => claim(c.id, 'canon-sets.yaml', `[${i}].id`))
+  const canonSetIds = new Set(canonSets.map(({ id }) => id))
+  const setOrders = new Map<number, string>()
+  canonSets.forEach((c, i) => {
+    const taken = setOrders.get(c.order)
+    if (taken) fail('canon-sets.yaml', `[${i}].order`, `${c.order} is already used by "${taken}"`)
+    setOrders.set(c.order, c.id)
+  })
   universes.forEach((u, i) => claim(u.id, 'universes.yaml', `[${i}].id`))
   const sourceById = new Map(sources.map((s) => [s.id, s]))
   const universeById = new Map(universes.map((u) => [u.id, u]))
@@ -117,21 +128,10 @@ export function loadDataset(dir: string): Dataset {
     pins.set(pin, p.id)
   })
 
-  const lanes = new Map<number, string>()
-  universes.forEach((u, i) => {
-    if (u.parent !== undefined && !universeById.has(u.parent)) {
-      fail('universes.yaml', `[${i}].parent`, `unknown universe "${u.parent}"`)
-    }
-    if (u.parent === u.id) fail('universes.yaml', `[${i}].parent`, 'a universe cannot branch from itself')
-    const taken = lanes.get(u.lane_order)
-    if (taken) fail('universes.yaml', `[${i}].lane_order`, `${u.lane_order} is already used by "${taken}"`)
-    lanes.set(u.lane_order, u.id)
-  })
-
   const storyKeys = new Map<number, string>()
   const watchableIds = new Set(
     titles.flatMap(({ title }) =>
-      title.kind === 'series' ? title.seasons.flatMap(({ episodes }) => episodes.map(({ id }) => id)) : [title.id],
+      'seasons' in title ? title.seasons.flatMap(({ episodes }) => episodes.map(({ id }) => id)) : title.kind === 'comic-series' ? [] : [title.id],
     ),
   )
 
@@ -147,6 +147,45 @@ export function loadDataset(dir: string): Dataset {
     }
     if (citation.verification === 'first-hand' && source?.authority === 'secondary') {
       fail(file, `${field}.verification`, `"${citation.ref}" is itself a secondary source; cite the original you checked`)
+    }
+  }
+
+  // Lane order counts within a canon set: each set's universes are listed together.
+  const lanes = new Map<string, string>()
+  universes.forEach((u, i) => {
+    if (u.parent !== undefined && !universeById.has(u.parent)) {
+      fail('universes.yaml', `[${i}].parent`, `unknown universe "${u.parent}"`)
+    }
+    if (u.parent === u.id) fail('universes.yaml', `[${i}].parent`, 'a universe cannot branch from itself')
+    if (!canonSetIds.has(u.canon_set)) fail('universes.yaml', `[${i}].canon_set`, `unknown canon set "${u.canon_set}" (canon-sets.yaml)`)
+    const lane = `${u.canon_set} ${u.lane_order}`
+    const taken = lanes.get(lane)
+    if (taken) fail('universes.yaml', `[${i}].lane_order`, `${u.lane_order} is already used by "${taken}" in ${u.canon_set}`)
+    lanes.set(lane, u.id)
+    if (u.designation) {
+      checkCitation('universes.yaml', u.designation.source, null, `[${i}].designation.source`)
+      u.designation.aliases.forEach((a, ai) => checkCitation('universes.yaml', a.source, null, `[${i}].designation.aliases[${ai}].source`))
+    }
+    u.distinct_from.forEach((other, oi) => {
+      const twin = universeById.get(other)
+      if (!twin) fail('universes.yaml', `[${i}].distinct_from[${oi}]`, `unknown universe "${other}"`)
+      else if (!twin.distinct_from.includes(u.id)) fail('universes.yaml', `[${i}].distinct_from[${oi}]`, `"${other}" must name "${u.id}" in its distinct_from too`)
+    })
+  })
+  // The same number can stand for two histories, such as the MCU's Earth-616 and the comics'. Both must say they are not the same.
+  const numbered = new Map<string, Universe[]>()
+  for (const u of universes) {
+    for (const name of u.designation ? [u.designation.name, ...u.designation.aliases.map((a) => a.name)] : []) {
+      numbered.set(name, [...(numbered.get(name) ?? []), u])
+    }
+  }
+  for (const [name, list] of numbered) {
+    for (const u of list) {
+      for (const other of list) {
+        if (other !== u && !u.distinct_from.includes(other.id)) {
+          fail('universes.yaml', `[${universes.indexOf(u)}].distinct_from`, `"${u.id}" and "${other.id}" are both ${name}; list each in the other's distinct_from, so they are never merged`)
+        }
+      }
     }
   }
 
@@ -216,6 +255,7 @@ export function loadDataset(dir: string): Dataset {
   }
 
   const segments: PlacedSegment[] = []
+  const issues: { file: string; title: Title; run: string; issue: string }[] = []
   for (const { file, title } of titles) {
     const claimChild = (id: string, parent: string, pattern: string, shape: string, field: string) => {
       if (!new RegExp(`^${parent}/${pattern}$`).test(id)) {
@@ -280,6 +320,10 @@ export function loadDataset(dir: string): Dataset {
         const universe = universeById.get(s.universe)
         if (!universe) {
           fail(file, `${at}.universe`, `unknown universe "${s.universe}"`)
+        } else if (universe.kind === 'sliding-time' && !('sliding' in s.when)) {
+          fail(file, `${at}.when`, `must be {sliding: true}: "${s.universe}" slides along, so its stories are placed by when they were published`)
+        } else if (universe.kind !== 'sliding-time' && 'sliding' in s.when) {
+          fail(file, `${at}.when`, `can only be {sliding: true} in a universe of kind sliding-time; "${s.universe}" isn't one`)
         } else if (universe.kind === 'outside-time' && !('outside_time' in s.when)) {
           fail(file, `${at}.when`, `must be {outside_time: true}, because "${s.universe}" is outside time`)
         } else if (universe.kind !== 'outside-time' && 'outside_time' in s.when) {
@@ -291,9 +335,16 @@ export function loadDataset(dir: string): Dataset {
     claim(title.id, file, 'id')
     if (file !== `titles/${title.id}.yaml`) fail(file, 'id', `file must be named "${title.id}.yaml"`)
     checkRecaps(title.recaps, title.id, '')
+    const { prefix } = TITLE_KINDS[title.kind as keyof typeof TITLE_KINDS]
+    if (!title.id.startsWith(`${prefix}-`) || (prefix === 'comic' && title.id.startsWith('comic-series-'))) {
+      fail(file, 'id', `must start with "${prefix}-" for kind "${title.kind}"`)
+    }
+    if (!canonSetIds.has(title.canon_set)) fail(file, 'canon_set', `unknown canon set "${title.canon_set}" (canon-sets.yaml)`)
+    checkCitation(file, title.canon.source, null, 'canon.source')
 
-    if (title.kind !== 'series') {
-      if (!title.id.startsWith(`${title.kind}-`)) fail(file, 'id', `must start with "${title.kind}-"`)
+    if (isRun(title)) continue
+    if (!isSeries(title)) {
+      if ('comic' in title && title.comic) issues.push({ file, title, run: title.comic.run, issue: title.comic.issue })
       checkWatchable(title, '')
       continue
     }
@@ -316,6 +367,18 @@ export function loadDataset(dir: string): Dataset {
         checkWatchable(episode, ep)
       })
     })
+  }
+
+  // Each issue names its run, and no run has two issues with the same number.
+  const runs = new Map(titles.filter(({ title }) => title.kind === 'comic-series').map(({ title }) => [title.id, title]))
+  const printed = new Map<string, string>()
+  for (const { file, title, run, issue } of issues) {
+    const owner = runs.get(run)
+    if (!owner) fail(file, 'comic.run', `"${run}" is not a comic series here`)
+    else if (owner.canon_set !== title.canon_set) fail(file, 'canon_set', `differs from its run's, "${owner.canon_set}"`)
+    const twin = printed.get(`${run} ${issue}`)
+    if (twin) fail(file, 'comic.issue', `#${issue} of "${run}" is already "${twin}"`)
+    printed.set(`${run} ${issue}`, title.id)
   }
 
   checkCustodyOrder(segments, fail)
@@ -359,6 +422,6 @@ export function loadDataset(dir: string): Dataset {
 
   if (problems.length > 0) throw new DataError(problems)
   return {
-    sources, places, universes, aliases, titles: titles.map(({ title }) => title), entries: entries.map(({ entry }) => entry),
+    canonSets, sources, places, universes, aliases, titles: titles.map(({ title }) => title), entries: entries.map(({ entry }) => entry),
   }
 }

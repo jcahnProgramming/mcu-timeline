@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Core } from '../data/files.ts'
 import { Link } from 'react-router'
 import { describeFilters, sameFilters, type Filters } from '../checklist/filters.ts'
@@ -17,7 +17,7 @@ import { both, useCompendium, useCore, useManifest } from '../data/useDatabase.t
 import type { SetAside } from '../saved.ts'
 import { ShareModal } from '../share/ShareModal.tsx'
 import { ShieldSwitch } from '../shield/Reveal.tsx'
-import { DEFAULT_SIZE, rem, SIZES, type SizePercent } from '../size.ts'
+import { browserMinimumText, DEFAULT_SIZE, rem, SIZES, type SizePercent } from '../size.ts'
 import { useTheme } from '../theme/ThemeProvider.tsx'
 import { THEMES, themeClass } from '../theme/theme.ts'
 import { countLabel } from '../timeline/years.ts'
@@ -97,74 +97,82 @@ function ThemePicker() {
 const sizeText = (percent: number) => `${percent}%${percent === DEFAULT_SIZE ? ', the default' : ''}`
 
 /**
- * One size for the whole interface. The keyboard changes it at once. Dragging shows it in the preview and puts it on when
- * let go: the page changing size under the pointer would move the slider away from it.
+ * One size for the whole interface, 100% at most. The slider only changes the preview; Apply size puts it on everywhere and
+ * saves it. Leaving with a size not applied keeps the one in use.
  */
 function SizePicker() {
-  const toast = useToast()
   const { value: { percent }, stored } = useSaved(savedSize)
-  const [dragging, setDragging] = useState<SizePercent | null>(null)
-  const shown = dragging ?? percent
-  const put = (next: SizePercent) => {
+  const [pending, setPending] = useState<SizePercent>(percent)
+  const [saved, setSaved] = useState<SizePercent | null>(null)
+  const [least] = useState(browserMinimumText)
+  // Another tab may change the size. Follow it, unless a size here is waiting to be applied.
+  const inUse = useRef(percent)
+  useEffect(() => {
+    if (pending === inUse.current) setPending(percent)
+    inUse.current = percent
+  }, [percent, pending])
+  const waiting = pending !== percent
+  const apply = (next: SizePercent) => {
     if (next !== savedSize.get().value.percent) savedSize.update(() => ({ percent: next }))
-  }
-  const letGo = () => {
-    if (dragging !== null) put(dragging)
-    setDragging(null)
+    setPending(next)
+    setSaved(next)
   }
   return (
     <section className="size-section" aria-labelledby="size-heading">
       <div className="theme-heading">
         <h2 id="size-heading" className="disp section-title">Interface size</h2>
-        <span className="muted">Makes everything larger to read, or smaller to fit more. Saved on this device.</span>
+        <span className="muted">Make everything smaller to fit more. 100% is the full size. Saved on this device.</span>
       </div>
       <div className="size-board panel">
         <div className="size-control">
           <label htmlFor="size-range" className="cap">Size</label>
-          <output htmlFor="size-range" className="size-value mono" aria-hidden="true">{shown}%</output>
+          <output htmlFor="size-range" className="size-value mono" aria-hidden="true">{pending}%</output>
           <input
             id="size-range"
             type="range"
             min={0}
             max={SIZES.length - 1}
             step={1}
-            value={SIZES.indexOf(shown)}
-            aria-valuetext={sizeText(shown)}
-            onPointerDown={() => setDragging(percent)}
-            onPointerUp={letGo}
-            onPointerCancel={letGo}
-            onLostPointerCapture={letGo}
-            onBlur={letGo}
+            value={SIZES.indexOf(pending)}
+            aria-valuetext={sizeText(pending)}
+            aria-describedby="size-status"
             onChange={(event) => {
-              const next = SIZES[Number(event.target.value)]!
-              if (dragging !== null) setDragging(next)
-              else put(next)
+              setPending(SIZES[Number(event.target.value)]!)
+              setSaved(null)
             }}
           />
           <ol className="size-marks" aria-hidden="true">
             {SIZES.map((one) => (
-              <li key={one} data-on={one === shown || undefined}>
+              <li key={one} data-on={one === pending || undefined}>
                 <span className="mono">{one}<span className="size-percent">%</span></span>
                 {one === DEFAULT_SIZE && <span className="cap">Default</span>}
               </li>
             ))}
           </ol>
-          {/* Stays focusable at the default, so pressing it doesn't drop the focus. */}
-          <button
-            type="button" className="bt" aria-disabled={percent === DEFAULT_SIZE}
-            onClick={() => {
-              if (percent === DEFAULT_SIZE) return
-              put(DEFAULT_SIZE)
-              toast(`Size back to the default, ${DEFAULT_SIZE}%`)
-            }}
-          >
-            Reset to default
-          </button>
+          <div className="size-actions">
+            {/* Both stay focusable when there is nothing to do, so pressing one doesn't drop the focus. */}
+            <button type="button" className="bt bt-primary" aria-disabled={!waiting} onClick={() => waiting && apply(pending)}>
+              Apply size
+            </button>
+            <button
+              type="button" className="bt" aria-disabled={percent === DEFAULT_SIZE && !waiting}
+              onClick={() => (percent !== DEFAULT_SIZE || waiting) && apply(DEFAULT_SIZE)}
+            >
+              Reset to default
+            </button>
+          </div>
+          <p id="size-status" className="size-status" role="status" data-waiting={waiting || undefined}>
+            {waiting
+              ? <><b>Not applied yet.</b> {pending}% is only in the preview; {percent}% is still in use.</>
+              : saved !== null
+                ? <><b>Saved: {saved}%</b>{saved === DEFAULT_SIZE ? ', the default' : ''}. It is on every page now.</>
+                : <>In use: {sizeText(percent)}.</>}
+          </p>
         </div>
-        {/* What the size looks like while dragging, before it is put on: drawn at the new size relative to the one in use. */}
-        <div className="size-preview" aria-hidden="true" style={{ '--zoom': shown / percent } as CSSProperties}>
+        {/* What the chosen size looks like before it is applied: drawn at that size relative to the one in use. */}
+        <div className="size-preview" aria-hidden="true" style={{ '--zoom': pending / percent } as CSSProperties}>
           <span className="size-preview-inner">
-            <span className="caption">Preview · {shown}%</span>
+            <span className="caption">Preview · {pending}%</span>
             <b className="disp">2011 · 1 segment</b>
             <span className="theme-lane">
               <span className="bar" style={{ width: rem(70), background: 'var(--lane-616)' }} />
@@ -175,6 +183,12 @@ function SizePicker() {
           </span>
         </div>
       </div>
+      {least !== null && least >= 9 && (
+        <p className="muted">
+          This browser won’t draw text smaller than {least} px, a setting of its own. Text the app would make smaller stays
+          that size, so small labels change less than the rest.
+        </p>
+      )}
       {!stored && (
         <p role="alert">This browser wouldn’t save your choice, so it will be forgotten when you close this page.</p>
       )}

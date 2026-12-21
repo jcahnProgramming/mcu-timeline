@@ -1,0 +1,6 @@
+id: story-place-parker-house-1610
+type: place
+name: May Parker’s house in Miles’s world
+description: The house in Queens where May Parker of Miles Morales’s world lives.
+source: { ref: source-wikipedia-itsv, locator: Plot }
+related: [character-may-parker]

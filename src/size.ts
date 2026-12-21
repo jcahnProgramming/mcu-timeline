@@ -1,8 +1,11 @@
 // The interface size, chosen in Settings: one number that scales everything, by setting the root font size. All lengths in
 // the CSS are in rem, and code that lays things out in px multiplies by `scale()`.
 //
-// The screen sizes the CSS and useScreen go by are worked out here too, from the width the interface has at this size: at
-// 150% a 1,024 px window holds what a 683 px one holds at 100%, so it gets the tablet layout. They are attributes on <html>,
+// 100% is the design as drawn, and the largest size: the others only make things smaller, to fit more. Settings previews a
+// size and puts it on only when Apply is pressed.
+//
+// The screen sizes the CSS and useScreen go by are worked out here too, from the width the interface has: at 70% a 640 px
+// window holds what a 914 px one holds at 100%, so it gets the tablet layout. The browser's own text size counts as well. They are attributes on <html>,
 // because a media query can't know the size: data-screen is phone (up to 640), tablet (up to 1,023) or desktop, data-narrow
 // is up to 820, data-huge is from 1,800, and data-tight (up to 344) and data-tighter (up to 280) are phones held at a
 // large size, where the masthead has to give room.
@@ -17,9 +20,12 @@ export const rem = (px: number) => `${px / 16}rem`
 export const square = (px: number) => ({ width: rem(px), height: rem(px) })
 
 export const SIZE_KEY = 'mcu-timeline:size'
-export const SIZE_VERSION = 1
-/** Percent of the browser's own text size, which is 16 px unless someone changed it. */
-export const SIZES = [85, 90, 100, 110, 125, 150] as const
+export const SIZE_VERSION = 2
+/**
+ * Percent of the browser's own text size, which is 16 px unless someone changed it. In steps of 5, so that the sizes
+ * 0.9.1 could save at or below 100% (85 and 90) are kept as they were.
+ */
+export const SIZES = [70, 75, 80, 85, 90, 95, 100] as const
 export type SizePercent = (typeof SIZES)[number]
 export const DEFAULT_SIZE: SizePercent = 100
 
@@ -31,8 +37,27 @@ export function parseSize({ percent }: Record<string, unknown>): SizeSetting {
   return { percent: known }
 }
 
+/** Version 1 (0.9.1) went up to 150%. Anything above the default comes down to it; 85 and 90 stay. */
+export const SIZE_UPGRADES = {
+  1: ({ percent, ...rest }: Record<string, unknown>) => ({ ...rest, percent: typeof percent === 'number' && percent > DEFAULT_SIZE ? DEFAULT_SIZE : percent }),
+}
+
 export const createSize = (storage: () => SavedStorage) =>
-  createSaved({ key: SIZE_KEY, version: SIZE_VERSION, empty: { percent: DEFAULT_SIZE }, parse: parseSize, storage })
+  createSaved({ key: SIZE_KEY, version: SIZE_VERSION, empty: { percent: DEFAULT_SIZE }, parse: parseSize, storage, upgrade: SIZE_UPGRADES })
+
+/**
+ * The smallest text the browser will draw, in px, when someone has set a minimum in its own settings: text the app makes
+ * smaller than that stays that size. Null when there is no such limit.
+ */
+export function browserMinimumText(): number | null {
+  if (typeof document === 'undefined') return null
+  const probe = document.createElement('span')
+  probe.style.cssText = 'position:absolute;visibility:hidden;font-size:1px'
+  document.body.append(probe)
+  const size = Number.parseFloat(getComputedStyle(probe).fontSize)
+  probe.remove()
+  return size > 1 ? Math.round(size) : null
+}
 
 /** The widths, at 100%, where the layout changes. The same as before there was a size: layout.css's three sizes. */
 export const SCREENS = { phone: 640, tablet: 1023, narrow: 820, huge: 1800, tight: 344, tighter: 280 } as const

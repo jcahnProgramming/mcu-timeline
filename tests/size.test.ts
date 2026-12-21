@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
 import { UnreadableError } from '../src/saved.ts'
-import { DEFAULT_SIZE, fitScreen, parseSize, scaled, SCREENS, SIZE_KEY, SIZES } from '../src/size.ts'
+import { createSize, DEFAULT_SIZE, fitScreen, parseSize, scaled, SCREENS, SIZE_KEY, SIZE_VERSION, SIZES } from '../src/size.ts'
 import { fitWords } from '../src/timeline/measureLabel.ts'
 
 /** Just enough of <html> for the inline script and fitScreen: its font size and its attributes. */
@@ -48,7 +48,7 @@ function inApp(percent: number, innerWidth: number) {
   return root
 }
 
-const saved = (percent: unknown, version = 1) => (key: string) => (key === SIZE_KEY ? JSON.stringify({ version, percent }) : null)
+const saved = (percent: unknown, version = SIZE_VERSION) => (key: string) => (key === SIZE_KEY ? JSON.stringify({ version, percent }) : null)
 const WIDTHS = [320, 360, 390, 412, 640, 641, 768, 820, 834, 1023, 1024, 1280, 1366, 1440, 1536, 1800, 1920, 2560]
 
 test('the inline script puts on the saved size and the screen size the app works out, at every size and width', () => {
@@ -66,9 +66,11 @@ test('the inline script falls back to the default for anything it can’t use, a
   const fallbacks: ((key: string) => string | null)[] = [
     () => null,
     () => 'not json',
-    saved(120),
-    saved('150'),
-    saved(150, 2),
+    saved(110),
+    saved(60),
+    saved('90'),
+    saved(150, 3),
+    saved(85, 0),
     () => JSON.stringify(150),
     () => {
       throw new Error('blocked')
@@ -81,23 +83,61 @@ test('the inline script falls back to the default for anything it can’t use, a
   }
 })
 
-test('a size makes the window count as smaller, so the layout changes as it would on a smaller screen', () => {
+test('a smaller size makes the window count as larger, so the layout changes as it would on a larger screen', () => {
   assert.equal(inApp(100, 1024).dataset['screen'], 'desktop')
-  assert.equal(inApp(150, 1024).dataset['screen'], 'tablet')
-  assert.equal(inApp(150, 1440).dataset['screen'], 'tablet')
-  assert.equal(inApp(150, 1920).dataset['screen'], 'desktop')
-  assert.equal(inApp(85, 640).dataset['screen'], 'tablet')
-  assert.ok(inApp(150, 390).attributes.has('data-tighter'))
-  assert.ok(!inApp(100, 360).attributes.has('data-tight'))
+  assert.equal(inApp(100, 640).dataset['screen'], 'phone')
+  assert.equal(inApp(70, 640).dataset['screen'], 'tablet')
+  assert.equal(inApp(70, 800).dataset['screen'], 'desktop')
+  assert.ok(inApp(70, 1280).attributes.has('data-huge'))
+  assert.ok(!inApp(100, 1280).attributes.has('data-huge'))
+  assert.ok(!inApp(70, 360).attributes.has('data-tight'))
   assert.equal(SCREENS.phone, 640)
+})
+
+/** A storage holding one document, for the app's own reading of it. */
+function storageWith(raw: string | null) {
+  const items = new Map<string, string>(raw === null ? [] : [[SIZE_KEY, raw]])
+  return {
+    getItem: (key: string) => items.get(key) ?? null,
+    setItem: (key: string, value: string) => void items.set(key, value),
+    removeItem: (key: string) => void items.delete(key),
+    key: (i: number) => [...items.keys()][i] ?? null,
+    get length() {
+      return items.size
+    },
+    items,
+  }
+}
+
+test('a size saved by 0.9.1 above 100% comes down to 100%, and 85% and 90% are kept, in the app and before the first paint', () => {
+  const cases: [number, number][] = [[150, 100], [125, 100], [110, 100], [100, 100], [90, 90], [85, 85]]
+  for (const [old, now] of cases) {
+    const raw = JSON.stringify({ version: 1, percent: old })
+    const storage = storageWith(raw)
+    const size = createSize(() => storage)
+    assert.deepEqual(size.get().value, { percent: now }, `${old}%`)
+    assert.equal(size.get().problem, null, `${old}% is read, not set aside`)
+    assert.equal(size.get().setAside.length, 0)
+    // What was stored stays until the next change, which writes the new version.
+    assert.equal(storage.items.get(SIZE_KEY), raw)
+    size.update((value) => value)
+    assert.deepEqual(JSON.parse(storage.items.get(SIZE_KEY)!), { version: 2, percent: now })
+    const early = beforePaint(saved(old, 1), 1440)
+    assert.equal(early.style.fontSize, now === 100 ? '' : `${now}%`, `${old}% before the first paint`)
+  }
+  // A version 1 size that was never valid is still set aside, never lost.
+  const storage = storageWith(JSON.stringify({ version: 1, percent: 'big' }))
+  const size = createSize(() => storage)
+  assert.deepEqual(size.get().value, { percent: DEFAULT_SIZE })
+  assert.equal(size.get().setAside.length, 1)
 })
 
 test('only the listed sizes are read; anything else is set aside', () => {
   for (const percent of SIZES) assert.deepEqual(parseSize({ percent }), { percent })
-  for (const percent of [0, 99, 200, '100', null, undefined]) assert.throws(() => parseSize({ percent }), UnreadableError)
-  assert.ok((SIZES as readonly number[]).includes(DEFAULT_SIZE))
-  assert.equal(SIZES[0], 85)
-  assert.equal(SIZES.at(-1), 150)
+  for (const percent of [0, 65, 99, 110, 150, '100', null, undefined]) assert.throws(() => parseSize({ percent }), UnreadableError)
+  assert.equal(DEFAULT_SIZE, 100)
+  assert.equal(SIZES[0], 70)
+  assert.equal(SIZES.at(-1), DEFAULT_SIZE, '100% is the largest size')
 })
 
 test('scaled multiplies lengths and leaves everything else', () => {

@@ -9,7 +9,7 @@ import { DatabaseResult, LinkProblem, NotEnteredYet } from '../components/States
 import { useToast } from '../components/Toast.tsx'
 import { loadCatalog, type Catalog } from '../data/queries.ts'
 import { useCore } from '../data/useDatabase.ts'
-import { checkShare, openShare, ShareError, type OpenedShare } from '../share/link.ts'
+import { checkShare, openShare, ShareError, type CheckedShare, type OpenedShare } from '../share/link.ts'
 import { takeProgress, type Take } from '../share/take.ts'
 import { countLabel } from '../timeline/years.ts'
 import { usePageTitle } from '../usePageTitle.ts'
@@ -46,7 +46,7 @@ export function SharedPage() {
   )
 }
 
-function Opened({ packed, catalog }: { packed: Uint8Array; catalog: Catalog }) {
+function Opened({ packed, catalog }: { packed: CheckedShare; catalog: Catalog }) {
   const shared = useMemo(() => attempt(() => openShare(packed, catalog)), [packed, catalog])
   return shared instanceof ShareError ? <LinkProblem error={shared} /> : <SharedList shared={shared} catalog={catalog} />
 }
@@ -59,7 +59,7 @@ function SharedList({ shared, catalog }: { shared: OpenedShare; catalog: Catalog
   const [take, setTake] = useState<Take>('keep')
 
   const { filters, unknown } = readFilters(shared.filters ?? EVERYTHING, catalog)
-  const items = matching(catalog.watchables, filters)
+  const items = matching(catalog.watchables, filters, catalog.canonSets)
   const theirs = shared.progress ?? NO_PROGRESS
   const { ids } = readWatched(theirs, catalog)
   const watched = items.filter(({ id }) => ids.has(id)).length

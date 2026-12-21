@@ -1,7 +1,7 @@
 // What the browser keeps, and what happens when it can't be read.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { EVERYTHING, FILTERS_VERSION, NO_FILTERS, parseSavedFilters, type Filters } from '../src/checklist/filters.ts'
+import { EVERYTHING, FILTER_UPGRADES, FILTERS_VERSION, NO_FILTERS, parseSavedFilters, type Filters } from '../src/checklist/filters.ts'
 import { NO_PROGRESS, parseProgress, PROGRESS_VERSION } from '../src/checklist/progress.ts'
 import { createPreferences } from '../src/preferences.ts'
 import { createSaved, type SavedStorage } from '../src/saved.ts'
@@ -48,15 +48,32 @@ test('filters are stored in this exact shape and read back', () => {
     types: { film: 'in', short: 'out' },
     scopes: {},
     universes: { 'universe-tva': 'out' },
+    sets: { 'canon-spider-verse': 'in' },
     skippedSeasons: ['series-loki/s01'],
   }
   filters().update((saved) => ({ ...saved, list }))
   assert.equal(
     storage.getItem('f'),
-    '{"version":1,"list":{"order":"release","types":{"film":"in","short":"out"},"scopes":{},' +
-      '"universes":{"universe-tva":"out"},"skippedSeasons":["series-loki/s01"]},"default":null}',
+    '{"version":2,"list":{"order":"release","types":{"film":"in","short":"out"},"scopes":{},' +
+      '"universes":{"universe-tva":"out"},"sets":{"canon-spider-verse":"in"},"skippedSeasons":["series-loki/s01"]},"default":null}',
   )
   assert.deepEqual(filters().get().value, { list, default: null })
+})
+
+test('filters saved by 0.9 (version 1) are read with no canon sets chosen, and kept as they were until changed', () => {
+  const storage = new FakeStorage()
+  const old = '{"version":1,"list":{"order":"release","types":{"film":"in"},"scopes":{},"universes":{"universe-tva":"out"},' +
+    '"skippedSeasons":[]},"default":{"order":"story","types":{},"scopes":{},"universes":{},"skippedSeasons":["series-loki/s01"]}}'
+  storage.setItem('f', old)
+  const filters = createSaved({ key: 'f', version: FILTERS_VERSION, empty: NO_FILTERS, parse: parseSavedFilters, storage: () => storage, upgrade: FILTER_UPGRADES })
+  const { value, problem } = filters.get()
+  assert.equal(problem, null)
+  assert.deepEqual(value.list, { order: 'release', types: { film: 'in' }, scopes: {}, universes: { 'universe-tva': 'out' }, sets: {}, skippedSeasons: [] })
+  assert.deepEqual(value.default?.sets, {})
+  assert.deepEqual(value.default?.skippedSeasons, ['series-loki/s01'])
+  assert.equal(storage.getItem('f'), old)
+  filters.update((saved) => saved)
+  assert.match(storage.getItem('f')!, /^\{"version":2,/)
 })
 
 const unreadable: [name: string, raw: string, reason: RegExp][] = [

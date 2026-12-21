@@ -72,13 +72,24 @@ export function outline(items: Watchable[], order: Order): { placed: Row[]; unpl
   }
 }
 
-export type Runtime = { minutes: number; unknown: number }
+/**
+ * How long a list is, kept apart by kind, since minutes and pages don't add up. `unknown` and `unpaged` count what has no
+ * runtime or page count entered: they are never estimated. A game has no length to give, so games are only counted.
+ */
+export type Runtime = { minutes: number; unknown: number; pages: number; unpaged: number; games: number }
 export type Totals = { titles: number; episodes: number; runtime: Runtime }
 
-export const runtimeOf = (items: Watchable[]): Runtime => ({
-  minutes: items.reduce((sum, { runtimeMinutes }) => sum + (runtimeMinutes ?? 0), 0),
-  unknown: items.filter(({ runtimeMinutes }) => runtimeMinutes === null).length,
-})
+export const runtimeOf = (items: Watchable[]): Runtime => {
+  const watched = items.filter(({ verb }) => verb === 'watch')
+  const read = items.filter(({ verb }) => verb === 'read')
+  return {
+    minutes: watched.reduce((sum, { runtimeMinutes }) => sum + (runtimeMinutes ?? 0), 0),
+    unknown: watched.filter(({ runtimeMinutes }) => runtimeMinutes === null).length,
+    pages: read.reduce((sum, { pages }) => sum + (pages ?? 0), 0),
+    unpaged: read.filter(({ pages }) => pages === null).length,
+    games: items.filter(({ verb }) => verb === 'play').length,
+  }
+}
 
 export const totalsOf = (items: Watchable[]): Totals => ({
   titles: new Set(items.map(({ titleId }) => titleId)).size,
@@ -86,15 +97,29 @@ export const totalsOf = (items: Watchable[]): Totals => ({
   runtime: runtimeOf(items),
 })
 
-/** "4 h 12 m", "52 m", "2 h". */
+/** "4 h 12 m", "52 m", "2 h", and for something seconds long, "34 s" or "1 m 12 s". Seconds go once it is ten minutes or more. */
 export function formatMinutes(minutes: number): string {
-  const hours = Math.floor(minutes / 60)
-  return [hours > 0 && `${hours} h`, minutes % 60 > 0 && `${minutes % 60} m`].filter(Boolean).join(' ')
+  const seconds = Math.round(minutes * 60)
+  if (seconds < 600) {
+    const parts = [Math.floor(seconds / 60) > 0 && `${Math.floor(seconds / 60)} m`, seconds % 60 > 0 && `${seconds % 60} s`]
+    return parts.filter(Boolean).join(' ') || '0 m'
+  }
+  const whole = Math.round(minutes)
+  const hours = Math.floor(whole / 60)
+  return [hours > 0 && `${hours} h`, whole % 60 > 0 && `${whole % 60} m`].filter(Boolean).join(' ')
 }
 
-/** "4 h 12 m + 1 runtime unknown". Unknown ones are counted, never estimated. */
-export function formatRuntime({ minutes, unknown }: Runtime): string {
-  const parts = [minutes > 0 && formatMinutes(minutes), unknown > 0 && `${unknown} runtime${unknown === 1 ? '' : 's'} unknown`]
+const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`
+
+/** "4 h 12 m + 1 runtime unknown", "22 pages + 1 page count unknown". Unknown ones are counted, never estimated. */
+export function formatRuntime({ minutes, unknown, pages = 0, unpaged = 0, games = 0 }: Pick<Runtime, 'minutes' | 'unknown'> & Partial<Runtime>): string {
+  const parts = [
+    minutes > 0 && formatMinutes(minutes),
+    unknown > 0 && `${plural(unknown, 'runtime')} unknown`,
+    pages > 0 && plural(pages, 'page'),
+    unpaged > 0 && `${plural(unpaged, 'page count')} unknown`,
+    games > 0 && `${plural(games, 'game')}, no length given`,
+  ]
   return parts.filter(Boolean).join(' + ') || 'None'
 }
 
@@ -104,4 +129,4 @@ export const countOf = (count: number, total: number, between = 'of') =>
 
 /** "3 h 40 m left", "2 h + 1 runtime unknown left", "Nothing left". */
 export const formatLeft = (items: Watchable[]) =>
-  items.length === 0 ? 'Nothing left to watch' : `${formatRuntime(runtimeOf(items))} left`
+  items.length === 0 ? 'Nothing left' : `${formatRuntime(runtimeOf(items))} left`

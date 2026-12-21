@@ -3,6 +3,20 @@ type: character
 name: Flash Thompson
 aliases: [Eugene Thompson]
 description: A classmate who likes to make fun of Peter Parker.
-played_by: Tony Revolori
 source: { ref: source-mcu-wiki, locator: Flash Thompson }
 related: [character-spider-man]
+variants:
+  - id: character-flash-thompson/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Flash Thompson of the Sacred Timeline
+    description: A classmate who likes to make fun of Peter Parker.
+    played_by: Tony Revolori
+    source: { ref: source-mcu-wiki, locator: Flash Thompson }
+
+  - id: character-flash-thompson/comics-616
+    universe: universe-comics-earth-616
+    introduced_by: none
+    name: Flash Thompson of the comics
+    description: A popular boy at Peter Parker’s school who makes fun of him.
+    source: { ref: source-wikipedia-amazing-fantasy }

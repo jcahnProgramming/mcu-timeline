@@ -1,0 +1,6 @@
+id: item-sp-dr
+type: item
+name: SP//dr
+description: The robot suit Peni Parker pilots, with a spider in it that she shares a mind with.
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-spider-man]

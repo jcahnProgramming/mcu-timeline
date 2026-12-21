@@ -1,0 +1,14 @@
+id: comic-series-spider-man-homecoming-prelude-2017
+name: "Marvel’s Spider-Man: Homecoming Prelude"
+kind: comic-series
+scope: marvel-comics
+canon_set: canon-mcu-tie-ins
+canon:
+  status: disputed
+  source: { ref: source-cbr-mcu-tie-in-comics }
+  note: >-
+    Marvel’s writer of these comics has said the ones made with Marvel Studios count, but no Marvel Studios source
+    places this one, and a film later contradicted another prelude.
+release_date: 2017-03-01
+volume: 1
+publisher: Marvel Comics

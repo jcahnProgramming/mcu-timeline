@@ -5,8 +5,8 @@ import type { Emblem } from '../../src/compendium/emblem.ts'
 import type { SegmentDate } from '../../src/data/formatDate.ts'
 
 export type Placement = 'official' | 'fan-placed'
-export type TitleKind = 'film' | 'series' | 'special' | 'short' | 'one-shot'
-export type Scope = 'marvel-studios' | 'marvel-tv' | 'sony-ssu' | 'fox'
+import { TITLE_KINDS, type CanonStatus, type DesignationStatus, type Scope, type TitleKind, type TypeId, type Verb } from '../../src/data/kinds.ts'
+export type { Scope, TitleKind }
 
 /** first-hand = checked in the source itself; secondary = read somewhere else, so far. */
 export type Verification = 'secondary' | 'first-hand'
@@ -25,12 +25,25 @@ export type Citation = {
 
 export type Crossover = { universeId: string; universeName: string; note: string }
 
+export type CanonSet = { id: string; name: string; description: string; on: boolean }
+
+export type Designation = {
+  name: string
+  status: DesignationStatus
+  note: string | null
+  aliases: ({ name: string; status: DesignationStatus; note: string | null } & Citation)[]
+} & Citation
+
 export type Universe = {
   id: string
   name: string
-  kind: 'universe' | 'branch' | 'outside-time'
+  kind: 'universe' | 'branch' | 'outside-time' | 'sliding-time'
   /** What it is, in a line. Never what happens in it, because the shield doesn't hide this. */
   description: string
+  canonSet: string
+  on: boolean
+  designation: Designation | null
+  distinctFrom: string[]
 }
 
 /** Something you can tick off: a film, special or short, or one episode. */
@@ -41,12 +54,18 @@ export type Watchable = {
   titleId: string
   titleName: string
   kind: TitleKind
+  type: TypeId
+  verb: Verb
   scope: Scope
+  canonSet: string
+  canon: { status: CanonStatus; note: string | null } & Citation
   /** Null for anything that isn't an episode. */
   episode: { seasonId: string; seasonName: string; season: number; number: number } | null
+  issue: { runId: string; number: string } | null
   releaseDate: string
   /** Null when sources disagree or nobody has entered it. Never guess one. */
   runtimeMinutes: number | null
+  pages: number | null
   /** Null when nobody has placed it in story order yet. */
   storyOrder: ({ key: number; placement: Placement; note: string | null } & Citation) | null
   /** Where the film or series can be watched. Empty when that hasn't been entered. */
@@ -79,6 +98,8 @@ export type Segment = {
   universeId: string
   universeName: string
   universeDesignation: string | null
+  canonSet: string
+  canonStatus: CanonStatus
   date: SegmentDate
   placement: Placement
   note: string | null
@@ -218,6 +239,9 @@ export type Entry = {
   /** A variant with a page of its own. */
   promoted: boolean
   variants: Entry[]
+  /** The universes it is from, and the canon sets it is in, worked out here in SQL apart from split.ts. */
+  homes: string[]
+  canonSets: string[]
   /** Its own. An entry with variants has none: see `appearancesOf`. */
   appearances: { segmentId: string; type: AppearanceType }[]
 } & Citation
@@ -241,15 +265,15 @@ const textOrNull = (row: Row, column: string) => row[column] as string | null
 const number = (row: Row, column: string) => row[column] as number
 const numberOrNull = (row: Row, column: string) => row[column] as number | null
 
-const citation = (row: Row): Citation => ({
-  source: text(row, 'source'),
-  sourceUrl: textOrNull(row, 'source_url'),
-  locator: textOrNull(row, 'source_locator'),
-  via: textOrNull(row, 'via'),
-  viaUrl: textOrNull(row, 'via_url'),
-  verification: text(row, 'verification') as Verification,
-  verifiedBy: textOrNull(row, 'verified_by'),
-  verifiedOn: textOrNull(row, 'verified_on'),
+const citation = (row: Row, prefix = ''): Citation => ({
+  source: text(row, `${prefix}source`),
+  sourceUrl: textOrNull(row, `${prefix}source_url`),
+  locator: textOrNull(row, `${prefix}source_locator`),
+  via: textOrNull(row, `${prefix}via`),
+  viaUrl: textOrNull(row, `${prefix}via_url`),
+  verification: text(row, `${prefix}verification`) as Verification,
+  verifiedBy: textOrNull(row, `${prefix}verified_by`),
+  verifiedOn: textOrNull(row, `${prefix}verified_on`),
 })
 
 /** Crossovers grouped by the watchable or segment that owns them. */
@@ -289,23 +313,28 @@ export function listWatchables(db: Database): Watchable[] {
   const universes = groupByOwner(
     all(
       db,
-      `SELECT DISTINCT g.watchable_id AS owner, u.id, u.name, u.lane_order
+      `SELECT DISTINCT g.watchable_id AS owner, u.id, u.name, u.lane_rank
          FROM segments g JOIN universes u ON u.id = g.universe_id
-        ORDER BY u.lane_order`,
+        ORDER BY u.lane_rank`,
     ),
     (row) => ({ id: text(row, 'id'), name: text(row, 'name') }),
   )
   const rows = all(
     db,
-    `SELECT w.id, w.name, t.id AS title_id, t.name AS title_name, t.kind, t.scope,
+    `SELECT w.id, w.name, t.id AS title_id, t.name AS title_name, t.kind, t.scope, t.canon_set_id, t.run_id, t.issue,
+            t.canon_status, t.canon_note, csrc.name AS canon_source, csrc.url AS canon_source_url,
+            t.canon_source_locator, cvia.name AS canon_via, cvia.url AS canon_via_url, t.canon_verification,
+            t.canon_verified_by, t.canon_verified_on,
             s.id AS season_id, s.name AS season_name, s.number AS season_number,
-            w.episode_number, w.release_date, w.runtime_minutes, w.note, t.note AS title_note,
+            w.episode_number, w.release_date, w.runtime_minutes, w.runtime_seconds, w.pages, w.note, t.note AS title_note,
             w.story_order, w.story_placement, w.story_note,
             src.name AS source, src.url AS source_url, w.story_source_locator AS source_locator,
             via.name AS via, via.url AS via_url, w.story_verification AS verification,
             w.story_verified_by AS verified_by, w.story_verified_on AS verified_on
        FROM watchables w
        JOIN titles t ON t.id = w.title_id
+       JOIN sources csrc ON csrc.id = t.canon_source_id
+       LEFT JOIN sources cvia ON cvia.id = t.canon_source_via_id
        LEFT JOIN seasons s ON s.id = w.season_id
        LEFT JOIN sources src ON src.id = w.story_source_id
        LEFT JOIN sources via ON via.id = w.story_source_via_id
@@ -320,7 +349,12 @@ export function listWatchables(db: Database): Watchable[] {
       titleId: text(row, 'title_id'),
       titleName: text(row, 'title_name'),
       kind: text(row, 'kind') as TitleKind,
+      type: TITLE_KINDS[text(row, 'kind') as TitleKind].type,
+      verb: TITLE_KINDS[text(row, 'kind') as TitleKind].verb,
       scope: text(row, 'scope') as Scope,
+      canonSet: text(row, 'canon_set_id'),
+      canon: { status: text(row, 'canon_status') as CanonStatus, note: textOrNull(row, 'canon_note'), ...citation(row, 'canon_') },
+      issue: textOrNull(row, 'run_id') === null ? null : { runId: text(row, 'run_id'), number: text(row, 'issue') },
       episode:
         seasonId === null
           ? null
@@ -331,7 +365,8 @@ export function listWatchables(db: Database): Watchable[] {
               number: number(row, 'episode_number'),
             },
       releaseDate: text(row, 'release_date'),
-      runtimeMinutes: numberOrNull(row, 'runtime_minutes'),
+      runtimeMinutes: numberOrNull(row, 'runtime_minutes') ?? (numberOrNull(row, 'runtime_seconds') === null ? null : number(row, 'runtime_seconds') / 60),
+      pages: numberOrNull(row, 'pages'),
       storyOrder:
         key === null
           ? null
@@ -354,6 +389,7 @@ export function listWatchables(db: Database): Watchable[] {
 export type Catalog = {
   watchables: Watchable[]
   universes: Universe[]
+  canonSets: CanonSet[]
   /** Retired ids, each with the live id that replaced it. */
   aliases: Map<string, string>
   recaps: Recap[]
@@ -369,6 +405,9 @@ export function loadCatalog(db: Database): Catalog {
     catalog = {
       watchables: listWatchables(db),
       universes: listUniverses(db),
+      canonSets: all(db, 'SELECT id, name, description, default_on FROM canon_sets ORDER BY position').map((row) => ({
+        id: text(row, 'id'), name: text(row, 'name'), description: text(row, 'description'), on: number(row, 'default_on') === 1,
+      })),
       aliases: new Map(aliases.map((row) => [text(row, 'old_id'), text(row, 'new_id')])),
       recaps: listRecaps(db),
     }
@@ -420,6 +459,7 @@ export function summarizeData(db: Database): DataSummary {
 function segmentDate(row: Row): SegmentDate {
   const kind = text(row, 'time_kind')
   if (kind === 'outside-time' || kind === 'undated') return { kind }
+  if (kind === 'sliding') return { kind, published: text(row, 'release_date') }
   const part = (edge: 'start' | 'end') => ({
     year: number(row, `${edge}_year`),
     month: numberOrNull(row, `${edge}_month`),
@@ -436,12 +476,44 @@ function segmentDate(row: Row): SegmentDate {
 
 /** Every universe in lane order, including any with no segments yet. */
 export function listUniverses(db: Database): Universe[] {
-  return all(db, 'SELECT id, name, kind, description FROM universes ORDER BY lane_order').map((row) => ({
-    id: text(row, 'id'),
-    name: text(row, 'name'),
-    kind: text(row, 'kind') as Universe['kind'],
-    description: text(row, 'description'),
-  }))
+  const cited = `src.name AS source, src.url AS source_url, x.source_locator, via.name AS via, via.url AS via_url,
+                 x.verification, x.verified_by, x.verified_on`
+  const aliases = groupByOwner(
+    all(db, `SELECT x.universe_id AS owner, x.designation, x.status, x.note, ${cited}
+               FROM designation_aliases x JOIN sources src ON src.id = x.source_id LEFT JOIN sources via ON via.id = x.source_via_id
+              ORDER BY x.universe_id, x.position`),
+    (row) => ({ name: text(row, 'designation'), status: text(row, 'status') as DesignationStatus, note: textOrNull(row, 'note'), ...citation(row) }),
+  )
+  const distinct = groupByOwner(
+    all(db, `SELECT d.universe_id AS owner, d.other_id FROM distinct_universes d JOIN universes u ON u.id = d.other_id
+              ORDER BY d.universe_id, u.lane_rank`),
+    (row) => text(row, 'other_id'),
+  )
+  return all(
+    db,
+    `SELECT x.id, x.name, x.kind, x.description, x.canon_set_id, x.default_on, x.designation, x.designation_status,
+            x.designation_note, ${cited}
+       FROM universes x LEFT JOIN sources src ON src.id = x.source_id LEFT JOIN sources via ON via.id = x.source_via_id
+      ORDER BY x.lane_rank`,
+  ).map((row) => {
+    const id = text(row, 'id')
+    return {
+      id,
+      name: text(row, 'name'),
+      kind: text(row, 'kind') as Universe['kind'],
+      description: text(row, 'description'),
+      canonSet: text(row, 'canon_set_id'),
+      on: number(row, 'default_on') === 1,
+      designation: textOrNull(row, 'designation') === null ? null : {
+        name: text(row, 'designation'),
+        status: text(row, 'designation_status') as DesignationStatus,
+        note: textOrNull(row, 'designation_note'),
+        aliases: aliases.get(id) ?? [],
+        ...citation(row),
+      },
+      distinctFrom: distinct.get(id) ?? [],
+    }
+  })
 }
 
 /**
@@ -456,7 +528,7 @@ export function listSegments(db: Database, titleId: string | null = null): Segme
             count(*) OVER (PARTITION BY g.watchable_id) AS parts, u.name AS universe_name, u.designation,
             g.time_kind, g.start_year, g.start_month, g.start_day, g.end_year, g.end_month, g.end_day,
             g.date_precision, g.as_stated, g.placement, g.note,
-            t.id AS title_id, t.name AS title_name, t.kind AS title_kind,
+            t.id AS title_id, t.name AS title_name, t.kind AS title_kind, t.canon_set_id, t.canon_status, w.release_date,
             s.number AS season_number, w.episode_number, w.name AS watchable_name,
             src.name AS source, src.url AS source_url, g.source_locator,
             via.name AS via, via.url AS via_url, g.verification, g.verified_by, g.verified_on
@@ -468,8 +540,8 @@ export function listSegments(db: Database, titleId: string | null = null): Segme
        JOIN sources src ON src.id = g.source_id
        LEFT JOIN sources via ON via.id = g.source_via_id
       WHERE ?1 IS NULL OR t.id = ?1
-      ORDER BY CASE g.time_kind WHEN 'dated' THEN 0 WHEN 'outside-time' THEN 1 ELSE 2 END,
-               g.start_year, u.lane_order, g.start_month, g.start_day,
+      ORDER BY CASE g.time_kind WHEN 'dated' THEN 0 WHEN 'outside-time' THEN 1 WHEN 'sliding' THEN 2 ELSE 3 END,
+               g.start_year, u.lane_rank, CASE g.time_kind WHEN 'sliding' THEN w.release_date END, g.start_month, g.start_day,
                w.story_order IS NULL, w.story_order, g.position, g.id`,
     [titleId],
   )
@@ -490,6 +562,8 @@ export function listSegments(db: Database, titleId: string | null = null): Segme
       universeId: text(row, 'universe_id'),
       universeName: text(row, 'universe_name'),
       universeDesignation: textOrNull(row, 'designation'),
+      canonSet: text(row, 'canon_set_id'),
+      canonStatus: text(row, 'canon_status') as CanonStatus,
       date: segmentDate(row),
       placement: text(row, 'placement') as Placement,
       note: textOrNull(row, 'note'),
@@ -694,6 +768,31 @@ export function loadCompendium(db: Database): Compendium {
   ).map((row) => ({ segmentId: text(row, 'segment_id'), id: text(row, 'entry_id'), type: text(row, 'type') as AppearanceType }))
   const appearancesOfEntry = Map.groupBy(appearances, ({ id }) => id)
 
+  const homesOf = Map.groupBy(all(
+    db,
+    `SELECT e.id AS entry_id, h.universe_id FROM entries e
+       JOIN (SELECT e2.id AS entry_id, e2.universe_id FROM entries e2 WHERE e2.universe_id IS NOT NULL
+             UNION
+             SELECT a.entry_id, g.universe_id FROM appearances a JOIN segments g ON g.id = a.segment_id
+              JOIN entries e3 ON e3.id = a.entry_id
+              WHERE e3.universe_id IS NULL AND a.type NOT IN ('setting', 'mentioned')) h ON h.entry_id = e.id
+       JOIN universes u ON u.id = h.universe_id
+      ORDER BY u.lane_rank`,
+  ), (row) => text(row, 'entry_id'))
+  const setsOf = Map.groupBy(all(
+    db,
+    `SELECT DISTINCT x.entry_id, x.canon_set_id FROM (
+       SELECT a.entry_id, t.canon_set_id FROM appearances a JOIN segments g ON g.id = a.segment_id
+         JOIN watchables w ON w.id = g.watchable_id JOIN titles t ON t.id = w.title_id WHERE a.type <> 'setting'
+       UNION
+       SELECT e.id, u.canon_set_id FROM entries e JOIN universes u ON u.id = e.universe_id
+       UNION
+       SELECT a.entry_id, u.canon_set_id FROM appearances a JOIN segments g ON g.id = a.segment_id
+         JOIN universes u ON u.id = g.universe_id JOIN entries e ON e.id = a.entry_id
+        WHERE e.universe_id IS NULL AND a.type NOT IN ('setting', 'mentioned')
+     ) x JOIN canon_sets c ON c.id = x.canon_set_id ORDER BY c.position`,
+  ), (row) => text(row, 'entry_id'))
+
   const everyone = all(
     db,
     `SELECT e.*, u.name AS universe_name, src.name AS source, src.url AS source_url, via.name AS via, via.url AS via_url
@@ -733,6 +832,8 @@ export function loadCompendium(db: Database): Compendium {
       introducedBy: textOrNull(row, 'introduced_watchable_id'),
       promoted: number(row, 'promoted') === 1,
       variants: [],
+      homes: (homesOf.get(id) ?? []).map((one) => text(one, 'universe_id')),
+      canonSets: (setsOf.get(id) ?? []).map((one) => text(one, 'canon_set_id')),
       appearances: (appearancesOfEntry.get(id) ?? []).map(({ segmentId, type }) => ({ segmentId, type })),
       ...citation(row),
     }

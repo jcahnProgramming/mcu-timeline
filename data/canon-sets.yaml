@@ -1,0 +1,60 @@
+# Canon sets: families of titles and universes that hang together. Ids are permanent: never rename one (see CLAUDE.md).
+# A new set is a declaration here, and nothing else: the universe picker, the builder and the Compendium list it from this file.
+# default: true  = shown to someone who has chosen nothing. Only the MCU is.
+#          false = one click away: "Add" in the universe picker, a checkbox in the builder, a filter in the Compendium.
+# A title in a set that is off is still shown by default when Marvel counts it as MCU (its canon status says so, with a source).
+# order: where the set comes among the others, everywhere they are listed. Its universes follow their own lane_order within it.
+# description says what the set is, in one line, and never what happens in it.
+- id: canon-mcu
+  name: MCU
+  description: Marvel Studios’ films and series, and the universes they visit.
+  default: true
+  order: 10
+
+- id: canon-mcu-tie-ins
+  name: MCU tie-ins
+  description: Comics, novels and web videos made to go with the MCU films and series.
+  default: false
+  order: 20
+
+- id: canon-marvel-tv
+  name: Marvel TV era
+  description: The series Marvel Television made from 2013 to 2019, for ABC, Netflix, Hulu and others.
+  default: false
+  order: 30
+
+- id: canon-sony-live-action
+  name: Sony live-action
+  description: Sony’s live-action Spider-Man films and the films about his friends and foes.
+  default: false
+  order: 40
+
+- id: canon-fox
+  name: Fox
+  description: 20th Century Fox’s Marvel films, the X-Men and Fantastic Four among them.
+  default: false
+  order: 50
+
+- id: canon-spider-verse
+  name: Spider-Verse animation
+  description: Sony Pictures Animation’s Spider-Verse films, with their many Spider-People and their worlds.
+  default: false
+  order: 60
+
+- id: canon-marvel-animation
+  name: Marvel animation
+  description: Animated series and films outside the MCU, each in a universe of its own.
+  default: false
+  order: 70
+
+- id: canon-games
+  name: Games
+  description: Video games whose worlds Marvel has given a universe number.
+  default: false
+  order: 80
+
+- id: canon-comics
+  name: Comics
+  description: Marvel’s comics, issue by issue, in the universes they are published in.
+  default: false
+  order: 90

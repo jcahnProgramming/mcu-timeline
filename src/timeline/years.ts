@@ -4,7 +4,7 @@ import type { Segment, Universe } from '../data/queries.ts'
 import { nextYear, previousYear } from './axis.ts'
 
 /** What the year panel is open on. */
-export type Selection = number | 'outside-time' | 'undated'
+export type Selection = number | 'outside-time' | 'sliding' | 'undated'
 
 type Span = { start: DateParts; end: DateParts }
 

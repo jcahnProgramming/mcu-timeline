@@ -1,0 +1,7 @@
+id: character-j-jonah-jameson
+type: character
+name: J. Jonah Jameson
+description: The loud host of The Daily Bugle, a news show that is against Spider-Man.
+played_by: J. K. Simmons
+source: { ref: source-wikipedia-daily-bugle }
+related: [group-daily-bugle, character-spider-man]

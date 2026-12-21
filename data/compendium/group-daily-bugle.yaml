@@ -1,0 +1,7 @@
+id: group-daily-bugle
+type: group
+subtype: organisation
+name: The Daily Bugle
+description: A New York news outlet that keeps telling people Spider-Man is a menace.
+source: { ref: source-wikipedia-daily-bugle }
+related: [character-j-jonah-jameson]

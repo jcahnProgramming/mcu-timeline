@@ -11,21 +11,53 @@ import { isThere, type ShownAppearance } from './appearances.ts'
 import { EmblemMark } from './EmblemMark.tsx'
 import { hrefOf } from './links.ts'
 import { Picture } from './Picture.tsx'
+import { variantsBySet, type CanonNames } from './canon.tsx'
+import { designationText } from '../data/names.ts'
 import { Chunks } from './Story.tsx'
 
 type Names = Compendium['watchableNames']
 
-export function Variants({ entry, raw, names, appearances }: {
+/**
+ * Grouped by canon set, the MCU's first, each under its set's name once there is more than one. A hidden variant goes under the
+ * set of the title that brings it in, which its card names already.
+ */
+export function Variants({ entry, raw, names, appearances, canon }: {
   entry: ShownFullEntry
   /** The same entry before the shield, for what would unlock a hidden variant. */
   raw: FullEntry
   names: Names
   appearances: ShownAppearance[]
+  canon: CanonNames
+}) {
+  const groups = variantsBySet(entry.variants.map((variant, i) => ({ ...variant, at: i })), canon)
+  if (groups.length < 2) return <VariantList entry={entry} raw={raw} names={names} appearances={appearances} canon={canon} variants={groups[0]?.variants ?? []} />
+  return (
+    <>
+      {groups.map(({ set, variants }) => (
+        <section key={set?.id ?? 'none'} className="variant-set" aria-labelledby={`variants-${set?.id ?? 'none'}`}>
+          <h2 id={`variants-${set?.id ?? 'none'}`} className="variant-set-name">
+            {set ? set.name : 'No canon set known'} <span className="mono">{variants.length}</span>
+          </h2>
+          {set && <p className="muted">{set.description}</p>}
+          <VariantList entry={entry} raw={raw} names={names} appearances={appearances} canon={canon} variants={variants} />
+        </section>
+      ))}
+    </>
+  )
+}
+
+function VariantList({ entry, raw, names, appearances, variants, canon }: {
+  canon: CanonNames
+  entry: ShownFullEntry
+  raw: FullEntry
+  names: Names
+  appearances: ShownAppearance[]
+  variants: (ShownFullEntry & { at: number })[]
 }) {
   const [params] = useSearchParams()
   return (
     <div className="variants">
-      {entry.variants.map((variant, i) =>
+      {variants.map(({ at: i, ...variant }) =>
         variant.hidden ? (
           <RevealArea key={variant.id} className="variant panel variant-hidden">
             <div className="variant-head ht-heavy"><EmblemMark of={variant} size={96} /></div>
@@ -43,6 +75,7 @@ export function Variants({ entry, raw, names, appearances }: {
             <VariantCard
               variant={variant} chosen={variant.id === `${entry.id}/${params.get('v')}`} names={names}
               appearances={appearances.filter(({ types }) => types.has(variant.id))}
+              designation={variant.universe ? designationText(canon.universeById.get(variant.universe.id) ?? { designation: null }) : null}
             />
           </RevealArea>
         ),
@@ -51,11 +84,13 @@ export function Variants({ entry, raw, names, appearances }: {
   )
 }
 
-function VariantCard({ variant, chosen, names, appearances }: {
+function VariantCard({ variant, chosen, names, appearances, designation }: {
   variant: ShownFullEntry
   chosen: boolean
   names: Names
   appearances: ShownAppearance[]
+  /** Its universe's number, "Earth-8311 (fan-assigned)", or null when it has none. */
+  designation: string | null
 }) {
   const ref = useRef<HTMLElement>(null)
   // Someone followed a link to this one.
@@ -76,6 +111,7 @@ function VariantCard({ variant, chosen, names, appearances }: {
           <p className="variant-universe">
             {universe ? <><LaneCode lane={laneStyle(universe)} /> {universe.name}</> : 'No source we read says which universe'}
           </p>
+          {universe && designation && <p className="variant-designation mono">{designation}</p>}
         </div>
       </div>
       <div className="variant-body">

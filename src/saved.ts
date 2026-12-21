@@ -24,8 +24,28 @@ type Options<T extends object> = {
   empty: T
   /** Checks every field. Throws UnreadableError if any is wrong. */
   parse: (document: Record<string, unknown>) => T
+  /**
+   * Converts a document stored by an older version into the shape of the next one, by the version it was stored in. Each
+   * runs in turn, oldest first, and `parse` checks the result. What was stored stays as it is until the next change.
+   */
+  upgrade?: Record<number, (document: Record<string, unknown>) => Record<string, unknown>>
   /** A function, because merely touching localStorage throws when the browser has it turned off. */
   storage: () => SavedStorage
+}
+
+/** Runs a stored document through each conversion from its version up to `version`. Null when there is no way up. */
+export function upgradeDocument(
+  document: Record<string, unknown>, version: number, upgrade: Options<object>['upgrade'] = {},
+): Record<string, unknown> | null {
+  let at = document.version
+  let now = document
+  while (typeof at === 'number' && Number.isInteger(at) && at < version) {
+    const step = upgrade[at]
+    if (!step) return null
+    now = { ...step(now), version: at + 1 }
+    at += 1
+  }
+  return at === version ? now : null
 }
 
 export const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -42,7 +62,7 @@ export type SavedDocument<T> = {
   deleteSetAside: (copy: SetAside) => void
 }
 
-export function createSaved<T extends object>({ key, version, empty, parse, storage }: Options<T>): SavedDocument<T> {
+export function createSaved<T extends object>({ key, version, empty, parse, storage, upgrade }: Options<T>): SavedDocument<T> {
   const asidePrefix = `${key}:set-aside:`
 
   const decode = (raw: string): T => {
@@ -53,7 +73,9 @@ export function createSaved<T extends object>({ key, version, empty, parse, stor
       throw new UnreadableError('what was stored isn’t valid JSON')
     }
     if (!isRecord(document)) throw new UnreadableError('what was stored isn’t a saved document')
-    // Version 1 is the first, so there is nothing older to convert yet. A version 2 converts version 1 here.
+    // An older version is converted, step by step, and then checked like any other.
+    const upgraded = upgradeDocument(document, version, upgrade)
+    if (upgraded) return parse(upgraded)
     if (document.version !== version) {
       throw new UnreadableError(
         typeof document.version === 'number' && document.version > version

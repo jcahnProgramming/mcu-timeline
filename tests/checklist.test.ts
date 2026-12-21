@@ -5,7 +5,7 @@ import {
   conflictsIn, EVERYTHING, filterGroups, followAliases, hasOption, matching, nextChoice, readFilters, sameFilters,
   excludedUniverses, withChoice, withSeasons, type Filters,
 } from '../src/checklist/filters.ts'
-import { countOf, formatLeft, formatRuntime, inOrder, outline, totalsOf } from '../src/checklist/outline.ts'
+import { countOf, formatLeft, formatMinutes, formatRuntime, inOrder, outline, totalsOf } from '../src/checklist/outline.ts'
 import { readWatched, setWatched, watchedCount } from '../src/checklist/progress.ts'
 import { loadCatalog, summarizeData, type Catalog, type Watchable } from '../src/data/queries.ts'
 import { loadSplit } from './fixtures/split-data.ts'
@@ -32,12 +32,18 @@ const episode = (series: string, season: number, number: number, releaseDate: st
   episode: { seasonId: `${series}/s${season}`, seasonName: `Season ${season}`, season, number },
 })
 
+/** What a list holds before anyone chooses a canon set: the MCU, and what Marvel counts as MCU. */
+const mcu = matching(watchables, EVERYTHING, catalog.canonSets)
+
 test('story order and release order on the real data', () => {
   assert.deepEqual(inOrder(watchables, 'story').map((w) => w.titleName), [
     'Captain America: The First Avenger', 'Captain Marvel', 'Daredevil', 'Spider-Man: Homecoming', 'Loki', 'Eternals',
     'Deadpool & Wolverine',
+    // Nothing places these in story order, so they come last, by release date.
+    'Amazing Fantasy #15', 'Marvel’s Spider-Man: Homecoming Prelude #1', 'Spider-Man: Into the Spider-Verse',
+    ...Array<string>(6).fill('The Daily Bugle'),
   ])
-  assert.deepEqual(inOrder(watchables, 'release').map((w) => w.titleName), [
+  assert.deepEqual(inOrder(mcu, 'release').map((w) => w.titleName), [
     'Captain America: The First Avenger', 'Daredevil', 'Spider-Man: Homecoming', 'Captain Marvel', 'Loki', 'Eternals',
     'Deadpool & Wolverine',
   ])
@@ -75,9 +81,31 @@ test('a series is one row with its seasons, unless another title comes in the mi
 
 test('totals for everything count the unknown runtime instead of guessing it', () => {
   assert.equal(find(DAREDEVIL).runtimeMinutes, null)
-  const totals = totalsOf(watchables)
-  assert.deepEqual(totals, { titles: 7, episodes: 2, runtime: { minutes: 717, unknown: 1 } })
+  const totals = totalsOf(mcu)
+  assert.deepEqual(totals, { titles: 7, episodes: 2, runtime: { minutes: 717, unknown: 1, pages: 0, unpaged: 0, games: 0 } })
   assert.equal(formatRuntime(totals.runtime), '11 h 57 m + 1 runtime unknown')
+})
+
+test('only the MCU is in a list before a canon set is chosen; other sets come in when asked for', () => {
+  assert.deepEqual([...new Set(mcu.map(({ canonSet }) => canonSet))], ['canon-mcu', 'canon-marvel-tv'])
+  // Daredevil is from Marvel TV, but Marvel lists it in its own MCU order, so it is in to start with.
+  assert.ok(mcu.some(({ id }) => id === DAREDEVIL))
+  const withComics = matching(watchables, { ...EVERYTHING, sets: { 'canon-comics': 'in' } }, catalog.canonSets)
+  // Adding a set adds it to the MCU. To have it alone, leave the MCU out.
+  assert.deepEqual(ids(withComics), [...ids(mcu), 'comic-amazing-fantasy-1962-15'])
+  const alone = matching(watchables, { ...EVERYTHING, sets: { 'canon-comics': 'in', 'canon-mcu': 'out', 'canon-marvel-tv': 'out' } }, catalog.canonSets)
+  assert.deepEqual(ids(alone), ['comic-amazing-fantasy-1962-15'])
+  const added = matching(watchables, { ...EVERYTHING, sets: { 'canon-mcu-tie-ins': 'in' } }, catalog.canonSets)
+  assert.equal(added.length, mcu.length + 7)
+  assert.equal(matching(watchables, { ...EVERYTHING, sets: { 'canon-mcu': 'out' } }, catalog.canonSets).some(({ canonSet }) => canonSet === 'canon-mcu'), false)
+})
+
+test('totals keep minutes, pages and games apart, and never guess', () => {
+  const all = totalsOf(watchables)
+  assert.deepEqual(all, { titles: 11, episodes: 8, runtime: { minutes: 717 + 117 + 215 / 60, unknown: 1, pages: 11, unpaged: 1, games: 0 } })
+  assert.equal(formatRuntime(all.runtime), '13 h 58 m + 1 runtime unknown + 11 pages + 1 page count unknown')
+  assert.equal(formatMinutes(24 / 60), '24 s')
+  assert.equal(formatMinutes(72 / 60), '1 m 12 s')
 })
 
 test('runtimes read right at the edges', () => {
@@ -86,7 +114,7 @@ test('runtimes read right at the edges', () => {
   assert.equal(formatRuntime({ minutes: 0, unknown: 1 }), '1 runtime unknown')
   assert.equal(formatRuntime({ minutes: 0, unknown: 0 }), 'None')
   assert.equal(formatLeft([find(DAREDEVIL)]), '1 runtime unknown left')
-  assert.equal(formatLeft([]), 'Nothing left to watch')
+  assert.equal(formatLeft([]), 'Nothing left')
   assert.equal(countOf(0, 7), 'None of 7')
   assert.equal(countOf(3, 7, '/'), '3 / 7')
 })
@@ -99,7 +127,7 @@ test('a chip goes include, exclude, any', () => {
 })
 
 test('includes add up within a group, and groups narrow each other', () => {
-  const pick = (filters: Partial<Filters>) => ids(matching(watchables, { ...EVERYTHING, ...filters }))
+  const pick = (filters: Partial<Filters>) => ids(matching(watchables, { ...EVERYTHING, ...filters }, catalog.canonSets))
   assert.equal(pick({}).length, 7)
   assert.deepEqual(pick({ types: { series: 'in' } }), [DAREDEVIL, LOKI])
   assert.equal(pick({ types: { series: 'in', film: 'in' } }).length, 7)
@@ -124,7 +152,7 @@ const setIn = (id: string, universes: string[], crossing: string[] = []): Watcha
 
 /** What the builder totals, the checklist rows and the masthead each make of a list. They have to agree. */
 function listed(filters: Filters, from: Catalog): string[] {
-  const items = matching(from.watchables, filters)
+  const items = matching(from.watchables, filters, catalog.canonSets)
   const { placed, unplaced } = outline(items, filters.order)
   const rows = [...placed, ...unplaced].flatMap((row) => (row.kind === 'single' ? [row.item] : row.items))
   const { titles } = totalsOf(items)
@@ -150,7 +178,7 @@ test('an excluded universe leaves an entry out only when every part is set in ex
   assert.deepEqual(listed(without(SACRED, FOX), made), ['no-segments'])
   assert.deepEqual(listed({ ...EVERYTHING, universes: { [TVA]: 'in' } }, made), ['no-segments'])
 
-  const noted = matching(made.watchables, without(FOX)).map((item) => [item.id, excludedUniverses(item, without(FOX)).map(({ id }) => id)])
+  const noted = matching(made.watchables, without(FOX), catalog.canonSets).map((item) => [item.id, excludedUniverses(item, without(FOX)).map(({ id }) => id)])
   assert.deepEqual(noted, [['part-fox', [FOX]], ['sacred-crossing-fox', []], ['no-segments', []]])
 })
 
@@ -159,7 +187,7 @@ test('what each universe leaves out on the real data', () => {
     const filters = without(...universes)
     const kept = listed(filters, catalog)
     return {
-      removed: ids(watchables).filter((id) => !kept.includes(id)).length,
+      removed: ids(mcu).filter((id) => !kept.includes(id)).length,
       noted: kept.filter((id) => excludedUniverses(find(id), filters).length > 0),
     }
   }
@@ -172,7 +200,7 @@ test('what each universe leaves out on the real data', () => {
 
 test('no matches from universes alone: only the ones whose removal would help are named', () => {
   const kept = { ...catalog, watchables: [setIn('a', [SACRED]), setIn('b', [SACRED, FOX])] }
-  assert.deepEqual(conflictsIn(kept.watchables, without(SACRED, FOX, VOID)), [
+  assert.deepEqual(conflictsIn(kept.watchables, without(SACRED, FOX, VOID), catalog.canonSets), [
     { group: 'universes', choice: 'out', options: [SACRED] },
     { group: 'universes', choice: 'out', options: [FOX] },
   ])
@@ -189,14 +217,14 @@ test('every type, scope and universe in the data has a chip', () => {
 test('no matches: names the filters that clash, and leaves out the ones that do not', () => {
   const films = withChoice(withChoice(EVERYTHING, 'types', 'film', 'in'), 'scopes', 'marvel-tv', 'in')
   const filters = withChoice(films, 'universes', 'universe-the-void', 'out')
-  assert.equal(matching(watchables, filters).length, 0)
-  assert.deepEqual(conflictsIn(watchables, filters), [
+  assert.equal(matching(watchables, filters, catalog.canonSets).length, 0)
+  assert.deepEqual(conflictsIn(watchables, filters, catalog.canonSets), [
     { group: 'types', choice: 'in', options: ['film'] },
     { group: 'scopes', choice: 'in', options: ['marvel-tv'] },
   ])
   // No single one is enough here, so all of them are named.
   const stuck = withSeasons({ ...EVERYTHING, types: { special: 'in' }, scopes: { fox: 'in' } }, ['series-loki/s01'], false)
-  assert.equal(conflictsIn(watchables, stuck).length, 3)
+  assert.equal(conflictsIn(watchables, stuck, catalog.canonSets).length, 3)
 })
 
 const renamed: Catalog = { ...catalog, aliases: new Map([['film-old', MARVEL], ['universe-old', 'universe-tva']]) }
@@ -215,7 +243,7 @@ test('a filter on a retired id follows it; one that names nothing is kept but ha
   const { filters, unknown } = readFilters(saved, renamed)
   assert.deepEqual(filters.universes, { 'universe-tva': 'in' })
   assert.deepEqual(unknown, ['universe-gone', 'series-gone/s01'])
-  assert.deepEqual(ids(matching(watchables, filters)), [LOKI, DEADPOOL])
+  assert.deepEqual(ids(matching(watchables, filters, catalog.canonSets)), [LOKI, DEADPOOL])
   const kept = followAliases(saved, renamed)
   assert.deepEqual(kept.universes, { 'universe-tva': 'in', 'universe-gone': 'in' })
   assert.deepEqual(kept.skippedSeasons, ['series-gone/s01'])
@@ -228,6 +256,6 @@ test('filters and progress survive a trip through JSON, as a share link will nee
 
 test('the data summary is counted from the database', () => {
   const summary = summarizeData(db)
-  assert.deepEqual([summary.titles, summary.episodes, summary.segments, summary.places], [7, 2, 25, 43])
+  assert.deepEqual([summary.titles, summary.episodes, summary.segments, summary.places], [13, 8, 35, 43])
   assert.equal(summary.official + summary.fanPlaced, summary.segments)
 })

@@ -61,3 +61,37 @@ label.universe-check {
   font-size: 1rem;
   cursor: pointer;
 }
+.universe-set + .universe-set,
+.universe-checks > .bt + .universe-set {
+  margin-top: 0.75rem;
+}
+.universe-set-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  border-bottom: var(--ink-line) solid var(--rule);
+  color: var(--ink2);
+}
+.universe-set-name .text-button {
+  min-height: max(44px, 2.75rem);
+}
+.universe-add {
+  justify-content: space-between;
+}
+.universe-add-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.universe-add-text > span {
+  color: var(--ink2);
+  font-size: var(--fs-sm);
+}
+.universe-add .bt {
+  flex: none;
+  min-height: max(44px, 2.75rem);
+  border-width: 0.125rem;
+}

@@ -3,7 +3,6 @@ type: character
 name: Daredevil
 aliases: [Matt Murdock]
 description: A blind lawyer who fights crime at night in a mask.
-played_by: Charlie Cox
 source: { ref: source-wikipedia-daredevil-s01 }
 bio:
   - revealed_by: none
@@ -27,3 +26,18 @@ links:
     url: https://en.wikipedia.org/wiki/Matt_Murdock_(Marvel_Cinematic_Universe)
     checked_on: 2026-12-19
 related: [character-foggy-nelson, character-karen-page]
+variants:
+  - id: character-daredevil/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Matt Murdock of the Sacred Timeline
+    description: A blind lawyer who fights crime at night in a mask.
+    played_by: Charlie Cox
+    source: { ref: source-wikipedia-daredevil-s01 }
+
+  - id: character-daredevil/65
+    universe: universe-spider-verse-earth-65
+    introduced_by: film-spider-man-into-the-spider-verse-2018
+    name: Young Matt Murdock of Gwen’s world
+    description: A boy from Gwen Stacy’s world, seen for a moment near the end.
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }

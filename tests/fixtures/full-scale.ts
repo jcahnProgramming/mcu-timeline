@@ -11,6 +11,7 @@ import { gzipSync } from 'node:zlib'
 import { loadDataset, type Dataset } from '../../scripts/lib/validate.ts'
 import { createDatabase } from '../../scripts/lib/write-db.ts'
 import { splitDatabase, writeSplit } from '../../scripts/lib/split.ts'
+import { isSeries, isStandalone } from '../../scripts/lib/schema.ts'
 import initSqlJs from 'sql.js'
 import { random } from './synthetic-segments.ts'
 
@@ -50,8 +51,9 @@ export function fullScale(real: Dataset, films = 120, episodes = 600, entries = 
     return walk(value as Json, '') as T
   }
 
-  const realFilms = real.titles.filter(({ kind }) => kind !== 'series')
-  const realEpisodes = real.titles.flatMap((title) => (title.kind === 'series' ? title.seasons.flatMap((season) => season.episodes.map((episode) => ({ title, season, episode }))) : []))
+  // Copies are made of what has a place in story order, since each copy gets one. A comic issue's number can't repeat either.
+  const realFilms = real.titles.filter((title) => isStandalone(title) && title.story_order !== undefined)
+  const realEpisodes = real.titles.flatMap((title) => (isSeries(title) ? title.seasons.flatMap((season) => season.episodes.filter((episode) => episode.story_order !== undefined).map((episode) => ({ title, season, episode }))) : []))
   const copies = Math.ceil(entries / real.entries.length)
   const inCopy = (n: number) => real.entries.filter((_, i) => n * real.entries.length + i < entries)
   const isEntry = new Set(real.entries.map(({ id }) => id))
@@ -108,10 +110,11 @@ export function fullScale(real: Dataset, films = 120, episodes = 600, entries = 
       }],
     } as unknown as Title
   })
-  const watchables = [...films_.map(({ id }) => id), ...series.flatMap((one) => (one.kind === 'series' ? one.seasons.flatMap((season) => season.episodes.map(({ id }) => id)) : []))]
-  const segmentIds = [...films_.flatMap((one) => (one.kind === 'series' ? [] : one.segments.map(({ id }) => id)))]
-  const isWatchable = new Set([...realFilms.map(({ id }) => id), ...realEpisodes.map(({ episode }) => episode.id)])
-  const isSegment = new Set(real.titles.flatMap((one) => (one.kind === 'series' ? one.seasons.flatMap((season) => season.episodes) : [one]).flatMap(({ segments }) => segments.map(({ id }) => id))))
+  const watchables = [...films_.map(({ id }) => id), ...series.flatMap((one) => (isSeries(one) ? one.seasons.flatMap((season) => season.episodes.map(({ id }) => id)) : []))]
+  const segmentIds = [...films_.flatMap((one) => (isStandalone(one) ? one.segments.map(({ id }) => id) : []))]
+  // Every real one, placed or not, so that nothing an entry names is left pointing at a title the copy doesn't have.
+  const isWatchable = new Set(real.titles.flatMap((one) => (isSeries(one) ? one.seasons.flatMap((season) => season.episodes.map(({ id }) => id)) : isStandalone(one) ? [one.id] : [])))
+  const isSegment = new Set(real.titles.flatMap((one) => (isSeries(one) ? one.seasons.flatMap((season) => season.episodes) : isStandalone(one) ? [one] : []).flatMap(({ segments }) => segments.map(({ id }) => id))))
   return {
     ...real,
     aliases: [],

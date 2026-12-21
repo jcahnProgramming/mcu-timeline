@@ -2,33 +2,139 @@ id: character-spider-man
 type: character
 name: Spider-Man
 aliases: [Peter Parker]
-description: A teenager with the powers of a spider.
-played_by: Tom Holland
-source: { ref: source-wikipedia-homecoming }
+description: Someone with the powers of a spider. Many universes have their own.
+source: { ref: source-wikipedia-spider-man }
 bio:
   - revealed_by: none
     text: >-
-      Peter Parker is 15 and goes to school in New York. He got his powers from the bite of a radioactive spider,
-      and keeps them secret.
+      In most universes Spider-Man is Peter Parker, a young man in New York who was bitten by a spider and got its
+      powers. Other universes have their own Spider-People, and some of them meet.
+    source: { ref: source-wikipedia-spider-verse-comics }
+related: [character-iron-man, character-vulture, group-avengers, character-may-parker]
+variants:
+  - id: character-spider-man/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Peter Parker of the Sacred Timeline
+    description: A teenager with the powers of a spider, in the MCU’s films.
+    played_by: Tom Holland
+    emblem: { monogram: SM }
     source: { ref: source-wikipedia-homecoming }
-  - revealed_by: film-spider-man-homecoming-2017
-    text: >-
-      He badly wants to be a full member of {the Avengers|group-avengers}, but {Tony Stark|character-iron-man} says
-      he isn’t ready. So he goes after a gang of arms dealers himself.
-    source: { ref: source-wikipedia-homecoming }
-  - revealed_by: film-spider-man-homecoming-2017
-    text: >-
-      Their leader, {the Vulture|character-vulture}, turns out to be the father of Liz, the girl he is taking to the
-      school dance. Peter stops him, and saves his life. When Stark then offers him a place on the team, he turns it
-      down.
-    source: { ref: source-wikipedia-homecoming }
-links:
-  - kind: marvel
-    label: Spider-Man, on screen
-    url: https://www.marvel.com/characters/spider-man-peter-parker/on-screen
-    checked_on: 2026-12-19
-  - kind: wikipedia
-    label: Peter Parker (Marvel Cinematic Universe)
-    url: https://en.wikipedia.org/wiki/Peter_Parker_(Marvel_Cinematic_Universe)
-    checked_on: 2026-12-19
-related: [character-iron-man, character-vulture, group-avengers]
+    bio:
+      - revealed_by: none
+        text: >-
+          Peter Parker is 15 and goes to school in New York. He got his powers from the bite of a radioactive spider,
+          and keeps them secret.
+        source: { ref: source-wikipedia-homecoming }
+      - revealed_by: film-spider-man-homecoming-2017
+        text: >-
+          He badly wants to be a full member of {the Avengers|group-avengers}, but {Tony Stark|character-iron-man} says
+          he isn’t ready. So he goes after a gang of arms dealers himself.
+        source: { ref: source-wikipedia-homecoming }
+      - revealed_by: film-spider-man-homecoming-2017
+        text: >-
+          Their leader, {the Vulture|character-vulture}, turns out to be the father of Liz, the girl he is taking to the
+          school dance. Peter stops him, and saves his life. When Stark then offers him a place on the team, he turns it
+          down.
+        source: { ref: source-wikipedia-homecoming }
+    links:
+      - kind: marvel
+        label: Spider-Man, on screen
+        url: https://www.marvel.com/characters/spider-man-peter-parker/on-screen
+        checked_on: 2026-12-19
+      - kind: wikipedia
+        label: Peter Parker (Marvel Cinematic Universe)
+        url: https://en.wikipedia.org/wiki/Peter_Parker_(Marvel_Cinematic_Universe)
+        checked_on: 2026-12-19
+
+  - id: character-spider-man/peter-parker-1610
+    universe: universe-spider-verse-earth-1610
+    introduced_by: none
+    name: Peter Parker of Miles’s world
+    description: The Spider-Man of Miles Morales’s world, a hero the whole city knows.
+    played_by: Chris Pine
+    emblem: { monogram: PP }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-spider-man/miles-morales
+    universe: universe-spider-verse-earth-1610
+    introduced_by: none
+    name: Miles Morales
+    description: A teenager in Brooklyn who is bitten by a spider and becomes his world’s next Spider-Man.
+    played_by: Shameik Moore
+    emblem: { monogram: MM }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-spider-man/peter-b-parker
+    universe: universe-spider-verse-earth-616b
+    introduced_by: none
+    name: Peter B. Parker
+    description: An older, tired Spider-Man from another world, who ends up teaching Miles.
+    played_by: Jake Johnson
+    emblem: { monogram: PB }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-spider-man/gwen-stacy-65
+    universe: universe-spider-verse-earth-65
+    introduced_by: none
+    name: Gwen Stacy, Spider-Woman
+    aliases: [Spider-Gwen]
+    description: The Spider-Woman of her own world, where the spider bit Gwen Stacy and not Peter Parker.
+    played_by: Hailee Steinfeld
+    emblem: { monogram: GS }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-spider-man/noir
+    universe: universe-spider-verse-noir
+    introduced_by: none
+    name: Spider-Man Noir
+    description: A Peter Parker from a black-and-white world in the 1930s.
+    played_by: Nicolas Cage
+    emblem: { monogram: NR }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-spider-man/peni-parker
+    universe: universe-spider-verse-peni-parker
+    introduced_by: none
+    name: Peni Parker
+    description: A girl from a world of the far future who fights in a robot suit she shares a mind with.
+    played_by: Kimiko Glenn
+    emblem: { monogram: PN }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-spider-man/spider-ham
+    universe: universe-spider-verse-spider-ham
+    introduced_by: none
+    name: Spider-Ham
+    aliases: [Peter Porker]
+    description: A cartoon pig from a world of cartoon animals, who was bitten by a spider.
+    played_by: John Mulaney
+    emblem: { monogram: HAM }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-spider-man/miguel-ohara
+    universe: universe-spider-verse-earth-928
+    introduced_by: film-spider-man-into-the-spider-verse-2018
+    name: Miguel O’Hara
+    aliases: [Spider-Man 2099]
+    description: The Spider-Man of a future New York, who learns how to travel between worlds.
+    played_by: Oscar Isaac
+    emblem: { monogram: MO, pattern: waves }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-spider-man/1967
+    universe: universe-spider-verse-earth-67
+    introduced_by: film-spider-man-into-the-spider-verse-2018
+    name: The Spider-Man of the 1967 cartoon
+    description: Spider-Man as drawn in the cartoon series of 1967, in a world of his own.
+    played_by: Jorma Taccone
+    emblem: { monogram: '67', pattern: bars }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-spider-man/comics-616
+    universe: universe-comics-earth-616
+    introduced_by: none
+    name: Peter Parker of the comics
+    description: The first Spider-Man, a shy teenager in Queens, as Marvel’s comics have told him since 1962.
+    emblem: { monogram: CP }
+    source: { ref: source-wikipedia-amazing-fantasy }

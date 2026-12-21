@@ -156,9 +156,9 @@ try {
   await page.send('Runtime.enable')
   await page.send('Accessibility.enable')
   await page.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
-  // Every universe on the timeline, and the shield on. Nothing is watched in a fresh profile.
+  // Every canon set and universe on the timeline, and the shield on. Nothing is watched in a fresh profile.
   await page.send('Page.addScriptToEvaluateOnNewDocument', {
-    source: `if (!sessionStorage.getItem('leak-check')) { sessionStorage.setItem('leak-check', '1'); localStorage.setItem('mcu-timeline:timeline', JSON.stringify({ version: 1, universes: 'all', everything: false })); localStorage.setItem('mcu-timeline:preferences', JSON.stringify({ version: 1, shield: true, hideWatched: false })) }`,
+    source: `if (!sessionStorage.getItem('leak-check')) { sessionStorage.setItem('leak-check', '1'); localStorage.setItem('mcu-timeline:timeline', JSON.stringify({ version: 2, universes: 'all', sets: ${JSON.stringify(db.exec('SELECT id FROM canon_sets')[0]!.values.flat())}, everything: false })); localStorage.setItem('mcu-timeline:preferences', JSON.stringify({ version: 1, shield: true, hideWatched: false })) }`,
   })
   await page.send('Page.navigate', { url: server.url + '/' })
   for (let i = 0; i < 200 && !(await evaluate<boolean>(`!!document.querySelector('.calm-row, .calm-year')`)); i++) await sleep(100)
@@ -189,7 +189,8 @@ try {
   console.error(`timeline: ${eras} eras, ${looked} views`)
 
   // Every page a link leads to, from the start pages, with every tab.
-  const queue = ['/', '/compendium', '/checklist', '/build', '/settings', '/changelog', '/proof']
+  // The Compendium with every canon set, so entries only the Spider-Verse, tie-ins or comics have are reached too.
+  const queue = ['/', '/compendium', '/compendium?canon=all', '/checklist', '/build', '/settings', '/changelog', '/proof']
   const seen = new Set(queue)
   let pages = 0
   while (queue.length > 0) {

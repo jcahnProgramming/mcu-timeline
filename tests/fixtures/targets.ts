@@ -1,5 +1,5 @@
 // Measures every target a finger or pointer can hit, on every page given, and lists those under 44 × 44 px. Never shipped.
-// node tests/fixtures/targets.ts <dist> --pages /,/settings --widths 390,1440 --sizes 85 [--open-year] [--port 4620] [--browser <path>]
+// node tests/fixtures/targets.ts <dist> --pages /,/settings --widths 390,1440 --sizes 70 [--open-year] [--port 4620] [--browser <path>]
 //
 // A target is a link, button, input, select, summary or anything else focusable, measured as drawn. Left out, as CLAUDE.md
 // allows: a link inside a sentence, and a checkbox or radio whose label is the target (the label is measured instead).
@@ -21,7 +21,7 @@ const browser = flag('browser') ?? BROWSERS.find((path) => existsSync(path))!
 const list = (name: string, otherwise: string) => (flag(name) ?? otherwise).split(',')
 const pages = list('pages', '/')
 const widths = list('widths', '390,1440').map(Number)
-const sizes = list('sizes', '85').map(Number)
+const sizes = list('sizes', '70').map(Number)
 const port = Number(flag('port') ?? 4620)
 const [dist] = args as [string]
 

@@ -205,3 +205,142 @@
   name: "Marvel Cinematic Universe Wiki (fan-written, on Fandom)"
   authority: secondary
   url: https://marvelcinematicuniverse.fandom.com/
+
+# ---- Universes and their numbers (0.10.0) ----
+- id: source-wikipedia-earth-616
+  name: "Wikipedia: Earth-616"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Earth-616
+
+- id: source-wikipedia-marvel-multiverse
+  name: "Wikipedia: Multiverse (Marvel Comics)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Multiverse_(Marvel_Comics)
+
+- id: source-inverse-earth-616-838
+  name: "Inverse: Earth-616 and Earth-838, explained (Jake Kleinman, 5 May 2022)"
+  authority: secondary
+  url: https://www.inverse.com/entertainment/marvel-earth-616-earth-838-doctor-strange-2
+
+- id: source-sideshow-spider-verse-multiverse
+  name: "Sideshow blog: Into the Spider-Verse, the multiverse explained"
+  authority: secondary
+  url: https://www.sideshow.com/blog/into-the-spider-verse-the-multiverse-explained/
+  note: The blog of a company that sells figures. Neither Sony nor Marvel.
+
+- id: source-wikipedia-floating-timeline
+  name: "Wikipedia: Floating timeline"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Floating_timeline
+
+- id: source-popverse-marvel-sliding-timescale
+  name: "Popverse: Marvel's timeline, and why it slides (Grant DeArmitt, 17 June 2024)"
+  authority: secondary
+  url: https://www.thepopverse.com/comics-marvel-timeline-x-men-magneto-peter-parker
+  note: Reports what Tom Brevoort, Marvel's executive editor, wrote on his newsletter. We haven't read the newsletter itself.
+
+# ---- Spider-Man: Into the Spider-Verse ----
+- id: source-wikipedia-itsv
+  name: "Wikipedia: Spider-Man: Into the Spider-Verse"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse
+
+- id: source-wikipedia-across-the-spider-verse
+  name: "Wikipedia: Spider-Man: Across the Spider-Verse"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Spider-Man:_Across_the_Spider-Verse
+
+- id: source-wikipedia-spider-verse-comics
+  name: "Wikipedia: Spider-Verse (the comics storyline)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Spider-Verse
+
+- id: source-wikipedia-gwen-stacy-spider-verse
+  name: "Wikipedia: Gwen Stacy (Spider-Verse)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Gwen_Stacy_(Spider-Verse)
+
+- id: source-wikipedia-spider-ham
+  name: "Wikipedia: Spider-Ham"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Spider-Ham
+
+- id: source-den-of-geek-itsv-easter-eggs
+  name: "Den of Geek: Into the Spider-Verse, a complete guide to its Easter eggs"
+  authority: secondary
+  url: https://www.denofgeek.com/comics/spider-man-into-the-spider-verse-complete-guide-to-marvel-easter-eggs
+
+- id: source-den-of-geek-itsv-ending
+  name: "Den of Geek: Into the Spider-Verse, the ending explained"
+  authority: secondary
+  url: https://www.denofgeek.com/movies/spider-man-into-the-spider-verse-ending-explained/
+
+- id: source-the-direct-peter-b
+  name: "The Direct: Across the Spider-Verse changes Peter B. Parker's universe number"
+  authority: secondary
+  url: https://thedirect.com/article/spider-verse-2-peter-b-parker-retcon
+
+- id: source-cbr-itsv-aunt-may
+  name: "CBR: Aunt May is Into the Spider-Verse's best character"
+  authority: secondary
+  url: https://www.cbr.com/spider-man-into-spider-verse-best-characer-aunt-may/
+
+- id: source-the-wrap-itsv-post-credits
+  name: "TheWrap: Into the Spider-Verse's post-credits scene, explained"
+  authority: secondary
+  url: https://www.thewrap.com/spider-man-into-the-spider-verse-post-credits-scene-stinger-explained-nueva-york-oscar-isaac-miguel-ohara-2099-miles-morales/
+
+# ---- MCU tie-ins ----
+- id: source-wikipedia-mcu-tie-in-comics
+  name: "Wikipedia: Marvel Cinematic Universe tie-in comics"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe_tie-in_comics
+
+- id: source-cbr-mcu-tie-in-comics
+  name: "CBR: Exploring untold tales of the MCU in comics form (Dave Richards, 25 February 2015)"
+  authority: secondary
+  url: https://www.cbr.com/exploring-untold-tales-of-the-marvel-cinematic-universe-in-comics-form/
+  note: An interview with Will Corona Pilgrim, who wrote and edited Marvel's MCU tie-in comics.
+
+- id: source-popverse-mcu-tie-ins
+  name: "Popverse: MCU comics adaptations, tie-ins and continuity (Chris Arrant, 14 September 2026)"
+  authority: secondary
+  url: https://www.thepopverse.com/movies-marvel-matters-mcu-comics-adaptations-tie-ins-continuity-cinematic-universe/
+
+- id: source-multiverse-of-color-homecoming-prelude
+  name: "Multiverse of Color: review of Marvel's Spider-Man: Homecoming Prelude #1"
+  authority: secondary
+  url: https://multiverseofcolor.com/2017/03/spider-man-homecoming-prelude-1
+
+- id: source-atomic-empire-homecoming-prelude
+  name: "Atomic Empire: listing for Marvel's Spider-Man: Homecoming Prelude #1"
+  authority: secondary
+  url: https://atomicempire.com/Comic/Cover/149272
+  note: A comic shop's catalogue. Used for the date and the credits only, never its description.
+
+- id: source-wikipedia-daily-bugle
+  name: "Wikipedia: The Daily Bugle (web series)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/The_Daily_Bugle_(web_series)
+
+# ---- Amazing Fantasy #15 ----
+- id: source-wikipedia-amazing-fantasy
+  name: "Wikipedia: Amazing Fantasy"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Amazing_Fantasy
+
+- id: source-wikipedia-spider-man
+  name: "Wikipedia: Spider-Man"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Spider-Man
+
+- id: source-spiderfan-amazing-fantasy-15
+  name: "SpiderFan.org: review of Amazing Fantasy #15 (fan-written)"
+  authority: secondary
+  url: https://spiderfan.org/review/comics/amazing_fantasy/015.html
+
+- id: source-brevoort-amazing-fantasy-15
+  name: "Tom Brevoort's blog: Lee and Ditko's Amazing Fantasy #15, page by page (3 March 2019)"
+  authority: secondary
+  url: https://tombrevoort.com/2019/03/03/lee-ditko-amazing-fantasy-15/
+  note: Marvel's executive editor, writing on his own blog about the original art.

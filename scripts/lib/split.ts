@@ -11,6 +11,7 @@ import type {
 import { entryFile, placeFile, titleFile } from '../../src/data/files.ts'
 import { SCHEMA_VERSION, type Manifest } from '../../src/data/manifest.ts'
 import type { SegmentDate } from '../../src/data/formatDate.ts'
+import type { CanonStatus } from '../../src/data/kinds.ts'
 import { sortingName, type AppearanceType, type DataSummary, type EntryImage } from '../../src/data/queries.ts'
 
 type Row = Record<string, SqlValue>
@@ -35,17 +36,18 @@ const numberOrNull = (row: Row, column: string) => row[column] as number | null
 const optional = <T>(value: T | null): T | undefined => (value === null ? undefined : value)
 const listOrNone = <T>(list: T[]): T[] | undefined => (list.length === 0 ? undefined : list)
 
-/** A citation from the columns that every cited table has. */
-function cite(row: Row): Cite {
+/** A citation from the columns that every cited table has, or those with a prefix, such as canon_source_id. */
+function citeWith(row: Row, prefix: string): Cite {
   return {
-    s: text(row, 'source_id'),
-    l: optional(textOrNull(row, 'source_locator')),
-    v: optional(textOrNull(row, 'source_via_id')),
-    f: text(row, 'verification') === 'first-hand' ? 1 : undefined,
-    b: optional(textOrNull(row, 'verified_by')),
-    o: optional(textOrNull(row, 'verified_on')),
+    s: text(row, `${prefix}source_id`),
+    l: optional(textOrNull(row, `${prefix}source_locator`)),
+    v: optional(textOrNull(row, `${prefix}source_via_id`)),
+    f: text(row, `${prefix}verification`) === 'first-hand' ? 1 : undefined,
+    b: optional(textOrNull(row, `${prefix}verified_by`)),
+    o: optional(textOrNull(row, `${prefix}verified_on`)),
   }
 }
+const cite = (row: Row) => citeWith(row, '')
 const CITED = 'f.source_id, f.source_locator, f.source_via_id, f.verification, f.verified_by, f.verified_on'
 
 function groupBy<T>(rows: Row[], key: string, read: (row: Row) => T): Map<string, T[]> {
@@ -63,6 +65,8 @@ const STORY_ORDER = 'w.story_order IS NULL, w.story_order, g.position'
 function segmentDate(row: Row): SegmentDate {
   const kind = text(row, 'time_kind')
   if (kind === 'outside-time' || kind === 'undated') return { kind }
+  // Placed by when its film, episode or issue came out: the story itself has no year that stays put.
+  if (kind === 'sliding') return { kind, published: text(row, 'release_date') }
   const part = (edge: 'start' | 'end') => ({
     year: number(row, `${edge}_year`),
     month: numberOrNull(row, `${edge}_month`),
@@ -95,7 +99,7 @@ export function splitDatabase(db: Database): Split {
   // ---- Everything for one title ----
   const crossovers = (owner: 'watchable_id' | 'segment_id') =>
     groupBy(
-      all(db, `SELECT c.${owner} AS owner, c.universe_id, c.note FROM crossovers c JOIN universes u ON u.id = c.universe_id WHERE c.${owner} IS NOT NULL ORDER BY u.lane_order`),
+      all(db, `SELECT c.${owner} AS owner, c.universe_id, c.note FROM crossovers c JOIN universes u ON u.id = c.universe_id WHERE c.${owner} IS NOT NULL ORDER BY u.lane_rank`),
       'owner',
       (row) => ({ universeId: text(row, 'universe_id'), note: text(row, 'note') }),
     )
@@ -103,12 +107,12 @@ export function splitDatabase(db: Database): Split {
   const segmentRows = all(
     db,
     `SELECT g.*, row_number() OVER (PARTITION BY g.watchable_id ORDER BY g.position) AS part,
-            count(*) OVER (PARTITION BY g.watchable_id) AS parts, w.title_id
+            count(*) OVER (PARTITION BY g.watchable_id) AS parts, w.title_id, w.release_date
        FROM segments g
        JOIN universes u ON u.id = g.universe_id
        JOIN watchables w ON w.id = g.watchable_id
-      ORDER BY CASE g.time_kind WHEN 'dated' THEN 0 WHEN 'outside-time' THEN 1 ELSE 2 END,
-               g.start_year, u.lane_order, g.start_month, g.start_day,
+      ORDER BY CASE g.time_kind WHEN 'dated' THEN 0 WHEN 'outside-time' THEN 1 WHEN 'sliding' THEN 2 ELSE 3 END,
+               g.start_year, u.lane_rank, CASE g.time_kind WHEN 'sliding' THEN w.release_date END, g.start_month, g.start_day,
                w.story_order IS NULL, w.story_order, g.position, g.id`,
   )
   const locations = groupBy(
@@ -214,6 +218,27 @@ export function splitDatabase(db: Database): Split {
   const sourcesOf = byEntry(appearanceSources, 1)
   const eventsIn = Map.groupBy(events, ([segment, entry]) => `${segment} ${entry}`)
 
+  // Where each entry or variant is from, and the canon sets of what it is in. A variant's own universe, if its file gives one;
+  // otherwise every universe a segment it is really in is set in. Being talked about doesn't make a home.
+  const laneRank = new Map(all(db, 'SELECT id, lane_rank FROM universes').map((row) => [text(row, 'id'), number(row, 'lane_rank')]))
+  const setRank = new Map(all(db, 'SELECT id, position FROM canon_sets').map((row) => [text(row, 'id'), number(row, 'position')]))
+  const setOfUniverse = new Map(all(db, 'SELECT id, canon_set_id FROM universes').map((row) => [text(row, 'id'), text(row, 'canon_set_id')]))
+  const whereIn = Map.groupBy(
+    all(db, `SELECT a.entry_id, a.type, g.universe_id, t.canon_set_id FROM appearances a JOIN segments g ON g.id = a.segment_id
+              JOIN watchables w ON w.id = g.watchable_id JOIN titles t ON t.id = w.title_id WHERE a.type <> 'setting'`),
+    (row) => text(row, 'entry_id'),
+  )
+  const placesOf = (row: Row) => {
+    const id = text(row, 'id')
+    const rows = whereIn.get(id) ?? []
+    const own = textOrNull(row, 'universe_id')
+    const homes = own !== null ? [own] : [...new Set(rows.filter((one) => text(one, 'type') !== 'mentioned').map((one) => text(one, 'universe_id')))]
+    homes.sort((a, b) => laneRank.get(a)! - laneRank.get(b)!)
+    const sets = [...new Set([...rows.map((one) => text(one, 'canon_set_id')), ...homes.map((home) => setOfUniverse.get(home)!)])]
+    sets.sort((a, b) => setRank.get(a)! - setRank.get(b)!)
+    return { homes: listOrNone(homes), sets: listOrNone(sets) }
+  }
+
   const children = Map.groupBy(entryRows.filter((row) => row['parent_id'] !== null), (row) => text(row, 'parent_id'))
   const indexOf = (row: Row): IndexEntry => {
     const id = text(row, 'id')
@@ -227,7 +252,7 @@ export function splitDatabase(db: Database): Split {
       id, type: text(row, 'type') as IndexEntry['type'], sub: optional(textOrNull(row, 'subtype')) as IndexEntry['sub'], name: text(row, 'name'),
       desc: text(row, 'description'), descBy: optional(textOrNull(row, 'description_watchable_id')), aka: aliases.get(id),
       uni: optional(textOrNull(row, 'universe_id')), em: [text(row, 'monogram'), text(row, 'pattern'), text(row, 'lane')], img,
-      intro: optional(textOrNull(row, 'introduced_watchable_id')), promoted: number(row, 'promoted') === 1 ? 1 : undefined,
+      intro: optional(textOrNull(row, 'introduced_watchable_id')), promoted: number(row, 'promoted') === 1 ? 1 : undefined, ...placesOf(row),
       variants: listOrNone(variants),
     }
   }
@@ -271,6 +296,12 @@ export function splitDatabase(db: Database): Split {
 
   // ---- Core: what every page needs ----
   const streaming = groupBy(all(db, 'SELECT title_id, service FROM title_streaming ORDER BY title_id, service'), 'title_id', (row) => text(row, 'service'))
+  const credits = groupBy(all(db, 'SELECT * FROM title_credits ORDER BY title_id, position'), 'title_id', (row): [string, string] => [text(row, 'role'), text(row, 'name')])
+  const designationAliases = groupBy(
+    all(db, 'SELECT * FROM designation_aliases ORDER BY universe_id, position'), 'universe_id',
+    (row): [string, 'official', string | null, Cite] => [text(row, 'designation'), text(row, 'status') as 'official', textOrNull(row, 'note'), cite(row)],
+  )
+  const distinct = groupBy(all(db, 'SELECT d.* FROM distinct_universes d JOIN universes u ON u.id = d.other_id ORDER BY d.universe_id, u.lane_rank'), 'universe_id', (row) => text(row, 'other_id'))
   const watchableCrossovers = crossovers('watchable_id')
   const [counts] = all(
     db,
@@ -291,14 +322,35 @@ export function splitDatabase(db: Database): Split {
   }
   const core: CoreFile = {
     sources: Object.fromEntries(all(db, 'SELECT id, name, url FROM sources ORDER BY id').map((row) => [text(row, 'id'), [text(row, 'name'), textOrNull(row, 'url')]])),
-    universes: all(db, 'SELECT id, name, kind, description, designation FROM universes ORDER BY lane_order').map((row) => ({
-      id: text(row, 'id'), name: text(row, 'name'), kind: text(row, 'kind') as 'universe', description: text(row, 'description'),
-      designation: optional(textOrNull(row, 'designation')),
+    canonSets: all(db, 'SELECT * FROM canon_sets ORDER BY position').map((row) => ({
+      id: text(row, 'id'), name: text(row, 'name'), description: text(row, 'description'), on: number(row, 'default_on') === 1 ? 1 as const : undefined,
     })),
-    titles: all(db, 'SELECT id, name, kind, scope, note FROM titles ORDER BY id').map((row) => ({
-      id: text(row, 'id'), name: text(row, 'name'), kind: text(row, 'kind') as 'film', scope: text(row, 'scope') as 'fox',
-      note: optional(textOrNull(row, 'note')), streaming: streaming.get(text(row, 'id')), h: titleHashes.get(text(row, 'id'))!,
-    })),
+    universes: all(db, 'SELECT * FROM universes ORDER BY lane_rank').map((row) => {
+      const id = text(row, 'id')
+      const designation = textOrNull(row, 'designation')
+      return {
+        id, name: text(row, 'name'), kind: text(row, 'kind') as 'universe', description: text(row, 'description'), set: text(row, 'canon_set_id'),
+        off: number(row, 'default_on') === 1 ? undefined : 1 as const,
+        designation: designation === null ? undefined : {
+          name: designation, status: text(row, 'designation_status') as 'official', note: optional(textOrNull(row, 'designation_note')), cite: cite(row),
+          aka: listOrNone((designationAliases.get(id) ?? [])),
+        },
+        distinct: listOrNone(distinct.get(id) ?? []),
+      }
+    }),
+    titles: all(db, 'SELECT * FROM titles ORDER BY id').map((row) => {
+      const id = text(row, 'id')
+      const run = textOrNull(row, 'run_id')
+      const volume = numberOrNull(row, 'volume')
+      return {
+        id, name: text(row, 'name'), kind: text(row, 'kind') as 'film', scope: text(row, 'scope') as 'fox', set: text(row, 'canon_set_id'),
+        canon: [text(row, 'canon_status') as 'core', textOrNull(row, 'canon_note'), citeWith(row, 'canon_')] as [CanonStatus, string | null, Cite],
+        date: text(row, 'release_date'), note: optional(textOrNull(row, 'note')), streaming: streaming.get(id), credits: listOrNone(credits.get(id) ?? []),
+        comic: run === null ? undefined : { run, issue: text(row, 'issue'), cover: optional(textOrNull(row, 'cover_date')) },
+        run: volume === null ? undefined : { volume, publisher: textOrNull(row, 'publisher') },
+        h: titleHashes.get(id)!,
+      }
+    }),
     seasons: all(db, 'SELECT id, title_id, number, name FROM seasons ORDER BY id').map((row) => ({
       id: text(row, 'id'), titleId: text(row, 'title_id'), number: number(row, 'number'), name: text(row, 'name'),
     })),
@@ -310,6 +362,7 @@ export function splitDatabase(db: Database): Split {
       return {
         id: text(row, 'id'), name: text(row, 'name'), titleId: text(row, 'title_id'), seasonId: optional(textOrNull(row, 'season_id')),
         number: optional(numberOrNull(row, 'episode_number')), releaseDate: text(row, 'release_date'), runtime: optional(numberOrNull(row, 'runtime_minutes')),
+        secs: optional(numberOrNull(row, 'runtime_seconds')), pages: optional(numberOrNull(row, 'pages')),
         note: optional(textOrNull(row, 'note')),
         story: key === null ? undefined : {
           key, placement: text(row, 'story_placement') as 'official', note: optional(textOrNull(row, 'story_note')),

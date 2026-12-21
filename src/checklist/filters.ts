@@ -1,10 +1,12 @@
 // What a list includes and in which order. Plain data, so it can be saved now and put in a share link later.
-import type { Catalog, TitleKind, Watchable } from '../data/queries.ts'
+import { TYPES } from '../data/kinds.ts'
+import type { Catalog, Watchable } from '../data/queries.ts'
 import { SCOPE_NAMES } from '../data/names.ts'
 import { isRecord, UnreadableError } from '../saved.ts'
 import { countLabel } from '../timeline/years.ts'
 
-export const FILTERS_VERSION = 1
+/** 2 (0.10.0) added canon sets. A version 1 list gets none chosen, which leaves it holding what it held. */
+export const FILTERS_VERSION = 2
 
 export type Choice = 'in' | 'out'
 export type Order = 'story' | 'release'
@@ -15,39 +17,47 @@ export type Filters = {
   order: Order
   types: Choices
   scopes: Choices
+  /**
+   * By canon set id, against each set's own default: "in" adds a set that is off, "out" takes away one that is on. Not a
+   * narrowing filter like the others: see `canonAllows`.
+   */
+  sets: Choices
   /** By universe id. */
   universes: Choices
   /** By season id. Seasons are in unless listed, so one added to the data later turns up by itself. */
   skippedSeasons: string[]
 }
 
-export const EVERYTHING: Filters = { order: 'story', types: {}, scopes: {}, universes: {}, skippedSeasons: [] }
+/** Everything in MCU canon: nothing chosen, so every canon set is as it is by default. */
+export const EVERYTHING: Filters = { order: 'story', types: {}, scopes: {}, sets: {}, universes: {}, skippedSeasons: [] }
 
 /** `list` is null until the first list is built. `default` is what the builder opens with, set in Settings. */
 export type SavedFilters = { list: Filters | null; default: Filters | null }
 export const NO_FILTERS: SavedFilters = { list: null, default: null }
 
-type TypeId = 'film' | 'series' | 'special' | 'short'
-/** Marvel's One-Shots are short films, and the design has no chip of their own for them. */
-const TYPE_OF: Record<TitleKind, TypeId> = {
-  film: 'film', series: 'series', special: 'special', short: 'short', 'one-shot': 'short',
-}
-
-export type GroupId = 'types' | 'scopes' | 'universes'
+export type GroupId = 'types' | 'scopes' | 'sets' | 'universes'
 export type Option = { id: string; name: string }
 export type Group = { id: GroupId; name: string; hint: string; options: Option[] }
 
-export const filterGroups = ({ universes }: Pick<Catalog, 'universes'>): Group[] => [
+/** The Type chips that something in the data falls under, in their order. Films, series, specials and shorts always. */
+const typesIn = (watchables: Watchable[]) => {
+  const present = new Set(watchables.map(({ type }) => type))
+  return (Object.keys(TYPES) as (keyof typeof TYPES)[]).filter((id) => ['film', 'series', 'special', 'short'].includes(id) || present.has(id))
+}
+
+export const filterGroups = ({ universes, canonSets, watchables }: Pick<Catalog, 'universes' | 'canonSets' | 'watchables'>): Group[] => [
+  {
+    id: 'sets',
+    name: 'Canon',
+    hint: 'MCU canon is in to start with; add any other set',
+    // Only sets with something in them to watch, read or play.
+    options: canonSets.filter(({ id }) => watchables.some(({ canonSet }) => canonSet === id)).map(({ id, name }) => ({ id, name })),
+  },
   {
     id: 'types',
     name: 'Type',
     hint: 'press: include → exclude → any',
-    options: [
-      { id: 'film', name: 'Films' },
-      { id: 'series', name: 'Series' },
-      { id: 'special', name: 'Specials' },
-      { id: 'short', name: 'Shorts' },
-    ],
+    options: typesIn(watchables).map((id) => ({ id, name: TYPES[id] })),
   },
   {
     id: 'scopes',
@@ -64,8 +74,9 @@ export const filterGroups = ({ universes }: Pick<Catalog, 'universes'>): Group[]
 ]
 
 const optionsOf: Record<GroupId, (item: Watchable) => string[]> = {
-  types: ({ kind }) => [TYPE_OF[kind]],
+  types: ({ type }) => [type],
   scopes: ({ scope }) => [scope],
+  sets: ({ canonSet }) => [canonSet],
   universes: ({ universes }) => universes.map(({ id }) => id),
 }
 const GROUP_IDS = Object.keys(optionsOf) as GroupId[]
@@ -106,6 +117,21 @@ function universesAllow(item: Watchable, filters: Filters): boolean {
   )
 }
 
+/**
+ * MCU canon unless chosen otherwise: something is in when its canon set is on by default, or Marvel counts it as MCU, unless
+ * its set is taken out; and anything in a set that was added. Sets that aren't in the data count as off.
+ */
+export function canonAllows(item: Pick<Watchable, 'canonSet' | 'canon'>, filters: Pick<Filters, 'sets'>, canonSets: Catalog['canonSets']): boolean {
+  const choice = filters.sets[item.canonSet]
+  if (choice === 'in') return true
+  if (choice === 'out') return false
+  return canonSets.some(({ id, on }) => id === item.canonSet && on) || item.canon.status === 'treated-as-mcu'
+}
+
+/** Whether a canon set counts as on in these filters, for showing its checkbox. */
+export const setIsOn = (filters: Pick<Filters, 'sets'>, set: { id: string; on: boolean }) =>
+  filters.sets[set.id] === 'in' || (set.on && filters.sets[set.id] !== 'out')
+
 function optionsAllow(item: Watchable, filters: Filters, group: 'types' | 'scopes'): boolean {
   const included = chosen(filters, group, 'in')
   return (
@@ -118,9 +144,10 @@ function optionsAllow(item: Watchable, filters: Filters, group: 'types' | 'scope
  * What a list holds. The only place that decides it: the totals, the checklist and the masthead all ask here.
  * Included options within a group add up, and groups narrow each other down.
  */
-export function matching(watchables: Watchable[], filters: Filters): Watchable[] {
+export function matching(watchables: Watchable[], filters: Filters, canonSets: Catalog['canonSets']): Watchable[] {
   return watchables.filter(
     (item) =>
+      canonAllows(item, filters, canonSets) &&
       optionsAllow(item, filters, 'types') &&
       optionsAllow(item, filters, 'scopes') &&
       universesAllow(item, filters) &&
@@ -129,8 +156,8 @@ export function matching(watchables: Watchable[], filters: Filters): Watchable[]
 }
 
 /** The same without the season checkboxes: what the chips alone let through. */
-export const matchingChips = (watchables: Watchable[], filters: Filters) =>
-  matching(watchables, { ...filters, skippedSeasons: [] })
+export const matchingChips = (watchables: Watchable[], filters: Filters, canonSets: Catalog['canonSets']) =>
+  matching(watchables, { ...filters, skippedSeasons: [] }, canonSets)
 
 /** A filter that can be taken off. A group's included options are one; each exclusion is its own. */
 export type Conflict = { group: GroupId | 'seasons'; choice: Choice; options: string[] }
@@ -144,10 +171,11 @@ const without = (filters: Filters, { group, options }: Conflict): Filters =>
  * For a selection that matches nothing: the filters that would each, on their own, let something through if taken
  * off. When no single one is enough, all of them.
  */
-export function conflictsIn(watchables: Watchable[], filters: Filters): Conflict[] {
+export function conflictsIn(watchables: Watchable[], filters: Filters, canonSets: Catalog['canonSets']): Conflict[] {
   const all = [
     ...GROUP_IDS.flatMap((group): Conflict[] => {
-      const included = chosen(filters, group, 'in')
+      // Adding a canon set never narrows a list down. Taking one away can.
+      const included = group === 'sets' ? [] : chosen(filters, group, 'in')
       return [
         ...(included.length > 0 ? [{ group, choice: 'in' as const, options: included }] : []),
         ...chosen(filters, group, 'out').map((id) => ({ group, choice: 'out' as const, options: [id] })),
@@ -155,7 +183,7 @@ export function conflictsIn(watchables: Watchable[], filters: Filters): Conflict
     }),
     ...filters.skippedSeasons.map((id): Conflict => ({ group: 'seasons', choice: 'out', options: [id] })),
   ]
-  const enough = all.filter((conflict) => matching(watchables, without(filters, conflict)).length > 0)
+  const enough = all.filter((conflict) => matching(watchables, without(filters, conflict), canonSets).length > 0)
   return enough.length > 0 ? enough : all
 }
 
@@ -235,9 +263,18 @@ export function parseFilters(value: unknown): Filters {
     order,
     types: choices('types'),
     scopes: choices('scopes'),
+    sets: choices('sets'),
     universes: choices('universes'),
     skippedSeasons: [...new Set<string>(skippedSeasons)],
   }
+}
+
+/** A list saved before canon sets: no set chosen, so it holds MCU canon, which is everything 0.9.1 had. */
+export const upgradeFilters = (filters: unknown) =>
+  isRecord(filters) && !('sets' in filters) ? { ...filters, sets: {} } : filters
+
+export const FILTER_UPGRADES = {
+  1: ({ list, default: chosen, ...rest }: Record<string, unknown>) => ({ ...rest, list: upgradeFilters(list), default: upgradeFilters(chosen) }),
 }
 
 export function parseSavedFilters(document: Record<string, unknown>): SavedFilters {

@@ -1,0 +1,147 @@
+id: series-the-daily-bugle
+name: The Daily Bugle
+kind: web-series
+scope: sony-ssu
+canon_set: canon-mcu-tie-ins
+canon:
+  status: unstated
+  source: { ref: source-wikipedia-daily-bugle }
+  note: >-
+    Made by Sony Pictures and Marvel Studios as news videos from the world of the films, and set just after
+    Spider-Man: Far From Home. No source we read says whether it counts as part of the MCU’s story.
+release_date: 2019-10-23
+where_to_stream: [YouTube]
+note: Short news videos. Only season 1, made for Spider-Man Far From Home, has been entered so far.
+credits:
+  - { role: Directed by, name: Heather Traska }
+  - { role: Directed by, name: Jon Watts }
+seasons:
+  - id: series-the-daily-bugle/s01
+    number: 1
+    name: Season 1
+    release_date: 2019-10-23
+    episodes:
+      - id: series-the-daily-bugle/s01/e01
+        number: 1
+        name: "Mysterio Final Moments"
+        release_date: 2019-10-23
+        runtime_seconds: 24
+        segments:
+          - id: series-the-daily-bugle/s01/e01/report
+            name: "Old footage of {Mysterio|character-mysterio} blames Spider-Man for his death"
+            universe: universe-earth-616
+            when: { start: 2024, precision: year }
+            placement: fan-placed
+            source: { ref: source-wikipedia-daily-bugle }
+            note: >-
+              Video Mysterio made before he died, which blames Spider-Man for his death and for the attack on London. The videos are set just after Spider-Man: Far From Home, which Marvel puts in 2024; no
+              source gives a date of their own.
+            facts_source: { ref: source-wikipedia-daily-bugle, locator: Episodes }
+            appears:
+              - { id: character-mysterio, type: mentioned }
+              - { id: character-spider-man/616, type: mentioned }
+              - { id: character-j-jonah-jameson, type: unknown }
+              - { id: group-daily-bugle, type: supporting }
+      - id: series-the-daily-bugle/s01/e02
+        number: 2
+        name: "Footage From Tower Bridge Attack"
+        release_date: 2019-10-29
+        runtime_seconds: 33
+        segments:
+          - id: series-the-daily-bugle/s01/e02/report
+            name: "{Flash Thompson|character-flash-thompson}’s video of the attack on Tower Bridge"
+            universe: universe-earth-616
+            when: { start: 2024, precision: year }
+            placement: fan-placed
+            source: { ref: source-wikipedia-daily-bugle }
+            note: >-
+              Flash posts what he filmed of the attack in London. The videos are set just after Spider-Man: Far From Home, which Marvel puts in 2024; no
+              source gives a date of their own.
+            facts_source: { ref: source-wikipedia-daily-bugle, locator: Episodes }
+            appears:
+              - { id: character-flash-thompson/616, type: guest }
+              - { id: character-j-jonah-jameson, type: unknown }
+              - { id: group-daily-bugle, type: supporting }
+      - id: series-the-daily-bugle/s01/e03
+        number: 3
+        name: "Spider-Man is a Menace!"
+        release_date: 2019-10-29
+        runtime_seconds: 34
+        segments:
+          - id: series-the-daily-bugle/s01/e03/report
+            name: "{J. Jonah Jameson|character-j-jonah-jameson} calls Spider-Man a fraud"
+            universe: universe-earth-616
+            when: { start: 2024, precision: year }
+            placement: fan-placed
+            source: { ref: source-wikipedia-daily-bugle }
+            note: >-
+              Jameson calls Spider-Man a fraud and praises Mysterio. The videos are set just after Spider-Man: Far From Home, which Marvel puts in 2024; no
+              source gives a date of their own.
+            facts_source: { ref: source-wikipedia-daily-bugle, locator: Episodes }
+            appears:
+              - { id: character-j-jonah-jameson, type: lead }
+              - { id: character-spider-man/616, type: mentioned }
+              - { id: character-mysterio, type: mentioned }
+              - { id: group-daily-bugle, type: supporting }
+      - id: series-the-daily-bugle/s01/e04
+        number: 4
+        name: "Spider-Man Unmasked"
+        release_date: 2019-10-30
+        runtime_seconds: 72
+        segments:
+          - id: series-the-daily-bugle/s01/e04/report
+            name: "{The Daily Bugle|group-daily-bugle} shows who Spider-Man is"
+            universe: universe-earth-616
+            when: { start: 2024, precision: year }
+            placement: fan-placed
+            source: { ref: source-wikipedia-daily-bugle }
+            note: >-
+              Jameson shows the rest of Mysterio’s video, which names Peter Parker as Spider-Man. Both are seen only in old footage. The videos are set just after Spider-Man: Far From Home, which Marvel puts in 2024; no
+              source gives a date of their own.
+            facts_source: { ref: source-wikipedia-daily-bugle, locator: Episodes }
+            appears:
+              - { id: character-j-jonah-jameson, type: lead }
+              - { id: character-mysterio, type: mentioned }
+              - { id: character-spider-man/616, type: mentioned }
+              - { id: group-daily-bugle, type: supporting }
+      - id: series-the-daily-bugle/s01/e05
+        number: 5
+        name: "Coney Island re-opened years after devastating crash"
+        release_date: 2019-11-06
+        runtime_seconds: 25
+        segments:
+          - id: series-the-daily-bugle/s01/e05/report
+            name: "Coney Island opens again, years after a crash"
+            universe: universe-earth-616
+            when: { start: 2024, precision: year }
+            placement: fan-placed
+            source: { ref: source-wikipedia-daily-bugle }
+            note: >-
+              A report from Coney Island, open again in 2024. People there blame Adrian Toomes, not Spider-Man, for the crash in 2016. The videos are set just after Spider-Man: Far From Home, which Marvel puts in 2024; no
+              source gives a date of their own.
+            facts_source: { ref: source-wikipedia-daily-bugle, locator: Episodes }
+            appears:
+              - { id: character-vulture, type: mentioned }
+              - { id: character-spider-man/616, type: mentioned }
+              - { id: character-j-jonah-jameson, type: unknown }
+              - { id: group-daily-bugle, type: supporting }
+      - id: series-the-daily-bugle/s01/e06
+        number: 6
+        name: "London Attack — Tower Bridge Bill Blues"
+        release_date: 2019-11-20
+        runtime_seconds: 27
+        segments:
+          - id: series-the-daily-bugle/s01/e06/report
+            name: "Britain wants the US to pay for Tower Bridge"
+            universe: universe-earth-616
+            when: { start: 2024, precision: year }
+            placement: fan-placed
+            source: { ref: source-wikipedia-daily-bugle }
+            note: >-
+              Set after the 2024 election. Britain wants the US to pay for the damage, which is blamed on Spider-Man. The videos are set just after Spider-Man: Far From Home, which Marvel puts in 2024; no
+              source gives a date of their own.
+            facts_source: { ref: source-wikipedia-daily-bugle, locator: Episodes }
+            appears:
+              - { id: character-spider-man/616, type: mentioned }
+              - { id: character-j-jonah-jameson, type: unknown }
+              - { id: group-daily-bugle, type: supporting }

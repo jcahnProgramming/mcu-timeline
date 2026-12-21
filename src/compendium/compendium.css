@@ -188,7 +188,7 @@
   align-items: center;
   gap: 0.625rem;
   max-width: 35rem;
-  min-height: 3.25rem;
+  min-height: max(44px, 3.25rem);
   padding: 0 0.875rem;
   border: var(--ink-panel) solid var(--rule);
   background: var(--panel);
@@ -654,4 +654,50 @@
   .term-sheet {
     animation: none;
   }
+}
+.comp-canon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0;
+}
+.comp-canon label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.comp-canon select {
+  min-height: max(44px, 2.75rem);
+  max-width: 100%;
+  padding: 0 0.5rem;
+  border: 0.125rem solid var(--rule);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+.comp-canon-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--ink2);
+  font-size: var(--fs-sm);
+}
+.variant-set + .variant-set {
+  margin-top: 1.5rem;
+}
+.variant-set-name {
+  margin: 0 0 0.25rem;
+  font-size: var(--fs-h);
+}
+.variant-designation {
+  margin: 0;
+  font-size: var(--fs-mono);
+}
+.em-waves {
+  background-image: repeating-radial-gradient(circle at 0 100%, var(--mark) 0 0.125rem, transparent 0.125rem 0.4375rem);
+}
+.em-bars {
+  background-image: repeating-linear-gradient(90deg, var(--mark) 0 0.25rem, transparent 0.25rem 0.625rem);
 }

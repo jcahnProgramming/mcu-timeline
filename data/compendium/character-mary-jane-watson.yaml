@@ -1,0 +1,25 @@
+id: character-mary-jane-watson
+type: character
+name: Mary Jane Watson
+aliases: [MJ, Mary Jane Parker]
+description: Peter Parker’s wife, in more than one world.
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-spider-man]
+variants:
+  - id: character-mary-jane-watson/1610
+    universe: universe-spider-verse-earth-1610
+    introduced_by: none
+    name: Mary Jane Parker of Miles’s world
+    description: The wife of the Peter Parker of Miles’s world.
+    played_by: Zoë Kravitz
+    emblem: { monogram: MJ }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+
+  - id: character-mary-jane-watson/616b
+    universe: universe-spider-verse-earth-616b
+    introduced_by: none
+    name: Mary Jane of Peter B. Parker’s world
+    description: Peter B. Parker’s wife, from whom he has split up.
+    played_by: Zoë Kravitz
+    emblem: { monogram: MJB }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }

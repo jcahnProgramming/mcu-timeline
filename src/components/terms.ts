@@ -9,6 +9,9 @@ export const TERMS = {
   crossover: ['Crossover', 'Someone or something from one universe turns up in another.'],
   variant: ['Variant', 'The same person or thing in another universe, or one that split off from the original. Each has a story of its own.'],
   'outside-time': ['Outside time', 'Set somewhere that has no years, so it has no place on a scale of years.'],
+  sliding: ['Sliding timescale', 'The comics never say what year it is, and their stories keep moving forward with the present. So they are in the order they came out, not on a scale of years.'],
+  'canon-set': ['Canon set', 'Titles that share one story, such as the MCU or the Spider-Verse films. The MCU is shown at first; you can add the others.'],
+  designation: ['Designation', 'A universe’s number, such as Earth-616. Some are Marvel’s own; others come from a handbook or from fans, and say so.'],
   undated: ['Date unknown', 'It does happen in some year, but no source we read says which.'],
   unchecked: ['Not checked first-hand', 'We read this in a secondary source, such as an article about the title. Nobody here has checked it in the original yet.'],
 } as const satisfies Record<string, readonly [name: string, meaning: string]>

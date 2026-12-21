@@ -14,6 +14,7 @@ import { Tick } from '../checklist/Tick.tsx'
 import { Menu } from '../components/Menu.tsx'
 import { DatabaseResult, NotEnteredYet } from '../components/States.tsx'
 import { formatDay } from '../data/formatDate.ts'
+import { doneWord, VERBS } from '../data/kinds.ts'
 import { fullName, KIND_NAMES } from '../data/names.ts'
 import { loadCatalog, type Catalog, type Watchable } from '../data/queries.ts'
 import { useCore } from '../data/useDatabase.ts'
@@ -62,7 +63,9 @@ function Lanes({ items }: { items: Watchable[] }) {
   )
 }
 
-function Streaming({ services }: { services: string[] }) {
+/** Where to stream it. Something read or played isn't streamed, so it says nothing. */
+function Streaming({ item: { streaming: services, verb } }: { item: Watchable }) {
+  if (verb !== 'watch') return null
   if (services.length === 0) return <span className="stream stream-none">Where to stream: not entered</span>
   return (
     <ul className="streams" aria-label="Where to stream">
@@ -71,7 +74,13 @@ function Streaming({ services }: { services: string[] }) {
   )
 }
 
-const runtime = ({ runtimeMinutes }: Watchable) => (runtimeMinutes === null ? 'runtime unknown' : formatMinutes(runtimeMinutes))
+/** Its length as far as anyone has said: minutes for something watched, pages for something read. Never estimated. */
+const runtime = ({ runtimeMinutes, verb, pages }: Watchable) =>
+  verb === 'read'
+    ? pages === null ? 'pages unknown' : `${pages} ${pages === 1 ? 'page' : 'pages'}`
+    : verb === 'play' ? 'game' : runtimeMinutes === null ? 'runtime unknown' : formatMinutes(runtimeMinutes)
+/** "watched", "read" or "played". */
+const done = ({ verb }: Watchable) => VERBS[verb].done
 
 /** Lines break between facts, never inside one. */
 const unbroken = (fact: string) => fact.replaceAll(' ', '\u00a0')
@@ -109,7 +118,7 @@ function Leaf({ item, filters, marker, watching, sameDay, children }: {
   return (
     <div className="row-main">
       <Tick
-        label={`Mark ${item.episode ? `${item.titleName} S${item.episode.season} E${item.episode.number}, ${item.name},` : item.name} watched`}
+        label={`Mark ${item.episode ? `${item.titleName} S${item.episode.season} E${item.episode.number}, ${item.name},` : item.name} ${done(item)}`}
         state={watching.ids.has(item.id) ? 'all' : 'none'}
         onChange={(on) => watching.mark([item.id], on)}
       />
@@ -152,7 +161,7 @@ function Branch({ id, name, shownAs, items, watching, startOpen, extra, aside, c
     <>
       <div className="row-main">
         <Tick
-          label={`Mark all of ${name} in this row watched`}
+          label={`Mark all of ${name} in this row ${doneWord(items.map(({ kind }) => kind))}`}
           state={stateOf(items, watching)}
           onChange={(on) => watching.mark(items.map((item) => item.id), on)}
         />
@@ -216,14 +225,14 @@ function Rows({ rows, first, filters, watching, hiding }: {
   const { watchables } = useContext(CatalogContext)!
   const allOf = (titleId: string) => watchables.filter((item) => item.titleId === titleId).map(({ id }) => id)
   const left = rows.filter((row) => !hiding || unwatched(itemsOf(row), watching).length > 0)
-  if (left.length === 0) return <p className="checklist-note">Everything here is watched, and hidden.</p>
+  if (left.length === 0) return <p className="checklist-note">Everything here is ticked, and hidden.</p>
   return (
     <ol className="rows panel">
       {rows.map((row, i) =>
         !left.includes(row) ? null : row.kind === 'single' ? (
           <li key={row.item.id} className="row" value={first + i}>
             <Leaf item={row.item} filters={filters} marker={String(first + i)} watching={watching} sameDay={row.sameDay}>
-              <Streaming services={row.item.streaming} />
+              <Streaming item={row.item} />
             </Leaf>
           </li>
         ) : (
@@ -235,7 +244,7 @@ function Rows({ rows, first, filters, watching, hiding }: {
               items={row.items}
               watching={watching}
               startOpen={false}
-              aside={<Streaming services={row.items[0]!.streaming} />}
+              aside={<Streaming item={row.items[0]!} />}
               extra={
                 <>
                   {row.parts > 1 && (
@@ -268,7 +277,7 @@ function CompactRow({ place: { item, number }, filters, watching }: { place: Pla
     <li className="row">
       <div className="row-main row-compact">
         <Tick
-          label={`Mark ${fullName(item)} watched`}
+          label={`Mark ${fullName(item)} ${done(item)}`}
           state={watching.ids.has(item.id) ? 'all' : 'none'}
           onChange={(on) => watching.mark([item.id], on)}
         />
@@ -286,7 +295,7 @@ function CompactRow({ place: { item, number }, filters, watching }: { place: Pla
       </div>
       {open && (
         <div id={id} className="row-more">
-          <div className="row-facts"><Lanes items={[item]} /><Streaming services={item.streaming} /></div>
+          <div className="row-facts"><Lanes items={[item]} /><Streaming item={item} /></div>
           <ExcludedNote items={[item]} filters={filters} />
           <StoryPlace item={item} />
           <RowRecaps id={item.id} items={[item]} />
@@ -321,14 +330,14 @@ function UpNext({ place, watching }: { place: Place | undefined; watching: Watch
         <h2 id="up-next" className="caption">Up next · #{number}</h2>
         <p className="disp up-next-name">{fullName(item)}</p>
         <p className="row-meta mono">{KIND_NAMES[item.kind]} · {item.releaseDate.slice(0, 4)} · {unbroken(runtime(item))}</p>
-        <div className="row-facts"><Lanes items={[item]} /><Streaming services={item.streaming} /></div>
+        <div className="row-facts"><Lanes items={[item]} /><Streaming item={item} /></div>
       </div>
       <div className="up-next-actions">
         <button
-          type="button" className="bt bt-primary" aria-label={`Mark ${fullName(item)} watched`}
+          type="button" className="bt bt-primary" aria-label={`Mark ${fullName(item)} ${done(item)}`}
           onClick={() => watching.mark([item.id], true)}
         >
-          <span aria-hidden="true">✓</span> Mark watched
+          <span aria-hidden="true">✓</span> Mark {done(item)}
         </button>
         <Link to={`/title/${item.id}`} className="bt">Details &amp; recap</Link>
       </div>
@@ -356,10 +365,12 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
     },
   }
   const { filters, unknown } = readFilters(list, catalog)
-  const items = matching(catalog.watchables, filters)
+  const items = matching(catalog.watchables, filters, catalog.canonSets)
   const { placed, unplaced } = outline(items, filters.order)
   const watched = items.length - unwatched(items, watching).length
   const count = countIn(items, watching)
+  // "watched", or "done" once the list also holds something read or played.
+  const doneIn = doneWord(items.map(({ kind }) => kind))
   const places = placesOf([...placed, ...unplaced])
   const left = places.filter(({ item }) => !watching.ids.has(item.id))
   const seen = places.filter(({ item }) => watching.ids.has(item.id))
@@ -380,10 +391,10 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
           <h1 className="disp page-title">My checklist</h1>
           {items.length > 0 && (
             <div className="checklist-progress">
-              <b className="mono" role="status">{count} watched</b>
+              <b className="mono" role="status">{count} {doneIn}</b>
               <div
-                className="progress-track" role="progressbar" aria-label="Watched"
-                aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={watched} aria-valuetext={`${count} watched`}
+                className="progress-track" role="progressbar" aria-label={doneIn[0]!.toUpperCase() + doneIn.slice(1)}
+                aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={watched} aria-valuetext={`${count} ${doneIn}`}
               >
                 <div className="ht" style={{ width: `${(watched / items.length) * 100}%` }} />
               </div>
@@ -435,7 +446,7 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
       {items.length === 0 && (
         <Conflicts
           catalog={catalog}
-          conflicts={conflictsIn(catalog.watchables, filters)}
+          conflicts={conflictsIn(catalog.watchables, filters, catalog.canonSets)}
           onChange={changeList}
           onClear={() => changeList(({ order }) => ({ ...EVERYTHING, order }))}
         />

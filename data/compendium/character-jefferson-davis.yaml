@@ -1,0 +1,7 @@
+id: character-jefferson-davis
+type: character
+name: Jefferson Davis
+description: Miles Morales’s father, a police officer who doesn’t trust Spider-Man.
+played_by: Brian Tyree Henry
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-spider-man, character-rio-morales, character-aaron-davis]

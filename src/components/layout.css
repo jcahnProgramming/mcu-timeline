@@ -310,7 +310,7 @@
     flex-direction: column;
     gap: 0.125rem;
     width: 100%;
-    min-height: 3.5rem;
+    min-height: max(44px, 3.5rem);
     padding: 0;
     border: 0;
     font-size: 0.75rem;

@@ -2,6 +2,10 @@ id: film-captain-marvel-2019
 name: Captain Marvel
 kind: film
 scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
 release_date: 2019-03-08
 runtime_minutes: 124
 where_to_stream: [Disney+]

@@ -51,6 +51,7 @@ export function YearSpine({ segments, lanes, era, edges, selection, onPick }: {
   if (!era) {
     const groups = [
       { selection: 'outside-time' as const, label: 'Outside time' },
+      { selection: 'sliding' as const, label: 'Sliding timescale' },
       { selection: 'undated' as const, label: 'Date unknown' },
     ].map((group) => ({ ...group, inside: segmentsFor(segments, group.selection) }))
     return (

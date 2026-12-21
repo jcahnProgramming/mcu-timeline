@@ -49,7 +49,8 @@ for (let film = 0; film * SEGMENTS_PER_FILM < count; film++) {
     }
   })
   const title = {
-    id, name: `Synthetic film ${film}`, kind: 'film', scope: 'marvel-studios', release_date: '2000-01-01',
+    id, name: `Synthetic film ${film}`, kind: 'film', scope: 'marvel-studios', canon_set: 'canon-mcu',
+    canon: { status: 'core', source: { ref: 'source-disney-plus-timeline' } }, release_date: '2000-01-01',
     where_to_stream: ['Nowhere'], segments,
   }
   // JSON is valid YAML.

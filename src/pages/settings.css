@@ -156,7 +156,8 @@
 }
 .size-control input,
 .size-marks,
-.size-control .bt {
+.size-actions,
+.size-status {
   grid-column: 1 / -1;
 }
 .size-control input {
@@ -199,9 +200,22 @@
 :where(:root[data-tight]) .size-percent {
   display: none;
 }
-.size-control .bt {
-  justify-self: start;
+.size-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-top: 0.5rem;
+}
+.size-status {
+  margin: 0;
+  color: var(--ink2);
+}
+.size-status b {
+  color: var(--ink);
+}
+.size-status[data-waiting] {
+  padding-left: 0.5rem;
+  border-left: var(--ink-heavy) solid var(--spot);
 }
 .size-preview {
   overflow: hidden;

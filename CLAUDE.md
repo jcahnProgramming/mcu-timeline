@@ -35,7 +35,7 @@ Compendium entry in the same change, or else a line in [docs/compendium-terms.md
 
 | File | Holds | Fetched |
 | --- | --- | --- |
-| `core.<hash>.json` | Universes, titles, seasons, episodes, segments with their notes, recaps, places' names, sources, and the hash of every title and place file | First, by every page |
+| `core.<hash>.json` | Canon sets, universes with their numbers, titles with their canon and credits, seasons, episodes, segments with their notes, recaps, places' names, sources, and the hash of every title and place file | First, by every page |
 | `index.<hash>.json` | Every Compendium entry and variant as a card: name, type, emblem, description, aliases, lanes, picture, and the hash of its entry file | When something first needs a Compendium name: a linked word, the Compendium, an entry, a cast list |
 | `t/<title id>.<hash>.json` | Filming places of each segment, and who is in each segment | On that title's page, or when a year panel or a segment shows them |
 | `e/<entry id>.<hash>.json` | One entry with all its variants: story, links, related, appearances, and every event, handover, place and membership its timeline needs | On that entry's page. Pointing at or focusing a link to it fetches it early, quietly |
@@ -81,7 +81,11 @@ script in `index.html` does the same when the app's first file or styles are wha
 - Never remove a feature to make a screen calmer. Put it in a `Menu`, `PopPanel`, `Fold` or tab. One primary button a screen.
 - A column without bars still says "nothing entered yet", and so does an era. When the hidden lanes have something, say that instead.
 - What is in focus, by pointer **or** keyboard, stays full strength with its year, and the rest dims. No fade under reduced motion.
-- Shown lanes and density are saved in `mcu-timeline:timeline`. They are never part of a share link.
+- Shown lanes, the canon sets added and density are saved in `mcu-timeline:timeline`. They are never part of a share link.
+- **Only the MCU is on the timeline at first**: the sets that are on by default, and titles Marvel counts as MCU (`treated-as-mcu`).
+  Other canon sets are added in "Show other universes", grouped by set, where "Add" puts a whole set in view. `view.ts`
+  (`setsInView`, `universesInView`, `segmentInView`) is the only place that decides it, and the Compendium follows the same choice.
+- What another set has is counted, never hidden quietly: a year with nothing in view but something elsewhere says so, and offers it.
 
 ### First visit
 
@@ -149,11 +153,12 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 `src/checklist/`: `filters.ts` decides what matches, `outline.ts` orders and totals it, `progress.ts` reads ticks,
 `store.ts` shares all of it with every page and tab. `src/saved.ts` is the localStorage layer underneath.
 
-- Six keys, each `{ "version": 1, … }`: `mcu-timeline:filters` (`list`, `default`), `mcu-timeline:progress`
-  (`watched`, a list of film and episode ids), `mcu-timeline:preferences` (`shield`, `hideWatched`),
-  `mcu-timeline:timeline` (`universes`, `everything`), `mcu-timeline:first-visit` (`card`) and `mcu-timeline:size`
-  (`percent`). Share links carry the first two, so a change there needs a new share version too.
-- If a shape changes, raise its version and convert the old one in `saved.ts`. Anything unreadable is copied to
+- Six keys, each `{ "version": n, … }`: `mcu-timeline:filters` (2: `list`, `default`, each with `sets`), `mcu-timeline:progress`
+  (1: `watched`, a list of film, episode, issue and other ids), `mcu-timeline:preferences` (1: `shield`, `hideWatched`),
+  `mcu-timeline:timeline` (2: `universes`, `sets`, `everything`), `mcu-timeline:first-visit` (1: `card`) and `mcu-timeline:size`
+  (2: `percent`). Share links carry the first two, so a change there needs a new share version too.
+- If a shape changes, raise its version and convert the old one with `upgrade` in `createSaved`: a step for each old version,
+  as in `FILTER_UPGRADES`, `TIMELINE_UPGRADES` and `SIZE_UPGRADES`. The stored copy stays as it was until the next write. Anything unreadable is copied to
   `<key>:set-aside:<n>` and reported. Never delete or overwrite it without a copy.
 - Ids that aren't in the data are followed through `aliases.yaml`, or else kept, counted and ignored. Never drop them.
   The one exception is a share link, which holds only hashes: what this data can't name is counted and reported, not kept.
@@ -162,7 +167,11 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 - `matching` in `filters.ts` is the only thing that decides what a list holds. An excluded universe leaves an entry out only
   when every segment is set in excluded universes. Crossovers don't count; an entry with no segments ignores universe filters.
 - Use `WatchedTick` or `useWatched` for a watched checkbox. Ticks belong to a film or episode, never to a segment.
-- A total with a missing runtime says how many are unknown. Use `formatRuntime`.
+- A total with a missing runtime says how many are unknown. Use `formatRuntime`. Minutes, pages and games are kept apart
+  (`runtimeOf`): they never add up, and a game's length is never guessed.
+- Each kind is watched, read or played (`src/data/kinds.ts`). Say so with `VERBS` and `doneWord`; a list that mixes them says "done".
+- The Canon filter group says what a set left alone does: the MCU "in to start with", the others "not added". Choosing "in"
+  adds a set to the MCU; leave the MCU out to have a set alone.
 - "Last updated" in Settings is the last commit to touch `data/`, read by `build-db.ts`. When git can't say, such as
   in a shallow clone that doesn't go back that far, it says it isn't recorded.
 
@@ -173,6 +182,8 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 
 - Links already sent have to open for good. Never change what version 1 means, `hashId`, or the order anything is written in.
   A new shape is a new `SHARE_VERSION` that still reads the old ones. `tests/share.test.ts` holds a real 0.5.0 link: never edit it.
+- Version 2 (0.10.0) adds canon sets after universes, and is written only for a list that chooses one. Any other list is still
+  written as version 1, byte for byte, so older copies of the site open it.
 - A title is a 26-bit hash of its id; seasons and episodes are their numbers. So ids being permanent matters here too.
   The build refuses two titles with the same hash: change the new title's id before it ships.
 - Opening a link writes nothing. Only the button on the shared page does, with keeping your own ticks chosen first.
@@ -221,11 +232,17 @@ and this file conflict, this file wins.
 
 ### Interface size
 
-Settings has a size from 85% to 150% (`src/size.ts`). It sets the root font size, as a percentage of the browser's own,
-so everything written in rem follows it.
+Settings has a size from 70% to 100%, in steps of 5 (`src/size.ts`). 100% is the default and the largest: it only makes
+things smaller, to fit more. It sets the root font size, as a percentage of the browser's own, so everything written in rem follows it.
 
+- **The slider only previews.** "Apply size" puts it on every page and saves it, and says "Saved: 80%" in a status;
+  "Reset to default" does the same for 100%. Until then Settings says "Not applied yet". A browser with its own minimum font
+  size keeps small text at that size whatever we do: Settings says so when it finds one.
 - **Lengths are rem, never px.** 16 px is 1rem. The exceptions: the 44 px floor for targets, written
-  `max(44px, 2.75rem)` so it holds at 85%, and the hairline textures and focus rings in the design part of `tokens.css`.
+  `max(44px, 2.75rem)` so it holds at 70% (any target height in rem gets the same `max`), and the hairline textures and focus
+  rings in the design part of `tokens.css`.
+- `tests/fixtures/size-check.ts <dist>` applies 70% with the slider and button, then opens every kind of page by link and by hard
+  reload and measures it. `targets.ts` and `visual.ts` check at 70% too.
 - **No width media queries.** A media query can't know the size, so the screen sizes are attributes on `<html>`, worked out
   from the window's width at this size: `data-screen` (`phone`, `tablet`, `desktop`), `data-narrow`, `data-huge`, and
   `data-tight` and `data-tighter` for a phone at a large size. Write `:where(:root[data-screen='phone']) { … }`, whose
@@ -282,6 +299,7 @@ file. Checklist progress and share links key on them.
 | The source names a season | `{ start: 1995, precision: year, as_stated: Summer 1995 }` |
 | Uncertain | `{ start: 2014, end: 2015, precision: approximate }` plus a note. It happened *somewhere in* this window. |
 | Outside time | `{ outside_time: true }`, only in a universe of kind `outside-time` (TVA, the Void) |
+| Main comics, any issue | `{ sliding: true }`, only in a universe of kind `sliding-time`. Placed by publication date: see CONTENT.md |
 | Nobody knows | `{ undated: true }` |
 
 ### Verification
@@ -319,6 +337,31 @@ entry that cites a guide, find the production's own statement, add it to `source
 ### Universes
 
 A segment has one home universe. List others it touches under `crossovers`. Never duplicate the segment.
+
+```yaml
+- id: universe-spider-verse-earth-65          # permanent
+  name: Gwen Stacy's world
+  kind: universe                               # universe | branch | outside-time | sliding-time
+  canon_set: canon-spider-verse
+  lane_order: 30                               # its place among its set's lanes
+  description: The world of Gwen Stacy, where the spider bit her instead of Peter Parker.
+  designation:                                 # leave out when no source numbers it. Never work one out
+    name: Earth-65
+    status: official                           # official | handbook | fan
+    source: { ref: source-in-title, via: source-wikipedia-across-the-spider-verse }
+    aliases: []                                # other numbers, each with its own status and source
+  distinct_from: []                            # universes with the same number that are other histories, both ways
+```
+
+- **The MCU's Sacred Timeline (`universe-earth-616`) and the main comics universe (`universe-comics-earth-616`) are separate.**
+  Both are Earth-616; Earth-199999 is the MCU's handbook number. The build insists that universes sharing a number list each other.
+- Leave `default` out: a universe is on when its set is. A new universe needs a lane too (see Timeline).
+
+### Canon sets
+
+`data/canon-sets.yaml` lists them: `id`, `name`, a one-line `description`, `default` (on at first) and `order`. Only `canon-mcu`
+is on by default, and that is how it stays: the home page is the MCU. To add one, add a row with the next free `order`,
+then universes and titles that name it. Nothing in the app lists the sets by hand.
 
 ## Honesty rules
 
@@ -364,7 +407,10 @@ Copy `data/titles/film-captain-marvel-2019.yaml`. The filename must match the id
 ```yaml
 id: film-captain-marvel-2019          # permanent
 name: Captain Marvel
-kind: film                            # film | series | special | short | one-shot
+kind: film                            # see src/data/kinds.ts: film | animated-film | series | animated-series | web-series
+                                      # | special | short | one-shot | comic-issue | comic-series | novel | game
+canon_set: canon-mcu                  # data/canon-sets.yaml
+canon: { status: core, source: { ref: source-disney-plus-timeline } }   # core | treated-as-mcu | contradicted | disputed | unstated
 scope: marvel-studios                 # marvel-studios | marvel-tv | sony-ssu | fox
 release_date: 2019-03-08
 runtime_minutes: 124                  # leave out if sources disagree
@@ -471,6 +517,23 @@ What gets no entry is listed in [docs/compendium-terms.md](docs/compendium-terms
        depicts: The lake where the test plane crashes
        source: { ref: source-movie-locations-captain-marvel }
    ```
+
+### A comic
+
+A run is a title of kind `comic-series` (`comic-series-amazing-fantasy-1962`, with `volume` and `publisher`) and is never ticked.
+Each issue is its own title, of kind `comic-issue`, whose id starts `comic-`:
+
+```yaml
+id: comic-amazing-fantasy-1962-15
+kind: comic-issue
+comic: { run: comic-series-amazing-fantasy-1962, issue: 15, cover_date: 1962-08 }   # release_date is when it went on sale
+pages: 11                             # only when a source gives it
+credits: [{ role: Writer, name: Stan Lee }]
+```
+
+Prefixes go with the kind: `film-` for films and animated films, `series-` for every kind of series, `comic-`, `comic-series-`,
+`novel-` and `game-`. A web series's episodes may give `runtime_seconds` instead of `runtime_minutes`. No covers, panels or
+blurbs, ever: see CONTENT.md.
 
 ### An episode
 

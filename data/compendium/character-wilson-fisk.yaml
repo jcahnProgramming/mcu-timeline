@@ -2,6 +2,22 @@ id: character-wilson-fisk
 type: character
 name: Wilson Fisk
 description: A rich businessman with a secret hold on New York’s criminals.
-played_by: Vincent D’Onofrio
 source: { ref: source-mcu-wiki, locator: Wilson Fisk }
 related: [character-wesley]
+variants:
+  - id: character-wilson-fisk/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Wilson Fisk of the Sacred Timeline
+    description: A rich businessman with a secret hold on New York’s criminals.
+    played_by: Vincent D’Onofrio
+    source: { ref: source-mcu-wiki, locator: Wilson Fisk }
+
+  - id: character-wilson-fisk/1610
+    universe: universe-spider-verse-earth-1610
+    introduced_by: none
+    name: The Kingpin of Miles’s world
+    aliases: [Kingpin]
+    description: A crime boss who builds a machine to reach other universes.
+    played_by: Liev Schreiber
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }

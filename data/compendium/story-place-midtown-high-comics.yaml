@@ -1,0 +1,6 @@
+id: story-place-midtown-high-comics
+type: place
+name: Midtown High School, in the comics
+description: The school Peter Parker goes to in the comics.
+source: { ref: source-spiderfan-amazing-fantasy-15 }
+related: [character-spider-man]

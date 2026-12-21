@@ -1,18 +1,43 @@
-# Every lane on the timeline. Ids are permanent: never rename one (see CLAUDE.md).
+# Every universe. Ids are permanent: never rename one (see CLAUDE.md).
 # kind: universe | branch (needs `parent`) | outside-time (holds only outside-time segments)
+#       | sliding-time (the comics' kind of history, which slides along: holds only {sliding: true} segments)
+# canon_set: its family, from canon-sets.yaml. lane_order: its place among that set's universes.
+# default: leave it out to follow the canon set; false keeps it back even when the set is on.
 # description says what the universe is, never what happens in it: the app shows it even with the spoiler shield on.
-# designation is null when neither Marvel nor the title names one. Never invent a number.
+#
+# designation: its number, or null when neither Marvel nor anyone we read gives one. Never invent a number.
+#   status: official (on screen, on the page, or said by Marvel or the studio) | handbook (a reference book, never the story)
+#           | fan (fans, a fan wiki, or anyone else without standing). Each with the source we read it in.
+#   aliases: other numbers it has been given, each with its own status and source.
+# The same number can belong to different histories: the MCU's Sacred Timeline and the main comics universe are both
+# Earth-616, and they are never the same universe. Universes that share a number list each other in distinct_from.
 - id: universe-earth-616
   name: Sacred Timeline
   kind: universe
-  designation: Earth-616
+  canon_set: canon-mcu
+  designation:
+    name: Earth-616
+    status: official
+    source: { ref: source-in-title, locator: "Deadpool & Wolverine (2024)", via: source-wikipedia-earth-616 }
+    note: >-
+      The MCU’s own Earth-616, not the comics’. Deadpool & Wolverine and Doctor Strange in the Multiverse of Madness both
+      call it that.
+    aliases:
+      - name: Earth-199999
+        status: handbook
+        source: { ref: source-inverse-earth-616-838 }
+        note: >-
+          Inverse, a news site, says Marvel’s Official Handbook of the Marvel Universe A to Z (2008) gave the MCU this
+          number before the films called it Earth-616. We haven’t read the handbook.
+  distinct_from: [universe-comics-earth-616, universe-spider-verse-earth-616b]
   lane_order: 10
-  description: The main Marvel universe, where most of the films and shows are set.
+  description: The main universe of the Marvel Cinematic Universe, where most of the films and shows are set.
 
 - id: universe-loki-2012-branch
   name: Loki's 2012 branch
   kind: branch
   parent: universe-earth-616
+  canon_set: canon-mcu
   designation: null
   lane_order: 20
   description: A timeline that split off from the main one in 2012 and went its own way.
@@ -20,13 +45,18 @@
 - id: universe-earth-10005
   name: Fox X-Men universe
   kind: universe
-  designation: Earth-10005
+  canon_set: canon-mcu
+  designation:
+    name: Earth-10005
+    status: official
+    source: { ref: source-in-title, locator: "Deadpool & Wolverine (2024)", via: source-wikipedia-deadpool-wolverine }
   lane_order: 30
   description: The separate universe of 20th Century Fox's X-Men films, also home to Deadpool. Deadpool & Wolverine gives it this number.
 
 - id: universe-tva
   name: Time Variance Authority
   kind: outside-time
+  canon_set: canon-mcu
   designation: null
   lane_order: 90
   description: A bureaucracy outside time that polices the timeline. Called the TVA for short.
@@ -34,6 +64,139 @@
 - id: universe-the-void
   name: The Void
   kind: outside-time
+  canon_set: canon-mcu
   designation: null
   lane_order: 91
   description: A wasteland at the end of time, where the TVA dumps what it removes.
+
+# ---- Spider-Verse animation ----
+# Into the Spider-Verse numbers hardly any of its worlds. Most numbers below come from its sequel, Across the Spider-Verse
+# (2023), which isn't in the data yet, or from the comics. Each says which.
+- id: universe-spider-verse-earth-1610
+  name: Miles Morales’s world
+  kind: universe
+  canon_set: canon-spider-verse
+  designation:
+    name: Earth-1610
+    status: official
+    source: { ref: source-in-title, locator: "Spider-Man: Into the Spider-Verse (2018)", via: source-wikipedia-marvel-multiverse }
+    note: >-
+      The film calls it Earth-1610, the comics’ number for their Ultimate universe. Wikipedia writes it Earth-1610B to
+      tell the two apart; that letter is its own.
+  lane_order: 10
+  description: The New York of the Spider-Verse films, home of Miles Morales and, at first, its own Peter Parker.
+
+- id: universe-spider-verse-earth-616b
+  name: Peter B. Parker’s world
+  kind: universe
+  canon_set: canon-spider-verse
+  designation:
+    name: Earth-616B
+    status: official
+    source: { ref: source-in-title, locator: "Spider-Man: Across the Spider-Verse (2023)", via: source-the-direct-peter-b }
+    note: >-
+      The two films disagree. A screen in Into the Spider-Verse reads “E-616”; one in Across the Spider-Verse reads
+      “E-616B”. We use the later one, and keep the first as another number.
+    aliases:
+      - name: Earth-616
+        status: official
+        source: { ref: source-in-title, locator: "Spider-Man: Into the Spider-Verse (2018)", via: source-the-direct-peter-b }
+        note: Shown on a screen in Into the Spider-Verse. It is neither the MCU’s Earth-616 nor the comics’.
+  distinct_from: [universe-earth-616, universe-comics-earth-616]
+  lane_order: 20
+  description: The world of an older, tired Spider-Man, Peter B. Parker.
+
+- id: universe-spider-verse-earth-65
+  name: Gwen Stacy’s world
+  kind: universe
+  canon_set: canon-spider-verse
+  designation:
+    name: Earth-65
+    status: official
+    source: { ref: source-in-title, locator: "Spider-Man: Across the Spider-Verse (2023)", via: source-wikipedia-across-the-spider-verse }
+    note: Named in Across the Spider-Verse. Into the Spider-Verse doesn’t number it. The comics use the same number for her world.
+  lane_order: 30
+  description: The world where Gwen Stacy, not Peter Parker, was bitten by the spider.
+
+- id: universe-spider-verse-noir
+  name: Spider-Man Noir’s world
+  kind: universe
+  canon_set: canon-spider-verse
+  designation:
+    name: Earth-90214
+    status: fan
+    source: { ref: source-sideshow-spider-verse-multiverse }
+    note: >-
+      The film gives no number. Earth-90214 is the comics’ number for Spider-Man Noir’s world; Sideshow, a company that
+      sells figures, uses it for the film’s.
+  lane_order: 40
+  description: A black-and-white world of the 1930s, home of Spider-Man Noir.
+
+- id: universe-spider-verse-peni-parker
+  name: Peni Parker’s world
+  kind: universe
+  canon_set: canon-spider-verse
+  designation:
+    name: Earth-14512
+    status: fan
+    source: { ref: source-sideshow-spider-verse-multiverse }
+    note: >-
+      The film gives no number. Earth-14512 is the comics’ number for Peni Parker’s world; Sideshow, a company that sells
+      figures, uses it for the film’s.
+  lane_order: 50
+  description: A world of the future, home of Peni Parker and her robot.
+
+- id: universe-spider-verse-spider-ham
+  name: Spider-Ham’s world
+  kind: universe
+  canon_set: canon-spider-verse
+  designation:
+    name: Earth-8311
+    status: fan
+    source: { ref: source-sideshow-spider-verse-multiverse }
+    note: >-
+      Wikipedia gives Earth-8311 for the comics’ world of Spider-Ham, and no number for the film’s. Sideshow, a company that
+      sells figures, uses it for the film’s.
+  lane_order: 60
+  description: A cartoon world of talking animals, home of Spider-Ham.
+
+- id: universe-spider-verse-earth-928
+  name: Nueva York
+  kind: universe
+  canon_set: canon-spider-verse
+  designation:
+    name: Earth-928
+    status: official
+    source: { ref: source-in-title, locator: "Spider-Man: Across the Spider-Verse (2023)", via: source-wikipedia-across-the-spider-verse }
+    note: Named in Across the Spider-Verse. Into the Spider-Verse shows it without a number.
+  lane_order: 70
+  description: A New York of the far future, home of Miguel O’Hara.
+
+- id: universe-spider-verse-earth-67
+  name: The 1967 cartoon’s world
+  kind: universe
+  canon_set: canon-spider-verse
+  designation:
+    name: Earth-67
+    status: fan
+    source: { ref: source-wikipedia-itsv, locator: Plot }
+    note: Wikipedia’s summary of the film calls it Earth-67. We found no caption in the film that says so.
+  lane_order: 80
+  description: The world of the 1967 Spider-Man cartoon, drawn as it was then.
+
+# ---- Comics ----
+- id: universe-comics-earth-616
+  name: Main comics universe
+  kind: sliding-time
+  canon_set: canon-comics
+  designation:
+    name: Earth-616
+    status: official
+    source: { ref: source-wikipedia-earth-616 }
+    note: >-
+      The comics’ own Earth-616, not the MCU’s. The number was first printed in The Daredevils #7, from Marvel UK, in 1983.
+      Dave Thorpe, an earlier writer, had made it up.
+  distinct_from: [universe-earth-616, universe-spider-verse-earth-616b]
+  lane_order: 10
+  description: >-
+    The universe of most of Marvel’s comics since the 1960s. Its history slides along, so its stories have no fixed years.

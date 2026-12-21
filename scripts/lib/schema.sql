@@ -25,25 +25,104 @@ CREATE TABLE places (
   note                       TEXT
 ) STRICT, WITHOUT ROWID;
 
-CREATE TABLE universes (
+-- Families of titles and universes: the MCU, the Spider-Verse films, the comics. default_on: shown before anyone chooses.
+CREATE TABLE canon_sets (
   id          TEXT PRIMARY KEY,
   name        TEXT NOT NULL,
-  kind        TEXT NOT NULL CHECK (kind IN ('universe', 'branch', 'outside-time')),
-  parent_id   TEXT REFERENCES universes (id) DEFERRABLE INITIALLY DEFERRED,
-  designation TEXT,
-  lane_order  INTEGER NOT NULL UNIQUE,
-  description TEXT NOT NULL
+  description TEXT NOT NULL,
+  default_on  INTEGER NOT NULL CHECK (default_on IN (0, 1)),
+  position    INTEGER NOT NULL UNIQUE
+) STRICT, WITHOUT ROWID;
+
+CREATE TABLE universes (
+  id                 TEXT PRIMARY KEY,
+  name               TEXT NOT NULL,
+  -- sliding-time: a history that slides along, as the comics' does. Its segments are placed by publication.
+  kind               TEXT NOT NULL CHECK (kind IN ('universe', 'branch', 'outside-time', 'sliding-time')),
+  parent_id          TEXT REFERENCES universes (id) DEFERRABLE INITIALLY DEFERRED,
+  canon_set_id       TEXT NOT NULL REFERENCES canon_sets (id),
+  default_on         INTEGER NOT NULL CHECK (default_on IN (0, 1)),
+  lane_order         INTEGER NOT NULL, -- within its canon set
+  lane_rank          INTEGER NOT NULL UNIQUE, -- across every set: the set's position, then lane_order. Worked out by the build.
+  description        TEXT NOT NULL,
+  -- All NULL = no number: neither Marvel nor anyone we read gives one.
+  designation        TEXT,
+  designation_status TEXT CHECK (designation_status IN ('official', 'handbook', 'fan')),
+  designation_note   TEXT,
+  source_id          TEXT REFERENCES sources (id),
+  source_locator     TEXT,
+  source_via_id      TEXT REFERENCES sources (id),
+  verification       TEXT CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by        TEXT,
+  verified_on        TEXT,
+  UNIQUE (canon_set_id, lane_order),
+  CHECK ((designation IS NULL) = (designation_status IS NULL)),
+  CHECK ((designation IS NULL) = (source_id IS NULL))
+) STRICT, WITHOUT ROWID;
+
+-- Other numbers a universe has been given, such as the MCU's old handbook number.
+CREATE TABLE designation_aliases (
+  universe_id    TEXT NOT NULL REFERENCES universes (id),
+  position       INTEGER NOT NULL,
+  designation    TEXT NOT NULL,
+  status         TEXT NOT NULL CHECK (status IN ('official', 'handbook', 'fan')),
+  note           TEXT,
+  source_id      TEXT NOT NULL REFERENCES sources (id),
+  source_locator TEXT,
+  source_via_id  TEXT REFERENCES sources (id),
+  verification   TEXT NOT NULL CHECK (verification IN ('secondary', 'first-hand')),
+  verified_by    TEXT,
+  verified_on    TEXT,
+  PRIMARY KEY (universe_id, position)
+) STRICT, WITHOUT ROWID;
+
+-- Two universes with the same number that are different histories, listed both ways.
+CREATE TABLE distinct_universes (
+  universe_id TEXT NOT NULL REFERENCES universes (id),
+  other_id    TEXT NOT NULL REFERENCES universes (id),
+  PRIMARY KEY (universe_id, other_id)
 ) STRICT, WITHOUT ROWID;
 
 CREATE TABLE titles (
-  id           TEXT PRIMARY KEY,
-  name         TEXT NOT NULL,
-  kind         TEXT NOT NULL CHECK (kind IN ('film', 'series', 'special', 'short', 'one-shot')),
-  scope        TEXT NOT NULL CHECK (scope IN ('marvel-studios', 'marvel-tv', 'sony-ssu', 'fox')),
-  release_date TEXT NOT NULL,
+  id                    TEXT PRIMARY KEY,
+  name                  TEXT NOT NULL,
+  -- The kinds and their shapes are declared in src/data/kinds.ts.
+  kind                  TEXT NOT NULL CHECK (kind IN (
+    'film', 'animated-film', 'series', 'animated-series', 'web-series', 'special', 'short', 'one-shot', 'comic-issue', 'comic-series', 'novel', 'game')),
+  scope                 TEXT NOT NULL CHECK (scope IN (
+    'marvel-studios', 'marvel-tv', 'sony-ssu', 'fox', 'sony-animation', 'marvel-comics', 'marvel-animation', 'games')),
+  canon_set_id          TEXT NOT NULL REFERENCES canon_sets (id),
+  canon_status          TEXT NOT NULL CHECK (canon_status IN ('core', 'treated-as-mcu', 'contradicted', 'disputed', 'unstated')),
+  canon_note            TEXT,
+  canon_source_id       TEXT NOT NULL REFERENCES sources (id),
+  canon_source_locator  TEXT,
+  canon_source_via_id   TEXT REFERENCES sources (id),
+  canon_verification    TEXT NOT NULL CHECK (canon_verification IN ('secondary', 'first-hand')),
+  canon_verified_by     TEXT,
+  canon_verified_on     TEXT,
+  release_date          TEXT NOT NULL,
   -- Summary of its watchables' story order: unplaced if any is missing, else fan-placed if any is.
-  placement    TEXT NOT NULL CHECK (placement IN ('official', 'fan-placed', 'unplaced')),
-  note         TEXT
+  placement             TEXT NOT NULL CHECK (placement IN ('official', 'fan-placed', 'unplaced')),
+  note                  TEXT,
+  -- A comic issue: its run, and its number as printed. A run: its volume and publisher.
+  run_id                TEXT REFERENCES titles (id) DEFERRABLE INITIALLY DEFERRED,
+  issue                 TEXT,
+  cover_date            TEXT,
+  volume                INTEGER,
+  publisher             TEXT,
+  CHECK ((kind = 'comic-issue') = (run_id IS NOT NULL)),
+  CHECK ((kind = 'comic-issue') = (issue IS NOT NULL)),
+  CHECK ((kind = 'comic-series') = (volume IS NOT NULL)),
+  CHECK (canon_status NOT IN ('contradicted', 'disputed') OR canon_note IS NOT NULL)
+) STRICT, WITHOUT ROWID;
+
+-- Who made a title, as plain words. Never a picture.
+CREATE TABLE title_credits (
+  title_id TEXT NOT NULL REFERENCES titles (id),
+  position INTEGER NOT NULL,
+  role     TEXT NOT NULL,
+  name     TEXT NOT NULL,
+  PRIMARY KEY (title_id, position)
 ) STRICT, WITHOUT ROWID;
 
 CREATE TABLE title_streaming (
@@ -70,6 +149,8 @@ CREATE TABLE watchables (
   name                 TEXT NOT NULL,
   release_date         TEXT NOT NULL,
   runtime_minutes      INTEGER,
+  runtime_seconds      INTEGER, -- instead of minutes, for something only seconds long
+  pages                INTEGER, -- something read, when a source says
   note                 TEXT,
   -- Story order is written by hand, never derived from segment dates. All NULL = not placed yet.
   story_order          INTEGER UNIQUE,
@@ -86,7 +167,8 @@ CREATE TABLE watchables (
   CHECK ((season_id IS NULL) = (episode_number IS NULL)),
   CHECK ((story_order IS NULL) = (story_placement IS NULL)),
   CHECK ((story_order IS NULL) = (story_source_id IS NULL)),
-  CHECK ((story_order IS NULL) = (story_verification IS NULL))
+  CHECK ((story_order IS NULL) = (story_verification IS NULL)),
+  CHECK (runtime_minutes IS NULL OR runtime_seconds IS NULL)
 ) STRICT, WITHOUT ROWID;
 
 CREATE TABLE segments (
@@ -96,7 +178,8 @@ CREATE TABLE segments (
   name           TEXT NOT NULL, -- as read, without link markup
   name_linked    TEXT, -- the same with {text|id} links to the Compendium. NULL = it has none.
   universe_id    TEXT NOT NULL REFERENCES universes (id),
-  time_kind      TEXT NOT NULL CHECK (time_kind IN ('dated', 'outside-time', 'undated')),
+  -- sliding: in a sliding-time universe, placed by when its title was published, never by a year in the story.
+  time_kind      TEXT NOT NULL CHECK (time_kind IN ('dated', 'outside-time', 'sliding', 'undated')),
   -- Signed years: -5000 is 5000 BCE. There is no year 0. A single date has end = start.
   start_year     INTEGER CHECK (start_year <> 0),
   start_month    INTEGER CHECK (start_month BETWEEN 1 AND 12),

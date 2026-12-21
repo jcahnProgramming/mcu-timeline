@@ -2,6 +2,10 @@ id: film-deadpool-and-wolverine-2024
 name: Deadpool & Wolverine
 kind: film
 scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
 release_date: 2024-07-26
 runtime_minutes: 128
 where_to_stream: [Disney+]
@@ -35,7 +39,7 @@ segments:
       - { id: concept-fox-x-men-universe, type: mentioned }
       - { id: character-iron-man, type: mentioned }
       - { id: character-pepper-potts, type: mentioned }
-      - { id: character-spider-man, type: mentioned }
+      - { id: character-spider-man/616, type: mentioned }
       - { id: group-stark-industries, type: unknown }
       - { id: item-cables-time-device, type: unknown }
       - { id: story-place-avengers-compound, type: unknown }

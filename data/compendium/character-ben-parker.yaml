@@ -1,0 +1,22 @@
+id: character-ben-parker
+type: character
+name: Ben Parker
+aliases: [Uncle Ben]
+description: Peter Parker’s uncle, who brings him up with May.
+source: { ref: source-wikipedia-amazing-fantasy }
+related: [character-spider-man, character-may-parker]
+variants:
+  - id: character-ben-parker/comics-616
+    universe: universe-comics-earth-616
+    introduced_by: none
+    name: Ben Parker of the comics
+    description: Peter Parker’s uncle, who brings him up with his wife, May.
+    emblem: { monogram: UB }
+    source: { ref: source-wikipedia-amazing-fantasy }
+
+  - id: character-ben-parker/spider-verse
+    introduced_by: none
+    name: A Ben Parker heard looking back
+    description: A Ben Parker heard in a flashback, in a recording from an older film. No source we read says which world he is from.
+    emblem: { monogram: BP }
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }

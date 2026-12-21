@@ -6,6 +6,8 @@ import { appearancesOf, isThere, type ShownAppearance } from '../compendium/appe
 import { EmblemMark } from '../compendium/EmblemMark.tsx'
 import { SECTIONS, sectionOf, typeName, TypeIcon } from '../compendium/kinds.tsx'
 import { hrefOf, lanesOf } from '../compendium/links.ts'
+import { designationText } from '../data/names.ts'
+import { CanonBadges, canonNamesOf, placesOf, type CanonNames } from '../compendium/canon.tsx'
 import { Picture } from '../compendium/Picture.tsx'
 import { closest } from '../compendium/search.ts'
 import { Story } from '../compendium/Story.tsx'
@@ -36,7 +38,9 @@ import './detail.css'
 
 type Source = [Core, Compendium]
 const find = ([core, compendium]: Source, id: string) => findEntry(core, compendium, id)
-const load = ([core, compendium]: Source, { id }: Found) => ({ entry: compendium.byId.get(id)!, compendium, segments: listSegments(core) })
+const load = ([core, compendium]: Source, { id }: Found) => ({
+  entry: compendium.byId.get(id)!, compendium, segments: listSegments(core), canon: canonNamesOf(core),
+})
 type Loaded = ReturnType<typeof load>
 
 const { Late: EntityTimeline, fetchEarly: fetchTimeline } = late(async () => (await import('../entity/EntityTimeline.tsx')).EntityTimeline)
@@ -69,7 +73,7 @@ function NotFound({ id }: { id: string }) {
   return <NoSuchEntry id={id}><Closest entries={closest(entries, wanted)} /></NoSuchEntry>
 }
 
-function EntryView({ entry, compendium, segments }: Loaded) {
+function EntryView({ entry, compendium, segments, canon }: Loaded) {
   const { shield } = useShield()
   const names = compendium.watchableNames
   // Only a promoted variant has a page. The others are a card on their entry's.
@@ -79,15 +83,16 @@ function EntryView({ entry, compendium, segments }: Loaded) {
   const parent = entry.parentId === null ? null : compendium.byId.get(entry.parentId)!
   if (shown.hidden) return <HiddenVariant entry={shown} parent={parent!} unlocks={names.get(entry.introducedBy!)} />
 
-  return <ShownEntryView key={entry.id} entry={entry} shown={shown} parent={parent} compendium={compendium} segments={segments} />
+  return <ShownEntryView key={entry.id} entry={entry} shown={shown} parent={parent} compendium={compendium} segments={segments} canon={canon} />
 }
 
-function ShownEntryView({ entry, shown, parent, compendium, segments }: {
+function ShownEntryView({ entry, shown, parent, compendium, segments, canon }: {
   entry: Entry
   shown: ShownEntry
   parent: Entry | null
   compendium: Compendium
   segments: Segment[]
+  canon: CanonNames
 }) {
   const names = compendium.watchableNames
   const section = sectionOf(entry.type)
@@ -111,6 +116,7 @@ function ShownEntryView({ entry, shown, parent, compendium, segments }: {
         )}
         <RevealArea className="entry-intro">
           <p className="comp-type cap"><TypeIcon of={shown} size={18} /> {typeName(shown)}</p>
+          <CanonBadges places={placesOf(shown, canon)} names={canon} most={4} />
           <div className="entry-name">
             {shown.image && <EmblemMark of={shown} size={56} />}
             <h1 className="disp">{shown.name}</h1>
@@ -128,13 +134,14 @@ function ShownEntryView({ entry, shown, parent, compendium, segments }: {
       </header>
 
       <DatabaseResult state={details} as="h2" shape="entries" what="the rest of this entry">
-        {(loaded) => <EntryBody details={loaded} id={entry.id} parent={parent} compendium={compendium} segments={segments} />}
+        {(loaded) => <EntryBody details={loaded} id={entry.id} parent={parent} compendium={compendium} segments={segments} canon={canon} />}
       </DatabaseResult>
     </div>
   )
 }
 
-function EntryBody({ details, id, parent, compendium, segments }: {
+function EntryBody({ details, id, parent, compendium, segments, canon }: {
+  canon: CanonNames
   details: EntryDetails
   id: string
   parent: Entry | null
@@ -163,11 +170,11 @@ function EntryBody({ details, id, parent, compendium, segments }: {
     <PageTabs of={shown.name} tabs={tabs} tab={tab} actions={<RevealAll entry={entry} appearances={all} name={shown.name} />}>
       {!hasTimeline && params.get('tab') === 'timeline' && <NothingToPlace name={shown.name} to={`/compendium/${entry.id}`} />}
       {tab === 'timeline' && <EntityTimeline key={entry.id} entry={entry} compendium={compendium} segments={segments} details={details} />}
-      {tab === 'overview' && (hasTimeline || params.get('tab') !== 'timeline') && <Overview entry={shown} raw={entry} parent={parent} compendium={compendium} appearances={all} />}
+      {tab === 'overview' && (hasTimeline || params.get('tab') !== 'timeline') && <Overview entry={shown} raw={entry} parent={parent} compendium={compendium} appearances={all} canon={canon} />}
       {tab === 'variants' && (
         <>
-          <Variants entry={shown} raw={entry} names={names} appearances={all} />
-          <Meanings terms={['variant', 'universe', 'segment']} />
+          <Variants entry={shown} raw={entry} names={names} appearances={all} canon={canon} />
+          <Meanings terms={['variant', 'universe', 'canon-set', 'designation', 'segment']} />
         </>
       )}
       {tab === 'appearances' && <EntryAppearances entry={shown} appearances={all} />}
@@ -228,7 +235,8 @@ function RevealAll({ entry, appearances, name }: { entry: FullEntry; appearances
   )
 }
 
-function Overview({ entry, raw, parent, compendium, appearances }: {
+function Overview({ entry, raw, parent, compendium, appearances, canon }: {
+  canon: CanonNames
   entry: ShownFullEntry
   raw: FullEntry
   parent: Entry | null
@@ -255,7 +263,10 @@ function Overview({ entry, raw, parent, compendium, appearances }: {
                   <dt>{lanes.length === 1 ? 'Universe' : 'Universes'}</dt>
                   <dd>
                     <ul className="badges">
-                      {lanes.map((universe) => <li key={universe.id}><LaneCode lane={laneStyle(universe)} /> {universe.name}</li>)}
+                      {lanes.map((universe) => {
+                        const number = designationText(canon.universeById.get(universe.id) ?? { designation: null })
+                        return <li key={universe.id}><LaneCode lane={laneStyle(universe)} /> {universe.name}{number && <span className="mono"> · {number}</span>}</li>
+                      })}
                     </ul>
                   </dd>
                 </>
@@ -285,7 +296,7 @@ function Overview({ entry, raw, parent, compendium, appearances }: {
       {entry.type !== 'character' && entry.variants.length > 0 && (
         <section className="detail-section" aria-labelledby="versions">
           <h2 id="versions" className="disp section-title">Versions of it</h2>
-          <Variants entry={entry} raw={raw} names={names} appearances={appearances} />
+          <Variants entry={entry} raw={raw} names={names} appearances={appearances} canon={canon} />
         </section>
       )}
       {related.length > 0 && isGlossary(entry) && (

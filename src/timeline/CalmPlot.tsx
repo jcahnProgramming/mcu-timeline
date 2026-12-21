@@ -193,7 +193,7 @@ export function CalmPlot({
         )}
         {first && elsewhere > 0 && (
           <p className="calm-note">
-            {elsewhere} more in universes you aren’t showing.{' '}
+            {elsewhere} more in universes or canon sets you aren’t showing.{' '}
             <button type="button" className="text-button" onClick={onShowAll}>Show all</button>
           </p>
         )}
@@ -300,9 +300,11 @@ export function CalmPlot({
               </span>
             </span>
           ))}
-          {lanes.map((lane, i) => lane.kind === 'outside-time' && lane.segments.length > 0 && (
+          {lanes.map((lane, i) => (lane.kind === 'outside-time' || lane.kind === 'sliding') && lane.segments.length > 0 && (
             <div key={lane.id} className="calm-outside" style={{ gridRow: laneRow(i) }}>
-              <button type="button" className="text-button" onClick={onNoYear}>{countLabel(lane.segments.length)} outside time</button>
+              <button type="button" className="text-button" onClick={onNoYear}>
+                {countLabel(lane.segments.length)} {lane.kind === 'sliding' ? 'on a sliding timescale' : 'outside time'}
+              </button>
             </div>
           ))}
         </div>

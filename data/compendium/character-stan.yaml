@@ -1,0 +1,6 @@
+id: character-stan
+type: character
+name: Stan
+description: The owner of a shop that sells Spider-Man costumes in Miles Morales’s world.
+source: { ref: source-wikipedia-itsv, locator: Voice cast }
+related: [character-spider-man]

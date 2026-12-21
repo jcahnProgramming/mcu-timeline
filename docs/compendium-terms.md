@@ -31,3 +31,13 @@ Left out on purpose when the first seven titles were tagged in full (0.8.0):
 - **Seen, but not enough to say anything**: the Nick Fury pruned at the TVA, the giant’s body in the Void, another universe’s Daredevil who is only
   talked about there, and the hooded Loki in Salina. Who he is comes in a later episode.
 - **Models of a suit or weapon** that the story doesn’t name.
+
+Left out when the 0.10.0 samples were tagged:
+
+- **Amazing Fantasy #15**: the burglar who kills Ben Parker has no name in the issue, and the classmates named only in later issues
+  aren't listed. The other stories in the issue aren't entered.
+- **Spider-Man: Into the Spider-Verse**: a bystander voiced by a real singer, and the Easter-egg cameos that no source names.
+  Donald Glover's moment on a television screen is left out: no source we read says who he plays there.
+- **The Daily Bugle**: the Elementals, the creatures Mysterio's attack on London was blamed on, have no entry yet. Tower Bridge and
+  Coney Island are real places.
+- **Homecoming Prelude #1**: Crossbones was named only in a shop's listing, which isn't enough to tag him.

@@ -6,13 +6,31 @@ import { listSegments, listUniverses, type Segment } from '../src/data/queries.t
 import { createSaved, type SavedStorage } from '../src/saved.ts'
 import { erasOf, nextYear } from '../src/timeline/axis.ts'
 import { bandsOf, columnOf, columnsOf, countInEra, eraOf, openingYear } from '../src/timeline/calm.ts'
-import { CALM_VIEW, parseTimelineView, pickableLanes, shownLanes, withLane } from '../src/timeline/view.ts'
+import {
+  CALM_VIEW, createTimelineView, parseTimelineView, pickableLanes, segmentInView, setsInView, shownLanes, universesInView, withLane, withoutSet,
+  withSets,
+} from '../src/timeline/view.ts'
 import { segmentsFor, spanOf } from '../src/timeline/years.ts'
 import { loadSplit } from './fixtures/split-data.ts'
 
 const { core: db } = await loadSplit(join(import.meta.dirname, '..', 'data'))
 const segments = listSegments(db)
 const universes = listUniverses(db)
+
+class MemoryStorage implements SavedStorage {
+  items = new Map<string, string>()
+  get length() {
+    return this.items.size
+  }
+  key = (i: number) => [...this.items.keys()][i] ?? null
+  getItem = (key: string) => this.items.get(key) ?? null
+  setItem = (key: string, value: string) => {
+    this.items.set(key, value)
+  }
+  removeItem = (key: string) => {
+    this.items.delete(key)
+  }
+}
 const lanes = pickableLanes(universes, segments)
 const main = lanes[0]!.segments
 const eras = erasOf(-5000, 2027)
@@ -97,15 +115,49 @@ test('lanes come and go one at a time, and ids this data doesn’t have are kept
 })
 
 test('a saved view that makes no sense is refused', () => {
-  assert.deepEqual(parseTimelineView({ universes: 'all', everything: true }), { universes: 'all', everything: true })
-  assert.throws(() => parseTimelineView({ universes: 'some', everything: true }), /list of universes/)
-  assert.throws(() => parseTimelineView({ universes: [1], everything: true }), /list of universes/)
-  assert.throws(() => parseTimelineView({ universes: [], everything: 'yes' }), /neither on nor off/)
+  assert.deepEqual(parseTimelineView({ universes: 'all', sets: [], everything: true }), { universes: 'all', sets: [], everything: true })
+  assert.throws(() => parseTimelineView({ universes: 'some', sets: [], everything: true }), /list of universes/)
+  assert.throws(() => parseTimelineView({ universes: [1], sets: [], everything: true }), /list of universes/)
+  assert.throws(() => parseTimelineView({ universes: [], sets: [], everything: 'yes' }), /neither on nor off/)
+  assert.throws(() => parseTimelineView({ universes: [], everything: false }), /canon sets/)
+  assert.throws(() => parseTimelineView({ universes: [], sets: [3], everything: false }), /canon sets/)
+})
+
+test('a view saved by 0.9 (version 1) opens with no canon set added, showing what it always showed', () => {
+  const storage = new MemoryStorage()
+  storage.setItem('mcu-timeline:timeline', '{"version":1,"universes":["universe-tva"],"everything":false}')
+  const view = createTimelineView(() => storage)
+  assert.deepEqual(view.get().value, { universes: ['universe-tva'], sets: [], everything: false })
+  assert.equal(view.get().problem, null)
+  view.update((now) => withSets(now, ['canon-spider-verse'], []))
+  assert.equal(storage.getItem('mcu-timeline:timeline'), '{"version":2,"universes":["universe-tva"],"sets":["canon-spider-verse"],"everything":false}')
+})
+
+test('only the MCU is in view at first; added sets bring their universes, and taking one away takes them too', () => {
+  const sets = [
+    { id: 'canon-mcu', name: 'MCU', description: '', on: true },
+    { id: 'canon-spider-verse', name: 'Spider-Verse', description: '', on: false },
+  ]
+  const world = (id: string, canonSet: string, on: boolean) => ({ ...universes[0]!, id, canonSet, on })
+  const all = [world('u-616', 'canon-mcu', true), world('u-1610', 'canon-spider-verse', false), world('u-65', 'canon-spider-verse', false)]
+  const first = setsInView(sets, CALM_VIEW)
+  assert.deepEqual([...first], ['canon-mcu'])
+  assert.deepEqual(universesInView(all, first, CALM_VIEW).map(({ id }) => id), ['u-616'])
+  const added = withSets(CALM_VIEW, ['canon-spider-verse'], all)
+  assert.deepEqual(added.universes, ['u-1610', 'u-65'])
+  assert.deepEqual(universesInView(all, setsInView(sets, added), added).map(({ id }) => id), ['u-616', 'u-1610', 'u-65'])
+  assert.deepEqual(withoutSet(added, 'canon-spider-verse', all), CALM_VIEW)
+  const ids = new Set(['u-616'])
+  const inView = setsInView(sets, CALM_VIEW)
+  assert.ok(segmentInView({ universeId: 'u-616', canonSet: 'canon-mcu', canonStatus: 'core' }, inView, ids))
+  assert.ok(segmentInView({ universeId: 'u-616', canonSet: 'canon-marvel-tv', canonStatus: 'treated-as-mcu' }, inView, ids))
+  assert.ok(!segmentInView({ universeId: 'u-616', canonSet: 'canon-mcu-tie-ins', canonStatus: 'disputed' }, inView, ids))
+  assert.ok(!segmentInView({ universeId: 'u-1610', canonSet: 'canon-mcu', canonStatus: 'core' }, inView, ids))
 })
 
 test('with storage turned off, the view still works for as long as the page is open', () => {
   const view = createSaved({
-    key: 'x', version: 1, empty: CALM_VIEW, parse: parseTimelineView,
+    key: 'x', version: 2, empty: CALM_VIEW, parse: parseTimelineView,
     storage: (): SavedStorage => {
       throw new Error('storage is off')
     },

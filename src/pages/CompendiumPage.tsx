@@ -10,7 +10,11 @@ import { closest, search, type Match } from '../compendium/search.ts'
 import { DatabaseResult, NotEnteredYet, NothingFound } from '../components/States.tsx'
 import { preloadEntry } from '../data/db.ts'
 import { sortingName, type Compendium } from '../data/queries.ts'
-import { useCompendium } from '../data/useDatabase.ts'
+import { both, useCompendium, useCore } from '../data/useDatabase.ts'
+import { CanonBadges, canonNamesOf, placesOf, type CanonNames } from '../compendium/canon.tsx'
+import { savedTimeline, useSaved } from '../checklist/store.ts'
+import { designationText } from '../data/names.ts'
+import { setsInView } from '../timeline/view.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
 import { hidesVariant, shieldEntry, type ShownEntry } from '../shield/shield.ts'
 import { useShield } from '../shield/ShieldProvider.tsx'
@@ -30,22 +34,27 @@ function letterOf({ name }: ShownEntry) {
 
 export function CompendiumPage() {
   usePageTitle('Compendium')
-  const state = useCompendium()
+  const state = both(useCore(canonNamesOf), useCompendium())
   return (
     <DatabaseResult state={state} shape="entries" what="the Compendium">
-      {(compendium) =>
+      {([names, compendium]) =>
         compendium.entries.length === 0 ? (
           <NotEnteredYet as="h1">The database loaded, but nobody has added anything to the Compendium yet.</NotEnteredYet>
         ) : (
-          <Browse compendium={compendium} />
+          <Browse compendium={compendium} names={names} />
         )
       }
     </DatabaseResult>
   )
 }
 
-function Browse({ compendium }: { compendium: Compendium }) {
+/** The canon filter's own values, beside a canon set's id. */
+const IN_VIEW = ''
+const EVERY_SET = 'all'
+
+function Browse({ compendium, names }: { compendium: Compendium; names: CanonNames }) {
   const { shield } = useShield()
+  const view = useSaved(savedTimeline).value
   const [params, setParams] = useSearchParams()
   const list = useRef<HTMLDivElement>(null)
   const field = useRef<HTMLInputElement>(null)
@@ -58,13 +67,28 @@ function Browse({ compendium }: { compendium: Compendium }) {
   const query = params.get('q') ?? ''
   const asked = params.get('type') as Section | null
   const section = asked && SECTION_IDS.includes(asked) ? asked : null
+  // Canon and universe go in the address like the kind, so a reveal on this page follows them. Ids it doesn't know mean any.
+  const askedSet = params.get('canon') ?? IN_VIEW
+  const canon = askedSet === EVERY_SET || names.canonSets.some(({ id }) => id === askedSet) ? askedSet : IN_VIEW
+  const askedUniverse = params.get('universe')
+  const universe = askedUniverse !== null && names.universeById.has(askedUniverse) ? askedUniverse : null
 
-  const set = (changes: { q?: string; type?: Section | null }) => {
-    const next = { q: query, type: section, ...changes }
+  const set = (changes: { q?: string; type?: Section | null; canon?: string; universe?: string | null }) => {
+    const next = { q: query, type: section, canon, universe, ...changes }
     const address = new URLSearchParams()
     if (next.type) address.set('type', next.type)
+    if (next.canon !== IN_VIEW) address.set('canon', next.canon)
+    if (next.universe) address.set('universe', next.universe)
     if (next.q) address.set('q', next.q)
     setParams(address, { replace: true })
+  }
+
+  // The MCU to start with, and any set added on the timeline. An entry nothing places yet is always listed.
+  const inView = useMemo(() => setsInView(names.canonSets, view), [names, view])
+  const allows = (entry: ShownEntry) => {
+    const { sets, universes } = placesOf(entry, names)
+    const setOk = canon === EVERY_SET || sets.length === 0 || (canon === IN_VIEW ? sets.some((one) => inView.has(one)) : sets.includes(canon))
+    return setOk && (universe === null || universes.includes(universe))
   }
 
   // Worked out again only when the data or the shield changes, not on every key pressed in the search field.
@@ -79,12 +103,15 @@ function Browse({ compendium }: { compendium: Compendium }) {
       .map(({ entry }) => entry)
     return { listed, hidden }
   }, [compendium, shield])
-  const found = useMemo(() => search(listed, query), [listed, query])
+  const inCanon = useMemo(() => listed.filter(allows), [listed, canon, universe, inView])
+  const found = useMemo(() => search(inCanon, query), [inCanon, query])
   const shown = section ? found.filter(({ entry }) => sectionOf(entry.type) === section) : found
+  const hiddenInCanon = hidden.filter((variant) => allows(shieldEntry(variant, shield, compendium.watchableNames)))
   // A hidden variant can't be searched, but that there is one is no secret. So it counts until someone searches.
-  const counted = query.trim() === '' ? [...found.map(({ entry }) => entry), ...hidden] : found.map(({ entry }) => entry)
+  const counted = query.trim() === '' ? [...found.map(({ entry }) => entry), ...hiddenInCanon] : found.map(({ entry }) => entry)
   const letters = Map.groupBy(shown, ({ entry }) => letterOf(entry))
-  const hiddenHere = hidden.filter(({ type }) => section === null || sectionOf(type) === section)
+  const hiddenHere = hiddenInCanon.filter(({ type }) => section === null || sectionOf(type) === section)
+  const outside = useMemo(() => listed.filter((entry) => !inCanon.includes(entry)), [listed, inCanon])
 
   const goTo = (letter: string) => {
     const heading = list.current!.querySelector<HTMLElement>(`[data-letter="${letter}"]`)!
@@ -92,7 +119,7 @@ function Browse({ compendium }: { compendium: Compendium }) {
     heading.focus({ preventScroll: true })
   }
   // A new search or kind starts the list again from its top.
-  const listKey = `${section ?? ''} ${query}`
+  const listKey = `${section ?? ''} ${canon} ${universe ?? ''} ${query}`
 
   return (
     <div className="page compendium">
@@ -124,6 +151,42 @@ function Browse({ compendium }: { compendium: Compendium }) {
         })}
       </div>
 
+      <div className="comp-canon">
+        <label>
+          <span className="cap">Canon</span>
+          <select value={canon} onChange={(event) => set({ canon: event.target.value })}>
+            <option value={IN_VIEW}>
+              {names.canonSets.filter(({ id }) => inView.has(id)).map(({ name }) => name).join(' + ')}{inView.size === 1 ? ' canon' : ''}
+            </option>
+            <option value={EVERY_SET}>Every canon set</option>
+            {names.canonSets.map(({ id, name }) => <option key={id} value={id}>{name} only</option>)}
+          </select>
+        </label>
+        <label>
+          <span className="cap">Universe</span>
+          <select value={universe ?? ''} onChange={(event) => set({ universe: event.target.value || null })}>
+            <option value="">Any universe</option>
+            {names.canonSets.map((one) => {
+              const worlds = [...names.universeById.values()].filter(({ canonSet }) => canonSet === one.id)
+              return worlds.length > 0 && (
+                <optgroup key={one.id} label={one.name}>
+                  {worlds.map((world) => {
+                    const number = designationText(world)
+                    return <option key={world.id} value={world.id}>{world.name}{number && number !== world.name ? ` · ${number}` : ''}</option>
+                  })}
+                </optgroup>
+              )
+            })}
+          </select>
+        </label>
+        {outside.length > 0 && canon !== EVERY_SET && (
+          <p className="comp-canon-note">
+            Not shown: {compendiumLabel(countCompendium(outside))}, in canon sets or universes not chosen here.{' '}
+            <button type="button" className="text-button" onClick={() => set({ canon: EVERY_SET, universe: null })}>Show every set</button>
+          </p>
+        )}
+      </div>
+
       <div className="comp-letters" role="group" aria-label="Go to a letter">
         {[...LETTERS, ...(letters.has('#') ? ['#'] : [])].map((letter) => (
           <button key={letter} type="button" disabled={!letters.has(letter)} onClick={() => goTo(letter)}>{letter}</button>
@@ -140,7 +203,7 @@ function Browse({ compendium }: { compendium: Compendium }) {
           {found.length === 0 && <Closest entries={closest(listed, query)} />}
         </NothingFound>
       ) : (
-        <List key={listKey} ref={list} letters={letters} compendium={compendium} />
+        <List key={listKey} ref={list} letters={letters} compendium={compendium} names={names} />
       )}
 
       {hiddenHere.length > 0 && (
@@ -189,7 +252,7 @@ type Chunk = { key: string; letter: string; cards: Match[]; next: string | undef
  * near the screen, or when the keyboard reaches it, and then stays. Until then it holds its place at about its height.
  * Drawing one draws nothing else again: each chunk is its own component, and one observer watches every chunk still waiting.
  */
-function List({ ref, letters, compendium }: { ref: Ref<HTMLDivElement>; letters: Map<string, Match[]>; compendium: Compendium }) {
+function List({ ref, letters, compendium, names }: { ref: Ref<HTMLDivElement>; letters: Map<string, Match[]>; compendium: Compendium; names: CanonNames }) {
   const sections = useMemo(() => {
     const all = [...letters].map(([letter, matches]) => ({
       letter,
@@ -280,7 +343,7 @@ function List({ ref, letters, compendium }: { ref: Ref<HTMLDivElement>; letters:
           <h2 data-letter={letter} tabIndex={-1} className="disp">{letter}</h2>
           {chunks.map((chunk) => (
             <ChunkOf
-              key={chunk.key} chunk={chunk} drawn={drawn.has(chunk.key)} measure={measure} compendium={compendium}
+              key={chunk.key} chunk={chunk} drawn={drawn.has(chunk.key)} measure={measure} compendium={compendium} names={names}
               draw={draw} open={open} watch={watch}
             />
           ))}
@@ -290,14 +353,14 @@ function List({ ref, letters, compendium }: { ref: Ref<HTMLDivElement>; letters:
   )
 }
 
-const ChunkOf = memo(function ChunkOf({ chunk: { key, letter, cards, next }, drawn, measure, compendium, draw, open, watch }: {
-  chunk: Chunk; drawn: boolean; measure: Measure; compendium: Compendium
+const ChunkOf = memo(function ChunkOf({ chunk: { key, letter, cards, next }, drawn, measure, compendium, names, draw, open, watch }: {
+  chunk: Chunk; drawn: boolean; measure: Measure; compendium: Compendium; names: CanonNames
   draw: (key: string) => void; open: (key: string) => void; watch: (element: HTMLElement | null) => (() => void) | undefined
 }) {
   return drawn ? (
     // Someone moving through by keyboard gets the next chunk before they reach it.
     <ul data-drawn={key} className="comp-grid" onFocus={() => next && draw(next)}>
-      {cards.map((match) => <Card key={match.entry.id} match={match} compendium={compendium} />)}
+      {cards.map((match) => <Card key={match.entry.id} match={match} compendium={compendium} names={names} />)}
     </ul>
   ) : (
     <div ref={watch} data-chunk={key} className="comp-wait" style={{ height: Math.ceil(cards.length / measure.columns) * measure.row }}>
@@ -309,7 +372,7 @@ const ChunkOf = memo(function ChunkOf({ chunk: { key, letter, cards, next }, dra
   )
 })
 
-function Card({ match: { entry, alias }, compendium }: { match: Match; compendium: Compendium }) {
+function Card({ match: { entry, alias }, compendium, names }: { match: Match; compendium: Compendium; names: CanonNames }) {
   // Whoever points at a card, or reaches it by keyboard, may well open it.
   const warm = () => preloadEntry(compendium, entry.id)
   return (
@@ -321,7 +384,10 @@ function Card({ match: { entry, alias }, compendium }: { match: Match; compendiu
           <span className="comp-type"><TypeIcon of={entry} /> {typeName(entry)}</span>
           {alias && <span>Also called {alias}</span>}
           <span>{entry.description ?? <i>What this is would give something away.</i>}</span>
-          <span className="comp-lanes">{lanesOf(entry).map((universe) => <LaneCode key={universe.id} lane={laneStyle(universe)} />)}</span>
+          <span className="comp-lanes">
+            {lanesOf(entry).map((universe) => <LaneCode key={universe.id} lane={laneStyle(universe)} />)}
+            <CanonBadges places={placesOf(entry, names)} names={names} />
+          </span>
         </span>
       </Link>
     </li>
