@@ -163,7 +163,9 @@ export async function measure(browser: string, origin: string, view: View, profi
     const heap = await page.send<{ usedSize: number; backingStorageSize?: number }>('Runtime.getHeapUsage')
     const files: Record<string, number> = {}
     for (const [id, size] of sizes) {
-      const path = new URL(urls.get(id)!).pathname
+      // Some browsers report a request without ever saying what it was for. It still counts in the total.
+      const url = urls.get(id)
+      const path = url ? new URL(url).pathname : '(unnamed)'
       files[path] = (files[path] ?? 0) + size
     }
     return {
