@@ -204,3 +204,35 @@ segments:
       - place: place-trilith-studios
         depicts: The Staten Island Ferry, and the outside of the Washington Monument
         source: { ref: source-mcu-location-scout, locator: "Staten Island Ferry, New York; Washington Monument" }
+      - place: place-waldorf-astoria-atlanta-buckhead
+        depicts: Peter's hotel room in Berlin, where he finds his new suit
+        source: { ref: source-movie-locations-homecoming }
+      - place: place-75th-street-elderts-lane-station
+        depicts: The station near Peter's school, called 36th Avenue in the film
+        source: { ref: source-movie-locations-homecoming }
+      - place: place-porsche-experience-center-atlanta
+        depicts: The new headquarters of the Avengers, outside
+        source: { ref: source-movie-locations-homecoming }
+      - place: place-parachute-jump
+        depicts: Coney Island, where the plane comes down
+        source: { ref: source-movie-locations-homecoming }
+        note: In the film the crash destroys it.
+      - place: place-coney-island-cyclone
+        depicts: Where Peter sits and watches the clear-up
+        source: { ref: source-movie-locations-homecoming }
+
+  - id: film-spider-man-homecoming-2017/prison
+    name: '{Mac Gargan|character-mac-gargan/616} meets {Toomes|character-vulture} in prison'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-homecoming }
+    note: >-
+      A scene in the credits. Gargan is in prison now too. He has heard that Toomes knows who
+      {Spider-Man|character-spider-man/616} really is. Toomes says he doesn't. No source we could read dates it. It
+      follows Toomes's arrest, so it is put in the same year as the film.
+    facts_source: { ref: source-wikipedia-homecoming }
+    appears:
+      - { id: character-vulture, type: lead }
+      - { id: character-mac-gargan/616, type: lead }
+      - { id: character-spider-man/616, type: mentioned }

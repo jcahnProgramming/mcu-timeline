@@ -2359,3 +2359,51 @@
     longitude: -84.7950275
     source: { ref: source-openstreetmap, locator: way 196862659 }
   note: The main street of the town's historic centre.
+
+- id: place-parachute-jump
+  name: Parachute Jump
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.57301
+    longitude: -73.98441
+    source: { ref: source-wikipedia-coordinates, locator: Parachute Jump }
+  note: An old ride on the boardwalk at Coney Island, Brooklyn.
+
+- id: place-coney-island-cyclone
+  name: Coney Island Cyclone
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.57416667
+    longitude: -73.97777778
+    source: { ref: source-wikipedia-coordinates, locator: Coney Island Cyclone }
+  note: A wooden roller coaster at Luna Park, Coney Island.
+
+- id: place-75th-street-elderts-lane-station
+  name: 75th Street–Elderts Lane station
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.691377
+    longitude: -73.866534
+    source: { ref: source-wikipedia-coordinates, locator: 75th Street–Elderts Lane station }
+  note: An elevated subway station on Jamaica Avenue, between Brooklyn and Queens.
+
+- id: place-waldorf-astoria-atlanta-buckhead
+  name: Waldorf Astoria Atlanta Buckhead
+  kind: on-location
+  city: Atlanta
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.8496
+    longitude: -84.3667
+    source: { ref: source-wikipedia-coordinates, locator: Waldorf Astoria Atlanta Buckhead }
+  note: A hotel at 3376 Peachtree Road NE. It was the Mandarin Oriental when the film was made.
