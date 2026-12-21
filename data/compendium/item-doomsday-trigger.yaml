@@ -1,0 +1,7 @@
+id: item-doomsday-trigger
+type: item
+name: Ultron’s machine under the city
+aliases: [Doomsday Trigger]
+description: An engine as deep as a mine.
+source: { ref: source-mcu-wiki, locator: Doomsday Trigger }
+related: [character-ultron]

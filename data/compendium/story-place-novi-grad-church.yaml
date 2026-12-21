@@ -1,0 +1,6 @@
+id: story-place-novi-grad-church
+type: place
+name: The church in Novi Grad
+description: An empty church in the exact middle of the city.
+source: { ref: source-mcu-wiki, locator: Novi Grad Church }
+related: [story-place-novi-grad]

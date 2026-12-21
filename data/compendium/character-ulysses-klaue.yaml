@@ -1,0 +1,7 @@
+id: character-ulysses-klaue
+type: character
+name: Ulysses Klaue
+description: A South African arms dealer who once robbed Wakanda.
+played_by: Andy Serkis
+source: { ref: source-mcu-wiki, locator: Ulysses Klaue }
+related: [item-vibranium, story-place-wakanda]

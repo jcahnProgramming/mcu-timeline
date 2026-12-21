@@ -1,0 +1,6 @@
+id: story-place-red-room-academy
+type: place
+name: The Red Room’s academy
+description: A mansion where girls learn to dance and to kill.
+source: { ref: source-mcu-wiki, locator: Red Room Academy }
+related: [group-red-room]

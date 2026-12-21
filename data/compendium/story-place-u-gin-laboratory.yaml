@@ -1,0 +1,6 @@
+id: story-place-u-gin-laboratory
+type: place
+name: U-GIN’s laboratory
+description: A bright, modern laboratory in Seoul.
+source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility }
+related: [group-u-gin]

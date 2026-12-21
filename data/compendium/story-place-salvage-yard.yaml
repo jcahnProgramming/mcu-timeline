@@ -1,0 +1,6 @@
+id: story-place-salvage-yard
+type: place
+name: The ship graveyard
+description: A beach in South Africa where old ships are taken apart.
+source: { ref: source-mcu-wiki, locator: Salvage Yard }
+related: [character-ulysses-klaue]

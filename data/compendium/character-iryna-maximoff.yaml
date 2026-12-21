@@ -1,0 +1,7 @@
+id: character-iryna-maximoff
+type: character
+name: Iryna Maximoff
+description: The mother of Wanda and Pietro Maximoff.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Iryna Maximoff }
+related: [character-scarlet-witch, character-quicksilver]

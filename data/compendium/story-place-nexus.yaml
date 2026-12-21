@@ -1,0 +1,5 @@
+id: story-place-nexus
+type: place
+name: The NEXUS
+description: A building in Oslo that all the world’s internet runs through.
+source: { ref: source-mcu-wiki, locator: NEXUS Internet Hub }

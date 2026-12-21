@@ -1,0 +1,6 @@
+id: item-veronica
+type: item
+name: Veronica
+description: A machine in orbit that drops the parts of a giant armour.
+source: { ref: source-mcu-wiki, locator: Veronica }
+related: [item-hulkbuster]

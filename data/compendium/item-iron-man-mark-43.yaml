@@ -1,0 +1,6 @@
+id: item-iron-man-mark-43
+type: item
+name: Iron Man Mark 43
+description: The red and gold armour that Tony Stark wears against Hydra.
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLIII" }
+related: [character-iron-man]

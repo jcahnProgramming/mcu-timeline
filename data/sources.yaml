@@ -440,3 +440,8 @@
   name: "The Worldwide Guide to Movie Locations: Guardians of the Galaxy"
   authority: secondary
   url: https://www.movie-locations.com/movies/g/Guardians-Of-The-Galaxy.php
+
+- id: source-wikipedia-avengers-age-of-ultron
+  name: "Wikipedia: Avengers: Age of Ultron"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron

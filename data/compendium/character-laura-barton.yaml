@@ -1,0 +1,7 @@
+id: character-laura-barton
+type: character
+name: Laura Barton
+description: The wife of Clint Barton, who is Hawkeye.
+played_by: Linda Cardellini
+source: { ref: source-mcu-wiki, locator: Laura Barton }
+related: [character-hawkeye]

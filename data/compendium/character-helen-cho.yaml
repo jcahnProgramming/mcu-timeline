@@ -1,0 +1,7 @@
+id: character-helen-cho
+type: character
+name: Helen Cho
+description: A doctor from Seoul who grows new skin for badly hurt people.
+played_by: Claudia Kim
+source: { ref: source-mcu-wiki, locator: Helen Cho }
+related: [item-regeneration-cradle, group-avengers]

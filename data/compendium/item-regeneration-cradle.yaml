@@ -1,0 +1,7 @@
+id: item-regeneration-cradle
+type: item
+name: The Regeneration Cradle
+description: A machine like a glass coffin that prints living skin.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: The Regeneration Cradle }
+related: [character-helen-cho]

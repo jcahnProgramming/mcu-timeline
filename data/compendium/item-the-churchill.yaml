@@ -1,0 +1,6 @@
+id: item-the-churchill
+type: item
+name: The Churchill
+description: A rusty ship on a beach in Africa, full of stolen goods.
+source: { ref: source-mcu-wiki, locator: Churchill }
+related: [character-ulysses-klaue]

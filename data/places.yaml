@@ -1740,3 +1740,174 @@
     latitude: 51.1522202
     longitude: -0.5383494
     source: { ref: source-openstreetmap, locator: way 1017315366 }
+
+- id: place-fort-bard
+  name: Fort Bard
+  kind: on-location
+  city: Bard
+  region: Aosta Valley
+  country: Italy
+  coordinates:
+    latitude: 45.60833333
+    longitude: 7.74472222
+    source: { ref: source-wikipedia-coordinates, locator: Fort Bard }
+
+- id: place-dover-castle
+  name: Dover Castle
+  kind: on-location
+  city: Dover
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.1297
+    longitude: 1.3214
+    source: { ref: source-wikipedia-coordinates, locator: Dover Castle }
+
+- id: place-hendon-police-college
+  name: Hendon Police College
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.593
+    longitude: -0.242
+    source: { ref: source-wikipedia-coordinates, locator: Hendon Police College }
+  note: The old police training centre. Parts of it have since been pulled down.
+
+- id: place-harmsworth-quays
+  name: Harmsworth Quays
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.4976390
+    longitude: -0.0432410
+    source: { ref: source-openstreetmap, locator: way 100824996 }
+  note: A former newspaper printing works.
+
+- id: place-rivoli-ballroom
+  name: Rivoli Ballroom
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.45523
+    longitude: -0.03717
+    source: { ref: source-wikipedia-coordinates, locator: Rivoli Ballroom }
+
+- id: place-tring-park-school
+  name: Tring Park School for the Performing Arts
+  kind: on-location
+  city: Tring
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.79285
+    longitude: -0.65635
+    source: { ref: source-wikipedia-coordinates, locator: Tring Park School for the Performing Arts }
+
+- id: place-st-bartholomew-the-great
+  name: St Bartholomew-the-Great
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.51886667
+    longitude: -0.09965833
+    source: { ref: source-wikipedia-coordinates, locator: St Bartholomew-the-Great }
+
+- id: place-gauteng-legislature
+  name: Gauteng Provincial Legislature
+  kind: on-location
+  city: Johannesburg
+  region: Gauteng
+  country: South Africa
+  coordinates:
+    latitude: -26.2044219
+    longitude: 28.0417404
+    source: { ref: source-openstreetmap, locator: node 767545323 }
+
+- id: place-brent-civic-centre
+  name: Brent Civic Centre
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.559
+    longitude: -0.2815
+    source: { ref: source-wikipedia-coordinates, locator: Brent Civic Centre }
+
+- id: place-stratfield-saye
+  name: Stratfield Saye Park
+  kind: on-location
+  city: Stratfield Saye
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.34916667
+    longitude: -0.99638889
+    source: { ref: source-wikipedia-coordinates, locator: Stratfield Saye House }
+  note: The house and barn were built for the film in the park.
+
+- id: place-royal-holloway
+  name: Royal Holloway
+  kind: on-location
+  city: Egham
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.42472222
+    longitude: -0.56694444
+    source: { ref: source-wikipedia-coordinates, locator: "Royal Holloway, University of London" }
+
+- id: place-gangnam-daero
+  name: Gangnam-daero
+  kind: on-location
+  city: Seoul
+  region: Seoul
+  country: South Korea
+  coordinates:
+    latitude: 37.5007544
+    longitude: 127.0264297
+    source: { ref: source-openstreetmap, locator: way 521770119 }
+  note: The pin is one stretch of a long road.
+
+- id: place-aosta
+  name: Aosta
+  kind: on-location
+  city: Aosta
+  region: Aosta Valley
+  country: Italy
+  coordinates:
+    latitude: 45.73333333
+    longitude: 7.31666667
+    source: { ref: source-wikipedia-coordinates, locator: Aosta }
+  note: The pin is the town. The crew used a car park and a street in it.
+
+- id: place-verres
+  name: Verrès
+  kind: on-location
+  city: Verrès
+  region: Aosta Valley
+  country: Italy
+  coordinates:
+    latitude: 45.66666667
+    longitude: 7.7
+    source: { ref: source-wikipedia-coordinates, locator: Verrès }
+  note: The pin is the town. The crew used a bridge and a street in it.
+
+- id: place-sainsbury-centre
+  name: Sainsbury Centre for Visual Arts
+  kind: on-location
+  city: Norwich
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 52.6203
+    longitude: 1.2347
+    source: { ref: source-wikipedia-coordinates, locator: Sainsbury Centre for Visual Arts }

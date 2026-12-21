@@ -1,0 +1,7 @@
+id: character-zrinka
+type: character
+name: Zrinka
+description: A young woman who lives in Sokovia’s capital.
+played_by: Dominique Provost-Chalkley
+source: { ref: source-mcu-wiki, locator: Zrinka }
+related: [character-costel]

@@ -1,0 +1,7 @@
+id: character-madame-b
+type: character
+name: Madame B.
+description: The head teacher of a school that trains girls to be killers.
+played_by: Julie Delpy
+source: { ref: source-mcu-wiki, locator: Madame B. }
+related: [group-red-room, character-black-widow]

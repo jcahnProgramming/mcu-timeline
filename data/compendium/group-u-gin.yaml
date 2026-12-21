@@ -1,0 +1,6 @@
+id: group-u-gin
+type: group
+name: U-GIN
+description: A medical research company in Seoul.
+source: { ref: source-mcu-wiki, locator: U-GIN }
+related: [character-helen-cho]

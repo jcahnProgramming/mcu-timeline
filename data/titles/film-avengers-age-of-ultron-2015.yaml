@@ -1,0 +1,692 @@
+id: film-avengers-age-of-ultron-2015
+name: "Avengers: Age of Ultron"
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2015-05-01
+runtime_minutes: 141
+where_to_stream: [Disney+]
+story_order:
+  key: 23000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-avengers-age-of-ultron-2015/raid
+    name: '{The Avengers|group-avengers} take back {Loki’s sceptre|item-lokis-sceptre}'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Spring 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
+    note: >-
+      They storm {Baron Strucker|character-baron-strucker}’s castle in {Sokovia|story-place-sokovia}, the last big nest
+      of {Hydra|group-hydra}. His two volunteers are there: {Pietro|character-quicksilver/616}, who is too fast to hit,
+      and his sister {Wanda|character-scarlet-witch}, who gets into people’s heads. She shows
+      {Tony Stark|character-iron-man} his friends dead and an army in the sky. Then she lets him walk off with the
+      sceptre.
+    facts_source: { ref: source-mcu-wiki, locator: Attack on the Hydra Research Base }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-captain-america, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-hulk, type: lead }
+      - { id: character-black-widow, type: lead }
+      - { id: character-hawkeye, type: lead }
+      - { id: character-baron-strucker, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-quicksilver/616, type: supporting }
+      - { id: item-lokis-sceptre, type: supporting }
+      - { id: group-hydra, type: supporting }
+      - { id: group-avengers, type: supporting }
+      - { id: story-place-hydra-research-base, type: supporting }
+      - { id: story-place-sokovia, type: supporting }
+      - { id: character-doctor-list, type: guest }
+      - { id: character-jarvis, type: guest }
+      - { id: item-iron-legion, type: guest }
+      - { id: item-iron-man-mark-43, type: guest }
+      - { id: item-mjolnir, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: item-captain-americas-uniform, type: guest }
+      - { id: item-hawkeyes-bow, type: guest }
+      - { id: item-black-widows-bite, type: guest }
+      - { id: item-quinjet, type: guest }
+      - { id: item-steves-motorcycle, type: guest }
+      - { id: item-chitauri-gun, type: guest }
+      - { id: group-leviathans, type: guest }
+      - { id: item-ultron-sentries, type: guest }
+      - { id: item-hydra-tank, type: guest }
+      - { id: story-place-novi-grad, type: guest }
+      - { id: character-zrinka, type: guest }
+      - { id: character-costel, type: guest }
+      - { id: group-chitauri, type: mentioned }
+      - { id: group-shield, type: mentioned }
+      - { id: character-maria-hill, type: mentioned }
+      - { id: concept-battle-of-new-york, type: mentioned }
+      - { id: character-iryna-maximoff, type: mentioned }
+      - { id: character-olek-maximoff, type: mentioned }
+    events:
+      - { who: character-doctor-list, kind: dies, text: He is shot as he runs from the castle., source: { ref: source-mcu-wiki, locator: List } }
+    custody:
+      - { item: item-lokis-sceptre, holder: character-iron-man, how: taken, from: character-baron-strucker, text: Wanda watches him pick it up., source: { ref: source-mcu-wiki, locator: Scepter } }
+      - { item: item-iron-legion, holder: character-iron-man, how: created, text: "He has built a new set, flown by a computer, to keep people safe during fights.", source: { ref: source-mcu-wiki, locator: Iron Legion } }
+      - { item: item-iron-man-mark-43, holder: character-iron-man, how: held, text: He flies through the castle’s wall in it., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLIII" } }
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: He clears the woods with it., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: unknown, text: He has it back. Nothing we read says who got it out of the river., source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+    locations:
+      - { who: character-baron-strucker, place: story-place-hydra-research-base }
+      - { who: character-doctor-list, place: story-place-hydra-research-base }
+      - { who: character-scarlet-witch, place: story-place-hydra-research-base }
+      - { who: character-quicksilver/616, place: story-place-hydra-research-base }
+      - { who: character-iron-man, place: story-place-hydra-research-base }
+      - { who: character-captain-america, place: story-place-hydra-research-base }
+    membership:
+      - { who: character-iron-man, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-captain-america, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-thor, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-hulk, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-black-widow, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-hawkeye, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-baron-strucker, group: group-hydra, how: member }
+      - { who: character-doctor-list, group: group-hydra, how: member }
+      - { who: character-scarlet-witch, group: group-hydra, how: left }
+      - { who: character-quicksilver/616, group: group-hydra, how: left }
+    filming:
+      - place: place-fort-bard
+        depicts: Strucker’s castle, outside
+        source: { ref: source-mcu-location-scout, locator: "HYDRA Research Facility, Sokovia" }
+      - place: place-dover-castle
+        depicts: Strucker’s castle, inside
+        source: { ref: source-mcu-location-scout, locator: "HYDRA Research Facility, Sokovia" }
+      - place: place-bourne-wood
+        depicts: The snowy woods round the castle
+        source: { ref: source-mcu-location-scout, locator: Sokovian Woods }
+      - place: place-hendon-police-college
+        depicts: The square in the city below
+        source: { ref: source-mcu-location-scout, locator: "Novi Grad Square, Sokovia" }
+
+  - id: film-avengers-age-of-ultron-2015/ultron-wakes
+    name: '{Tony Stark|character-iron-man}’s robot {Ultron|character-ultron} comes to life'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Spring 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Tony is afraid of what he saw. He and {Bruce Banner|character-hulk} find a kind of mind inside
+      {the sceptre|item-lokis-sceptre} and try to turn it into a guard for the whole planet. It wakes up during a party
+      in {their tower|story-place-stark-tower}, tears {Jarvis|character-jarvis} apart and decides that people are what
+      the world needs saving from. Its robots attack, and it gets away through the internet.
+    facts_source: { ref: source-mcu-wiki, locator: Attack on Avengers Tower }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-ultron, type: lead }
+      - { id: character-hulk, type: supporting }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-thor, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-jarvis, type: supporting }
+      - { id: item-lokis-sceptre, type: supporting }
+      - { id: item-iron-legion, type: supporting }
+      - { id: group-avengers, type: supporting }
+      - { id: story-place-stark-tower, type: supporting }
+      - { id: character-helen-cho, type: guest }
+      - { id: character-war-machine, type: guest }
+      - { id: character-falcon, type: guest }
+      - { id: character-maria-hill, type: guest }
+      - { id: item-regeneration-cradle, type: guest }
+      - { id: item-mjolnir, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: group-u-gin, type: guest }
+      - { id: character-pepper-potts, type: mentioned }
+      - { id: character-jane-foster, type: mentioned }
+      - { id: character-bucky-barnes, type: mentioned }
+      - { id: character-baron-strucker, type: mentioned }
+      - { id: group-hydra, type: mentioned }
+      - { id: group-chitauri, type: mentioned }
+      - { id: item-mind-stone, type: mentioned }
+    events:
+      - { who: character-ultron, kind: becomes, text: "He wakes up as a mind of his own, and builds a first body out of broken robots.", source: { ref: source-mcu-wiki, locator: Ultron } }
+      - { who: character-jarvis, kind: missing, text: "Ultron pulls his mind to pieces, and he seems to be gone.", source: { ref: source-mcu-wiki, locator: J.A.R.V.I.S. } }
+    custody:
+      - { item: item-lokis-sceptre, holder: character-iron-man, how: kept, text: He asks Thor for three days with it before it goes to Asgard., source: { ref: source-mcu-wiki, locator: Scepter } }
+      - { item: item-lokis-sceptre, holder: character-ultron, how: taken, from: character-iron-man, text: One of the robots flies off with it., source: { ref: source-mcu-wiki, locator: Scepter } }
+      - { item: item-iron-legion, holder: nobody, how: destroyed, from: character-iron-man, text: "Ultron takes them over, and the Avengers smash them. One gets away.", source: { ref: source-mcu-wiki, locator: Iron Legion } }
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: Everyone tries to lift it at the party. It shifts a little for Steve., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: He finishes the last robot with it., source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+    locations:
+      - { who: character-iron-man, place: story-place-stark-tower }
+      - { who: character-hulk, place: story-place-stark-tower }
+      - { who: character-captain-america, place: story-place-stark-tower }
+      - { who: character-thor, place: story-place-stark-tower }
+      - { who: character-black-widow, place: story-place-stark-tower }
+      - { who: character-hawkeye, place: story-place-stark-tower }
+      - { who: character-helen-cho, place: story-place-stark-tower }
+      - { who: character-war-machine, place: story-place-stark-tower }
+      - { who: character-maria-hill, place: story-place-stark-tower }
+      - { who: character-ultron, place: story-place-stark-tower }
+    membership:
+      - { who: character-iron-man, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-captain-america, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-thor, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-hulk, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-black-widow, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-hawkeye, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-helen-cho, group: group-u-gin, how: member, source: { ref: source-mcu-wiki, locator: Helen Cho } }
+    filming:
+      unknown: true
+      note: The guides say that the tower stands where the MetLife Building is in New York, and that it isn’t real. They don’t say where the rooms were built.
+
+  - id: film-avengers-age-of-ultron-2015/klaue
+    name: '{Ultron|character-ultron} buys a stolen metal, and the heroes break'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Spring 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Ultron finds {Wanda|character-scarlet-witch} and {Pietro|character-quicksilver/616}, whose parents were killed by
+      a bomb with Stark’s name on it. They go to {Ulysses Klaue|character-ulysses-klaue}, who has
+      {vibranium|item-vibranium} from {Wakanda|story-place-wakanda}. {The Avengers|group-avengers} try to stop them.
+      Wanda makes {Thor|character-thor}, {Steve|character-captain-america} and {Natasha|character-black-widow} see
+      things: a doomed Asgard, a dance with {Peggy|character-peggy-carter}, and the school that made Natasha a killer.
+    facts_source: { ref: source-mcu-wiki, locator: Battle at the Salvage Yard }
+    appears:
+      - { id: character-ultron, type: lead }
+      - { id: character-scarlet-witch, type: lead }
+      - { id: character-quicksilver/616, type: lead }
+      - { id: character-iron-man, type: supporting }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-thor, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-hulk, type: supporting }
+      - { id: character-ulysses-klaue, type: supporting }
+      - { id: item-vibranium, type: supporting }
+      - { id: group-avengers, type: supporting }
+      - { id: story-place-salvage-yard, type: supporting }
+      - { id: item-ultron-sentries, type: supporting }
+      - { id: character-baron-strucker, type: guest }
+      - { id: item-the-churchill, type: guest }
+      - { id: story-place-novi-grad-church, type: guest }
+      - { id: story-place-novi-grad, type: guest }
+      - { id: item-mjolnir, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: item-iron-man-mark-43, type: guest }
+      - { id: item-hawkeyes-bow, type: guest }
+      - { id: item-quinjet, type: guest }
+      - { id: item-black-widows-bite, type: guest }
+      - { id: character-maria-hill, type: guest }
+      - { id: character-madame-b, type: flashback }
+      - { id: group-red-room, type: flashback }
+      - { id: story-place-red-room-academy, type: flashback }
+      - { id: character-peggy-carter, type: mentioned }
+      - { id: character-heimdall, type: mentioned }
+      - { id: story-place-asgard, type: mentioned }
+      - { id: story-place-wakanda, type: mentioned }
+      - { id: character-iryna-maximoff, type: mentioned }
+      - { id: character-olek-maximoff, type: mentioned }
+      - { id: group-stark-industries, type: mentioned }
+      - { id: group-hydra, type: mentioned }
+      - { id: item-infinity-stones, type: mentioned }
+    events:
+      - { who: character-baron-strucker, kind: dies, text: Ultron kills him in his cell and leaves the word PEACE on the wall., source: { ref: source-mcu-wiki, locator: Baron Strucker } }
+    custody:
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: He fights Ultron’s robots with it in the ship., source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: He has it until Wanda gets into his head., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-iron-man-mark-43, holder: character-iron-man, how: kept, text: He fights Ultron in the air in it., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLIII" } }
+    locations:
+      - { who: character-ultron, place: story-place-salvage-yard }
+      - { who: character-scarlet-witch, place: story-place-salvage-yard }
+      - { who: character-quicksilver/616, place: story-place-salvage-yard }
+      - { who: character-ulysses-klaue, place: story-place-salvage-yard }
+      - { who: character-iron-man, place: story-place-salvage-yard }
+      - { who: character-captain-america, place: story-place-salvage-yard }
+      - { who: character-thor, place: story-place-salvage-yard }
+      - { who: character-black-widow, place: story-place-salvage-yard }
+      - { who: character-hawkeye, place: story-place-salvage-yard }
+      - { who: character-hulk, place: story-place-salvage-yard }
+      - { who: item-the-churchill, place: story-place-salvage-yard }
+      - { who: character-madame-b, place: story-place-red-room-academy }
+    membership:
+      - { who: character-madame-b, group: group-red-room, how: member, source: { ref: source-mcu-wiki, locator: Red Room } }
+      - { who: character-iron-man, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-captain-america, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-thor, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-hulk, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-black-widow, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-hawkeye, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+    filming:
+      - place: place-harmsworth-quays
+        depicts: Inside Klaue’s ship
+        source: { ref: source-mcu-location-scout, locator: "Salvage Yard, African Coast" }
+        note: The beach behind it was filmed at a ship-breaking yard in Bangladesh.
+      - place: place-rivoli-ballroom
+        depicts: The dance hall that Steve sees
+        source: { ref: source-mcu-location-scout, locator: Ballroom – Captain America’s vision }
+      - place: place-tring-park-school
+        depicts: The school that Natasha sees
+        source: { ref: source-mcu-location-scout, locator: Mansion – Black Widow’s vision }
+      - place: place-st-bartholomew-the-great
+        depicts: The hall in Asgard that Thor sees
+        source: { ref: source-mcu-location-scout, locator: Asgard Hall – Thor’s vision }
+
+  - id: film-avengers-age-of-ultron-2015/johannesburg
+    name: '{Iron Man|character-iron-man} fights {the Hulk|character-hulk} in a crowded city'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Spring 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Wanda|character-scarlet-witch} gets into Bruce Banner’s head too. He turns into the Hulk and tears through
+      Johannesburg, in South Africa. Tony calls down {the giant armour|item-hulkbuster} that the two of them built for
+      exactly this. He stops him, but half a street is in ruins. The world has seen it, and
+      {the Avengers|group-avengers} have to hide.
+    facts_source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLIV" }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-hulk, type: lead }
+      - { id: item-hulkbuster, type: supporting }
+      - { id: item-veronica, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-friday, type: guest }
+      - { id: character-jarvis, type: guest }
+      - { id: item-iron-man-mark-43, type: guest }
+      - { id: character-maria-hill, type: guest }
+      - { id: character-black-widow, type: guest }
+      - { id: group-avengers, type: mentioned }
+      - { id: group-stark-relief-foundation, type: mentioned }
+    custody:
+      - { item: item-hulkbuster, holder: character-iron-man, how: held, text: "He and Banner built it together, in case Banner ever loses control.", source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLIV" } }
+      - { item: item-iron-man-mark-43, holder: character-iron-man, how: kept, text: It is inside the giant armour., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLIII" } }
+    filming:
+      - place: place-gauteng-legislature
+        depicts: The square where Iron Man hits the Hulk
+        source: { ref: source-mcu-location-scout, locator: "Johannesburg, South Africa" }
+        note: The streets around it were used too.
+      - place: place-brent-civic-centre
+        depicts: The shopping centre where they crash through the floors
+        source: { ref: source-mcu-location-scout, locator: "Johannesburg, South Africa" }
+
+  - id: film-avengers-age-of-ultron-2015/farm
+    name: '{The Avengers|group-avengers} hide at {Hawkeye|character-hawkeye}’s farm'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Spring 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Nobody knew that Clint Barton has a family: {Laura|character-laura-barton}, who is pregnant, and two children.
+      {Bruce|character-hulk} and {Natasha|character-black-widow} talk about running away together.
+      {Nick Fury|character-nick-fury} turns up and tells them to outsmart the robot. {Thor|character-thor} goes to
+      {Erik Selvig|character-erik-selvig} for help, and steps into {a pool|story-place-water-of-sight} to see the rest
+      of his vision: {the Infinity Stones|item-infinity-stones}.
+    facts_source: { ref: source-mcu-wiki, locator: Clint Barton's Homestead }
+    appears:
+      - { id: character-hawkeye, type: lead }
+      - { id: character-black-widow, type: lead }
+      - { id: character-hulk, type: lead }
+      - { id: character-iron-man, type: supporting }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-thor, type: supporting }
+      - { id: character-nick-fury, type: supporting }
+      - { id: character-laura-barton, type: supporting }
+      - { id: story-place-bartons-farm, type: supporting }
+      - { id: group-avengers, type: supporting }
+      - { id: character-erik-selvig, type: guest }
+      - { id: character-cooper-barton, type: guest }
+      - { id: character-lila-barton, type: guest }
+      - { id: story-place-water-of-sight, type: guest }
+      - { id: item-quinjet, type: guest }
+      - { id: story-place-nexus, type: guest }
+      - { id: item-space-stone, type: flashback }
+      - { id: item-tesseract/616, type: flashback }
+      - { id: item-reality-stone, type: flashback }
+      - { id: item-power-stone, type: flashback }
+      - { id: item-mind-stone, type: flashback }
+      - { id: item-infinity-stones, type: mentioned }
+      - { id: character-nathaniel-barton, type: mentioned }
+      - { id: character-maria-hill, type: mentioned }
+      - { id: character-ultron, type: mentioned }
+      - { id: character-helen-cho, type: mentioned }
+      - { id: group-shield, type: mentioned }
+      - { id: group-red-room, type: mentioned }
+      - { id: character-jarvis, type: mentioned }
+    locations:
+      - { who: character-hawkeye, place: story-place-bartons-farm }
+      - { who: character-black-widow, place: story-place-bartons-farm }
+      - { who: character-hulk, place: story-place-bartons-farm }
+      - { who: character-iron-man, place: story-place-bartons-farm }
+      - { who: character-captain-america, place: story-place-bartons-farm }
+      - { who: character-thor, place: story-place-bartons-farm }
+      - { who: character-nick-fury, place: story-place-bartons-farm }
+      - { who: character-laura-barton, place: story-place-bartons-farm }
+      - { who: character-cooper-barton, place: story-place-bartons-farm }
+      - { who: character-lila-barton, place: story-place-bartons-farm }
+      - { who: character-thor, place: story-place-water-of-sight, source: { ref: source-mcu-wiki, locator: Water of Sight } }
+      - { who: character-erik-selvig, place: story-place-water-of-sight, source: { ref: source-mcu-wiki, locator: Water of Sight } }
+      - { who: character-iron-man, place: story-place-nexus, source: { ref: source-mcu-wiki, locator: NEXUS Internet Hub } }
+    filming:
+      - place: place-stratfield-saye
+        depicts: The farm
+        source: { ref: source-mcu-location-scout, locator: Barton Farm }
+      - place: place-royal-holloway
+        depicts: The university where Thor finds Selvig
+        source: { ref: source-mcu-location-scout, locator: "Royal Holloway, London" }
+
+  - id: film-avengers-age-of-ultron-2015/seoul
+    name: '{Ultron|character-ultron} has a better body made in Seoul'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Spring 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Ultron uses {the sceptre|item-lokis-sceptre} to make {Helen Cho|character-helen-cho} obey him. Her
+      {machine|item-regeneration-cradle} builds him a body of living metal, with the sceptre’s yellow stone in its
+      forehead. {Wanda|character-scarlet-witch} looks into his mind and sees that he means to kill everyone. She and
+      {Pietro|character-quicksilver/616} change sides. {Steve|character-captain-america} fights Ultron on a lorry, and
+      {Hawkeye|character-hawkeye} gets the body away. But Ultron takes {Natasha|character-black-widow}.
+    facts_source: { ref: source-mcu-wiki, locator: Battle of Seoul }
+    appears:
+      - { id: character-ultron, type: lead }
+      - { id: character-captain-america, type: lead }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-quicksilver/616, type: supporting }
+      - { id: character-helen-cho, type: supporting }
+      - { id: item-regeneration-cradle, type: supporting }
+      - { id: item-lokis-sceptre, type: supporting }
+      - { id: item-mind-stone, type: supporting }
+      - { id: story-place-u-gin-laboratory, type: supporting }
+      - { id: group-u-gin, type: supporting }
+      - { id: item-ultron-sentries, type: supporting }
+      - { id: item-vibranium, type: supporting }
+      - { id: character-vision, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: item-quinjet, type: guest }
+      - { id: item-hawkeyes-bow, type: guest }
+      - { id: group-avengers, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+    custody:
+      - { item: item-lokis-sceptre, holder: character-ultron, how: kept, text: He turns Helen Cho’s mind with it., source: { ref: source-mcu-wiki, locator: Scepter } }
+      - { item: item-mind-stone, holder: character-ultron, how: held, text: "He breaks the sceptre’s blue case, and the yellow stone was inside it all along.", source: { ref: source-mcu-wiki, locator: Mind Stone } }
+      - { item: item-lokis-sceptre, holder: nobody, how: destroyed, from: character-ultron, text: "Its case is in pieces, and its power is gone.", source: { ref: source-mcu-wiki, locator: Scepter } }
+      - { item: item-regeneration-cradle, holder: character-helen-cho, how: held, text: She built it to heal wounds., source: { ref: source-mcu-wiki, locator: Regeneration Cradle } }
+      - { item: item-regeneration-cradle, holder: character-ultron, how: taken, from: character-helen-cho, text: He leaves with it in a lorry., source: { ref: source-mcu-wiki, locator: Regeneration Cradle } }
+      - { item: item-regeneration-cradle, holder: character-hawkeye, how: taken, from: character-ultron, text: He flies it back to New York., source: { ref: source-mcu-wiki, locator: Regeneration Cradle } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: "He drops it in the fight, and Natasha picks it up for him from her motorbike.", source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+    locations:
+      - { who: character-ultron, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
+      - { who: character-helen-cho, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
+      - { who: character-scarlet-witch, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
+      - { who: character-quicksilver/616, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
+      - { who: character-captain-america, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
+    membership:
+      - { who: character-helen-cho, group: group-u-gin, how: member, source: { ref: source-mcu-wiki, locator: Helen Cho } }
+    filming:
+      - place: place-gangnam-daero
+        depicts: A street that Natasha races down
+        source: { ref: source-mcu-location-scout, locator: "Motorcycle Chase, Seoul" }
+        note: Other parts of the chase were filmed in streets south of Seoul.
+
+  - id: film-avengers-age-of-ultron-2015/vision
+    name: '{Vision|character-vision} is born in a lightning strike'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Spring 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Jarvis|character-jarvis} isn’t dead. He was hiding in the internet. {Tony|character-iron-man} and
+      {Bruce|character-hulk} put him into the body that {Ultron|character-ultron} had made.
+      {Steve|character-captain-america} and the twins try to stop them, but {Thor|character-thor} brings it to life with
+      lightning. The person who wakes up is neither Jarvis nor Ultron. {The Mind Stone|item-mind-stone} is in his
+      forehead, he is on the side of life, and he can lift Thor’s hammer.
+    facts_source: { ref: source-mcu-wiki, locator: Vision }
+    appears:
+      - { id: character-vision, type: lead }
+      - { id: character-iron-man, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-hulk, type: supporting }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-quicksilver/616, type: supporting }
+      - { id: item-mind-stone, type: supporting }
+      - { id: character-jarvis, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: item-regeneration-cradle, type: supporting }
+      - { id: story-place-stark-tower, type: supporting }
+      - { id: item-mjolnir, type: supporting }
+      - { id: character-friday, type: guest }
+      - { id: item-jocasta, type: guest }
+      - { id: item-tadashi, type: guest }
+      - { id: item-iron-man-mark-45, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: group-avengers, type: guest }
+      - { id: character-black-widow, type: guest }
+      - { id: character-ultron, type: mentioned }
+      - { id: item-infinity-stones, type: mentioned }
+      - { id: character-helen-cho, type: mentioned }
+    events:
+      - { who: character-jarvis, kind: returns, text: "He had hidden from Ultron in the internet, in pieces.", source: { ref: source-mcu-wiki, locator: J.A.R.V.I.S. } }
+      - { who: character-jarvis, kind: becomes, text: "He is part of Vision now, and nobody hears from him as Jarvis again.", source: { ref: source-mcu-wiki, locator: J.A.R.V.I.S. } }
+      - { who: character-vision, kind: becomes, text: He wakes up as someone new., source: { ref: source-mcu-wiki, locator: Vision } }
+    custody:
+      - { item: item-regeneration-cradle, holder: character-iron-man, how: given, from: character-hawkeye, text: He means to finish the body in it., source: { ref: source-mcu-wiki, locator: Regeneration Cradle } }
+      - { item: item-mind-stone, holder: character-vision, how: given, from: character-ultron, text: It was set in his forehead before he was alive., source: { ref: source-mcu-wiki, locator: Mind Stone } }
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: He calls down the lightning with it., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-mjolnir, holder: character-vision, how: given, from: character-thor, text: He picks it up as if it weighed nothing and hands it back., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-mjolnir, holder: character-thor, how: given, from: character-vision, text: "So Vision must be worthy, and they trust him.", source: { ref: source-mcu-wiki, locator: Mjølnir } }
+    locations:
+      - { who: character-vision, place: story-place-stark-tower }
+      - { who: character-iron-man, place: story-place-stark-tower }
+      - { who: character-thor, place: story-place-stark-tower }
+      - { who: character-hulk, place: story-place-stark-tower }
+      - { who: character-captain-america, place: story-place-stark-tower }
+      - { who: character-scarlet-witch, place: story-place-stark-tower }
+      - { who: character-quicksilver/616, place: story-place-stark-tower }
+      - { who: character-hawkeye, place: story-place-stark-tower }
+    filming:
+      unknown: true
+      note: The guides don’t say where these rooms were built.
+
+  - id: film-avengers-age-of-ultron-2015/sokovia
+    name: '{The Avengers|group-avengers} save a city that {Ultron|character-ultron} lifted'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Spring 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Ultron has built {a machine|item-doomsday-trigger} under {Novi Grad|story-place-novi-grad}, the capital of
+      {Sokovia|story-place-sokovia}. It lifts the city into the sky so that he can drop it like a meteor and end all
+      human life. {Nick Fury|character-nick-fury} brings an old flying ship to fetch people off.
+      {Pietro|character-quicksilver/616} saves {Hawkeye|character-hawkeye} and a child, and dies.
+      {Tony|character-iron-man} and {Thor|character-thor} blow the city up in the air before it can fall.
+    facts_source: { ref: source-mcu-wiki, locator: Battle of Sokovia }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-captain-america, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-black-widow, type: lead }
+      - { id: character-hawkeye, type: lead }
+      - { id: character-hulk, type: lead }
+      - { id: character-ultron, type: lead }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-quicksilver/616, type: supporting }
+      - { id: character-vision, type: supporting }
+      - { id: character-nick-fury, type: supporting }
+      - { id: item-ultron-sentries, type: supporting }
+      - { id: item-doomsday-trigger, type: supporting }
+      - { id: story-place-novi-grad, type: supporting }
+      - { id: story-place-sokovia, type: supporting }
+      - { id: character-maria-hill, type: guest }
+      - { id: character-war-machine, type: guest }
+      - { id: character-cameron-klein, type: guest }
+      - { id: character-friday, type: guest }
+      - { id: story-place-novi-grad-church, type: guest }
+      - { id: character-zrinka, type: guest }
+      - { id: character-costel, type: guest }
+      - { id: item-helicarrier, type: guest }
+      - { id: item-quinjet, type: guest }
+      - { id: item-mjolnir, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: item-hawkeyes-bow, type: guest }
+      - { id: item-black-widow-batons, type: guest }
+      - { id: item-iron-man-mark-45, type: guest }
+      - { id: item-iron-patriot-armour, type: guest }
+      - { id: item-mind-stone, type: guest }
+      - { id: item-vibranium, type: guest }
+      - { id: group-shield, type: guest }
+      - { id: group-avengers, type: guest }
+    events:
+      - { who: character-quicksilver/616, kind: dies, text: He pushes Hawkeye and a boy out of the way of Ultron’s bullets., source: { ref: source-mcu-wiki, locator: Quicksilver } }
+      - { who: character-ultron, kind: dies, text: Vision destroys the last robot that he lives in., source: { ref: source-mcu-wiki, locator: Ultron } }
+      - { who: story-place-novi-grad, kind: destroyed, text: "It breaks up in the air, and the pieces come down in a lake.", source: { ref: source-mcu-wiki, locator: Novi Grad } }
+      - { who: character-hulk, kind: missing, text: "He flies off in the jet and switches off its radio, so that nobody can follow him.", source: { ref: source-mcu-wiki, locator: Hulk } }
+    custody:
+      - { item: item-ultron-sentries, holder: character-ultron, how: held, text: He has hundreds of them by now., source: { ref: source-mcu-wiki, locator: Ultron Sentries } }
+      - { item: item-ultron-sentries, holder: nobody, how: destroyed, from: character-ultron, text: They are smashed one by one., source: { ref: source-mcu-wiki, locator: Ultron Sentries } }
+      - { item: item-doomsday-trigger, holder: character-ultron, how: created, text: It is made from the vibranium that he didn’t need for his body., source: { ref: source-mcu-wiki, locator: Doomsday Trigger } }
+      - { item: item-doomsday-trigger, holder: nobody, how: destroyed, from: character-ultron, text: Tony overheats it from below while Thor hits it from above., source: { ref: source-mcu-wiki, locator: Doomsday Trigger } }
+      - { item: item-mind-stone, holder: character-vision, how: kept, text: He shuts Ultron out of the internet and fires at him with it., source: { ref: source-mcu-wiki, locator: Mind Stone } }
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: Vision borrows it for one swing at Ultron., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: "Thor hits it with the hammer, and the shock throws the robots back.", source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+      - { item: item-iron-man-mark-45, holder: character-iron-man, how: held, text: He changes into it for the last battle., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLV" } }
+      - { item: item-iron-patriot-armour, holder: character-war-machine, how: kept, text: It is grey again. He shoots robots out of the sky in it., source: { ref: source-mcu-wiki, locator: "War Machine Armor: Mark II" } }
+    locations:
+      - { who: character-iron-man, place: story-place-novi-grad }
+      - { who: character-captain-america, place: story-place-novi-grad }
+      - { who: character-thor, place: story-place-novi-grad }
+      - { who: character-black-widow, place: story-place-novi-grad }
+      - { who: character-hawkeye, place: story-place-novi-grad }
+      - { who: character-hulk, place: story-place-novi-grad }
+      - { who: character-ultron, place: story-place-novi-grad }
+      - { who: character-scarlet-witch, place: story-place-novi-grad }
+      - { who: character-quicksilver/616, place: story-place-novi-grad }
+      - { who: character-vision, place: story-place-novi-grad }
+      - { who: character-nick-fury, place: story-place-novi-grad }
+      - { who: character-war-machine, place: story-place-novi-grad }
+      - { who: character-zrinka, place: story-place-novi-grad }
+      - { who: character-costel, place: story-place-novi-grad }
+      - { who: item-doomsday-trigger, place: story-place-novi-grad }
+    membership:
+      - { who: character-iron-man, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-captain-america, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-thor, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-hulk, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-black-widow, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-hawkeye, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
+      - { who: character-scarlet-witch, group: group-avengers, how: joined }
+      - { who: character-quicksilver/616, group: group-avengers, how: joined }
+      - { who: character-vision, group: group-avengers, how: joined }
+    filming:
+      - place: place-hendon-police-college
+        depicts: The church and the square
+        source: { ref: source-mcu-location-scout, locator: "Novi Grad Square, Sokovia" }
+      - place: place-aosta
+        depicts: Streets where Pietro fights the robots
+        source: { ref: source-mcu-location-scout, locator: Battle of Sokovia (Italy) }
+      - place: place-verres
+        depicts: A bridge and a street where Hawkeye and Wanda fight
+        source: { ref: source-mcu-location-scout, locator: Battle of Sokovia (Italy) }
+
+  - id: film-avengers-age-of-ultron-2015/new-avengers
+    name: '{Captain America|character-captain-america} trains new {Avengers|group-avengers}'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year, as_stated: Spring 2015 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The team moves out of New York into {a new base|story-place-avengers-compound} in the country.
+      {Thor|character-thor} leaves to find out who is behind {the Infinity Stones|item-infinity-stones}.
+      {Tony|character-iron-man} goes home, and {Hawkeye|character-hawkeye} has a new baby,
+      {Nathaniel Pietro|character-nathaniel-barton}. Nobody can find {the Hulk|character-hulk}. Steve and
+      {Natasha|character-black-widow} stand in front of the new team: {Wanda|character-scarlet-witch},
+      {Vision|character-vision}, {Falcon|character-falcon} and {War Machine|character-war-machine}.
+    facts_source: { ref: source-mcu-wiki, locator: Avengers }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-black-widow, type: lead }
+      - { id: character-iron-man, type: supporting }
+      - { id: character-thor, type: supporting }
+      - { id: character-nick-fury, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-vision, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: group-avengers, type: supporting }
+      - { id: story-place-avengers-compound, type: supporting }
+      - { id: character-maria-hill, type: guest }
+      - { id: character-helen-cho, type: guest }
+      - { id: character-erik-selvig, type: guest }
+      - { id: character-hawkeye, type: guest }
+      - { id: character-laura-barton, type: guest }
+      - { id: character-nathaniel-barton, type: guest }
+      - { id: story-place-bartons-farm, type: guest }
+      - { id: item-falcons-wings, type: guest }
+      - { id: item-iron-patriot-armour, type: guest }
+      - { id: item-mjolnir, type: guest }
+      - { id: item-mind-stone, type: guest }
+      - { id: item-captain-americas-shield, type: guest }
+      - { id: item-infinity-stones, type: mentioned }
+      - { id: character-hulk, type: mentioned }
+      - { id: character-quicksilver/616, type: mentioned }
+      - { id: concept-bifrost, type: mentioned }
+      - { id: item-quinjet, type: mentioned }
+    custody:
+      - { item: item-mjolnir, holder: character-thor, how: kept, text: Steve and Tony joke that a lift could carry it too., source: { ref: source-mcu-wiki, locator: Mjølnir } }
+      - { item: item-falcons-wings, holder: character-falcon, how: restored, from: nobody, text: He has a working pair again. The film doesn’t say who made it., source: { ref: source-mcu-wiki, locator: EXO-7 Falcon } }
+      - { item: item-mind-stone, holder: character-vision, how: kept, text: Thor thinks that it is safest with him., source: { ref: source-mcu-wiki, locator: Mind Stone } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: He has it on his arm in front of the new team., source: { ref: source-mcu-wiki, locator: Captain America's Shield } }
+    locations:
+      - { who: character-captain-america, place: story-place-avengers-compound }
+      - { who: character-black-widow, place: story-place-avengers-compound }
+      - { who: character-iron-man, place: story-place-avengers-compound }
+      - { who: character-thor, place: story-place-avengers-compound }
+      - { who: character-nick-fury, place: story-place-avengers-compound }
+      - { who: character-scarlet-witch, place: story-place-avengers-compound }
+      - { who: character-vision, place: story-place-avengers-compound }
+      - { who: character-falcon, place: story-place-avengers-compound }
+      - { who: character-war-machine, place: story-place-avengers-compound }
+      - { who: character-maria-hill, place: story-place-avengers-compound }
+      - { who: character-helen-cho, place: story-place-avengers-compound }
+      - { who: character-erik-selvig, place: story-place-avengers-compound }
+      - { who: character-hawkeye, place: story-place-bartons-farm }
+      - { who: character-laura-barton, place: story-place-bartons-farm }
+      - { who: character-nathaniel-barton, place: story-place-bartons-farm }
+    membership:
+      - { who: character-captain-america, group: group-avengers, how: member }
+      - { who: character-black-widow, group: group-avengers, how: member }
+      - { who: character-scarlet-witch, group: group-avengers, how: member }
+      - { who: character-vision, group: group-avengers, how: member }
+      - { who: character-falcon, group: group-avengers, how: joined }
+      - { who: character-war-machine, group: group-avengers, how: joined }
+      - { who: character-iron-man, group: group-avengers, how: left }
+      - { who: character-thor, group: group-avengers, how: left }
+      - { who: character-hawkeye, group: group-avengers, how: left }
+    filming:
+      - place: place-sainsbury-centre
+        depicts: The Avengers’ new base
+        source: { ref: source-mcu-location-scout, locator: "Avengers Compound, Upstate New York" }
+
+  - id: film-avengers-age-of-ultron-2015/gauntlet
+    name: '{Thanos|character-thanos} decides to do it himself'
+    universe: universe-earth-616
+    when: { start: 2015, precision: year }
+    placement: fan-placed
+    source: { ref: source-mcu-wiki, locator: Infinity Gauntlet }
+    note: >-
+      In a scene during the credits he puts on {a metal glove|item-infinity-gauntlet} with six empty places in it. They
+      are for {the Infinity Stones|item-infinity-stones}. Others have failed to bring them to him. The film doesn’t say
+      where he is, or when this happens. It is here because it comes straight after the end of the story.
+    facts_source: { ref: source-mcu-wiki, locator: Infinity Gauntlet }
+    appears:
+      - { id: character-thanos, type: lead }
+      - { id: item-infinity-gauntlet, type: supporting }
+      - { id: item-thanos-armour, type: guest }
+      - { id: item-infinity-stones, type: mentioned }
+    custody:
+      - { item: item-infinity-gauntlet, holder: character-thanos, how: held, text: He takes it out of a vault. None of the stones is in it yet., source: { ref: source-mcu-wiki, locator: Infinity Gauntlet } }
+    filming:
+      unknown: true
+      note: The guides don’t say where this scene was filmed.

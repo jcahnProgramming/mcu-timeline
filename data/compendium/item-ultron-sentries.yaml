@@ -1,0 +1,7 @@
+id: item-ultron-sentries
+type: item
+name: Ultron’s robots
+aliases: [Ultron Sentries]
+description: An army of robots that all share one mind.
+source: { ref: source-mcu-wiki, locator: Ultron Sentries }
+related: [character-ultron]

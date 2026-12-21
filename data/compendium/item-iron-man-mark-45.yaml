@@ -1,0 +1,6 @@
+id: item-iron-man-mark-45
+type: item
+name: Iron Man Mark 45
+description: An armour with rounder lines that Tony Stark saves for the worst fights.
+source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLV" }
+related: [character-iron-man]

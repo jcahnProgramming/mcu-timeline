@@ -1,0 +1,6 @@
+id: group-stark-relief-foundation
+type: group
+name: The Stark Relief Foundation
+description: A charity that helps people whose homes are wrecked in the Avengers’ fights.
+source: { ref: source-mcu-wiki, locator: The Stark Relief Foundation }
+related: [character-iron-man]

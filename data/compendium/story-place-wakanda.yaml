@@ -1,0 +1,7 @@
+id: story-place-wakanda
+type: place
+name: Wakanda
+description: A country in Africa where vibranium comes from.
+emblem: { pattern: dots }
+source: { ref: source-mcu-wiki, locator: Wakanda }
+related: [item-vibranium]

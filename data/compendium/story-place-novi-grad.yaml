@@ -1,0 +1,6 @@
+id: story-place-novi-grad
+type: place
+name: Novi Grad
+description: The capital of Sokovia.
+source: { ref: source-mcu-wiki, locator: Novi Grad }
+related: [story-place-sokovia]

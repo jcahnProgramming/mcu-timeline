@@ -1,0 +1,7 @@
+id: character-nathaniel-barton
+type: character
+name: Nathaniel Barton
+description: Hawkeye’s youngest child.
+played_by: Jaiden Stafford
+source: { ref: source-mcu-wiki, locator: Nathaniel Barton }
+related: [character-hawkeye, character-laura-barton]

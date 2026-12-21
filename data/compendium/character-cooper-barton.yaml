@@ -1,0 +1,7 @@
+id: character-cooper-barton
+type: character
+name: Cooper Barton
+description: Hawkeye’s son.
+played_by: Ben Sakamoto
+source: { ref: source-mcu-wiki, locator: Cooper Barton }
+related: [character-hawkeye, character-laura-barton]

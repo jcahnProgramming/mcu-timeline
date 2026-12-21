@@ -1,0 +1,6 @@
+id: item-tadashi
+type: item
+name: TADASHI
+description: A computer mind that Tony Stark keeps on a chip.
+source: { ref: source-mcu-wiki, locator: TADASHI }
+related: [character-iron-man]

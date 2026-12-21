@@ -1,0 +1,6 @@
+id: group-red-room
+type: group
+name: The Red Room
+description: A secret Russian school that turns girls into spies and killers.
+source: { ref: source-mcu-wiki, locator: Red Room }
+related: [character-black-widow]

@@ -1,0 +1,6 @@
+id: story-place-water-of-sight
+type: place
+name: The Water of Sight
+description: A pool in a cave that shows visions.
+source: { ref: source-mcu-wiki, locator: The Water of Sight }
+related: [character-thor]

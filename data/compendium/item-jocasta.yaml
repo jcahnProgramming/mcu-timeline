@@ -1,0 +1,6 @@
+id: item-jocasta
+type: item
+name: JOCASTA
+description: A computer mind that Tony Stark keeps on a chip.
+source: { ref: source-mcu-wiki, locator: Jocasta }
+related: [character-iron-man]

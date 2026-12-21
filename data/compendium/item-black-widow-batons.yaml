@@ -1,0 +1,6 @@
+id: item-black-widow-batons
+type: item
+name: Black Widow’s batons
+description: Two short sticks that give an electric shock.
+source: { ref: source-mcu-wiki, locator: Black Widow Batons }
+related: [character-black-widow]

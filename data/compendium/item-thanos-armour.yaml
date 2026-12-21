@@ -1,0 +1,6 @@
+id: item-thanos-armour
+type: item
+name: Thanos’s armour
+description: The heavy gold armour that Thanos goes to war in.
+source: { ref: source-mcu-wiki, locator: Thanos' Armor }
+related: [character-thanos]

@@ -1,0 +1,6 @@
+id: story-place-bartons-farm
+type: place
+name: The Bartons’ farm
+description: A quiet farmhouse in the country that is on no list.
+source: { ref: source-mcu-wiki, locator: Clint Barton's Homestead }
+related: [character-hawkeye]
