@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.11.3",
+      "date": "2026-12-22",
+      "title": "Room for every part",
+      "sections": {
+        "Improved": [
+          "On the Everything view, a lane that is full now draws parts of one title as one mark, with how many there are, instead of counting them in a “+N”. With every universe shown on a screen 1440 pixels wide, nothing is counted in a “+N” at first, where 0.11.2 counted 93 parts. Zoom in, or open the year, to see each part. The key explains the new mark.",
+          "The timeline appears sooner: in about 1.8 seconds on a slow phone connection, against 2.2 before. The site now asks for its data while its own code is still downloading, instead of after."
+        ],
+        "Fixed": [
+          "The changelog said what happens in some of the films, and the spoiler shield can’t cover it. Earlier entries now say what was added, never what happens, and the build checks every new line for it.",
+          "Settings could list several copies of your timeline view under “Set aside”, each saying it could be read again. A tab still open on an older version had copied each change that a newer tab made. Those copies are let go, an older tab now leaves a newer version’s settings alone, and anything that really is set aside says when, and what it held."
+        ]
+      }
+    },
+    {
       "version": "0.11.2",
       "date": "2026-12-22",
       "title": "Phase 3, from start to finish",
