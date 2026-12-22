@@ -561,3 +561,18 @@
   name: "The Worldwide Guide to Movie Locations: Black Panther"
   authority: secondary
   url: https://www.movie-locations.com/movies/b/Black-Panther.php
+
+- id: source-wikipedia-infinity-war
+  name: "Wikipedia: Avengers: Infinity War"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Avengers:_Infinity_War
+
+- id: source-wikipedia-vision
+  name: "Wikipedia: Vision (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Vision_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-gamora
+  name: "Wikipedia: Gamora (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Gamora_(Marvel_Cinematic_Universe)

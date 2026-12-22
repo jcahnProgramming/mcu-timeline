@@ -2499,3 +2499,14 @@
     latitude: 33.74888889
     longitude: -84.39027778
     source: { ref: source-wikipedia-coordinates, locator: Atlanta City Hall }
+
+- id: place-banaue-rice-terraces
+  name: Banaue Rice Terraces
+  kind: on-location
+  city: Banaue
+  region: Ifugao
+  country: Philippines
+  coordinates:
+    latitude: 16.9
+    longitude: 121.05
+    source: { ref: source-wikipedia-coordinates, locator: Banaue Rice Terraces }

@@ -1,0 +1,6 @@
+id: group-outriders
+type: group
+name: The Outriders
+description: The foot soldiers of Thanos's army.
+source: { ref: source-wikipedia-vision, locator: Infinity War and death }
+related: [character-thanos, group-black-order]

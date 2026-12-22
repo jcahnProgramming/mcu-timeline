@@ -1,0 +1,7 @@
+id: item-stormbreaker
+type: item
+name: Stormbreaker
+description: A great axe forged for Thor on Nidavellir.
+emblem: { monogram: SB }
+source: { ref: source-wikipedia-mcu-thor, locator: Mjolnir and Stormbreaker }
+related: [character-thor, character-eitri, item-mjolnir]

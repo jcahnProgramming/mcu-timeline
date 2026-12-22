@@ -3,6 +3,7 @@ type: character
 name: Johann Schmidt
 aliases:
   - { name: Red Skull, revealed_by: film-captain-america-the-first-avenger-2011 }
+  - { name: The Stonekeeper, revealed_by: film-avengers-infinity-war-2018 }
 description: The Nazi officer who leads Hydra.
 played_by: Hugo Weaving
 source: { ref: source-wikipedia-first-avenger }

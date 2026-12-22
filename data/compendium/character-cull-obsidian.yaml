@@ -1,0 +1,8 @@
+id: character-cull-obsidian
+type: character
+name: Cull Obsidian
+description: The biggest and strongest of the fighters Thanos calls his children.
+emblem: { monogram: COB }
+played_by: Terry Notary
+source: { ref: source-wikipedia-infinity-war, locator: Cast }
+related: [group-black-order, character-thanos]

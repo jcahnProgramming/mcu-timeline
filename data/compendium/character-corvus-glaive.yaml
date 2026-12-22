@@ -1,0 +1,7 @@
+id: character-corvus-glaive
+type: character
+name: Corvus Glaive
+description: One of the fighters Thanos calls his children, who carries a long bladed spear.
+played_by: Michael James Shaw
+source: { ref: source-wikipedia-vision, locator: Infinity War and death }
+related: [group-black-order, character-proxima-midnight, character-thanos]

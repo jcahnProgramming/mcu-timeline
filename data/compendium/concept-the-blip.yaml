@@ -1,0 +1,8 @@
+id: concept-the-blip
+type: concept
+subtype: event
+introduced_by: film-avengers-infinity-war-2018
+name: The Blip
+description: The moment when half of all living things in the universe turned to dust.
+source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" }
+related: [item-infinity-gauntlet, item-infinity-stones]

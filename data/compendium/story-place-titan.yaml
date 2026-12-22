@@ -1,0 +1,6 @@
+id: story-place-titan
+type: place
+name: Titan
+description: The world Thanos comes from, long since left in ruins.
+source: { ref: source-wikipedia-infinity-war, locator: Plot }
+related: [character-thanos]

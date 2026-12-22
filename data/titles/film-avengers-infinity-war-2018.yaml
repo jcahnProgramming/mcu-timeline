@@ -1,0 +1,630 @@
+id: film-avengers-infinity-war-2018
+name: 'Avengers: Infinity War'
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2018-04-27
+runtime_minutes: 149
+where_to_stream: [Disney+]
+story_order:
+  key: 43000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-avengers-infinity-war-2018/statesman
+    name: '{Thanos|character-thanos} stops the ship carrying {Asgard''s people|group-asgardians}'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Thanos already has {the Power Stone|item-power-stone}, one of the six {Infinity Stones|item-infinity-stones}, set
+      in {his gauntlet|item-infinity-gauntlet}. With four of the fighters he calls his children, {Ebony Maw|character-ebony-maw},
+      {Cull Obsidian|character-cull-obsidian}, {Proxima Midnight|character-proxima-midnight} and
+      {Corvus Glaive|character-corvus-glaive}, he boards {the Statesman|item-the-statesman}. He overpowers
+      {Thor|character-thor} and {the Hulk|character-hulk}, and {Loki|character-loki/616} hands over
+      {the Tesseract|item-tesseract/616} to save his brother. Thanos crushes the cube for
+      {the Space Stone|item-space-stone} inside it. He kills Loki and wounds {Heimdall|character-heimdall}, who sends the Hulk
+      to Earth along {the Bifrost|concept-bifrost} before he dies. Thanos leaves the ship in ruins.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: character-thanos, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-loki/616, type: supporting }
+      - { id: character-hulk, type: supporting }
+      - { id: character-heimdall, type: supporting }
+      - { id: character-ebony-maw, type: supporting }
+      - { id: character-cull-obsidian, type: supporting }
+      - { id: character-proxima-midnight, type: supporting }
+      - { id: character-corvus-glaive, type: supporting }
+      - { id: group-black-order, type: supporting }
+      - { id: group-asgardians, type: supporting }
+      - { id: item-the-statesman, type: supporting }
+      - { id: item-tesseract/616, type: supporting }
+      - { id: item-space-stone, type: supporting }
+      - { id: item-power-stone, type: supporting }
+      - { id: item-infinity-gauntlet, type: supporting }
+      - { id: item-infinity-stones, type: supporting }
+      - { id: concept-bifrost, type: supporting }
+    events:
+      - { who: character-heimdall, kind: dies, text: Thanos kills him just after he sends the Hulk away. }
+      - { who: character-loki/616, kind: dies, text: Thanos kills him in front of Thor., source: { ref: source-wikipedia-mcu-thor, locator: Infinity War } }
+    custody:
+      - { item: item-power-stone, holder: item-infinity-gauntlet, how: taken, text: It is in his gauntlet already. He took it from the planet Xandar before the film begins., source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" } }
+      - { item: item-tesseract/616, holder: character-thanos, how: given, from: character-loki/616, text: Loki gives it up so that Thanos won't kill Thor., source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" } }
+      - { item: item-tesseract/616, holder: nobody, how: destroyed, from: character-thanos, text: He crushes it in his hand., source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" } }
+      - { item: item-space-stone, holder: item-tesseract/616, how: held, text: It is inside the cube., source: { ref: source-wikipedia-infinity-stones, locator: Space Stone } }
+      - { item: item-space-stone, holder: item-infinity-gauntlet, how: taken, from: item-tesseract/616, text: "Thanos breaks it out of the cube, and sets it beside the Power Stone." }
+      - { item: item-the-statesman, holder: nobody, how: destroyed, from: group-asgardians, text: Thanos destroys it with the Power Stone as they leave., source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" } }
+    membership:
+      - { who: character-ebony-maw, group: group-black-order, how: member }
+      - { who: character-cull-obsidian, group: group-black-order, how: member }
+      - { who: character-proxima-midnight, group: group-black-order, how: member }
+      - { who: character-corvus-glaive, group: group-black-order, how: member }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/sanctum
+    name: The {Hulk|character-hulk} crashes into {Doctor Strange|character-doctor-strange}'s house
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      He lands in {the New York Sanctum|story-place-new-york-sanctum} and turns back into Bruce Banner. He warns Strange
+      and {Wong|character-wong} that {Thanos|character-thanos} means to wipe out half of all life, and they bring in
+      {Tony Stark|character-iron-man}. {Ebony Maw|character-ebony-maw} and {Cull Obsidian|character-cull-obsidian} come
+      for {the Time Stone|item-time-stone}, and {Peter Parker|character-spider-man/616} joins the fight. Strange has put a
+      spell on the stone, so Maw can't take it from him, and carries him off instead. Tony and Peter get aboard Maw's
+      ship, and Wong stays to guard the Sanctum.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: character-hulk, type: lead }
+      - { id: character-doctor-strange, type: lead }
+      - { id: character-iron-man, type: lead }
+      - { id: character-wong, type: supporting }
+      - { id: character-spider-man/616, type: supporting }
+      - { id: character-ebony-maw, type: supporting }
+      - { id: character-cull-obsidian, type: supporting }
+      - { id: item-time-stone, type: supporting }
+      - { id: story-place-new-york-sanctum, type: supporting }
+      - { id: character-thanos, type: mentioned }
+    custody:
+      - { item: item-time-stone, holder: character-doctor-strange, how: unknown, text: "He wears it again, at the Sanctum. Nothing we read says how he came to have it back." }
+      - { item: item-time-stone, holder: character-doctor-strange, how: kept, text: "Maw takes him prisoner, but can't take the stone from him.", source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" } }
+    locations:
+      - { who: character-hulk, place: story-place-new-york-sanctum }
+      - { who: character-doctor-strange, place: story-place-new-york-sanctum }
+      - { who: character-wong, place: story-place-new-york-sanctum }
+      - { who: character-iron-man, place: story-place-new-york-sanctum }
+      - { who: item-time-stone, place: story-place-new-york-sanctum }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/rescue
+    name: '{The Guardians|group-guardians-of-the-galaxy} find {Thor|character-thor} in space'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      They answer the ship's call for help and pull Thor out of the wreck. He guesses that {Thanos|character-thanos} will
+      go next for {the Reality Stone|item-reality-stone}, which {the Collector|character-the-collector} keeps on
+      {Knowhere|story-place-knowhere}. The team splits up. {Rocket|character-rocket} and {Groot|character-baby-groot} go
+      with Thor to {Nidavellir|story-place-nidavellir}, to have a new weapon made. {Peter Quill|character-star-lord},
+      {Gamora|character-gamora}, {Drax|character-drax} and {Mantis|character-mantis} make for Knowhere.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: group-guardians-of-the-galaxy, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-star-lord, type: supporting }
+      - { id: character-gamora, type: supporting }
+      - { id: character-drax, type: supporting }
+      - { id: character-mantis, type: supporting }
+      - { id: character-rocket, type: supporting }
+      - { id: character-baby-groot, type: supporting }
+      - { id: character-thanos, type: mentioned }
+      - { id: item-reality-stone, type: mentioned }
+      - { id: character-the-collector, type: mentioned }
+      - { id: story-place-knowhere, type: mentioned }
+      - { id: story-place-nidavellir, type: mentioned }
+    membership:
+      - { who: character-star-lord, group: group-guardians-of-the-galaxy, how: member }
+      - { who: character-gamora, group: group-guardians-of-the-galaxy, how: member }
+      - { who: character-drax, group: group-guardians-of-the-galaxy, how: member }
+      - { who: character-mantis, group: group-guardians-of-the-galaxy, how: member }
+      - { who: character-rocket, group: group-guardians-of-the-galaxy, how: member }
+      - { who: character-baby-groot, group: group-guardians-of-the-galaxy, how: member }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/knowhere
+    name: '{Thanos|character-thanos} takes {Gamora|character-gamora} on {Knowhere|story-place-knowhere}'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Peter Quill|character-star-lord}, {Drax|character-drax} and {Mantis|character-mantis} come with her, and find that
+      Thanos has already taken {the Reality Stone|item-reality-stone} from {the Collector|character-the-collector}. He
+      uses it to turn their attacks against them, and carries Gamora away.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: character-thanos, type: lead }
+      - { id: character-gamora, type: lead }
+      - { id: character-star-lord, type: supporting }
+      - { id: character-drax, type: supporting }
+      - { id: character-mantis, type: supporting }
+      - { id: character-the-collector, type: supporting, source: { ref: source-wikipedia-infinity-war, locator: Cast } }
+      - { id: item-reality-stone, type: supporting }
+      - { id: item-infinity-gauntlet, type: supporting }
+      - { id: story-place-knowhere, type: supporting }
+    custody:
+      - { item: item-reality-stone, holder: item-infinity-gauntlet, how: taken, from: character-the-collector, text: "He takes it from the Collector, turns it back into a stone, and sets it in his gauntlet.", source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" } }
+    locations:
+      - { who: character-thanos, place: story-place-knowhere }
+      - { who: character-gamora, place: story-place-knowhere }
+      - { who: character-star-lord, place: story-place-knowhere }
+      - { who: character-drax, place: story-place-knowhere }
+      - { who: character-mantis, place: story-place-knowhere }
+      - { who: item-reality-stone, place: story-place-knowhere }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/nebula
+    name: '{Gamora|character-gamora} gives up a secret to save {Nebula|character-nebula}'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Thanos|character-thanos} has Nebula prisoner on his ship, and hurts her with {the Power Stone|item-power-stone}
+      while Gamora watches. To stop him, Gamora tells him where {the Soul Stone|item-soul-stone} is hidden:
+      {Vormir|story-place-vormir}.
+    facts_source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" }
+    appears:
+      - { id: character-gamora, type: lead }
+      - { id: character-nebula, type: lead }
+      - { id: character-thanos, type: lead }
+      - { id: item-power-stone, type: supporting }
+      - { id: item-soul-stone, type: mentioned }
+      - { id: story-place-vormir, type: mentioned }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/edinburgh
+    name: Two of Thanos's children attack {Vision|character-vision} in Edinburgh
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Proxima Midnight|character-proxima-midnight} and {Corvus Glaive|character-corvus-glaive}, who serve
+      {Thanos|character-thanos}, catch Vision with {Wanda Maximoff|character-scarlet-witch} in Edinburgh, Scotland. They
+      want {the Mind Stone|item-mind-stone} in his forehead, and Glaive wounds him badly. {Steve Rogers|character-captain-america},
+      {Natasha Romanoff|character-black-widow} and {Sam Wilson|character-falcon} come to their rescue.
+    facts_source: { ref: source-wikipedia-vision, locator: Infinity War and death }
+    appears:
+      - { id: character-vision, type: lead }
+      - { id: character-scarlet-witch, type: lead }
+      - { id: character-proxima-midnight, type: supporting }
+      - { id: character-corvus-glaive, type: supporting }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: item-mind-stone, type: supporting }
+      - { id: character-thanos, type: mentioned }
+    custody:
+      - { item: item-mind-stone, holder: character-vision, how: kept, text: "It is still in his forehead, and Glaive and Midnight try to cut it out." }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says that filming in Scotland took place in Edinburgh, Glasgow and the Scottish Highlands, with studio work
+        at Wardpark Studios, but not which of them was used for this scene.
+
+  - id: film-avengers-infinity-war-2018/compound
+    name: '{Vision|character-vision} asks to be destroyed with his stone'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      At {the Avengers' base|story-place-avengers-compound}, {Steve Rogers|character-captain-america},
+      {Natasha Romanoff|character-black-widow}, {Sam Wilson|character-falcon}, {Wanda Maximoff|character-scarlet-witch}
+      and Vision meet {James Rhodes|character-war-machine} and {Bruce Banner|character-hulk}. Vision asks Wanda to destroy
+      {the Mind Stone|item-mind-stone} and him with it, so that Thanos can never have it. She won't. Steve thinks
+      {Wakanda|story-place-wakanda} may be able to take the stone out without killing him, so they go there.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: character-vision, type: lead }
+      - { id: character-scarlet-witch, type: lead }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-hulk, type: supporting }
+      - { id: item-mind-stone, type: supporting }
+      - { id: story-place-avengers-compound, type: supporting }
+      - { id: story-place-wakanda, type: mentioned }
+    locations:
+      - { who: character-vision, place: story-place-avengers-compound }
+      - { who: character-scarlet-witch, place: story-place-avengers-compound }
+      - { who: character-captain-america, place: story-place-avengers-compound }
+      - { who: character-black-widow, place: story-place-avengers-compound }
+      - { who: character-falcon, place: story-place-avengers-compound }
+      - { who: character-war-machine, place: story-place-avengers-compound }
+      - { who: character-hulk, place: story-place-avengers-compound }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/nidavellir
+    name: '{Thor|character-thor} has a new weapon forged on {Nidavellir|story-place-nidavellir}'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      With {Rocket|character-rocket} and {Groot|character-baby-groot}, Thor finds the dwarf king
+      {Eitri|character-eitri}. Eitri tells them that {Thanos|character-thanos} made him forge
+      {the Infinity Gauntlet|item-infinity-gauntlet}, then killed his people anyway and took his hands, so that he could
+      never make anything again. Together they forge {Stormbreaker|item-stormbreaker}, a great axe, and Groot grows its
+      handle from his own arm.
+    facts_source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-eitri, type: supporting }
+      - { id: character-rocket, type: supporting }
+      - { id: character-baby-groot, type: supporting }
+      - { id: item-stormbreaker, type: supporting }
+      - { id: story-place-nidavellir, type: supporting }
+      - { id: character-thanos, type: mentioned }
+      - { id: item-infinity-gauntlet, type: mentioned }
+    custody:
+      - { item: item-stormbreaker, holder: character-thor, how: created, text: "He makes it with Eitri, and Groot gives it a handle.", source: { ref: source-wikipedia-mcu-thor, locator: Mjolnir and Stormbreaker } }
+    locations:
+      - { who: character-thor, place: story-place-nidavellir }
+      - { who: character-eitri, place: story-place-nidavellir }
+      - { who: character-rocket, place: story-place-nidavellir }
+      - { who: character-baby-groot, place: story-place-nidavellir }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/vormir
+    name: '{Thanos|character-thanos} pays for {the Soul Stone|item-soul-stone}'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Gamora|character-gamora} leads him to {Vormir|story-place-vormir}. The stone's keeper is
+      {Johann Schmidt|character-johann-schmidt}, who once led Hydra. He tells Thanos that the stone goes only to someone
+      who gives up a person they love. Thanos gives up Gamora.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: character-thanos, type: lead }
+      - { id: character-gamora, type: lead }
+      - { id: character-johann-schmidt, type: supporting }
+      - { id: item-soul-stone, type: supporting }
+      - { id: item-infinity-gauntlet, type: supporting }
+      - { id: story-place-vormir, type: supporting }
+    events:
+      - { who: character-gamora, kind: dies, text: Thanos kills her to win the stone. }
+    custody:
+      - { item: item-soul-stone, holder: item-infinity-gauntlet, how: found, from: nobody, text: "He earns it with Gamora's death, and sets it in his gauntlet.", source: { ref: source-wikipedia-gamora } }
+    locations:
+      - { who: character-thanos, place: story-place-vormir }
+      - { who: character-gamora, place: story-place-vormir }
+      - { who: character-johann-schmidt, place: story-place-vormir }
+      - { who: item-soul-stone, place: story-place-vormir }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/maw
+    name: '{Tony Stark|character-iron-man} and {Peter Parker|character-spider-man/616} free {Strange|character-doctor-strange}'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Aboard {Ebony Maw|character-ebony-maw}'s ship, they get him pulled out through an airlock into space, and set Strange
+      free. The ship carries the three of them to {Titan|story-place-titan}, where it crashes.
+    facts_source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-doctor-strange, type: supporting }
+      - { id: character-ebony-maw, type: supporting }
+      - { id: story-place-titan, type: mentioned }
+    events:
+      - { who: character-ebony-maw, kind: dies, text: Tony and Peter get him sucked out of his own ship. }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/titan
+    name: Heroes from Earth and space fight {Thanos|character-thanos} on {Titan|story-place-titan}
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Tony Stark|character-iron-man}, {Peter Parker|character-spider-man/616} and
+      {Doctor Strange|character-doctor-strange} meet {Peter Quill|character-star-lord}, {Drax|character-drax} and
+      {Mantis|character-mantis}, who came at {Nebula|character-nebula}'s call after she got away from Thanos. With
+      {the Time Stone|item-time-stone}, Strange looks at millions of futures, and sees them win in only one. They hold
+      Thanos down to pull off {the gauntlet|item-infinity-gauntlet}, until Nebula works out that he has killed
+      {Gamora|character-gamora}, and Quill goes for him in a rage. Thanos beats them all and wounds Tony badly. Strange
+      gives him the stone if he will let Tony live.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: character-thanos, type: lead }
+      - { id: character-iron-man, type: lead }
+      - { id: character-doctor-strange, type: lead }
+      - { id: character-spider-man/616, type: supporting }
+      - { id: character-star-lord, type: supporting }
+      - { id: character-drax, type: supporting }
+      - { id: character-mantis, type: supporting }
+      - { id: character-nebula, type: supporting }
+      - { id: item-time-stone, type: supporting }
+      - { id: item-infinity-gauntlet, type: supporting }
+      - { id: story-place-titan, type: supporting }
+      - { id: character-gamora, type: mentioned }
+    custody:
+      - { item: item-time-stone, holder: item-infinity-gauntlet, how: given, from: character-doctor-strange, text: Strange hands it over so that Thanos will spare Tony. }
+    locations:
+      - { who: character-thanos, place: story-place-titan }
+      - { who: character-iron-man, place: story-place-titan }
+      - { who: character-doctor-strange, place: story-place-titan }
+      - { who: character-spider-man/616, place: story-place-titan }
+      - { who: character-star-lord, place: story-place-titan }
+      - { who: character-drax, place: story-place-titan }
+      - { who: character-mantis, place: story-place-titan }
+      - { who: character-nebula, place: story-place-titan }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/wakanda
+    name: Thanos's army attacks {Wakanda|story-place-wakanda}
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Steve Rogers|character-captain-america} finds {Bucky Barnes|character-bucky-barnes} again, just before the attack.
+      {T'Challa|character-black-panther}, {Okoye|character-okoye}, {M'Baku|character-mbaku} and the Wakandans fight beside
+      the Avengers, while {Shuri|character-shuri} works to take {the Mind Stone|item-mind-stone} out of
+      {Vision|character-vision}. {Bruce Banner|character-hulk} can't make the Hulk come out, so he fights in
+      {the Hulkbuster|item-hulkbuster}. {Thor|character-thor} arrives with {Rocket|character-rocket} and
+      {Groot|character-baby-groot}, and the battle turns. {Proxima Midnight|character-proxima-midnight},
+      {Cull Obsidian|character-cull-obsidian} and {Corvus Glaive|character-corvus-glaive} are killed, and
+      {the Outriders|group-outriders} are driven back. {Natasha Romanoff|character-black-widow},
+      {Sam Wilson|character-falcon}, {James Rhodes|character-war-machine} and {Wanda Maximoff|character-scarlet-witch}
+      are there too.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-black-panther, type: supporting }
+      - { id: character-bucky-barnes, type: supporting }
+      - { id: character-okoye, type: supporting }
+      - { id: character-mbaku, type: supporting }
+      - { id: character-shuri, type: supporting }
+      - { id: character-vision, type: supporting }
+      - { id: character-hulk, type: supporting }
+      - { id: character-thor, type: supporting }
+      - { id: character-rocket, type: supporting }
+      - { id: character-baby-groot, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-proxima-midnight, type: supporting }
+      - { id: character-cull-obsidian, type: supporting }
+      - { id: character-corvus-glaive, type: supporting }
+      - { id: group-outriders, type: supporting, source: { ref: source-wikipedia-vision, locator: Infinity War and death } }
+      - { id: item-mind-stone, type: supporting }
+      - { id: item-hulkbuster, type: supporting }
+      - { id: story-place-wakanda, type: supporting }
+    events:
+      - { who: character-corvus-glaive, kind: dies, text: Vision kills him with his own blade., source: { ref: source-wikipedia-vision, locator: Infinity War and death } }
+      - { who: character-proxima-midnight, kind: dies, text: She is killed in the battle. }
+      - { who: character-cull-obsidian, kind: dies, text: He is killed in the battle. }
+    custody:
+      - { item: item-hulkbuster, holder: character-hulk, how: unknown, text: "Banner fights in it in Wakanda. Nothing we read says how it got there." }
+      - { item: item-mind-stone, holder: character-vision, how: kept, text: "Shuri can't get it out of him in time." }
+    locations:
+      - { who: character-captain-america, place: story-place-wakanda }
+      - { who: character-black-panther, place: story-place-wakanda }
+      - { who: character-bucky-barnes, place: story-place-wakanda }
+      - { who: character-okoye, place: story-place-wakanda }
+      - { who: character-mbaku, place: story-place-wakanda }
+      - { who: character-shuri, place: story-place-wakanda }
+      - { who: character-vision, place: story-place-wakanda }
+      - { who: character-hulk, place: story-place-wakanda }
+      - { who: character-thor, place: story-place-wakanda }
+      - { who: character-rocket, place: story-place-wakanda }
+      - { who: character-baby-groot, place: story-place-wakanda }
+      - { who: character-black-widow, place: story-place-wakanda }
+      - { who: character-falcon, place: story-place-wakanda }
+      - { who: character-war-machine, place: story-place-wakanda }
+      - { who: character-scarlet-witch, place: story-place-wakanda }
+      - { who: item-mind-stone, place: story-place-wakanda }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/snap
+    name: '{Thanos|character-thanos} sets the last stone in place'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Thanos reaches {Vision|character-vision}. Vision talks {Wanda Maximoff|character-scarlet-witch} into destroying
+      {the Mind Stone|item-mind-stone}, and him with it, but Thanos turns time back with
+      {the Time Stone|item-time-stone} and tears the stone out of Vision's head. {Thor|character-thor} wounds him badly
+      with {Stormbreaker|item-stormbreaker}, but Thanos snaps the fingers of {the gauntlet|item-infinity-gauntlet}, and
+      {half of all living things|concept-the-blip} turn to dust. For a moment he stands with
+      {Gamora|character-gamora} as a child. Then he is gone. In Wakanda, {Bucky Barnes|character-bucky-barnes},
+      {T'Challa|character-black-panther}, {Groot|character-baby-groot}, Wanda and {Sam Wilson|character-falcon} vanish.
+      {Steve Rogers|character-captain-america}, {Natasha Romanoff|character-black-widow},
+      {James Rhodes|character-war-machine}, {Bruce Banner|character-hulk}, {Rocket|character-rocket},
+      {Okoye|character-okoye}, {M'Baku|character-mbaku} and Thor are left on the battlefield.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: character-thanos, type: lead }
+      - { id: character-vision, type: lead }
+      - { id: character-scarlet-witch, type: lead }
+      - { id: character-thor, type: supporting }
+      - { id: character-bucky-barnes, type: supporting }
+      - { id: character-black-panther, type: supporting }
+      - { id: character-baby-groot, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-hulk, type: supporting }
+      - { id: character-rocket, type: supporting }
+      - { id: character-okoye, type: supporting }
+      - { id: character-mbaku, type: supporting }
+      - { id: character-gamora, type: supporting, source: { ref: source-wikipedia-gamora } }
+      - { id: item-mind-stone, type: supporting }
+      - { id: item-time-stone, type: supporting }
+      - { id: item-stormbreaker, type: supporting }
+      - { id: item-infinity-gauntlet, type: supporting }
+      - { id: concept-the-blip, type: supporting }
+      - { id: story-place-wakanda, type: supporting }
+    events:
+      - { who: character-vision, kind: dies, text: Thanos tears the stone out of his head., source: { ref: source-wikipedia-vision, locator: Infinity War and death } }
+      - { who: character-bucky-barnes, kind: blip, text: He turns to dust in Wakanda. }
+      - { who: character-black-panther, kind: blip, text: He turns to dust in Wakanda. }
+      - { who: character-baby-groot, kind: blip, text: He turns to dust in Wakanda. }
+      - { who: character-scarlet-witch, kind: blip, text: She turns to dust in Wakanda. }
+      - { who: character-falcon, kind: blip, text: He turns to dust in Wakanda. }
+    custody:
+      - { item: item-mind-stone, holder: nobody, how: destroyed, from: character-vision, text: "Wanda destroys it, and Vision with it.", source: { ref: source-wikipedia-vision, locator: Infinity War and death } }
+      - { item: item-mind-stone, holder: character-vision, how: restored, text: Thanos turns time back with the Time Stone., source: { ref: source-wikipedia-vision, locator: Infinity War and death } }
+      - { item: item-mind-stone, holder: item-infinity-gauntlet, how: taken, from: character-vision, text: "He tears it out, and the gauntlet is full.", source: { ref: source-wikipedia-vision, locator: Infinity War and death } }
+      - { item: item-stormbreaker, holder: character-thor, how: kept, text: He badly wounds Thanos with it. }
+    locations:
+      - { who: character-thanos, place: story-place-wakanda }
+      - { who: character-vision, place: story-place-wakanda }
+      - { who: character-scarlet-witch, place: story-place-wakanda }
+      - { who: character-thor, place: story-place-wakanda }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/titan-after
+    name: '{Tony Stark|character-iron-man} and {Nebula|character-nebula} are left on {Titan|story-place-titan}'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The moment the fingers are snapped in Wakanda, the others on Titan turn to dust: {Peter Quill|character-star-lord},
+      {Drax|character-drax}, {Mantis|character-mantis}, {Doctor Strange|character-doctor-strange} and
+      {Peter Parker|character-spider-man/616}.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-nebula, type: lead }
+      - { id: character-star-lord, type: supporting }
+      - { id: character-drax, type: supporting }
+      - { id: character-mantis, type: supporting }
+      - { id: character-doctor-strange, type: supporting }
+      - { id: character-spider-man/616, type: supporting }
+      - { id: story-place-titan, type: supporting }
+    events:
+      - { who: character-star-lord, kind: blip, text: He turns to dust on Titan. }
+      - { who: character-drax, kind: blip, text: He turns to dust on Titan. }
+      - { who: character-mantis, kind: blip, text: She turns to dust on Titan. }
+      - { who: character-doctor-strange, kind: blip, text: He turns to dust on Titan. }
+      - { who: character-spider-man/616, kind: blip, text: He turns to dust on Titan. }
+    locations:
+      - { who: character-iron-man, place: story-place-titan }
+      - { who: character-nebula, place: story-place-titan }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.
+
+  - id: film-avengers-infinity-war-2018/sunrise
+    name: '{Thanos|character-thanos} watches the sun rise on a far-off planet'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Away from everything, he settles in a hut among terraced hills.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Production }
+    appears:
+      - { id: character-thanos, type: lead }
+    filming:
+      - place: place-banaue-rice-terraces
+        depicts: The hills where Thanos settles at the end
+        source: { ref: source-wikipedia-infinity-war, locator: Filming }
+        note: The terraces weren't filmed for the film itself. The makers bought footage of them, through a studio in Thailand.
+
+  - id: film-avengers-infinity-war-2018/fury
+    name: '{Nick Fury|character-nick-fury} sends a call for help (post-credits)'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Fury and {Maria Hill|character-maria-hill} are among those who turn to dust. Before Fury goes, he sends a signal
+      from {a pager|item-furys-pager} that was changed to reach a long way.
+    facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
+    appears:
+      - { id: character-nick-fury, type: lead }
+      - { id: character-maria-hill, type: lead }
+      - { id: item-furys-pager, type: supporting }
+    events:
+      - { who: character-maria-hill, kind: blip, text: She turns to dust. }
+      - { who: character-nick-fury, kind: blip, text: He turns to dust just after sending the signal. }
+    custody:
+      - { item: item-furys-pager, holder: character-nick-fury, how: kept, text: "He still has it, and uses it at last." }
+      - { item: item-furys-pager, holder: nobody, how: lost, from: character-nick-fury, text: He vanishes as it sends. }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, in Scotland and around Atlanta and Queens, but not
+        where this scene was shot.

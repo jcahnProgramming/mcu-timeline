@@ -213,10 +213,8 @@ segments:
       - { id: character-nick-fury, type: mentioned }
       - { id: story-place-avengers-compound, type: guest, source: { ref: source-mcu-wiki, locator: Captain Marvel (film) } }
       - { id: item-rhodes-leg-braces, type: unknown }
-    events:
-      - { who: character-nick-fury, kind: blip, text: "He is one of those who vanished, which is why the Avengers have his pager." }
     custody:
-      - { item: item-furys-pager, holder: group-avengers, how: found, text: "They found it after Fury vanished, and wait to see who it is calling." }
+      - { item: item-furys-pager, holder: group-avengers, how: unknown, after: film-avengers-infinity-war-2018/fury, text: "They have it at their base, and wait to see who it is calling. The scene doesn’t show how they got it." }
     locations:
       - { who: item-furys-pager, place: story-place-avengers-compound }
       - { who: character-captain-america, place: story-place-avengers-compound }

@@ -1,0 +1,7 @@
+id: character-eitri
+type: character
+name: Eitri
+description: The king of the dwarves of Nidavellir, who forges weapons.
+played_by: Peter Dinklage
+source: { ref: source-wikipedia-infinity-war, locator: Cast }
+related: [story-place-nidavellir, item-stormbreaker]

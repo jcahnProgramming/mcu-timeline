@@ -1,0 +1,7 @@
+id: item-soul-stone
+type: item
+name: The Soul Stone
+description: The Infinity Stone that has power over souls. It was hidden away on the planet Vormir.
+emblem: { monogram: SOS }
+source: { ref: source-wikipedia-infinity-stones, locator: Soul Stone }
+related: [item-infinity-stones, story-place-vormir]

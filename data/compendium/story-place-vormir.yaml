@@ -1,0 +1,6 @@
+id: story-place-vormir
+type: place
+name: Vormir
+description: A dark, empty planet where the Soul Stone was hidden.
+source: { ref: source-wikipedia-infinity-stones, locator: Soul Stone }
+related: [item-soul-stone]

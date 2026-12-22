@@ -48,7 +48,7 @@ test('who had the Tesseract is drawn with every gap left unknown', () => {
     ['held', 'Howard Stark'], ['unknown', 'Unknown'], ['held', 'Dr. Wendy Lawson'], ['nobody', 'Nobody'], ['nobody', 'Nobody'],
     ['held', 'Captain Marvel'], ['held', 'Goose'], ['held', 'Nick Fury'], ['held', 'Nick Fury'],
     ['held', 'Nick Fury'], ['held', 'Loki'], ['held', 'Erik Selvig'], ['held', 'Erik Selvig'], ['held', 'Thor'], ['held', 'The Asgardians'], ['unknown', 'Unknown'],
-    ['held', 'Loki'], ['unknown', 'Unknown'],
+    ['held', 'Loki'], ['held', 'Thanos'], ['nobody', 'Destroyed'], ['nobody', 'Gone'],
   ])
 })
 
@@ -104,7 +104,8 @@ test('every entry makes a timeline, and every tag and shape on it has words', ()
   for (const { id } of real.compendium.byId.values()) {
     for (const row of rowsOf(timeline(id))) {
       for (const item of row.items) {
-        assert.doesNotMatch(describe(item), /undefined|null|NaN|Infinity/, `${id}: ${describe(item)}`)
+        // A title or a thing may be called Infinity; the number never may.
+        assert.doesNotMatch(describe(item).replaceAll(/Infinity (War|Gauntlet|Stones?)/g, ''), /undefined|null|NaN|Infinity/, `${id}: ${describe(item)}`)
         assert.ok(item.tags.every(({ kind }) => TAG_WORDS[kind]), id)
         assert.ok(item.segment === null || item.sources.length > 0 || item.facts.some(({ who }) => who[0]?.name === 'Set here') || item.shape === 'setting', `${item.key} says who says so`)
       }

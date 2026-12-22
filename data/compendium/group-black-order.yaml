@@ -1,6 +1,7 @@
 id: group-black-order
 type: group
 name: The Black Order
+aliases: [Children of Thanos]
 description: The elite fighters who serve Thanos.
 source: { ref: source-mcu-wiki, locator: Black Order }
 related: [character-thanos]
