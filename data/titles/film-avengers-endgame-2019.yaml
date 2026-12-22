@@ -468,7 +468,10 @@ segments:
     source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
     note: >-
       It is 2014, on {Morag|story-place-morag}. They knock out the {Peter Quill|character-star-lord} of that year and take
-      the Orb, with {the Power Stone|item-power-stone} inside it, before he can. The date is that of the opening of
+      the Orb, with {the Power Stone|item-power-stone} inside it, from its vault before he can. Wikipedia's article on Rhodes
+      says he is the one who knocks Quill out; its article on Nebula says they both do. Neither says which of them lifts the
+      Orb out, or who has it when Rhodes goes back to 2023. Nebula is struck down as they try to leave, and a Thanos of 2014
+      captures her. The date is that of the opening of
       Guardians of the Galaxy, which Marvel's timeline book puts in summer 2014.
     facts_source: { ref: source-wikipedia-infinity-stones, locator: Time heist }
     appears:
@@ -480,7 +483,7 @@ segments:
       - { id: story-place-morag, type: supporting }
     custody:
       - { item: item-power-stone, holder: nobody, how: held, text: "Inside the Orb, it lies in a temple on Morag." }
-      - { item: item-power-stone, holder: unknown, how: found, from: nobody, text: "Rhodes and Nebula take the Orb. Nothing we read says which of them carries it." }
+      - { item: item-power-stone, holder: unknown, how: found, from: nobody, text: "Rhodes and Nebula take the Orb from the vault together. Nothing we read says which of them holds it.", source: { ref: source-wikipedia-nebula, locator: Allying with the Avengers } }
       - { item: item-power-stone, holder: nobody, how: returned, text: Steve Rogers puts the Orb back later. The film doesn't show it., source: { ref: source-wikipedia-infinity-stones, locator: Time heist } }
     locations:
       - { who: character-war-machine, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-morag }
