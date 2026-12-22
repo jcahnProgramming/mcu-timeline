@@ -414,6 +414,12 @@ For each release, add an entry at the top, then run `npm version <version> --no-
 entries added or corrected, and may be a release's only section. Write for the owner reading it in six months: what changed for someone
 using the app, not which files moved. The bottom bar's link is the only route to `/changelog`; a test checks it.
 
+- **The changelog never tells a story.** The spoiler shield doesn't cover it, and everyone reads it with nothing ticked. Say what
+  the data and features are ("Endgame is placed in full, with every scene's date"), never who dies, vanishes, comes back or
+  travels, who is a version from another year, or how a title ends. A feature is described without a plot example.
+  `scripts/check-changelog.js` fails on story words, and on an entry's name in a sentence with a softer one ("becomes", "from 2014").
+  Its `LABELS` lets the app's own labels through in quotes ("Returned"). It can't catch every story: read each line as someone who hasn't seen it.
+
 ## How to add things
 
 ### A title

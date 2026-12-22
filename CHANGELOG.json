@@ -3,14 +3,14 @@
     {
       "version": "0.11.2",
       "date": "2026-12-22",
-      "title": "Phase 3, through the time heist",
+      "title": "Phase 3, from start to finish",
       "sections": {
         "New": [
           "Someone visiting from another year now has a row of their own on their Compendium timeline, behind “visits from other years”. It says which year they set off from, and it is never counted as their first appearance.",
-          "When a part shows someone vanish and a later part shows them back, the gap between is drawn as “Vanished”, not as unknown.",
+          "A gap on a Compendium timeline can now be named for what the parts either side of it show, instead of being drawn as unknown. Only a source that says so closes a gap.",
           "A part that sources with standing disagree about is marked “Disputed”, drawn like fan-placed, with a note giving each reading and who holds it.",
           "A part set inside a scene another title already dates says so, and links to that title.",
-          "Something put back where it was taken from is marked “Returned” on its timeline. A thing can now be held inside another, such as a stone in a gauntlet.",
+          "An item’s timeline can now mark a handover “Returned”, and one thing can be held inside another, shown as “Inside the …”.",
           "A new lane, “Other branches”, under “Show other universes”, for timelines that split off from the main one."
         ],
         "Improved": [
@@ -23,11 +23,11 @@
         "Data": [
           "Marvel Studios’ Phase 3 is placed from Captain America: Civil War to Spider-Man: Far From Home. Civil War, Doctor Strange, Guardians of the Galaxy Vol. 2, Thor: Ragnarok, Black Panther, Avengers: Infinity War, Ant-Man and the Wasp, Avengers: Endgame and Far From Home are new, and Spider-Man: Homecoming and Captain Marvel are complete. Each has its dates, its place in Disney+’s order, and everyone and everything named in it, with the part they play.",
           "125 new parts on the timeline. 108 have a date from Marvel’s timeline book or from the title itself. 16 are fan-placed, with the reason: most are scenes in the credits that no source dates, put in the year of their film.",
-          "Endgame’s time heist is in full: the trips to 2012, 2013, 2014 and 1970, and the battle in 2023. The trips to New York, Asgard and Morag take their dates from the scenes of the earlier films they happen beside. Each Infinity Stone’s timeline follows it through the trip it was taken on, its visit to 2023 and its return. Where no source says who carried something back, the gap stays unknown.",
-          "The gauntlet built for the stones is followed through the battle, hand to hand, as far as the sources tell it. Where they don’t say how it reached someone, the step is marked unknown.",
-          "Where Steve Rogers spends his last years is marked disputed. Endgame’s writers and its directors read it differently, and both readings are in the note. We found nothing to say that Marvel’s timeline book takes a side.",
-          "Thanos, Gamora, Nebula, Sanctuary II and the four of the Black Order each have two versions now: the one from the main timeline, and one that comes from 2014. One of them has a page of its own.",
-          "Who vanished and who came back, for everyone a source shows, Far From Home’s students included. Everyone who vanished at the end of Infinity War is back by the end of Endgame, but for Maria Hill: no source we read says where she is seen again.",
+          "Avengers: Endgame is placed in full, with every scene’s date and each Infinity Stone’s timeline through it. Where no source says who had something, the gap stays unknown.",
+          "Who holds each item, in every part of Phase 3, as far as the sources tell it. Where they don’t say how something reached someone, the step is marked unknown.",
+          "One part of Endgame is marked disputed. Its writers and its directors read it differently, and both readings are in its note. We found nothing to say that Marvel’s timeline book takes a side.",
+          "Eight Compendium entries gain variants, and one of the new variants has a page of its own. Each stays hidden until you have watched the film that shows it.",
+          "The turning points in each life, for everyone a source shows in Phase 3, Far From Home included. Where no source says what became of someone, their timeline leaves it open.",
           "60 new filming places, from Durham Cathedral to Venice, Prague and Tower Bridge. Where no source could say where a part was filmed, the part says so. Most of Endgame waits for a guide that we couldn’t read automatically.",
           "116 new Compendium entries, for 1,040 in all, and 9 more with a short story.",
           "One role that was marked unknown, in Captain Marvel, is settled. Ant-Man and the Wasp and Endgame add 9 that no source we read gives a part for, so 67 are left.",
@@ -46,9 +46,9 @@
         ],
         "Data": [
           "Marvel Studios’ Phase 2 is complete: Iron Man 3, Thor: The Dark World, the second Captain America film, Guardians of the Galaxy, Avengers: Age of Ultron, Ant-Man, and the shorts Agent Carter and All Hail the King. Each has its dates, its place in Disney+’s order, and everyone and everything named in it, with the part they play.",
-          "52 new parts on the timeline. 45 have a date from Marvel’s timeline book or from the title itself. Seven have a date that Marvel never gave, and are marked fan-placed with the reason: an ancient war in The Dark World and Loki’s sentence after The Avengers, two parts from Captain America’s past, and the scenes after the credits of Iron Man 3, Age of Ultron and Ant-Man.",
+          "52 new parts on the timeline. 45 have a date from Marvel’s timeline book or from the title itself. Seven have a date that Marvel never gave, and are marked fan-placed with the reason: two in The Dark World, two from Captain America’s past, and the scenes after the credits of Iron Man 3, Age of Ultron and Ant-Man.",
           "Story order follows Disney+. That puts The Dark World before Iron Man 3, and Agent Carter right after The First Avenger.",
-          "Who had what, who joined or left which team, and who died, came back or changed, for all eight titles. The Infinity Stones, Loki’s sceptre, Thor’s hammer, Captain America’s shield and Iron Man’s armour carry on from Phase 1. Where no source says who had something, the gap stays marked as unknown: nobody says who got the shield out of the river in 2014.",
+          "Who had what, who joined or left which team, and the turning points in each life, for all eight titles. The Infinity Stones, Loki’s sceptre, Thor’s hammer, Captain America’s shield and Iron Man’s armour carry on from Phase 1. Where no source says who had something, the gap stays marked as unknown.",
           "67 new filming places, from Iceland and the Italian Alps to an archive in Atlanta that has since been pulled down. Where no source could say where a part was filmed, the part says so. Homes that people live in are left out.",
           "264 new Compendium entries, for 924 in all. 14 of the main figures now have a short story, hidden until you have watched the title it comes from. The rest have one line and say that their story isn’t written yet.",
           "Quicksilver now has two versions, the MCU’s and the one from Fox’s X-Men films. They were one entry before.",
@@ -70,11 +70,11 @@
         ],
         "Data": [
           "Marvel Studios’ Phase 1 is complete: Iron Man, The Incredible Hulk, Iron Man 2, Thor, Captain America: The First Avenger, The Avengers, and the shorts The Consultant, A Funny Thing Happened on the Way to Thor’s Hammer and Item 47. Each has its dates, its place in Disney+’s order, and everyone and everything named in it, with the part they play.",
-          "The First Avenger was here before as a sample. It now has five parts instead of three, with the end of the war in Europe and the find in the Arctic as parts of their own, and seven more filming places. Every “role unknown” in it is settled.",
-          "Who had what, who joined which team, and who died, came back or changed, for all nine titles. The Tesseract, Captain America’s shield, Thor’s hammer and Iron Man’s first seven suits can be followed from hand to hand. Where no source says who had something, the gap stays marked as unknown.",
+          "The First Avenger was here before as a sample. It now has five parts instead of three, and seven more filming places. Every “role unknown” in it is settled.",
+          "Who had what, who joined which team, and the turning points in each life, for all nine titles. The Tesseract, Captain America’s shield, Thor’s hammer and Iron Man’s first seven suits can be followed from hand to hand. Where no source says who had something, the gap stays marked as unknown.",
           "69 new filming places, from the California desert to the Cleveland streets that stood in for New York. Eight parts have no filming place that a source could confirm, and each says so.",
           "204 new Compendium entries, for 660 in all. Many have one line so far and say that their story isn’t written yet.",
-          "Nine parts have a date that Marvel never gave, and are marked fan-placed with the reason. They include the Hulk’s accident, the drive to the hammer in the desert and the day Captain America wakes up.",
+          "Nine parts have a date that Marvel never gave, and are marked fan-placed with the reason.",
           "None of the nine has an official recap: Marvel’s own channel has none for these titles, so none is linked.",
           "Loki and Spider-Man: Homecoming: 17 more roles that were unknown are settled."
         ]
@@ -166,8 +166,8 @@
       "title": "Everyone has a timeline",
       "sections": {
         "New": [
-          "Every character, item, group and place in the Compendium has a Timeline tab. It shows each part they are in, in story order, with what happens to them there: who dies, comes back, vanishes, crosses into another universe or takes a new name.",
-          "An item’s timeline shows who had it and how it changed hands. The Tesseract goes from a church keeper to Nick Fury’s desk. Years that no title explains are marked unknown, and never filled in.",
+          "Every character, item, group and place in the Compendium has a Timeline tab. It shows each part they are in, in story order, with what changes for them there.",
+          "An item’s timeline shows who had it and how it changed hands. Years that no title explains are marked unknown, and never filled in.",
           "A group’s timeline shows when it was together and who was in it. A place’s shows who was there.",
           "A shape says what part someone plays: lead, supporting, guest, cameo, voice only, flashback, or only mentioned. Where no source says, the site says that too.",
           "Timelines open with one row. Add other versions of a character, pick which parts to show, or switch from story order to release order. “Fit to its story” gives the years when something happens the most room.",
@@ -238,7 +238,7 @@
           "Entries are drawn with emblems of letters, shapes and patterns. An entry can also hold a picture you add yourself, with its credit. None is included."
         ],
         "Improved": [
-          "Two thefts that looked unrelated now say what they share: both the Nazi officer and Loki steal the Tesseract.",
+          "Two parts that looked unrelated now say what they share: a name in each leads to the same Compendium entry.",
           "Notes are shorter, because a linked word no longer has to be explained every time.",
           "In the year panel, the link to a title is now the title’s own name, under the description of the part."
         ],
@@ -254,7 +254,7 @@
       "title": "Plain words",
       "sections": {
         "Improved": [
-          "Every entry on the timeline now says who does what in plain words, for someone who has never seen a Marvel film. “Deviants attack Babylon” is now “Monsters attack the city of Babylon”.",
+          "Every entry on the timeline now says who does what in plain words, for someone who has never seen a Marvel film.",
           "The notes explain who the people are and what each strange word means, such as the TVA or the Tesseract. Where a date comes from, and who disagrees, is still there.",
           "“What these words mean” opens on the timeline, the year panel, the checklist, the list builder, Settings, and title and place pages. It explains terms such as “fan-placed” and “outside time”.",
           "The year panel says in a line what each universe is.",
@@ -298,7 +298,7 @@
       "title": "Fairer universe filters",
       "sections": {
         "Improved": [
-          "Excluding a universe now leaves out a film or episode only when every part of it is set in universes you excluded. Before, one scene there was enough: excluding The Void dropped all of Deadpool & Wolverine.",
+          "Excluding a universe now leaves out a film or episode only when every part of it is set in universes you excluded. Before, one scene there was enough to leave out the whole film.",
           "If you already have a list or default filters that exclude a universe, they now include more than they did. Nothing you saved or ticked has changed.",
           "When something stays in but has scenes in a universe you excluded, your checklist says so and names the universe. The list builder’s “First up” does too."
         ],

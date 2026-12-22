@@ -1,5 +1,5 @@
-// Fails the build if CHANGELOG.json, the single source of the app's version, is malformed, or names something the
-// spoiler shield hides. Usage: node scripts/check-changelog.js [changelogPath]
+// Fails the build if CHANGELOG.json, the single source of the app's version, is malformed, names something the
+// spoiler shield hides, or tells a story. Usage: node scripts/check-changelog.js [changelogPath]
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -187,6 +187,97 @@ export function checkSpoilers(text, hidden, shown = []) {
   return problems
 }
 
+/**
+ * Words that tell what happens in a story. The spoiler shield doesn't cover the changelog, so it says what the data and the
+ * features are, never who dies, vanishes, comes back or travels, who is a version from another year, or how something ends.
+ * Each is matched as whole words, in the folded text.
+ */
+export const STORY_WORDS = [
+  ['a death', /\b(die[sd]?|dying|death|deaths|dead|kill(s|ed|ing|er)?|murder(s|ed)?)\b/u],
+  ['a vanishing', /\b(vanish(es|ed|ing)?|disappear(s|ed|ing|ance)?)\b/u],
+  ['a return', /\b(return(s|ed|ing)?|(came|comes|come|coming) back|resurrect\w*|brought back to life)\b/u],
+  ['the Blip', /\b(blip(s|ped)?|snap(s|ped)?)\b/u],
+  ['time travel', /\b((time )?heist|time[- ]travel\w*|travel(s|led|ling)? (to|back|through|forward)|trips? to|back in time)\b/u],
+  ['a version from another year', /\b((versions?|variants?|ones?)\b[^.;]{0,30}\bfrom \d{3,4}(?! ?bce)\b|\d{3,4}(’s|'s)? (versions?|variants?))\b/u],
+  ['how a story ends', /\b(last years|ending|ends with|(by|at) the end of|final battle)\b/u],
+]
+
+/**
+ * Softer words, which only tell a story beside someone's name: "Thanos from 2014", "she becomes".
+ * An entry's name in the same sentence as one of these, or as a story word, fails.
+ */
+export const NEAR_WORDS = [
+  ['a change of who they are', /\b(becomes?|became|takes a new name)\b/u],
+  ['a crossing', /\bcross(es|ed)? (into|over)\b/u],
+  ['a capture', /\b(captured|trapped|imprisoned|stranded|sentenced?|prison)\b/u],
+  ['a theft or an attack', /\b(steals?|stole|stolen|attacks?|attacked)\b/u],
+  ['a waking', /\b(wakes? up|woke up|frozen)\b/u],
+  ['another year', /\b(from|of) (the year )?\d{3,4}(?! ?bce)\b/u],
+]
+
+/**
+ * The app's own labels, which use a story word as the name of a feature. They pass only written as the label, in quotes,
+ * as on the timeline: “Returned”. Beside an entry's name they still fail.
+ */
+export const LABELS = ['Returned', 'Vanished']
+
+/** A line split into sentences, so a name and a word count together only when one sentence holds both. */
+const sentences = (text) => text.split(/(?<=[.!?;:])\s+/u)
+
+/**
+ * Every line of the changelog that tells a story: (a) any story word, unless it is one of the app's quoted labels, and
+ * (b) an entry's name in the same sentence as a story word, a label or a softer word. `names` are the entries' public names,
+ * `titleNames` the titles', seasons' and episodes'.
+ */
+export function checkStories(text, names = [], titleNames = []) {
+  const changelog = JSON.parse(text)
+  const problems = []
+  const labels = LABELS.map((label) => new RegExp(`"${escape(fold(label))}"`, 'gu'))
+  const folded = new Set(names.filter((name) => isText(name) && name.length >= 3).map(fold))
+  const named = [...folded].map((name) => [name, wholeWords(name)])
+  // A title's name holds an entry's ("Iron Man 3"), but names the film: it is passed over, unless it is the entry's name too.
+  const titles = [...new Set(titleNames.filter(isText).map(fold))].filter((name) => !folded.has(name))
+    .sort((a, b) => b.length - a.length).map((name) => wholeWords(name, 'gu'))
+  for (const [i, release] of (changelog.releases ?? []).entries()) {
+    const texts = [['title', release.title], ...Object.entries(release.sections ?? {}).flatMap(([section, lines]) =>
+      (Array.isArray(lines) ? lines : []).map((line, n) => [`sections.${section}[${n}]`, line]))]
+    for (const [where, line] of texts) {
+      if (typeof line !== 'string') continue
+      const at = `releases[${i}] (${release.version}) ${where}`
+      for (const sentence of sentences(fold(line))) {
+        const bare = labels.reduce((read, pattern) => read.replace(pattern, '\u0000'), sentence)
+        const story = STORY_WORDS.filter(([, pattern]) => pattern.test(bare))
+        for (const [what, pattern] of story) {
+          problems.push(`${at} tells a story (${what}): “${sentence.match(pattern)[0]}” in “${sentence}”`)
+        }
+        const near = [...STORY_WORDS, ...NEAR_WORDS].filter(([, pattern]) => pattern.test(sentence))
+        if (near.length === 0) continue
+        const read = titles.reduce((rest, pattern) => rest.replace(pattern, '\u0000'), sentence)
+        const who = named.filter(([, pattern]) => pattern.test(read)).map(([name]) => name)
+        if (who.length > 0) {
+          problems.push(`${at} names ${who.map((name) => `“${name}”`).join(', ')} beside ${near.map(([what]) => what).join(', ')}: “${sentence}”`)
+        }
+      }
+    }
+  }
+  return problems
+}
+
+/** Every title's, season's and episode's name. */
+export const titleNames = (titles) =>
+  titles.flatMap((title) => [title.name, ...(title.seasons ?? []).flatMap((season) => (season.episodes ?? []).map((episode) => episode.name))]).filter(isText)
+
+/** Every name of an entry anyone may read: its name, its public aliases, and its public variants' names. */
+export function entryNames(entries) {
+  const names = []
+  for (const entry of entries) {
+    if (introducers(entry).length > 0) continue
+    names.push(entry.name, ...(entry.aliases ?? []).filter((alias) => !(typeof alias === 'object' && alias.revealed_by)).map(nameOf))
+    for (const variant of entry.variants ?? []) if (introducers(variant).length === 0) names.push(variant.name)
+  }
+  return names.filter(isText)
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = join(import.meta.dirname, '..')
   const path = resolve(process.argv[2] ?? join(root, 'CHANGELOG.json'))
@@ -198,7 +289,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (problems.length === 0) {
       const entries = readCompendium(join(root, 'data', 'compendium'))
       const titles = readTitles(join(root, 'data', 'titles'))
-      problems = checkSpoilers(text, hiddenNames(entries, titles), publicNames(entries, titles))
+      problems = [
+        ...checkSpoilers(text, hiddenNames(entries, titles), publicNames(entries, titles)),
+        ...checkStories(text, entryNames(entries), titleNames(titles)),
+      ]
     }
   } catch (error) {
     problems = [error.code === 'ENOENT' ? `file not found: ${error.path}` : error.message]

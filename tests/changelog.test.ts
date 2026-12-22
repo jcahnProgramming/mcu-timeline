@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { checkChangelog, checkSpoilers, hiddenNames, publicNames, readCompendium, readTitles } from '../scripts/check-changelog.js'
+import { checkChangelog, checkSpoilers, checkStories, entryNames, hiddenNames, publicNames, readCompendium, readTitles, titleNames } from '../scripts/check-changelog.js'
 
 const release = (extra: object = {}) => ({
   version: '0.1.0', date: '2026-12-19', title: 'T', sections: { New: ['x'] }, ...extra,
@@ -126,4 +126,65 @@ test('the real changelog names nothing the shield hides, and its old 0.6.0 wordi
   // The Winter Soldier is hidden in the real data, and the film's name may still be written.
   assert.ok(hidden.has('the winter soldier'))
   assert.deepEqual(checkSpoilers(log('Captain America: The Winter Soldier'), hidden, publicNames(compendium, titleFiles)), [])
+})
+
+// The shield doesn't cover the changelog, so it never tells a story: what the data and features are, never what happens.
+const people = [
+  { id: 'character-thanos', name: 'Thanos', variants: [{ id: 'character-thanos/616', name: 'Thanos of the Sacred Timeline', introduced_by: 'none' }] },
+  { id: 'character-maria-hill', name: 'Maria Hill' },
+  { id: 'character-steve-rogers', name: 'Steve Rogers', aliases: ['Captain America'] },
+  { id: 'character-iron-man', name: 'Iron Man' },
+]
+const films = [{ name: 'Avengers: Endgame' }, { name: 'Iron Man 3' }, { name: 'Captain America: The First Avenger' }]
+const stories = (...lines: string[]) => checkStories(log(...lines), entryNames(people), titleNames(films))
+
+test('the story check fails on a line that says what happens', () => {
+  const fails: [line: string, expected: RegExp][] = [
+    ['Everyone who vanished is back by the end of Endgame.', /a vanishing/],
+    ['Who died, came back or changed, for all eight titles.', /a death/],
+    ['Who died, came back or changed, for all eight titles.', /a return/],
+    ['They return in the battle.', /a return/],
+    ['Everyone lost in the Blip.', /the Blip/],
+    ['After the snap, half are gone.', /the Blip/],
+    ['Endgame’s time heist is in full.', /time travel/],
+    ['The trips to 2012 and 2013.', /time travel/],
+    ['She travels to Vormir.', /time travel/],
+    ['Each has a version that comes from 2014.', /a version from another year/],
+    ['The 2014 variants are in.', /a version from another year/],
+    ['Where he spends his last years is marked disputed.', /how a story ends/],
+    ['The film’s ending is placed.', /how a story ends/],
+    ['Thanos from 2014 is in.', /names “thanos” beside another year/],
+    ['The day Captain America wakes up.', /names “captain america” beside a waking/],
+    ['Thanos is marked “Returned”.', /names “thanos” beside a return/],
+    ['Steve Rogers becomes someone else.', /names “steve rogers” beside a change/],
+  ]
+  for (const [line, expected] of fails) assert.match(stories(line).join('\n'), expected, line)
+})
+
+test('the story check passes a line that describes the data or a feature', () => {
+  for (const line of [
+    'Avengers: Endgame is placed in full, with every scene’s date and each Infinity Stone’s timeline through it.',
+    'Someone visiting from another year now has a row of their own on their Compendium timeline.',
+    'An item’s timeline can now mark a handover “Returned”, and one thing can be held inside another.',
+    'Gaps are drawn as “Vanished” only when a source says so.',
+    'Eight Compendium entries gain variants, each hidden until you watch the film that shows it.',
+    'Two parts from Iron Man 3 are fan-placed, from 2013 on.', // a title holding a name is the film, not the man
+    'Thanos of the Sacred Timeline has a story now.',
+    'From 5000 BCE to this year.',
+    'Settings can bring it back.',
+  ]) assert.deepEqual(stories(line), [], line)
+})
+
+test('the real changelog tells no story, and its old 0.11.2 wording did', () => {
+  const root = join(import.meta.dirname, '..')
+  const compendium = readCompendium(join(root, 'data', 'compendium'))
+  const titleFiles = readTitles(join(root, 'data', 'titles'))
+  const check = (text: string) => checkStories(text, entryNames(compendium), titleNames(titleFiles))
+  assert.deepEqual(check(readFileSync(join(root, 'CHANGELOG.json'), 'utf8')), [])
+  const old = check(log(
+    'Everyone who vanished at the end of Infinity War is back by the end of Endgame, but for Maria Hill.',
+    'Where Steve Rogers spends his last years is marked disputed.',
+    'Thanos, Gamora, Nebula and the Black Order each have two versions now: one from the main timeline, and one that comes from 2014.',
+  )).join('\n')
+  for (const expected of [/maria hill/, /steve rogers/, /a version from another year/]) assert.match(old, expected)
 })

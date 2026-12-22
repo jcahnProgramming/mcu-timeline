@@ -79,6 +79,10 @@ A lore term is any person, group, place, object or event that exists only in the
   it in the note unless the segment makes no sense without it.
 - **A universe's `description` is never hidden.** It says what the universe is, never what happens in it.
 - The shield hides nothing in `terms.ts` or other app text, so use no story examples there.
+- **The changelog never tells a story**, because the shield doesn't cover it. It says what was added ("Endgame is placed in full,
+  with every scene's date and the stones' timelines"), never what happens: who dies, vanishes, returns or travels, which
+  version of someone comes from another year, or how a title ends. Describe a feature without an example from a story: "a row for
+  someone visiting from another year", not who visits. The build checks for story words, but read every line yourself too.
 
 ## Canon sets, universes and their numbers
 
