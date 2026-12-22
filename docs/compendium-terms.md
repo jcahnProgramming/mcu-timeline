@@ -92,12 +92,11 @@ whose plots are shorter. A named role is tagged only where a source we could rea
 Left out when Avengers: Endgame was tagged (0.11.2). Its Wikipedia plot is short, so most scenes were read in Wikipedia's articles on
 the characters and the Infinity Stones:
 
-- **Named in a cast list, and placed by no source we could read**: Edwin Jarvis in 1970, Korg and Miek in New Asgard, Wong,
-  Shuri, M'Baku, T'Challa, Wanda Maximoff, Ramonda, Janet van Dyne, Maria Hill, Thaddeus Ross, Harley Keener, Happy Hogan,
-  Kraglin, Howard the Duck and F.R.I.D.A.Y. Peter Quill, Drax and Mantis are tagged only as the Guardians of the Galaxy, who are
-  named in the battle and at the funeral. The Black Order of 2014 (Ebony Maw, Proxima Midnight, Corvus Glaive and Cull Obsidian)
-  are in the battle, from Wikipedia's list of characters, but nothing we read gives their billing, so their part there is
-  unknown. Brock Rumlow, Jasper Sitwell,
+- **Named in a cast list, and placed by no source we could read**: Edwin Jarvis in 1970, Korg and Miek in New Asgard,
+  M'Baku, Ramonda, Maria Hill, Thaddeus Ross, Harley Keener, Happy Hogan, Kraglin, Howard the Duck and F.R.I.D.A.Y. Maria Hill
+  vanished in 2018 and is back by 2023, Wikipedia's list of characters says, but it puts her in no scene, so she has no return
+  yet. The Black Order of 2014 (Ebony Maw, Proxima Midnight, Corvus Glaive and Cull Obsidian) are in the battle, from Wikipedia's
+  list of characters, but nothing we read gives their billing, so their part there is unknown. Brock Rumlow, Jasper Sitwell,
   Alexander Pierce and Jack Rollins are in the cast too; the plots we read say only "Hydra agents" for the scene with the sceptre.
 - **Not shown by any source we read**: Thanos's armour, in the Garden or on the Thanos of 2014 (Wikipedia's articles on
   Thanos and on the film don't mention it, so it has no versions), and who carries each stone back from the past. The 2013 Mjolnir
@@ -136,5 +135,5 @@ browser.
 `film-spider-man-far-from-home-2019/skrulls`, which the guide gives nothing for, and the fight in Prague, shot in the main square of
 Liberec, which waits for coordinates.
 
-**Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (29 roles) and for
+**Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles) and for
 Far From Home (11 roles).

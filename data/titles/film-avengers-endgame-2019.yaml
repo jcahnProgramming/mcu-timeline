@@ -693,7 +693,22 @@ segments:
       - { id: character-cull-obsidian/2014, type: unknown, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Cull Obsidian } }
       - { id: character-corvus-glaive/2014, type: unknown, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Corvus Glaive } }
       - { id: character-okoye, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Okoye } }
+      - { id: character-scarlet-witch, type: supporting, source: { ref: source-wikipedia-wanda, locator: Infinity War and resurrection } }
+      - { id: character-black-panther, type: supporting, source: { ref: source-wikipedia-tchalla, locator: Conflict against Thanos } }
+      - { id: character-shuri, type: supporting, source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
+      - { id: character-star-lord, type: supporting, source: { ref: source-wikipedia-peter-quill, locator: Infinity War and resurrection } }
+      - { id: character-drax, type: supporting, source: { ref: source-wikipedia-drax, locator: Infinity War and resurrection } }
+      - { id: character-mantis, type: supporting, source: { ref: source-wikipedia-mantis, locator: Infinity War and resurrection } }
+      - { id: character-wong, type: supporting, source: { ref: source-wikipedia-wong, locator: Infinity War and becoming Sorcerer Supreme } }
+      - { id: character-valkyrie, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Valkyrie } }
     events:
+      - { who: character-scarlet-witch, kind: unblip, text: "Back from the dust, she comes to the battle and nearly beats Thanos.", source: { ref: source-wikipedia-wanda, locator: Infinity War and resurrection } }
+      - { who: character-black-panther, kind: unblip, text: "Back from the dust, he comes to the battle.", source: { ref: source-wikipedia-tchalla, locator: Conflict against Thanos } }
+      - { who: character-shuri, kind: blip, at: film-avengers-infinity-war-2018/snap, text: "She turned to dust in 2018, while she worked on Vision in Wakanda.", source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
+      - { who: character-shuri, kind: unblip, text: "Back from the dust, she comes through a portal to the battle.", source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
+      - { who: character-star-lord, kind: unblip, text: "Back from the dust, he comes through a portal to the battle.", source: { ref: source-wikipedia-peter-quill, locator: Infinity War and resurrection } }
+      - { who: character-drax, kind: unblip, text: "Back from the dust, he comes to the battle.", source: { ref: source-wikipedia-drax, locator: Infinity War and resurrection } }
+      - { who: character-mantis, kind: unblip, text: "Back from the dust, she comes through a portal to the battle.", source: { ref: source-wikipedia-mantis, locator: Infinity War and resurrection } }
       - { who: character-corvus-glaive/2014, kind: dies, text: Okoye kills him in the battle., source: { ref: source-wikipedia-mcu-characters-a-l, locator: Corvus Glaive } }
       - { who: character-cull-obsidian/2014, kind: dies, text: Scott Lang steps on him in the battle., source: { ref: source-wikipedia-mcu-characters-m-z, locator: Cull Obsidian } }
       - { who: character-ebony-maw/2014, kind: dies, text: He turns to dust with the rest of Thanos's army when Tony uses the stones., source: { ref: source-wikipedia-mcu-characters-m-z, locator: Ebony Maw } }
@@ -754,7 +769,21 @@ segments:
       - { id: character-nick-fury, type: cameo, source: { ref: source-wikipedia-nick-fury } }
       - { id: character-may-parker/616, type: guest, source: { ref: source-wikipedia-mcu-characters-m-z, locator: May Parker } }
       - { id: character-captain-marvel, type: supporting, source: { ref: source-wikipedia-nick-fury } }
+      - { id: character-scarlet-witch, type: supporting, source: { ref: source-wikipedia-wanda, locator: Infinity War and resurrection } }
+      - { id: character-black-panther, type: supporting, source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
+      - { id: character-shuri, type: supporting, source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
+      - { id: character-okoye, type: supporting, source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
+      - { id: character-star-lord, type: supporting, source: { ref: source-wikipedia-peter-quill, locator: Infinity War and resurrection } }
+      - { id: character-drax, type: supporting, source: { ref: source-wikipedia-drax, locator: Infinity War and resurrection } }
+      - { id: character-mantis, type: supporting, source: { ref: source-wikipedia-mantis, locator: Infinity War and resurrection } }
+      - { id: character-wong, type: supporting, source: { ref: source-wikipedia-wong, locator: Infinity War and becoming Sorcerer Supreme } }
+      - { id: character-hank-pym, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Hank Pym } }
+      - { id: character-janet-van-dyne, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Janet van Dyne } }
+      - { id: character-hope-van-dyne, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Hank Pym } }
+      - { id: character-ant-man, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Hank Pym } }
     events:
+      - { who: character-hank-pym, kind: unblip, text: "He is back, and comes to the funeral.", source: { ref: source-wikipedia-mcu-characters-m-z, locator: Hank Pym } }
+      - { who: character-janet-van-dyne, kind: unblip, text: "She is back, and comes to the funeral.", source: { ref: source-wikipedia-mcu-characters-m-z, locator: Janet van Dyne } }
       - { who: character-nick-fury, kind: unblip, text: "He is back, and comes to the funeral.", source: { ref: source-wikipedia-nick-fury } }
       - { who: character-may-parker/616, kind: blip, at: film-avengers-infinity-war-2018/snap, text: She was among those who turned to dust in 2018., source: { ref: source-wikipedia-mcu-characters-m-z, locator: May Parker } }
       - { who: character-may-parker/616, kind: unblip, text: "She is back, and comes to the funeral.", source: { ref: source-wikipedia-mcu-characters-m-z, locator: May Parker } }

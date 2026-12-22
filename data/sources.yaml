@@ -652,3 +652,33 @@
   name: "Wikipedia: Mysterio"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Mysterio
+
+- id: source-wikipedia-wanda
+  name: "Wikipedia: Wanda Maximoff (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Wanda_Maximoff_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-shuri
+  name: "Wikipedia: Shuri (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Shuri_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-peter-quill
+  name: "Wikipedia: Peter Quill (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Peter_Quill_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-drax
+  name: "Wikipedia: Drax (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Drax_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-mantis
+  name: "Wikipedia: Mantis (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Mantis_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-wong
+  name: "Wikipedia: Wong (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Wong_(Marvel_Cinematic_Universe)
