@@ -233,7 +233,10 @@ async function timelines({ page, evaluate, settle }: Tab) {
 // The Compendium with every canon set, so entries only the Spider-Verse, tie-ins or comics have are reached too.
 const queue = ['/compendium', '/compendium?canon=all', '/', '/checklist', '/build', '/settings', '/changelog', '/proof',
   // No link leads to an entry a title introduces while that title is unwatched, so its page is opened by its address.
-  ...compendium.entries.filter(({ introducedBy }) => introducedBy.length > 0).map(({ id }) => `/compendium/${id}`)]
+  ...compendium.entries.filter(({ introducedBy }) => introducedBy.length > 0).map(({ id }) => `/compendium/${id}`),
+  // Nor to a variant's own page while it is hidden, but its address still works for someone who has it.
+  ...compendium.entries.flatMap(({ variants }) => variants).filter(({ promoted, introducedBy }) => promoted && introducedBy.length > 0)
+    .map(({ id }) => `/compendium/${id}`)]
 const seen = new Set(queue)
 let busy = 0
 async function crawl({ page, evaluate, settle, go }: Tab) {
@@ -247,9 +250,10 @@ async function crawl({ page, evaluate, settle, go }: Tab) {
     try {
       await go(path)
       if (path.split('?')[0] === '/compendium') {
-        // Draws every batch of the list.
+        // Draws every batch of the list. Each one not drawn yet is scrolled to in turn, since scrolling by a fixed step can
+        // pass one before it draws.
         for (let i = 0; i < 400; i++) {
-          const left = await evaluate<number>(`window.scrollBy(0, 1500), document.querySelectorAll('[data-chunk]').length`)
+          const left = await evaluate<number>(`document.querySelector('[data-chunk]')?.scrollIntoView(), document.querySelectorAll('[data-chunk]').length`)
           await sleep(30)
           if (left === 0) break
         }
