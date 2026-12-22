@@ -5,6 +5,7 @@ import { EVERYTHING, FILTER_UPGRADES, FILTERS_VERSION, NO_FILTERS, parseSavedFil
 import { NO_PROGRESS, parseProgress, PROGRESS_VERSION } from '../src/checklist/progress.ts'
 import { createPreferences } from '../src/preferences.ts'
 import { createSaved, type SavedStorage } from '../src/saved.ts'
+import { CALM_VIEW, createTimelineView, describeTimelineView, parseTimelineView } from '../src/timeline/view.ts'
 
 /** Stands in for one browser's localStorage. Two documents on the same one are two tabs. */
 class FakeStorage implements SavedStorage {
@@ -83,7 +84,6 @@ const unreadable: [name: string, raw: string, reason: RegExp][] = [
   ['null', 'null', /isn’t a saved document/],
   ['no version', '{"watched":["film-a"]}', /has no format number/],
   ['an older version', '{"version":0,"watched":["film-a"]}', /in format 0, and this app reads 1/],
-  ['a newer version', '{"version":2,"watched":{"film-a":"2027-01-01"}}', /newer version of the app \(format 2/],
   ['the wrong shape', '{"version":1,"watched":"film-a"}', /list of watched entries is missing/],
   ['an entry that is not an id', '{"version":1,"watched":["film-a",7]}', /isn’t an id/],
 ]
@@ -196,4 +196,109 @@ test('the shield starts off, and preferences are kept like everything else', () 
   const broken = createPreferences(() => storage).get()
   assert.match(broken.problem!, /neither on nor off/)
   assert.equal(broken.setAside.length, 1)
+})
+
+test('a document from a newer version is left alone: not set aside, not written over, and the tab says to reload', () => {
+  const storage = new FakeStorage()
+  const newer = '{"version":2,"watched":{"film-a":"2027-01-01"}}'
+  storage.setItem(KEY, newer)
+  const page = progressIn(storage)
+  assert.deepEqual(page.get().value, NO_PROGRESS)
+  assert.match(page.get().problem!, /newer version of the site \(format 2, and this one reads 1\)\. Reload the page/)
+  assert.deepEqual(page.get().setAside, [])
+  page.update(tick('film-b'))
+  assert.equal(page.get().stored, false, 'the tick lasts only as long as the page')
+  assert.equal(storage.getItem(KEY), newer)
+  assert.equal(storage.length, 1)
+})
+
+const TIMELINE = 'mcu-timeline:timeline'
+const timelineIn = (storage: SavedStorage) => createTimelineView(() => storage)
+/** The timeline view as 0.7.0 to 0.9.1 read it: format 1, before canon sets. */
+const timelineBefore010 = (storage: SavedStorage) =>
+  createSaved({
+    key: TIMELINE, version: 1, empty: { universes: [] as string[] | 'all', everything: false }, storage: () => storage, setting: true,
+    parse: ({ universes, everything }: Record<string, unknown>) => ({ universes: universes as string[] | 'all', everything: everything as boolean }),
+  })
+
+test('timeline views saved by 0.9.x, 0.10.x and 0.11.1 are all read, and none is set aside', () => {
+  const saved: [release: string, raw: string, expected: object][] = [
+    ['0.9.1', '{"version":1,"universes":["universe-tva","universe-the-void"],"everything":true}',
+      { universes: ['universe-tva', 'universe-the-void'], sets: [], everything: true }],
+    ['0.10.0', '{"version":2,"universes":["universe-spider-verse-earth-65"],"sets":["canon-spider-verse"],"everything":false}',
+      { universes: ['universe-spider-verse-earth-65'], sets: ['canon-spider-verse'], everything: false }],
+    ['0.11.1', '{"version":2,"universes":"all","sets":[],"everything":true}', { universes: 'all', sets: [], everything: true }],
+  ]
+  for (const [release, raw, expected] of saved) {
+    const storage = new FakeStorage()
+    storage.setItem(TIMELINE, raw)
+    const { value, problem, setAside } = timelineIn(storage).get()
+    assert.deepEqual(value, expected, release)
+    assert.equal(problem, null, release)
+    assert.deepEqual(setAside, [], release)
+    assert.equal(storage.getItem(TIMELINE), raw, `${release}: kept as it was until the next change`)
+  }
+})
+
+test('a tab still on an older version, beside a newer one, sets nothing aside and writes nothing over it', () => {
+  const storage = new FakeStorage()
+  storage.setItem(TIMELINE, '{"version":1,"universes":["universe-tva"],"everything":false}')
+  const fresh = timelineIn(storage)
+  const stale = timelineBefore010(storage)
+  for (const universes of [['universe-tva', 'universe-the-void'], ['universe-the-void'], [], 'all' as const]) {
+    fresh.update((view) => ({ ...view, universes }))
+    stale.reload()
+    stale.update((view) => view)
+  }
+  assert.deepEqual([...storage.items.keys()], [TIMELINE])
+  assert.deepEqual(JSON.parse(storage.getItem(TIMELINE)!), { version: 2, universes: 'all', sets: [], everything: false })
+  assert.match(stale.get().problem!, /newer version/)
+})
+
+test('the four copies an older tab set aside are let go, because each is an earlier view that reads fine', () => {
+  // What 0.9.1, open beside 0.10.0 or later, left on a browser: one copy for each change the newer tab made.
+  const storage = new FakeStorage()
+  storage.setItem(TIMELINE, '{"version":2,"universes":["universe-tva"],"sets":[],"everything":false}')
+  const copies = [['universe-tva', 'universe-the-void'], ['universe-the-void'], [], 'all']
+  copies.forEach((universes, i) => storage.setItem(`${TIMELINE}:set-aside:${i + 1}`, JSON.stringify({ version: 2, universes, sets: [], everything: false })))
+  const { value, setAside } = timelineIn(storage).get()
+  assert.deepEqual(value.universes, ['universe-tva'])
+  assert.deepEqual(setAside, [])
+  assert.deepEqual([...storage.items.keys()], [TIMELINE])
+})
+
+test('a copy that really can\'t be read stays, once, with the day it was set aside and what it held', () => {
+  const storage = new FakeStorage()
+  const broken = '{"version":2,"universes":["universe-tva"],"sets":"canon-spider-verse","everything":true}'
+  storage.setItem(TIMELINE, broken)
+  const view = () => createSaved({
+    key: TIMELINE, version: 2, empty: CALM_VIEW, parse: parseTimelineView, storage: () => storage, setting: true,
+    describe: describeTimelineView, today: () => '2026-12-22',
+  })
+  view()
+  view().update((saved) => saved)
+  view()
+  const { setAside, problem } = view().get()
+  assert.equal(problem, null)
+  assert.equal(setAside.length, 1)
+  assert.deepEqual({ ...setAside[0], raw: undefined }, {
+    key: `${TIMELINE}:set-aside:1`, raw: undefined, reason: 'the list of canon sets in it isn’t a list of ids', readable: false,
+    at: '2026-12-22', about: 'the Everything view, 1 other universe beside the main one',
+  })
+})
+
+test('a copy of ticks that reads fine now is kept, unless the ticks in use or an earlier copy hold the same', () => {
+  const storage = new FakeStorage()
+  storage.setItem(KEY, '{"version":1,"watched":["film-a"]}')
+  storage.setItem(`${KEY}:set-aside:1`, '{"watched":["film-a"],"version":1}')
+  storage.setItem(`${KEY}:set-aside:2`, '{"version":1,"watched":["film-b"]}')
+  storage.setItem(`${KEY}:set-aside:3`, '{"version":1,"watched":["film-b"]}  ')
+  const { setAside } = progressIn(storage).get()
+  assert.deepEqual(setAside.map(({ key, readable, at }) => [key, readable, at]), [[`${KEY}:set-aside:2`, true, null]])
+})
+
+test('a timeline view says what it showed, and an odd one says only what it can', () => {
+  assert.equal(describeTimelineView({ universes: 'all', sets: ['a', 'b'], everything: true }), 'the Everything view, every universe, 2 canon sets added')
+  assert.equal(describeTimelineView({ universes: [], everything: false }), 'the calm view, the main universe alone')
+  assert.equal(describeTimelineView({ universes: 7 }), null)
 })

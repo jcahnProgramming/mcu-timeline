@@ -283,7 +283,11 @@ function SetAsideCopy({ copy, what, onDelete }: { copy: SetAside; what: string; 
   return (
     <li>
       <p>
-        <b>{what}</b> that couldn’t be read, because {copy.reason}.
+        <b>{what}</b>, set aside {copy.at ? `on ${formatDay(copy.at)}` : 'before version 0.11.3, which didn’t record the day'}.{' '}
+        {copy.readable
+          ? 'This version can read it, and keeps it because it may hold something the one in use doesn’t.'
+          : `It couldn’t be read, because ${copy.reason}.`}
+        {copy.about && ` It held ${copy.about}.`}
       </p>
       <div className="settings-actions">
         <button type="button" className="bt" onClick={copyText}>Copy it</button>

@@ -167,6 +167,10 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 - If a shape changes, raise its version and convert the old one with `upgrade` in `createSaved`: a step for each old version,
   as in `FILTER_UPGRADES`, `TIMELINE_UPGRADES` and `SIZE_UPGRADES`. The stored copy stays as it was until the next write. Anything unreadable is copied to
   `<key>:set-aside:<n>` and reported. Never delete or overwrite it without a copy.
+- A document from a **newer** version isn't unreadable: a tab on that version reads it. An older tab leaves it alone, never copies it
+  aside and never writes over it, and says to reload. Each copy records its day in `<key>:set-aside-at:<n>`, and says what it held (`describe`).
+- A copy this version reads after all goes when it holds the same as the stored document or an earlier copy. For a `setting` (the timeline
+  view, size, start card, preferences) every such copy goes once the stored one reads: it is an earlier choice. Ticks and lists keep theirs.
 - Ids that aren't in the data are followed through `aliases.yaml`, or else kept, counted and ignored. Never drop them.
   The one exception is a share link, which holds only hashes: what this data can't name is counted and reported, not kept.
 - The checklist leads with Up next. The full list is in the fold "The whole list", and tools are in "List options".

@@ -13,7 +13,7 @@ export function parseFirstVisit({ card }: Record<string, unknown>): FirstVisit {
 }
 
 export const createFirstVisit = (storage: () => SavedStorage) =>
-  createSaved({ key: 'mcu-timeline:first-visit', version: 1, empty: { card: 'new' } as FirstVisit, parse: parseFirstVisit, storage })
+  createSaved({ key: 'mcu-timeline:first-visit', version: 1, empty: { card: 'new' } as FirstVisit, parse: parseFirstVisit, storage, setting: true })
 
 /** Whether the page was opened at the plain home address. A shared link or a link to anything else says where to go already. */
 export const isPlainHome = ({ pathname, search, hash }: Pick<Location, 'pathname' | 'search' | 'hash'>) =>

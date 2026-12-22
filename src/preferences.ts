@@ -20,5 +20,5 @@ export function parsePreferences({ shield, hideWatched }: Record<string, unknown
 
 export const createPreferences = (storage: () => SavedStorage) =>
   createSaved({
-    key: 'mcu-timeline:preferences', version: PREFERENCES_VERSION, empty: DEFAULT_PREFERENCES, parse: parsePreferences, storage,
+    key: 'mcu-timeline:preferences', version: PREFERENCES_VERSION, empty: DEFAULT_PREFERENCES, parse: parsePreferences, storage, setting: true,
   })

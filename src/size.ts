@@ -43,7 +43,7 @@ export const SIZE_UPGRADES = {
 }
 
 export const createSize = (storage: () => SavedStorage) =>
-  createSaved({ key: SIZE_KEY, version: SIZE_VERSION, empty: { percent: DEFAULT_SIZE }, parse: parseSize, storage, upgrade: SIZE_UPGRADES })
+  createSaved({ key: SIZE_KEY, version: SIZE_VERSION, empty: { percent: DEFAULT_SIZE }, parse: parseSize, storage, upgrade: SIZE_UPGRADES, setting: true })
 
 /**
  * The smallest text the browser will draw, in px, when someone has set a minimum in its own settings: text the app makes

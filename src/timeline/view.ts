@@ -31,8 +31,24 @@ export function parseTimelineView({ universes, sets, everything }: Record<string
 export const TIMELINE_VERSION = 2
 export const TIMELINE_UPGRADES = { 1: (view: Record<string, unknown>) => ({ ...view, sets: [] }) }
 
+const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
+
+/** What a saved view showed, in a few words, for a copy in Settings. It may be given anything, so it checks every field. */
+export function describeTimelineView({ universes, sets, everything }: Record<string, unknown>): string | null {
+  const parts = [everything === true ? 'the Everything view' : everything === false ? 'the calm view' : null]
+  if (universes === 'all') parts.push('every universe')
+  else if (Array.isArray(universes)) parts.push(universes.length === 0 ? 'the main universe alone' : `${plural(universes.length, 'other universe')} beside the main one`)
+  if (Array.isArray(sets) && sets.length > 0) parts.push(`${plural(sets.length, 'canon set')} added`)
+  const known = parts.filter((part): part is string => part !== null)
+  return known.length === 0 ? null : known.join(', ')
+}
+
+/** A setting: a copy that reads fine is an earlier choice than the one stored, and goes. */
 export const createTimelineView = (storage: () => SavedStorage) =>
-  createSaved({ key: 'mcu-timeline:timeline', version: TIMELINE_VERSION, empty: CALM_VIEW, parse: parseTimelineView, storage, upgrade: TIMELINE_UPGRADES })
+  createSaved({
+    key: 'mcu-timeline:timeline', version: TIMELINE_VERSION, empty: CALM_VIEW, parse: parseTimelineView, storage, upgrade: TIMELINE_UPGRADES,
+    setting: true, describe: describeTimelineView,
+  })
 
 /** The canon sets in view: those on by default, and those added. */
 export const setsInView = (canonSets: CanonSet[], { sets }: Pick<TimelineView, 'sets'>) =>
