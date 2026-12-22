@@ -98,8 +98,9 @@ test('lanes follow the data, and every segment is in exactly one', () => {
 test('a year holds what covers it, and entries with no year are in none', () => {
   assert.deepEqual(segmentsFor(firstView, 2024).map(({ id }) => id).sort(), [
     'film-deadpool-and-wolverine-2024/wades-world', 'film-eternals-2021/emergence',
+    ...['beck', 'berlin', 'home', 'ixtenco', 'jameson', 'london', 'prague', 'school', 'skrulls', 'venice'].map((part) => `film-spider-man-far-from-home-2019/${part}`),
   ])
-  assert.equal(segmentsFor(segments, 2024).length, 2 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
+  assert.equal(segmentsFor(segments, 2024).length, 2 + 10 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
   assert.equal(segmentsFor(segments, 1996).length, 0)
   assert.equal(segmentsFor(segments, 'outside-time').length, 3)
   // Then the founding of Wakanda, thousands of years ago, which Black Panther gives no year, and the accident that kills

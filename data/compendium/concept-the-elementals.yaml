@@ -1,0 +1,12 @@
+id: concept-the-elementals
+type: concept
+name: The Elementals
+description: Giant creatures of earth, water, fire and air that attack cities.
+source: { ref: source-wikipedia-far-from-home, locator: Plot }
+bio:
+  - revealed_by: film-spider-man-far-from-home-2019
+    text: >-
+      They aren't real. {Quentin Beck|character-mysterio} and the people who work with him make them out of pictures
+      projected by drones, so that he can be the hero who beats them.
+    source: { ref: source-wikipedia-far-from-home, locator: Plot }
+related: [character-mysterio]

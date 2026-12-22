@@ -1,0 +1,6 @@
+id: item-edith
+type: item
+name: E.D.I.T.H.
+description: A computer mind of Tony Stark's, worked through a pair of glasses.
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: E.D.I.T.H. }
+related: [character-iron-man, character-spider-man]

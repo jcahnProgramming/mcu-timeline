@@ -2521,3 +2521,192 @@
     latitude: 54.77361
     longitude: -1.57611
     source: { ref: source-wikipedia-coordinates, locator: Durham Cathedral }
+
+- id: place-belchite
+  name: Belchite
+  kind: on-location
+  city: Belchite
+  region: Aragon
+  country: Spain
+  coordinates:
+    latitude: 41.30639
+    longitude: -0.75417
+    source: { ref: source-wikipedia-coordinates, locator: Belchite }
+  note: The coordinates are the town's, from its article. The ruined old town stands beside it.
+
+- id: place-venice-marco-polo-airport
+  name: Venice Marco Polo Airport
+  kind: on-location
+  city: Venice
+  region: Veneto
+  country: Italy
+  coordinates:
+    latitude: 45.50528
+    longitude: 12.35194
+    source: { ref: source-wikipedia-coordinates, locator: Venice Marco Polo Airport }
+
+- id: place-santa-maria-della-salute
+  name: Santa Maria della Salute
+  kind: on-location
+  city: Venice
+  region: Veneto
+  country: Italy
+  coordinates:
+    latitude: 45.43083
+    longitude: 12.33444
+    source: { ref: source-wikipedia-coordinates, locator: Santa Maria della Salute }
+
+- id: place-rialto-bridge
+  name: Rialto Bridge
+  kind: on-location
+  city: Venice
+  region: Veneto
+  country: Italy
+  coordinates:
+    latitude: 45.43806
+    longitude: 12.33611
+    source: { ref: source-wikipedia-coordinates, locator: Rialto Bridge }
+
+- id: place-santa-maria-formosa
+  name: Santa Maria Formosa
+  kind: on-location
+  city: Venice
+  region: Veneto
+  country: Italy
+  coordinates:
+    latitude: 45.43694
+    longitude: 12.34111
+    source: { ref: source-wikipedia-coordinates, locator: Santa Maria Formosa }
+
+- id: place-venetian-arsenal
+  name: Venetian Arsenal
+  kind: on-location
+  city: Venice
+  region: Veneto
+  country: Italy
+  coordinates:
+    latitude: 45.43528
+    longitude: 12.35306
+    source: { ref: source-wikipedia-coordinates, locator: Venetian Arsenal }
+
+- id: place-hatfield-house
+  name: Hatfield House
+  kind: on-location
+  city: Hatfield
+  region: Hertfordshire
+  country: United Kingdom
+  coordinates:
+    latitude: 51.76056
+    longitude: -0.20917
+    source: { ref: source-wikipedia-coordinates, locator: Hatfield House }
+
+- id: place-warner-bros-studios-leavesden
+  name: Warner Bros. Studios Leavesden
+  kind: studio
+  city: Leavesden
+  region: Hertfordshire
+  country: United Kingdom
+  coordinates:
+    latitude: 51.69333
+    longitude: -0.41972
+    source: { ref: source-wikipedia-coordinates, locator: Warner Bros. Studios Leavesden }
+  note: Its backlot included.
+
+- id: place-vinohrady-theatre
+  name: Vinohrady Theatre
+  kind: on-location
+  city: Prague
+  region: Prague
+  country: Czech Republic
+  coordinates:
+    latitude: 50.07639
+    longitude: 14.43722
+    source: { ref: source-wikipedia-coordinates, locator: Vinohrady Theatre }
+
+- id: place-charles-bridge
+  name: Charles Bridge
+  kind: on-location
+  city: Prague
+  region: Prague
+  country: Czech Republic
+  coordinates:
+    latitude: 50.08639
+    longitude: 14.41194
+    source: { ref: source-wikipedia-coordinates, locator: Charles Bridge }
+
+- id: place-alexandra-palace
+  name: Alexandra Palace
+  kind: on-location
+  city: London
+  region: Greater London
+  country: United Kingdom
+  coordinates:
+    latitude: 51.59417
+    longitude: -0.13083
+    source: { ref: source-wikipedia-coordinates, locator: Alexandra Palace }
+
+- id: place-holland-park-school
+  name: Holland Park School
+  kind: on-location
+  city: London
+  region: Greater London
+  country: United Kingdom
+  coordinates:
+    latitude: 51.50472
+    longitude: -0.20111
+    source: { ref: source-wikipedia-coordinates, locator: Holland Park School }
+
+- id: place-st-pancras-station
+  name: St Pancras railway station
+  kind: on-location
+  city: London
+  region: Greater London
+  country: United Kingdom
+  coordinates:
+    latitude: 51.53
+    longitude: -0.12528
+    source: { ref: source-wikipedia-coordinates, locator: St Pancras railway station }
+
+- id: place-tower-bridge
+  name: Tower Bridge
+  kind: on-location
+  city: London
+  region: Greater London
+  country: United Kingdom
+  coordinates:
+    latitude: 51.50556
+    longitude: -0.07528
+    source: { ref: source-wikipedia-coordinates, locator: Tower Bridge }
+
+- id: place-the-shard
+  name: The Shard
+  kind: on-location
+  city: London
+  region: Greater London
+  country: United Kingdom
+  coordinates:
+    latitude: 51.50444
+    longitude: -0.08639
+    source: { ref: source-wikipedia-coordinates, locator: The Shard }
+
+- id: place-tower-of-london
+  name: Tower of London
+  kind: on-location
+  city: London
+  region: Greater London
+  country: United Kingdom
+  coordinates:
+    latitude: 51.50806
+    longitude: -0.07611
+    source: { ref: source-wikipedia-coordinates, locator: Tower of London }
+
+- id: place-london-stansted-airport
+  name: London Stansted Airport
+  kind: on-location
+  city: Stansted Mountfitchet
+  region: Essex
+  country: United Kingdom
+  coordinates:
+    latitude: 51.885
+    longitude: 0.235
+    source: { ref: source-wikipedia-coordinates, locator: London Stansted Airport }

@@ -1,0 +1,316 @@
+id: film-spider-man-far-from-home-2019
+name: 'Spider-Man: Far From Home'
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2019-07-02
+runtime_minutes: 129
+where_to_stream: [Disney+]
+story_order:
+  key: 51000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+# Plot read on Wikipedia, with its articles on the characters. Filming from the Worldwide Guide to Movie Locations, which
+# names the scene for each place.
+segments:
+  - id: film-spider-man-far-from-home-2019/ixtenco
+    name: A hero from nowhere beats a giant of earth in Mexico
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Summer 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Nick Fury and Maria Hill look into a strange storm in the town of Ixtenco and meet one of
+      {the Elementals|concept-the-elementals}. {Quentin Beck|character-mysterio} flies in and destroys it, and they take him
+      on. As the end of the film shows, Fury and Hill here are {Talos|character-talos} and {Soren|character-soren}, in
+      disguise.
+    facts_source: { ref: source-wikipedia-far-from-home, locator: Plot }
+    appears:
+      - { id: character-nick-fury, type: mentioned }
+      - { id: character-maria-hill, type: mentioned }
+      - { id: concept-the-elementals, type: supporting }
+      - { id: character-mysterio, type: lead }
+      - { id: character-talos, type: supporting }
+      - { id: character-soren, type: supporting }
+    filming:
+      - place: place-belchite
+        depicts: The ruined village in Mexico
+        source: { ref: source-movie-locations-far-from-home }
+
+  - id: film-spider-man-far-from-home-2019/school
+    name: '{Peter Parker|character-spider-man/616} gets ready for a school trip'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Summer 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      His school in New York has had to start its year again for the pupils who turned to dust five years before. They
+      came back no older. Among them were Peter and his friends {Ned|character-ned-leeds}, {MJ|character-mj} and
+      {Flash|character-flash-thompson/616}. Peter still mourns Tony Stark. He means to tell MJ how he feels on the class
+      trip to Europe. {Happy Hogan|character-happy-hogan} tells him that Nick Fury wants to talk to him, and Peter
+      ignores the call.
+    facts_source: { ref: source-wikipedia-far-from-home, locator: Plot }
+    appears:
+      - { id: character-iron-man, type: mentioned }
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-ned-leeds, type: supporting, source: { ref: source-wikipedia-far-from-home, locator: Production } }
+      - { id: character-mj, type: supporting }
+      - { id: character-flash-thompson/616, type: supporting, source: { ref: source-wikipedia-far-from-home, locator: Production } }
+      - { id: character-happy-hogan, type: supporting }
+      - { id: character-nick-fury, type: mentioned }
+    events:
+      - { who: character-ned-leeds, kind: blip, at: film-avengers-infinity-war-2018/snap, text: "He turned to dust in 2018, with Peter.", source: { ref: source-wikipedia-far-from-home, locator: Production } }
+      - { who: character-ned-leeds, kind: unblip, at: film-avengers-endgame-2019/gauntlet, text: "He came back five years on, no older.", source: { ref: source-wikipedia-far-from-home, locator: Plot } }
+      - { who: character-mj, kind: blip, at: film-avengers-infinity-war-2018/snap, text: "She turned to dust in 2018, with Peter.", source: { ref: source-wikipedia-far-from-home, locator: Production } }
+      - { who: character-mj, kind: unblip, at: film-avengers-endgame-2019/gauntlet, text: "She came back five years on, no older.", source: { ref: source-wikipedia-far-from-home, locator: Plot } }
+      - { who: character-flash-thompson/616, kind: blip, at: film-avengers-infinity-war-2018/snap, text: "He turned to dust in 2018, with Peter.", source: { ref: source-wikipedia-far-from-home, locator: Production } }
+      - { who: character-flash-thompson/616, kind: unblip, at: film-avengers-endgame-2019/gauntlet, text: "He came back five years on, no older.", source: { ref: source-wikipedia-far-from-home, locator: Plot } }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made in New York City and Newark as well as in Europe, around Madison Square Garden,
+        Penn Station and Newark's airport, but not where this scene was shot. The guide to filming locations we read gives
+        nothing for it.
+
+  - id: film-spider-man-far-from-home-2019/venice
+    name: A giant of water attacks {Peter|character-spider-man/616}'s class in Venice
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Summer 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      One of {the Elementals|concept-the-elementals} rises from the canals, and Peter keeps his classmates safe while
+      {Quentin Beck|character-mysterio} destroys it. Nick Fury meets Peter and gives him glasses that Tony Stark left for
+      him, which work {E.D.I.T.H.|item-edith}, Tony's computer mind, with all of Stark Industries' weapons in orbit
+      behind it. Beck says he comes from another Earth, where four Elementals killed his family. Peter says no to joining
+      them and goes back to the trip, so Fury quietly sends the class to Prague. {Ned|character-ned-leeds},
+      {MJ|character-mj} and their teacher {Mr. Harrington|character-mr-harrington} are on the trip. The Fury here is
+      {Talos|character-talos} in disguise, as the end of the film shows.
+    facts_source: { ref: source-wikipedia-far-from-home, locator: Plot }
+    appears:
+      - { id: character-iron-man, type: mentioned }
+      - { id: group-stark-industries, type: mentioned }
+      - { id: character-nick-fury, type: mentioned }
+      - { id: character-spider-man/616, type: lead }
+      - { id: concept-the-elementals, type: supporting }
+      - { id: character-mysterio, type: lead }
+      - { id: item-edith, type: supporting }
+      - { id: character-talos, type: supporting, source: { ref: source-wikipedia-mysterio, locator: Marvel Cinematic Universe } }
+      - { id: character-ned-leeds, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: Far From Home" } }
+      - { id: character-mj, type: supporting }
+      - { id: character-mr-harrington, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Roger Harrington } }
+    custody:
+      - { item: item-edith, holder: character-talos, how: held, text: "He has the glasses, to give to Peter on Tony's behalf.", source: { ref: source-wikipedia-mysterio, locator: Marvel Cinematic Universe } }
+      - { item: item-edith, holder: character-spider-man/616, how: given, from: character-talos, text: "He hands Peter the glasses, as Nick Fury.", source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: Far From Home" } }
+    filming:
+      - place: place-venice-marco-polo-airport
+        depicts: Where the class lands in Europe
+        source: { ref: source-movie-locations-far-from-home }
+      - place: place-santa-maria-della-salute
+        depicts: The class's first sight of Venice
+        source: { ref: source-movie-locations-far-from-home }
+      - place: place-rialto-bridge
+        depicts: The attack on Venice
+        source: { ref: source-movie-locations-far-from-home }
+        note: The guide says most of the attack was made again on a set of Venice at Leavesden.
+      - place: place-warner-bros-studios-leavesden
+        depicts: Venice, on the backlot
+        source: { ref: source-wikipedia-far-from-home, locator: Filming }
+      - place: place-santa-maria-formosa
+        depicts: The bell tower that Peter tries to keep from falling
+        source: { ref: source-movie-locations-far-from-home }
+      - place: place-venetian-arsenal
+        depicts: The way into Fury's hideout, where he takes Peter by boat
+        source: { ref: source-movie-locations-far-from-home }
+      - place: place-hatfield-house
+        depicts: The castle room where Fury, Beck and Peter plan the fight
+        source: { ref: source-movie-locations-far-from-home }
+        note: The guide doesn't say which city the room is meant to be in. It is listed here, with Fury's hideout.
+
+  - id: film-spider-man-far-from-home-2019/prague
+    name: '{Peter Parker|character-spider-man/616} fights a giant of fire in Prague'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Summer 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The class is taken to the opera. When the last of {the Elementals|concept-the-elementals} attacks, Peter has to help
+      {Quentin Beck|character-mysterio} fight it to keep his friends safe, and Beck destroys it. {MJ|character-mj} picks
+      up a piece of the wreckage.
+    facts_source: { ref: source-wikipedia-far-from-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: concept-the-elementals, type: supporting }
+      - { id: character-mysterio, type: lead }
+      - { id: character-mj, type: supporting }
+    filming:
+      - place: place-vinohrady-theatre
+        depicts: The opera the class is taken to
+        source: { ref: source-movie-locations-far-from-home }
+      - place: place-charles-bridge
+        depicts: Where MJ finds a piece of machinery that was thrown away
+        source: { ref: source-movie-locations-far-from-home }
+        note: The guide says the fight itself was shot in the main square of Liberec. We couldn't read coordinates for the square.
+
+  - id: film-spider-man-far-from-home-2019/beck
+    name: Peter hands Stark's glasses to {Quentin Beck|character-mysterio}
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Summer 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Peter Parker|character-spider-man/616} doesn't feel ready to take Tony Stark's place, so he gives Beck control of
+      {E.D.I.T.H.|item-edith}. Once Peter has gone, Beck celebrates with the people he works with, who once worked for
+      Stark Industries, among them {William Ginter Riva|character-william-ginter-riva}. Beck was fired from there. His
+      powers and {the Elementals|concept-the-elementals} are pictures thrown by machines, and now he has E.D.I.T.H.'s
+      drones to make them bigger.
+    facts_source: { ref: source-wikipedia-far-from-home, locator: Plot }
+    appears:
+      - { id: group-stark-industries, type: mentioned }
+      - { id: character-iron-man, type: mentioned }
+      - { id: character-mysterio, type: lead }
+      - { id: character-spider-man/616, type: lead }
+      - { id: item-edith, type: supporting }
+      - { id: character-william-ginter-riva, type: supporting, source: { ref: source-wikipedia-far-from-home, locator: Cast } }
+      - { id: concept-the-elementals, type: mentioned }
+    custody:
+      - { item: item-edith, holder: character-mysterio, how: given, from: character-spider-man/616, text: Peter hands over the glasses and control of E.D.I.T.H., source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: Far From Home" } }
+    filming:
+      - place: place-alexandra-palace
+        depicts: The empty theatre where the illusions are tried out
+        source: { ref: source-movie-locations-far-from-home }
+
+  - id: film-spider-man-far-from-home-2019/berlin
+    name: '{Mysterio|character-mysterio} catches Peter in his illusions'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Summer 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {MJ|character-mj} tells {Peter Parker|character-spider-man/616} she knows he is Spider-Man. They find that her piece
+      of wreckage is a projector, and see what Beck has done. Peter goes to Berlin to warn Fury, but Beck traps him in
+      illusions, gets him to name the friends who know, and leaves him in front of a train. Peter lives, and finds
+      himself in the Netherlands. {Happy Hogan|character-happy-hogan} flies him to London. The Fury here is
+      {Talos|character-talos} in disguise, as the end of the film shows.
+    facts_source: { ref: source-wikipedia-far-from-home, locator: Plot }
+    appears:
+      - { id: character-nick-fury, type: mentioned }
+      - { id: character-mysterio, type: lead }
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-mj, type: supporting }
+      - { id: character-happy-hogan, type: supporting }
+      - { id: character-talos, type: supporting }
+    filming:
+      - place: place-holland-park-school
+        depicts: Inside the hideout in Berlin
+        source: { ref: source-movie-locations-far-from-home }
+
+  - id: film-spider-man-far-from-home-2019/london
+    name: '{Peter Parker|character-spider-man/616} brings down {Mysterio|character-mysterio} in London'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Summer 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Beck joins all {the Elementals|concept-the-elementals} into one and stages an attack, meaning to kill Peter's
+      friends in it. Peter, in a new suit he makes himself, breaks through the illusions. Beck turns the drones on him,
+      but Peter gets {E.D.I.T.H.|item-edith} back. A drone's stray shot hits Beck, and as he dies he tells
+      {William Ginter Riva|character-william-ginter-riva} to take what the drones recorded. {Ned|character-ned-leeds},
+      {MJ|character-mj} and {Happy Hogan|character-happy-hogan} get the class to safety. Fury watches, and is
+      {Talos|character-talos} in disguise, as the end of the film shows.
+    facts_source: { ref: source-wikipedia-far-from-home, locator: Plot }
+    appears:
+      - { id: character-nick-fury, type: mentioned }
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-mysterio, type: lead }
+      - { id: concept-the-elementals, type: supporting }
+      - { id: item-edith, type: supporting }
+      - { id: character-william-ginter-riva, type: supporting }
+      - { id: character-ned-leeds, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: Far From Home" } }
+      - { id: character-mj, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: Far From Home" } }
+      - { id: character-happy-hogan, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: Far From Home" } }
+      - { id: character-talos, type: supporting, source: { ref: source-movie-locations-far-from-home } }
+    events:
+      - { who: character-mysterio, kind: dies, text: "A shot from one of his own drones hits him.", source: { ref: source-wikipedia-mysterio, locator: Marvel Cinematic Universe } }
+    custody:
+      - { item: item-edith, holder: character-spider-man/616, how: taken, from: character-mysterio, text: He takes control of E.D.I.T.H. back., source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: Far From Home" } }
+    filming:
+      - place: place-st-pancras-station
+        depicts: Where the class arrives in London
+        source: { ref: source-movie-locations-far-from-home }
+      - place: place-tower-bridge
+        depicts: The bridge where the class's bus is stranded
+        source: { ref: source-movie-locations-far-from-home }
+      - place: place-the-shard
+        depicts: Where Fury watches the battle
+        source: { ref: source-movie-locations-far-from-home }
+      - place: place-tower-of-london
+        depicts: Where Happy and the class hide
+        source: { ref: source-movie-locations-far-from-home }
+
+  - id: film-spider-man-far-from-home-2019/home
+    name: '{Peter Parker|character-spider-man/616} and {MJ|character-mj} get together'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Summer 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The class flies home, and back in New York Peter and MJ start going out.
+    facts_source: { ref: source-wikipedia-far-from-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-mj, type: lead }
+    filming:
+      - place: place-london-stansted-airport
+        depicts: The airport at Newark, New Jersey, where the class lands
+        source: { ref: source-movie-locations-far-from-home }
+
+  - id: film-spider-man-far-from-home-2019/jameson
+    name: A news site tells the world who Spider-Man is (mid-credits)
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Summer 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {J. Jonah Jameson|character-j-jonah-jameson} of {The Daily Bugle|group-daily-bugle} puts out footage of the fight in
+      London, cut to make it look as if Spider-Man set off the drones and killed {Quentin Beck|character-mysterio}. Then
+      it names him: {Peter Parker|character-spider-man/616}. Peter and {MJ|character-mj} see it, and are stunned.
+    facts_source: { ref: source-wikipedia-far-from-home, locator: Plot }
+    appears:
+      - { id: character-j-jonah-jameson, type: cameo, source: { ref: source-wikipedia-far-from-home, locator: Cast } }
+      - { id: group-daily-bugle, type: supporting }
+      - { id: character-mysterio, type: flashback }
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-mj, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: Far From Home" } }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made in New York City and Newark as well as in Europe, but not where this scene was
+        shot. The guide to filming locations we read gives nothing for it.
+
+  - id: film-spider-man-far-from-home-2019/skrulls
+    name: Two Skrulls drop their disguise (post-credits)
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Summer 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The Nick Fury and Maria Hill of the film were {Talos|character-talos} and {Soren|character-soren}, of
+      {the Skrulls|group-skrulls}, all along. The real {Nick Fury|character-nick-fury} is far out in space, at the head of a
+      crew of Skrulls.
+    facts_source: { ref: source-wikipedia-far-from-home, locator: Plot }
+    appears:
+      - { id: character-maria-hill, type: mentioned }
+      - { id: character-talos, type: cameo, source: { ref: source-wikipedia-far-from-home, locator: Cast } }
+      - { id: character-soren, type: cameo, source: { ref: source-wikipedia-far-from-home, locator: Cast } }
+      - { id: group-skrulls, type: supporting }
+      - { id: character-nick-fury, type: supporting }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia says the film was made in England, the Czech Republic, Italy, New York City and Newark, but not where
+        this scene was shot. The guide to filming locations we read gives nothing for it.

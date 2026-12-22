@@ -38,8 +38,7 @@ Left out when the 0.10.0 samples were tagged:
   aren't listed. The other stories in the issue aren't entered.
 - **Spider-Man: Into the Spider-Verse**: a bystander voiced by a real singer, and the Easter-egg cameos that no source names.
   Donald Glover's moment on a television screen is left out: no source we read says who he plays there.
-- **The Daily Bugle**: the Elementals, the creatures Mysterio's attack on London was blamed on, have no entry yet. Tower Bridge and
-  Coney Island are real places.
+- **The Daily Bugle**: Tower Bridge and Coney Island are real places. (The Elementals, which it names, have an entry since 0.11.2.)
 - **Homecoming Prelude #1**: Crossbones was named only in a shop's listing, which isn't enough to tag him.
 
 Left out when Phase 1 was tagged (0.11.0):
@@ -106,6 +105,15 @@ the characters and the Infinity Stones:
 - **Without names in the film**: the storage-yard guard, the sorcerers who open the portals, Thanos's army, and the Starks' cabin.
   The Yakuza are a real kind of crime gang, so they are explained in the note.
 
+Left out when Spider-Man: Far From Home was tagged (0.11.2):
+
+- **Named in a cast list, and placed by no source we could read**: May Parker, Julius Dell, Brad Davis, Betty Brant, Jason
+  Ionello, Zach, Janice Lincoln, Dimitri, Gerald, Delmar, and the voice of E.D.I.T.H. Wikipedia's plot names none of them, and
+  its articles on May and on the minor characters say what they do in the film but not in which scene.
+- **Real places**: Ixtenco, Venice, Prague, Berlin, the Netherlands, London and New York. The weapons Stark Industries has in
+  orbit have no name in the plots we read.
+- **Not shown by any source we read**: where E.D.I.T.H. goes after the fight in London, and who has the drones' recording.
+
 ## Backfill through a real browser
 
 The guide to filming locations we use, and the MCU wiki, turn automated readers away. These wait for someone to read them in a
@@ -122,4 +130,9 @@ browser.
 `film-avengers-endgame-2019/home`, `film-avengers-endgame-2019/school`, `film-avengers-endgame-2019/steve-leaves`,
 `film-avengers-endgame-2019/peggy` and `film-avengers-endgame-2019/bench`.
 
-**Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (29 roles).
+**Filming**, too: `film-spider-man-far-from-home-2019/school`, `film-spider-man-far-from-home-2019/jameson` and
+`film-spider-man-far-from-home-2019/skrulls`, which the guide gives nothing for, and the fight in Prague, shot in the main square of
+Liberec, which waits for coordinates.
+
+**Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (29 roles) and for
+Far From Home (11 roles).
