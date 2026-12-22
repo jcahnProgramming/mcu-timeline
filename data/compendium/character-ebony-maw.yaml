@@ -5,3 +5,21 @@ description: One of the fighters Thanos calls his children, who moves things by 
 played_by: Tom Vaughan-Lawlor
 source: { ref: source-mcu-wiki, locator: Ebony Maw }
 related: [group-black-order, character-thanos]
+variants:
+  - id: character-ebony-maw/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Ebony Maw of the Sacred Timeline
+    description: The Ebony Maw who fights for Thanos in 2018.
+    played_by: Tom Vaughan-Lawlor
+    emblem: { monogram: EM }
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Ebony Maw }
+
+  - id: character-ebony-maw/2014
+    universe: universe-2014-branch
+    introduced_by: film-avengers-endgame-2019
+    name: Ebony Maw from 2014
+    description: A younger Ebony Maw, who comes to 2023 with the Thanos of 2014.
+    played_by: Tom Vaughan-Lawlor
+    emblem: { monogram: M14 }
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Ebony Maw }

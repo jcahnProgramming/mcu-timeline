@@ -8,3 +8,22 @@ emblem: { pattern: dots }
 # motion capture for the silent Proxima of Endgame.
 source: { ref: source-wikipedia-infinity-war, locator: Cast }
 related: [group-black-order, character-thanos]
+variants:
+  - id: character-proxima-midnight/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Proxima Midnight of the Sacred Timeline
+    description: The Proxima Midnight who fights for Thanos in 2018.
+    played_by: Carrie Coon
+    emblem: { monogram: PM, pattern: dots }
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Proxima Midnight }
+
+  - id: character-proxima-midnight/2014
+    universe: universe-2014-branch
+    introduced_by: film-avengers-endgame-2019
+    name: Proxima Midnight from 2014
+    description: A younger Proxima Midnight, who comes to 2023 with the Thanos of 2014.
+    # Ganderton did the motion capture for this Proxima, who doesn't speak. Wikipedia's cast list for Endgame says so.
+    played_by: Monique Ganderton
+    emblem: { monogram: P14 }
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Proxima Midnight }

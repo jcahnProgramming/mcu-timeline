@@ -145,8 +145,8 @@ seasons:
               - { id: character-sif, type: mentioned }
               - { id: character-valkyrie, type: mentioned }
               - { id: character-duhg, type: mentioned }
-              - { id: character-proxima-midnight, type: mentioned }
-              - { id: character-ebony-maw, type: mentioned }
+              - { id: character-proxima-midnight/616, type: mentioned }
+              - { id: character-ebony-maw/616, type: mentioned }
               - { id: character-heimdall, type: mentioned }
               - { id: character-destroyer, type: mentioned }
               - { id: group-chitauri, type: mentioned }

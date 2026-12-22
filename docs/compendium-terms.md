@@ -93,12 +93,14 @@ Left out when Avengers: Endgame was tagged (0.11.2). Its Wikipedia plot is short
 the characters and the Infinity Stones:
 
 - **Named in a cast list, and placed by no source we could read**: Edwin Jarvis in 1970, Korg and Miek in New Asgard, Wong,
-  Okoye, Shuri, M'Baku, T'Challa, Wanda Maximoff, Ramonda, Janet van Dyne, Maria Hill, Thaddeus Ross, Harley Keener, Happy Hogan,
+  Shuri, M'Baku, T'Challa, Wanda Maximoff, Ramonda, Janet van Dyne, Maria Hill, Thaddeus Ross, Harley Keener, Happy Hogan,
   Kraglin, Howard the Duck and F.R.I.D.A.Y. Peter Quill, Drax and Mantis are tagged only as the Guardians of the Galaxy, who are
   named in the battle and at the funeral. The Black Order of 2014 (Ebony Maw, Proxima Midnight, Corvus Glaive and Cull Obsidian)
-  are in the cast, but no plot we read puts them in a scene, so they have no 2014 variants yet. Brock Rumlow, Jasper Sitwell,
+  are in the battle, from Wikipedia's list of characters, but nothing we read gives their billing, so their part there is
+  unknown. Brock Rumlow, Jasper Sitwell,
   Alexander Pierce and Jack Rollins are in the cast too; the plots we read say only "Hydra agents" for the scene with the sceptre.
-- **Not shown by any source we read**: Thanos's armour in 2023, and who carries each stone back from the past. The 2013 Mjolnir
+- **Not shown by any source we read**: Thanos's armour, in the Garden or on the Thanos of 2014 (Wikipedia's articles on
+  Thanos and on the film don't mention it, so it has no versions), and who carries each stone back from the past. The 2013 Mjolnir
   gets no record in 2013 itself: The Dark World has the hammer in several scenes of that year, and nothing says which of them
   Thor's visit falls between. Its visit to 2023 is recorded.
 - **Gamora of 2014 has no "split off from" scene.** No plot we read puts her in the scene where the 2014 branch begins.

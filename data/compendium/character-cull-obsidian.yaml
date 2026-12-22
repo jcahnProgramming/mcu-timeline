@@ -6,3 +6,21 @@ emblem: { monogram: COB }
 played_by: Terry Notary
 source: { ref: source-wikipedia-infinity-war, locator: Cast }
 related: [group-black-order, character-thanos]
+variants:
+  - id: character-cull-obsidian/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Cull Obsidian of the Sacred Timeline
+    description: The Cull Obsidian who fights for Thanos in 2018.
+    played_by: Terry Notary
+    emblem: { monogram: COB }
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Cull Obsidian }
+
+  - id: character-cull-obsidian/2014
+    universe: universe-2014-branch
+    introduced_by: film-avengers-endgame-2019
+    name: Cull Obsidian from 2014
+    description: A younger Cull Obsidian, who comes to 2023 with the Thanos of 2014.
+    played_by: Terry Notary
+    emblem: { monogram: C14 }
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Cull Obsidian }

@@ -23,9 +23,9 @@ segments:
     source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
     note: >-
       Thanos already has {the Power Stone|item-power-stone}, one of the six {Infinity Stones|item-infinity-stones}, set
-      in {his gauntlet|item-infinity-gauntlet}. With four of the fighters he calls his children, {Ebony Maw|character-ebony-maw},
-      {Cull Obsidian|character-cull-obsidian}, {Proxima Midnight|character-proxima-midnight} and
-      {Corvus Glaive|character-corvus-glaive}, he boards {the Statesman|item-the-statesman}. He overpowers
+      in {his gauntlet|item-infinity-gauntlet}. With four of the fighters he calls his children, {Ebony Maw|character-ebony-maw/616},
+      {Cull Obsidian|character-cull-obsidian/616}, {Proxima Midnight|character-proxima-midnight/616} and
+      {Corvus Glaive|character-corvus-glaive/616}, he boards {the Statesman|item-the-statesman}. He overpowers
       {Thor|character-thor} and {the Hulk|character-hulk}, and {Loki|character-loki/616} hands over
       {the Tesseract|item-tesseract/616} to save his brother. Thanos crushes the cube for
       {the Space Stone|item-space-stone} inside it. He kills Loki and wounds {Heimdall|character-heimdall}, who sends the Hulk
@@ -37,10 +37,10 @@ segments:
       - { id: character-loki/616, type: supporting }
       - { id: character-hulk, type: supporting }
       - { id: character-heimdall, type: supporting }
-      - { id: character-ebony-maw, type: supporting }
-      - { id: character-cull-obsidian, type: supporting }
-      - { id: character-proxima-midnight, type: supporting }
-      - { id: character-corvus-glaive, type: supporting }
+      - { id: character-ebony-maw/616, type: supporting }
+      - { id: character-cull-obsidian/616, type: supporting }
+      - { id: character-proxima-midnight/616, type: supporting }
+      - { id: character-corvus-glaive/616, type: supporting }
       - { id: group-black-order, type: supporting }
       - { id: group-asgardians, type: supporting }
       - { id: item-the-statesman, type: supporting }
@@ -61,10 +61,10 @@ segments:
       - { item: item-space-stone, holder: item-infinity-gauntlet, how: taken, from: item-tesseract/616, text: "Thanos breaks it out of the cube, and sets it beside the Power Stone." }
       - { item: item-the-statesman, holder: nobody, how: destroyed, from: group-asgardians, text: Thanos destroys it with the Power Stone as they leave., source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" } }
     membership:
-      - { who: character-ebony-maw, group: group-black-order, how: member }
-      - { who: character-cull-obsidian, group: group-black-order, how: member }
-      - { who: character-proxima-midnight, group: group-black-order, how: member }
-      - { who: character-corvus-glaive, group: group-black-order, how: member }
+      - { who: character-ebony-maw/616, group: group-black-order, how: member }
+      - { who: character-cull-obsidian/616, group: group-black-order, how: member }
+      - { who: character-proxima-midnight/616, group: group-black-order, how: member }
+      - { who: character-corvus-glaive/616, group: group-black-order, how: member }
     filming:
       unknown: true
       note: >-
@@ -80,7 +80,7 @@ segments:
     note: >-
       He lands in {the New York Sanctum|story-place-new-york-sanctum} and turns back into Bruce Banner. He warns Strange
       and {Wong|character-wong} that {Thanos|character-thanos/616} means to wipe out half of all life, and they bring in
-      {Tony Stark|character-iron-man}. {Ebony Maw|character-ebony-maw} and {Cull Obsidian|character-cull-obsidian} come
+      {Tony Stark|character-iron-man}. {Ebony Maw|character-ebony-maw/616} and {Cull Obsidian|character-cull-obsidian/616} come
       for {the Time Stone|item-time-stone}, and {Peter Parker|character-spider-man/616} joins the fight. Strange has put a
       spell on the stone, so Maw can't take it from him, and carries him off instead. Tony and Peter get aboard Maw's
       ship, and Wong stays to guard the Sanctum.
@@ -91,8 +91,8 @@ segments:
       - { id: character-iron-man, type: lead }
       - { id: character-wong, type: supporting }
       - { id: character-spider-man/616, type: supporting }
-      - { id: character-ebony-maw, type: supporting }
-      - { id: character-cull-obsidian, type: supporting }
+      - { id: character-ebony-maw/616, type: supporting }
+      - { id: character-cull-obsidian/616, type: supporting }
       - { id: item-time-stone, type: supporting }
       - { id: story-place-new-york-sanctum, type: supporting }
       - { id: character-thanos/616, type: mentioned }
@@ -218,7 +218,7 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
     note: >-
-      {Proxima Midnight|character-proxima-midnight} and {Corvus Glaive|character-corvus-glaive}, who serve
+      {Proxima Midnight|character-proxima-midnight/616} and {Corvus Glaive|character-corvus-glaive/616}, who serve
       {Thanos|character-thanos/616}, catch Vision with {Wanda Maximoff|character-scarlet-witch} in Edinburgh, Scotland. They
       want {the Mind Stone|item-mind-stone} in his forehead, and Glaive wounds him badly. {Steve Rogers|character-captain-america},
       {Natasha Romanoff|character-black-widow} and {Sam Wilson|character-falcon} come to their rescue.
@@ -226,8 +226,8 @@ segments:
     appears:
       - { id: character-vision, type: lead }
       - { id: character-scarlet-witch, type: lead }
-      - { id: character-proxima-midnight, type: supporting }
-      - { id: character-corvus-glaive, type: supporting }
+      - { id: character-proxima-midnight/616, type: supporting }
+      - { id: character-corvus-glaive/616, type: supporting }
       - { id: character-captain-america, type: supporting }
       - { id: character-black-widow, type: supporting }
       - { id: character-falcon, type: supporting }
@@ -354,17 +354,17 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
     note: >-
-      Aboard {Ebony Maw|character-ebony-maw}'s ship, they get him pulled out through an airlock into space, and set Strange
+      Aboard {Ebony Maw|character-ebony-maw/616}'s ship, they get him pulled out through an airlock into space, and set Strange
       free. The ship carries the three of them to {Titan|story-place-titan}, where it crashes.
     facts_source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" }
     appears:
       - { id: character-iron-man, type: lead }
       - { id: character-spider-man/616, type: lead }
       - { id: character-doctor-strange, type: supporting }
-      - { id: character-ebony-maw, type: supporting }
+      - { id: character-ebony-maw/616, type: supporting }
       - { id: story-place-titan, type: mentioned }
     events:
-      - { who: character-ebony-maw, kind: dies, text: Tony and Peter get him sucked out of his own ship. }
+      - { who: character-ebony-maw/616, kind: dies, text: Tony and Peter get him sucked out of his own ship. }
     filming:
       unknown: true
       note: >-
@@ -428,8 +428,8 @@ segments:
       the Avengers, while {Shuri|character-shuri} works to take {the Mind Stone|item-mind-stone} out of
       {Vision|character-vision}. {Bruce Banner|character-hulk} can't make the Hulk come out, so he fights in
       {the Hulkbuster|item-hulkbuster}. {Thor|character-thor} arrives with {Rocket|character-rocket} and
-      {Groot|character-baby-groot}, and the battle turns. {Proxima Midnight|character-proxima-midnight},
-      {Cull Obsidian|character-cull-obsidian} and {Corvus Glaive|character-corvus-glaive} are killed, and
+      {Groot|character-baby-groot}, and the battle turns. {Proxima Midnight|character-proxima-midnight/616},
+      {Cull Obsidian|character-cull-obsidian/616} and {Corvus Glaive|character-corvus-glaive/616} are killed, and
       {the Outriders|group-outriders} are driven back. {Natasha Romanoff|character-black-widow},
       {Sam Wilson|character-falcon}, {James Rhodes|character-war-machine} and {Wanda Maximoff|character-scarlet-witch}
       are there too.
@@ -450,17 +450,17 @@ segments:
       - { id: character-falcon, type: supporting }
       - { id: character-war-machine, type: supporting }
       - { id: character-scarlet-witch, type: supporting }
-      - { id: character-proxima-midnight, type: supporting }
-      - { id: character-cull-obsidian, type: supporting }
-      - { id: character-corvus-glaive, type: supporting }
+      - { id: character-proxima-midnight/616, type: supporting }
+      - { id: character-cull-obsidian/616, type: supporting }
+      - { id: character-corvus-glaive/616, type: supporting }
       - { id: group-outriders, type: supporting, source: { ref: source-wikipedia-vision, locator: Infinity War and death } }
       - { id: item-mind-stone, type: supporting }
       - { id: item-hulkbuster, type: supporting }
       - { id: story-place-wakanda, type: supporting }
     events:
-      - { who: character-corvus-glaive, kind: dies, text: Vision kills him with his own blade., source: { ref: source-wikipedia-vision, locator: Infinity War and death } }
-      - { who: character-proxima-midnight, kind: dies, text: She is killed in the battle. }
-      - { who: character-cull-obsidian, kind: dies, text: He is killed in the battle. }
+      - { who: character-corvus-glaive/616, kind: dies, text: Vision kills him with his own blade., source: { ref: source-wikipedia-vision, locator: Infinity War and death } }
+      - { who: character-proxima-midnight/616, kind: dies, text: She is killed in the battle. }
+      - { who: character-cull-obsidian/616, kind: dies, text: He is killed in the battle. }
     custody:
       - { item: item-hulkbuster, holder: character-hulk, how: unknown, text: "Banner fights in it in Wakanda. Nothing we read says how it got there." }
       - { item: item-mind-stone, holder: character-vision, how: kept, text: "Shuri can't get it out of him in time." }

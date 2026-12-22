@@ -685,7 +685,16 @@ segments:
       - { id: item-power-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2014-morag }
       - { id: item-time-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2012-sanctum }
       - { id: item-soul-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2014-vormir }
+      - { id: character-ebony-maw/2014, type: unknown, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Ebony Maw } }
+      - { id: character-proxima-midnight/2014, type: unknown, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Proxima Midnight } }
+      - { id: character-cull-obsidian/2014, type: unknown, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Cull Obsidian } }
+      - { id: character-corvus-glaive/2014, type: unknown, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Corvus Glaive } }
+      - { id: character-okoye, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Okoye } }
     events:
+      - { who: character-corvus-glaive/2014, kind: dies, text: Okoye kills him in the battle., source: { ref: source-wikipedia-mcu-characters-a-l, locator: Corvus Glaive } }
+      - { who: character-cull-obsidian/2014, kind: dies, text: Scott Lang steps on him in the battle., source: { ref: source-wikipedia-mcu-characters-m-z, locator: Cull Obsidian } }
+      - { who: character-ebony-maw/2014, kind: dies, text: He turns to dust with the rest of Thanos's army when Tony uses the stones., source: { ref: source-wikipedia-mcu-characters-m-z, locator: Ebony Maw } }
+      - { who: character-proxima-midnight/2014, kind: dies, text: She turns to dust with the rest of Thanos's army when Tony uses the stones., source: { ref: source-wikipedia-mcu-characters-m-z, locator: Proxima Midnight } }
       - { who: character-falcon, kind: unblip, text: "He comes through a portal to the battle, back from the dust.", source: { ref: source-wikipedia-sam-wilson, locator: "Avengers: Endgame" } }
       - { who: character-spider-man/616, kind: unblip, text: "He comes through a portal to the battle, back from the dust.", source: { ref: source-wikipedia-peter-parker, locator: "Avengers: Endgame" } }
       - { who: character-doctor-strange, kind: unblip, text: "Back from the dust, he brings the others to the battle." }

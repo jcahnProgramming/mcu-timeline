@@ -5,3 +5,21 @@ description: One of the fighters Thanos calls his children, who carries a long b
 played_by: Michael James Shaw
 source: { ref: source-wikipedia-vision, locator: Infinity War and death }
 related: [group-black-order, character-proxima-midnight, character-thanos]
+variants:
+  - id: character-corvus-glaive/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Corvus Glaive of the Sacred Timeline
+    description: The Corvus Glaive who fights for Thanos in 2018.
+    played_by: Michael James Shaw
+    emblem: { monogram: CG }
+    source: { ref: source-wikipedia-mcu-characters-a-l, locator: Corvus Glaive }
+
+  - id: character-corvus-glaive/2014
+    universe: universe-2014-branch
+    introduced_by: film-avengers-endgame-2019
+    name: Corvus Glaive from 2014
+    description: A younger Corvus Glaive, who comes to 2023 with the Thanos of 2014.
+    played_by: Michael James Shaw
+    emblem: { monogram: G14 }
+    source: { ref: source-wikipedia-mcu-characters-a-l, locator: Corvus Glaive }
