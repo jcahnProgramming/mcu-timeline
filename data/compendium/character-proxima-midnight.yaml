@@ -2,7 +2,9 @@ id: character-proxima-midnight
 type: character
 name: Proxima Midnight
 description: One of the fighters Thanos calls his children.
-played_by: Monique Ganderton
+played_by: Carrie Coon
 emblem: { pattern: dots }
-source: { ref: source-mcu-wiki, locator: Proxima Midnight }
+# Coon gave her voice, face and some of her movement in Infinity War. Monique Ganderton stood in for her on set, and did the
+# motion capture for the silent Proxima of Endgame.
+source: { ref: source-wikipedia-infinity-war, locator: Cast }
 related: [group-black-order, character-thanos]
