@@ -1,6 +1,38 @@
 {
   "releases": [
     {
+      "version": "0.11.2",
+      "date": "2026-12-22",
+      "title": "Phase 3, through the time heist",
+      "sections": {
+        "New": [
+          "Someone visiting from another year now has a row of their own on their Compendium timeline, behind “visits from other years”. It says which year they set off from, and it is never counted as their first appearance.",
+          "When a part shows someone vanish and a later part shows them back, the gap between is drawn as “Vanished”, not as unknown.",
+          "A part that sources with standing disagree about is marked “Disputed”, drawn like fan-placed, with a note giving each reading and who holds it.",
+          "A part set inside a scene another title already dates says so, and links to that title.",
+          "Something put back where it was taken from is marked “Returned” on its timeline. A thing can now be held inside another, such as a stone in a gauntlet.",
+          "A new lane, “Other branches”, under “Show other universes”, for timelines that split off from the main one."
+        ],
+        "Improved": [
+          "On the Everything view, zoomed all the way in, a lane may have a row for every part of its busiest year, plus a few spare, so every label still fits. 2016 now holds 25 parts. The first view is unchanged."
+        ],
+        "Fixed": [
+          "Proxima Midnight is played by Carrie Coon. The Compendium named Monique Ganderton, who stood in for her on set."
+        ],
+        "Data": [
+          "Marvel Studios’ Phase 3 is placed from Captain America: Civil War to Spider-Man: Far From Home. Civil War, Doctor Strange, Guardians of the Galaxy Vol. 2, Thor: Ragnarok, Black Panther, Avengers: Infinity War, Ant-Man and the Wasp, Avengers: Endgame and Far From Home are new, and Spider-Man: Homecoming and Captain Marvel are complete. Each has its dates, its place in Disney+’s order, and everyone and everything named in it, with the part they play.",
+          "125 new parts on the timeline. 108 have a date from Marvel’s timeline book or from the title itself. 16 are fan-placed, with the reason: most are scenes in the credits that no source dates, put in the year of their film.",
+          "Endgame’s time heist is in full: the trips to 2012, 2013, 2014 and 1970, and the battle in 2023. The trips to New York, Asgard and Morag take their dates from the scenes of the earlier films they happen beside. Each Infinity Stone’s timeline follows it through the trip it was taken on, its visit to 2023 and its return. Where no source says who carried something back, the gap stays unknown.",
+          "Where Steve Rogers spends his last years is marked disputed. Endgame’s writers and its directors read it differently, and both readings are in the note. We found nothing to say that Marvel’s timeline book takes a side.",
+          "Thanos, Gamora, Nebula and Sanctuary II each have two versions now: the one from the main timeline, and one that comes from 2014. One of them has a page of its own.",
+          "Who vanished and who came back, for everyone a source shows, Far From Home’s students included.",
+          "60 new filming places, from Durham Cathedral to Venice, Prague and Tower Bridge. Where no source could say where a part was filmed, the part says so. Most of Endgame waits for a guide that we couldn’t read automatically.",
+          "116 new Compendium entries, for 1,040 in all, and 9 more with a short story.",
+          "One role that was marked unknown, in Captain Marvel, is settled. Ant-Man and the Wasp and Endgame add 5 that no source we read gives a part for, so 63 are left."
+        ]
+      }
+    },
+    {
       "version": "0.11.1",
       "date": "2026-12-21",
       "title": "Phase 2, from start to finish",
