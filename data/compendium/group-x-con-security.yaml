@@ -1,0 +1,7 @@
+id: group-x-con-security
+type: group
+subtype: organisation
+name: X-Con Security
+description: The security firm Scott Lang runs with his friends Luis, Dave and Kurt.
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast }
+related: [character-ant-man, character-luis]

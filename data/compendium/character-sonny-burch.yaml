@@ -1,0 +1,7 @@
+id: character-sonny-burch
+type: character
+name: Sonny Burch
+description: A small-time crook who wants to sell Hank Pym's inventions on the black market.
+played_by: Walton Goggins
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast }
+related: [character-hank-pym]

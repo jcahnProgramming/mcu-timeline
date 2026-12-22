@@ -1,0 +1,7 @@
+id: character-anitolov
+type: character
+name: Anitolov
+description: One of the men who work for Sonny Burch.
+played_by: Goran Kostić
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast }
+related: [character-sonny-burch]

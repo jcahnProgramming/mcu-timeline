@@ -1,0 +1,6 @@
+id: item-pyms-lab
+type: item
+name: Hank Pym's laboratory
+description: Hank Pym's laboratory, which he can shrink to the size of a suitcase and carry away.
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Plot }
+related: [character-hank-pym, item-quantum-tunnel]

@@ -73,17 +73,19 @@ whose plots are shorter. A named role is tagged only where a source we could rea
   Yondu's crew (Retch, Half-Nut, Brahl, Gef, Scrote, Oblo, Narblik and Tullk), Howard the Duck and his date, and Cosmo. In Thor: Ragnarok,
   Topaz, and the actors in the play on Asgard. In Black Panther, Ayo, Xoliswa and the other Dora Milaje, Linda and Limbani,
   the tribal elders, and Griot, the voice in the ship. In Avengers: Infinity War, Pepper Potts, Thaddeus Ross, Ayo, F.R.I.D.A.Y.,
-  and Peter Parker's friends Ned, Sally, Cindy and Tiny.
+  and Peter Parker's friends Ned, Sally, Cindy and Tiny. In Ant-Man and the Wasp, Maggie, Jim Paxton and Cassie, Hope as a child,
+  and Daniel Gooobler, the captain of a whale-watching boat.
 - **Seen in a scene no source we could read describes**: in Guardians of the Galaxy Vol. 2, the Watchers whom Stan Lee talks to,
   and the Grandmaster, in footage during the credits.
 - **Not named where we could read it**: in Thor: Ragnarok, the sword that works the Bifrost, and the team Thor puts together.
   In Black Panther, the first Black Panther, the artefact stolen in London, N'Jobu's ring, Killmonger's suit, the waterfall
   and the vibranium mine. In Avengers: Infinity War, Thanos's ship, Ebony Maw's ship and the Guardians' ship (the plots we read
   name none of them, so Sanctuary II isn't tagged there), Captain America's new gauntlets, and the planet where Thanos rests at the
-  end, whose name comes from a later film.
+  end, whose name comes from a later film. In Ant-Man and the Wasp, the giant ant that wears Scott's ankle tag, Ghost's suit, the
+  craft Hank takes into the Quantum Realm, and Burch's truth serum.
 - **Named only by a source, not by the film**: the world inside the Soul Stone, where Thanos meets Gamora as a child. The note
   says what happens there without naming it.
 - **Stan Lee's parts**, as before, and the faculty member at MIT, who has no name. In Avengers: Infinity War, the Asgardian
   whose voice calls for help and the aide to the Secretary of State, who have no names, and a specimen in the Collector's rooms
-  who is a character from a sitcom.
+  who is a character from a sitcom. In Ant-Man and the Wasp, the teacher at Cassie's school, who has no name.
 

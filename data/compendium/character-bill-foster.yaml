@@ -1,0 +1,7 @@
+id: character-bill-foster
+type: character
+name: Bill Foster
+description: A scientist who once worked with Hank Pym, until the two fell out.
+played_by: Laurence Fishburne
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast }
+related: [character-hank-pym]

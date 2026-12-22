@@ -1,0 +1,284 @@
+id: film-ant-man-and-the-wasp-2018
+name: Ant-Man and the Wasp
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2018-07-06
+runtime_minutes: 118
+where_to_stream: [Disney+]
+story_order:
+  key: 42000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+segments:
+  - id: film-ant-man-and-the-wasp-2018/starr-accident
+    name: An experiment goes wrong for {Elihas Starr|character-elihas-starr} (flashback)
+    universe: universe-earth-616
+    when: { undated: true }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-ant-man-and-the-wasp }
+    note: >-
+      Elihas once worked with {Hank Pym|character-hank-pym}. He and his wife, {Catherine|character-catherine}, are killed
+      in an experiment of his. Their young daughter, {Ava|character-ghost}, lives, but it leaves her body unstable. The
+      film gives no year.
+    facts_source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Plot }
+    appears:
+      - { id: character-elihas-starr, type: flashback }
+      - { id: character-catherine, type: flashback }
+      - { id: character-ghost, type: flashback, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+      - { id: character-hank-pym, type: mentioned }
+    events:
+      - { who: character-elihas-starr, kind: dies, text: He is killed by his own experiment. }
+      - { who: character-catherine, kind: dies, text: She is killed in her husband's experiment. }
+      - { who: character-ghost, kind: becomes, text: "She lives, but the accident leaves her unstable, and in pain." }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia names the studio and the places in Georgia and San Francisco where the film was made, but not where this
+        scene was shot.
+
+  - id: film-ant-man-and-the-wasp-2018/message
+    name: '{Scott Lang|character-ant-man} gets a message from {the Quantum Realm|story-place-quantum-realm}'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 187–191, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Scott has been under house arrest for two years, for joining {the Avengers|group-avengers} in breaking
+      {the Sokovia Accords|concept-sokovia-accords}. {Hank Pym|character-hank-pym} and his daughter
+      {Hope van Dyne|character-hope-van-dyne} manage to open a way into the Realm for a moment. They think Hank's wife,
+      {Janet van Dyne|character-janet-van-dyne}, has been trapped there since 1987. Scott, who went there once, now
+      seems to hear from her, and calls Hank, though they have not been on good terms. Hope and Hank take him away,
+      and leave a large ant wearing his ankle tag, so that {Jimmy Woo|character-jimmy-woo}, the FBI agent watching him,
+      suspects nothing. The three set to work on {a tunnel|item-quantum-tunnel} steady enough to reach Janet.
+    facts_source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Plot }
+    appears:
+      - { id: character-ant-man, type: lead }
+      - { id: character-hope-van-dyne, type: lead }
+      - { id: character-hank-pym, type: lead }
+      - { id: character-jimmy-woo, type: supporting }
+      - { id: item-quantum-tunnel, type: supporting }
+      - { id: story-place-quantum-realm, type: supporting }
+      - { id: character-janet-van-dyne, type: unknown }
+      - { id: group-avengers, type: mentioned }
+      - { id: concept-sokovia-accords, type: mentioned }
+    custody:
+      - { item: item-quantum-tunnel, holder: character-hank-pym, how: created, text: "He builds it with Hope and Scott, to reach Janet." }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia names the studio and the places in Georgia and San Francisco where the film was made, but not where this
+        scene was shot.
+
+  - id: film-ant-man-and-the-wasp-2018/burch
+    name: '{A masked woman|character-ghost} steals {Hank Pym''s laboratory|item-pyms-lab}'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 187–191, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Hank|character-hank-pym}, {Hope|character-hope-van-dyne} and {Scott|character-ant-man} need a part for their
+      tunnel, and arrange to buy it from {Sonny Burch|character-sonny-burch}, who deals on the black market. Burch sees
+      what Hank's work could be worth and turns on them. In {the Wasp's suit|item-wasp-suit}, Hope fights off his men,
+      until a woman in a mask, who flickers in and out of being, attacks her. Scott tries to help, but she gets away
+      with the laboratory, shrunk to the size of a suitcase.
+    facts_source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Plot }
+    appears:
+      - { id: character-ghost, type: lead }
+      - { id: character-hope-van-dyne, type: lead }
+      - { id: character-ant-man, type: supporting }
+      - { id: character-hank-pym, type: supporting }
+      - { id: character-sonny-burch, type: supporting }
+      - { id: item-pyms-lab, type: supporting }
+      - { id: item-wasp-suit, type: supporting }
+      - { id: item-quantum-tunnel, type: mentioned }
+      - { id: character-uzman, type: guest, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+      - { id: character-anitolov, type: guest, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+      - { id: character-knox, type: guest, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+    custody:
+      - { item: item-pyms-lab, holder: character-hank-pym, how: held, text: "It is his, and he can shrink it to carry." }
+      - { item: item-wasp-suit, holder: character-hope-van-dyne, how: held, text: She wears it to fight Burch's men. }
+      - { item: item-pyms-lab, holder: character-ghost, how: taken, from: character-hank-pym, text: She escapes with it. }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia names the studio and the places in Georgia and San Francisco where the film was made, but not where this
+        scene was shot.
+
+  - id: film-ant-man-and-the-wasp-2018/foster
+    name: '{Hank Pym|character-hank-pym} asks {an old partner|character-bill-foster} for help'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 187–191, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Bill Foster gives Hank, {Hope|character-hope-van-dyne} and {Scott|character-ant-man} a way to find
+      {the laboratory|item-pyms-lab}. When they get there, the masked woman catches them and shows who she is:
+      {Ava Starr|character-ghost}, whose father, {Elihas|character-elihas-starr}, also worked with Hank. Foster comes in.
+      He says Ava is dying and in pain all the time, and they mean to cure her with energy drawn from
+      {Janet|character-janet-van-dyne}. Hank believes that would kill Janet, and the three get away with the laboratory.
+    facts_source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Plot }
+    appears:
+      - { id: character-hank-pym, type: lead }
+      - { id: character-ghost, type: lead }
+      - { id: character-bill-foster, type: supporting }
+      - { id: character-hope-van-dyne, type: supporting }
+      - { id: character-ant-man, type: supporting }
+      - { id: item-pyms-lab, type: supporting }
+      - { id: character-elihas-starr, type: mentioned }
+      - { id: character-janet-van-dyne, type: mentioned }
+    custody:
+      - { item: item-pyms-lab, holder: character-hank-pym, how: taken, from: character-ghost, text: "He gets away with it, and with Hope and Scott." }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia names the studio and the places in Georgia and San Francisco where the film was made, but not where this
+        scene was shot.
+
+  - id: film-ant-man-and-the-wasp-2018/tunnel
+    name: The tunnel reaches {Janet van Dyne|character-janet-van-dyne}
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 187–191, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Hank|character-hank-pym}, {Hope|character-hope-van-dyne} and {Scott|character-ant-man} open
+      {the tunnel|item-quantum-tunnel}, and Janet tells them exactly where to find her in
+      {the Quantum Realm|story-place-quantum-realm}. They have two hours before the Realm pulls them apart for a hundred
+      years. {Sonny Burch|character-sonny-burch} drugs Scott's partners at {X-Con Security|group-x-con-security},
+      {Luis|character-luis}, {Dave|character-dave} and {Kurt|character-kurt-goreshter}, with a truth serum, learns where
+      the three are, and tells {his man in the FBI|character-stoltz}. Luis warns Scott, who rushes home before
+      {Jimmy Woo|character-jimmy-woo} can catch him out. The FBI arrests Hank and Hope, and {Ava|character-ghost} takes
+      {the laboratory|item-pyms-lab}.
+    facts_source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Plot }
+    appears:
+      - { id: character-hank-pym, type: lead }
+      - { id: character-hope-van-dyne, type: lead }
+      - { id: character-ant-man, type: lead }
+      - { id: character-janet-van-dyne, type: supporting }
+      - { id: character-sonny-burch, type: supporting }
+      - { id: character-luis, type: supporting }
+      - { id: character-dave, type: supporting }
+      - { id: character-kurt-goreshter, type: supporting }
+      - { id: character-jimmy-woo, type: supporting }
+      - { id: character-ghost, type: supporting }
+      - { id: character-stoltz, type: guest, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+      - { id: group-x-con-security, type: supporting, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+      - { id: item-quantum-tunnel, type: supporting }
+      - { id: item-pyms-lab, type: supporting }
+      - { id: story-place-quantum-realm, type: supporting }
+    custody:
+      - { item: item-pyms-lab, holder: character-ghost, how: taken, from: character-hank-pym, text: She takes it once Hank is arrested. }
+    locations:
+      - { who: character-janet-van-dyne, place: story-place-quantum-realm }
+    membership:
+      - { who: character-ant-man, group: group-x-con-security, how: member, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+      - { who: character-luis, group: group-x-con-security, how: member, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+      - { who: character-dave, group: group-x-con-security, how: member, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+      - { who: character-kurt-goreshter, group: group-x-con-security, how: member, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia names the studio and the places in Georgia and San Francisco where the film was made, but not where this
+        scene was shot.
+
+  - id: film-ant-man-and-the-wasp-2018/rescue
+    name: '{Hank Pym|character-hank-pym} goes into the Quantum Realm for his wife'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year, as_stated: Spring 2018 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 187–191, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Scott|character-ant-man} gets Hank and {Hope|character-hope-van-dyne} out of custody, and they find
+      {the laboratory|item-pyms-lab}. While Scott and Hope keep {Ava|character-ghost} busy, Hank goes into
+      {the Realm|story-place-quantum-realm} and finds {Janet|character-janet-van-dyne} alive.
+      {Sonny Burch|character-sonny-burch} and his men chase Scott and Hope across San Francisco, and in the chase Ava
+      gets the laboratory back and starts draining Janet's energy by force. {Luis|character-luis}, {Dave|character-dave}
+      and {Kurt|character-kurt-goreshter} stop Burch's men, so that Scott and Hope can stop Ava. Hank and Janet come back
+      safely, and Janet gives Ava some of her energy of her own free will, which steadies her for now. Scott gets home in
+      time for {Jimmy Woo|character-jimmy-woo}, who has his doubts, to end his house arrest. Ava and
+      {Bill Foster|character-bill-foster} go into hiding. Burch and his men are arrested, and confess under their own
+      truth serum.
+    facts_source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Plot }
+    appears:
+      - { id: character-hank-pym, type: lead }
+      - { id: character-janet-van-dyne, type: lead }
+      - { id: character-ant-man, type: lead }
+      - { id: character-hope-van-dyne, type: lead }
+      - { id: character-ghost, type: supporting }
+      - { id: character-sonny-burch, type: supporting }
+      - { id: character-luis, type: supporting }
+      - { id: character-dave, type: supporting }
+      - { id: character-kurt-goreshter, type: supporting }
+      - { id: character-jimmy-woo, type: supporting }
+      - { id: character-bill-foster, type: supporting }
+      - { id: item-pyms-lab, type: supporting }
+      - { id: story-place-quantum-realm, type: supporting }
+      - { id: character-uzman, type: guest, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+      - { id: character-anitolov, type: guest, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+      - { id: character-knox, type: guest, source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast } }
+    events:
+      - { who: character-janet-van-dyne, kind: returns, text: Hank brings her home from the Quantum Realm after thirty years. }
+    custody:
+      - { item: item-pyms-lab, holder: character-hank-pym, how: taken, from: character-ghost, text: They find it again. }
+      - { item: item-pyms-lab, holder: character-ghost, how: taken, text: She gets hold of it again during the chase. }
+    locations:
+      - { who: character-hank-pym, place: story-place-quantum-realm }
+      - { who: character-janet-van-dyne, place: story-place-quantum-realm }
+    filming:
+      - place: place-lombard-street
+        source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Filming }
+        note: >-
+          Wikipedia says an action sequence was shot on Lombard Street. The chase across San Francisco is the only one the
+          plot we read describes, so we put it here. The same article says the film was set in San Francisco and also shot
+          around Atlanta.
+
+  - id: film-ant-man-and-the-wasp-2018/dust
+    name: '{Scott Lang|character-ant-man} is left in the Quantum Realm (mid-credits)'
+    universe: universe-earth-616
+    when: { same_time_as: film-avengers-infinity-war-2018/snap }
+    placement: fan-placed
+    source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Production }
+    note: >-
+      {Hank Pym|character-hank-pym}, {Hope van Dyne|character-hope-van-dyne} and {Janet van Dyne|character-janet-van-dyne}
+      send Scott into {the Realm|story-place-quantum-realm} to gather energy that will keep {Ava|character-ghost}
+      steady. Before they can bring him back, the other three turn to dust. No date is given in the film. Its director,
+      Peyton Reed, says the three vanish at the end of Avengers: Infinity War, so this scene takes that one's date.
+    facts_source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Plot }
+    appears:
+      - { id: character-ant-man, type: lead }
+      - { id: character-hank-pym, type: lead }
+      - { id: character-hope-van-dyne, type: lead }
+      - { id: character-janet-van-dyne, type: lead }
+      - { id: story-place-quantum-realm, type: supporting }
+      - { id: character-ghost, type: mentioned }
+    events:
+      - { who: character-hank-pym, kind: blip, text: He turns to dust while Scott is in the Quantum Realm. }
+      - { who: character-hope-van-dyne, kind: blip, text: She turns to dust while Scott is in the Quantum Realm. }
+      - { who: character-janet-van-dyne, kind: blip, text: She turns to dust while Scott is in the Quantum Realm. }
+      - { who: character-ant-man, kind: missing, text: "He is stranded in the Quantum Realm, with nobody left to bring him back." }
+    locations:
+      - { who: character-ant-man, place: story-place-quantum-realm }
+    filming:
+      unknown: true
+      note: >-
+        Wikipedia names the studio and the places in Georgia and San Francisco where the film was made, but not where this
+        scene was shot.
+
+  - id: film-ant-man-and-the-wasp-2018/drums
+    name: The ant left in Scott's place plays the drums (post-credits)
+    universe: universe-earth-616
+    when: { start: 2018, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Production }
+    note: >-
+      The giant ant that wore Scott Lang's ankle tag while he was away plays a drum solo. No source we could read dates
+      it, so it is put in the same year as the rest of the film.
+    filming:
+      unknown: true
+      note: >-
+        No source we could read says where this scene was shot.

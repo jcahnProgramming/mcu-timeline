@@ -1,0 +1,7 @@
+id: character-knox
+type: character
+name: Knox
+description: One of the men who work for Sonny Burch.
+played_by: Rob Archer
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast }
+related: [character-sonny-burch]

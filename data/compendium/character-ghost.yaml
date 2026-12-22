@@ -1,0 +1,9 @@
+id: character-ghost
+type: character
+name: Ghost
+aliases:
+  - { name: Ava Starr, revealed_by: film-ant-man-and-the-wasp-2018 }
+description: A masked woman who can pass through solid things, and flickers in and out of sight.
+played_by: Hannah John-Kamen, and RaeLynn Bratten as a child
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast }
+related: [character-bill-foster, character-hank-pym]

@@ -576,3 +576,8 @@
   name: "Wikipedia: Gamora (Marvel Cinematic Universe)"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Gamora_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-ant-man-and-the-wasp
+  name: "Wikipedia: Ant-Man and the Wasp"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp

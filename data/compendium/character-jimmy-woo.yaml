@@ -1,0 +1,8 @@
+id: character-jimmy-woo
+type: character
+name: Jimmy Woo
+description: An FBI agent who keeps watch on Scott Lang while he is under house arrest.
+emblem: { monogram: WOO }
+played_by: Randall Park
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast }
+related: [character-ant-man]

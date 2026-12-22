@@ -1,0 +1,7 @@
+id: character-stoltz
+type: character
+name: Stoltz
+description: An FBI agent under Jimmy Woo, who secretly works for Sonny Burch.
+played_by: Sean Kleier
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast }
+related: [character-sonny-burch, character-jimmy-woo]

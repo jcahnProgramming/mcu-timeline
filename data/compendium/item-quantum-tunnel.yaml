@@ -1,0 +1,6 @@
+id: item-quantum-tunnel
+type: item
+name: The quantum tunnel
+description: A machine of Hank Pym's that opens a way into the Quantum Realm.
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Plot }
+related: [story-place-quantum-realm, character-hank-pym]

@@ -1,0 +1,8 @@
+id: character-elihas-starr
+type: character
+name: Elihas Starr
+description: A scientist, and one of Hank Pym's former partners.
+emblem: { monogram: EST }
+played_by: Michael Cerveris
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast }
+related: [character-hank-pym]

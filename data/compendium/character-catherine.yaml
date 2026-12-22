@@ -1,0 +1,8 @@
+id: character-catherine
+type: character
+name: Catherine
+description: The wife of Elihas Starr.
+emblem: { monogram: CAT }
+played_by: Riann Steele
+source: { ref: source-wikipedia-ant-man-and-the-wasp, locator: Cast }
+related: [character-elihas-starr]
