@@ -103,7 +103,6 @@ export type Segment = {
   date: SegmentDate
   sameTimeAs: string | null
   placement: Placement
-  note: string | null
   crossovers: Crossover[]
 } & Citation
 
@@ -531,6 +530,11 @@ export function listUniverses(db: Database): Universe[] {
 /**
  * Every segment, or one title's: dated ones by start date, then outside time, then undated; by lane within each.
  */
+/** A segment's note, which the app reads from its title's file. */
+export function segmentNote(db: Database, segmentId: string): string | null {
+  return textOrNull(all(db, 'SELECT note FROM segments WHERE id = ?', [segmentId])[0]!, 'note')
+}
+
 export function listSegments(db: Database, titleId: string | null = null): Segment[] {
   const crossovers = crossoversBy(db, 'segment_id')
   const rows = all(
@@ -579,7 +583,6 @@ export function listSegments(db: Database, titleId: string | null = null): Segme
       date: segmentDate(row),
       sameTimeAs: textOrNull(row, 'same_time_as'),
       placement: text(row, 'placement') as Placement,
-      note: textOrNull(row, 'note'),
       crossovers: crossovers.get(text(row, 'id')) ?? [],
       ...citation(row),
     }

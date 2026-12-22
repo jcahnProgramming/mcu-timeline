@@ -35,14 +35,16 @@ Compendium entry in the same change, or else a line in [docs/compendium-terms.md
 
 | File | Holds | Fetched |
 | --- | --- | --- |
-| `core.<hash>.json` | Canon sets, universes with their numbers, titles with their canon and credits, seasons, episodes, segments with their notes, recaps, places' names, sources, and the hash of every title and place file | First, by every page |
+| `core.<hash>.json` | Canon sets, universes with their numbers, titles with their canon and credits, seasons, episodes, segments, recaps, places' names, sources, and the hash of every title and place file | First, by every page |
 | `index.<hash>.json` | Every Compendium entry and variant as a card: name, type, emblem, description, aliases, lanes, picture, and the hash of its entry file | When something first needs a Compendium name: a linked word, the Compendium, an entry, a cast list |
-| `t/<title id>.<hash>.json` | Filming places of each segment, and who is in each segment | On that title's page, or when a year panel or a segment shows them |
+| `t/<title id>.<hash>.json` | Each segment's note, its filming places, and who is in it | On that title's page, or when a year panel or a segment shows them |
 | `e/<entry id>.<hash>.json` | One entry with all its variants: story, links, related, appearances, and every event, handover, place and membership its timeline needs | On that entry's page. Pointing at or focusing a link to it fetches it early, quietly |
 | `p/<place id>.<hash>.json` | A filming place's note, where its coordinates are from, and every scene shot there | On that place's page |
 | `manifest.json` | The data's version, and core's and the index's names and sizes | Before core, past the cache |
 
 - A piece that is slow or fails says so where it is shown, with Try again, and leaves the rest of the page drawn. Use `DatabaseResult` with `what`.
+- Core holds only what the first screens draw. A segment's note is shown only in its details, so it is in its title's file:
+  draw it with `noteOf` in `shield.ts`, which hands out nothing for a hidden segment.
 - Anything worked out across entries is worked out in `split.ts`, over the whole database: a segment's cast, an entry's appearances, every
   record its timeline needs. The app never joins files to rebuild it. Counts still come from `counts.ts`.
 - To add data, add YAML as below: the build puts it in the right file. A new field means `split.ts` writes it, `files.ts` reads it, and

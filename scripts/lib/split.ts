@@ -142,6 +142,8 @@ export function splitDatabase(db: Database): Split {
     if (status === 'known') file.filming[id] = { known: locations.get(id) ?? [] }
     const cast = castOf.get(id)
     if (cast) file.cast[id] = cast.map(({ entryId, type, from }) => trimmed<TitleFile['cast'][string][number]>([entryId, type, from]))
+    const note = textOrNull(row, 'note')
+    if (note !== null) (file.notes ??= {})[id] = note
   }
   const titleHashes = new Map([...titleFiles].map(([id, file]) => [id, detail((hash) => titleFile(id, hash), file)]))
 
@@ -392,7 +394,7 @@ export function splitDatabase(db: Database): Split {
     segments: segmentRows.map((row) => ({
       id: text(row, 'id'), name: text(row, 'name'), linked: optional(textOrNull(row, 'name_linked')), watchableId: text(row, 'watchable_id'),
       part: number(row, 'part'), parts: number(row, 'parts'), universeId: text(row, 'universe_id'), date: segmentDate(row),
-      same: optional(textOrNull(row, 'same_time_as')), placement: text(row, 'placement') as 'official', note: optional(textOrNull(row, 'note')), crossovers: segmentCrossovers.get(text(row, 'id')),
+      same: optional(textOrNull(row, 'same_time_as')), placement: text(row, 'placement') as 'official', crossovers: segmentCrossovers.get(text(row, 'id')),
       cite: cite(row),
     })),
     recaps: all(

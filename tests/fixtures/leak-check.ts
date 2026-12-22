@@ -12,7 +12,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { BROWSERS, launch, type Cdp } from './measure.ts'
 import { serve } from './serve.ts'
 import { loadSplit } from './split-data.ts'
-import { filmingForSegment, listSegments, loadCatalog, loadCompendium, loadLives, type Entry } from './whole-db.ts'
+import { filmingForSegment, listSegments, loadCatalog, loadCompendium, loadLives, segmentNote, type Entry } from './whole-db.ts'
 
 const args = process.argv.slice(2)
 const flag = (name: string) => {
@@ -51,7 +51,7 @@ for (const universe of catalog.universes) show(universe.name)
 for (const recap of catalog.recaps) hide(recap.label, `${recap.id}: label`)
 for (const segment of listSegments(db)) {
   hide(segment.name, `${segment.id}: name`)
-  hide(segment.note, `${segment.id}: note`)
+  hide(segmentNote(db, segment.id), `${segment.id}: note`)
   hide(segment.locator, `${segment.id}: locator`, 8)
   for (const crossover of segment.crossovers) hide(crossover.note, `${segment.id}: crossover note`)
   const filming = filmingForSegment(db, segment.id)

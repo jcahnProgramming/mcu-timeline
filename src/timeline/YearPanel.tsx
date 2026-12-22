@@ -16,7 +16,7 @@ import { filmingOf, loadCatalog, type Segment } from '../data/queries.ts'
 import { both, useCore, useTitleDetails } from '../data/useDatabase.ts'
 import { RecapList } from '../recaps/RecapList.tsx'
 import { recapsFor } from '../recaps/recaps.ts'
-import { hidesSegment } from '../shield/shield.ts'
+import { hidesSegment, noteOf } from '../shield/shield.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { LaneCode } from './LaneCode.tsx'
@@ -47,12 +47,15 @@ function Details({ segment, hidden, id }: { segment: Segment; hidden: boolean; i
     ),
   )
   const state = both(recaps, useTitleDetails(segment.titleId)!)
+  const { shield } = useShield()
+  // The note is in the title's file too. While it loads, or if it fails, "Filmed at" below says so.
+  const note = state.status === 'ready' ? noteOf(state.data[1], segment, shield) : null
   return (
     <dl id={id} className="yp-details">
       <dt className="cap">Source</dt>
       <dd>
         <Source cite={segment} />
-        {segment.note && <p><Linked text={segment.note} /></p>}
+        {note && <p><Linked text={note} /></p>}
       </dd>
       {segment.crossovers.length > 0 && (
         <>

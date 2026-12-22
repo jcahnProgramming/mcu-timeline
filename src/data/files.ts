@@ -62,7 +62,7 @@ export type CoreFile = {
     id: string; name: string; linked?: string; watchableId: string; part: number; parts: number; universeId: string; date: SegmentDate
     /** The segment its date is copied from. */
     same?: string
-    placement: Placement; note?: string; crossovers?: { universeId: string; note: string }[]; cite: Cite
+    placement: Placement; crossovers?: { universeId: string; note: string }[]; cite: Cite
   }[]
   recaps: Recap[]
   aliases: [old: string, now: string][]
@@ -86,6 +86,8 @@ export type IndexFile = { entries: IndexEntry[] }
 export type TitleFile = {
   filming: Record<string, { unknown: string } | { known: [place: string, depicts: string | null, note: string | null, cite: Cite][] }>
   cast: Record<string, [entry: string, type: AppearanceType, travelledFrom?: string][]>
+  /** Each segment's note, with its {text|id} links. Only a detail page shows it, so it isn't in core. */
+  notes?: Record<string, string>
 }
 
 /** An entry's file: the rest of the entry and its variants, and everything that happens to them or in them. */
@@ -176,7 +178,7 @@ export function readCore(file: CoreFile): Core {
       episode: season === null ? null : { season: season.number, number: watchable.number!, name: watchable.name },
       universeId: universe.id, universeName: universe.name, universeDesignation: universe.designation?.name ?? null,
       canonSet: title.set, canonStatus: title.canon[0],
-      date: one.date, sameTimeAs: one.same ?? null, placement: one.placement, note: one.note ?? null, crossovers: crossovers(one.crossovers),
+      date: one.date, sameTimeAs: one.same ?? null, placement: one.placement, crossovers: crossovers(one.crossovers),
       ...citation(sources, one.cite),
     }
   })
@@ -249,6 +251,8 @@ export type TitleDetails = {
   filming: ReadonlyMap<string, Filming>
   /** Who and what is in each segment, in the order it was entered. */
   cast: ReadonlyMap<string, CastMember[]>
+  /** Each segment's note. Draw it through `noteOf` in shield.ts, never straight from here. */
+  notes: ReadonlyMap<string, string>
 }
 
 export function readTitle(file: TitleFile, core: Core): TitleDetails {
@@ -266,6 +270,7 @@ export function readTitle(file: TitleFile, core: Core): TitleDetails {
           },
     ])),
     cast: new Map(Object.entries(file.cast).map(([id, list]) => [id, list.map(([entry, type, from]): CastMember => ({ id: entry, type, travelledFrom: from ?? null }))])),
+    notes: new Map(Object.entries(file.notes ?? {})),
   }
 }
 

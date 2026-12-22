@@ -1,6 +1,7 @@
 // The spoiler shield's rules. Hidden text is taken out here, before anything is drawn, so it is never in the page: not for
 // a screen reader, not in a label or tooltip, not for "find in page". Never hide text with CSS instead.
 import type { Emblem } from '../compendium/emblem.ts'
+import type { TitleDetails } from '../data/files.ts'
 import type { AppearanceType, CastMember, Compendium, Entry, Filming, FullEntry, Recap, Segment, Watchable } from '../data/queries.ts'
 
 export type Shield = {
@@ -47,11 +48,14 @@ export function shieldSegment(segment: Segment, shield: Shield): Segment {
     ...segment,
     name: partName(segment),
     linkedName: partName(segment),
-    note: null,
     locator: null,
     crossovers: segment.crossovers.map((crossover) => ({ ...crossover, note: '' })),
   }
 }
+
+/** A segment's note, from its title's file: none while the segment is hidden. */
+export const noteOf = (details: Pick<TitleDetails, 'notes'>, segment: Segment, shield: Shield): string | null =>
+  hidesSegment(shield, segment) ? null : details.notes.get(segment.id) ?? null
 
 /** The same array when the shield is off, so the timeline isn't laid out again for nothing. */
 export const shieldSegments = (segments: Segment[], shield: Shield) =>

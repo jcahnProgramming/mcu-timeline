@@ -288,7 +288,7 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
   assert.equal(deadpool[0]!.variants.length, 20)
   const hidden = appearancesOf(shieldFullEntry(full('item-tesseract'), shield(), names), segments, shield())
   assert.equal(hidden.length, 19)
-  assert.ok(hidden.every(({ segment }) => segment.note === null && /part \d+ of \d+/.test(segment.name)))
+  assert.ok(hidden.every(({ segment }) => /part \d+ of \d+/.test(segment.name)))
 })
 
 // Pictures. None ship, so these use one drawn here: plain stripes.

@@ -118,11 +118,13 @@ test('every entry makes a timeline, and every tag and shape on it has words', ()
 const titleNames = [...real.watchables.map(({ titleName }) => titleName), ...real.universes.map(({ name }) => name)]
 
 /** Every word of the data that one segment gives away. */
+const noteOfSegment = ({ id, titleId }: { id: string; titleId: string }) => real.loaded.title(titleId).notes.get(id) ?? null
+
 function secretsIn(segmentId: string, owner: Entry): string[] {
   const segment = real.segments.find(({ id }) => id === segmentId)!
   const about = new Set([owner.id, ...owner.variants.map(({ id }) => id)])
   return [
-    segment.name, segment.note,
+    segment.name, noteOfSegment(segment),
     ...real.lives.events.filter((one) => one.segmentId === segmentId).map(({ text }) => text),
     ...real.lives.custody.filter((one) => one.segmentId === segmentId).flatMap(({ text, orderNote }) => [text, orderNote]),
     ...real.lives.custody.filter((one) => one.segmentId === segmentId && about.has(one.itemId))
@@ -144,7 +146,7 @@ test('nothing hidden is left in a timeline: no name, event, holder, handover or 
       const shown = real.segments.filter((segment) => !hidesSegment(shield, segment))
       const open = new Set(shown.flatMap(({ id }) => secretsIn(id, entry)))
       // Someone can be named in the words of a part that is shown, and hold the thing in a part that isn't.
-      const openWords = shown.map(({ name, note }) => `${name} ${note ?? ''}`).join(' ')
+      const openWords = shown.map((segment) => `${segment.name} ${noteOfSegment(segment) ?? ''}`).join(' ')
       const segmentIds = new Set(rows.flatMap(({ items }) => items.flatMap(({ segment }) => (segment ? [segment.id] : []))))
       for (const id of segmentIds) {
         if (!hidesSegment(shield, real.segments.find((segment) => segment.id === id)!)) continue

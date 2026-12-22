@@ -24,7 +24,7 @@ import {
 import { RecapList } from '../recaps/RecapList.tsx'
 import { recapsForAll } from '../recaps/recaps.ts'
 import { both, itself, useCompendium, useCore, useTitleDetails } from '../data/useDatabase.ts'
-import { hidesSegment, shieldSegments, shownInSegment, watchableName } from '../shield/shield.ts'
+import { hidesSegment, noteOf, shieldSegments, shownInSegment, watchableName } from '../shield/shield.ts'
 import { Reveal, RevealArea, ShieldedNote } from '../shield/Reveal.tsx'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { LaneCode } from '../timeline/LaneCode.tsx'
@@ -196,7 +196,8 @@ function TitleView({ id, catalog, items, segments, story, facts: about }: Loaded
                 </thead>
                 <tbody role="rowgroup">
                   {shown.map((segment) => (
-                    <Part key={segment.id} segment={segment} hidden={hidesSegment(shield, segment)} ofMany={!single} />
+                    <Part key={segment.id} segment={segment} hidden={hidesSegment(shield, segment)} ofMany={!single}
+                      note={details.status === 'ready' ? noteOf(details.data, segment, shield) : details} />
                   ))}
                 </tbody>
               </table>
@@ -423,8 +424,11 @@ function Episodes({ items, level, watching }: { items: Watchable[]; level: 'titl
   )
 }
 
-/** `segment` has been through the shield already, so a hidden one has its stand-in name and no notes. */
-function Part({ segment, hidden, ofMany }: { segment: Segment; hidden: boolean; ofMany: boolean }) {
+/** `segment` has been through the shield already, so a hidden one has its stand-in name. Its note is in the title's file,
+ * which may still be on its way: `note` is then that file's state. */
+function Part({ segment, hidden, ofMany, note }: {
+  segment: Segment; hidden: boolean; ofMany: boolean; note: string | null | Exclude<ReturnType<typeof useTitleDetails> & {}, { status: 'ready' }>
+}) {
   const precision = formatPrecision(segment.date)
   const approximate = segment.date.kind === 'dated' && segment.date.approximate
   return (
@@ -449,7 +453,13 @@ function Part({ segment, hidden, ofMany }: { segment: Segment; hidden: boolean; 
       <td role="cell">
         <span className="cell-label" aria-hidden="true">Placement</span>
         <span className={`placement placement-${placementLook(segment.placement)}`}>{placementName(segment.placement)}</span>
-        {segment.note && <span className="cell-sub"><Linked text={segment.note} /></span>}
+        {typeof note === 'string' && <span className="cell-sub"><Linked text={note} /></span>}
+        {note !== null && typeof note === 'object' && note.status === 'loading' && <span className="cell-sub muted">Loading the note…</span>}
+        {note !== null && typeof note === 'object' && note.status === 'failed' && (
+          <span className="cell-sub">
+            The note didn’t load: {note.error.message} <button type="button" className="text-button" onClick={note.retry}>Try again</button>
+          </span>
+        )}
         {segment.crossovers.map(({ universeId, universeName, note }) => (
           <span key={universeId} className="cell-sub">Crosses with <b>{universeName}</b>{note && `: ${note}`}</span>
         ))}

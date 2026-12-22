@@ -120,7 +120,6 @@ export type Segment = {
   /** Set when its date is another segment's: the same moment, seen again. The date above is that one's. */
   sameTimeAs: string | null
   placement: Placement
-  note: string | null
   crossovers: Crossover[]
 } & Citation
 

@@ -65,9 +65,10 @@ for (const [name, load] of sets) {
     assert.deepEqual(summarizeData(core), whole.summarizeData(db))
   })
 
-  test(`${name}: where each segment was filmed, and what was filmed at each place`, () => {
+  test(`${name}: each segment's note and where it was filmed, and what was filmed at each place`, () => {
     for (const segment of listSegments(core)) {
       assert.deepEqual(filmingOf(data.title(segment.titleId).filming, segment.id), whole.filmingForSegment(db, segment.id), segment.id)
+      assert.equal(data.title(segment.titleId).notes.get(segment.id) ?? null, whole.segmentNote(db, segment.id), segment.id)
     }
     for (const id of core.places.keys()) {
       assert.deepEqual(data.place(id).place, whole.placeDetail(db, id), id)

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { filmingOf, listSegments, loadCatalog } from '../src/data/queries.ts'
 import { miniColumns } from '../src/pages/miniAxis.ts'
-import { coveredBy, isHidden, partName, shieldFilming, shieldSegment, shieldSegments, type Shield } from '../src/shield/shield.ts'
+import { coveredBy, isHidden, noteOf, partName, shieldFilming, shieldSegment, shieldSegments, type Shield } from '../src/shield/shield.ts'
 import { loadSplit } from './fixtures/split-data.ts'
 
 const loaded = await loadSplit(join(import.meta.dirname, '..', 'data'))
@@ -16,9 +16,13 @@ const shield = (change: Partial<Shield> = {}): Shield => ({ on: true, watched: n
 test('nothing about a hidden segment’s story is left in it', () => {
   for (const segment of segments) {
     const shown = JSON.stringify({ ...shieldSegment(segment, shield()), id: '' })
-    for (const secret of [segment.name, segment.note, segment.locator, ...segment.crossovers.map(({ note }) => note)]) {
+    for (const secret of [segment.name, segment.locator, ...segment.crossovers.map(({ note }) => note)]) {
       if (secret) assert.ok(!shown.includes(JSON.stringify(secret).slice(1, -1)), `${segment.id}: ${secret}`)
     }
+    // The note is in the title's file, and only noteOf hands it out.
+    const details = loaded.title(segment.titleId)
+    assert.equal(noteOf(details, segment, shield()), null, segment.id)
+    assert.equal(noteOf(details, segment, shield({ on: false })), details.notes.get(segment.id) ?? null)
     const filming = filmingOf(loaded.title(segment.titleId).filming, segment.id)
     const where = JSON.stringify(shieldFilming(filming, true))
     const secrets = filming.status === 'unknown' ? [filming.note]
