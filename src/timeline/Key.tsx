@@ -9,7 +9,7 @@ export function Key({ present }: { present: number }) {
         <li><span className="key-range" />Year range</li>
         <li><span className="key-short-range" />Short range, with its years</li>
         <li><span className="key-single" />Single year</li>
-        <li><span className="key-fan" /><span className="key-single key-single-fan" />Fan-placed: a reasoned guess, not Marvel’s date</li>
+        <li><span className="key-fan" /><span className="key-single key-single-fan" />Fan-placed or disputed: not Marvel’s date</li>
         <li><span className="key-approximate">≈</span>Approximate: somewhere in this window</li>
         <li><span className="key-crossover" />Crossover between universes, from the dot to the ring</li>
         <li><span className="key-break mono">//</span>The scale changes</li>
@@ -30,13 +30,14 @@ export function CalmKey({ spine }: { spine: boolean }) {
         ) : (
           <>
             <li><span className="calm-bar" />One segment. The number under a year is how many it has</li>
-            <li><span className="calm-bar calm-fan-placed" />Fan-placed: a reasoned guess, not Marvel’s date</li>
+            <li><span className="calm-bar calm-fan-placed" />Fan-placed or disputed: not Marvel’s date</li>
             <li><span className="calm-bar calm-approximate" />Approximate: somewhere in this window</li>
             <li><span className="calm-band">1943–1945</span>A long story, over every year it is in</li>
           </>
         )}
         <li><span className="placement placement-official">Official</span>Dated by Marvel</li>
         <li><span className="placement placement-fan-placed">Fan-placed</span>Dated by reasoning, with the reasons in its details</li>
+        <li><span className="placement placement-fan-placed">Disputed</span>Sources disagree, and its details say who says what</li>
       </ul>
     </div>
   )

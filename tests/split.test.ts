@@ -15,6 +15,7 @@ import { buildTimeline, type World } from '../src/entity/model.ts'
 import { shieldEntry, shieldFullEntry, shownInSegment, type Shield } from '../src/shield/shield.ts'
 import { writeBusyData, BUSY_CHARACTER, BUSY_ITEM } from './fixtures/busy-entries.ts'
 import { fullScale } from './fixtures/full-scale.ts'
+import { writeHeistData } from './fixtures/heist-data.ts'
 import { castOfAll, loadSplit, type Loaded } from './fixtures/split-data.ts'
 import * as whole from './fixtures/whole-db.ts'
 
@@ -45,6 +46,8 @@ const ON: Shield = { ...OFF, on: true }
 const sets: [name: string, load: () => Promise<Loaded>][] = [
   ['the real data', () => loadSplit(realData)],
   ['the busy fixture', () => loadSplit(join(temp, 'data'))],
+  ['the heist fixture', () => loadSplit(writeHeistData(realData, join(temp, 'heist')))],
+  ['a made-up tenth of the full scale, from the heist fixture', () => loadSplit(checkedFirstHand(fullScale(loadDataset(writeHeistData(realData, join(temp, 'heist-scale'))), 12, 60, 500)))],
   // Small enough to test, made the way the full-scale one is: copies of every title and entry with other ids. Nothing real is
   // checked first-hand yet, so here every other citation is, to see those fields through the files too.
   ['a made-up tenth of the full scale', () => loadSplit(checkedFirstHand(fullScale(loadDataset(realData), 12, 60, 500)))],

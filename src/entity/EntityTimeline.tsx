@@ -71,7 +71,7 @@ function View({ entry, model }: { entry: Entry; model: Model }) {
   ]
   const ofMarks = model.rows[0]!.kind === 'marks'
   const shownRows = chosen.map((row) =>
-    row.kind === 'marks' && hiddenTypes.size > 0 ? { ...row, items: row.items.filter(({ shape }) => shape === null || !hiddenTypes.has(shape)) } : row)
+    row.kind === 'marks' && hiddenTypes.size > 0 ? { ...row, items: row.items.filter(({ shape }) => shape === null || shape === 'told' || !hiddenTypes.has(shape)) } : row)
   const rows = phone ? [...shownRows.filter(({ kind }) => kind === 'marks').slice(0, MOST_COLUMNS), ...shownRows.filter(({ kind }) => kind === 'band')] : shownRows
   const types = typesIn(chosen)
 
@@ -226,7 +226,7 @@ function View({ entry, model }: { entry: Entry; model: Model }) {
           )}
         </EntityPlot>
       )}
-      <KeyRow shapes={typesIn(rows).map(({ type }) => type)} tags={tags} spans={spans} of={entry.type} hidden={used.some(({ hidden, span }) => hidden && span === null)} />
+      <KeyRow shapes={typesIn(rows).map(({ type }) => type)} tags={tags} spans={spans} of={entry.type} hidden={used.some(({ hidden, span }) => hidden && span === null)} told={used.some(({ shape }) => shape === 'told')} />
       <Foot entry={entry} model={model} shown={extras} />
       <Meanings terms={['segment', 'variant', 'universe', 'lane', 'approximate', 'outside-time', 'undated', 'unchecked']} />
     </section>
@@ -261,7 +261,7 @@ function Foot({ entry, model, shown }: { entry: Entry; model: Model; shown: Read
   const lines = [
     others && !shown.has('others') && `Showing the main version only. ${countLabel(others.rows.length, 'other')} can be added.`,
     model.rows[0]!.kind === 'band' && entry.type === 'item' && 'The band is who had it, and each tag is how it changed hands. Where no title entered so far says, it is left unknown.',
-    model.rows[0]!.kind === 'band' && entry.type !== 'item' && 'Each band covers the parts we know of. The years between are unknown, unless a part says nothing changed.',
+    model.rows[0]!.kind === 'band' && entry.type !== 'item' && 'Each band covers the parts we know of. The years between are unknown, unless a part says nothing changed, or that they had vanished.',
     model.noCustody && 'Nobody has entered who had it yet.',
     model.unnamed > 0 && `${model.unnamed} more can’t be named until you tick the titles they are in.`,
   ].filter(Boolean)

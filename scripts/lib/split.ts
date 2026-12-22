@@ -6,9 +6,9 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { Database, SqlValue } from 'sql.js'
 import type {
-  CoreFile, Cite, EntryFile, IndexEntry, IndexFile, PlaceFile, TitleFile,
+  CoreFile, Cite, EntryFile, IndexEntry, IndexFile, PlaceFile, TitleFile, VisitOf,
 } from '../../src/data/files.ts'
-import { entryFile, placeFile, titleFile } from '../../src/data/files.ts'
+import { entryFile, placeFile, titleFile, trimmed } from '../../src/data/files.ts'
 import { SCHEMA_VERSION, type Manifest } from '../../src/data/manifest.ts'
 import type { SegmentDate } from '../../src/data/formatDate.ts'
 import type { CanonStatus } from '../../src/data/kinds.ts'
@@ -122,10 +122,13 @@ export function splitDatabase(db: Database): Split {
   )
   const appearances = all(
     db,
-    `SELECT a.segment_id, a.entry_id, a.type
+    `SELECT a.segment_id, a.entry_id, a.type, a.travelled_from
        FROM appearances a JOIN segments g ON g.id = a.segment_id JOIN watchables w ON w.id = g.watchable_id
       ORDER BY ${STORY_ORDER}, a.segment_id, a.position`,
-  ).map((row) => ({ segmentId: text(row, 'segment_id'), entryId: text(row, 'entry_id'), type: text(row, 'type') as AppearanceType }))
+  ).map((row) => ({
+    segmentId: text(row, 'segment_id'), entryId: text(row, 'entry_id'), type: text(row, 'type') as AppearanceType,
+    from: optional(textOrNull(row, 'travelled_from')),
+  }))
   const castOf = Map.groupBy(appearances, ({ segmentId }) => segmentId)
 
   const titleFiles = new Map<string, TitleFile>()
@@ -138,7 +141,7 @@ export function splitDatabase(db: Database): Split {
     if (status === 'unknown') file.filming[id] = { unknown: text(row, 'filming_note') }
     if (status === 'known') file.filming[id] = { known: locations.get(id) ?? [] }
     const cast = castOf.get(id)
-    if (cast) file.cast[id] = cast.map(({ entryId, type }) => [entryId, type])
+    if (cast) file.cast[id] = cast.map(({ entryId, type, from }) => trimmed<TitleFile['cast'][string][number]>([entryId, type, from]))
   }
   const titleHashes = new Map([...titleFiles].map(([id, file]) => [id, detail((hash) => titleFile(id, hash), file)]))
 
@@ -182,6 +185,7 @@ export function splitDatabase(db: Database): Split {
     (row) => ({ kind: text(row, 'kind') as 'marvel', label: text(row, 'label'), url: text(row, 'url'), checkedOn: text(row, 'checked_on') }),
   )
   const related = groupBy(all(db, 'SELECT entry_id, related_id FROM related_entries ORDER BY entry_id, position'), 'entry_id', (row) => text(row, 'related_id'))
+  const introductions = groupBy(all(db, 'SELECT entry_id, watchable_id FROM entry_introductions ORDER BY entry_id, position'), 'entry_id', (row) => text(row, 'watchable_id'))
   const appearancesOf = Map.groupBy(appearances, ({ entryId }) => entryId)
 
   // What happens, across everything. Each entry's file takes the part its timeline reads (src/entity/model.ts).
@@ -192,31 +196,40 @@ export function splitDatabase(db: Database): Split {
     const kind = textOrNull(row, `${column}_kind`)
     return kind === 'entry' ? text(row, `${column}_id`) : kind
   }
-  const events = inStoryOrder('life_events', 'f.entry_id, f.kind, f.text, f.to_universe_id').map((row): EntryFile['lives']['events'][number] => [
-    text(row, 'segment_id'), text(row, 'entry_id'), text(row, 'kind') as 'dies', text(row, 'text'), textOrNull(row, 'to_universe_id'), cite(row),
-  ])
-  const custody = all(db, `SELECT f.*, ${CITED} FROM custody f ORDER BY f.item_id, f.position`).map((row): EntryFile['lives']['custody'][number] => [
+  const events = inStoryOrder('life_events', 'f.entry_id, f.kind, f.text, f.to_universe_id, f.travelled_from, f.at_segment_id')
+    .map((row) => trimmed<EntryFile['lives']['events'][number]>([
+      text(row, 'segment_id'), text(row, 'entry_id'), text(row, 'kind') as 'dies', text(row, 'text'), textOrNull(row, 'to_universe_id'), cite(row),
+      textOrNull(row, 'travelled_from'), optional(textOrNull(row, 'at_segment_id')),
+    ]))
+  const visitOf = (row: Row): VisitOf | undefined => {
+    const visit: VisitOf = {
+      i: optional(textOrNull(row, 'item_travelled_from')), h: optional(textOrNull(row, 'holder_travelled_from')), f: optional(textOrNull(row, 'from_travelled_from')),
+    }
+    return Object.values(visit).some((one) => one !== undefined) ? visit : undefined
+  }
+  const custody = all(db, `SELECT f.*, ${CITED} FROM custody f ORDER BY f.item_id, f.position`).map((row) => trimmed<EntryFile['lives']['custody'][number]>([
     text(row, 'segment_id'), text(row, 'item_id'), party(row, 'holder')!, text(row, 'how') as 'held', party(row, 'from'), textOrNull(row, 'text'),
-    textOrNull(row, 'order_note'), cite(row),
-  ])
-  const storyLocations = inStoryOrder('story_locations', 'f.entry_id, f.place_id').map((row): EntryFile['lives']['locations'][number] => [
-    text(row, 'segment_id'), text(row, 'entry_id'), text(row, 'place_id'), cite(row),
-  ])
-  const memberships = inStoryOrder('memberships', 'f.entry_id, f.group_id, f.how').map((row): EntryFile['lives']['memberships'][number] => [
-    text(row, 'segment_id'), text(row, 'entry_id'), text(row, 'group_id'), text(row, 'how') as 'member', cite(row),
-  ])
+    textOrNull(row, 'order_note'), cite(row), visitOf(row),
+  ]))
+  const storyLocations = inStoryOrder('story_locations', 'f.entry_id, f.place_id, f.travelled_from').map((row) => trimmed<EntryFile['lives']['locations'][number]>([
+    text(row, 'segment_id'), text(row, 'entry_id'), text(row, 'place_id'), cite(row), optional(textOrNull(row, 'travelled_from')),
+  ]))
+  const memberships = inStoryOrder('memberships', 'f.entry_id, f.group_id, f.how, f.travelled_from').map((row) => trimmed<EntryFile['lives']['memberships'][number]>([
+    text(row, 'segment_id'), text(row, 'entry_id'), text(row, 'group_id'), text(row, 'how') as 'member', cite(row), optional(textOrNull(row, 'travelled_from')),
+  ]))
   const origins = all(db, `SELECT f.*, ${CITED} FROM variant_origins f ORDER BY f.entry_id`).map((row): EntryFile['lives']['origins'][number] => [
     text(row, 'entry_id'), text(row, 'from_id'), text(row, 'segment_id'), text(row, 'kind') as 'branch', cite(row),
   ])
-  const appearanceSources = all(db, `SELECT f.segment_id, f.entry_id, ${CITED} FROM appearances f WHERE f.source_id IS NOT NULL`)
-    .map((row): EntryFile['lives']['sources'][number] => [text(row, 'segment_id'), text(row, 'entry_id'), cite(row)])
+  const appearanceSources = all(db, `SELECT f.segment_id, f.entry_id, f.travelled_from, ${CITED} FROM appearances f WHERE f.source_id IS NOT NULL`)
+    .map((row) => trimmed<EntryFile['lives']['sources'][number]>([text(row, 'segment_id'), text(row, 'entry_id'), cite(row), optional(textOrNull(row, 'travelled_from'))]))
   const byEntry = <T extends unknown[]>(rows: T[], at: number) => Map.groupBy(rows, (row) => row[at] as string)
   const custodyOf = byEntry(custody, 1)
   const locationsAt = byEntry(storyLocations, 2)
   const membersOf = byEntry(memberships, 2)
   const originsOf = byEntry(origins, 0)
   const sourcesOf = byEntry(appearanceSources, 1)
-  const eventsIn = Map.groupBy(events, ([segment, entry]) => `${segment} ${entry}`)
+  // An event a later title tells of is drawn where it happened.
+  const eventsIn = Map.groupBy(events, ([segment, entry, , , , , , at]) => `${at ?? segment} ${entry}`)
 
   // Where each entry or variant is from, and the canon sets of what it is in. A variant's own universe, if its file gives one;
   // otherwise every universe a segment it is really in is set in. Being talked about doesn't make a home.
@@ -252,7 +265,7 @@ export function splitDatabase(db: Database): Split {
       id, type: text(row, 'type') as IndexEntry['type'], sub: optional(textOrNull(row, 'subtype')) as IndexEntry['sub'], name: text(row, 'name'),
       desc: text(row, 'description'), descBy: optional(textOrNull(row, 'description_watchable_id')), aka: aliases.get(id),
       uni: optional(textOrNull(row, 'universe_id')), em: [text(row, 'monogram'), text(row, 'pattern'), text(row, 'lane')], img,
-      intro: optional(textOrNull(row, 'introduced_watchable_id')), promoted: number(row, 'promoted') === 1 ? 1 : undefined, ...placesOf(row),
+      intro: introductions.get(id), promoted: number(row, 'promoted') === 1 ? 1 : undefined, ...placesOf(row),
       variants: listOrNone(variants),
     }
   }
@@ -265,7 +278,7 @@ export function splitDatabase(db: Database): Split {
       const row = rowById.get(id)!
       own[id] = {
         by: optional(textOrNull(row, 'played_by')), bio: bios.get(id), links: links.get(id), rel: related.get(id), cite: cite(row),
-        app: listOrNone((appearancesOf.get(id) ?? []).map(({ segmentId, type }): [string, AppearanceType] => [segmentId, type])),
+        app: listOrNone((appearancesOf.get(id) ?? []).map(({ segmentId, type, from }) => trimmed<[string, AppearanceType, string?]>([segmentId, type, from]))),
       }
     }
     const every = <T>(map: Map<string, T[]>) => ids.flatMap((id) => map.get(id) ?? [])
@@ -287,7 +300,7 @@ export function splitDatabase(db: Database): Split {
         sources: every(sourcesOf),
       },
       cast: [...people].flatMap((who) => (appearancesOf.get(who) ?? []).filter(({ segmentId }) => there.has(segmentId))
-        .map(({ segmentId, type }): EntryFile['cast'][number] => [who, segmentId, type])),
+        .map(({ segmentId, type, from }) => trimmed<EntryFile['cast'][number]>([who, segmentId, type, from]))),
     }
     entry.h = detail((hash) => entryFile(entry.id, hash), file)
   }
@@ -313,12 +326,13 @@ export function splitDatabase(db: Database): Split {
             (SELECT count(*) FROM sources) AS sources,
             (SELECT count(*) FROM entries WHERE parent_id IS NOT NULL) AS variants,
             (SELECT count(*) FROM segments WHERE placement = 'official') AS official,
-            (SELECT count(*) FROM segments WHERE placement = 'fan-placed') AS fan_placed`,
+            (SELECT count(*) FROM segments WHERE placement = 'fan-placed') AS fan_placed,
+            (SELECT count(*) FROM segments WHERE placement = 'disputed') AS disputed`,
   )
   const count = (column: string) => number(counts!, column)
   const summary: DataSummary = {
     titles: count('titles'), episodes: count('episodes'), segments: count('segments'), universes: count('universes'), places: count('places'),
-    sources: count('sources'), variants: count('variants'), official: count('official'), fanPlaced: count('fan_placed'),
+    sources: count('sources'), variants: count('variants'), official: count('official'), fanPlaced: count('fan_placed'), disputed: count('disputed'),
   }
   const core: CoreFile = {
     sources: Object.fromEntries(all(db, 'SELECT id, name, url FROM sources ORDER BY id').map((row) => [text(row, 'id'), [text(row, 'name'), textOrNull(row, 'url')]])),
@@ -378,7 +392,7 @@ export function splitDatabase(db: Database): Split {
     segments: segmentRows.map((row) => ({
       id: text(row, 'id'), name: text(row, 'name'), linked: optional(textOrNull(row, 'name_linked')), watchableId: text(row, 'watchable_id'),
       part: number(row, 'part'), parts: number(row, 'parts'), universeId: text(row, 'universe_id'), date: segmentDate(row),
-      placement: text(row, 'placement') as 'official', note: optional(textOrNull(row, 'note')), crossovers: segmentCrossovers.get(text(row, 'id')),
+      same: optional(textOrNull(row, 'same_time_as')), placement: text(row, 'placement') as 'official', note: optional(textOrNull(row, 'note')), crossovers: segmentCrossovers.get(text(row, 'id')),
       cite: cite(row),
     })),
     recaps: all(

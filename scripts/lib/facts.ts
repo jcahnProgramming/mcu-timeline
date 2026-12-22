@@ -19,6 +19,18 @@ type Compendium = {
 const entryOf = (id: string) => id.split('/')[0]!
 const isHolder = (id: string | undefined): id is string => id !== undefined && id !== 'nobody' && id !== 'unknown'
 
+/** Who someone is in one segment: themselves, or themselves visiting from another year. The two can be there together. */
+export const visitorKey = (id: string, travelledFrom: string | undefined) => (travelledFrom === undefined ? id : `${id} from ${travelledFrom}`)
+const visitorName = (id: string, travelledFrom: string | undefined) => (travelledFrom === undefined ? `"${id}"` : `"${id}" visiting from "${travelledFrom}"`)
+
+/** A custody record's chain: the item itself, or the item visiting another year, whose records are kept apart. */
+export const chainOf = (c: Custody) => visitorKey(c.item, c.travelled_from?.item)
+/** Who has it, told apart from themselves visiting from another year. */
+export const holderKey = (c: Pick<Custody, 'holder' | 'travelled_from'>) => visitorKey(c.holder, c.travelled_from?.holder)
+
+/** A segment named by a fact, to be checked once every segment is known: a visitor's starting point, or when an event happened. */
+export type SegmentLink = { kind: 'travelled' | 'at'; id: string; segment: string; where: string }
+
 /** The earliest and latest day a segment could mean, as numbers that compare. Null when it has no date. */
 function window(when: Segment['when']): { start: number; end: number } | null {
   if (!('start' in when)) return null
@@ -30,12 +42,21 @@ function window(when: Segment['when']): { start: number; end: number } | null {
   }
 }
 
-/** Everyone and everything in a segment, including the entry about the universe it is set in. */
-export function checkFacts({ file, at, segment: s }: PlacedSegment, compendium: Compendium, fail: Fail): Set<string> {
+/**
+ * Everyone and everything in a segment, including the entry about the universe it is set in, and the other segments its facts
+ * name, for validate.ts to check once it has them all.
+ */
+export function checkFacts(
+  { file, at, segment: s }: PlacedSegment, compendium: Compendium, fail: Fail,
+): { ids: Set<string>; links: SegmentLink[] } {
   const { entryById, entryIds, entryOfUniverse, universeIds, checkCitation } = compendium
   const setting = entryOfUniverse.get(s.universe)
   if (s.facts_source) checkCitation(file, s.facts_source, null, `${at}.facts_source`)
   const inIt = new Set<string>()
+  const links: SegmentLink[] = []
+  const travelled = (id: string, segment: string | undefined, where: string) => {
+    if (segment !== undefined) links.push({ kind: 'travelled', id, segment, where })
+  }
 
   const checkRef = (id: string, where: string): boolean => {
     const variants = entryById.get(id)?.variants ?? []
@@ -44,25 +65,32 @@ export function checkFacts({ file, at, segment: s }: PlacedSegment, compendium: 
     else return true
     return false
   }
-  s.appears.forEach(({ id, source }, i) => {
+  s.appears.forEach(({ id, source, travelled_from: from }, i) => {
     const where = `${at}.appears[${i}]`
     checkRef(id, `${where}.id`)
     if (source) checkCitation(file, source, null, `${where}.source`)
-    if (inIt.has(id)) fail(file, `${where}.id`, `"${id}" is listed twice`)
+    const key = visitorKey(id, from)
+    if (inIt.has(key)) fail(file, `${where}.id`, `${visitorName(id, from)} is listed twice${from === undefined ? '; if one of them is visiting from another year, give it "travelled_from"' : ''}`)
     if (setting === id) fail(file, `${where}.id`, `"${id}" is the universe this segment is set in, so it already counts`)
-    inIt.add(id)
+    if (from === s.id) fail(file, `${where}.travelled_from`, 'is this segment itself; name the segment they set off from')
+    travelled(id, from, `${where}.travelled_from`)
+    inIt.add(key)
   })
   if (setting) inIt.add(setting)
 
-  /** A fact has to be about something in this segment. */
-  const present = (id: string, where: string) => {
-    if (checkRef(id, where) && !inIt.has(id)) fail(file, where, `"${id}" is not in this segment; list it under "appears" first`)
+  /** A fact has to be about something in this segment, and about the same one: the visitor or the one who lives here. */
+  const present = (id: string, where: string, from?: string) => {
+    if (checkRef(id, where) && !inIt.has(visitorKey(id, from))) {
+      fail(file, where, `${visitorName(id, from)} is not in this segment; list it under "appears"${from === undefined ? '' : ' with the same "travelled_from"'} first`)
+    }
   }
   const typeOf = (id: string) => entryById.get(entryOf(id))?.type
 
   s.events.forEach((event, i) => {
     const where = `${at}.events[${i}]`
-    present(event.who, `${where}.who`)
+    present(event.who, `${where}.who`, event.travelled_from)
+    if (event.at === s.id) fail(file, `${where}.at`, 'is this segment itself; leave "at" out')
+    if (event.at !== undefined) links.push({ kind: 'at', id: event.who, segment: event.at, where: `${where}.at` })
     const type = typeOf(event.who)
     const kinds: readonly string[] = type && type in EVENT_KINDS ? EVENT_KINDS[type as keyof typeof EVENT_KINDS] : []
     if (type && !kinds.includes(event.kind)) {
@@ -75,46 +103,60 @@ export function checkFacts({ file, at, segment: s }: PlacedSegment, compendium: 
   const last = new Map<string, Custody>()
   s.custody.forEach((c, i) => {
     const where = `${at}.custody[${i}]`
-    present(c.item, `${where}.item`)
+    const visit = c.travelled_from ?? {}
+    present(c.item, `${where}.item`, visit.item)
     if (typeOf(c.item) && typeOf(c.item) !== 'item') fail(file, `${where}.item`, `"${c.item}" is not an item`)
+    for (const field of ['item', 'holder', 'from'] as const) {
+      if (visit[field] === s.id) fail(file, `${where}.travelled_from.${field}`, 'is this segment itself; name the segment it set off from')
+      if (field === 'item' || isHolder(c[field])) travelled(c[field] as string, visit[field], `${where}.travelled_from.${field}`)
+    }
     for (const field of ['holder', 'from'] as const) {
       const id = c[field]
       if (!isHolder(id)) continue
-      present(id, `${where}.${field}`)
+      present(id, `${where}.${field}`, visit[field])
       const type = typeOf(id)
-      if (type && type !== 'character' && type !== 'group') fail(file, `${where}.${field}`, `"${id}" is a ${type}; only a character or a group can hold something`)
+      // A thing can be inside another, as a stone is set in a gauntlet. The gauntlet's own records say who has that.
+      if (type === 'item' && entryOf(id) === entryOf(c.item)) fail(file, `${where}.${field}`, `"${id}" is the item itself`)
+      else if (type && type !== 'character' && type !== 'group' && type !== 'item') {
+        fail(file, `${where}.${field}`, `"${id}" is a ${type}; only a character, a group, or an item it is set in can hold something`)
+      }
     }
-    const before = last.get(c.item)
+    const before = last.get(chainOf(c))
     if (before) {
       if (c.how === 'held') fail(file, `${where}.how`, `"held" is for the first record only; here ${before.holder} already has it`)
-      if (c.how === 'kept' && c.holder !== before.holder) fail(file, `${where}.holder`, `can't have "kept" it: the record before gives it to ${before.holder}`)
-      if (c.from !== undefined && before.holder !== 'unknown' && c.from !== before.holder) {
+      if (c.how === 'kept' && holderKey(c) !== holderKey(before)) fail(file, `${where}.holder`, `can't have "kept" it: the record before gives it to ${before.holder}`)
+      // Put back from a visit to another year: who brings it back is in the visit's own records.
+      const from = c.from === undefined ? undefined : visitorKey(c.from, visit.from)
+      if (from !== undefined && c.how !== 'returned' && before.holder !== 'unknown' && from !== holderKey(before)) {
         fail(file, `${where}.from`, `contradicts the record before, which gives it to ${before.holder}`)
       }
     }
     if (c.source) checkCitation(file, c.source, null, `${where}.source`)
-    last.set(c.item, c)
+    last.set(chainOf(c), c)
   })
 
   const seen = new Set<string>()
   s.locations.forEach((l, i) => {
     const where = `${at}.locations[${i}]`
-    present(l.who, `${where}.who`)
+    present(l.who, `${where}.who`, l.travelled_from)
     present(l.place, `${where}.place`)
+    travelled(l.who, l.travelled_from, `${where}.travelled_from`)
     if (typeOf(l.place) && typeOf(l.place) !== 'place') fail(file, `${where}.place`, `"${l.place}" is not a place in the Compendium`)
     if (['place', 'concept'].includes(typeOf(l.who) ?? '')) fail(file, `${where}.who`, `"${l.who}" can't be somewhere`)
-    if (seen.has(`${l.who} ${l.place}`)) fail(file, where, 'is listed twice')
-    seen.add(`${l.who} ${l.place}`)
+    const pair = `${visitorKey(l.who, l.travelled_from)} ${l.place}`
+    if (seen.has(pair)) fail(file, where, 'is listed twice')
+    seen.add(pair)
     if (l.source) checkCitation(file, l.source, null, `${where}.source`)
   })
   const membership = new Map<string, string>()
   s.membership.forEach((m, i) => {
     const where = `${at}.membership[${i}]`
-    present(m.who, `${where}.who`)
+    present(m.who, `${where}.who`, m.travelled_from)
     present(m.group, `${where}.group`)
+    travelled(m.who, m.travelled_from, `${where}.travelled_from`)
     if (typeOf(m.group) && typeOf(m.group) !== 'group') fail(file, `${where}.group`, `"${m.group}" is not a group`)
     if (typeOf(m.who) && typeOf(m.who) !== 'character') fail(file, `${where}.who`, `"${m.who}" is not a character`)
-    const pair = `${m.who} ${m.group}`
+    const pair = `${visitorKey(m.who, m.travelled_from)} ${m.group}`
     const before = membership.get(pair)
     if (before !== undefined && (before === 'left') !== (m.how === 'joined')) {
       fail(file, `${where}.how`, `"${m.how}" can't follow "${before}" in the same segment`)
@@ -122,16 +164,19 @@ export function checkFacts({ file, at, segment: s }: PlacedSegment, compendium: 
     membership.set(pair, m.how)
     if (m.source) checkCitation(file, m.source, null, `${where}.source`)
   })
-  return inIt
+  return { ids: new Set([...s.appears.map(({ id }) => id), ...(setting ? [setting] : [])]), links }
 }
 
 export type CustodyRecord = { segment: Segment; titleId: string; index: number; record: Custody }
 
-/** Every custody record by item, in the order things happened: dated ones first, then outside time, then undated. */
+/**
+ * Every custody record by chain, in the order things happened: dated ones first, then outside time, then undated. A chain is an
+ * item, or an item visiting another year (`chainOf`), whose records are apart from the item's own.
+ */
 export function custodyByItem(segments: readonly Pick<PlacedSegment, 'segment' | 'titleId'>[]): Map<string, CustodyRecord[]> {
   const items = new Map<string, CustodyRecord[]>()
   segments.forEach(({ segment, titleId }) => segment.custody.forEach((record, index) => {
-    items.set(record.item, [...(items.get(record.item) ?? []), { segment, titleId, index, record }])
+    items.set(chainOf(record), [...(items.get(chainOf(record)) ?? []), { segment, titleId, index, record }])
   }))
   const order = new Map(segments.map(({ segment }, i) => [segment.id, i]))
   const rank = ({ segment: { when } }: CustodyRecord) => ('start' in when ? 0 : 'outside_time' in when ? 1 : 2)
@@ -156,7 +201,8 @@ export function custodyByItem(segments: readonly Pick<PlacedSegment, 'segment' |
 /** The order across titles, and what can't follow what. */
 export function checkCustodyOrder(segments: readonly PlacedSegment[], fail: Fail): void {
   const placed = new Map(segments.map((one) => [one.segment.id, one]))
-  for (const [item, records] of custodyByItem(segments)) {
+  for (const [chain, records] of custodyByItem(segments)) {
+    const item = chain.replace(' from ', '", visiting from "')
     const where = ({ segment, index }: CustodyRecord) => [placed.get(segment.id)!.file, `${placed.get(segment.id)!.at}.custody[${index}]`] as const
     const firsts = records.filter((r, i) => r.segment.id !== records[i - 1]?.segment.id)
     const settled = (a: CustodyRecord, b: CustodyRecord) =>
@@ -171,7 +217,7 @@ export function checkCustodyOrder(segments: readonly PlacedSegment[], fail: Fail
       fail(...where(b), `"${item}" also changes hands in "${a.segment.id}", and the dates don't say which came first; add "after: ${a.segment.id}", or "order_unknown" with a note`)
     }))
     records.forEach((r, i) => {
-      const { after, how, holder } = r.record
+      const { after, how } = r.record
       if (after !== undefined) {
         const other = records.find(({ segment }) => segment.id === after)
         const [mine, theirs] = [window(r.segment.when), other ? window(other.segment.when) : null]
@@ -179,7 +225,7 @@ export function checkCustodyOrder(segments: readonly PlacedSegment[], fail: Fail
         else if (mine && theirs && mine.end < theirs.start) fail(where(r)[0], `${where(r)[1]}.after`, `contradicts the dates: "${after}" is later`)
       }
       const before = records[i - 1]?.record
-      if (how === 'kept' && before?.holder !== holder) {
+      if (how === 'kept' && (!before || holderKey(before) !== holderKey(r.record))) {
         fail(where(r)[0], `${where(r)[1]}.how`, before ? `"kept" needs the same holder as the record before, which is ${before.holder}` : '"kept" needs a record before it; use "held"')
       }
       if (before && (before.how === 'destroyed' || before.how === 'split') && !['restored', 'created', 'copied', 'kept'].includes(how)) {

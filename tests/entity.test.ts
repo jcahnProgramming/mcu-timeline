@@ -160,7 +160,7 @@ test('nothing hidden is left in a timeline: no name, event, holder, handover or 
           assert.ok(item.span === null || item.span === 'hidden', item.key)
         }
       }
-      for (const variant of entry.variants.filter(({ introducedBy }) => introducedBy && !shield.watched.has(introducedBy))) {
+      for (const variant of entry.variants.filter(({ introducedBy }) => introducedBy.length > 0 && !introducedBy.some((one) => shield.watched.has(one)))) {
         assert.ok(!said.includes(variant.name), `${entry.id}: ${variant.name}`)
       }
     }
@@ -245,4 +245,27 @@ test('spans never overlap, tags on one line never touch, and on the axis that fi
     assert.equal(held.length, row.items.filter((item) => item.segment && isDated(item.when)).length, 'none are dropped')
     if (scale === fit) assert.ok(spans.filter(({ items }) => items[0]!.segment).every((span) => span.width >= 40), spans.map((s) => Math.round(s.width)).join())
   }
+})
+
+test('a handover never names who it came from while the record before it is hidden', () => {
+  const watchableOf = new Map(real.segments.map(({ id, watchableId }) => [id, watchableId]))
+  let checked = 0
+  for (const item of real.compendium.entries.filter(({ type }) => type === 'item')) {
+    const { lives } = real.loaded.entry(item.id)
+    const titles = [...new Set(lives.custody.map(({ segmentId }) => watchableOf.get(segmentId)!))]
+    for (const title of titles) {
+      for (const row of timeline(item.id, { ...ON, watched: new Set([title]) }).rows.filter(({ kind }) => kind === 'band')) {
+        const records = row.items.filter(({ segment }) => segment !== null)
+        records.forEach((record, i) => {
+          const before = records[i - 1]
+          if (!before?.hidden || record.hidden) return
+          const from = record.facts.find(({ label }) => label === 'From')
+          if (!from) return
+          checked++
+          assert.deepEqual(from.who, [{ name: 'Hidden', entry: null }], `${item.id}, ${record.key}, with ${title} watched`)
+        })
+      }
+    }
+  }
+  assert.ok(checked > 0)
 })

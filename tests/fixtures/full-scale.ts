@@ -87,12 +87,31 @@ export function fullScale(real: Dataset, films = 120, episodes = 600, atLeast = 
       if (dates.end) dates.end = move(dates.end)
     }
   }
+  /**
+   * A visit or an event told later names a segment of another title, which the copy doesn't have. It is pointed at another
+   * segment of the same copy instead: the build only needs it to exist, and the shapes stay as busy as the real ones.
+   */
+  const keepInside = (segments: { id: string }[]) => {
+    const own = segments.map(({ id }) => id)
+    const inside = (one: string, self: string) => (own.includes(one) ? one : own.find((id) => id !== self) ?? self)
+    const visit = (value: Json, self: string): Json => {
+      if (Array.isArray(value)) return value.map((each) => visit(each, self))
+      if (!value || typeof value !== 'object') return value
+      return Object.fromEntries(Object.entries(value).map(([key, v]) => [key,
+        key === 'at' && typeof v === 'string' ? inside(v, self)
+        : key === 'travelled_from' && typeof v === 'string' ? inside(v, self)
+        : key === 'travelled_from' && v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, one]) => [k, inside(one as string, self)]))
+        : visit(v as Json, self)]))
+    }
+    for (const segment of segments) Object.assign(segment, visit(segment as unknown as Json, segment.id))
+  }
   let order = 0
   const films_ = Array.from({ length: films }, (_, i): Title => {
     const from = realFilms[i % realFilms.length]!
     const title = copy(from, idsFor(from.id, `film-made-up-${i}-2000`)) as Title & { segments: { when: object }[] }
     Object.assign(title, { story_order: { ...(from as { story_order?: object }).story_order, key: ++order * 1000 } })
     moveDates(title.segments)
+    keepInside(title.segments as unknown as { id: string }[])
     return title
   })
   const series = Array.from({ length: Math.ceil(episodes / EPISODES_PER_SEASON) }, (_, i): Title => {
@@ -107,6 +126,7 @@ export function fullScale(real: Dataset, films = 120, episodes = 600, atLeast = 
           const made = copy(episode, idsFor(episode.id, `${id}/s01/e${String(n + 1).padStart(2, '0')}`))
           Object.assign(made, { number: n + 1, story_order: { ...episode.story_order, key: ++order * 1000 } })
           moveDates(made.segments)
+          keepInside(made.segments as unknown as { id: string }[])
           return made
         }),
       }],

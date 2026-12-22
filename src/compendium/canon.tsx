@@ -35,8 +35,8 @@ export function canonNamesOf(core: Core): CanonNames {
 
 /** The canon set a variant is listed under: the one of the title that brings it in, else its universe's. */
 export function setOfVariant(variant: ShownEntry, names: CanonNames): string | null {
-  if (variant.introducedBy !== null) {
-    const set = names.setOf.get(variant.introducedBy)
+  for (const one of variant.introducedBy) {
+    const set = names.setOf.get(one)
     if (set !== undefined) return set
   }
   if (variant.hidden) return null
@@ -59,8 +59,10 @@ export function placesOf(entry: ShownEntry, names: CanonNames): Places {
   const universes = new Set<string>()
   const add = (one: ShownEntry) => {
     if (one.hidden) {
-      const set = one.introducedBy === null ? undefined : names.setOf.get(one.introducedBy)
-      if (set !== undefined) sets.add(set)
+      for (const by of one.introducedBy) {
+        const set = names.setOf.get(by)
+        if (set !== undefined) sets.add(set)
+      }
       return
     }
     for (const set of one.canonSets) sets.add(set)

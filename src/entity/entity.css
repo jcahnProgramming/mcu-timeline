@@ -417,6 +417,13 @@
 .ent-span-hidden {
   background: radial-gradient(var(--dot) 0.1125rem, transparent 0.1375rem) 0 0 / calc(var(--ht-size) + 0.0625rem) calc(var(--ht-size) + 0.0625rem) var(--sunk);
 }
+/* Vanished: a known absence between two sourced facts. Never drawn like unknown, nobody or hidden. */
+.ent-span-vanished,
+.ent-swatch.ent-span-vanished {
+  border-style: dotted;
+  color: var(--ink);
+  background: repeating-linear-gradient(0deg, var(--ink2) 0 0.0625rem, transparent 0.0625rem 0.375rem) var(--sunk);
+}
 .ent-span:hover,
 .ent-span[data-open] {
   box-shadow: inset 0 0 0 0.1875rem var(--focus);

@@ -46,6 +46,6 @@ export async function loadSplit(from: string | Dataset, images?: Parameters<type
 }
 
 /** Who and what is in every segment, from every title's file, as the year panel and title pages read them. */
-export function castOfAll(loaded: Loaded): Map<string, { id: string; type: import('../../src/data/queries.ts').AppearanceType }[]> {
+export function castOfAll(loaded: Loaded): Map<string, import('../../src/data/queries.ts').CastMember[]> {
   return new Map([...loaded.core.titles.keys()].flatMap((id) => [...loaded.title(id).cast]))
 }

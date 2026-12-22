@@ -9,6 +9,7 @@ import { Tick } from '../checklist/Tick.tsx'
 import { byPart, isThere } from '../compendium/appearances.ts'
 import { Cast, InSegment } from '../compendium/InSegment.tsx'
 import { Linked } from '../compendium/Term.tsx'
+import { SameTime } from '../components/SameTime.tsx'
 import { FilmingDetails } from '../components/Filming.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { PageTabs, useTab, type Tab } from '../components/PageTabs.tsx'
@@ -32,6 +33,7 @@ import { countLabel, spanOf } from '../timeline/years.ts'
 import { MiniTimeline } from './MiniTimeline.tsx'
 import { DetailPage } from './DetailPage.tsx'
 import './detail.css'
+import { placementLook, placementName } from '../components/terms.ts'
 
 function load(db: Core, { id }: Found) {
   const catalog = loadCatalog(db)
@@ -240,7 +242,7 @@ function TitleView({ id, catalog, items, segments, story, facts: about }: Loaded
       </PageTabs>
       {segments.length > 0 && (
         <Meanings
-          terms={['segment', 'universe', 'official', 'fan-placed', 'approximate', 'crossover', 'outside-time', 'undated', 'unchecked']}
+          terms={['segment', 'universe', 'official', 'fan-placed', 'disputed', 'approximate', 'crossover', 'outside-time', 'undated', 'unchecked']}
           universes={catalog.universes.filter(({ id }) => lanes.some((lane) => lane.id === id))}
         />
       )}
@@ -442,10 +444,11 @@ function Part({ segment, hidden, ofMany }: { segment: Segment; hidden: boolean; 
         <span className="cell-label" aria-hidden="true">Date</span>
         <span className="mono">{approximate && '≈ '}{formatSegmentDate(segment.date)}</span>
         {precision && <span className="cell-sub">{precision}</span>}
+        <SameTime segment={segment} className="cell-sub" />
       </td>
       <td role="cell">
         <span className="cell-label" aria-hidden="true">Placement</span>
-        <span className={`placement placement-${segment.placement}`}>{segment.placement === 'official' ? 'Official' : 'Fan-placed'}</span>
+        <span className={`placement placement-${placementLook(segment.placement)}`}>{placementName(segment.placement)}</span>
         {segment.note && <span className="cell-sub"><Linked text={segment.note} /></span>}
         {segment.crossovers.map(({ universeId, universeName, note }) => (
           <span key={universeId} className="cell-sub">Crosses with <b>{universeName}</b>{note && `: ${note}`}</span>

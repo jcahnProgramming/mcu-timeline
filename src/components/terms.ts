@@ -5,6 +5,7 @@ export const TERMS = {
   lane: ['Lane', 'One row of the timeline. It usually holds one universe, so you can read that universe’s history from left to right.'],
   official: ['Official', 'Marvel itself says when this happens or where it comes in the story: in its timeline book, on Disney+, on Marvel.com or in the title.'],
   'fan-placed': ['Fan-placed', 'Marvel hasn’t said, so this is a reasoned guess, based on fans or the press. The note gives the reasons.'],
+  disputed: ['Disputed', 'Sources with standing disagree about where or when this goes. The note says who says what, and which we chose.'],
   approximate: ['Approximate (≈), or possibly this year', 'It happened at some point in these years, but nobody can say exactly when.'],
   crossover: ['Crossover', 'Someone or something from one universe turns up in another.'],
   variant: ['Variant', 'The same person or thing in another universe, or one that split off from the original. Each has a story of its own.'],
@@ -17,3 +18,9 @@ export const TERMS = {
 } as const satisfies Record<string, readonly [name: string, meaning: string]>
 
 export type Term = keyof typeof TERMS
+
+type Placement = 'official' | 'fan-placed' | 'disputed'
+/** "Official", "Fan-placed" or "Disputed". */
+export const placementName = (placement: Placement) => TERMS[placement][0]
+/** How a placement is drawn. A disputed one looks fan-placed: it is not Marvel's date either. Its word says which it is. */
+export const placementLook = (placement: Placement): 'official' | 'fan-placed' => (placement === 'official' ? 'official' : 'fan-placed')

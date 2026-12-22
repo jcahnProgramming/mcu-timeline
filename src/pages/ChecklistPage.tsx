@@ -472,7 +472,7 @@ function Checklist({ catalog, list }: { catalog: Catalog; list: Filters }) {
           </Fold>
           {seen.length > 0 && <Fold name="Watched so far" summary={String(seen.length)}>{compact(seen)}</Fold>}
           <Meanings
-            terms={['universe', 'official', 'fan-placed', 'crossover', 'unchecked']}
+            terms={['universe', 'official', 'fan-placed', 'disputed', 'crossover', 'unchecked']}
             universes={catalog.universes.filter(({ id }) => items.some(({ universes }) => universes.some((one) => one.id === id)))}
           />
         </div>

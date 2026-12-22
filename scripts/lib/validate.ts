@@ -6,13 +6,14 @@ import { z } from 'zod'
 import { emblemsOf, tooAlike } from '../../src/compendium/emblem.ts'
 import { linkedIds } from '../../src/compendium/markup.ts'
 import { hashedPart, hashId } from '../../src/share/ids.ts'
-import { checkCustodyOrder, checkFacts, type PlacedSegment } from './facts.ts'
+import { checkCustodyOrder, checkFacts, type PlacedSegment, type SegmentLink } from './facts.ts'
+import { endsBeforeStart, parseDate } from './dates.ts'
 import { imageFiles, imageProblems } from './images.ts'
 import { TITLE_KINDS } from '../../src/data/kinds.ts'
 import {
   aliasSchema, canonSetSchema, isRun, isSeries, entrySchema, placeSchema, sourceSchema, titleSchema, universeSchema,
   type Alias, type CanonSet, type Citation, type Crossover, type Entry, type Place, type Recap, type Segment, type Source,
-  type StoryOrder, type Title, type Universe,
+  type StoryOrder, type Title, type Universe, watchablesOf,
 } from './schema.ts'
 
 export type Dataset = {
@@ -23,6 +24,20 @@ export type Dataset = {
   aliases: Alias[]
   titles: Title[]
   entries: Entry[]
+  /**
+   * Segments dated `same_time_as` another, and the one each takes its date from. Their `when` already holds that date: it was
+   * copied in when the data was read, so nothing else has to look it up.
+   */
+  sameTimeAs: ReadonlyMap<string, string>
+}
+
+/** Every segment of a title, with the path to it in the title's file. */
+function segmentsWithPaths(title: Title): { at: string; watchableId: string; segment: Segment }[] {
+  if (isSeries(title)) {
+    return title.seasons.flatMap((season, si) => season.episodes.flatMap((episode, ei) =>
+      episode.segments.map((segment, i) => ({ at: `seasons[${si}].episodes[${ei}].segments[${i}]`, watchableId: episode.id, segment }))))
+  }
+  return watchablesOf(title).flatMap((w) => w.segments.map((segment, i) => ({ at: `segments[${i}]`, watchableId: w.id, segment })))
 }
 
 /** The variants of an entry count as the entry itself: "item-tesseract/616" → "item-tesseract". */
@@ -202,8 +217,24 @@ export function loadDataset(dir: string): Dataset {
     }
   }
 
+  /**
+   * An entry whose name is a secret can be linked only from words that wait for the same title, or the link would give it
+   * away before that title is watched.
+   */
+  const checkHiddenLinks = (file: string, source: string, revealedBy: string | null, field: string) => {
+    for (const id of linkedIds(source)) {
+      const introducers = entryById.get(entryOf(id))?.introduced_by ?? []
+      if (introducers.length > 0 && (revealedBy === null || !introducers.includes(revealedBy))) {
+        fail(file, field, `links to "${entryOf(id)}", whose name stays hidden until ${introducers.join(' or ')} is watched; these words are shown ${revealedBy === null ? 'to anyone' : `once ${revealedBy} is`}. Add it to that entry's introduced_by, or don't link it here`)
+      }
+    }
+  }
+
   for (const { file, entry } of entries) {
     claim(entry.id, file, 'id')
+    entry.introduced_by.forEach((id, i) => {
+      if (!watchableIds.has(id)) fail(file, `introduced_by[${i}]`, `"${id}" is not a film or episode here`)
+    })
     if (file !== `compendium/${entry.id}.yaml`) fail(file, 'id', `file must be named "${entry.id}.yaml"`)
 
     const described: { item: Entry | Entry['variants'][number]; at: string }[] = [
@@ -220,6 +251,7 @@ export function loadDataset(dir: string): Dataset {
         checkReveal(chunk.revealed_by, `${at}bio[${i}].revealed_by`)
         checkCitation(file, chunk.source, null, `${at}bio[${i}].source`)
         checkLinks(file, chunk.text, `${at}bio[${i}].text`)
+        checkHiddenLinks(file, chunk.text, chunk.revealed_by, `${at}bio[${i}].text`)
         if (linkedIds(chunk.text).some((id) => id === item.id)) fail(file, `${at}bio[${i}].text`, 'links to the page it is on')
       })
       if (item.universe !== undefined && !universeById.has(item.universe)) {
@@ -240,7 +272,7 @@ export function loadDataset(dir: string): Dataset {
     entry.variants.forEach((variant, i) => {
       if (entryOf(variant.id) !== entry.id) fail(file, `variants[${i}].id`, `"${variant.id}" must look like "${entry.id}/some-name"`)
       claim(variant.id, file, `variants[${i}].id`)
-      checkReveal(variant.introduced_by, `variants[${i}].introduced_by`)
+      variant.introduced_by.forEach((id, n) => checkReveal(id, `variants[${i}].introduced_by[${n}]`))
     })
     const universe = (id: string | undefined) => (id === undefined ? null : (universeById.get(id) ?? null))
     const emblems = emblemsOf(
@@ -254,7 +286,28 @@ export function loadDataset(dir: string): Dataset {
     })
   }
 
+  // A segment dated by another takes that one's date now, before anything reads a date.
+  const everySegment = new Map(titles.flatMap(({ file, title }) => segmentsWithPaths(title).map((one) => [one.segment.id, { file, ...one }] as const)))
+  const sameTimeAs = new Map<string, string>()
+  for (const { file, at, segment } of everySegment.values()) {
+    if (!('same_time_as' in segment.when)) continue
+    const wanted = segment.when.same_time_as
+    const target = everySegment.get(wanted)?.segment
+    const field = `${at}.when.same_time_as`
+    if (!target) fail(file, field, `unknown segment "${wanted}"`)
+    else if (target === segment) fail(file, field, 'is this segment itself')
+    else if ('same_time_as' in target.when) fail(file, field, `"${wanted}" takes its own date from "${target.when.same_time_as}"; name that one instead`)
+    else if (!('start' in target.when)) fail(file, field, `"${wanted}" has no date to share`)
+    else if (segment.placement === 'official' && target.placement !== 'official') {
+      fail(file, `${at}.placement`, `can't be "official": its date is "${wanted}"'s, which is ${target.placement}`)
+    } else {
+      segment.when = { ...target.when }
+      sameTimeAs.set(segment.id, wanted)
+    }
+  }
+
   const segments: PlacedSegment[] = []
+  const segmentLinks: { file: string; segmentId: string; link: SegmentLink }[] = []
   const issues: { file: string; title: Title; run: string; issue: string }[] = []
   for (const { file, title } of titles) {
     const claimChild = (id: string, parent: string, pattern: string, shape: string, field: string) => {
@@ -310,10 +363,12 @@ export function loadDataset(dir: string): Dataset {
         }
         const placed = { file, at, titleId: title.id, segment: s }
         segments.push(placed)
-        const inIt = checkFacts(placed, { entryById, entryIds, entryOfUniverse, universeIds: universeById, checkCitation }, fail)
+        const facts = checkFacts(placed, { entryById, entryIds, entryOfUniverse, universeIds: universeById, checkCitation }, fail)
+        for (const link of facts.links) segmentLinks.push({ file, segmentId: s.id, link })
         // A row links each thing once, and links only to what it says is in it.
-        const known = new Set([...inIt].map(entryOf))
+        const known = new Set([...facts.ids].map(entryOf))
         checkLinks(file, `${s.name} ${s.note ?? ''}`, `${at}.name and note`)
+        checkHiddenLinks(file, `${s.name} ${s.note ?? ''}`, w.id, `${at}.name and note`)
         for (const id of linkedIds(`${s.name} ${s.note ?? ''}`)) {
           if (entryIds.has(id) && !known.has(entryOf(id))) fail(file, `${at}.appears`, `"${id}" is linked in the name or note; list it here, as "mentioned" if it is only talked about`)
         }
@@ -383,6 +438,20 @@ export function loadDataset(dir: string): Dataset {
 
   checkCustodyOrder(segments, fail)
   const segmentById = new Map(segments.map(({ segment }) => [segment.id, segment]))
+
+  // Where a visitor set off from, and when something a later title tells of happened.
+  for (const { file, segmentId, link } of segmentLinks) {
+    const target = segmentById.get(link.segment)
+    const own = segmentById.get(segmentId)!
+    if (!target) {
+      fail(file, link.where, `unknown segment "${link.segment}"`)
+    } else if (link.kind === 'travelled' && !target.appears.some(({ id }) => id === link.id)) {
+      fail(file, link.where, `"${link.id}" is not in "${link.segment}", so it can't have set off from there`)
+    } else if (link.kind === 'at' && 'start' in target.when && 'start' in own.when) {
+      const [then, told] = [parseDate(target.when.start)!, parseDate(own.when.end ?? own.when.start)!]
+      if (endsBeforeStart(then, told)) fail(file, link.where, `"${link.segment}" comes later than this segment; "at" is for something that happened before, told of here`)
+    }
+  }
   for (const { file, entry } of entries) {
     entry.variants.forEach((variant, i) => {
       const link = variant.comes_from
@@ -423,5 +492,6 @@ export function loadDataset(dir: string): Dataset {
   if (problems.length > 0) throw new DataError(problems)
   return {
     canonSets, sources, places, universes, aliases, titles: titles.map(({ title }) => title), entries: entries.map(({ entry }) => entry),
+    sameTimeAs,
   }
 }

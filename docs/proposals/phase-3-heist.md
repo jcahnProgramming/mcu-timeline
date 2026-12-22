@@ -464,3 +464,43 @@ Captain Marvel's completion and Ant-Man and the Wasp's other segments don't depe
    nothing says whether it is the one Thanos broke.
 9. **The heist's years.** Proposed: year precision only, never copying the earlier film's season.
 10. **Three sessions** in place of two, starting with the model changes.
+
+---
+
+## Decisions
+
+The owner's answers, on 2026-12-21. Where one differs from what was proposed above, it says so.
+
+1. **The 2014 branch** is named "The 2014 branch".
+2. **Steve's ending** is in the Sacred Timeline, with the new placement `disputed`, both readings in the note, and no universe of
+   its own. When it is tagged, check the timeline book for what it says.
+3. **Loki's 2012 variant** is introduced by several titles (G7), and shown once any of them is ticked. The escape's custody
+   records move into Endgame's segment.
+4. **Promoted variants:** only Gamora `/2014` gets a page of her own.
+5. **"Vanished"** is a fourth thing that closes a gap (G5). The rule in CLAUDE.md now says four.
+6. **Life events get `at:`** (G6).
+7. **Changed from the proposal.** "The Blip" must not be visible by name before Infinity War is ticked. Compendium entries take
+   `introduced_by`, with the same behaviour as a hidden variant: left out of the list, search, the counts shown, casts, links
+   and cards until it is revealed, and covered by the leak check. The Blip is introduced by Infinity War. No entry for the heist.
+8. **The shield:** one entry, and `unknown` for how old Steve has a shield.
+9. **Changed from the proposal.** A heist segment set inside a scene that another title already dates takes that scene's date
+   and precision, by reference: `when: { same_time_as: <segment id> }`, with a note saying where the date comes from. The 2012
+   trip takes it from the Battle of New York (`film-the-avengers-2012/new-york`), the 2013 trip from the matching *Thor: The Dark
+   World* segment, and Morag in 2014 from *Guardians of the Galaxy*'s opening (`film-guardians-of-the-galaxy-2014/morag`). The
+   others keep their own precision.
+10. **Three sessions:** the model (session 1), Infinity War (session 2), Endgame (session 3).
+
+### What session 1 found
+
+- **The `/616` changes wait for the data that needs them.** An entry needs at least two variants, and `/2014`'s `introduced_by`
+  must name a title in the data, so no `/2014` variant can be written before Endgame is entered. The split happens in session 3,
+  for each entry, in the same commit as its `/2014` variant.
+- **No id is renamed, so nothing needs an alias.** `character-thanos` stays the entry's id and its page's address; only the
+  segments that name it move to `character-thanos/616`, and the build lists every one left over. The alias file refuses an old id
+  that is still live, so an alias here would be an error. Saved ticks and share links hold no Compendium ids. A test does the
+  split on a copy of the data and checks all of this.
+- **Lawson's and Masters' `held` records don't need to change.** `held` is only checked within one segment. It already follows
+  records from other titles elsewhere (Bucky's arm, the shield), and the build passes as it is.
+- **The Blip, Loki's second introducer, the moved custody records, the `after:` lines and Fury's blip** all name Infinity War or
+  Endgame, so they go in with those titles. Each new field is tried meanwhile on a copy of the data, in
+  `tests/fixtures/heist-data.ts`.

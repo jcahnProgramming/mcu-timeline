@@ -4,7 +4,7 @@ import { TYPE_NAMES } from '../compendium/appearances.ts'
 import { Modal } from '../components/Modal.tsx'
 import type { AppearanceType, EntryType } from '../data/queries.ts'
 import { Shape, SpanFace, TagMark } from './marks.tsx'
-import { EVENT_WORDS, HANDOVER_WORDS, LINE_WORDS, SHAPE_WORDS, SPAN_WORDS, TAG_WORDS, type SpanLook, type TagKind } from './words.ts'
+import { EVENT_WORDS, HANDOVER_WORDS, LINE_WORDS, SHAPE_WORDS, SPAN_WORDS, TAG_WORDS, TOLD_WORDS, type SpanLook, type TagKind } from './words.ts'
 
 /** What a band means where it isn't about who had something. */
 const SPANS_OF: Partial<Record<EntryType, Partial<Record<SpanLook, string>>>> = {
@@ -13,13 +13,14 @@ const SPANS_OF: Partial<Record<EntryType, Partial<Record<SpanLook, string>>>> = 
 }
 
 /** Only what is on the screen. */
-export function KeyRow({ shapes, tags, spans, of, hidden }: { shapes: AppearanceType[]; tags: TagKind[]; spans: SpanLook[]; of: EntryType; hidden: boolean }) {
+export function KeyRow({ shapes, tags, spans, of, hidden, told }: { shapes: AppearanceType[]; tags: TagKind[]; spans: SpanLook[]; of: EntryType; hidden: boolean; told: boolean }) {
   const [open, setOpen] = useState(false)
   return (
     <div className="ent-key">
       <b className="cap">Key</b>
       <ul>
         {shapes.map((type) => <li key={type}><Shape type={type} /> {TYPE_NAMES[type]}</li>)}
+        {told && <li><Shape type="told" /> {TOLD_WORDS.name}</li>}
         {hidden && <li><Shape type={null} /> Hidden</li>}
         {spans.map((look) => <li key={look}><Swatch look={look} /> {SPANS_OF[of]?.[look] ?? SPAN_WORDS[look].name}</li>)}
         {tags.map((kind) => <li key={kind}><TagMark kind={kind} />{kind === 'first' && ' earliest part'}{kind === 'hidden' && ' something happens'}</li>)}
@@ -55,6 +56,7 @@ export function FullKey() {
       <p>The shape says what part someone plays, the tag says what happened, and the colour says which universe it is in.</p>
       <h3 className="cap">Parts played</h3>
       <dl>{(Object.keys(TYPE_NAMES) as AppearanceType[]).map((type) => <Words key={type} mark={<Shape type={type} />} name={TYPE_NAMES[type]} meaning={SHAPE_WORDS[type]} />)}
+        <Words mark={<Shape type="told" />} name={TOLD_WORDS.name} meaning={TOLD_WORDS.meaning} />
         <Words mark={<Shape type={null} />} name="Hidden" meaning="The spoiler shield is hiding what this is." />
       </dl>
       <h3 className="cap">What happens</h3>

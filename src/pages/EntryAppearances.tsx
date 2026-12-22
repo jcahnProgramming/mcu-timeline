@@ -14,6 +14,7 @@ import { LaneCode } from '../timeline/LaneCode.tsx'
 import { laneStyle } from '../timeline/lanes.ts'
 import { countLabel } from '../timeline/years.ts'
 import { MiniTimeline } from './MiniTimeline.tsx'
+import { placementLook, placementName } from '../components/terms.ts'
 
 const typeIn = ({ type, types }: ShownAppearance, only: ShownEntry | null) => (only && types.get(only.id)) ?? type
 
@@ -60,7 +61,7 @@ export function EntryAppearances({ entry, appearances }: { entry: ShownEntry; ap
         </>
       )}
       {shown.length > 0 && (
-        <Meanings terms={['segment', ...(entry.variants.length > 0 ? (['variant'] as const) : []), 'lane', 'universe', 'official', 'fan-placed', 'approximate', 'outside-time', 'undated']} />
+        <Meanings terms={['segment', ...(entry.variants.length > 0 ? (['variant'] as const) : []), 'lane', 'universe', 'official', 'fan-placed', 'disputed', 'approximate', 'outside-time', 'undated']} />
       )}
     </section>
   )
@@ -117,7 +118,7 @@ function Row({ row, only, withVariants }: { row: ShownAppearance; only: ShownEnt
       )}
       <Cell label="Lane"><LaneCode lane={laneStyle({ id: segment.universeId, name: segment.universeName })} /> {segment.universeName}</Cell>
       <Cell label="Placement">
-        <span className={`placement placement-${segment.placement}`}>{segment.placement === 'official' ? 'Official' : 'Fan-placed'}</span>
+        <span className={`placement placement-${placementLook(segment.placement)}`}>{placementName(segment.placement)}</span>
       </Cell>
     </tr>
   )

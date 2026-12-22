@@ -5,9 +5,9 @@ import { byPart, isThere, TYPE_NAMES } from '../compendium/appearances.ts'
 import { formatYear, formatYears } from '../data/formatDate.ts'
 import {
   appearanceKey, type AppearanceType, type Citation, type Compendium, type CustodyRecord, type Entry, type FullEntry, type Holder, type Lives,
-  type Segment, type Watchable,
+  type LifeEvent, type Segment, type Watchable,
 } from '../data/queries.ts'
-import { hidesSegment, isHidden, shieldEntry, shieldSegment, watchableName, type Shield, type ShownEntry } from '../shield/shield.ts'
+import { hidesSegment, isUnintroduced, shieldEntry, shieldSegment, watchableName, type Shield, type ShownEntry } from '../shield/shield.ts'
 import { laneStyle, type LaneStyle } from '../timeline/lanes.ts'
 import { stretchOf, type Stretch } from './axis.ts'
 import type { SpanLook, TagKind } from './words.ts'
@@ -32,8 +32,10 @@ export type Item = {
   hidden: boolean
   /** What a reveal has to open to show this. */
   reveals: string[]
-  /** A mark's shape. Null when it is hidden, and for a span. */
-  shape: AppearanceType | null
+  /** A mark's shape. Null when it is hidden, and for a span. `told`: a later part says something happened to them then. */
+  shape: AppearanceType | 'told' | null
+  /** True for a mark of something a later part tells of: they aren't seen in the part it is drawn at. */
+  told: boolean
   /** How a span is drawn. Null for a mark. */
   span: SpanLook | null
   /** The words on the timeline itself. */
@@ -62,7 +64,7 @@ export type Row = {
 export type Link = { from: string; to: string; when: When; kind: 'branch' | 'copy' | 'becomes' | 'meet'; hidden: boolean }
 
 /** Rows that wait behind a button. */
-export type Extra = { id: 'others' | 'where' | 'parts' | 'people'; label: string; rows: Row[] }
+export type Extra = { id: 'others' | 'where' | 'parts' | 'people' | 'visits'; label: string; rows: Row[] }
 
 export type EntityTimeline = {
   rows: Row[]
@@ -114,16 +116,29 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
   const who = (id: string): Who => {
     const { parentId } = compendium.byId.get(id)!
     const own = shown(id)
+    // A whole entry nobody may know of yet: never linked, so its address isn't in the page.
+    if (parentId === null && own.hidden) return { name: own.name, entry: null }
     if (parentId === null || own.promoted) return { name: own.hidden ? compendium.byId.get(parentId!)!.name : own.name, entry: own.hidden ? shown(parentId!) : own }
     return { name: compendium.byId.get(parentId)!.name, entry: own.hidden ? shown(parentId) : own }
   }
-  const holder = (one: Holder): Who =>
-    one.kind === 'entry' ? who(one.id) : { name: one.kind === 'nobody' ? 'Nobody' : 'Unknown', entry: null }
+  /** "2023": the year a visitor set off from. */
+  const yearOf = (segmentId: string) => {
+    const when = whenOf(segmentId)
+    return isDated(when) ? formatYear(Math.floor(when.from)) : 'another time'
+  }
+  /** Someone holding it, an item it is inside, and who came from another year. */
+  const holder = (one: Holder, travelledFrom: string | null = null): Who => {
+    if (one.kind !== 'entry') return { name: one.kind === 'nobody' ? 'Nobody' : 'Unknown', entry: null }
+    const named = who(one.id)
+    const inside = compendium.byId.get(one.id)!.type === 'item' && !named.name.startsWith('An ')
+    const name = inside ? `Inside ${named.name.replace(/^The /, 'the ')}` : named.name
+    return { ...named, name: travelledFrom === null ? name : `${name} (from ${yearOf(travelledFrom)})` }
+  }
 
   /** What every item in a segment has in common. `owner` is whose row it is in. */
   const common = (segmentId: string, owner: Entry) => {
     const segment = raw.get(segmentId)!
-    const secret = owner.introducedBy !== null && isHidden(shield, owner.id, [owner.introducedBy])
+    const secret = isUnintroduced(shield, owner.id, owner.introducedBy)
     const hidden = secret || hidesSegment(shield, segment)
     const when = whenOf(segmentId)
     return {
@@ -135,25 +150,54 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
       reveals: [...(secret ? [owner.id] : []), ...(hidesSegment(shield, segment) ? [segment.id] : [])],
       lane: laneStyle({ id: segment.universeId, name: segment.universeName }),
       premiere: premieres.get(segment.watchableId) ?? '',
+      told: false,
     }
   }
 
-  const eventsOf = (id: string, segmentId: string) => lives.events.filter((event) => event.entryId === id && event.segmentId === segmentId)
-  const eventTags = (id: string, segmentId: string): Tag[] =>
-    eventsOf(id, segmentId).map(({ kind, text, to }) => ({
-      kind, text: to === null ? text : `${text} To: ${universeNames.get(to) ?? 'another universe'}.`,
-    }))
+  /**
+   * What happens to them at this moment, as themselves or as a visitor from `travelledFrom`. An event with `at` happened at that
+   * segment, and is drawn there, but the part that tells of it is what hides it.
+   */
+  const eventsOf = (id: string, segmentId: string, travelledFrom: string | null = null) =>
+    lives.events.filter((event) => event.entryId === id && (event.at ?? event.segmentId) === segmentId && event.travelledFrom === travelledFrom)
+  const toldHidden = (event: LifeEvent) => hidesSegment(shield, raw.get(event.segmentId)!)
+  const shownEvents = (id: string, segmentId: string, travelledFrom: string | null = null) =>
+    eventsOf(id, segmentId, travelledFrom).filter((event) => !toldHidden(event))
+  const eventTag = ({ kind, text, to }: LifeEvent): Tag => ({
+    kind, text: to === null ? text : `${text} To: ${universeNames.get(to) ?? 'another universe'}.`,
+  })
+  const eventTags = (id: string, segmentId: string, travelledFrom: string | null = null): Tag[] => {
+    const all = eventsOf(id, segmentId, travelledFrom)
+    const tags = all.filter((event) => !toldHidden(event)).map(eventTag)
+    return all.some(toldHidden) ? [...tags, HIDDEN_TAG] : tags
+  }
   const HIDDEN_TAG: Tag = { kind: 'hidden', text: null }
+  /**
+   * The fourth thing that closes a gap: a part shows them vanish, and the next part on the row shows them back. Hidden when the
+   * part that tells either is. Only those two parts: a blip somewhere between leaves the gap unknown.
+   */
+  const vanished = (id: string, before: string, after: string): 'vanished' | 'hidden' | null => {
+    const gone = eventsOf(id, before).filter(({ kind }) => kind === 'blip')
+    const back = eventsOf(id, after).filter(({ kind }) => kind === 'unblip')
+    if (gone.length === 0 || back.length === 0) return null
+    return [...gone, ...back].some(toldHidden) ? 'hidden' : 'vanished'
+  }
 
   const nameOfRow = (owner: ShownEntry) => owner.name
   const laneOf = ({ universe }: ShownEntry) => (universe === null ? null : laneStyle(universe))
 
-  function marksRow(owner: FullEntry, key: string, about?: string): Row {
+  /**
+   * Their parts, as themselves, or with `travelledFrom` as a visitor from that segment: a visit is a row of its own. Something a
+   * later part tells of, at a part they aren't in, is a mark of its own there.
+   */
+  function marksRow(owner: FullEntry, key: string, about?: string, travelledFrom: string | null = null): Row {
     const own = shieldEntry(owner, shield, names)
-    const items = owner.appearances.map(({ segmentId, type }): Item => {
+    const parts = owner.appearances.filter((one) => one.travelledFrom === travelledFrom)
+    const visit: Tag[] = travelledFrom === null ? [] : [{ kind: 'visit', text: `From ${yearOf(travelledFrom)}.` }]
+    const items = parts.map(({ segmentId, type }): Item => {
       const base = common(segmentId, owner)
-      const events = eventTags(owner.id, segmentId)
-      const source = lives.appearanceSources.get(appearanceKey(segmentId, owner.id))
+      const events = eventTags(owner.id, segmentId, travelledFrom)
+      const source = lives.appearanceSources.get(appearanceKey(segmentId, owner.id, travelledFrom))
       return {
         ...base,
         key: `${key} ${segmentId}`,
@@ -161,21 +205,51 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
         span: null,
         label: watchableName(base.segment),
         who: null,
-        tags: base.hidden ? (events.length > 0 ? [HIDDEN_TAG] : []) : events,
+        tags: base.hidden ? (events.length > 0 ? [HIDDEN_TAG] : []) : [...visit, ...events],
         facts: [],
         text: [],
-        sources: base.hidden ? [] : [...(source ? [source] : []), ...eventsOf(owner.id, segmentId)],
+        sources: base.hidden ? [] : [...(source ? [source] : []), ...shownEvents(owner.id, segmentId, travelledFrom)],
       }
-    }).sort((a, b) => inOrder(a.when, b.when))
-    const there = owner.appearances.filter(({ type }) => isThere(type)).length
+    })
+    const inParts = new Set(parts.map(({ segmentId }) => segmentId))
+    const told = lives.events.filter((event) => event.entryId === owner.id && event.at !== null && event.travelledFrom === travelledFrom && !inParts.has(event.at))
+    const toldItems = told.map((event, i): Item => {
+      const base = common(event.segmentId, owner)
+      const when = whenOf(event.at!)
+      return {
+        ...base,
+        when,
+        part: isDated(when) ? when : null,
+        key: `${key} ${event.segmentId} told ${i}`,
+        told: true,
+        shape: base.hidden ? null : 'told',
+        span: null,
+        label: watchableName(base.segment),
+        who: null,
+        tags: base.hidden ? [HIDDEN_TAG] : [eventTag(event)],
+        facts: [],
+        text: base.hidden ? [] : [`Told in ${watchableName(base.segment)}. They aren't seen at this moment.`],
+        sources: base.hidden ? [] : [event],
+      }
+    })
+    const there = parts.filter(({ type }) => isThere(type)).length
     return {
-      key, name: nameOfRow(own), entry: own, lane: laneOf(own), kind: 'marks', items,
+      key, name: nameOfRow(own), entry: own, lane: laneOf(own), kind: 'marks', items: [...items, ...toldItems].sort((a, b) => inOrder(a.when, b.when)),
       about: about ?? (there === 0 ? 'Only mentioned' : `${there} ${there === 1 ? 'part' : 'parts'}`),
     }
   }
 
+  /** Each visit from another year, on a row of its own. Never "first": a visit is not where they begin. */
+  function visitRows(owner: FullEntry): Row[] {
+    const from = [...new Set(owner.appearances.map(({ travelledFrom }) => travelledFrom).filter((one) => one !== null))]
+    return from.map((segmentId) => {
+      const row = marksRow(owner, `${owner.id} from ${segmentId}`, 'A visit', segmentId)
+      return { ...row, name: `${row.name}, from ${yearOf(segmentId)}` }
+    })
+  }
+
   /** Stretches between what is known. Each is unknown, unless `bridge` says what the later item knows about it. */
-  function withGaps(items: Item[], apart: string, bridge: (before: Item, after: Item, index: number) => 'joined' | 'nobody' | null): Item[] {
+  function withGaps(items: Item[], apart: string, bridge: (before: Item, after: Item, index: number) => 'joined' | 'nobody' | 'vanished' | 'hidden' | null): Item[] {
     const spans: Item[] = []
     items.forEach((item, i) => {
       const before = items[i - 1]
@@ -185,7 +259,8 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
         // What the later part says of the years before it is hidden with that part.
         if (known === 'joined' && !before.hidden && !item.hidden) before.when = { from: before.when.from, to: gap.to }
         else {
-          spans.push(stretch(`${item.key} before`, gap, before.hidden || item.hidden ? 'hidden' : known === 'nobody' ? 'nobody' : 'unknown', item.lane, apart))
+          const look: SpanLook = before.hidden || item.hidden || known === 'hidden' ? 'hidden' : known === 'nobody' || known === 'vanished' ? known : 'unknown'
+          spans.push(stretch(`${item.key} before`, gap, look, item.lane, apart))
         }
       }
       spans.push(item)
@@ -200,7 +275,10 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
     const items = records.map((record, i): Item => {
       const base = common(record.segmentId, owner)
       const turn = inSegment.get(record.segmentId)!.indexOf(record)
-      const has = holder(record.holder)
+      const has = holder(record.holder, record.travelled.holder)
+      // The one before is hidden, so who it came from would say what that one hides.
+      const earlierHidden = i > 0 && common(records[i - 1]!.segmentId, owner).hidden
+      const from: Who = earlierHidden ? { name: 'Hidden', entry: null } : record.from ? holder(record.from, record.travelled.from) : { name: 'Unknown', entry: null }
       const look: SpanLook = base.hidden ? 'hidden' : record.holder.kind === 'entry' ? 'held' : record.holder.kind
       const handover = record.how === 'held' || record.how === 'kept' ? null : record.how
       const where = lives.locations.filter((one) => one.segmentId === record.segmentId && one.entryId === owner.id)
@@ -210,13 +288,16 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
         key: `${key} ${record.segmentId} ${turn}`,
         shape: null,
         span: look,
-        label: base.hidden ? 'Hidden' : record.how === 'destroyed' ? 'Destroyed' : record.how === 'split' ? 'In pieces' : has.name,
+        label: base.hidden ? 'Hidden' : record.how === 'destroyed' ? 'Destroyed' : record.how === 'split' ? 'In pieces' : record.how === 'returned' ? 'Put back' : has.name,
         who: base.hidden ? null : has.entry,
-        tags: base.hidden ? [HIDDEN_TAG] : handover ? [{ kind: handover, text: record.text }] : [],
+        tags: base.hidden ? [HIDDEN_TAG] : [
+          ...(i === 0 && record.travelled.item !== null ? [{ kind: 'visit' as const, text: `Brought from ${yearOf(record.travelled.item)}.` }] : []),
+          ...(handover ? [{ kind: handover, text: record.text }] : []),
+        ],
         facts: base.hidden
           ? []
           : [
-              ...(record.how === 'kept' ? [] : [{ label: 'From', who: [record.from ? holder(record.from) : { name: 'Unknown', entry: null }] }]),
+              ...(record.how === 'kept' ? [] : [{ label: 'From', who: [from] }]),
               { label: record.how === 'kept' ? 'Still with' : 'To', who: [has] },
               ...(where.length > 0 ? [{ label: 'Where', who: where.map(({ placeId }) => who(placeId)) }] : []),
             ],
@@ -248,7 +329,7 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
 
   /** A row of where something was, or of when someone was somewhere. The stays are in order already. */
   type Stay = { segmentId: string; label: string; who: string | null; span: SpanLook; tags: Tag[]; facts: Item['facts']; text: string[]; sources: Citation[] }
-  const stayRow = (owner: Entry, head: { key: string; name: string; about: string; entry: ShownEntry }, stays: Stay[], bridge: (i: number) => 'joined' | 'nobody' | null, apart = 'Gone'): Row => {
+  const stayRow = (owner: Entry, head: { key: string; name: string; about: string; entry: ShownEntry }, stays: Stay[], bridge: (i: number) => 'joined' | 'nobody' | 'vanished' | 'hidden' | null, apart = 'Gone'): Row => {
     const times = sharedOut(stays.map(({ segmentId }) => whenOf(segmentId)))
     const items = stays.map((stay, i): Item => {
       const base = common(stay.segmentId, owner)
@@ -291,14 +372,14 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
   /** The group or the place itself: the parts it is in, and what became of it. */
   const ownRow = (owner: FullEntry, label: string, about: string, lasting: (segmentId: string) => boolean): Row => {
     const own = shieldEntry(owner, shield, names)
-    const segmentsThere = owner.appearances.filter(({ type }) => isThere(type) && type !== 'flashback')
+    const segmentsThere = owner.appearances.filter(({ type, travelledFrom }) => isThere(type) && type !== 'flashback' && travelledFrom === null)
     const ends = (segmentId: string) => eventsOf(owner.id, segmentId).some(({ kind }) => kind === 'disbanded' || kind === 'destroyed')
     const stays = segmentsThere.map(({ segmentId, type }): Stay => {
       const source = lives.appearanceSources.get(appearanceKey(segmentId, owner.id))
       return {
         segmentId, label, who: null, span: 'held', tags: eventTags(owner.id, segmentId),
         facts: [{ label: 'Part played', who: [{ name: TYPE_NAMES[type], entry: null }] }], text: [],
-        sources: [...(source ? [source] : []), ...eventsOf(owner.id, segmentId)],
+        sources: [...(source ? [source] : []), ...shownEvents(owner.id, segmentId)],
       }
     }).sort(byWhen)
     return stayRow(owner, { key: 'itself', name: own.name, about, entry: own }, stays, (i) => {
@@ -340,7 +421,7 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
     if (owner.type !== 'character') return origins
     // Two versions who are really there at once.
     const meetings = Map.groupBy(
-      rows.filter(({ kind }) => kind === 'marks').flatMap((row) => row.items.filter(({ shape, hidden }) => hidden || (shape !== null && isThere(shape))).map((item) => ({ row, item }))),
+      rows.filter(({ kind }) => kind === 'marks').flatMap((row) => row.items.filter(({ shape, hidden, told }) => !told && (hidden || there(shape))).map((item) => ({ row, item }))),
       ({ item }) => item.segment!.id,
     )
     return [...origins, ...[...meetings].filter(([id, met]) => met.length > 1 && isDated(whenOf(id))).flatMap(([id, met]) => {
@@ -354,8 +435,18 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
   const others = variants.slice(1)
 
   if (entry.type === 'item') {
-    const custodyOf = (id: string) => lives.custody.filter(({ itemId }) => itemId === id)
+    // Its own chain. A visit from another year is a chain of its own, and a row of its own.
+    const custodyOf = (id: string) => lives.custody.filter(({ itemId, travelled }) => itemId === id && travelled.item === null)
     const version = (one: FullEntry) => (custodyOf(one.id).length > 0 ? custodyRow(one, custodyOf(one.id), one.id) : marksRow(one, one.id))
+    const visitsOf = (one: FullEntry): Row[] => {
+      const chains = Map.groupBy(lives.custody.filter(({ itemId, travelled }) => itemId === one.id && travelled.item !== null), ({ travelled }) => travelled.item!)
+      const banded = [...chains].map(([from, records]) => {
+        const row = custodyRow(one, records, `${one.id} from ${from}`)
+        return { ...row, name: `${row.name}, brought from ${yearOf(from)}` }
+      })
+      // A visit with no custody entered is drawn as its parts.
+      return [...banded, ...visitRows(one).filter(({ key }) => !chains.has(key.slice(`${one.id} from `.length)))]
+    }
     const main = version(self)
     const where = whereRow(self)
     return done({
@@ -364,6 +455,7 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
       noCustody: main.kind === 'marks',
       extras: [
         { id: 'where', label: 'where it was', rows: where ? [where] : [] },
+        { id: 'visits', label: 'visits from other years', rows: [self, ...others].flatMap(visitsOf) },
         { id: 'others', label: 'other versions', rows: others.map(version) },
         { id: 'parts', label: 'every part it is in', rows: main.kind === 'band' ? [{ ...withFirst(marksRow(self, 'parts')), name: 'Every part it is in' }] : [] },
       ],
@@ -385,11 +477,12 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
           segmentId: one.segmentId, label: one.how === 'left' ? 'Left' : 'Member', who: null, span: one.how === 'left' ? 'nobody' : 'held',
           tags: turn === together.length - 1 ? eventTags(person.id, one.segmentId) : [],
           facts: [{ label: 'In the group', who: [{ name: { joined: 'Joins here', member: 'A member here', still: 'Still a member', left: 'Leaves here' }[one.how], entry: null }] }],
-          text: [], sources: [one, ...eventsOf(person.id, one.segmentId)],
+          text: [], sources: [one, ...shownEvents(person.id, one.segmentId)],
         }
       })
       return stayRow(person, { key: person.id, name: who(person.id).name, about: 'Member', entry: shown(person.id) }, stays, (i) =>
-        own[i]!.how === 'still' ? 'joined' : own[i - 1]!.how === 'left' && own[i]!.how === 'joined' ? 'nobody' : null, 'Away')
+        own[i]!.how === 'still' ? 'joined' : own[i - 1]!.how === 'left' && own[i]!.how === 'joined' ? 'nobody'
+          : vanished(person.id, own[i - 1]!.segmentId, own[i]!.segmentId), 'Away')
     })
     return done({
       rows: [ownRow(entry, 'Together', 'When it was together', (id) => lasting.has(id)), ...rows.slice(0, MAIN_PEOPLE)],
@@ -403,15 +496,18 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
 
   if (entry.type === 'place' && lives.locations.some(({ placeId }) => placeId === entry.id)) {
     const byPerson = Map.groupBy(lives.locations.filter(({ placeId }) => placeId === entry.id), ({ entryId }) => entryId)
-    const { rows, unnamed } = people(byPerson, entry, (person) =>
-      stayRow(
+    const { rows, unnamed } = people(byPerson, entry, (person) => {
+      const own = byPerson.get(person.id)!.toSorted(byWhen)
+      return stayRow(
         person, { key: person.id, name: who(person.id).name, about: typeWord[person.type], entry: shown(person.id) },
-        byPerson.get(person.id)!.toSorted(byWhen).map((one): Stay => ({
-          segmentId: one.segmentId, label: 'There', who: null, span: 'held', tags: eventTags(person.id, one.segmentId),
-          facts: [], text: [], sources: [one, ...eventsOf(person.id, one.segmentId)],
+        own.map((one): Stay => ({
+          segmentId: one.segmentId, label: 'There', who: null, span: 'held', tags: eventTags(person.id, one.segmentId, one.travelledFrom),
+          facts: one.travelledFrom === null ? [] : [{ label: 'Visiting', who: [{ name: `From ${yearOf(one.travelledFrom)}`, entry: null }] }],
+          text: [], sources: [one, ...shownEvents(person.id, one.segmentId, one.travelledFrom)],
         })),
-        () => null,
-      ))
+        (i) => vanished(person.id, own[i - 1]!.segmentId, own[i]!.segmentId),
+      )
+    })
     return done({
       rows: [ownRow(entry, 'Standing', 'The place itself', () => false), ...rows.slice(0, MAIN_PEOPLE)],
       unnamed,
@@ -425,7 +521,10 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
   return done({
     heading: variants.length > 0 ? 'Variant' : 'Row',
     rows: [marksRow(self, self.id)],
-    extras: [{ id: 'others', label: 'other variants', rows: others.map((one) => withFirst(marksRow(one, one.id))) }],
+    extras: [
+      { id: 'others', label: 'other variants', rows: others.map((one) => withFirst(marksRow(one, one.id))) },
+      { id: 'visits', label: 'visits from other years', rows: [self, ...others].flatMap(visitRows) },
+    ],
   })
 }
 
@@ -445,14 +544,18 @@ function sharedOut(whens: When[]): When[] {
 
 /** A stretch that nothing entered says anything about, or that the shield hides. */
 const stretch = (key: string, when: Stretch, span: SpanLook, lane: LaneStyle, apart = 'Gone'): Item => ({
-  key, when, part: null, segment: null, hidden: span === 'hidden', reveals: [], shape: null, span, lane, who: null, tags: [], facts: [], sources: [], premiere: '',
-  label: span === 'hidden' ? 'Hidden' : span === 'nobody' ? apart : 'Unknown',
-  text: span === 'unknown' ? ['No title entered so far says what happened in these years, so nothing is filled in.'] : [],
+  key, when, part: null, segment: null, hidden: span === 'hidden', reveals: [], shape: null, told: false, span, lane, who: null, tags: [], facts: [], sources: [], premiere: '',
+  label: span === 'hidden' ? 'Hidden' : span === 'nobody' ? apart : span === 'vanished' ? 'Vanished' : 'Unknown',
+  text: span === 'unknown' ? ['No title entered so far says what happened in these years, so nothing is filled in.']
+    : span === 'vanished' ? ['One part shows them vanish and the next shows them back. In between they were gone.'] : [],
 })
+
+/** Really there: a part played, not a mention or something told later. */
+const there = (shape: Item['shape']): shape is AppearanceType => shape !== null && shape !== 'told' && isThere(shape)
 
 /** The earliest dated part that they are really in is their first. It is worked out here, and never in the data. */
 function withFirst(row: Row): Row {
-  const first = row.items.find(({ when, shape }) => isDated(when) && shape !== null && isThere(shape))
+  const first = row.items.find(({ when, shape }) => isDated(when) && there(shape))
   // With something hidden before it, nobody can say it is the first.
   if (!first || row.items.slice(0, row.items.indexOf(first)).some(({ hidden }) => hidden)) return row
   return {
@@ -466,7 +569,7 @@ export function busyStretches(rows: Row[]): (Stretch & { count: number })[] {
   const busy = new Map<string, Stretch & { count: number }>()
   for (const row of rows) {
     // A band's things share a stretch between them, however many parts are set in it. Marks each have their own place.
-    const inRow = Map.groupBy(row.items.filter(({ part }) => part !== null), ({ part, segment }) => (row.kind === 'band' ? `${part!.from} ${part!.to}` : segment!.id))
+    const inRow = Map.groupBy(row.items.filter(({ part }) => part !== null), ({ part, segment, told, key }) => (row.kind === 'band' ? `${part!.from} ${part!.to}` : told ? key : segment!.id))
     for (const [id, items] of inRow) {
       busy.set(id, { ...items[0]!.part!, count: Math.max(busy.get(id)?.count ?? 0, items.length) })
     }
@@ -486,6 +589,6 @@ export function whenText(when: When): string {
 
 export const typesIn = (rows: Row[]): { type: AppearanceType; count: number }[] => {
   const counts = new Map<AppearanceType, number>()
-  for (const { items } of rows) for (const { shape } of items) if (shape) counts.set(shape, (counts.get(shape) ?? 0) + 1)
+  for (const { items } of rows) for (const { shape } of items) if (shape && shape !== 'told') counts.set(shape, (counts.get(shape) ?? 0) + 1)
   return [...counts].map(([type, count]) => ({ type, count })).sort(byPart)
 }

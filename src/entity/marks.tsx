@@ -8,7 +8,8 @@ import type { ShownEntry } from '../shield/shield.ts'
 import { ROOM_FOR_NAME } from './layout.ts'
 import { TAG_WORDS, type SpanLook, type TagKind } from './words.ts'
 
-const SHAPES: Record<AppearanceType | 'hidden', ReactNode> = {
+const SHAPES: Record<AppearanceType | 'told' | 'hidden', ReactNode> = {
+  told: <path d="M4 5h16v10H11l-5 4v-4H4z" className="shape-empty shape-dotted" />,
   lead: <rect x="3" y="3" width="18" height="18" />,
   supporting: <circle cx="12" cy="12" r="8" />,
   guest: <path d="M12 3l9 9-9 9-9-9z" />,
@@ -22,7 +23,7 @@ const SHAPES: Record<AppearanceType | 'hidden', ReactNode> = {
 }
 
 /** `--lane` is the universe's colour, from whatever it is in. Always next to its words, or inside something with a label. */
-export const Shape = ({ type, size = 24 }: { type: AppearanceType | null; size?: number }) => (
+export const Shape = ({ type, size = 24 }: { type: AppearanceType | 'told' | null; size?: number }) => (
   <svg width={size} height={size} style={square(size)} viewBox="0 0 24 24" className="shape-mark" aria-hidden="true">{SHAPES[type ?? 'hidden']}</svg>
 )
 
@@ -49,6 +50,8 @@ const ICONS: Record<TagKind, ReactNode> = {
   destroyed: <><circle cx="12" cy="12" r="9" /><path d="M7 7l10 10M17 7L7 17" /></>,
   restored: <path d="M3 12a9 9 0 1 0 3-6.7M3 3v4h4" />,
   lost: <path d="M12 4v10M12 19v1" />,
+  returned: <path d="M20 12H7M11 7l-5 5 5 5M4 5v14" />,
+  visit: <><circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" /></>,
   unknown: <path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15M12 19v.5" />,
   hidden: null,
 }
@@ -73,6 +76,6 @@ export const TagMark = ({ kind }: { kind: TagKind }) => (
 export const SpanFace = ({ look, label, who, width }: { look: SpanLook; label: string; who: ShownEntry | null; width: number }) => (
   <>
     {who && width >= 34 && <EmblemMark of={who} size={26} />}
-    {width >= (who ? ROOM_FOR_NAME : look === 'unknown' ? 78 : 56) && <span className={look === 'unknown' || look === 'hidden' ? 'backed' : undefined}>{label}</span>}
+    {width >= (who ? ROOM_FOR_NAME : look === 'unknown' ? 78 : 56) && <span className={look === 'unknown' || look === 'hidden' || look === 'vanished' ? 'backed' : undefined}>{label}</span>}
   </>
 )

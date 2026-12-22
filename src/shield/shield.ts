@@ -1,7 +1,7 @@
 // The spoiler shield's rules. Hidden text is taken out here, before anything is drawn, so it is never in the page: not for
 // a screen reader, not in a label or tooltip, not for "find in page". Never hide text with CSS instead.
 import type { Emblem } from '../compendium/emblem.ts'
-import type { AppearanceType, Compendium, Entry, Filming, FullEntry, Recap, Segment, Watchable } from '../data/queries.ts'
+import type { AppearanceType, CastMember, Compendium, Entry, Filming, FullEntry, Recap, Segment, Watchable } from '../data/queries.ts'
 
 export type Shield = {
   on: boolean
@@ -17,6 +17,17 @@ export const isHidden = ({ on, watched, revealed }: Shield, id: string, covers: 
 
 export const hidesSegment = (shield: Shield, { id, watchableId }: Pick<Segment, 'id' | 'watchableId'>) =>
   isHidden(shield, id, [watchableId])
+
+/**
+ * Whether something that is a secret in itself is hidden: until any one of the titles that bring it in is watched. Several titles
+ * can each be the first to show it, and seeing one of them is enough.
+ */
+export const isUnintroduced = ({ on, watched, revealed }: Shield, id: string, introducedBy: readonly string[]) =>
+  on && introducedBy.length > 0 && !revealed.has(id) && !introducedBy.some((watchable) => watched.has(watchable))
+
+/** "Avengers: Endgame", or "Avengers: Endgame or Loki S1 E1": what to watch to see it. */
+export const introducedName = (names: Compendium['watchableNames'], introducedBy: readonly string[]) =>
+  introducedBy.map((id) => names.get(id) ?? 'another title').join(' or ')
 
 /** "Captain Marvel", or "Loki S1 E1". */
 export const watchableName = ({ titleName, episode }: Pick<Segment, 'titleName' | 'episode'>) =>
@@ -83,8 +94,20 @@ export type ShownFullEntry = Omit<ShownEntry, 'variants'> & Omit<FullEntry, keyo
 /** The same for every hidden variant, so it says nothing about which one it is. */
 const HIDDEN_EMBLEM: Emblem = { monogram: '?', pattern: 'hatch', lane: 'unknown' }
 
-export const hidesVariant = (shield: Shield, { id, introducedBy }: Pick<Entry, 'id' | 'introducedBy'>) =>
-  introducedBy !== null && isHidden(shield, id, [introducedBy])
+export const hidesVariant = (shield: Shield, { id, parentId, introducedBy }: Pick<Entry, 'id' | 'parentId' | 'introducedBy'>) =>
+  parentId !== null && isUnintroduced(shield, id, introducedBy)
+
+/**
+ * An entry whose very name gives a story away. Until a title that introduces it is watched it is left out of the Compendium,
+ * its search and its counts, a link to it is plain words, and its own page says only which title it waits for.
+ */
+export const hidesEntry = (shield: Shield, { id, parentId, introducedBy }: Pick<Entry, 'id' | 'parentId' | 'introducedBy'>) =>
+  parentId === null && isUnintroduced(shield, id, introducedBy)
+
+/** Whether an entry or variant is hidden whole, as either of the two above. A variant of a hidden entry is hidden with it. */
+export const hidesWhole = (shield: Shield, entry: Pick<Entry, 'id' | 'parentId' | 'introducedBy'>, compendium?: Pick<Compendium, 'byId'>) =>
+  isUnintroduced(shield, entry.id, entry.introducedBy) ||
+  (entry.parentId !== null && compendium !== undefined && hidesEntry(shield, compendium.byId.get(entry.parentId)!))
 
 /**
  * An entry as it may be shown. Its name, type and emblem always stay. A one-line description or another name goes while the
@@ -101,12 +124,12 @@ export function shieldEntry(entry: Entry, shield: Shield, names: Compendium['wat
   // Where a variant is from would say what it is: a hidden one has no universe and no canon set of its own.
   const places = { homes: entry.homes, canonSets: entry.canonSets }
   const shows = (part: string, revealedBy: string | null) => revealedBy === null || !isHidden(shield, part, [revealedBy])
-  if (hidesVariant(shield, entry)) {
+  if (isUnintroduced(shield, id, introducedBy)) {
     return {
       ...kept,
       hidden: true,
       homes: [], canonSets: [],
-      name: `A variant from ${names.get(introducedBy!) ?? 'another title'}`,
+      name: `${parentId === null ? 'An entry' : 'A variant'} from ${introducedName(names, introducedBy)}`,
       description: null, aliases: [], universe: null, emblem: HIDDEN_EMBLEM, image: null, variants: [],
     }
   }
@@ -160,41 +183,50 @@ export function shieldFullEntry(entry: FullEntry, shield: Shield, names: Compend
 /** Everything on an entry's page that a reveal can open, the hidden parts of its variants included. */
 export function hiddenIn(entry: FullEntry, shield: Shield): string[] {
   const parts: [id: string, revealedBy: string | null][] = [
-    [entry.id, entry.introducedBy],
     [`${entry.id}#description`, entry.descriptionRevealedBy],
     ...entry.aliases.map(({ revealedBy }, i): [string, string | null] => [`${entry.id}#alias-${i}`, revealedBy]),
     ...entry.bio.map(({ revealedBy }, i): [string, string | null] => [`${entry.id}#bio-${i}`, revealedBy]),
   ]
   return [
+    ...(isUnintroduced(shield, entry.id, entry.introducedBy) ? [entry.id] : []),
     ...parts.filter(([id, revealedBy]) => revealedBy !== null && isHidden(shield, id, [revealedBy])).map(([id]) => id),
     ...entry.variants.flatMap((variant) => hiddenIn(variant, shield)),
   ]
 }
 
+/** What a list shows of the Compendium: an entry whose name is a secret isn't in it until its title is watched or it is revealed. */
+export const listable = <T extends Pick<Entry, 'id' | 'parentId' | 'introducedBy'>>(entries: Iterable<T>, shield: Shield, compendium?: Pick<Compendium, 'byId'>) =>
+  [...entries].filter((entry) => !hidesEntry(shield, entry) && !(entry.parentId !== null && compendium && hidesEntry(shield, compendium.byId.get(entry.parentId)!)))
+
+/** Someone in a segment, as a list of who is in it shows them. `travelledFrom`: visiting from another year. */
+export type InSegment = { id: string; name: string; type: AppearanceType; travelledFrom: string | null }
+
 /**
  * Who and what to list for a segment, from its title's file. Nobody while the segment itself is hidden, because who turns up is
- * part of its story. A hidden variant goes as its entry. The universe the segment is set in is left out: the row already says so.
+ * part of its story. A hidden variant goes as its entry. An entry whose name is a secret isn't listed at all, and nor are its
+ * variants. The universe the segment is set in is left out: the row already says so.
  */
 export function shownInSegment(
-  segment: Pick<Segment, 'id' | 'watchableId'>, cast: ReadonlyMap<string, { id: string; type: AppearanceType }[]>,
+  segment: Pick<Segment, 'id' | 'watchableId'>, cast: ReadonlyMap<string, (Pick<CastMember, 'id' | 'type'> & { travelledFrom?: string | null })[]>,
   compendium: Pick<Compendium, 'byId'>, shield: Shield,
-): { id: string; name: string; type: AppearanceType }[] {
+): InSegment[] {
   if (hidesSegment(shield, segment)) return []
-  const shown: { id: string; name: string; type: AppearanceType }[] = []
+  const shown: InSegment[] = []
   const named = new Set<string>()
-  for (const { id, type } of cast.get(segment.id) ?? []) {
+  for (const { id, type, travelledFrom = null } of cast.get(segment.id) ?? []) {
     if (type === 'setting') continue
     const entry = compendium.byId.get(id)!
     const parent = entry.parentId === null ? null : compendium.byId.get(entry.parentId)!
+    if (hidesEntry(shield, parent ?? entry)) continue
     if (parent && hidesVariant(shield, entry)) {
-      if (!named.has(parent.id)) shown.push({ id: parent.id, name: parent.name, type })
+      if (!named.has(parent.id)) shown.push({ id: parent.id, name: parent.name, type, travelledFrom })
       named.add(parent.id)
       continue
     }
     // "Loki", not "Loki who got away in 2012". The link goes to the right one. A second variant needs its own name.
     const own = parent === null || entry.promoted || named.has(parent.id)
     if (parent && !own) named.add(parent.id)
-    shown.push({ id, name: own ? entry.name : parent.name, type })
+    shown.push({ id, name: own ? entry.name : parent.name, type, travelledFrom })
   }
   return shown
 }

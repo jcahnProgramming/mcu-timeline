@@ -24,7 +24,9 @@ import type { EntryDetails } from '../data/files.ts'
 import { findEntry, listSegments, type Compendium, type Entry, type Found, type FullEntry, type Segment } from '../data/queries.ts'
 import { both, itself, useCompendium, useCore, useEntryDetails } from '../data/useDatabase.ts'
 import { DatabaseResult } from '../components/States.tsx'
-import { hiddenIn, hidesSegment, shieldEntry, shieldFullEntry, watchableName, type ShownEntry, type ShownFullEntry } from '../shield/shield.ts'
+import {
+  hiddenIn, hidesEntry, hidesSegment, introducedName, listable, shieldEntry, shieldFullEntry, watchableName, type ShownEntry, type ShownFullEntry,
+} from '../shield/shield.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { LaneCode } from '../timeline/LaneCode.tsx'
@@ -57,7 +59,11 @@ export function EntryPage() {
   return (
     <DetailPage
       id={id} source={both(useCore(itself), useCompendium())} find={find} load={load} what="Compendium entry"
-      name={({ entry, compendium }) => shieldEntry(entry, shield, compendium.watchableNames).name}
+      name={({ entry, compendium }) => {
+        // A variant of an entry whose name is a secret would give that away in the tab's title too.
+        const owner = entry.parentId === null ? entry : compendium.byId.get(entry.parentId)!
+        return shieldEntry(hidesEntry(shield, owner) ? owner : entry, shield, compendium.watchableNames).name
+      }}
       notFound={<NotFound id={id} />}
     >
       {(loaded) => <EntryView key={loaded.entry.id} {...loaded} />}
@@ -68,7 +74,7 @@ export function EntryPage() {
 function NotFound({ id }: { id: string }) {
   const { shield } = useShield()
   const state = useCompendium()
-  const entries = state.status === 'ready' ? state.data.entries.map((entry) => shieldEntry(entry, shield, state.data.watchableNames)) : []
+  const entries = state.status === 'ready' ? listable(state.data.entries, shield).map((entry) => shieldEntry(entry, shield, state.data.watchableNames)) : []
   const wanted = id.replace(/^(character|item|group|concept|story-place)-/, '')
   return <NoSuchEntry id={id}><Closest entries={closest(entries, wanted)} /></NoSuchEntry>
 }
@@ -81,7 +87,11 @@ function EntryView({ entry, compendium, segments, canon }: Loaded) {
 
   const shown = shieldEntry(entry, shield, names)
   const parent = entry.parentId === null ? null : compendium.byId.get(entry.parentId)!
-  if (shown.hidden) return <HiddenVariant entry={shown} parent={parent!} unlocks={names.get(entry.introducedBy!)} />
+  const secret = parent === null ? entry : hidesEntry(shield, parent) ? parent : null
+  if (secret && hidesEntry(shield, secret)) {
+    return <HiddenEntry entry={shieldEntry(secret, shield, names)} unlocks={introducedName(names, secret.introducedBy)} />
+  }
+  if (shown.hidden) return <HiddenVariant entry={shown} parent={parent!} unlocks={introducedName(names, entry.introducedBy)} />
 
   return <ShownEntryView key={entry.id} entry={entry} shown={shown} parent={parent} compendium={compendium} segments={segments} canon={canon} />
 }
@@ -182,6 +192,26 @@ function EntryBody({ details, id, parent, compendium, segments, canon }: {
   )
 }
 
+/**
+ * A page reached by its address before any title that brings this entry in is watched. Nothing here says what it is called or
+ * what it is: only the title to watch, and a way to reveal it.
+ */
+function HiddenEntry({ entry, unlocks }: { entry: ShownEntry; unlocks: string }) {
+  return (
+    <RevealArea className="page compendium">
+      <section className="panel-reg entry-head">
+        <div className="entry-emblem ht"><EmblemMark of={entry} size={160} /></div>
+        <div className="entry-intro">
+          <h1 className="disp">{entry.name}</h1>
+          <p>This page is about something in {unlocks}. Even its name would give something away.</p>
+          <Reveal id={entry.id} what="Entry" of="this page" unlocks={unlocks} />
+          <p><Link to="/compendium">← Compendium</Link></p>
+        </div>
+      </section>
+    </RevealArea>
+  )
+}
+
 /** A page reached by its address before the title that brings this variant in is watched. Nothing here says who it is. */
 function HiddenVariant({ entry, parent, unlocks }: { entry: ShownEntry; parent: Entry; unlocks: string | undefined }) {
   return (
@@ -247,7 +277,7 @@ function Overview({ entry, raw, parent, compendium, appearances, canon }: {
   const names = compendium.watchableNames
   const present = appearances.filter(({ type }) => isThere(type))
   const earliest = present.find(({ segment }) => segment.date.kind === 'dated')?.segment
-  const related = entry.related.map((id) => shieldEntry(compendium.byId.get(id)!, shield, names))
+  const related = listable(entry.related.map((id) => compendium.byId.get(id)!), shield).map((one) => shieldEntry(one, shield, names))
   const lanes = lanesOf(entry)
   return (
     <>

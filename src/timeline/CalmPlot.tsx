@@ -15,6 +15,7 @@ import type { Lane } from './lanes.ts'
 import type { YearKey } from './Plot.tsx'
 import { countLabel, relationTo } from './years.ts'
 import './calm.css'
+import { placementLook, placementName } from '../components/terms.ts'
 
 const MOST_BARS = { alone: 8, together: 4 }
 /** Rows in the open year, shared between the lanes. */
@@ -31,7 +32,7 @@ export const zoomed = (level: number, direction: -1 | 1) =>
 export const canZoom = (level: number) => ({ in: level < LARGEST_ZOOM, out: level > 1 })
 
 const isApproximate = ({ date }: Segment) => date.kind === 'dated' && date.approximate
-const look = (segment: Segment) => `calm-${segment.placement}${isApproximate(segment) ? ' calm-approximate' : ''}`
+const look = (segment: Segment) => `calm-${placementLook(segment.placement)}${isApproximate(segment) ? ' calm-approximate' : ''}`
 const inLane = (segments: Segment[], lane: Lane) =>
   segments.filter(({ universeId }) => lane.universes.some(({ id }) => id === universeId))
 
@@ -62,8 +63,8 @@ function Row({ segment, year }: { segment: Segment; year: number }) {
             </span>
           )}
         </span>
-        <span className={`placement placement-${segment.placement}`}>
-          {segment.placement === 'official' ? 'Official' : 'Fan-placed'}
+        <span className={`placement placement-${placementLook(segment.placement)}`}>
+          {placementName(segment.placement)}
         </span>
       </Link>
     </li>

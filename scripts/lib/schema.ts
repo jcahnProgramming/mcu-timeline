@@ -26,8 +26,12 @@ const linkedText = z
   .refine((s) => !hasStrayBrace(s), 'has a { or } that isn\'t part of a link; write links as {the Tesseract|item-tesseract}')
 const url = z.url({ protocol: /^https$/, error: 'must be an https URL' })
 const placeId = id(`place-${SLUG}`, 'place-pinewood-studios')
-const placement = z.enum(['official', 'fan-placed'])
+/** disputed: sources with standing disagree. The note says who says what, and which we chose. Segments only. */
+const placement = z.enum(['official', 'fan-placed', 'disputed'])
+const storyPlacement = z.enum(['official', 'fan-placed'])
 const watchableRef = text
+/** A segment id, written in full: film-avengers-endgame-2019/time-machine. Checked against the data in validate.ts. */
+const segmentRef = id(`[a-z0-9-]+(?:/[a-z0-9-]+)+`, 'film-the-avengers-2012/new-york')
 
 /** The type an entry has, and what its id starts with. "place-" is taken by the real filming places. */
 export const ENTRY_PREFIXES = {
@@ -140,7 +144,7 @@ export const placeSchema = z.strictObject({
 
 const needsNote = {
   path: ['note'],
-  error: 'is required when placement is "fan-placed": explain the reasoning',
+  error: 'is required when placement is "fan-placed" or "disputed": explain the reasoning, or who says what',
 }
 
 // YAML reads a bare 1995 as a number and 1943-06 as a string; accept both.
@@ -186,6 +190,8 @@ const when = z.union(
     z.strictObject({ undated: z.literal(true) }),
     // In a universe whose history slides along (the comics): placed by when it was published, never by a year in the story.
     z.strictObject({ sliding: z.literal(true) }),
+    // The same moment another segment shows: its date and precision are that one's, read from it, so the two never drift apart.
+    z.strictObject({ same_time_as: segmentRef }),
   ],
   {
     error: (issue) => {
@@ -197,7 +203,7 @@ const when = z.union(
           return dated.error.issues.map((i) => `${i.path.join('.')} ${i.message}`.trim()).join('; ')
         }
       }
-      return 'must be {start, end?, precision}, {outside_time: true}, {sliding: true} or {undated: true}'
+      return 'must be {start, end?, precision}, {same_time_as: segment id}, {outside_time: true}, {sliding: true} or {undated: true}'
     },
   },
 )
@@ -240,19 +246,33 @@ const EVERY_EVENT_KIND = Object.values(EVENT_KINDS).flat()
 
 /**
  * How a thing came to its holder. held: already had it, and no source we read says how. kept: still has it since the
- * record before, and a source says so. unknown: it changed hands, and nobody shows how.
+ * record before, and a source says so. unknown: it changed hands, and nobody shows how. returned: put back where it was taken
+ * from, which can be lying where it was found ("nobody").
  */
 export const CUSTODY_KINDS = [
-  'held', 'kept', 'found', 'given', 'taken', 'traded', 'created', 'copied', 'split', 'destroyed', 'restored', 'lost', 'unknown',
+  'held', 'kept', 'found', 'given', 'taken', 'traded', 'created', 'copied', 'split', 'destroyed', 'restored', 'lost', 'returned', 'unknown',
 ] as const
 
 /** "nobody": it is lying somewhere, lost or destroyed. "unknown": somebody has it, and we can't say who. */
 const holder = z.union([z.enum(['nobody', 'unknown']), entryRef], { error: 'must be a Compendium id, "nobody" or "unknown"' })
 const factText = text.max(140, 'must be 140 characters or fewer: it is one line')
 
-const appearanceSchema = z.strictObject({ id: entryRef, type: z.enum(APPEARANCE_TYPES), source: citation.optional() })
+/**
+ * Someone or something visiting another year: the segment they set off from. The same person can then be in one segment twice,
+ * as they are there and as the visitor. A visit never counts as anyone's first part, and it is drawn on a row of its own.
+ */
+const travelledFrom = segmentRef.optional()
+
+const appearanceSchema = z.strictObject({
+  id: entryRef, type: z.enum(APPEARANCE_TYPES), travelled_from: travelledFrom, source: citation.optional(),
+})
 const eventSchema = z
-  .strictObject({ who: entryRef, kind: z.enum(EVERY_EVENT_KIND), to: universeId.optional(), text: factText, source: citation.optional() })
+  .strictObject({
+    who: entryRef, travelled_from: travelledFrom, kind: z.enum(EVERY_EVENT_KIND), to: universeId.optional(), text: factText,
+    /** When a later title tells of it: the segment where it happened. It is drawn there, and hidden with this segment's title. */
+    at: segmentRef.optional(),
+    source: citation.optional(),
+  })
   .refine((e) => (e.kind === 'crosses') === (e.to !== undefined), {
     path: ['to'], error: 'is required for kind "crosses", and not allowed for any other: the universe it goes to',
   })
@@ -262,6 +282,8 @@ const custodySchema = z
     holder,
     how: z.enum(CUSTODY_KINDS),
     from: holder.optional(),
+    /** Which of the three is a visitor, and the segment each set off from. A visiting item's records are a chain of their own. */
+    travelled_from: z.strictObject({ item: travelledFrom, holder: travelledFrom, from: travelledFrom }).optional(),
     text: factText.optional(),
     /** Only when the dates can't tell which of two records came first: the segment this one follows, or a note saying nobody knows. */
     after: text.optional(),
@@ -271,18 +293,26 @@ const custodySchema = z
   .superRefine((c, ctx) => {
     const gone = ['destroyed', 'lost', 'split'].includes(c.how)
     if (gone && c.holder !== 'nobody') ctx.addIssue({ code: 'custom', path: ['holder'], message: `must be "nobody" when it is ${c.how}` })
-    if (c.holder === 'nobody' && !gone && c.how !== 'kept' && c.how !== 'held') {
+    if (c.holder === 'nobody' && !gone && !['kept', 'held', 'returned'].includes(c.how)) {
       ctx.addIssue({ code: 'custom', path: ['holder'], message: `can't be "nobody" when "how" is "${c.how}"` })
     }
     if (c.from !== undefined && ['held', 'kept', 'created'].includes(c.how)) {
       ctx.addIssue({ code: 'custom', path: ['from'], message: `makes no sense when "how" is "${c.how}"` })
     }
-    if (c.from !== undefined && c.from === c.holder) ctx.addIssue({ code: 'custom', path: ['from'], message: 'is the same as "holder"' })
+    const visit = c.travelled_from ?? {}
+    if (c.from !== undefined && c.from === c.holder && visit.from === visit.holder) {
+      ctx.addIssue({ code: 'custom', path: ['from'], message: 'is the same as "holder"; if one of them is visiting from another year, say so in "travelled_from"' })
+    }
+    for (const side of ['holder', 'from'] as const) {
+      if (visit[side] !== undefined && (c[side] === undefined || c[side] === 'nobody' || c[side] === 'unknown')) {
+        ctx.addIssue({ code: 'custom', path: ['travelled_from', side], message: `is only for a "${side}" that is a Compendium id` })
+      }
+    }
   })
-const locationSchema = z.strictObject({ who: entryRef, place: entryRef, source: citation.optional() })
+const locationSchema = z.strictObject({ who: entryRef, travelled_from: travelledFrom, place: entryRef, source: citation.optional() })
 /** member: in it here, and that is all a source says. still: in it ever since the record before. */
 const membershipSchema = z.strictObject({
-  who: entryRef, group: entryRef, how: z.enum(['joined', 'member', 'still', 'left']), source: citation.optional(),
+  who: entryRef, travelled_from: travelledFrom, group: entryRef, how: z.enum(['joined', 'member', 'still', 'left']), source: citation.optional(),
 })
 
 const segmentSchema = z
@@ -320,6 +350,10 @@ const segmentSchema = z
     (s) => !('precision' in s.when && s.when.precision === 'approximate') || s.note !== undefined,
     { path: ['note'], error: 'is required when precision is "approximate": explain the uncertainty' },
   )
+  .refine(
+    (s) => !('same_time_as' in s.when) || s.note !== undefined,
+    { path: ['note'], error: 'is required when the date is "same_time_as" another segment: say which scene it shares, and where that date comes from' },
+  )
 
 /**
  * YouTube channels that Marvel itself runs, by the id that never changes. marvel.com links to it on every page. Anyone can
@@ -345,7 +379,7 @@ const recapSchema = z
 const storyOrderSchema = z
   .strictObject({
     key: z.int().positive(),
-    placement,
+    placement: storyPlacement,
     source: citation,
     note: text.optional(),
   })
@@ -475,6 +509,14 @@ export const titleSchema = z
 
 /** Null: safe for anyone, always shown. Otherwise the film or episode that gives it away. "none" is written out on purpose. */
 const revealedBy = watchableRef.transform((s) => (s === 'none' ? null : s))
+/**
+ * What first shows that something exists: "none", one film or episode, or a list of them, when several titles each show it
+ * first in their own way. It is shown as soon as any of them is watched. Empty: always shown.
+ */
+const introducedBy = z.union([
+  watchableRef.transform((s) => (s === 'none' ? [] : [s])),
+  z.array(watchableRef.refine((s) => s !== 'none', 'can\'t be "none" in a list: leave the list out instead')).min(1, 'must name at least one, or be "none"'),
+], { error: 'must be "none", a film or episode id, or a list of them' })
 
 const emblemSchema = z.strictObject({
   monogram: z.coerce.string().regex(/^[A-Z0-9]{1,3}$/, 'must be 1 to 3 capital letters or digits').optional(),
@@ -550,8 +592,8 @@ const variantSchema = z.strictObject({
   id: variantId,
   ...describedFields,
   universe: universeId.optional(), // absent = no source we read names it
-  /** The film or episode that first shows there is such a variant. Until it is watched the whole variant is hidden. */
-  introduced_by: revealedBy,
+  /** The film or episode that first shows there is such a variant, or several. Until one is watched the whole variant is hidden. */
+  introduced_by: introducedBy,
   promoted: z.boolean().default(false),
   /** Where one variant turns into, or splits off from, another. Their custody and events stay separate. */
   comes_from: z
@@ -567,6 +609,11 @@ export const entrySchema = z
     ...describedFields,
     /** For an entry that is a universe in universes.yaml: everything set there counts as an appearance. */
     universe: universeId.optional(),
+    /**
+     * Only for an entry whose very name gives a story away. Until one of these is watched it is left out of the Compendium, its
+     * search and its counts, and a link to it is plain words. Leave it out for anything else: names are shown.
+     */
+    introduced_by: introducedBy.default([]),
     related: z.array(entryId).default([]),
     variants: z.array(variantSchema).min(2, 'must list at least two, or be left out').default([]),
   })
@@ -601,6 +648,8 @@ export type Recap = z.infer<typeof recapSchema>
 export type Crossover = z.infer<typeof crossover>
 export type Citation = z.infer<typeof citation>
 export type Custody = z.infer<typeof custodySchema>
+export type Appearance = z.infer<typeof appearanceSchema>
+export type LifeEventLine = z.infer<typeof eventSchema>
 export type Membership = z.infer<typeof membershipSchema>
 export type StandaloneTitle = z.infer<typeof standaloneSchema>
 export type SeriesTitle = z.infer<typeof seriesSchema>

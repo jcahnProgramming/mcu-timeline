@@ -60,6 +60,7 @@ export async function createDatabase(data: Dataset, images: ReadonlyMap<string, 
   }
 
   const insertSegment = (s: Segment, watchableId: string, position: number) => {
+    if ('same_time_as' in s.when) throw new Error(`${s.id} takes its date from another segment, and loadDataset never copied it in`)
     const dated = 'start' in s.when ? s.when : null
     const start = dated && parseDate(dated.start)
     const end = dated && parseDate(dated.end ?? dated.start)
@@ -79,6 +80,7 @@ export async function createDatabase(data: Dataset, images: ReadonlyMap<string, 
       end_day: end?.day,
       date_precision: dated?.precision,
       as_stated: dated?.as_stated,
+      same_time_as: data.sameTimeAs.get(s.id),
       placement: s.placement,
       ...cite('', s.source),
       note: s.note,
@@ -103,19 +105,22 @@ export async function createDatabase(data: Dataset, images: ReadonlyMap<string, 
     const setting = data.entries.find((entry) => entry.universe === s.universe)
     const cited = (line: { source?: Citation | undefined }) => cite('', line.source ?? s.facts_source)
     s.appears.forEach((line, i) => {
-      insert('appearances', { segment_id: s.id, entry_id: line.id, position: i, type: line.type, ...cited(line) })
+      insert('appearances', { segment_id: s.id, entry_id: line.id, position: i, type: line.type, travelled_from: line.travelled_from, ...cited(line) })
     })
     if (setting) insert('appearances', { segment_id: s.id, entry_id: setting.id, position: s.appears.length, type: 'setting' })
     s.events.forEach((line, i) => {
       insert('life_events', {
-        segment_id: s.id, position: i, entry_id: line.who, kind: line.kind, to_universe_id: line.to, text: line.text, ...cited(line),
+        segment_id: s.id, position: i, entry_id: line.who, kind: line.kind, to_universe_id: line.to, text: line.text,
+        travelled_from: line.travelled_from, at_segment_id: line.at, ...cited(line),
       })
     })
     s.locations.forEach((line, i) => {
-      insert('story_locations', { segment_id: s.id, position: i, entry_id: line.who, place_id: line.place, ...cited(line) })
+      insert('story_locations', { segment_id: s.id, position: i, entry_id: line.who, travelled_from: line.travelled_from, place_id: line.place, ...cited(line) })
     })
     s.membership.forEach((line, i) => {
-      insert('memberships', { segment_id: s.id, position: i, entry_id: line.who, group_id: line.group, how: line.how, ...cited(line) })
+      insert('memberships', {
+        segment_id: s.id, position: i, entry_id: line.who, travelled_from: line.travelled_from, group_id: line.group, how: line.how, ...cited(line),
+      })
     })
   }
 
@@ -171,6 +176,7 @@ export async function createDatabase(data: Dataset, images: ReadonlyMap<string, 
       })
     })
     item.links.forEach((link, position) => insert('entry_links', { entry_id: item.id, position, ...link }))
+    item.introduced_by.forEach((watchable, position) => insert('entry_introductions', { entry_id: item.id, position, watchable_id: watchable }))
   }
 
   const universeById = new Map(data.universes.map((universe) => [universe.id, universe]))
@@ -231,7 +237,6 @@ export async function createDatabase(data: Dataset, images: ReadonlyMap<string, 
           position,
           type: entry.type,
           subtype: entry.subtype,
-          introduced_watchable_id: variant.introduced_by,
           promoted: variant.promoted ? 1 : 0,
         })
       })
@@ -294,13 +299,21 @@ export async function createDatabase(data: Dataset, images: ReadonlyMap<string, 
     const segments = data.titles.flatMap((title) =>
       watchablesOf(title)
         .flatMap((watchable) => watchable.segments.map((segment) => ({ titleId: title.id, segment }))))
-    for (const [item, records] of custodyByItem(segments)) {
-      records.forEach(({ segment, record }, position) => {
+    // Numbered across every chain of an item: its own first, then each visit, in the order they first come up.
+    const positions = new Map<string, number>()
+    const chains = [...custodyByItem(segments).values()]
+    for (const records of [...chains.filter((one) => !one[0]!.record.travelled_from?.item), ...chains.filter((one) => one[0]!.record.travelled_from?.item)]) {
+      for (const { segment, record } of records) {
+        const position = positions.get(record.item) ?? 0
+        positions.set(record.item, position + 1)
+        const visit = record.travelled_from ?? {}
         insert('custody', {
-          item_id: item, position, segment_id: segment.id, ...party('holder', record.holder), how: record.how, ...party('from', record.from),
+          item_id: record.item, position, segment_id: segment.id, item_travelled_from: visit.item,
+          ...party('holder', record.holder), holder_travelled_from: visit.holder, how: record.how,
+          ...party('from', record.from), from_travelled_from: visit.from,
           text: record.text, order_note: record.order_unknown, ...cite('', record.source ?? segment.facts_source),
         })
-      })
+      }
     }
     for (const { variants } of data.entries) {
       for (const { id, comes_from: link } of variants) {

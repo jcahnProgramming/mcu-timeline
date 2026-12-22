@@ -17,6 +17,8 @@ import { both, useCompendium, useCore, useManifest } from '../data/useDatabase.t
 import type { SetAside } from '../saved.ts'
 import { ShareModal } from '../share/ShareModal.tsx'
 import { ShieldSwitch } from '../shield/Reveal.tsx'
+import { listable } from '../shield/shield.ts'
+import { useShield } from '../shield/ShieldProvider.tsx'
 import { browserMinimumText, DEFAULT_SIZE, rem, SIZES, type SizePercent } from '../size.ts'
 import { useTheme } from '../theme/ThemeProvider.tsx'
 import { THEMES, themeClass } from '../theme/theme.ts'
@@ -379,6 +381,15 @@ function shares(official: number, total: number): [official: number, fanPlaced: 
   return [rounded, 100 - rounded]
 }
 
+/** The same for three parts: each part there is gets at least 1%, and what rounding leaves over goes to the largest. */
+function threeShares(parts: [number, number, number]): [number, number, number] {
+  const total = parts[0] + parts[1] + parts[2]
+  const rounded = parts.map((n) => (n === 0 ? 0 : Math.min(98, Math.max(1, Math.round((n / total) * 100))))) as [number, number, number]
+  const largest = rounded.indexOf(Math.max(...rounded))
+  rounded[largest] = rounded[largest]! + 100 - rounded[0] - rounded[1] - rounded[2]
+  return rounded
+}
+
 function StartCardAgain() {
   const { card } = useSaved(savedFirstVisit).value
   const toast = useToast()
@@ -402,13 +413,14 @@ function StartCardAgain() {
 const factsOf = (core: Core) => summarizeData(core)
 
 function DataFacts() {
+  const { shield } = useShield()
   const manifest = useManifest()
   const facts = manifest.status === 'ready' ? manifest.manifest : null
   return (
     <section className="panel settings-card" aria-labelledby="data-heading">
       <h2 id="data-heading" className="disp">Data</h2>
       <DatabaseResult as="h2" state={both(useCore(factsOf), useCompendium())}>
-        {([{ titles, episodes, segments, universes, places, sources, variants, official, fanPlaced }, { byId }]) => (
+        {([{ titles, episodes, segments, universes, places, sources, variants, official, fanPlaced, disputed }, compendium]) => (
           <dl>
             <dt className="cap">App</dt>
             <dd className="mono">v{__APP_VERSION__}</dd>
@@ -421,7 +433,7 @@ function DataFacts() {
               {[
                 countLabel(titles, 'title'), countLabel(episodes, 'episode'), countLabel(segments, 'segment'),
                 countLabel(universes, 'universe'), countLabel(places, 'place'), countLabel(sources, 'source'),
-                ...compendiumLabel(countCompendium(byId.values()), 'Compendium entry', 'Compendium entries').split(' · '),
+                ...compendiumLabel(countCompendium(listable(compendium.byId.values(), shield, compendium)), 'Compendium entry', 'Compendium entries').split(' · '),
                 `${countLabel(variants, 'variant')} in all`,
               ].map((count) => count.replaceAll(' ', '\u00a0')).join(' · ')}
             </dd>
@@ -429,7 +441,9 @@ function DataFacts() {
             <dd className="mono">
               {segments === 0
                 ? 'No segments to place'
-                : `${shares(official, segments)[0]}% official\u00a0(${official}) · ${shares(official, segments)[1]}%\u00a0fan\u2011placed\u00a0(${fanPlaced})`}
+                : disputed === 0
+                  ? `${shares(official, segments)[0]}% official\u00a0(${official}) · ${shares(official, segments)[1]}%\u00a0fan\u2011placed\u00a0(${fanPlaced})`
+                  : threeShares([official, fanPlaced, disputed]).map((share, i) => `${share}%\u00a0${['official', 'fan\u2011placed', 'disputed'][i]}\u00a0(${[official, fanPlaced, disputed][i]})`).join(' · ')}
             </dd>
             <dt className="cap">Data files</dt>
             <dd>
@@ -440,7 +454,7 @@ function DataFacts() {
         )}
       </DatabaseResult>
       <StartCardAgain />
-      <Meanings terms={['segment', 'universe', 'official', 'fan-placed']} />
+      <Meanings terms={['segment', 'universe', 'official', 'fan-placed', 'disputed']} />
     </section>
   )
 }

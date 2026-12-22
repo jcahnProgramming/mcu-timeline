@@ -10,6 +10,8 @@ function describeWhen(when: Segment['when']): string {
   if ('outside_time' in when) return 'outside time'
   if ('undated' in when) return 'undated'
   if ('sliding' in when) return 'sliding timescale'
+  // loadDataset has copied the other segment's date in by now.
+  if ('same_time_as' in when) return `same time as ${when.same_time_as}`
   return when.end ? `${when.start} to ${when.end}` : when.start
 }
 

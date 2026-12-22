@@ -80,29 +80,39 @@ export function checkChangelog(text, packageVersion) {
 }
 
 const nameOf = (alias) => (typeof alias === 'string' ? alias : alias?.name)
+/** One title or a list of them. `none`, or nothing, introduces nothing: it is shown to everyone. */
+const introducers = (one) => [one?.introduced_by ?? []].flat().filter((id) => id !== 'none')
 const fold = (text) => text.normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').toLowerCase()
 
 /**
  * The names the shield can hide, from the Compendium's source files. The changelog is shown to everyone, with nothing
  * ticked, so it may name none of them. A name is hidden when the shield takes it out before a title is ticked:
  *
+ * - the name and aliases of an entry with `introduced_by`, and of all its variants (the whole entry is hidden),
  * - the name and aliases of a variant with `introduced_by` (the whole variant is hidden), and
  * - an alias with `revealed_by`.
  *
- * Entries' own names are never hidden, and neither is a public alias, a variant with `introduced_by: none`, or the name of
+ * Other entries' own names are never hidden, and neither is a public alias, a variant with `introduced_by: none`, or the name of
  * a title, season or episode. A hidden name that is exactly one of those is shown anyway, so it isn't counted.
  */
 export function hiddenNames(entries, titles = []) {
   const hidden = new Map()
+  const hideWhole = (one, why) => {
+    for (const name of [one.name, ...(one.aliases ?? []).map(nameOf)].filter(Boolean)) hidden.set(fold(name), { name, why })
+  }
   for (const entry of entries) {
+    if (introducers(entry).length > 0) {
+      const why = `${entry.id}, an entry introduced by ${introducers(entry).join(' or ')}`
+      hideWhole(entry, why)
+      for (const variant of entry.variants ?? []) hideWhole(variant, why)
+      continue
+    }
     for (const alias of entry.aliases ?? []) {
       if (typeof alias === 'object' && alias.revealed_by) hidden.set(fold(alias.name), { name: alias.name, why: `${entry.id}, an alias revealed by ${alias.revealed_by}` })
     }
     for (const variant of entry.variants ?? []) {
-      if (!variant.introduced_by || variant.introduced_by === 'none') continue
-      for (const name of [variant.name, ...(variant.aliases ?? []).map(nameOf)].filter(Boolean)) {
-        hidden.set(fold(name), { name, why: `${variant.id}, a variant introduced by ${variant.introduced_by}` })
-      }
+      if (introducers(variant).length === 0) continue
+      hideWhole(variant, `${variant.id}, a variant introduced by ${introducers(variant).join(' or ')}`)
     }
   }
   for (const name of publicNames(entries, titles)) hidden.delete(fold(name))
@@ -117,10 +127,11 @@ export function hiddenNames(entries, titles = []) {
 export function publicNames(entries, titles = []) {
   const shown = new Set()
   for (const entry of entries) {
+    if (introducers(entry).length > 0) continue
     shown.add(entry.name)
     for (const alias of entry.aliases ?? []) if (!(typeof alias === 'object' && alias.revealed_by)) shown.add(nameOf(alias))
     for (const variant of entry.variants ?? []) {
-      if (variant.introduced_by && variant.introduced_by !== 'none') continue
+      if (introducers(variant).length > 0) continue
       for (const name of [variant.name, ...(variant.aliases ?? []).map(nameOf)]) shown.add(name)
     }
   }

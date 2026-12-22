@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { preloadEntry } from '../data/db.ts'
 import type { Compendium, Entry } from '../data/queries.ts'
 import { useCompendium } from '../data/useDatabase.ts'
-import { shieldEntry } from '../shield/shield.ts'
+import { hidesEntry, introducedName, shieldEntry } from '../shield/shield.ts'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { EmblemMark } from './EmblemMark.tsx'
 import { typeName, TypeIcon } from './kinds.tsx'
@@ -19,13 +19,20 @@ const CARD_WIDTH = 340
 /** A sheet is what touch gets: at the bottom of the screen, with a Close button. */
 type Mode = 'pointer' | 'focus' | 'sheet'
 
-/** Text with links to the Compendium. The text has to have been through the shield, like any other. Until the index is here, the words are plain. */
+/**
+ * Text with links to the Compendium. The text has to have been through the shield, like any other. Until the index is here, the
+ * words are plain. So are words for an entry whose name is still a secret: they lead nowhere and open no card until it is shown.
+ */
 export function Linked({ text }: { text: string }) {
   const state = useCompendium()
+  const { shield } = useShield()
   return parseLinked(text).map((part, i) => {
     if (typeof part === 'string') return part
     const entry = state.status === 'ready' ? state.data.byId.get(part.id) : undefined
-    return entry && state.status === 'ready' ? <Term key={i} entry={entry} compendium={state.data}>{part.text}</Term> : part.text
+    if (!entry || state.status !== 'ready') return part.text
+    const owner = entry.parentId === null ? entry : state.data.byId.get(entry.parentId)!
+    if (hidesEntry(shield, owner)) return part.text
+    return <Term key={i} entry={entry} compendium={state.data}>{part.text}</Term>
   })
 }
 
@@ -87,7 +94,8 @@ export function Term({ entry, compendium, children }: { entry: Entry; compendium
       </Link>
       {mode && (
         <Card
-          entry={shown} hiddenUntil={compendium.watchableNames.get((shown.hidden ? entry.introducedBy : entry.descriptionRevealedBy) ?? '')}
+          entry={shown}
+          hiddenUntil={shown.hidden ? introducedName(compendium.watchableNames, entry.introducedBy) : compendium.watchableNames.get(entry.descriptionRevealedBy ?? '')}
           href={href} mode={mode} anchor={link.current!}
           onEnter={() => mode === 'pointer' && now('pointer')}
           onLeave={() => mode === 'pointer' && later(null, CLOSE_AFTER)}

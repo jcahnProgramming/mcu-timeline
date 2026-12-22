@@ -5,6 +5,7 @@ import { WatchedTick } from '../checklist/WatchedTick.tsx'
 import type { Core } from '../data/files.ts'
 import { InSegment } from '../compendium/InSegment.tsx'
 import { Linked } from '../compendium/Term.tsx'
+import { SameTime } from '../components/SameTime.tsx'
 import { FilmingDetails } from '../components/Filming.tsx'
 import { Meanings } from '../components/Meanings.tsx'
 import { Source } from '../components/Source.tsx'
@@ -22,6 +23,7 @@ import { LaneCode } from './LaneCode.tsx'
 import { laneStyle, shortName } from './lanes.ts'
 import { countLabel, type Relation, type Selection, type YearContents } from './years.ts'
 import './year-panel.css'
+import { placementLook, placementName } from '../components/terms.ts'
 
 const selectionName = (selection: Selection) =>
   typeof selection === 'number'
@@ -109,6 +111,7 @@ function Row({ segment, relation, startOpen }: { segment: Segment; relation: Rel
             <span className="mono">{approximate && '≈ '}{formatSegmentDate(segment.date)}</span>
             {precision && ` · ${precision}`}
           </p>
+          {segment.sameTimeAs !== null && <p className="yp-date"><SameTime segment={segment} /></p>}
           {relation !== 'here' && segment.date.kind === 'dated' && (
             <p className={`yp-relation yp-${relation}`}>
               {relation === 'continuing' ? `Continuing since ${formatYear(segment.date.start.year)}` : 'Possibly this year'}
@@ -117,8 +120,8 @@ function Row({ segment, relation, startOpen }: { segment: Segment; relation: Rel
           <InSegment segment={segment} />
           {hidden && <Reveal id={segment.id} what="Story" of={segment.name} />}
         </RevealArea>
-        <span className={`placement placement-${segment.placement}`}>
-          {segment.placement === 'official' ? 'Official' : 'Fan-placed'}
+        <span className={`placement placement-${placementLook(segment.placement)}`}>
+          {placementName(segment.placement)}
         </span>
         <button
           type="button"
@@ -276,7 +279,7 @@ export function YearPanel({
         {total > 0 && (
           <Meanings
             terms={[
-              'segment', 'universe', ...(isYear ? (['approximate'] as const) : [selection]), 'official', 'fan-placed', 'crossover', 'unchecked',
+              'segment', 'universe', ...(isYear ? (['approximate'] as const) : [selection]), 'official', 'fan-placed', 'disputed', 'crossover', 'unchecked',
             ]}
           />
         )}

@@ -14,6 +14,7 @@ import { labelLimits, layOut, rowTop, scaleLayout, type LaneLayout, type Mark, t
 import { measureLabel, useFontsReady } from './measureLabel.ts'
 import { pointOf, type Point } from './yearPanelState.tsx'
 import { countLabel, nearestYear, type Selection, type YearContents } from './years.ts'
+import { placementLook } from '../components/terms.ts'
 
 /** timeline.css repeats these sizes as --label and --no-year. */
 const SIZES: Record<Screen, { label: number; lane: number }> = {
@@ -88,7 +89,7 @@ function MarkShape({ mark, top }: { mark: Mark; top: number }) {
         ? { top, left: `calc(${percent((mark.left + mark.right) / 2)} - max(${rem(5)}, ${percent(mark.right - mark.left)}) / 2)`, width: `max(${rem(5)}, ${percent(mark.right - mark.left)})` }
         : { top, left: `min(${percent(mark.left)}, calc(100% - ${rem(22)}))`, width: `max(${rem(22)}, ${percent(mark.right - mark.left)})` }
   return (
-    <div className={`mark mark-${shape} mark-${segment.placement}`} data-from={mark.from} data-to={mark.to} style={style}>
+    <div className={`mark mark-${shape} mark-${placementLook(segment.placement)}`} data-from={mark.from} data-to={mark.to} style={style}>
       <span className="shape">{label === 'inside' ? text : shape === 'approximate' && '≈'}</span>
       {(label === 'left' || label === 'right') && (
         <span className={`mark-label mark-label-${label}`} style={{ maxWidth: `calc(${mark.labelWidth}px + ${rem(6)})` }}>{text}</span>

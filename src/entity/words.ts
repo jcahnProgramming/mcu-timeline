@@ -16,8 +16,8 @@ export const SHAPE_WORDS: Record<AppearanceType, string> = {
   mentioned: 'Talked about, or seen in a photo or old footage. Not there.',
 }
 
-/** `first` and `hidden` are worked out by the app. Everything else is in the data. */
-export type TagKind = EventKind | Exclude<HandoverKind, 'held' | 'kept'> | 'first' | 'hidden'
+/** `first`, `hidden` and `visit` are worked out by the app. Everything else is in the data. */
+export type TagKind = EventKind | Exclude<HandoverKind, 'held' | 'kept'> | 'first' | 'hidden' | 'visit'
 
 export const EVENT_WORDS = {
   first: { name: '1st', meaning: 'The earliest part entered so far that they are in.' },
@@ -32,6 +32,7 @@ export const EVENT_WORDS = {
   disbanded: { name: 'Split up', meaning: 'The group stops working together.' },
   reformed: { name: 'Reunited', meaning: 'The group gets back together.' },
   built: { name: 'Built', meaning: 'The place is made.' },
+  visit: { name: 'Visit', meaning: 'Here from another year: they set off from the time this row says, and this part is not in their own time.' },
 } as const satisfies Partial<Record<TagKind, Words>>
 
 export const HANDOVER_WORDS = {
@@ -45,6 +46,7 @@ export const HANDOVER_WORDS = {
   destroyed: { name: 'Destroyed', meaning: 'It is gone for good, as far as anyone has entered.' },
   restored: { name: 'Restored', meaning: 'It is mended, or brought back.' },
   lost: { name: 'Lost', meaning: 'Nobody has it any more.' },
+  returned: { name: 'Returned', meaning: 'It is put back where it was taken from.' },
   unknown: { name: 'Unknown', meaning: 'It has changed hands, and nothing says how.' },
 } as const satisfies Partial<Record<TagKind, Words>>
 
@@ -53,11 +55,15 @@ export const TAG_WORDS: Record<TagKind, Words> = {
   hidden: { name: '?', meaning: 'Something happens here, in a title you haven’t ticked as watched.' },
 }
 
+/** The mark of something a later part tells of. */
+export const TOLD_WORDS = { name: 'Told later', meaning: 'A later part says this happened to them then. They are not seen at this moment.' } as const
+
 export const SPAN_WORDS = {
   held: { name: 'Who had it', meaning: 'Filled in the colour of the universe, with the holder’s emblem. For a group it is its members, and for a place whoever is there.' },
   unknown: { name: 'Unknown', meaning: 'Hatched. No title entered so far says, so we don’t guess.' },
   nobody: { name: 'Nobody', meaning: 'Dashed. It was lost, destroyed or left behind. For a group, it had split up or someone had left.' },
   hidden: { name: 'Hidden', meaning: 'The spoiler shield is hiding it. Its place and length stay.' },
+  vanished: { name: 'Vanished', meaning: 'Dotted, with lines across. A part shows them vanish and a later one shows them back, so in between they were gone, not somewhere unknown.' },
 } as const satisfies Record<string, Words>
 export type SpanLook = keyof typeof SPAN_WORDS
 

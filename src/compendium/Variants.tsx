@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import type { Compendium, FullEntry } from '../data/queries.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
-import type { ShownFullEntry } from '../shield/shield.ts'
+import { introducedName, type ShownFullEntry } from '../shield/shield.ts'
 import { LaneCode } from '../timeline/LaneCode.tsx'
 import { laneStyle } from '../timeline/lanes.ts'
 import { countLabel } from '../timeline/years.ts'
@@ -66,7 +66,7 @@ function VariantList({ entry, raw, names, appearances, variants, canon }: {
               <p>Who this is would give something away.</p>
               <Reveal
                 id={variant.id} what="Variant" of={`variant ${i + 1} of ${entry.name}`}
-                unlocks={names.get(raw.variants[i]!.introducedBy!)}
+                unlocks={introducedName(names, raw.variants[i]!.introducedBy)}
               />
             </div>
           </RevealArea>

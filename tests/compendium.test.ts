@@ -89,7 +89,7 @@ const breakages: [name: string, file: string, from: string, to: string, expected
   ['an event that can’t happen to them', AVENGER, DIES, DIES.replace('kind: dies', 'kind: disbanded'), /events\[1\]\.kind/],
   ['crossing over to nowhere', AVENGER, DIES, DIES.replace('kind: dies', 'kind: crosses'), /events\[1\]\.to/],
   ['a holder who isn’t there', AVENGER, TAKEN, TAKEN.replace('character-johann-schmidt', 'character-nick-fury'), /custody\[1\]\.holder: "character-nick-fury" is not in this segment/],
-  ['a place as a holder', AVENGER, TAKEN, TAKEN.replace('character-johann-schmidt', 'story-place-tonsberg-tower'), /only a character or a group can hold something/],
+  ['a place as a holder', AVENGER, TAKEN, TAKEN.replace('character-johann-schmidt', 'story-place-tonsberg-tower'), /only a character, a group, or an item it is set in can hold something/],
   ['taking it from someone who didn’t have it', AVENGER, TAKEN, TAKEN.replace('from: character-church-keeper', 'from: group-hydra'), /custody\[1\]\.from: contradicts the record before/],
   ['keeping what someone else has', AVENGER, TAKEN, 'holder: character-johann-schmidt, how: kept', /can't have "kept" it/],
   ['losing it and still having it', AVENGER, TAKEN, TAKEN.replace('how: taken', 'how: lost'), /custody\[1\]\.holder/],
@@ -210,7 +210,7 @@ function secretsOf(one: FullEntry): string[] {
     ...one.aliases.filter(({ revealedBy }) => revealedBy).map(({ name }) => name),
     ...one.bio.filter(({ revealedBy }) => revealedBy).map(({ text }) => text),
   ]
-  const whole = one.variants.filter(({ introducedBy }) => introducedBy)
+  const whole = one.variants.filter(({ introducedBy }) => introducedBy.length > 0)
     .flatMap((variant) => [variant.name, variant.description, variant.playedBy, ...variant.links.map(({ url }) => url)])
   return [...own, ...whole, ...one.variants.flatMap(secretsOf)].filter((secret): secret is string => Boolean(secret))
 }

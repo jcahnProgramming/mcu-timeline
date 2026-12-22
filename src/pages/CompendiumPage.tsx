@@ -16,7 +16,7 @@ import { savedTimeline, useSaved } from '../checklist/store.ts'
 import { designationText } from '../data/names.ts'
 import { setsInView } from '../timeline/view.ts'
 import { Reveal, RevealArea } from '../shield/Reveal.tsx'
-import { hidesVariant, shieldEntry, type ShownEntry } from '../shield/shield.ts'
+import { hidesVariant, introducedName, listable, shieldEntry, type ShownEntry } from '../shield/shield.ts'
 import { useShield } from '../shield/ShieldProvider.tsx'
 import { LaneCode } from '../timeline/LaneCode.tsx'
 import { laneStyle } from '../timeline/lanes.ts'
@@ -92,16 +92,18 @@ function Browse({ compendium, names }: { compendium: Compendium; names: CanonNam
   }
 
   // Worked out again only when the data or the shield changes, not on every key pressed in the search field.
-  const { listed, hidden } = useMemo(() => {
-    const promoted = compendium.entries.flatMap(({ variants }) => variants.filter((variant) => variant.promoted))
+  // An entry whose name is a secret isn't listed, searched or counted at all until its title is watched, and nor are its variants.
+  const { listed, hidden, every } = useMemo(() => {
+    const entries = listable(compendium.entries, shield)
+    const promoted = entries.flatMap(({ variants }) => variants.filter((variant) => variant.promoted))
     const hidden = promoted.filter((variant) => hidesVariant(shield, variant))
     const collator = new Intl.Collator('en')
-    const listed = [...compendium.entries, ...promoted.filter((variant) => !hidden.includes(variant))]
+    const listed = [...entries, ...promoted.filter((variant) => !hidden.includes(variant))]
       .map((entry) => shieldEntry(entry, shield, compendium.watchableNames))
       .map((entry) => ({ entry, key: sortingName(entry.name) }))
       .sort((a, b) => collator.compare(a.key, b.key))
       .map(({ entry }) => entry)
-    return { listed, hidden }
+    return { listed, hidden, every: listable(compendium.byId.values(), shield, compendium) }
   }, [compendium, shield])
   const inCanon = useMemo(() => listed.filter(allows), [listed, canon, universe, inView])
   const found = useMemo(() => search(inCanon, query), [inCanon, query])
@@ -124,7 +126,7 @@ function Browse({ compendium, names }: { compendium: Compendium; names: CanonNam
   return (
     <div className="page compendium">
       <header>
-        <span className="caption">Encyclopedia · {compendiumLabel(countCompendium(compendium.byId.values()))}</span>
+        <span className="caption">Encyclopedia · {compendiumLabel(countCompendium(every))}</span>
         <h1 className="disp page-title">Compendium</h1>
         <p>The people, things, groups and ideas of these stories, in plain words, and where each turns up on the timeline.</p>
       </header>
@@ -215,7 +217,7 @@ function Browse({ compendium, names }: { compendium: Compendium; names: CanonNam
           {hiddenHere.map((variant) => (
             <Reveal
               key={variant.id} id={variant.id} what="Variant" of="the Compendium"
-              unlocks={compendium.watchableNames.get(variant.introducedBy!)}
+              unlocks={introducedName(compendium.watchableNames, variant.introducedBy)}
             />
           ))}
         </RevealArea>

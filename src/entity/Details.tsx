@@ -14,7 +14,7 @@ import { Reveal } from '../shield/Reveal.tsx'
 import { laneColour, LaneCode } from '../timeline/LaneCode.tsx'
 import { Shape, TagMark } from './marks.tsx'
 import { whenText, type Item, type Row, type Who } from './model.ts'
-import { TAG_WORDS } from './words.ts'
+import { TAG_WORDS, TOLD_WORDS } from './words.ts'
 
 const WIDTH = 350
 
@@ -88,7 +88,7 @@ export function Details({ item, row, sheet, anchor, frame, onStep, onClose }: {
       <div className="ent-chips" style={laneColour(item.lane.token)}>
         <span className="ent-year mono">{segment ? formatSegmentDate(segment.date) : whenText(item.when)}</span>
         {segment && formatPrecision(segment.date) && <span className="muted">{formatPrecision(segment.date)}</span>}
-        {item.shape && <span className="ent-type"><Shape type={item.shape} /> {TYPE_NAMES[item.shape]}</span>}
+        {item.shape && <span className="ent-type"><Shape type={item.shape} /> {item.shape === 'told' ? TOLD_WORDS.name : TYPE_NAMES[item.shape]}</span>}
         {segment && <span><LaneCode lane={item.lane} /> {segment.universeName}</span>}
       </div>
       {item.facts.length > 0 && (

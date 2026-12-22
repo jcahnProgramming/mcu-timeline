@@ -118,7 +118,7 @@ export function ViewOptions({ mode, view, lanes, shown, universes, present, axis
         {view.everything ? <Key present={present} /> : <CalmKey spine={mode === 'phone'} />}
       </details>
       <Meanings
-        terms={['segment', 'universe', 'lane', 'official', 'fan-placed', 'approximate', 'crossover', 'outside-time', 'undated']}
+        terms={['segment', 'universe', 'lane', 'official', 'fan-placed', 'disputed', 'approximate', 'crossover', 'outside-time', 'undated']}
         universes={universes}
       />
       <footer>

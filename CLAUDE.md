@@ -133,8 +133,13 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 `src/entity/`, on an entry's Timeline tab (`?tab=timeline`): `model.ts` works out what there is to draw, `axis.ts` places years,
 `layout.ts` stops things overlapping, `EntityPlot.tsx` draws it on a wide screen and `Spine.tsx` on a phone. Fetched early by `EntryPage`.
 
-- **A gap is unknown, and drawn as unknown.** Only three things close one, and each is a fact with a source: custody `how: kept`,
-  membership `how: still`, and a split between `left` and `joined` or `disbanded` and `reformed`. Never work one out.
+- **A gap is unknown, and drawn as unknown.** Only four things close one, and each is a fact with a source: custody `how: kept`,
+  membership `how: still`, a split between `left` and `joined` or `disbanded` and `reformed`, and a `blip` in the part before the gap
+  with an `unblip` in the part after it, drawn as "Vanished". Never work one out.
+- **A record names only what its own segment shows.** A `from`, a holder or a place is someone that segment's title shows or names.
+  When the record before is hidden, the panel says "From: Hidden", whatever `from` holds.
+- A visit from another year (`travelled_from`) is a row of its own, behind "visits from other years", and is never "first". An event
+  with `at` is drawn at that moment, as "Told later" where they aren't seen, and is hidden by the title that tells it.
 - When several handovers share a part, or several parts share the same dates, they are in order and evenly spaced on the axis. Words give the part's own years, never the slice's.
 - "First" is worked out: the earliest dated part they are really in. It is never in the data, and goes when something hidden comes before it.
 - It opens on one row, the main version. Other rows, types and release order are behind the controls above it.
@@ -199,7 +204,11 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 - **Compendium**: `shieldEntry` returns a copy with the hidden parts gone. An entry's name, type and emblem stay. Draw from the
   copy, never from the raw entry.
 - **A variant whose `introduced_by` is unwatched is hidden whole**: "A variant from <title>" and the count are all that is left.
-  Its name must not be in a link's address, a tab title or an attribute either. `hrefOf` sees to the address.
+  Its name must not be in a link's address, a tab title or an attribute either. `hrefOf` sees to the address. With several titles in
+  `introduced_by`, any one of them ticked shows it.
+- **So is an entry with `introduced_by`** (The Blip): its id says what it is. It is left out of the Compendium's list, search, counts,
+  casts and related entries (`listable`), and a link to it is plain words. Its page says only which title it is from. Only text that
+  one of its titles reveals may link to it, and the build checks that.
 - Who is in a segment is hidden with the segment.
 - Reveals follow the path, so tabs and filters go in the query (`?tab=`, see `PageTabs`).
 - Hidden parts of a Compendium story wait together in one fold. A revealed one moves to its place in the story, and focus goes with it:
@@ -284,6 +293,8 @@ file. Checklist progress and share links key on them.
 - **Official beats fan-placed.** Official means Marvel said it: the timeline book, Disney+ timeline order,
   Marvel.com, or the title itself. The build rejects an official placement with a secondary source.
 - Fan-placed always has a note giving the reasoning. If no reliable source exists, the note says exactly that.
+- `disputed` is for a placement that sources disagree on, such as which universe Steve's last years are in. It needs a note giving
+  each reading and who holds it, and is drawn like fan-placed, with its own word. Never for `story_order`.
 - Disney+ gives an *order*, not dates. It can make `story_order` official without making a segment's date official.
 - `story_order.key` is written by hand, never derived from dates. Films use their position in the Disney+ list
   × 1000. Episodes add episode number × 10 to their season's position × 1000. The gaps leave room to insert;
@@ -301,6 +312,7 @@ file. Checklist progress and share links key on them.
 | Outside time | `{ outside_time: true }`, only in a universe of kind `outside-time` (TVA, the Void) |
 | Main comics, any issue | `{ sliding: true }`, only in a universe of kind `sliding-time`. Placed by publication date: see CONTENT.md |
 | Nobody knows | `{ undated: true }` |
+| Inside a scene another title dates | `{ same_time_as: <segment id> }` plus a note saying where the date comes from. It takes that segment's date and precision. Never a chain, and official only from an official one |
 
 ### Verification
 
@@ -483,11 +495,18 @@ membership:                                               # who is in which grou
 
 3. Events. People: `dies`, `returns`, `missing`, `blip`, `unblip`, `crosses` (with `to:` a universe), `becomes`. Groups: `formed`,
    `disbanded`, `reformed`. Places: `built`, `destroyed`, `restored`. Never write a first appearance: the app works it out.
+   When a later title tells of something that happened earlier, add `at: <segment id>`, the moment it happened. It can't be later.
 4. Custody. `holder` is an entry, `nobody` (lost or destroyed) or `unknown`. `how` is `held` (already had it), `kept` (still has it since the
-   record before, **and a source says so**), `found`, `given`, `taken`, `traded`, `created`, `copied`, `split`, `destroyed`, `restored`, `lost` or
-   `unknown`. Leave a gap a gap. When dates can't tell which title comes first, add `after: <segment id>` or `order_unknown: <why>`.
+   record before, **and a source says so**), `found`, `given`, `taken`, `traded`, `created`, `copied`, `split`, `destroyed`, `restored`, `lost`,
+   `returned` (put back where it was taken from, often with holder `nobody`) or `unknown`. A holder may be an item another is set in, such as
+   a stone in a gauntlet: it shows as "Inside the …". Leave a gap a gap. When dates can't tell which title comes first, add
+   `after: <segment id>` or `order_unknown: <why>`.
 5. Membership `how`: `member`, `joined`, `left`, or `still` (never stopped since the part before, and a source says so).
 6. Everything named in 3 to 5 must be under `appears`. Each fact takes its own `source` when `facts_source` isn't where it was read.
+7. Someone or something visiting from another year is the same entry with `travelled_from: <segment id>`, the segment they set off
+   from, and must be in it. List them again under `appears` with it, beside themselves, and give it on every event, location and
+   membership of the visit. Custody takes `travelled_from: { item, holder, from }`, for whichever of the three is visiting; a visiting
+   item's records are a chain of their own. A variant is someone with a future of their own, never a visitor.
 
 What gets no entry is listed in [docs/compendium-terms.md](docs/compendium-terms.md): real people and places, nameless roles, crew names on props.
 
@@ -550,6 +569,7 @@ id: group-tva                         # permanent
 type: group                           # character | item | group | concept | place
 subtype: organisation                 # optional. item: book, tool · group: organisation · concept: universe, time, event
 universe: universe-tva                # only for an entry that is itself one of the universes
+introduced_by: film-…                 # rarely: when even its name gives a title away. Hidden whole until one is ticked
 name: The TVA
 aliases: [Time Variance Authority]    # one that is a spoiler: { name: Red Skull, revealed_by: film-… }
 description: A bureaucracy outside time that polices the timeline.    # one line. A spoiler: { text: …, revealed_by: … }
@@ -584,7 +604,7 @@ two means going through the segments that list the entry and naming a variant in
 variants:
   - id: character-loki/2012           # permanent
     universe: universe-loki-2012-branch           # leave out if no source says
-    introduced_by: series-loki/s01/e01            # hidden whole until this is ticked, or none
+    introduced_by: series-loki/s01/e01            # hidden whole until this is ticked, or none. A list: until any is
     name: Loki who got away in 2012
     description: A Loki who slipped out of custody in 2012, and out of his own future.
     comes_from:                       # optional: the version this one split off from, and where

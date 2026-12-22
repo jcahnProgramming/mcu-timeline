@@ -7,7 +7,8 @@ import type { SegmentDate } from './formatDate.ts'
 import type { CanonStatus, DesignationStatus, Scope, TitleKind, TypeId, Verb } from './kinds.ts'
 export type { CanonStatus, DesignationStatus, Scope, TitleKind, TypeId, Verb } from './kinds.ts'
 
-export type Placement = 'official' | 'fan-placed'
+/** disputed: sources with standing disagree, and the note says who says what. Only a segment can be disputed. */
+export type Placement = 'official' | 'fan-placed' | 'disputed'
 
 /** first-hand = checked in the source itself; secondary = read somewhere else, so far. */
 export type Verification = 'secondary' | 'first-hand'
@@ -116,6 +117,8 @@ export type Segment = {
   canonSet: string
   canonStatus: CanonStatus
   date: SegmentDate
+  /** Set when its date is another segment's: the same moment, seen again. The date above is that one's. */
+  sameTimeAs: string | null
   placement: Placement
   note: string | null
   crossovers: Crossover[]
@@ -178,11 +181,18 @@ export type EventKind =
   | 'dies' | 'returns' | 'missing' | 'blip' | 'unblip' | 'crosses' | 'becomes'
   | 'formed' | 'disbanded' | 'reformed' | 'built' | 'destroyed' | 'restored'
 
-/** Something that happens to a character, group or place. A first appearance is never one of these: the app works it out. */
-export type LifeEvent = { segmentId: string; entryId: string; kind: EventKind; text: string; /** Only for crossing over. */ to: string | null } & Citation
+/**
+ * Something that happens to a character, group or place. A first appearance is never one of these: the app works it out.
+ * `at`: where it happened, when this segment only tells of it later. `travelledFrom`: it happens to them as a visitor.
+ */
+export type LifeEvent = {
+  segmentId: string; entryId: string; kind: EventKind; text: string; /** Only for crossing over. */ to: string | null
+  travelledFrom: string | null; at: string | null
+} & Citation
 
 export type HandoverKind =
-  | 'held' | 'kept' | 'found' | 'given' | 'taken' | 'traded' | 'created' | 'copied' | 'split' | 'destroyed' | 'restored' | 'lost' | 'unknown'
+  | 'held' | 'kept' | 'found' | 'given' | 'taken' | 'traded' | 'created' | 'copied' | 'split' | 'destroyed' | 'restored' | 'lost'
+  | 'returned' | 'unknown'
 
 /** An entry or variant, nobody at all, or nobody knows. The last two are different answers. */
 export type Holder = { kind: 'entry'; id: string } | { kind: 'nobody' } | { kind: 'unknown' }
@@ -197,12 +207,21 @@ export type CustodyRecord = {
   text: string | null
   /** Set when nobody knows whether this came before or after the record next to it. */
   orderNote: string | null
+  /**
+   * Which of them is visiting from another year, by the segment each set off from. A visiting item's records are a chain of
+   * their own, apart from its life in its own time.
+   */
+  travelled: Visit
 } & Citation
 
-export type StoryLocation = { segmentId: string; entryId: string; placeId: string } & Citation
+export type Visit = { item: string | null; holder: string | null; from: string | null }
+
+export type StoryLocation = { segmentId: string; entryId: string; placeId: string; travelledFrom: string | null } & Citation
 
 /** joined: here. member: is one now. still: is one, and never stopped since last time. left: here. */
-export type Membership = { segmentId: string; entryId: string; groupId: string; how: 'joined' | 'member' | 'still' | 'left' } & Citation
+export type Membership = {
+  segmentId: string; entryId: string; groupId: string; how: 'joined' | 'member' | 'still' | 'left'; travelledFrom: string | null
+} & Citation
 
 /** Where one variant splits off from another, is copied from it, or turns into it. */
 export type Origin = { id: string; fromId: string; segmentId: string; kind: 'branch' | 'copy' | 'becomes' } & Citation
@@ -218,7 +237,9 @@ export type Lives = {
   /** Who says what part someone plays, by `appearanceKey`. */
   appearanceSources: Map<string, Citation>
 }
-export const appearanceKey = (segmentId: string, entryId: string) => `${segmentId} ${entryId}`
+/** One appearance: someone in a segment, or someone visiting it from another year, who can be there as well. */
+export const appearanceKey = (segmentId: string, entryId: string, travelledFrom: string | null = null) =>
+  travelledFrom === null ? `${segmentId} ${entryId}` : `${segmentId} ${entryId} from ${travelledFrom}`
 
 /** One paragraph of a bio. Null `revealedBy` is safe for anyone; otherwise that film or episode gives it away. */
 export type BioChunk = { revealedBy: string | null; text: string } & Citation
@@ -251,8 +272,11 @@ export type Entry = {
   image: EntryImage | null
   /** Null for anything but a variant. */
   parentId: string | null
-  /** Variants only: what first shows that there is such a variant. It hides all of it. */
-  introducedBy: string | null
+  /**
+   * What first shows that there is such a thing. Until one of them is watched, all of it is hidden. Empty: always shown, as
+   * nearly every entry is. An entry has some only when its very name gives a story away.
+   */
+  introducedBy: string[]
   /** A variant with a page of its own. */
   promoted: boolean
   variants: Entry[]
@@ -266,9 +290,13 @@ export type FullEntry = Omit<Entry, 'variants'> & {
   links: SeeThemLink[]
   related: string[]
   variants: FullEntry[]
-  /** Its own. An entry with variants has none: see `appearancesOf`. */
-  appearances: { segmentId: string; type: AppearanceType }[]
+  /** Its own. An entry with variants has none: see `appearancesOf`. A visit from another year is one too, with `travelledFrom`. */
+  appearances: EntryAppearance[]
 } & Citation
+
+export type EntryAppearance = { segmentId: string; type: AppearanceType; travelledFrom: string | null }
+/** Someone or something in a segment, from its title's file. */
+export type CastMember = { id: string; type: AppearanceType; travelledFrom: string | null }
 
 /** Everything a saved list or saved progress is read against. */
 export type Catalog = {
@@ -289,9 +317,10 @@ export type DataSummary = {
   places: number
   sources: number
   variants: number
-  /** Segments by who placed them. The two add up to `segments`. */
+  /** Segments by who placed them. The three add up to `segments`. */
   official: number
   fanPlaced: number
+  disputed: number
 }
 
 /** Everything that can be ticked off, in story order, with unplaced entries last. Read once, when core arrives. */

@@ -190,7 +190,10 @@ CREATE TABLE segments (
   -- approximate: start..end is the window it happened in, not how long it lasted.
   date_precision TEXT CHECK (date_precision IN ('year', 'month', 'day', 'approximate')),
   as_stated      TEXT, -- the source's own wording, e.g. "Summer 1995"
-  placement      TEXT NOT NULL CHECK (placement IN ('official', 'fan-placed')),
+  -- Set when the date is another segment's, the same moment seen again. The columns above are a copy of that one's.
+  same_time_as   TEXT REFERENCES segments (id) DEFERRABLE INITIALLY DEFERRED,
+  -- disputed: sources with standing disagree. The note says who says what.
+  placement      TEXT NOT NULL CHECK (placement IN ('official', 'fan-placed', 'disputed')),
   source_id      TEXT NOT NULL REFERENCES sources (id),
   source_locator TEXT,
   source_via_id  TEXT REFERENCES sources (id),
@@ -203,6 +206,7 @@ CREATE TABLE segments (
   filming_note   TEXT,
   CHECK ((filming_status = 'unknown') = (filming_note IS NOT NULL)),
   CHECK (placement = 'official' OR note IS NOT NULL),
+  CHECK (same_time_as IS NULL OR (time_kind = 'dated' AND note IS NOT NULL)),
   CHECK ((time_kind = 'dated') = (start_year IS NOT NULL)),
   CHECK ((time_kind = 'dated') = (end_year IS NOT NULL)),
   CHECK ((time_kind = 'dated') = (date_precision IS NOT NULL)),
@@ -264,7 +268,7 @@ CREATE TABLE entries (
   description              TEXT NOT NULL,
   -- In this table and the next two, NULL = safe for anyone. Otherwise it is hidden until this is watched.
   description_watchable_id TEXT REFERENCES watchables (id),
-  introduced_watchable_id  TEXT REFERENCES watchables (id), -- variants only: hides all of it
+  -- What hides all of it is in entry_introductions.
   promoted                 INTEGER NOT NULL CHECK (promoted IN (0, 1)), -- a variant with a page of its own
   played_by                TEXT,
   universe_id              TEXT REFERENCES universes (id),
@@ -285,10 +289,20 @@ CREATE TABLE entries (
   image_credit             TEXT,
   image_source_url         TEXT,
   image_licence            TEXT,
-  CHECK (parent_id IS NOT NULL OR (promoted = 0 AND introduced_watchable_id IS NULL)),
+  CHECK (parent_id IS NOT NULL OR promoted = 0),
   CHECK ((image_file IS NULL) = (image_alt IS NULL)),
   CHECK ((image_file IS NULL) = (image_credit IS NULL)),
   CHECK ((image_file IS NULL) = (image_source_url IS NULL))
+) STRICT, WITHOUT ROWID;
+
+-- The films and episodes that each first show that an entry or variant exists. Until one of them is watched, all of it is
+-- hidden. No rows = always shown. An entry has rows only when its very name gives something away.
+CREATE TABLE entry_introductions (
+  entry_id     TEXT NOT NULL REFERENCES entries (id),
+  position     INTEGER NOT NULL,
+  watchable_id TEXT NOT NULL REFERENCES watchables (id),
+  PRIMARY KEY (entry_id, position),
+  UNIQUE (entry_id, watchable_id)
 ) STRICT, WITHOUT ROWID;
 
 CREATE TABLE entry_aliases (
@@ -348,10 +362,13 @@ CREATE TABLE variant_origins (
 -- Who and what is in a segment, and the part it plays. For an entry with variants, the row names the variant.
 -- unknown: it is there, and no source says what part it has.
 -- setting: the segment is set in the universe this entry is about. Worked out by the build, never written by hand.
+-- travelled_from: they are visiting from another year, having set off in that segment. They can be in the same segment as
+-- themselves, once as the visitor.
 CREATE TABLE appearances (
   segment_id TEXT NOT NULL REFERENCES segments (id),
   entry_id   TEXT NOT NULL REFERENCES entries (id),
   position   INTEGER NOT NULL,
+  travelled_from TEXT REFERENCES segments (id) DEFERRABLE INITIALLY DEFERRED,
   type       TEXT NOT NULL CHECK (type IN ('lead', 'supporting', 'guest', 'cameo', 'voice', 'flashback', 'mentioned', 'unknown', 'setting')),
   -- All NULL for a setting: nobody wrote it down.
   source_id      TEXT REFERENCES sources (id),
@@ -360,7 +377,8 @@ CREATE TABLE appearances (
   verification   TEXT CHECK (verification IN ('secondary', 'first-hand')),
   verified_by    TEXT,
   verified_on    TEXT,
-  PRIMARY KEY (segment_id, entry_id),
+  PRIMARY KEY (segment_id, position),
+  UNIQUE (segment_id, entry_id, travelled_from),
   CHECK ((type = 'setting') = (source_id IS NULL)),
   CHECK ((type = 'setting') = (verification IS NULL))
 ) STRICT, WITHOUT ROWID;
@@ -374,6 +392,9 @@ CREATE TABLE life_events (
   kind           TEXT NOT NULL CHECK (kind IN (
     'dies', 'returns', 'missing', 'blip', 'unblip', 'crosses', 'becomes', 'formed', 'disbanded', 'reformed', 'built', 'destroyed', 'restored')),
   to_universe_id TEXT REFERENCES universes (id),
+  travelled_from TEXT REFERENCES segments (id) DEFERRABLE INITIALLY DEFERRED,
+  -- Told of here, and happened there: a later title saying what became of someone earlier.
+  at_segment_id  TEXT REFERENCES segments (id) DEFERRABLE INITIALLY DEFERRED,
   text           TEXT NOT NULL,
   source_id      TEXT NOT NULL REFERENCES sources (id),
   source_locator TEXT,
@@ -387,17 +408,21 @@ CREATE TABLE life_events (
 CREATE INDEX life_events_by_entry ON life_events (entry_id);
 
 -- Who has an item, one row each time that changes or is said again. What lies between two segments is not known, unless the
--- later one says so with how = 'kept'. The app never fills a gap in.
+-- later one says so with how = 'kept'. The app never fills a gap in. An item visiting another year (item_travelled_from) is a
+-- chain of its own, and so is each holder or giver who is visiting.
 CREATE TABLE custody (
   item_id        TEXT NOT NULL REFERENCES entries (id),
-  position       INTEGER NOT NULL, -- in the order it happened, across every title
+  position       INTEGER NOT NULL, -- in the order it happened, across every title, chain by chain
   segment_id     TEXT NOT NULL REFERENCES segments (id),
+  item_travelled_from TEXT REFERENCES segments (id) DEFERRABLE INITIALLY DEFERRED,
   holder_kind    TEXT NOT NULL CHECK (holder_kind IN ('entry', 'nobody', 'unknown')),
-  holder_id      TEXT REFERENCES entries (id),
+  holder_id      TEXT REFERENCES entries (id), -- a character, a group, or an item it is set in
+  holder_travelled_from TEXT REFERENCES segments (id) DEFERRABLE INITIALLY DEFERRED,
   how            TEXT NOT NULL CHECK (how IN (
-    'held', 'kept', 'found', 'given', 'taken', 'traded', 'created', 'copied', 'split', 'destroyed', 'restored', 'lost', 'unknown')),
+    'held', 'kept', 'found', 'given', 'taken', 'traded', 'created', 'copied', 'split', 'destroyed', 'restored', 'lost', 'returned', 'unknown')),
   from_kind      TEXT CHECK (from_kind IN ('entry', 'nobody', 'unknown')), -- NULL = no source says
   from_id        TEXT REFERENCES entries (id),
+  from_travelled_from TEXT REFERENCES segments (id) DEFERRABLE INITIALLY DEFERRED,
   text           TEXT,
   order_note     TEXT, -- set when nobody knows whether this came before or after the row next to it
   source_id      TEXT NOT NULL REFERENCES sources (id),
@@ -416,6 +441,7 @@ CREATE TABLE story_locations (
   segment_id     TEXT NOT NULL REFERENCES segments (id),
   position       INTEGER NOT NULL,
   entry_id       TEXT NOT NULL REFERENCES entries (id),
+  travelled_from TEXT REFERENCES segments (id) DEFERRABLE INITIALLY DEFERRED,
   place_id       TEXT NOT NULL REFERENCES entries (id),
   source_id      TEXT NOT NULL REFERENCES sources (id),
   source_locator TEXT,
@@ -431,6 +457,7 @@ CREATE TABLE memberships (
   segment_id     TEXT NOT NULL REFERENCES segments (id),
   position       INTEGER NOT NULL,
   entry_id       TEXT NOT NULL REFERENCES entries (id),
+  travelled_from TEXT REFERENCES segments (id) DEFERRABLE INITIALLY DEFERRED,
   group_id       TEXT NOT NULL REFERENCES entries (id),
   how            TEXT NOT NULL CHECK (how IN ('joined', 'member', 'still', 'left')),
   source_id      TEXT NOT NULL REFERENCES sources (id),

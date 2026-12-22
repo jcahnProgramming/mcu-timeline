@@ -9,15 +9,28 @@
 // Fields that are usually empty are left out, and citations name their source by id: core has the sources.
 import { TITLE_KINDS } from './kinds.ts'
 import type {
-  AppearanceType, BioChunk, CanonSet, CanonStatus, Catalog, Designation, DesignationStatus, Citation, Compendium, CustodyRecord, DataSummary, EntryImage, EntrySubtype, EntryType, EventKind,
-  Filming, FullEntry, HandoverKind, Holder, LifeEvent, Lives, Membership, Origin, Place, PlaceDetail, Placement, Recap, Scope,
-  SeeThemLink, Segment, SegmentAtPlace, StoryLocation, TitleKind, Universe, Watchable, Entry,
+  AppearanceType, BioChunk, CanonSet, CanonStatus, CastMember, Catalog, Designation, DesignationStatus, Citation, Compendium, CustodyRecord, DataSummary,
+  EntryAppearance, EntryImage, EntrySubtype, EntryType, EventKind, Filming, FullEntry, HandoverKind, Holder, LifeEvent, Lives, Membership, Origin,
+  Place, PlaceDetail, Placement, Recap, Scope, SeeThemLink, Segment, SegmentAtPlace, StoryLocation, TitleKind, Universe, Watchable, Entry,
 } from './queries.ts'
 import { appearanceKey } from './queries.ts'
 import type { SegmentDate } from './formatDate.ts'
 
 /** A citation: source id, then what is only there when it applies. */
 export type Cite = { s: string; l?: string; v?: string; f?: 1; b?: string; o?: string }
+
+/**
+ * Who of a custody record is visiting from another year: the item, the holder or the one it came from, by the segment each
+ * set off from. Left off the record when none is.
+ */
+export type VisitOf = { i?: string; h?: string; f?: string }
+
+/** A list with what is left off at its end left off in the file too, so a field nearly nothing has costs nothing. */
+export const trimmed = <T extends unknown[]>(tuple: T): T => {
+  const list = [...tuple]
+  while (list.length > 0 && (list.at(-1) === undefined || list.at(-1) === null)) list.pop()
+  return list as T
+}
 
 export type CoreFile = {
   /** Every source, by id: its name and address. */
@@ -47,6 +60,8 @@ export type CoreFile = {
   /** In timeline order. */
   segments: {
     id: string; name: string; linked?: string; watchableId: string; part: number; parts: number; universeId: string; date: SegmentDate
+    /** The segment its date is copied from. */
+    same?: string
     placement: Placement; note?: string; crossovers?: { universeId: string; note: string }[]; cite: Cite
   }[]
   recaps: Recap[]
@@ -61,7 +76,8 @@ export type IndexEntry = {
   aka?: [name: string, revealedBy: string | null][]; uni?: string; em: [monogram: string, pattern: string, lane: string]
   /** Where it is from: its own universe, or else the universes of the segments it is in. And the canon sets of what it is in. */
   homes?: string[]; sets?: string[]
-  img?: EntryImage; intro?: string; promoted?: 1; variants?: IndexEntry[]; h?: string
+  /** What first shows it exists. Until one is watched, all of it is hidden. */
+  img?: EntryImage; intro?: string[]; promoted?: 1; variants?: IndexEntry[]; h?: string
 }
 /** Entries in the Compendium's order: by name, leaving out "The". */
 export type IndexFile = { entries: IndexEntry[] }
@@ -69,25 +85,26 @@ export type IndexFile = { entries: IndexEntry[] }
 /** What a title's file holds, by segment id. A segment nobody has researched the filming of isn't in `filming`. */
 export type TitleFile = {
   filming: Record<string, { unknown: string } | { known: [place: string, depicts: string | null, note: string | null, cite: Cite][] }>
-  cast: Record<string, [entry: string, type: AppearanceType][]>
+  cast: Record<string, [entry: string, type: AppearanceType, travelledFrom?: string][]>
 }
 
 /** An entry's file: the rest of the entry and its variants, and everything that happens to them or in them. */
 export type EntryFile = {
   own: Record<string, {
     by?: string; bio?: [revealedBy: string | null, text: string, cite: Cite][]; links?: SeeThemLink[]; rel?: string[]; cite: Cite
-    app?: [segment: string, type: AppearanceType][]
+    app?: [segment: string, type: AppearanceType, travelledFrom?: string][]
   }>
+  /** Each list's last fields are left off when they are empty (`trimmed`). */
   lives: {
-    events: [segment: string, entry: string, kind: EventKind, text: string, to: string | null, cite: Cite][]
-    custody: [segment: string, item: string, holder: string, how: HandoverKind, from: string | null, text: string | null, orderNote: string | null, cite: Cite][]
-    locations: [segment: string, entry: string, place: string, cite: Cite][]
-    memberships: [segment: string, entry: string, group: string, how: Membership['how'], cite: Cite][]
+    events: [segment: string, entry: string, kind: EventKind, text: string, to: string | null, cite: Cite, travelledFrom?: string | null, at?: string][]
+    custody: [segment: string, item: string, holder: string, how: HandoverKind, from: string | null, text: string | null, orderNote: string | null, cite: Cite, visit?: VisitOf][]
+    locations: [segment: string, entry: string, place: string, cite: Cite, travelledFrom?: string][]
+    memberships: [segment: string, entry: string, group: string, how: Membership['how'], cite: Cite, travelledFrom?: string][]
     origins: [variant: string, from: string, segment: string, kind: Origin['kind'], cite: Cite][]
-    sources: [segment: string, entry: string, cite: Cite][]
+    sources: [segment: string, entry: string, cite: Cite, travelledFrom?: string][]
   }
   /** Who else is in this entry's segments, for those its timeline has a row for. */
-  cast: [entry: string, segment: string, type: AppearanceType][]
+  cast: [entry: string, segment: string, type: AppearanceType, travelledFrom?: string][]
 }
 
 export type PlaceFile = {
@@ -159,7 +176,7 @@ export function readCore(file: CoreFile): Core {
       episode: season === null ? null : { season: season.number, number: watchable.number!, name: watchable.name },
       universeId: universe.id, universeName: universe.name, universeDesignation: universe.designation?.name ?? null,
       canonSet: title.set, canonStatus: title.canon[0],
-      date: one.date, placement: one.placement, note: one.note ?? null, crossovers: crossovers(one.crossovers),
+      date: one.date, sameTimeAs: one.same ?? null, placement: one.placement, note: one.note ?? null, crossovers: crossovers(one.crossovers),
       ...citation(sources, one.cite),
     }
   })
@@ -211,7 +228,7 @@ export function readIndex(file: IndexFile, core: Core): Compendium {
       universe: one.uni === undefined ? null : { id: one.uni, name: core.universeById.get(one.uni)!.name },
       homes: one.homes ?? [], canonSets: one.sets ?? [],
       emblem: { monogram: one.em[0], pattern: one.em[1] as Entry['emblem']['pattern'], lane: one.em[2] as Entry['emblem']['lane'] },
-      image: one.img ?? null, parentId, introducedBy: one.intro ?? null, promoted: one.promoted === 1, variants: [],
+      image: one.img ?? null, parentId, introducedBy: one.intro ?? [], promoted: one.promoted === 1, variants: [],
     }
     byId.set(entry.id, entry)
     if (one.h) files.set(entry.id, one.h)
@@ -231,7 +248,7 @@ export type TitleDetails = {
   /** Where each segment was filmed. One nobody has researched isn't in it: see `filmingOf`. */
   filming: ReadonlyMap<string, Filming>
   /** Who and what is in each segment, in the order it was entered. */
-  cast: ReadonlyMap<string, { id: string; type: AppearanceType }[]>
+  cast: ReadonlyMap<string, CastMember[]>
 }
 
 export function readTitle(file: TitleFile, core: Core): TitleDetails {
@@ -248,7 +265,7 @@ export function readTitle(file: TitleFile, core: Core): TitleDetails {
             }),
           },
     ])),
-    cast: new Map(Object.entries(file.cast).map(([id, list]) => [id, list.map(([entry, type]) => ({ id: entry, type }))])),
+    cast: new Map(Object.entries(file.cast).map(([id, list]) => [id, list.map(([entry, type, from]): CastMember => ({ id: entry, type, travelledFrom: from ?? null }))])),
   }
 }
 
@@ -266,11 +283,12 @@ export function readPlace(file: PlaceFile, id: string, core: Core): PlaceDetails
 }
 
 function castOf(rows: EntryFile['cast']) {
-  const cast = new Map<string, { segmentId: string; type: AppearanceType }[]>()
-  for (const [entry, segmentId, type] of rows) {
+  const cast = new Map<string, EntryAppearance[]>()
+  for (const [entry, segmentId, type, from] of rows) {
+    const one: EntryAppearance = { segmentId, type, travelledFrom: from ?? null }
     const list = cast.get(entry)
-    if (list) list.push({ segmentId, type })
-    else cast.set(entry, [{ segmentId, type }])
+    if (list) list.push(one)
+    else cast.set(entry, [one])
   }
   return cast
 }
@@ -282,7 +300,7 @@ export type EntryDetails = {
   /** What happens to it and in its parts, for its timeline. Nothing in it has been through the shield. */
   lives: Lives
   /** For each other entry its timeline has a row for: the parts of this entry's segments they play. */
-  cast: ReadonlyMap<string, { segmentId: string; type: AppearanceType }[]>
+  cast: ReadonlyMap<string, EntryAppearance[]>
 }
 
 export function readEntry(file: EntryFile, summary: Entry, core: Core): EntryDetails {
@@ -296,7 +314,7 @@ export function readEntry(file: EntryFile, summary: Entry, core: Core): EntryDet
       bio: (own.bio ?? []).map(([revealedBy, text, cite]): BioChunk => ({ revealedBy, text, ...cited(cite) })),
       links: own.links ?? [],
       related: own.rel ?? [],
-      appearances: (own.app ?? []).map(([segmentId, type]) => ({ segmentId, type })),
+      appearances: (own.app ?? []).map(([segmentId, type, from]): EntryAppearance => ({ segmentId, type, travelledFrom: from ?? null })),
       ...cited(own.cite),
       variants: entry.variants.map(full),
     }
@@ -309,14 +327,21 @@ export function readEntry(file: EntryFile, summary: Entry, core: Core): EntryDet
     entry: full(summary),
     byId,
     lives: {
-      events: lives.events.map(([segmentId, entryId, kind, text, to, cite]): LifeEvent => ({ segmentId, entryId, kind, text, to, ...cited(cite) })),
-      custody: lives.custody.map(([segmentId, itemId, has, how, from, text, orderNote, cite]): CustodyRecord => ({
-        segmentId, itemId, holder: holder(has), how, from: from === null ? null : holder(from), text, orderNote, ...cited(cite),
+      events: lives.events.map(([segmentId, entryId, kind, text, to, cite, from, at]): LifeEvent => ({
+        segmentId, entryId, kind, text, to, travelledFrom: from ?? null, at: at ?? null, ...cited(cite),
       })),
-      locations: lives.locations.map(([segmentId, entryId, placeId, cite]): StoryLocation => ({ segmentId, entryId, placeId, ...cited(cite) })),
-      memberships: lives.memberships.map(([segmentId, entryId, groupId, how, cite]): Membership => ({ segmentId, entryId, groupId, how, ...cited(cite) })),
+      custody: lives.custody.map(([segmentId, itemId, has, how, from, text, orderNote, cite, visit]): CustodyRecord => ({
+        segmentId, itemId, holder: holder(has), how, from: from === null ? null : holder(from), text, orderNote,
+        travelled: { item: visit?.i ?? null, holder: visit?.h ?? null, from: visit?.f ?? null }, ...cited(cite),
+      })),
+      locations: lives.locations.map(([segmentId, entryId, placeId, cite, from]): StoryLocation => ({
+        segmentId, entryId, placeId, travelledFrom: from ?? null, ...cited(cite),
+      })),
+      memberships: lives.memberships.map(([segmentId, entryId, groupId, how, cite, from]): Membership => ({
+        segmentId, entryId, groupId, how, travelledFrom: from ?? null, ...cited(cite),
+      })),
       origins: lives.origins.map(([id, fromId, segmentId, kind, cite]): Origin => ({ id, fromId, segmentId, kind, ...cited(cite) })),
-      appearanceSources: new Map(lives.sources.map(([segment, entry, cite]) => [appearanceKey(segment, entry), cited(cite)])),
+      appearanceSources: new Map(lives.sources.map(([segment, entry, cite, from]) => [appearanceKey(segment, entry, from ?? null), cited(cite)])),
     },
     cast: castOf(file.cast),
   }

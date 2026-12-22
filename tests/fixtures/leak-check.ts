@@ -77,13 +77,14 @@ const compendium = loadCompendium(db)
 const entryOf = (entry: Entry, hidden: boolean) => {
   const where = entry.id
   if (hidden) {
-    // A variant from a title not watched is hidden whole.
-    hide(entry.name, `${where}: hidden variant's name`, 4)
-    hide(entry.description, `${where}: hidden variant's description`)
-    hide(entry.playedBy, `${where}: hidden variant's player`, 4)
-    for (const alias of entry.aliases) hide(alias.name, `${where}: hidden variant's alias`, 4)
-    for (const chunk of entry.bio) hide(chunk.text, `${where}: hidden variant's story`)
-    for (const link of entry.links) hide(link.label, `${where}: hidden variant's link`)
+    // An entry or variant from a title not watched is hidden whole.
+    const what = entry.parentId === null ? 'entry' : 'variant'
+    hide(entry.name, `${where}: hidden ${what}'s name`, 4)
+    hide(entry.description, `${where}: hidden ${what}'s description`)
+    hide(entry.playedBy, `${where}: hidden ${what}'s player`, 4)
+    for (const alias of entry.aliases) hide(alias.name, `${where}: hidden ${what}'s alias`, 4)
+    for (const chunk of entry.bio) hide(chunk.text, `${where}: hidden ${what}'s story`)
+    for (const link of entry.links) hide(link.label, `${where}: hidden ${what}'s link`)
     return
   }
   show(entry.name)
@@ -95,8 +96,10 @@ const entryOf = (entry: Entry, hidden: boolean) => {
   for (const link of entry.links) show(link.label)
 }
 for (const entry of compendium.entries) {
-  entryOf(entry, false)
-  for (const variant of entry.variants) entryOf(variant, variant.introducedBy !== null)
+  // An entry a title introduces is hidden whole, with every variant it has.
+  const whole = entry.introducedBy.length > 0
+  entryOf(entry, whole)
+  for (const variant of entry.variants) entryOf(variant, whole || variant.introducedBy.length > 0)
 }
 const shown = open.join('\n')
 for (const secret of [...secrets.keys()]) if (shown.includes(secret)) secrets.delete(secret)
@@ -222,7 +225,9 @@ async function timelines({ page, evaluate, settle }: Tab) {
 
 // Every page a link leads to, from the start pages, with every tab. All the browsers take from one queue.
 // The Compendium with every canon set, so entries only the Spider-Verse, tie-ins or comics have are reached too.
-const queue = ['/compendium', '/compendium?canon=all', '/', '/checklist', '/build', '/settings', '/changelog', '/proof']
+const queue = ['/compendium', '/compendium?canon=all', '/', '/checklist', '/build', '/settings', '/changelog', '/proof',
+  // No link leads to an entry a title introduces while that title is unwatched, so its page is opened by its address.
+  ...compendium.entries.filter(({ introducedBy }) => introducedBy.length > 0).map(({ id }) => `/compendium/${id}`)]
 const seen = new Set(queue)
 let busy = 0
 async function crawl({ page, evaluate, settle, go }: Tab) {
