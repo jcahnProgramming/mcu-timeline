@@ -14,7 +14,8 @@
           "A new lane, “Other branches”, under “Show other universes”, for timelines that split off from the main one."
         ],
         "Improved": [
-          "On the Everything view, zoomed all the way in, a lane may have a row for every part of its busiest year, plus a few spare, so every label still fits. 2016 now holds 25 parts. The first view is unchanged."
+          "On the Everything view, zoomed all the way in, a lane may have a row for every part of its busiest year, plus a few spare, so every label still fits. 2016 now holds 25 parts. The first view is unchanged.",
+          "The timeline’s first download is smaller: a part’s note now comes with its title’s details, which are fetched when you open them. It is 35 KB, against 38 KB in 0.11.1 and 65 KB without this."
         ],
         "Fixed": [
           "Proxima Midnight is played by Carrie Coon. The Compendium named Monique Ganderton, who stood in for her on set."
@@ -23,12 +24,14 @@
           "Marvel Studios’ Phase 3 is placed from Captain America: Civil War to Spider-Man: Far From Home. Civil War, Doctor Strange, Guardians of the Galaxy Vol. 2, Thor: Ragnarok, Black Panther, Avengers: Infinity War, Ant-Man and the Wasp, Avengers: Endgame and Far From Home are new, and Spider-Man: Homecoming and Captain Marvel are complete. Each has its dates, its place in Disney+’s order, and everyone and everything named in it, with the part they play.",
           "125 new parts on the timeline. 108 have a date from Marvel’s timeline book or from the title itself. 16 are fan-placed, with the reason: most are scenes in the credits that no source dates, put in the year of their film.",
           "Endgame’s time heist is in full: the trips to 2012, 2013, 2014 and 1970, and the battle in 2023. The trips to New York, Asgard and Morag take their dates from the scenes of the earlier films they happen beside. Each Infinity Stone’s timeline follows it through the trip it was taken on, its visit to 2023 and its return. Where no source says who carried something back, the gap stays unknown.",
+          "The gauntlet built for the stones is followed through the battle, hand to hand, as far as the sources tell it. Where they don’t say how it reached someone, the step is marked unknown.",
           "Where Steve Rogers spends his last years is marked disputed. Endgame’s writers and its directors read it differently, and both readings are in the note. We found nothing to say that Marvel’s timeline book takes a side.",
-          "Thanos, Gamora, Nebula and Sanctuary II each have two versions now: the one from the main timeline, and one that comes from 2014. One of them has a page of its own.",
-          "Who vanished and who came back, for everyone a source shows, Far From Home’s students included.",
+          "Thanos, Gamora, Nebula, Sanctuary II and the four of the Black Order each have two versions now: the one from the main timeline, and one that comes from 2014. One of them has a page of its own.",
+          "Who vanished and who came back, for everyone a source shows, Far From Home’s students included. Everyone who vanished at the end of Infinity War is back by the end of Endgame, but for Maria Hill: no source we read says where she is seen again.",
           "60 new filming places, from Durham Cathedral to Venice, Prague and Tower Bridge. Where no source could say where a part was filmed, the part says so. Most of Endgame waits for a guide that we couldn’t read automatically.",
           "116 new Compendium entries, for 1,040 in all, and 9 more with a short story.",
-          "One role that was marked unknown, in Captain Marvel, is settled. Ant-Man and the Wasp and Endgame add 5 that no source we read gives a part for, so 63 are left."
+          "One role that was marked unknown, in Captain Marvel, is settled. Ant-Man and the Wasp and Endgame add 9 that no source we read gives a part for, so 67 are left.",
+          "None of these titles has an official recap: Marvel’s channel has rewatch podcasts and videos about characters, but nothing that retells one of these films."
         ]
       }
     },
