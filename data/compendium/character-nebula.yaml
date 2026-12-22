@@ -5,3 +5,32 @@ description: A half-mechanical fighter whom Thanos raised as his daughter.
 played_by: Karen Gillan
 source: { ref: source-mcu-wiki, locator: Nebula }
 related: [character-thanos, character-gamora]
+variants:
+  - id: character-nebula/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Nebula of the Sacred Timeline
+    description: The Nebula most of the films follow.
+    played_by: Karen Gillan
+    emblem: { monogram: NE }
+    source: { ref: source-wikipedia-nebula }
+
+  - id: character-nebula/2014
+    universe: universe-2014-branch
+    introduced_by: film-avengers-endgame-2019
+    comes_from:
+      variant: character-nebula/616
+      segment: film-avengers-endgame-2019/2014-sanctuary
+      kind: branch
+      source: { ref: source-wikipedia-nebula }
+    name: Nebula from 2014
+    description: A Nebula of 2014 who still serves Thanos.
+    played_by: Karen Gillan
+    emblem: { monogram: N14 }
+    source: { ref: source-wikipedia-nebula }
+    bio:
+      - revealed_by: film-avengers-endgame-2019
+        text: >-
+          The machine parts of her body link up with those of her older self, who has come back from 2023, and
+          {Thanos|character-thanos/2014} sees what that one remembers. He sends her to 2023 in her older self's place.
+        source: { ref: source-wikipedia-nebula }

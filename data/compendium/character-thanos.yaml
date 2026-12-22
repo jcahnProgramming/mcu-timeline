@@ -5,3 +5,32 @@ description: A warlord who set out to wipe out half of all life.
 played_by: Josh Brolin
 source: { ref: source-mcu-wiki, locator: Thanos }
 related: [character-eros, item-infinity-gauntlet]
+variants:
+  - id: character-thanos/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Thanos of the Sacred Timeline
+    description: The Thanos most of the films follow.
+    played_by: Josh Brolin
+    emblem: { monogram: TH }
+    source: { ref: source-wikipedia-thanos }
+
+  - id: character-thanos/2014
+    universe: universe-2014-branch
+    introduced_by: film-avengers-endgame-2019
+    comes_from:
+      variant: character-thanos/616
+      segment: film-avengers-endgame-2019/2014-sanctuary
+      kind: branch
+      source: { ref: source-wikipedia-mcu-multiverse, locator: "Avengers: Endgame" }
+    name: Thanos from 2014
+    description: A younger Thanos who learns what his own future holds.
+    played_by: Josh Brolin
+    emblem: { monogram: T14 }
+    source: { ref: source-wikipedia-thanos }
+    bio:
+      - revealed_by: film-avengers-endgame-2019
+        text: >-
+          Through his daughter {Nebula|character-nebula/2014}, he learns that he will win in 2018 and be killed for it.
+          He takes his warship and his army to 2023 to fight for the stones again, and loses there.
+        source: { ref: source-wikipedia-thanos }

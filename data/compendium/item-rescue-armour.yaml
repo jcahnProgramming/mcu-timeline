@@ -1,0 +1,6 @@
+id: item-rescue-armour
+type: item
+name: The Rescue armour
+description: { text: "Pepper Potts's own suit of armour.", revealed_by: film-avengers-endgame-2019 }
+source: { ref: source-wikipedia-pepper-potts }
+related: [character-pepper-potts, item-iron-man-armour]

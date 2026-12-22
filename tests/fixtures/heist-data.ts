@@ -21,6 +21,8 @@ const write = (dir: string, file: string, text: string) => writeFileSync(join(di
 export const AVENGERS = 'titles/film-the-avengers-2012.yaml'
 export const ULTRON = 'titles/film-avengers-age-of-ultron-2015.yaml'
 export const LOKI = 'compendium/character-loki.yaml'
+/** Loki's 2012 variant's introducers in the real data, which the fixture changes. */
+export const LOKI_INTRODUCED = 'introduced_by: [film-avengers-endgame-2019, series-loki/s01/e01]'
 export const SERIES = 'titles/series-loki.yaml'
 export const RAID = 'film-avengers-age-of-ultron-2015/raid'
 export const NEW_YORK = 'film-the-avengers-2012/new-york'
@@ -61,7 +63,7 @@ export const writeHeistData = (from: string, dir: string): string => {
 `],
     [ULTRON, RAID_APPEARS, `${RAID_APPEARS}      - { id: concept-test-secret, type: mentioned }\n`],
     [ULTRON, GAUNTLET, GAUNTLET.replace('fan-placed', 'disputed')],
-    [LOKI, 'introduced_by: series-loki/s01/e01', 'introduced_by: [series-loki/s01/e01, film-the-avengers-2012]'],
+    [LOKI, LOKI_INTRODUCED, 'introduced_by: [series-loki/s01/e01, film-the-avengers-2012]'],
   ])
   // Hawkeye's vanishing, in the part where he is last with the team before the raid: Loki's escape, in 2012.
   const series = join(dir, SERIES)

@@ -205,9 +205,15 @@ export function checkCustodyOrder(segments: readonly PlacedSegment[], fail: Fail
     const item = chain.replace(' from ', '", visiting from "')
     const where = ({ segment, index }: CustodyRecord) => [placed.get(segment.id)!.file, `${placed.get(segment.id)!.at}.custody[${index}]`] as const
     const firsts = records.filter((r, i) => r.segment.id !== records[i - 1]?.segment.id)
+    // "after" puts a segment just behind the one it names. Within a title the order in the file decides, so that places the one
+    // segment against every segment of the other's title, both ways round.
+    const titleOf = (id: string | undefined) => (id === undefined ? undefined : placed.get(id)?.titleId)
+    const places = (one: string, other: string | undefined, title: string) => one === other ? false : titleOf(other) === title
     const settled = (a: CustodyRecord, b: CustodyRecord) =>
-      records.some(({ segment, record }) =>
-        (segment.id === a.segment.id && record.after === b.segment.id) || (segment.id === b.segment.id && record.after === a.segment.id) ||
+      records.some(({ segment, record, titleId }) =>
+        (segment.id === a.segment.id && places(a.segment.id, record.after, b.titleId)) ||
+        (segment.id === b.segment.id && places(b.segment.id, record.after, a.titleId)) ||
+        (record.after === a.segment.id && titleId === b.titleId) || (record.after === b.segment.id && titleId === a.titleId) ||
         (record.order_unknown !== undefined && (segment.id === a.segment.id || segment.id === b.segment.id)))
 
     firsts.forEach((b, i) => firsts.slice(0, i).forEach((a) => {

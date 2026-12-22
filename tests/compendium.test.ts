@@ -115,11 +115,12 @@ test('who had the Tesseract is in the order it happened, and what no film shows 
   const held = loaded.entry('item-tesseract').lives.custody.filter(({ itemId }) => itemId === 'item-tesseract/616')
   assert.deepEqual(held.map(({ holder, how }) => [holder.kind === 'entry' ? holder.id : holder.kind, how]), [
     ['character-church-keeper', 'held'], ['character-johann-schmidt', 'taken'], ['character-johann-schmidt', 'kept'],
-    ['nobody', 'lost'], ['character-howard-stark', 'found'], ['character-wendy-lawson', 'held'], ['nobody', 'lost'], ['nobody', 'kept'],
+    ['nobody', 'lost'], ['character-howard-stark', 'found'],
+    ['group-shield', 'unknown'], ['character-iron-man', 'taken'], ['group-shield', 'returned'], ['character-wendy-lawson', 'held'], ['nobody', 'lost'], ['nobody', 'kept'],
     ['character-captain-marvel', 'found'], ['character-goose', 'taken'], ['character-nick-fury', 'given'],
     ['character-nick-fury', 'kept'], ['character-nick-fury', 'kept'], ['character-loki/616', 'taken'], ['character-erik-selvig', 'given'],
     ['character-erik-selvig', 'kept'], ['character-thor', 'given'], ['group-asgardians', 'given'],
-    ['character-loki/616', 'taken'], ['character-thanos', 'given'], ['nobody', 'destroyed'],
+    ['character-loki/616', 'taken'], ['character-thanos/616', 'given'], ['nobody', 'destroyed'],
   ])
   // Between Howard Stark and Wendy Lawson nobody says who had it, and the record doesn't pretend to know.
   assert.equal(held[5]!.from, null)
@@ -180,9 +181,10 @@ test('a variant with its own page is counted, but never as an entry', () => {
   const count = countCompendium(listed)
   assert.deepEqual(count, countCompendium(everyone), 'the list and the whole Compendium')
   const { length } = compendium.entries
-  assert.deepEqual(count, { entries: length, variantPages: 1 })
-  assert.equal(compendiumLabel(count), `${length} entries · 1 variant page`)
-  assert.equal(compendiumChip(count), `${length} · 1 variant page`)
+  // Loki's from 2012, and Gamora's from 2014.
+  assert.deepEqual(count, { entries: length, variantPages: 2 })
+  assert.equal(compendiumLabel(count), `${length} entries · 2 variant pages`)
+  assert.equal(compendiumChip(count), `${length} · 2 variant pages`)
   // Search results, with the shield's copies.
   const found = search(listed.map((one) => shieldEntry(one, shield({ on: false }), names)), 'dogpool').map((match) => match.entry)
   assert.equal(compendiumLabel(countCompendium(found)), '1 variant page')
@@ -272,10 +274,10 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
   const rows = (id: string) => appearancesOf(shieldFullEntry(full(id), shield({ on: false }), names), segments, shield({ on: false }))
   assert.deepEqual(rows('item-tesseract').map(({ segment }) => segment.id), [
     'film-captain-america-the-first-avenger-2011/tonsberg', 'film-captain-america-the-first-avenger-2011/wartime',
-    'film-captain-marvel-2019/lawson-crash', 'film-captain-marvel-2019/main', 'film-thor-2011/tesseract',
+    'film-avengers-endgame-2019/1970-camp-lehigh', 'film-captain-marvel-2019/lawson-crash', 'film-captain-marvel-2019/main', 'film-thor-2011/tesseract',
     'film-the-avengers-2012/pegasus', 'film-the-avengers-2012/recruits', 'film-the-avengers-2012/helicarrier',
     'film-the-avengers-2012/new-york', 'film-the-avengers-2012/farewell',
-    'series-loki/s01/e01/tesseract-escape', 'film-thor-the-dark-world-2013/aftermath',
+    'film-avengers-endgame-2019/2012-tesseract', 'series-loki/s01/e01/tesseract-escape', 'film-thor-the-dark-world-2013/aftermath',
     'film-guardians-of-the-galaxy-2014/knowhere', 'film-avengers-age-of-ultron-2015/farm',
     'film-thor-ragnarok-2017/ragnarok', 'film-avengers-infinity-war-2018/statesman', 'series-loki/s01/e01/tva',
   ])
@@ -285,8 +287,8 @@ test('an entry’s appearances are in timeline order, one row a segment, and bei
   assert.equal(deadpool.length, 1)
   assert.equal(deadpool[0]!.variants.length, 20)
   const hidden = appearancesOf(shieldFullEntry(full('item-tesseract'), shield(), names), segments, shield())
-  assert.equal(hidden.length, 17)
-  assert.ok(hidden.every(({ segment }) => segment.note === null && /part \d of \d/.test(segment.name)))
+  assert.equal(hidden.length, 19)
+  assert.ok(hidden.every(({ segment }) => segment.note === null && /part \d+ of \d+/.test(segment.name)))
 })
 
 // Pictures. None ship, so these use one drawn here: plain stripes.

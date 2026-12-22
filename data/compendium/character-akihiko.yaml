@@ -1,0 +1,7 @@
+id: character-akihiko
+type: character
+name: Akihiko
+description: A gang boss in Tokyo.
+played_by: Hiroyuki Sanada
+source: { ref: source-wikipedia-avengers-endgame, locator: Cast }
+related: [character-hawkeye]

@@ -4,3 +4,19 @@ name: Sanctuary II
 description: Thanos's warship.
 source: { ref: source-wikipedia-thor-ragnarok }
 related: [character-thanos]
+variants:
+  - id: item-sanctuary-ii/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Sanctuary II of the Sacred Timeline
+    description: The warship that most of the films show.
+    emblem: { monogram: S2 }
+    source: { ref: source-wikipedia-thor-ragnarok }
+
+  - id: item-sanctuary-ii/2014
+    universe: universe-2014-branch
+    introduced_by: film-avengers-endgame-2019
+    name: Sanctuary II from 2014
+    description: The same warship, as it was in 2014, brought to 2023.
+    emblem: { monogram: S14 }
+    source: { ref: source-wikipedia-carol-danvers }

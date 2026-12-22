@@ -1,0 +1,6 @@
+id: item-the-benatar
+type: item
+name: The Benatar
+description: The ship the Guardians of the Galaxy fly after the Milano.
+source: { ref: source-wikipedia-carol-danvers }
+related: [group-guardians-of-the-galaxy, item-the-milano]

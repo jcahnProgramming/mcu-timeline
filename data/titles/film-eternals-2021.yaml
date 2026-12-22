@@ -243,7 +243,7 @@ segments:
       - { id: character-pip, type: cameo }
       - { id: character-arishem, type: voice }
       - { id: character-blade/616, type: voice }
-      - { id: character-thanos, type: mentioned }
+      - { id: character-thanos/616, type: mentioned }
       - { id: character-doctor-strange, type: mentioned }
       - { id: character-captain-america, type: mentioned }
       - { id: character-iron-man, type: mentioned }

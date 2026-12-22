@@ -500,7 +500,8 @@ membership:                                               # who is in which grou
    record before, **and a source says so**), `found`, `given`, `taken`, `traded`, `created`, `copied`, `split`, `destroyed`, `restored`, `lost`,
    `returned` (put back where it was taken from, often with holder `nobody`) or `unknown`. A holder may be an item another is set in, such as
    a stone in a gauntlet: it shows as "Inside the …". Leave a gap a gap. When dates can't tell which title comes first, add
-   `after: <segment id>` or `order_unknown: <why>`.
+   `after: <segment id>` or `order_unknown: <why>`. An `after` puts the segment just behind the one it names, so it places it
+   against every segment of that title, both ways round: one line orders a heist scene against a whole earlier film.
 5. Membership `how`: `member`, `joined`, `left`, or `still` (never stopped since the part before, and a source says so).
 6. Everything named in 3 to 5 must be under `appears`. Each fact takes its own `source` when `facts_source` isn't where it was read.
 7. Someone or something visiting from another year is the same entry with `travelled_from: <segment id>`, the segment they set off

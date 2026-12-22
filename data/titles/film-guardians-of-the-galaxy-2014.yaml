@@ -53,16 +53,16 @@ segments:
       Peter Quill is a grown man now, and a thief who calls himself Star-Lord. He takes a metal ball from a ruined
       temple on {Morag|story-place-morag}, just ahead of soldiers who want it for {Ronan|character-ronan}. He keeps it
       from {Yondu|character-yondu}, his own boss. On {Xandar|story-place-xandar} three people fight him for it:
-      {Gamora|character-gamora}, who was sent by {Thanos|character-thanos}, and two bounty hunters,
+      {Gamora|character-gamora/616}, who was sent by {Thanos|character-thanos/616}, and two bounty hunters,
       {Rocket|character-rocket} and {Groot|character-groot}. The police arrest all four.
     facts_source: { ref: source-mcu-wiki, locator: Battle of Morag }
     appears:
       - { id: character-star-lord, type: lead }
-      - { id: character-gamora, type: supporting }
+      - { id: character-gamora/616, type: supporting }
       - { id: character-rocket, type: supporting }
       - { id: character-groot, type: supporting }
       - { id: character-ronan, type: supporting }
-      - { id: character-nebula, type: supporting }
+      - { id: character-nebula/616, type: supporting }
       - { id: character-yondu, type: supporting }
       - { id: item-the-orb, type: supporting }
       - { id: item-power-stone, type: supporting }
@@ -94,13 +94,13 @@ segments:
       - { id: group-kree, type: guest }
       - { id: group-accusers, type: guest }
       - { id: story-place-hala, type: guest }
-      - { id: character-thanos, type: mentioned }
+      - { id: character-thanos/616, type: mentioned }
       - { id: character-the-collector, type: mentioned }
       - { id: character-ovette, type: mentioned }
     events:
-      - { who: character-gamora, kind: becomes, text: "She turns on Thanos. She has a buyer for the Orb, and means to get away from him.", source: { ref: source-mcu-wiki, locator: Gamora } }
+      - { who: character-gamora/616, kind: becomes, text: "She turns on Thanos. She has a buyer for the Orb, and means to get away from him.", source: { ref: source-mcu-wiki, locator: Gamora } }
     custody:
-      - { item: item-power-stone, holder: character-star-lord, how: found, from: nobody, text: It is inside the Orb. He has no idea., source: { ref: source-mcu-wiki, locator: Orb } }
+      - { item: item-power-stone, holder: character-star-lord, how: found, from: nobody, after: film-avengers-endgame-2019/2014-morag, text: It is inside the Orb. He has no idea., source: { ref: source-mcu-wiki, locator: Orb } }
       - { item: item-power-stone, holder: group-nova-corps, how: taken, from: character-star-lord, text: The police take the Orb when they arrest him., source: { ref: source-mcu-wiki, locator: Orb } }
       - { item: item-star-lords-walkman, holder: character-star-lord, how: kept, text: It is the thing he cares about most., source: { ref: source-mcu-wiki, locator: Star-Lord's Walkman } }
       - { item: item-the-milano, holder: character-star-lord, how: held, text: "The police take him out of it, and it waits on Xandar.", source: { ref: source-mcu-wiki, locator: Milano } }
@@ -109,7 +109,7 @@ segments:
       - { who: character-star-lord, place: story-place-morag }
       - { who: character-korath, place: story-place-morag }
       - { who: character-bereet, place: story-place-morag }
-      - { who: character-gamora, place: story-place-xandar }
+      - { who: character-gamora/616, place: story-place-xandar }
       - { who: character-rocket, place: story-place-xandar }
       - { who: character-groot, place: story-place-xandar }
       - { who: character-rhomann-dey, place: story-place-xandar }
@@ -133,14 +133,14 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 124–129, via: source-wikipedia-mcu-timeline }
     note: >-
-      In prison {Star-Lord|character-star-lord}, {Gamora|character-gamora}, {Rocket|character-rocket} and
+      In prison {Star-Lord|character-star-lord}, {Gamora|character-gamora/616}, {Rocket|character-rocket} and
       {Groot|character-groot} meet {Drax|character-drax}, who wants to kill {Ronan|character-ronan} for what he did to
       his family. They all need to get out, and there is money in {the Orb|item-the-orb}. Rocket has a plan. It falls
       apart at once, and it works anyway. Then Ronan’s soldiers come to look for them and leave nobody alive.
     facts_source: { ref: source-mcu-wiki, locator: Escape from the Kyln }
     appears:
       - { id: character-star-lord, type: lead }
-      - { id: character-gamora, type: lead }
+      - { id: character-gamora/616, type: lead }
       - { id: character-rocket, type: lead }
       - { id: character-groot, type: lead }
       - { id: character-drax, type: lead }
@@ -149,8 +149,8 @@ segments:
       - { id: item-power-stone, type: supporting }
       - { id: group-nova-corps, type: supporting }
       - { id: character-ronan, type: supporting }
-      - { id: character-nebula, type: guest }
-      - { id: character-thanos, type: guest }
+      - { id: character-nebula/616, type: guest }
+      - { id: character-thanos/616, type: guest }
       - { id: character-the-other, type: guest }
       - { id: story-place-sanctuary, type: guest }
       - { id: item-quarnyx-battery, type: guest }
@@ -179,13 +179,13 @@ segments:
       - { item: item-accusers-hammer, holder: character-ronan, how: kept, text: He has it with him in front of Thanos., source: { ref: source-mcu-wiki, locator: Universal Weapon } }
     locations:
       - { who: character-star-lord, place: story-place-kyln }
-      - { who: character-gamora, place: story-place-kyln }
+      - { who: character-gamora/616, place: story-place-kyln }
       - { who: character-rocket, place: story-place-kyln }
       - { who: character-groot, place: story-place-kyln }
       - { who: character-drax, place: story-place-kyln }
       - { who: character-moloka-dar, place: story-place-kyln }
       - { who: character-toothless, place: story-place-kyln }
-      - { who: character-thanos, place: story-place-sanctuary }
+      - { who: character-thanos/616, place: story-place-sanctuary }
       - { who: character-the-other, place: story-place-sanctuary }
     membership:
       - { who: character-rhomann-dey, group: group-nova-corps, how: member }
@@ -205,18 +205,18 @@ segments:
       {The Collector|character-the-collector} wants to buy the Orb. He opens it in his museum in
       {Knowhere|story-place-knowhere} and shows them what it is: {the Power Stone|item-power-stone}, which can wipe out
       whole planets. His servant {Carina|character-carina} grabs it, and it kills her. {Drax|character-drax} calls Ronan
-      so that he can fight him. Ronan wins and takes the Orb, and decides that he needs {Thanos|character-thanos} no
+      so that he can fight him. Ronan wins and takes the Orb, and decides that he needs {Thanos|character-thanos/616} no
       longer. {Star-Lord|character-star-lord} gives himself up to {Yondu|character-yondu} to save
-      {Gamora|character-gamora}’s life.
+      {Gamora|character-gamora/616}’s life.
     facts_source: { ref: source-mcu-wiki, locator: Skirmish on Knowhere }
     appears:
       - { id: character-star-lord, type: lead }
-      - { id: character-gamora, type: lead }
+      - { id: character-gamora/616, type: lead }
       - { id: character-rocket, type: lead }
       - { id: character-drax, type: lead }
       - { id: character-groot, type: lead }
       - { id: character-ronan, type: supporting }
-      - { id: character-nebula, type: supporting }
+      - { id: character-nebula/616, type: supporting }
       - { id: character-the-collector, type: supporting }
       - { id: item-power-stone, type: supporting }
       - { id: item-the-orb, type: supporting }
@@ -224,7 +224,7 @@ segments:
       - { id: character-yondu, type: supporting }
       - { id: character-carina, type: supporting }
       - { id: character-korath, type: guest }
-      - { id: character-thanos, type: guest }
+      - { id: character-thanos/616, type: guest }
       - { id: character-kraglin, type: guest }
       - { id: group-ravagers, type: guest }
       - { id: story-place-the-collectors-museum, type: guest }
@@ -259,19 +259,19 @@ segments:
       - { who: character-carina, kind: dies, text: "She takes hold of the Power Stone, and it tears her apart.", source: { ref: source-mcu-wiki, locator: Carina } }
     custody:
       - { item: item-power-stone, holder: character-the-collector, how: given, from: character-star-lord, text: He opens the Orb on his table., source: { ref: source-mcu-wiki, locator: Orb } }
-      - { item: item-power-stone, holder: character-gamora, how: taken, from: character-the-collector, text: After the blast she shuts it back in the Orb and carries it out., source: { ref: source-mcu-wiki, locator: Orb } }
-      - { item: item-power-stone, holder: character-nebula, how: taken, from: character-gamora, text: She shoots Gamora’s pod to pieces and picks up the Orb., source: { ref: source-mcu-wiki, locator: Skirmish on Knowhere } }
-      - { item: item-power-stone, holder: character-ronan, how: given, from: character-nebula, text: He takes the stone out and sets it in his hammer., source: { ref: source-mcu-wiki, locator: Universal Weapon } }
+      - { item: item-power-stone, holder: character-gamora/616, how: taken, from: character-the-collector, text: After the blast she shuts it back in the Orb and carries it out., source: { ref: source-mcu-wiki, locator: Orb } }
+      - { item: item-power-stone, holder: character-nebula/616, how: taken, from: character-gamora/616, text: She shoots Gamora’s pod to pieces and picks up the Orb., source: { ref: source-mcu-wiki, locator: Skirmish on Knowhere } }
+      - { item: item-power-stone, holder: character-ronan, how: given, from: character-nebula/616, text: He takes the stone out and sets it in his hammer., source: { ref: source-mcu-wiki, locator: Universal Weapon } }
       - { item: item-reality-stone, holder: character-the-collector, how: kept, text: It is on show in his museum., source: { ref: source-mcu-wiki, locator: Reality Stone } }
       - { item: item-accusers-hammer, holder: character-ronan, how: kept, text: The stone makes it the most dangerous weapon there is., source: { ref: source-mcu-wiki, locator: Universal Weapon } }
     locations:
       - { who: character-star-lord, place: story-place-knowhere }
-      - { who: character-gamora, place: story-place-knowhere }
+      - { who: character-gamora/616, place: story-place-knowhere }
       - { who: character-rocket, place: story-place-knowhere }
       - { who: character-drax, place: story-place-knowhere }
       - { who: character-groot, place: story-place-knowhere }
       - { who: character-ronan, place: story-place-knowhere }
-      - { who: character-nebula, place: story-place-knowhere }
+      - { who: character-nebula/616, place: story-place-knowhere }
       - { who: character-korath, place: story-place-knowhere }
       - { who: character-steemie-blueliver, place: story-place-knowhere }
       - { who: character-cosmo, place: story-place-knowhere }
@@ -303,7 +303,7 @@ segments:
     facts_source: { ref: source-mcu-wiki, locator: Battle of Xandar }
     appears:
       - { id: character-star-lord, type: lead }
-      - { id: character-gamora, type: lead }
+      - { id: character-gamora/616, type: lead }
       - { id: character-rocket, type: lead }
       - { id: character-drax, type: lead }
       - { id: character-groot, type: lead }
@@ -314,7 +314,7 @@ segments:
       - { id: item-power-stone, type: supporting }
       - { id: group-nova-corps, type: supporting }
       - { id: group-ravagers, type: supporting }
-      - { id: character-nebula, type: supporting }
+      - { id: character-nebula/616, type: supporting }
       - { id: character-korath, type: supporting }
       - { id: character-rhomann-dey, type: supporting }
       - { id: character-irani-rael, type: supporting }
@@ -346,7 +346,7 @@ segments:
       - { id: character-howard-the-duck, type: guest }
       - { id: story-place-the-collectors-museum, type: guest }
       - { id: character-meredith-quill, type: mentioned }
-      - { id: character-thanos, type: mentioned }
+      - { id: character-thanos/616, type: mentioned }
       - { id: group-kree, type: mentioned }
     events:
       - { who: group-guardians-of-the-galaxy, kind: formed, text: "Ronan calls them that to make fun of them, and they keep the name.", source: { ref: source-mcu-wiki, locator: Guardians of the Galaxy } }
@@ -366,7 +366,7 @@ segments:
       - { item: item-the-milano, holder: character-star-lord, how: restored, from: nobody, text: The Nova Corps build it again for him., source: { ref: source-mcu-wiki, locator: Milano } }
     locations:
       - { who: character-star-lord, place: story-place-xandar }
-      - { who: character-gamora, place: story-place-xandar }
+      - { who: character-gamora/616, place: story-place-xandar }
       - { who: character-rocket, place: story-place-xandar }
       - { who: character-drax, place: story-place-xandar }
       - { who: character-groot, place: story-place-xandar }
@@ -383,7 +383,7 @@ segments:
       - { who: character-howard-the-duck, place: story-place-the-collectors-museum, source: { ref: source-mcu-wiki, locator: Collector's Museum } }
     membership:
       - { who: character-star-lord, group: group-guardians-of-the-galaxy, how: joined }
-      - { who: character-gamora, group: group-guardians-of-the-galaxy, how: joined }
+      - { who: character-gamora/616, group: group-guardians-of-the-galaxy, how: joined }
       - { who: character-rocket, group: group-guardians-of-the-galaxy, how: joined }
       - { who: character-drax, group: group-guardians-of-the-galaxy, how: joined }
       - { who: character-groot, group: group-guardians-of-the-galaxy, how: joined }

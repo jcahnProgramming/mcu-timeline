@@ -14,6 +14,7 @@ type DesignLane = {
 export const DESIGN_LANES: DesignLane[] = [
   { code: '616', name: 'Sacred Timeline', token: '--lane-616', universes: ['universe-earth-616'] },
   { code: 'LOKI', name: 'Loki’s branches', token: '--lane-loki', universes: ['universe-loki-2012-branch'] },
+  { code: 'BR', name: 'Other branches', token: '--lane-branch', universes: ['universe-2014-branch'] },
   { code: '10005', name: 'Fox X-Men universe', token: '--lane-x10005', universes: ['universe-earth-10005'] },
   { code: 'SONY', name: 'Sony’s universe', token: '--lane-ssu', universes: [] },
   { code: 'RAIMI', name: 'Raimi Spider-Man', token: '--lane-raimi', universes: [] },

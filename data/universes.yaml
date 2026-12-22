@@ -42,6 +42,15 @@
   lane_order: 20
   description: A timeline that split off from the main one in 2012 and went its own way.
 
+- id: universe-2014-branch
+  name: The 2014 branch
+  kind: branch
+  parent: universe-earth-616
+  canon_set: canon-mcu
+  designation: null
+  lane_order: 21
+  description: A timeline that split off from the main one in 2014.
+
 - id: universe-earth-10005
   name: Fox X-Men universe
   kind: universe

@@ -44,7 +44,7 @@ segments:
       - { id: item-lokis-helmet, type: guest, source: { ref: source-mcu-wiki, locator: Horned Helmet } }
       - { id: group-phase-2, type: guest, source: { ref: source-mcu-wiki, locator: Horned Helmet } }
       - { id: character-thor, type: mentioned }
-      - { id: character-thanos, type: mentioned }
+      - { id: character-thanos/616, type: mentioned }
     events:
       - { who: character-erik-selvig, kind: becomes, text: Loki’s sceptre takes over his mind., source: { ref: source-mcu-wiki, locator: Erik Selvig } }
       - { who: character-hawkeye, kind: becomes, text: "Loki’s sceptre takes over his mind, and he turns on S.H.I.E.L.D.", source: { ref: source-mcu-wiki, locator: Hawkeye } }
@@ -146,7 +146,7 @@ segments:
       - { id: character-solohob, type: mentioned }
       - { id: item-life-model-decoy, type: mentioned }
       - { id: group-project-rebirth, type: mentioned }
-      - { id: character-thanos, type: mentioned }
+      - { id: character-thanos/616, type: mentioned }
       - { id: story-place-asgard, type: mentioned }
     events:
       - { who: character-heinrich-schafer, kind: dies, text: "Loki copies his eye with a sharp tool, in front of his guests, and kills him.", source: { ref: source-mcu-wiki, locator: Heinrich Schäfer } }
@@ -437,18 +437,18 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 92–97, via: source-wikipedia-mcu-timeline }
     note: >-
-      His master is {Thanos|character-thanos}, who lent {Loki|character-loki} the {Chitauri|group-chitauri} army. The
+      His master is {Thanos|character-thanos/616}, who lent {Loki|character-loki} the {Chitauri|group-chitauri} army. The
       film doesn’t name him. Marvel Studios’ president has said who he is. Damion Poitier plays him here.
     facts_source: { ref: source-mcu-wiki, locator: Other }
     appears:
       - { id: character-the-other, type: lead }
-      - { id: character-thanos, type: guest, source: { ref: source-wikipedia-the-avengers, locator: Plot } }
+      - { id: character-thanos/616, type: guest, source: { ref: source-wikipedia-the-avengers, locator: Plot } }
       - { id: story-place-sanctuary, type: supporting }
       - { id: group-chitauri, type: mentioned }
       - { id: character-loki/616, type: mentioned }
     locations:
       - { who: character-the-other, place: story-place-sanctuary }
-      - { who: character-thanos, place: story-place-sanctuary }
+      - { who: character-thanos/616, place: story-place-sanctuary }
     filming:
       unknown: true
       note: The guides don’t say where this scene was shot.

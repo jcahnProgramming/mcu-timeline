@@ -1,0 +1,7 @@
+id: character-morgan-stark
+type: character
+name: Morgan Stark
+description: { text: The daughter of Tony Stark and Pepper Potts., revealed_by: film-avengers-endgame-2019 }
+played_by: Lexi Rabe
+source: { ref: source-wikipedia-pepper-potts }
+related: [character-iron-man, character-pepper-potts]

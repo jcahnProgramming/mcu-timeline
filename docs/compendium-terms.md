@@ -89,3 +89,37 @@ whose plots are shorter. A named role is tagged only where a source we could rea
   whose voice calls for help and the aide to the Secretary of State, who have no names, and a specimen in the Collector's rooms
   who is a character from a sitcom. In Ant-Man and the Wasp, the teacher at Cassie's school, who has no name.
 
+
+Left out when Avengers: Endgame was tagged (0.11.2). Its Wikipedia plot is short, so most scenes were read in Wikipedia's articles on
+the characters and the Infinity Stones:
+
+- **Named in a cast list, and placed by no source we could read**: Edwin Jarvis in 1970, Korg and Miek in New Asgard, Wong,
+  Okoye, Shuri, M'Baku, T'Challa, Wanda Maximoff, Ramonda, Janet van Dyne, Maria Hill, Thaddeus Ross, Harley Keener, Happy Hogan,
+  Kraglin, Howard the Duck and F.R.I.D.A.Y. Peter Quill, Drax and Mantis are tagged only as the Guardians of the Galaxy, who are
+  named in the battle and at the funeral. The Black Order of 2014 (Ebony Maw, Proxima Midnight, Corvus Glaive and Cull Obsidian)
+  are in the cast, but no plot we read puts them in a scene, so they have no 2014 variants yet. Brock Rumlow, Jasper Sitwell,
+  Alexander Pierce and Jack Rollins are in the cast too; the plots we read say only "Hydra agents" for the scene with the sceptre.
+- **Not shown by any source we read**: Thanos's armour in 2023, and who carries each stone back from the past. The 2013 Mjolnir
+  gets no record in 2013 itself: The Dark World has the hammer in several scenes of that year, and nothing says which of them
+  Thor's visit falls between. Its visit to 2023 is recorded.
+- **Gamora of 2014 has no "split off from" scene.** No plot we read puts her in the scene where the 2014 branch begins.
+- **Without names in the film**: the storage-yard guard, the sorcerers who open the portals, Thanos's army, and the Starks' cabin.
+  The Yakuza are a real kind of crime gang, so they are explained in the note.
+
+## Backfill through a real browser
+
+The guide to filming locations we use, and the MCU wiki, turn automated readers away. These wait for someone to read them in a
+browser.
+
+**Filming**: every segment of Avengers: Endgame but `film-avengers-endgame-2019/2013-asgard`:
+`film-avengers-endgame-2019/barton-farm`, `film-avengers-endgame-2019/rescue`, `film-avengers-endgame-2019/garden`,
+`film-avengers-endgame-2019/five-years`, `film-avengers-endgame-2019/scott-returns`, `film-avengers-endgame-2019/cabin`,
+`film-avengers-endgame-2019/new-asgard`, `film-avengers-endgame-2019/tokyo`, `film-avengers-endgame-2019/time-machine`,
+`film-avengers-endgame-2019/2012-sanctum`, `film-avengers-endgame-2019/2012-sceptre`, `film-avengers-endgame-2019/2012-tesseract`,
+`film-avengers-endgame-2019/1970-camp-lehigh`, `film-avengers-endgame-2019/2014-morag`, `film-avengers-endgame-2019/2014-vormir`,
+`film-avengers-endgame-2019/2014-sanctuary`, `film-avengers-endgame-2019/gauntlet`, `film-avengers-endgame-2019/attack`,
+`film-avengers-endgame-2019/battle`, `film-avengers-endgame-2019/funeral`, `film-avengers-endgame-2019/thor-leaves`,
+`film-avengers-endgame-2019/home`, `film-avengers-endgame-2019/school`, `film-avengers-endgame-2019/steve-leaves`,
+`film-avengers-endgame-2019/peggy` and `film-avengers-endgame-2019/bench`.
+
+**Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (29 roles).

@@ -1,0 +1,6 @@
+id: item-avengers-quantum-tunnel
+type: item
+name: The Avengers' quantum tunnel
+description: { text: "A machine at the Avengers' base that sends people through the Quantum Realm to other times.", revealed_by: film-avengers-endgame-2019 }
+source: { ref: source-wikipedia-rocket, locator: Avenging the fallen }
+related: [item-quantum-tunnel, story-place-quantum-realm, story-place-avengers-compound]

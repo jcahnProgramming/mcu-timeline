@@ -45,13 +45,13 @@ segments:
     note: >-
       {The Guardians of the Galaxy|group-guardians-of-the-galaxy} are famous now. {Ayesha|character-ayesha}, the
       Sovereign's high priestess, hires them to guard {the Anulax Batteries|item-anulax-batteries} from
-      {the Abilisk|character-abilisk}, a monster from another dimension. Their pay is {Nebula|character-nebula},
-      {Gamora|character-gamora}'s sister, who was caught trying to steal the batteries. Then
+      {the Abilisk|character-abilisk}, a monster from another dimension. Their pay is {Nebula|character-nebula/616},
+      {Gamora|character-gamora/616}'s sister, who was caught trying to steal the batteries. Then
       {Rocket|character-rocket} steals some of them himself, and the Sovereign send their drones after the ship.
     facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
     appears:
       - { id: character-star-lord, type: lead }
-      - { id: character-gamora, type: lead }
+      - { id: character-gamora/616, type: lead }
       - { id: character-drax, type: lead }
       - { id: character-rocket, type: lead }
       - { id: character-baby-groot, type: lead }
@@ -60,7 +60,7 @@ segments:
       - { id: group-sovereign, type: supporting }
       - { id: item-anulax-batteries, type: supporting }
       - { id: character-abilisk, type: supporting }
-      - { id: character-nebula, type: supporting }
+      - { id: character-nebula/616, type: supporting }
       - { id: story-place-sovereign, type: supporting }
       - { id: item-omnicraft, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ayesha } }
     custody:
@@ -68,15 +68,15 @@ segments:
       - { item: item-anulax-batteries, holder: character-rocket, how: taken, from: group-sovereign, text: "He steals some of them, to sell later." }
     locations:
       - { who: character-star-lord, place: story-place-sovereign }
-      - { who: character-gamora, place: story-place-sovereign }
+      - { who: character-gamora/616, place: story-place-sovereign }
       - { who: character-drax, place: story-place-sovereign }
       - { who: character-rocket, place: story-place-sovereign }
       - { who: character-baby-groot, place: story-place-sovereign }
       - { who: character-ayesha, place: story-place-sovereign }
-      - { who: character-nebula, place: story-place-sovereign }
+      - { who: character-nebula/616, place: story-place-sovereign }
     membership:
       - { who: character-star-lord, group: group-guardians-of-the-galaxy, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
-      - { who: character-gamora, group: group-guardians-of-the-galaxy, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
+      - { who: character-gamora/616, group: group-guardians-of-the-galaxy, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
       - { who: character-drax, group: group-guardians-of-the-galaxy, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
       - { who: character-rocket, group: group-guardians-of-the-galaxy, how: still, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
       - { who: character-baby-groot, group: group-guardians-of-the-galaxy, how: member }
@@ -95,19 +95,19 @@ segments:
     note: >-
       Someone destroys the drones, and the Guardians crash on {Berhert|story-place-berhert}. Their rescuer is
       {Ego|character-ego}, Peter Quill's father, with {Mantis|character-mantis}, who serves him. Ego asks his son to his
-      own planet. Peter goes, with {Gamora|character-gamora} and {Drax|character-drax}.
+      own planet. Peter goes, with {Gamora|character-gamora/616} and {Drax|character-drax}.
       {Rocket|character-rocket} and {Baby Groot|character-baby-groot} stay to mend the ship and guard
-      {Nebula|character-nebula}.
+      {Nebula|character-nebula/616}.
     facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
     appears:
       - { id: character-star-lord, type: lead }
       - { id: character-ego, type: lead }
-      - { id: character-gamora, type: lead }
+      - { id: character-gamora/616, type: lead }
       - { id: character-drax, type: lead }
       - { id: character-rocket, type: lead }
       - { id: character-baby-groot, type: lead }
       - { id: character-mantis, type: supporting }
-      - { id: character-nebula, type: supporting }
+      - { id: character-nebula/616, type: supporting }
       - { id: story-place-berhert, type: supporting }
       - { id: item-omnicraft, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ego } }
       - { id: story-place-egos-planet, type: mentioned }
@@ -117,7 +117,7 @@ segments:
       - { who: character-mantis, place: story-place-berhert }
       - { who: character-rocket, place: story-place-berhert }
       - { who: character-baby-groot, place: story-place-berhert }
-      - { who: character-nebula, place: story-place-berhert }
+      - { who: character-nebula/616, place: story-place-berhert }
     filming:
       unknown: true
       note: >-
@@ -164,11 +164,11 @@ segments:
     source: { ref: source-official-timeline-book, locator: pp. 132–135, via: source-wikipedia-mcu-timeline }
     note: >-
       {Yondu|character-yondu}'s crew catch {Rocket|character-rocket} on Berhert. But Yondu won't give up Peter, whom he
-      raised, and Taserface turns the crew against him, with help from {Nebula|character-nebula}, who shoots Yondu.
+      raised, and Taserface turns the crew against him, with help from {Nebula|character-nebula/616}, who shoots Yondu.
       Taserface kills everyone still loyal and locks Yondu and Rocket up. {Kraglin|character-kraglin} regrets it, and
       helps {Baby Groot|character-baby-groot} set them free. With {his arrow|item-yaka-arrow}, Yondu kills the rest of the
-      crew, and they leave the ship to blow up. Nebula goes off to kill {Gamora|character-gamora}, whom she blames for
-      what {Thanos|character-thanos} did to her.
+      crew, and they leave the ship to blow up. Nebula goes off to kill {Gamora|character-gamora/616}, whom she blames for
+      what {Thanos|character-thanos/616} did to her.
     facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
     appears:
       - { id: character-yondu, type: lead }
@@ -176,14 +176,14 @@ segments:
       - { id: character-baby-groot, type: lead }
       - { id: character-taserface, type: supporting }
       - { id: character-kraglin, type: supporting }
-      - { id: character-nebula, type: supporting }
+      - { id: character-nebula/616, type: supporting }
       - { id: group-ravagers, type: supporting }
       - { id: item-eclector, type: supporting, source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 } }
       - { id: item-yaka-arrow, type: supporting }
       - { id: story-place-berhert, type: supporting }
       - { id: group-sovereign, type: guest, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Taserface } }
-      - { id: character-gamora, type: mentioned }
-      - { id: character-thanos, type: mentioned }
+      - { id: character-gamora/616, type: mentioned }
+      - { id: character-thanos/616, type: mentioned }
     events:
       - { who: character-taserface, kind: dies, text: "He tells the Sovereign where the escaping ship is going, just before his own ship blows up.", source: { ref: source-wikipedia-mcu-characters-m-z, locator: Taserface } }
     custody:
@@ -211,16 +211,16 @@ segments:
       took a man's shape to travel. He loved {Meredith|character-meredith-quill}, and paid
       {Yondu|character-yondu} to fetch the boy when she died, but the boy never came. He teaches
       {Peter|character-star-lord} to use the power he got from him, while {Mantis|character-mantis} grows close to
-      {Drax|character-drax} and tries to warn him. {Nebula|character-nebula} arrives to kill
-      {Gamora|character-gamora}. They fight, make an uneasy peace, and find a cave full of bones.
+      {Drax|character-drax} and tries to warn him. {Nebula|character-nebula/616} arrives to kill
+      {Gamora|character-gamora/616}. They fight, make an uneasy peace, and find a cave full of bones.
     facts_source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
     appears:
       - { id: character-star-lord, type: lead }
       - { id: character-ego, type: lead }
-      - { id: character-gamora, type: lead }
+      - { id: character-gamora/616, type: lead }
       - { id: character-drax, type: lead }
       - { id: character-mantis, type: supporting }
-      - { id: character-nebula, type: supporting }
+      - { id: character-nebula/616, type: supporting }
       - { id: story-place-egos-planet, type: supporting }
       - { id: group-celestials, type: mentioned }
       - { id: character-meredith-quill, type: mentioned }
@@ -230,10 +230,10 @@ segments:
     locations:
       - { who: character-star-lord, place: story-place-egos-planet }
       - { who: character-ego, place: story-place-egos-planet }
-      - { who: character-gamora, place: story-place-egos-planet }
+      - { who: character-gamora/616, place: story-place-egos-planet }
       - { who: character-drax, place: story-place-egos-planet }
       - { who: character-mantis, place: story-place-egos-planet }
-      - { who: character-nebula, place: story-place-egos-planet }
+      - { who: character-nebula/616, place: story-place-egos-planet }
     filming:
       unknown: true
       note: >-
@@ -291,11 +291,11 @@ segments:
       - { id: character-yondu, type: lead }
       - { id: character-rocket, type: lead }
       - { id: character-baby-groot, type: lead }
-      - { id: character-gamora, type: lead }
+      - { id: character-gamora/616, type: lead }
       - { id: character-drax, type: lead }
       - { id: character-kraglin, type: supporting }
       - { id: character-mantis, type: supporting }
-      - { id: character-nebula, type: supporting }
+      - { id: character-nebula/616, type: supporting }
       - { id: group-sovereign, type: supporting }
       - { id: item-anulax-batteries, type: supporting }
       - { id: item-omnicraft, type: supporting, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ayesha } }
@@ -317,11 +317,11 @@ segments:
       - { who: character-yondu, place: story-place-egos-planet }
       - { who: character-rocket, place: story-place-egos-planet }
       - { who: character-baby-groot, place: story-place-egos-planet }
-      - { who: character-gamora, place: story-place-egos-planet }
+      - { who: character-gamora/616, place: story-place-egos-planet }
       - { who: character-drax, place: story-place-egos-planet }
       - { who: character-kraglin, place: story-place-egos-planet }
       - { who: character-mantis, place: story-place-egos-planet }
-      - { who: character-nebula, place: story-place-egos-planet }
+      - { who: character-nebula/616, place: story-place-egos-planet }
     filming:
       unknown: true
       note: >-
@@ -335,8 +335,8 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 132–135, via: source-wikipedia-mcu-timeline }
     note: >-
-      {Nebula|character-nebula} is at peace with {Gamora|character-gamora} now, but she leaves to hunt
-      {Thanos|character-thanos}. {The Guardians|group-guardians-of-the-galaxy}, with {Mantis|character-mantis} one of
+      {Nebula|character-nebula/616} is at peace with {Gamora|character-gamora/616} now, but she leaves to hunt
+      {Thanos|character-thanos/616}. {The Guardians|group-guardians-of-the-galaxy}, with {Mantis|character-mantis} one of
       them now, hold a funeral for Yondu. Dozens of {Ravager|group-ravagers} ships arrive, with
       {Stakar|character-stakar-ogord} and {Martinex|character-martinex}, to honour him and take him back as one of
       their own.
@@ -344,17 +344,17 @@ segments:
     appears:
       - { id: character-yondu, type: supporting }
       - { id: character-star-lord, type: lead }
-      - { id: character-gamora, type: lead }
+      - { id: character-gamora/616, type: lead }
       - { id: character-drax, type: lead }
       - { id: character-rocket, type: lead }
       - { id: character-baby-groot, type: lead }
       - { id: character-mantis, type: supporting }
-      - { id: character-nebula, type: supporting }
+      - { id: character-nebula/616, type: supporting }
       - { id: group-guardians-of-the-galaxy, type: supporting }
       - { id: group-ravagers, type: supporting }
       - { id: character-stakar-ogord, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Stakar Ogord } }
       - { id: character-martinex, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Martinex } }
-      - { id: character-thanos, type: mentioned }
+      - { id: character-thanos/616, type: mentioned }
     membership:
       - { who: character-mantis, group: group-guardians-of-the-galaxy, how: joined }
       - { who: character-yondu, group: group-ravagers, how: joined }

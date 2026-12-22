@@ -1,0 +1,6 @@
+id: story-place-new-asgard
+type: place
+name: New Asgard
+description: { text: "The village in Tønsberg, Norway, where the people of Asgard settle.", revealed_by: film-avengers-endgame-2019 }
+source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen }
+related: [group-asgardians, story-place-asgard, character-thor]

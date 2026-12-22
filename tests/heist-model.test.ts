@@ -1,8 +1,8 @@
 // What the time heist needs from the model: visitors from another year, putting something back, one thing inside another, a
 // disputed placement, a date taken from another scene, an event a later title tells of, a gap closed by vanishing, and an
-// entry or variant that a title introduces. None of it is in the real data yet, so each is tried on a copy of it, outside the repo.
+// entry or variant that a title introduces. Each is tried on a copy of the data, outside the repo, so the tests don't depend on what the real data happens to use.
 import assert from 'node:assert/strict'
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
@@ -13,7 +13,7 @@ import { findEntry, listSegments, loadCatalog } from '../src/data/queries.ts'
 import { buildTimeline, type Row, type World } from '../src/entity/model.ts'
 import { hiddenIn, introducedName, listable, shieldEntry, shownInSegment, type Shield } from '../src/shield/shield.ts'
 import {
-  AVENGERS, copyData, GAUNTLET, LOKI, MASTER, MASTER_WHEN, NEW_YORK, NY_APPEARS, NY_CUSTODY, RAID, RAID_EVENTS, ULTRON, writeHeistData,
+  AVENGERS, copyData, GAUNTLET, LOKI, LOKI_INTRODUCED, MASTER, MASTER_WHEN, NEW_YORK, NY_APPEARS, NY_CUSTODY, RAID, RAID_EVENTS, ULTRON, writeHeistData,
 } from './fixtures/heist-data.ts'
 import { castOfAll, loadSplit } from './fixtures/split-data.ts'
 
@@ -68,8 +68,8 @@ test('travelled_from: a visitor is listed beside themselves, on a row of their o
 
   const model = timeline('character-captain-america')
   const visits = model.extras.find(({ id }) => id === 'visits')!
-  assert.equal(visits.rows.length, 1)
-  const [visit] = visits.rows
+  // Endgame's own trips are rows here too; the fixture's is the one into New York.
+  const visit = visits.rows.find(({ items }) => items.some(({ segment }) => segment?.id === NEW_YORK))
   assert.equal(visit!.name, 'Steve Rogers, from 2015'.replace('Steve Rogers', model.rows[0]!.name))
   assert.deepEqual(visit!.items.map(({ segment }) => segment!.id), [NEW_YORK])
   assert.ok(visit!.items[0]!.tags.some(({ kind, text }) => kind === 'visit' && text === 'From 2015.'))
@@ -103,7 +103,8 @@ test('an item can hold another, shown as inside it', () => {
 test('disputed is its own placement, counted, and needs a note', () => {
   const gauntlet = loaded.core.segmentById.get('film-avengers-age-of-ultron-2015/gauntlet')!
   assert.equal(gauntlet.placement, 'disputed')
-  assert.equal(loaded.core.summary.disputed, 1)
+  // The fixture's own, and Endgame's dance with Peggy.
+  assert.equal(loaded.core.summary.disputed, 2)
   const noNote = copy([[ULTRON, GAUNTLET, GAUNTLET.replace('fan-placed', 'disputed')]])
   const ultron = readFileSync(join(noNote, ULTRON), 'utf8')
   const at = ultron.indexOf('placement: disputed')
@@ -170,9 +171,9 @@ test('a variant two titles introduce is shown once either is watched', () => {
   assert.equal(shieldEntry(variant, shield(), names).name, `A variant from ${introducedName(names, variant.introducedBy)}`)
   assert.ok(!shieldEntry(variant, shield(['film-the-avengers-2012']), names).hidden)
   assert.ok(!shieldEntry(variant, shield(['series-loki/s01/e01']), names).hidden)
-  assert.match(problems(copy([[LOKI, 'introduced_by: series-loki/s01/e01', 'introduced_by: [series-loki/s01/e01, none]']])), /introduced_by/)
-  assert.match(problems(copy([[LOKI, 'introduced_by: series-loki/s01/e01', 'introduced_by: []']])), /introduced_by/)
-  assert.match(problems(copy([[LOKI, 'introduced_by: series-loki/s01/e01', 'introduced_by: [series-loki/s01/e01, film-nope-2099]']])), /introduced_by\[1\]: "film-nope-2099"/)
+  assert.match(problems(copy([[LOKI, LOKI_INTRODUCED, 'introduced_by: [series-loki/s01/e01, none]']])), /introduced_by/)
+  assert.match(problems(copy([[LOKI, LOKI_INTRODUCED, 'introduced_by: []']])), /introduced_by/)
+  assert.match(problems(copy([[LOKI, LOKI_INTRODUCED, 'introduced_by: [series-loki/s01/e01, film-nope-2099]']])), /introduced_by\[1\]: "film-nope-2099"/)
 })
 
 // Decision 7
@@ -218,34 +219,13 @@ test('travelled_from, returned and holders refuse what can’t be', () => {
 
 // The /616 change: an entry that gains variants keeps its id and address, and nothing needs an alias.
 test('when an entry gains variants, its old id still opens it, the build lists every mention left over, and no alias is needed', () => {
+  // Thanos gained his variants with Endgame. A mention left on the entry itself is refused, and the build says which.
   const split = copy()
-  const thanos = readFileSync(join(split, 'compendium/character-thanos.yaml'), 'utf8')
-  write(split, 'compendium/character-thanos.yaml', `${thanos}variants:
-  - id: character-thanos/616
-    introduced_by: none
-    name: Thanos of the Sacred Timeline
-    description: Test only. The Thanos of the main history.
-    source: { ref: source-mcu-wiki, locator: Thanos }
-  - id: character-thanos/2014
-    introduced_by: film-avengers-age-of-ultron-2015
-    name: Thanos of 2014
-    description: Test only. A Thanos from another year.
-    emblem: { monogram: T14 }
-    source: { ref: source-mcu-wiki, locator: Thanos }
-`)
-  // Every mention in a title still names the entry: the build says which.
+  const war = join(split, 'titles/film-avengers-infinity-war-2018.yaml')
+  const text = readFileSync(war, 'utf8')
+  writeFileSync(war, text.replace('{ id: character-thanos/616, type: lead }', '{ id: character-thanos, type: lead }'))
   assert.match(problems(split), /"character-thanos" has variants; name one of them: character-thanos\/616, character-thanos\/2014/)
-  const titles = join(split, 'titles')
-  let moved = 0
-  for (const file of readdirSync(titles)) {
-    const text = readFileSync(join(titles, file), 'utf8')
-    const next = text.replace(/character-thanos(?![-/a-z0-9])/g, () => {
-      moved++
-      return 'character-thanos/616'
-    })
-    writeFileSync(join(titles, file), next)
-  }
-  assert.ok(moved > 0)
+  writeFileSync(war, text)
   assert.equal(problems(split), '')
   // An alias from the entry's id is refused: the id is still live.
   const aliased = join(split, 'aliases.yaml')
@@ -253,12 +233,27 @@ test('when an entry gains variants, its old id still opens it, the build lists e
   writeFileSync(aliased, before.replace(/^\[\]\s*$/m, '- { old: character-thanos, new: character-thanos/616, reason: test }\n'))
   assert.match(problems(split), /character-thanos/)
   writeFileSync(aliased, before)
-  return loadSplit(split).then((after) => {
-    const found = findEntry(after.core, after.compendium, 'character-thanos')
-    assert.ok(typeof found === 'object' && found.id === 'character-thanos')
-    assert.equal(hrefOf(shieldEntry(after.compendium.byId.get('character-thanos')!, shield(), after.compendium.watchableNames)), '/compendium/character-thanos')
-    const old = loaded.full('character-thanos').appearances.map(({ segmentId }) => segmentId).sort()
-    const now = after.full('character-thanos/616').appearances.map(({ segmentId }) => segmentId).sort()
-    assert.deepEqual(now, old)
-  })
+  const found = findEntry(loaded.core, loaded.compendium, 'character-thanos')
+  assert.ok(typeof found === 'object' && found.id === 'character-thanos')
+  assert.equal(hrefOf(shieldEntry(loaded.compendium.byId.get('character-thanos')!, shield(), loaded.compendium.watchableNames)), '/compendium/character-thanos')
+  // Every part before Endgame is the main Thanos's; the one from 2014 is only ever in Endgame.
+  const main = loaded.full('character-thanos/616').appearances.map(({ segmentId }) => segmentId)
+  assert.ok(main.includes('film-avengers-infinity-war-2018/statesman'))
+  const later = loaded.full('character-thanos/2014').appearances.map(({ segmentId }) => segmentId)
+  assert.ok(later.length > 0 && later.every((id) => id.startsWith('film-avengers-endgame-2019/')))
+})
+
+test('one "after" places a scene against every scene of the other title, both ways round', () => {
+  // Endgame's sceptre scene shares its year with all of The Avengers. Following the battle settles it against each of them.
+  const ENDGAME = 'titles/film-avengers-endgame-2019.yaml'
+  const SCEPTRE = 'how: unknown, after: film-the-avengers-2012/new-york, text: "Hydra'
+  assert.equal(problems(copy()), '')
+  const loose = problems(copy([[ENDGAME, SCEPTRE, SCEPTRE.replace('after: film-the-avengers-2012/new-york, ', '')]]))
+  // One problem for each of The Avengers' four scenes with the sceptre.
+  assert.equal(loose.match(/film-the-avengers-2012\.yaml → /g)?.length, 4)
+  assert.match(loose, /film-the-avengers-2012\.yaml → segments\[0\]\.custody\[0\]: "item-lokis-sceptre" also changes hands in "film-avengers-endgame-2019\/2012-sceptre"/)
+  // Guardians of the Galaxy's Orb follows Endgame's trip to Morag, and that places the trip before the rest of that film too.
+  const GUARDIANS = 'titles/film-guardians-of-the-galaxy-2014.yaml'
+  const ORB = 'after: film-avengers-endgame-2019/2014-morag, '
+  assert.match(problems(copy([[GUARDIANS, ORB, '']])), /"item-power-stone" also changes hands in "film-(avengers-endgame-2019\/2014-morag|guardians-of-the-galaxy-2014\/morag)"/)
 })

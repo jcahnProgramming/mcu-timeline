@@ -670,7 +670,7 @@ segments:
         source: { ref: source-mcu-location-scout, locator: "Avengers Compound, Upstate New York" }
 
   - id: film-avengers-age-of-ultron-2015/gauntlet
-    name: '{Thanos|character-thanos} decides to do it himself'
+    name: '{Thanos|character-thanos/616} decides to do it himself'
     universe: universe-earth-616
     when: { start: 2015, precision: year }
     placement: fan-placed
@@ -681,12 +681,12 @@ segments:
       where he is, or when this happens. It is here because it comes straight after the end of the story.
     facts_source: { ref: source-mcu-wiki, locator: Infinity Gauntlet }
     appears:
-      - { id: character-thanos, type: lead }
+      - { id: character-thanos/616, type: lead }
       - { id: item-infinity-gauntlet, type: supporting }
       - { id: item-thanos-armour, type: guest }
       - { id: item-infinity-stones, type: mentioned }
     custody:
-      - { item: item-infinity-gauntlet, holder: character-thanos, how: held, text: He takes it out of a vault. None of the stones is in it yet., source: { ref: source-mcu-wiki, locator: Infinity Gauntlet } }
+      - { item: item-infinity-gauntlet, holder: character-thanos/616, how: held, text: He takes it out of a vault. None of the stones is in it yet., source: { ref: source-mcu-wiki, locator: Infinity Gauntlet } }
     filming:
       unknown: true
       note: The guides don’t say where this scene was filmed.

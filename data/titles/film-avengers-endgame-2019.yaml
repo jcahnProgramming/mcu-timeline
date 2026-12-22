@@ -1,0 +1,898 @@
+id: film-avengers-endgame-2019
+name: 'Avengers: Endgame'
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2019-04-26
+runtime_minutes: 181
+where_to_stream: [Disney+]
+story_order:
+  key: 44000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+
+# Plots read: Wikipedia's article on the film, and its articles on the Infinity Stones, the multiverse and the main characters.
+# The guide to filming locations we use turned automated readers away, so every scene but one waits for a filming backfill.
+segments:
+  - id: film-avengers-endgame-2019/barton-farm
+    name: '{Clint Barton|character-hawkeye}''s family vanishes'
+    universe: universe-earth-616
+    when: { same_time_as: film-avengers-infinity-war-2018/snap }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-clint-barton }
+    note: >-
+      Clint is at home under house arrest, having a picnic with his family. His wife {Laura|character-laura-barton} and
+      their children {Lila|character-lila-barton}, {Cooper|character-cooper-barton} and
+      {Nathaniel|character-nathaniel-barton} turn to dust, as half of all living things do at that
+      moment. The date is that of the moment in Avengers: Infinity War when it happens, which Marvel's timeline book puts in
+      spring 2018.
+    facts_source: { ref: source-wikipedia-clint-barton, locator: "Avengers: Endgame" }
+    appears:
+      - { id: character-hawkeye, type: lead }
+      - { id: character-laura-barton, type: guest, source: { ref: source-wikipedia-avengers-endgame, locator: Cast } }
+      - { id: character-lila-barton, type: guest, source: { ref: source-wikipedia-avengers-endgame, locator: Cast } }
+      - { id: character-cooper-barton, type: unknown }
+      - { id: character-nathaniel-barton, type: unknown }
+      - { id: concept-the-blip, type: supporting }
+    events:
+      - { who: character-laura-barton, kind: blip, text: She turns to dust in front of Clint. }
+      - { who: character-lila-barton, kind: blip, text: She turns to dust in front of her father. }
+      - { who: character-cooper-barton, kind: blip, text: He turns to dust in front of his father. }
+      - { who: character-nathaniel-barton, kind: blip, text: He turns to dust in front of his father. }
+    filming: &unfound
+      unknown: true
+      note: >-
+        Wikipedia says the film was made at Pinewood Atlanta Studios, around Atlanta, in New York state, Scotland and
+        England, but not where this scene was shot. The guide to filming locations we use turned automated readers away.
+
+  - id: film-avengers-endgame-2019/rescue
+    name: '{Carol Danvers|character-captain-marvel} brings Tony Stark home from space'
+    universe: universe-earth-616
+    when: { start: 2018, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
+    note: >-
+      {Tony Stark|character-iron-man} and {Nebula|character-nebula/616} are drifting in {the Benatar|item-the-benatar},
+      far from Earth, when Carol finds them. She brings them back to {the Avengers' base|story-place-avengers-compound}.
+      {Bruce Banner|character-hulk}, {Steve Rogers|character-captain-america}, {Thor|character-thor},
+      {Natasha Romanoff|character-black-widow}, {James Rhodes|character-war-machine}, {Rocket|character-rocket} and
+      {Pepper Potts|character-pepper-potts} are waiting. The film says this is 23 days after the end of Avengers: Infinity
+      War, so it is 2018.
+    facts_source: { ref: source-wikipedia-avengers-endgame, locator: Plot }
+    appears:
+      - { id: character-captain-marvel, type: lead }
+      - { id: character-iron-man, type: lead }
+      - { id: character-nebula/616, type: supporting }
+      - { id: item-the-benatar, type: supporting, source: { ref: source-wikipedia-carol-danvers, locator: "Avengers: Endgame" } }
+      - { id: character-hulk, type: supporting }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-thor, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-rocket, type: supporting }
+      - { id: character-pepper-potts, type: supporting, source: { ref: source-wikipedia-bruce-banner, locator: Infinity War } }
+      - { id: story-place-avengers-compound, type: supporting }
+    locations:
+      - { who: character-iron-man, place: story-place-avengers-compound }
+      - { who: character-nebula/616, place: story-place-avengers-compound }
+      - { who: character-captain-marvel, place: story-place-avengers-compound }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/garden
+    name: The heroes find {Thanos|character-thanos/616} on a quiet farm planet
+    universe: universe-earth-616
+    when: { start: 2018, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
+    note: >-
+      He is living alone on {the Garden|story-place-the-garden}. {Thor|character-thor},
+      {Steve Rogers|character-captain-america}, {Natasha Romanoff|character-black-widow},
+      {James Rhodes|character-war-machine}, {Bruce Banner|character-hulk}, {Carol Danvers|character-captain-marvel},
+      {Nebula|character-nebula/616} and {Rocket|character-rocket} come to take back the stones and undo what he did.
+      {The gauntlet|item-infinity-gauntlet} is empty: Thanos has used the stones to destroy them, so they can never be used
+      again. Thor kills him with {Stormbreaker|item-stormbreaker}. It is the same 23 days after the end of Avengers:
+      Infinity War.
+    facts_source: { ref: source-wikipedia-thanos, locator: The Blip and death }
+    appears:
+      - { id: character-thanos/616, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-hulk, type: supporting }
+      - { id: character-captain-marvel, type: supporting }
+      - { id: character-nebula/616, type: supporting }
+      - { id: character-rocket, type: supporting, source: { ref: source-wikipedia-rocket, locator: Avenging the fallen } }
+      - { id: item-infinity-gauntlet, type: supporting }
+      - { id: item-stormbreaker, type: supporting, source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen } }
+      - { id: item-space-stone, type: mentioned }
+      - { id: item-mind-stone, type: mentioned }
+      - { id: item-reality-stone, type: mentioned }
+      - { id: item-power-stone, type: mentioned }
+      - { id: item-time-stone, type: mentioned }
+      - { id: item-soul-stone, type: mentioned }
+      - { id: story-place-the-garden, type: supporting }
+    events:
+      - { who: character-thanos/616, kind: dies, text: Thor cuts off his head., source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen } }
+    custody:
+      - { item: item-space-stone, holder: nobody, how: destroyed, from: item-infinity-gauntlet, after: film-avengers-infinity-war-2018/statesman, text: Thanos has used the stones to destroy themselves., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-mind-stone, holder: nobody, how: destroyed, from: item-infinity-gauntlet, after: film-avengers-infinity-war-2018/snap, text: Thanos has used the stones to destroy themselves., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-reality-stone, holder: nobody, how: destroyed, from: item-infinity-gauntlet, after: film-avengers-infinity-war-2018/knowhere, text: Thanos has used the stones to destroy themselves., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-power-stone, holder: nobody, how: destroyed, from: item-infinity-gauntlet, after: film-avengers-infinity-war-2018/statesman, text: Thanos has used the stones to destroy themselves., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-time-stone, holder: nobody, how: destroyed, from: item-infinity-gauntlet, after: film-avengers-infinity-war-2018/titan, text: Thanos has used the stones to destroy themselves., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-soul-stone, holder: nobody, how: destroyed, from: item-infinity-gauntlet, after: film-avengers-infinity-war-2018/vormir, text: Thanos has used the stones to destroy themselves., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-infinity-gauntlet, holder: nobody, how: lost, from: character-thanos/616, text: "It is left on the planet, burnt onto his dead arm.", source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-stormbreaker, holder: character-thor, how: kept, after: film-avengers-infinity-war-2018/snap, text: He kills Thanos with it. }
+    locations:
+      - { who: character-thanos/616, place: story-place-the-garden }
+      - { who: character-thor, place: story-place-the-garden }
+      - { who: character-captain-america, place: story-place-the-garden }
+      - { who: character-black-widow, place: story-place-the-garden }
+      - { who: character-war-machine, place: story-place-the-garden }
+      - { who: character-hulk, place: story-place-the-garden }
+      - { who: character-captain-marvel, place: story-place-the-garden }
+      - { who: character-nebula/616, place: story-place-the-garden }
+      - { who: item-infinity-gauntlet, place: story-place-the-garden }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/five-years
+    name: Half of all life stays gone for five years
+    universe: universe-earth-616
+    when: { start: 2018, end: 2023, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
+    note: >-
+      The film moves on five years at once, so these years are those that pass while half of everyone is gone. {Natasha Romanoff|character-black-widow} keeps {the Avengers|group-avengers} going.
+      {Tony Stark|character-iron-man} and {Pepper Potts|character-pepper-potts} marry and have a daughter,
+      {Morgan|character-morgan-stark}, and live in a cabin by a lake. {Bruce Banner|character-hulk} works to bring his
+      two sides together, in a lab in Mexico that Tony builds for him. {Thor|character-thor} and the
+      {Asgardians|group-asgardians} who are left settle in Norway, at {New Asgard|story-place-new-asgard}.
+    facts_source: { ref: source-wikipedia-avengers-endgame, locator: Plot }
+    appears:
+      - { id: concept-the-blip, type: supporting }
+      - { id: character-black-widow, type: supporting, source: { ref: source-wikipedia-natasha-romanoff } }
+      - { id: group-avengers, type: supporting, source: { ref: source-wikipedia-natasha-romanoff } }
+      - { id: character-iron-man, type: supporting, source: { ref: source-wikipedia-pepper-potts } }
+      - { id: character-pepper-potts, type: supporting, source: { ref: source-wikipedia-pepper-potts } }
+      - { id: character-morgan-stark, type: supporting, source: { ref: source-wikipedia-pepper-potts } }
+      - { id: character-hulk, type: supporting, source: { ref: source-wikipedia-bruce-banner, locator: Smart Hulk form } }
+      - { id: character-thor, type: supporting, source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen } }
+      - { id: group-asgardians, type: supporting, source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen } }
+      - { id: story-place-new-asgard, type: supporting, source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen } }
+    events:
+      - { who: story-place-new-asgard, kind: built, text: "Thor and the Asgardians who are left settle in Tønsberg, Norway.", source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen } }
+      - { who: character-hulk, kind: becomes, text: "Banner brings his two sides together, and keeps the Hulk's body with his own mind.", source: { ref: source-wikipedia-bruce-banner, locator: Smart Hulk form } }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/scott-returns
+    name: '{Scott Lang|character-ant-man} gets out of {the Quantum Realm|story-place-quantum-realm}'
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      A rat sets off {the quantum tunnel|item-quantum-tunnel} in the van where he was left, in a storage yard, and he
+      comes out five years after he went in. For him it has been five hours. He finds his daughter
+      {Cassie|character-cassie-lang}, five years older, and drives to {the Avengers' base|story-place-avengers-compound} to
+      tell {Steve Rogers|character-captain-america} and {Natasha Romanoff|character-black-widow} that the Realm might let
+      them travel in time.
+    facts_source: { ref: source-wikipedia-scott-lang, locator: "Avengers: Endgame" }
+    appears:
+      - { id: character-ant-man, type: lead }
+      - { id: story-place-quantum-realm, type: supporting }
+      - { id: item-quantum-tunnel, type: supporting }
+      - { id: character-cassie-lang, type: supporting }
+      - { id: character-captain-america, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: story-place-avengers-compound, type: supporting }
+    events:
+      - { who: character-ant-man, kind: returns, text: "He gets out of the Quantum Realm, five years after he went in." }
+    locations:
+      - { who: character-ant-man, place: story-place-avengers-compound }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/cabin
+    name: '{Tony Stark|character-iron-man} works out how to travel in time'
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Steve Rogers|character-captain-america}, {Natasha Romanoff|character-black-widow} and
+      {Scott Lang|character-ant-man} ask him to help, and at first he won't: he has a life with
+      {Pepper Potts|character-pepper-potts} and their daughter {Morgan|character-morgan-stark} at their lakeside cabin.
+      That night he works out a way to steer through time, and agrees.
+    facts_source: { ref: source-wikipedia-tony-stark, locator: Avenging the fallen }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-pepper-potts, type: supporting, source: { ref: source-wikipedia-pepper-potts } }
+      - { id: character-morgan-stark, type: supporting, source: { ref: source-wikipedia-pepper-potts } }
+      - { id: character-captain-america, type: supporting, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+      - { id: character-black-widow, type: supporting, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+      - { id: character-ant-man, type: supporting, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/new-asgard
+    name: Banner and {Rocket|character-rocket} find {Thor|character-thor} in Norway
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Bruce Banner|character-hulk}, now with the Hulk's body and his own mind, goes with Rocket to
+      {New Asgard|story-place-new-asgard}, where the {Asgardians|group-asgardians} live now. Thor has let himself go,
+      drinking and playing video games, and they talk him into coming back.
+    facts_source: { ref: source-wikipedia-avengers-endgame, locator: Plot }
+    appears:
+      - { id: character-hulk, type: lead }
+      - { id: character-rocket, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: story-place-new-asgard, type: supporting }
+      - { id: group-asgardians, type: supporting }
+    locations:
+      - { who: character-hulk, place: story-place-new-asgard }
+      - { who: character-rocket, place: story-place-new-asgard }
+      - { who: character-thor, place: story-place-new-asgard }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/tokyo
+    name: '{Natasha Romanoff|character-black-widow} finds {Clint|character-hawkeye} in Tokyo'
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Since his family vanished, Clint has been going round the world killing criminals. In Tokyo he kills members of the
+      Yakuza, the Japanese crime gangs, and their boss {Akihiko|character-akihiko} stands against him. Natasha flies in
+      on {a Quinjet|item-quinjet} and talks him into coming home.
+    facts_source: { ref: source-wikipedia-clint-barton, locator: "Avengers: Endgame" }
+    appears:
+      - { id: character-black-widow, type: lead }
+      - { id: character-hawkeye, type: lead }
+      - { id: character-akihiko, type: guest, source: { ref: source-wikipedia-avengers-endgame, locator: Cast } }
+      - { id: item-quinjet, type: supporting }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/time-machine
+    name: The Avengers set off into the past
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Tony Stark|character-iron-man}, {Rocket|character-rocket} and {Bruce Banner|character-hulk} build
+      {a quantum tunnel|item-avengers-quantum-tunnel} at {the Avengers' base|story-place-avengers-compound}. Banner thinks
+      that changing the past won't change their own present, only start other realities. Tony gives
+      {Steve Rogers|character-captain-america} back {his shield|item-captain-americas-shield}. Then they split into teams
+      and go through {the Quantum Realm|story-place-quantum-realm} to three moments when the stones could be had:
+      Tony, Steve, Banner and {Scott Lang|character-ant-man} to 2012; {Thor|character-thor} and Rocket to 2013; and
+      {Natasha Romanoff|character-black-widow}, {Clint Barton|character-hawkeye}, {James Rhodes|character-war-machine}
+      and {Nebula|character-nebula/616} to 2014.
+    facts_source: { ref: source-wikipedia-avengers-endgame, locator: Plot }
+    appears:
+      - { id: character-iron-man, type: lead }
+      - { id: character-rocket, type: lead }
+      - { id: character-hulk, type: lead }
+      - { id: item-avengers-quantum-tunnel, type: supporting, source: { ref: source-wikipedia-rocket, locator: Avenging the fallen } }
+      - { id: story-place-avengers-compound, type: supporting }
+      - { id: character-captain-america, type: lead }
+      - { id: item-captain-americas-shield, type: supporting, source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen } }
+      - { id: story-place-quantum-realm, type: supporting }
+      - { id: character-ant-man, type: supporting }
+      - { id: character-thor, type: supporting }
+      - { id: character-black-widow, type: supporting }
+      - { id: character-hawkeye, type: supporting }
+      - { id: character-war-machine, type: supporting }
+      - { id: character-nebula/616, type: supporting }
+    custody:
+      - { item: item-captain-americas-shield, holder: character-iron-man, how: unknown, text: "Tony has it. Nothing we read says how it came to him after Steve left it in 2016." }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: given, from: character-iron-man, text: Tony gives it back to him., source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen } }
+    locations:
+      - { who: character-iron-man, place: story-place-avengers-compound }
+      - { who: character-captain-america, place: story-place-avengers-compound }
+      - { who: character-hulk, place: story-place-avengers-compound }
+      - { who: character-rocket, place: story-place-avengers-compound }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/2012-sanctum
+    name: Banner asks for {the Time Stone|item-time-stone} in 2012
+    universe: universe-earth-616
+    when: { same_time_as: film-the-avengers-2012/new-york }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
+    note: >-
+      {Bruce Banner|character-hulk}, in the Hulk's body, goes to {the New York Sanctum|story-place-new-york-sanctum} during
+      the Battle of New York. {The Ancient One|character-ancient-one} won't give up the stone at first, for fear of what
+      losing it would do to her world. She hands it over when he promises to bring every stone back to the moment it was
+      taken. The date is that of the battle in The Avengers, which Marvel's timeline book puts in spring 2012.
+    facts_source: { ref: source-wikipedia-infinity-stones, locator: Time heist }
+    appears:
+      - { id: character-hulk, type: lead, travelled_from: film-avengers-endgame-2019/time-machine }
+      - { id: character-ancient-one, type: supporting }
+      - { id: item-time-stone, type: supporting }
+      - { id: story-place-new-york-sanctum, type: supporting }
+    custody:
+      - { item: item-time-stone, holder: character-ancient-one, how: held, text: She keeps it at the Sanctum. }
+      - { item: item-time-stone, holder: character-hulk, how: given, from: character-ancient-one, travelled_from: { holder: film-avengers-endgame-2019/time-machine }, text: She gives it to him on his promise to bring it back. }
+      - { item: item-time-stone, holder: character-ancient-one, how: returned, text: Steve Rogers brings it back to her later. The film doesn't show it., source: { ref: source-wikipedia-infinity-stones, locator: Time heist } }
+    locations:
+      - { who: character-hulk, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-new-york-sanctum }
+      - { who: character-ancient-one, place: story-place-new-york-sanctum }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/2012-sceptre
+    name: Steve Rogers takes {the sceptre|item-lokis-sceptre} from Hydra agents
+    universe: universe-earth-616
+    when: { same_time_as: film-the-avengers-2012/new-york }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
+    note: >-
+      It is just after the Battle of New York, in {Stark Tower|story-place-stark-tower}. Agents of {Hydra|group-hydra},
+      hidden inside S.H.I.E.L.D., have the sceptre and {the Mind Stone|item-mind-stone} in it, and he takes it from them.
+      Then {his own 2012 self|character-captain-america} takes him for Loki in disguise and attacks him. Steve knocks
+      himself out with the sceptre. The date is that of the battle in The Avengers, which Marvel's timeline book puts in
+      spring 2012.
+    facts_source: { ref: source-wikipedia-steve-rogers, locator: Alternate versions }
+    appears:
+      - { id: character-captain-america, type: lead, travelled_from: film-avengers-endgame-2019/time-machine }
+      - { id: character-captain-america, type: supporting }
+      - { id: group-hydra, type: supporting, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+      - { id: item-lokis-sceptre, type: supporting }
+      - { id: item-mind-stone, type: supporting }
+      - { id: story-place-stark-tower, type: supporting }
+    custody:
+      - { item: item-lokis-sceptre, holder: group-hydra, how: unknown, after: film-the-avengers-2012/new-york, text: "Hydra's agents have it after the battle. Nothing we read says how it came to them.", source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+      - { item: item-lokis-sceptre, holder: character-captain-america, how: taken, from: group-hydra, travelled_from: { holder: film-avengers-endgame-2019/time-machine }, text: He talks them into handing it over., source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+      - { item: item-lokis-sceptre, holder: group-hydra, how: returned, text: Steve brings it back later. The film doesn't show it., source: { ref: source-wikipedia-infinity-stones, locator: Time heist } }
+    locations:
+      - { who: character-captain-america, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-stark-tower }
+      - { who: character-captain-america, place: story-place-stark-tower }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/2012-tesseract
+    name: '{Loki|character-loki/2012} gets away with {the Tesseract|item-tesseract/2012}'
+    universe: universe-earth-616
+    crossovers:
+      - { universe: universe-loki-2012-branch, note: "Loki's escape is where his branch splits off." }
+    when: { same_time_as: film-the-avengers-2012/new-york }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
+    note: >-
+      In {Stark Tower|story-place-stark-tower}, just after the Battle of New York, {the Avengers|group-avengers} are taking
+      the cube away with Loki as their prisoner. {Tony Stark|character-iron-man} and {Scott Lang|character-ant-man}, come
+      from 2023, try to take it from Tony's own younger self. {The Hulk|character-hulk} of 2012 crashes into Tony, the
+      case falls, and Loki picks up the cube and vanishes. That splits off
+      {a timeline of its own|concept-loki-2012-branch}. The series Loki shows the same moment. The date is that of the
+      battle in The Avengers, which Marvel's timeline book puts in spring 2012.
+    facts_source: { ref: source-wikipedia-infinity-stones, locator: Time heist }
+    appears:
+      - { id: character-loki/2012, type: supporting }
+      - { id: item-tesseract/2012, type: supporting }
+      - { id: character-iron-man, type: lead, travelled_from: film-avengers-endgame-2019/time-machine }
+      - { id: character-ant-man, type: lead, travelled_from: film-avengers-endgame-2019/time-machine }
+      - { id: character-iron-man, type: supporting }
+      - { id: character-hulk, type: supporting }
+      - { id: group-avengers, type: supporting }
+      - { id: story-place-stark-tower, type: supporting }
+      - { id: concept-loki-2012-branch, type: supporting, source: { ref: source-wikipedia-mcu-multiverse, locator: Time Heist } }
+    custody:
+      - { item: item-tesseract/2012, holder: group-avengers, how: held, text: They are carrying it out of Stark Tower. }
+      - { item: item-tesseract/2012, holder: character-iron-man, how: taken, from: group-avengers, travelled_from: { holder: film-avengers-endgame-2019/time-machine }, text: Tony from 2023 gets hold of the case it is in., source: { ref: source-wikipedia-tony-stark, locator: Losing the Tesseract } }
+      - { item: item-tesseract/2012, holder: character-loki/2012, how: taken, from: character-iron-man, travelled_from: { from: film-avengers-endgame-2019/time-machine }, text: "It is knocked loose, slides to his feet, and he vanishes with it." }
+    locations:
+      - { who: item-tesseract/2012, place: story-place-stark-tower }
+      - { who: character-loki/2012, place: story-place-stark-tower }
+      - { who: character-iron-man, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-stark-tower }
+      - { who: character-ant-man, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-stark-tower }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/1970-camp-lehigh
+    name: Tony and Steve go back to 1970 for {the Tesseract|item-tesseract/616}
+    universe: universe-earth-616
+    when: { start: 1970, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
+    note: >-
+      With the cube lost in 2012, {Tony Stark|character-iron-man} and {Steve Rogers|character-captain-america} go on to
+      1970, to {S.H.I.E.L.D.|group-shield}'s base at {Camp Lehigh|story-place-camp-lehigh} in New Jersey. Tony smuggles
+      the cube out in a case, and talks with his father, {Howard Stark|character-howard-stark}, who doesn't know who he
+      is. Steve steals {Pym Particles|item-pym-particles} from {Hank Pym|character-hank-pym}, so that they can get home,
+      and sees {Peggy Carter|character-peggy-carter}, who runs S.H.I.E.L.D. now. Inside the cube is
+      {the Space Stone|item-space-stone}.
+    facts_source: { ref: source-wikipedia-infinity-stones, locator: Time heist }
+    appears:
+      - { id: character-iron-man, type: lead, travelled_from: film-avengers-endgame-2019/2012-tesseract }
+      - { id: character-captain-america, type: lead, travelled_from: film-avengers-endgame-2019/2012-sceptre }
+      - { id: group-shield, type: supporting }
+      - { id: story-place-camp-lehigh, type: supporting }
+      - { id: item-tesseract/616, type: supporting }
+      - { id: item-space-stone, type: supporting }
+      - { id: character-howard-stark, type: supporting, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+      - { id: item-pym-particles, type: supporting, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+      - { id: character-hank-pym, type: guest, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+      - { id: character-peggy-carter, type: guest, source: { ref: source-wikipedia-peggy-carter } }
+    custody:
+      - { item: item-tesseract/616, holder: group-shield, how: unknown, text: "It is kept at the base. Nothing we read says how it got there from Howard Stark." }
+      - { item: item-tesseract/616, holder: character-iron-man, how: taken, from: group-shield, travelled_from: { holder: film-avengers-endgame-2019/2012-tesseract }, text: He smuggles it out in a case. }
+      - { item: item-tesseract/616, holder: group-shield, how: returned, text: Steve Rogers brings it back later. The film doesn't show it. }
+      - { item: item-pym-particles, holder: character-captain-america, how: taken, from: character-hank-pym, travelled_from: { holder: film-avengers-endgame-2019/2012-sceptre }, text: He steals them so that he and Tony can get home., source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+    locations:
+      - { who: character-iron-man, travelled_from: film-avengers-endgame-2019/2012-tesseract, place: story-place-camp-lehigh }
+      - { who: character-captain-america, travelled_from: film-avengers-endgame-2019/2012-sceptre, place: story-place-camp-lehigh }
+      - { who: character-howard-stark, place: story-place-camp-lehigh, source: { ref: source-wikipedia-tony-stark, locator: Avenging the fallen } }
+      - { who: character-peggy-carter, place: story-place-camp-lehigh, source: { ref: source-wikipedia-peggy-carter } }
+      - { who: item-tesseract/616, place: story-place-camp-lehigh }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/2013-asgard
+    name: '{Rocket|character-rocket} takes {the Reality Stone|item-reality-stone} from Jane Foster'
+    universe: universe-earth-616
+    when: { same_time_as: film-thor-the-dark-world-2013/aether }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
+    note: >-
+      It is 2013, on {Asgard|story-place-asgard}, while the stone is inside {Jane Foster|character-jane-foster}. Rocket draws
+      it out of her, and it turns solid. {Thor|character-thor} meets his mother, {Frigga|character-frigga}, who helps him
+      find his purpose again, and he takes his old hammer, {Mjolnir|item-mjolnir}, with him. The date is that of the scene
+      in Thor: The Dark World where Jane takes the stone in, which Marvel's timeline book puts in autumn 2013.
+    facts_source: { ref: source-wikipedia-infinity-stones, locator: Time heist }
+    appears:
+      - { id: character-rocket, type: lead, travelled_from: film-avengers-endgame-2019/time-machine }
+      - { id: character-thor, type: lead, travelled_from: film-avengers-endgame-2019/time-machine }
+      - { id: item-reality-stone, type: supporting }
+      - { id: character-jane-foster, type: supporting }
+      - { id: character-frigga, type: supporting, source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen } }
+      - { id: item-mjolnir, type: supporting, source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen } }
+      - { id: story-place-asgard, type: supporting }
+    custody:
+      - { item: item-reality-stone, holder: character-rocket, how: taken, from: character-jane-foster, travelled_from: { holder: film-avengers-endgame-2019/time-machine }, after: film-thor-the-dark-world-2013/aether, text: He draws it out of her while she sleeps. }
+      - { item: item-reality-stone, holder: character-jane-foster, how: returned, text: Steve Rogers puts it back in her later. The film doesn't show it., source: { ref: source-wikipedia-infinity-stones, locator: Time heist } }
+    locations:
+      - { who: character-rocket, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-asgard }
+      - { who: character-thor, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-asgard }
+      - { who: character-jane-foster, place: story-place-asgard }
+      - { who: character-frigga, place: story-place-asgard }
+    filming:
+      - place: place-durham-cathedral
+        depicts: Asgard, in 2013
+        source: { ref: source-wikipedia-avengers-endgame, locator: Filming }
+
+  - id: film-avengers-endgame-2019/2014-morag
+    name: '{James Rhodes|character-war-machine} and {Nebula|character-nebula/616} take {the Orb|item-the-orb}'
+    universe: universe-earth-616
+    when: { same_time_as: film-guardians-of-the-galaxy-2014/morag }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
+    note: >-
+      It is 2014, on {Morag|story-place-morag}. They knock out the {Peter Quill|character-star-lord} of that year and take
+      the Orb, with {the Power Stone|item-power-stone} inside it, before he can. The date is that of the opening of
+      Guardians of the Galaxy, which Marvel's timeline book puts in summer 2014.
+    facts_source: { ref: source-wikipedia-infinity-stones, locator: Time heist }
+    appears:
+      - { id: character-war-machine, type: lead, travelled_from: film-avengers-endgame-2019/time-machine }
+      - { id: character-nebula/616, type: lead, travelled_from: film-avengers-endgame-2019/time-machine }
+      - { id: character-star-lord, type: supporting }
+      - { id: item-the-orb, type: supporting }
+      - { id: item-power-stone, type: supporting }
+      - { id: story-place-morag, type: supporting }
+    custody:
+      - { item: item-power-stone, holder: nobody, how: held, text: "Inside the Orb, it lies in a temple on Morag." }
+      - { item: item-power-stone, holder: unknown, how: found, from: nobody, text: "Rhodes and Nebula take the Orb. Nothing we read says which of them carries it." }
+      - { item: item-power-stone, holder: nobody, how: returned, text: Steve Rogers puts the Orb back later. The film doesn't show it., source: { ref: source-wikipedia-infinity-stones, locator: Time heist } }
+    locations:
+      - { who: character-war-machine, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-morag }
+      - { who: character-nebula/616, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-morag }
+      - { who: character-star-lord, place: story-place-morag }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/2014-vormir
+    name: '{Natasha|character-black-widow} and {Clint|character-hawkeye} climb {Vormir|story-place-vormir}'
+    universe: universe-earth-616
+    when: { start: 2014, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-avengers-endgame }
+    note: >-
+      They go to 2014 for {the Soul Stone|item-soul-stone}. Its keeper, {Johann Schmidt|character-johann-schmidt}, tells them
+      it goes only to someone who gives up a person they love. Each of them tries to be the one to die. Natasha wins, and
+      falls, and Clint is given the stone. The film names the year, so it is official; nothing in it ties the trip to a
+      scene of another film.
+    facts_source: { ref: source-wikipedia-natasha-romanoff, locator: "Avengers: Endgame" }
+    appears:
+      - { id: character-black-widow, type: lead, travelled_from: film-avengers-endgame-2019/time-machine }
+      - { id: character-hawkeye, type: lead, travelled_from: film-avengers-endgame-2019/time-machine }
+      - { id: character-johann-schmidt, type: supporting, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+      - { id: item-soul-stone, type: supporting }
+      - { id: story-place-vormir, type: supporting }
+    events:
+      - { who: character-black-widow, travelled_from: film-avengers-endgame-2019/time-machine, kind: dies, text: She throws herself off the cliff so that Clint can have the stone. }
+    custody:
+      - { item: item-soul-stone, holder: nobody, how: held, text: It waits on Vormir for whoever pays its price. }
+      - { item: item-soul-stone, holder: character-hawkeye, how: found, from: nobody, travelled_from: { holder: film-avengers-endgame-2019/time-machine }, text: "He wakes with it in his hand, after Natasha's death.", source: { ref: source-wikipedia-clint-barton, locator: "Avengers: Endgame" } }
+      - { item: item-soul-stone, holder: nobody, how: returned, text: Steve Rogers takes it back later. The film doesn't show it., source: { ref: source-wikipedia-infinity-stones, locator: Time heist } }
+    locations:
+      - { who: character-black-widow, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-vormir }
+      - { who: character-hawkeye, travelled_from: film-avengers-endgame-2019/time-machine, place: story-place-vormir }
+      - { who: character-johann-schmidt, place: story-place-vormir }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/2014-sanctuary
+    name: '{Thanos|character-thanos/2014} learns what his future holds'
+    universe: universe-2014-branch
+    when: { start: 2014, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-mcu-multiverse, locator: Endgame section }
+    note: >-
+      The machine parts of {Nebula|character-nebula/616}, come from 2023, link up with those of
+      her younger self. Through them this Thanos of 2014 sees that he will win in 2018 and die for
+      it. He has the older Nebula caught, and sends the younger one to 2023 in her place. The film names 2014. That this
+      starts a timeline of its own is our reading of the film's rule that changing the past makes another reality:
+      Wikipedia's article on the multiverse calls these "alternate versions" from 2014, and no source we read names or
+      numbers the timeline.
+    facts_source: { ref: source-wikipedia-nebula, locator: Allying with the Avengers }
+    appears:
+      - { id: character-thanos/2014, type: lead }
+      - { id: character-nebula/2014, type: supporting }
+      - { id: character-nebula/616, type: supporting, travelled_from: film-avengers-endgame-2019/time-machine }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/gauntlet
+    name: '{Bruce Banner|character-hulk} brings back everyone who vanished'
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Back at {the Avengers' base|story-place-avengers-compound}, the stones come out of their cases.
+      {Tony Stark|character-iron-man} has made {a gauntlet|item-nano-gauntlet} to hold them, and with Banner and
+      {Rocket|character-rocket} he sets them in it. Banner wears it, because he can best stand their power. He snaps,
+      and everyone who vanished comes back, but it ruins his right arm. Moments later
+      {Clint Barton|character-hawkeye}'s phone rings: it is his wife, {Laura|character-laura-barton}. The six stones are
+      {Space|item-space-stone}, {Mind|item-mind-stone}, {Reality|item-reality-stone}, {Power|item-power-stone},
+      {Time|item-time-stone} and {Soul|item-soul-stone}.
+    facts_source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet }
+    appears:
+      - { id: character-hulk, type: lead }
+      - { id: character-iron-man, type: supporting }
+      - { id: character-rocket, type: supporting }
+      - { id: item-nano-gauntlet, type: supporting }
+      - { id: story-place-avengers-compound, type: supporting }
+      - { id: concept-the-blip, type: supporting }
+      - { id: character-hawkeye, type: supporting, source: { ref: source-wikipedia-clint-barton, locator: "Avengers: Endgame" } }
+      - { id: character-laura-barton, type: voice, source: { ref: source-wikipedia-clint-barton, locator: "Avengers: Endgame" } }
+      - { id: item-space-stone, type: supporting, travelled_from: film-avengers-endgame-2019/1970-camp-lehigh }
+      - { id: item-mind-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2012-sceptre }
+      - { id: item-reality-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2013-asgard }
+      - { id: item-power-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2014-morag }
+      - { id: item-time-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2012-sanctum }
+      - { id: item-soul-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2014-vormir }
+    events:
+      - { who: character-laura-barton, kind: unblip, text: She calls Clint the moment she is back., source: { ref: source-wikipedia-clint-barton, locator: "Avengers: Endgame" } }
+    custody:
+      - { item: item-nano-gauntlet, holder: character-iron-man, how: created, text: He makes it of nanotechnology to hold all six stones., source: { ref: source-wikipedia-tony-stark, locator: Avenging the fallen } }
+      - { item: item-space-stone, travelled_from: { item: film-avengers-endgame-2019/1970-camp-lehigh }, holder: item-nano-gauntlet, how: given, text: "Taken out of the cube brought from 1970, it is set in the gauntlet." }
+      - { item: item-mind-stone, travelled_from: { item: film-avengers-endgame-2019/2012-sceptre }, holder: item-nano-gauntlet, how: given, text: "Taken out of the sceptre brought from 2012, it is set in the gauntlet." }
+      - { item: item-reality-stone, travelled_from: { item: film-avengers-endgame-2019/2013-asgard }, holder: item-nano-gauntlet, how: given, text: "Brought from 2013, it is set in the gauntlet." }
+      - { item: item-power-stone, travelled_from: { item: film-avengers-endgame-2019/2014-morag }, holder: item-nano-gauntlet, how: given, text: "Taken out of the Orb brought from 2014, it is set in the gauntlet." }
+      - { item: item-time-stone, travelled_from: { item: film-avengers-endgame-2019/2012-sanctum }, holder: item-nano-gauntlet, how: given, text: "Brought from 2012, it is set in the gauntlet." }
+      - { item: item-soul-stone, travelled_from: { item: film-avengers-endgame-2019/2014-vormir }, holder: item-nano-gauntlet, how: given, text: "Brought from 2014, it is set in the gauntlet." }
+      - { item: item-nano-gauntlet, holder: character-hulk, how: unknown, text: "Banner puts it on and uses it.", source: { ref: source-wikipedia-bruce-banner, locator: Avenging the fallen } }
+    locations:
+      - { who: character-hulk, place: story-place-avengers-compound }
+      - { who: character-iron-man, place: story-place-avengers-compound }
+      - { who: character-rocket, place: story-place-avengers-compound }
+      - { who: character-hawkeye, place: story-place-avengers-compound }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/attack
+    name: A warship from 2014 destroys the Avengers' base
+    universe: universe-earth-616
+    crossovers:
+      - { universe: universe-2014-branch, note: The ship and the army come from the 2014 branch. }
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {The Nebula of 2014|character-nebula/2014}, passing for her older self, has used
+      {the quantum tunnel|item-avengers-quantum-tunnel} to bring {Thanos|character-thanos/2014} and
+      {his warship|item-sanctuary-ii/2014} to 2023. It rains fire on {the base|story-place-avengers-compound}.
+      {Bruce Banner|character-hulk}, {Rocket|character-rocket} and {James Rhodes|character-war-machine} are trapped under
+      the ruins until {Scott Lang|character-ant-man} gets them out. The younger Nebula tricks
+      {Clint Barton|character-hawkeye} out of {the gauntlet|item-nano-gauntlet}. Nebula, back from 2014, talks {the Gamora of 2014|character-gamora/2014} into turning on Thanos, and kills her own younger self when
+      she won't.
+    facts_source: { ref: source-wikipedia-nebula, locator: Allying with the Avengers }
+    appears:
+      - { id: character-thanos/2014, type: lead }
+      - { id: character-nebula/2014, type: lead }
+      - { id: character-nebula/616, type: lead }
+      - { id: character-gamora/2014, type: supporting, source: { ref: source-wikipedia-mcu-multiverse, locator: 2014 branch }  }
+      - { id: item-sanctuary-ii/2014, type: supporting, source: { ref: source-wikipedia-mcu-multiverse, locator: 2014 branch } }
+      - { id: item-avengers-quantum-tunnel, type: supporting }
+      - { id: story-place-avengers-compound, type: supporting }
+      - { id: character-hulk, type: supporting, source: { ref: source-wikipedia-bruce-banner, locator: Avenging the fallen } }
+      - { id: character-rocket, type: supporting, source: { ref: source-wikipedia-bruce-banner, locator: Avenging the fallen } }
+      - { id: character-war-machine, type: supporting, source: { ref: source-wikipedia-bruce-banner, locator: Avenging the fallen } }
+      - { id: character-ant-man, type: supporting, source: { ref: source-wikipedia-bruce-banner, locator: Avenging the fallen } }
+      - { id: character-hawkeye, type: supporting }
+      - { id: item-nano-gauntlet, type: supporting }
+    events:
+      - { who: story-place-avengers-compound, kind: destroyed, text: The warship from 2014 bombs it to ruins., source: { ref: source-wikipedia-thanos, locator: Battle at the Avengers Compound } }
+      - { who: character-nebula/2014, kind: dies, text: "Her older self kills her, to stop her killing Gamora." }
+    custody:
+      - { item: item-sanctuary-ii/2014, holder: character-thanos/2014, how: held, text: He brings it with him from 2014., source: { ref: source-wikipedia-mcu-multiverse, locator: 2014 branch } }
+      - { item: item-nano-gauntlet, holder: character-hawkeye, how: unknown, text: "Clint has it in the ruins. Nothing we read says how it came to him." }
+      - { item: item-nano-gauntlet, holder: character-nebula/2014, how: taken, from: character-hawkeye, text: She tricks him into giving it up. }
+    locations:
+      - { who: character-thanos/2014, place: story-place-avengers-compound }
+      - { who: item-sanctuary-ii/2014, place: story-place-avengers-compound }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/battle
+    name: Every hero comes back for one last battle
+    universe: universe-earth-616
+    crossovers:
+      - { universe: universe-2014-branch, note: Thanos and his army come from the 2014 branch. }
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      In the ruins of {the base|story-place-avengers-compound}, {Thanos|character-thanos/2014} beats
+      {Tony Stark|character-iron-man} and {Thor|character-thor}, and {Steve Rogers|character-captain-america} faces him
+      alone, wielding {Mjolnir|item-mjolnir}, with {his shield|item-captain-americas-shield} in pieces. Then portals open.
+      {Doctor Strange|character-doctor-strange} and {the sorcerers|group-masters-of-the-mystic-arts} bring everyone who
+      came back: {Sam Wilson|character-falcon}, {Peter Parker|character-spider-man/616}, {Groot|character-baby-groot},
+      {Hope van Dyne|character-hope-van-dyne}, {the Guardians|group-guardians-of-the-galaxy},
+      {the Ravagers|group-ravagers} and the armies of Wakanda and {Asgard|group-asgardians}.
+      {Carol Danvers|character-captain-marvel} destroys {the warship|item-sanctuary-ii/2014}. Peter hands her
+      {the gauntlet|item-nano-gauntlet}, but Thanos takes it from her. Tony moves the stones into
+      {his own armour|item-iron-man-armour} and snaps his fingers. Thanos and his army turn to dust, and Tony dies of it,
+      with {James Rhodes|character-war-machine}, Peter and {Pepper Potts|character-pepper-potts}, in
+      {her own armour|item-rescue-armour}, beside him.
+    facts_source: { ref: source-wikipedia-avengers-endgame, locator: Plot }
+    appears:
+      - { id: character-thanos/2014, type: lead }
+      - { id: character-iron-man, type: lead }
+      - { id: character-captain-america, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: item-mjolnir, type: supporting, travelled_from: film-avengers-endgame-2019/2013-asgard }
+      - { id: item-captain-americas-shield, type: supporting, source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen } }
+      - { id: story-place-avengers-compound, type: supporting }
+      - { id: character-doctor-strange, type: supporting }
+      - { id: group-masters-of-the-mystic-arts, type: supporting }
+      - { id: character-falcon, type: supporting, source: { ref: source-wikipedia-sam-wilson, locator: "Avengers: Endgame" } }
+      - { id: character-spider-man/616, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Avengers: Endgame" } }
+      - { id: character-baby-groot, type: supporting, source: { ref: source-wikipedia-rocket, locator: Avenging the fallen } }
+      - { id: character-hope-van-dyne, type: supporting, source: { ref: source-wikipedia-scott-lang, locator: "Avengers: Endgame" } }
+      - { id: group-guardians-of-the-galaxy, type: supporting }
+      - { id: group-ravagers, type: supporting }
+      - { id: group-asgardians, type: supporting }
+      - { id: character-captain-marvel, type: supporting }
+      - { id: item-sanctuary-ii/2014, type: supporting, source: { ref: source-wikipedia-carol-danvers, locator: "Avengers: Endgame" } }
+      - { id: item-nano-gauntlet, type: supporting }
+      - { id: item-iron-man-armour, type: supporting, source: { ref: source-wikipedia-tony-stark, locator: Avenging the fallen } }
+      - { id: character-war-machine, type: supporting, source: { ref: source-wikipedia-tony-stark, locator: Avenging the fallen } }
+      - { id: character-pepper-potts, type: supporting, source: { ref: source-wikipedia-pepper-potts } }
+      - { id: item-rescue-armour, type: supporting, source: { ref: source-wikipedia-pepper-potts } }
+      - { id: character-rocket, type: supporting, source: { ref: source-wikipedia-rocket, locator: Avenging the fallen } }
+      - { id: character-nebula/616, type: supporting, source: { ref: source-wikipedia-nebula, locator: Allying with the Avengers } }
+      - { id: character-hulk, type: supporting, source: { ref: source-wikipedia-bruce-banner, locator: Avenging the fallen } }
+      - { id: character-ant-man, type: supporting, source: { ref: source-wikipedia-scott-lang, locator: "Avengers: Endgame" } }
+      - { id: item-space-stone, type: supporting, travelled_from: film-avengers-endgame-2019/1970-camp-lehigh }
+      - { id: item-mind-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2012-sceptre }
+      - { id: item-reality-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2013-asgard }
+      - { id: item-power-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2014-morag }
+      - { id: item-time-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2012-sanctum }
+      - { id: item-soul-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2014-vormir }
+    events:
+      - { who: character-falcon, kind: unblip, text: "He comes through a portal to the battle, back from the dust.", source: { ref: source-wikipedia-sam-wilson, locator: "Avengers: Endgame" } }
+      - { who: character-spider-man/616, kind: unblip, text: "He comes through a portal to the battle, back from the dust.", source: { ref: source-wikipedia-peter-parker, locator: "Avengers: Endgame" } }
+      - { who: character-doctor-strange, kind: unblip, text: "Back from the dust, he brings the others to the battle." }
+      - { who: character-baby-groot, kind: unblip, text: "He is back, and Rocket finds him in the battle.", source: { ref: source-wikipedia-rocket, locator: Avenging the fallen } }
+      - { who: character-hope-van-dyne, kind: unblip, text: "She is back, and fights beside Scott.", source: { ref: source-wikipedia-scott-lang, locator: "Avengers: Endgame" } }
+      - { who: character-thanos/2014, kind: dies, text: He turns to dust when Tony snaps his fingers., source: { ref: source-wikipedia-thanos, locator: Battle at the Avengers Compound } }
+      - { who: character-iron-man, kind: dies, text: "The power of the stones kills him, with Rhodes, Peter and Pepper beside him.", source: { ref: source-wikipedia-tony-stark, locator: Avenging the fallen } }
+    custody:
+      - { item: item-mjolnir, travelled_from: { item: film-avengers-endgame-2019/2013-asgard }, holder: character-thor, how: held, text: He has brought it from 2013. }
+      - { item: item-mjolnir, travelled_from: { item: film-avengers-endgame-2019/2013-asgard }, holder: character-captain-america, how: unknown, text: Steve proves worthy to wield it., source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen } }
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: kept, text: Thanos smashes it to pieces. Steve fights on with what is left., source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen } }
+      - { item: item-sanctuary-ii/2014, holder: nobody, how: destroyed, from: character-thanos/2014, text: Carol Danvers destroys it., source: { ref: source-wikipedia-carol-danvers, locator: "Avengers: Endgame" } }
+      - { item: item-nano-gauntlet, holder: character-spider-man/616, how: unknown, text: "Peter has it. Nothing we read says how it came to him." }
+      - { item: item-nano-gauntlet, holder: character-captain-marvel, how: given, from: character-spider-man/616, text: Peter hands it to her to carry away., source: { ref: source-wikipedia-carol-danvers, locator: "Avengers: Endgame" } }
+      - { item: item-nano-gauntlet, holder: character-thanos/2014, how: taken, from: character-captain-marvel, text: He beats her and takes it. }
+      - { item: item-space-stone, travelled_from: { item: film-avengers-endgame-2019/1970-camp-lehigh }, holder: item-iron-man-armour, how: taken, from: item-nano-gauntlet, text: Tony pulls the stones out of the gauntlet into his armour., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-mind-stone, travelled_from: { item: film-avengers-endgame-2019/2012-sceptre }, holder: item-iron-man-armour, how: taken, from: item-nano-gauntlet, text: Tony pulls the stones out of the gauntlet into his armour., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-reality-stone, travelled_from: { item: film-avengers-endgame-2019/2013-asgard }, holder: item-iron-man-armour, how: taken, from: item-nano-gauntlet, text: Tony pulls the stones out of the gauntlet into his armour., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-power-stone, travelled_from: { item: film-avengers-endgame-2019/2014-morag }, holder: item-iron-man-armour, how: taken, from: item-nano-gauntlet, text: Tony pulls the stones out of the gauntlet into his armour., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-time-stone, travelled_from: { item: film-avengers-endgame-2019/2012-sanctum }, holder: item-iron-man-armour, how: taken, from: item-nano-gauntlet, text: Tony pulls the stones out of the gauntlet into his armour., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-soul-stone, travelled_from: { item: film-avengers-endgame-2019/2014-vormir }, holder: item-iron-man-armour, how: taken, from: item-nano-gauntlet, text: Tony pulls the stones out of the gauntlet into his armour., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+    locations:
+      - { who: character-thanos/2014, place: story-place-avengers-compound }
+      - { who: character-iron-man, place: story-place-avengers-compound }
+      - { who: character-captain-america, place: story-place-avengers-compound }
+      - { who: character-thor, place: story-place-avengers-compound }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/funeral
+    name: Tony Stark's family and friends say goodbye
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      A week after the battle, they gather at the Starks' cabin: {Pepper Potts|character-pepper-potts} and
+      {Morgan|character-morgan-stark}, {the Avengers|group-avengers} and their friends. Among them are
+      {Steve Rogers|character-captain-america}, {Bruce Banner|character-hulk}, {Thor|character-thor},
+      {Peter Parker|character-spider-man/616}, {Rocket|character-rocket} with {the Guardians|group-guardians-of-the-galaxy},
+      {Nebula|character-nebula/616}, and {Nick Fury|character-nick-fury} and {May Parker|character-may-parker/616}, who are
+      back from the dust. Fury meets {Carol Danvers|character-captain-marvel} again.
+    facts_source: { ref: source-wikipedia-pepper-potts }
+    appears:
+      - { id: character-pepper-potts, type: supporting }
+      - { id: character-morgan-stark, type: supporting }
+      - { id: group-avengers, type: supporting }
+      - { id: character-captain-america, type: supporting, source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen } }
+      - { id: character-hulk, type: supporting, source: { ref: source-wikipedia-bruce-banner, locator: Avenging the fallen } }
+      - { id: character-thor, type: supporting, source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen } }
+      - { id: character-spider-man/616, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Avengers: Endgame" } }
+      - { id: character-rocket, type: supporting, source: { ref: source-wikipedia-rocket, locator: Avenging the fallen } }
+      - { id: group-guardians-of-the-galaxy, type: supporting, source: { ref: source-wikipedia-rocket, locator: Avenging the fallen } }
+      - { id: character-nebula/616, type: supporting, source: { ref: source-wikipedia-nebula, locator: Allying with the Avengers } }
+      - { id: character-nick-fury, type: cameo, source: { ref: source-wikipedia-nick-fury } }
+      - { id: character-may-parker/616, type: guest, source: { ref: source-wikipedia-mcu-characters-m-z, locator: May Parker } }
+      - { id: character-captain-marvel, type: supporting, source: { ref: source-wikipedia-nick-fury } }
+    events:
+      - { who: character-nick-fury, kind: unblip, text: "He is back, and comes to the funeral.", source: { ref: source-wikipedia-nick-fury } }
+      - { who: character-may-parker/616, kind: blip, at: film-avengers-infinity-war-2018/snap, text: She was among those who turned to dust in 2018., source: { ref: source-wikipedia-mcu-characters-m-z, locator: May Parker } }
+      - { who: character-may-parker/616, kind: unblip, text: "She is back, and comes to the funeral.", source: { ref: source-wikipedia-mcu-characters-m-z, locator: May Parker } }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/thor-leaves
+    name: '{Thor|character-thor} hands New Asgard to {Valkyrie|character-valkyrie}'
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      He makes her the ruler of {New Asgard|story-place-new-asgard} and its {people|group-asgardians}, and leaves for
+      space with {the Guardians of the Galaxy|group-guardians-of-the-galaxy}, who pick him up in Norway.
+      {Nebula|character-nebula/616} and {Rocket|character-rocket} go with them.
+    facts_source: { ref: source-wikipedia-mcu-thor, locator: Avenging the fallen }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-valkyrie, type: supporting }
+      - { id: story-place-new-asgard, type: supporting }
+      - { id: group-asgardians, type: supporting }
+      - { id: group-guardians-of-the-galaxy, type: supporting }
+      - { id: character-nebula/616, type: supporting, source: { ref: source-wikipedia-nebula, locator: Allying with the Avengers } }
+      - { id: character-rocket, type: supporting, source: { ref: source-wikipedia-rocket, locator: Avenging the fallen } }
+    events:
+      - { who: character-valkyrie, kind: becomes, text: Thor makes her the ruler of New Asgard. }
+    membership:
+      - { who: character-thor, group: group-guardians-of-the-galaxy, how: joined, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
+      - { who: character-nebula/616, group: group-guardians-of-the-galaxy, how: joined, source: { ref: source-wikipedia-nebula, locator: Allying with the Avengers } }
+      - { who: character-rocket, group: group-guardians-of-the-galaxy, how: member }
+    locations:
+      - { who: character-thor, place: story-place-new-asgard }
+      - { who: character-valkyrie, place: story-place-new-asgard }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/home
+    name: '{Clint Barton|character-hawkeye} goes home to his family'
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      After the battle he flies home in {a Quinjet|item-quinjet} to {Laura|character-laura-barton} and their children,
+      {Lila|character-lila-barton}, {Cooper|character-cooper-barton} and {Nathaniel|character-nathaniel-barton}, all
+      back from the dust.
+    facts_source: { ref: source-wikipedia-clint-barton, locator: "Avengers: Endgame" }
+    appears:
+      - { id: character-hawkeye, type: lead }
+      - { id: item-quinjet, type: supporting }
+      - { id: character-laura-barton, type: supporting }
+      - { id: character-lila-barton, type: supporting }
+      - { id: character-cooper-barton, type: unknown }
+      - { id: character-nathaniel-barton, type: unknown }
+    events:
+      - { who: character-lila-barton, kind: unblip, text: She is back when her father comes home. }
+      - { who: character-cooper-barton, kind: unblip, text: He is back when his father comes home. }
+      - { who: character-nathaniel-barton, kind: unblip, text: He is back when his father comes home. }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/school
+    name: '{Peter Parker|character-spider-man/616} goes back to school'
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      After Tony's funeral, he goes back to high school, and is overjoyed to see his friend {Ned|character-ned-leeds}.
+    facts_source: { ref: source-wikipedia-peter-parker, locator: "Avengers: Endgame" }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-ned-leeds, type: supporting }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/steve-leaves
+    name: '{Steve Rogers|character-captain-america} sets off to put the stones back'
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      With {Bucky Barnes|character-bucky-barnes}, back from the dust, {Sam Wilson|character-falcon} and
+      {Bruce Banner|character-hulk} at {the quantum tunnel|item-avengers-quantum-tunnel}, Steve goes back to return each
+      stone, and {Mjolnir|item-mjolnir}, to the moment it was taken. He is meant to come back moments later. He doesn't.
+      The stones are {Space|item-space-stone}, {Mind|item-mind-stone}, {Reality|item-reality-stone},
+      {Power|item-power-stone}, {Time|item-time-stone} and {Soul|item-soul-stone}.
+    facts_source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-bucky-barnes, type: supporting }
+      - { id: character-falcon, type: supporting }
+      - { id: character-hulk, type: supporting }
+      - { id: item-avengers-quantum-tunnel, type: supporting }
+      - { id: item-mjolnir, type: supporting, travelled_from: film-avengers-endgame-2019/2013-asgard }
+      - { id: item-space-stone, type: supporting, travelled_from: film-avengers-endgame-2019/1970-camp-lehigh }
+      - { id: item-mind-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2012-sceptre }
+      - { id: item-reality-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2013-asgard }
+      - { id: item-power-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2014-morag }
+      - { id: item-time-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2012-sanctum }
+      - { id: item-soul-stone, type: supporting, travelled_from: film-avengers-endgame-2019/2014-vormir }
+    events:
+      - { who: character-bucky-barnes, kind: unblip, text: "He is back, and sees Steve off." }
+    custody:
+      - { item: item-mjolnir, travelled_from: { item: film-avengers-endgame-2019/2013-asgard }, holder: character-captain-america, how: kept, text: He takes it back to 2013. }
+      - { item: item-space-stone, travelled_from: { item: film-avengers-endgame-2019/1970-camp-lehigh }, holder: character-captain-america, how: unknown, text: He takes it back to 1970. }
+      - { item: item-mind-stone, travelled_from: { item: film-avengers-endgame-2019/2012-sceptre }, holder: character-captain-america, how: unknown, text: He takes it back to 2012. }
+      - { item: item-reality-stone, travelled_from: { item: film-avengers-endgame-2019/2013-asgard }, holder: character-captain-america, how: unknown, text: He takes it back to 2013. }
+      - { item: item-power-stone, travelled_from: { item: film-avengers-endgame-2019/2014-morag }, holder: character-captain-america, how: unknown, text: He takes it back to 2014. }
+      - { item: item-time-stone, travelled_from: { item: film-avengers-endgame-2019/2012-sanctum }, holder: character-captain-america, how: unknown, text: He takes it back to 2012. }
+      - { item: item-soul-stone, travelled_from: { item: film-avengers-endgame-2019/2014-vormir }, holder: character-captain-america, how: unknown, text: He takes it back to 2014. }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/peggy
+    name: '{Steve Rogers|character-captain-america} gets his dance with {Peggy|character-peggy-carter}'
+    universe: universe-earth-616
+    when: { start: 1948, end: 1949, precision: approximate }
+    placement: disputed
+    source: { ref: source-wikipedia-steve-rogers, locator: Notes }
+    note: >-
+      Having put the stones back, Steve stays in the past, and dances with Peggy as he promised her in 1945. Where this
+      happens is disputed. The writers, Christopher Markus and Stephen McFeely, say he found a way to stay in the main
+      timeline and live his life with her there. The directors, Joe and Anthony Russo, say that living in the past made a
+      new timeline. The film then shows an old Steve back in this one, so we put it here, as the writers do. Marvel's
+      timeline book covers the main timeline only, and none of the coverage of the book we read says it lists this.
+      The year is also unsure: Wikipedia's articles on Steve and on the multiverse say 1949, citing a report on the
+      script that we didn't read, and a news article we saw only in search results says McFeely gave 1948. So it is
+      placed somewhere in 1948–1949.
+    facts_source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen }
+    appears:
+      - { id: character-captain-america, type: lead, travelled_from: film-avengers-endgame-2019/steve-leaves }
+      - { id: character-peggy-carter, type: lead }
+    filming: *unfound
+
+  - id: film-avengers-endgame-2019/bench
+    name: An old man gives {Sam Wilson|character-falcon} the shield
+    universe: universe-earth-616
+    when: { start: 2023, precision: year, as_stated: Fall 2023 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Moments after Steve leaves, {Bucky Barnes|character-bucky-barnes}, Sam and {Bruce Banner|character-hulk} find an
+      old man on a bench nearby. It is {Steve Rogers|character-captain-america}, at peace after a long life. He gives Sam
+      {the shield|item-captain-americas-shield}, and with it the name Captain America.
+    facts_source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen }
+    appears:
+      - { id: character-captain-america, type: lead }
+      - { id: character-falcon, type: lead }
+      - { id: character-bucky-barnes, type: supporting }
+      - { id: character-hulk, type: supporting }
+      - { id: item-captain-americas-shield, type: supporting }
+    custody:
+      - { item: item-captain-americas-shield, holder: character-captain-america, how: unknown, text: "The old Steve has a whole shield. Nothing we read says whether it is the one that broke." }
+      - { item: item-captain-americas-shield, holder: character-falcon, how: given, from: character-captain-america, text: Steve passes it on to him. }
+    filming: *unfound

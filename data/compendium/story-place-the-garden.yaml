@@ -1,0 +1,6 @@
+id: story-place-the-garden
+type: place
+name: The Garden
+description: A quiet planet of farmed hills, far from anywhere.
+source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet }
+related: [character-thanos]

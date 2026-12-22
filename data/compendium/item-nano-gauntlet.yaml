@@ -1,0 +1,6 @@
+id: item-nano-gauntlet
+type: item
+name: The Nano Gauntlet
+description: { text: "A glove of nanotechnology, made to hold all six Infinity Stones at once.", revealed_by: film-avengers-endgame-2019 }
+source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet }
+related: [item-infinity-stones, item-infinity-gauntlet, character-iron-man]

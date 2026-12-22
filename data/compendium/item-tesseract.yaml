@@ -46,10 +46,10 @@ variants:
 
   - id: item-tesseract/2012
     universe: universe-loki-2012-branch
-    introduced_by: series-loki/s01/e01
+    introduced_by: [film-avengers-endgame-2019, series-loki/s01/e01]
     comes_from:
       variant: item-tesseract/616
-      segment: series-loki/s01/e01/tesseract-escape
+      segment: film-avengers-endgame-2019/2012-tesseract
       kind: branch
       source: { ref: source-wikipedia-loki-s01e01 }
     name: The Tesseract Loki took in 2012

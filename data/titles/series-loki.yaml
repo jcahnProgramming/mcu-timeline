@@ -78,9 +78,7 @@ seasons:
             events:
               - { who: character-loki/2012, kind: crosses, to: universe-tva, text: Officers arrest him in the Gobi Desert and take him out of time. }
             custody:
-              - { item: item-tesseract/2012, holder: group-avengers, how: held, text: They are carrying it out of Stark Tower. }
-              - { item: item-tesseract/2012, holder: character-loki/2012, how: taken, from: group-avengers, text: "It is knocked loose, slides to his feet, and he vanishes with it." }
-              - { item: item-tesseract/2012, holder: group-tva, how: taken, from: character-loki/2012, text: It is confiscated when he is arrested. }
+              - { item: item-tesseract/2012, holder: group-tva, how: taken, from: character-loki/2012, after: film-avengers-endgame-2019/2012-tesseract, text: It is confiscated when he is arrested. }
             locations:
               - { who: item-tesseract/2012, place: story-place-stark-tower }
               - { who: character-loki/2012, place: story-place-stark-tower }
@@ -136,7 +134,7 @@ seasons:
               - { id: character-odin, type: mentioned }
               - { id: character-frigga, type: mentioned }
               - { id: character-thor, type: mentioned }
-              - { id: character-thanos, type: mentioned }
+              - { id: character-thanos/616, type: mentioned }
               - { id: character-iron-man, type: mentioned }
               - { id: character-captain-america, type: mentioned }
               - { id: character-phil-coulson, type: mentioned }

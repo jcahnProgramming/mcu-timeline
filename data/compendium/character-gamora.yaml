@@ -5,3 +5,28 @@ description: A green-skinned fighter whom Thanos raised as his daughter.
 played_by: Zoe Saldaña
 source: { ref: source-mcu-wiki, locator: Gamora }
 related: [character-thanos, character-nebula, group-guardians-of-the-galaxy]
+variants:
+  - id: character-gamora/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Gamora of the Sacred Timeline
+    description: The Gamora who joins the Guardians of the Galaxy in 2014.
+    played_by: Zoe Saldaña
+    emblem: { monogram: GA }
+    source: { ref: source-wikipedia-gamora }
+
+  - id: character-gamora/2014
+    universe: universe-2014-branch
+    introduced_by: film-avengers-endgame-2019
+    promoted: true
+    name: Gamora from 2014
+    description: A Gamora who comes to 2023 from a 2014 where she had never met the Guardians.
+    played_by: Zoe Saldaña
+    emblem: { monogram: G14 }
+    source: { ref: source-wikipedia-mcu-multiverse, locator: "Avengers: Endgame" }
+    bio:
+      - revealed_by: film-avengers-endgame-2019
+        text: >-
+          She comes to 2023 with {Thanos|character-thanos/2014}'s army. {Nebula|character-nebula/616}, who knows what
+          Thanos will become, talks her into turning against him.
+        source: { ref: source-wikipedia-mcu-multiverse, locator: "Avengers: Endgame" }

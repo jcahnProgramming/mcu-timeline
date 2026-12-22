@@ -369,16 +369,16 @@ segments:
     source: { ref: source-wikipedia-thor-ragnarok }
     note: >-
       A scene in the credits. A huge ship stops {the Statesman|item-the-statesman}. The producer says it is
-      {Sanctuary II|item-sanctuary-ii}, which belongs to {Thanos|character-thanos}. The timeline book puts this film in
+      {Sanctuary II|item-sanctuary-ii/616}, which belongs to {Thanos|character-thanos/616}. The timeline book puts this film in
       autumn 2017, and Avengers: Infinity War, which picks up from here, in spring 2018. No source we could read says
       which side of the new year this falls, so it is placed somewhere across the two.
     facts_source: { ref: source-wikipedia-thor-ragnarok }
     appears:
       - { id: item-the-statesman, type: supporting }
-      - { id: item-sanctuary-ii, type: supporting }
+      - { id: item-sanctuary-ii/616, type: supporting }
       - { id: character-thor, type: supporting, source: { ref: source-wikipedia-mcu-thor } }
       - { id: character-loki/616, type: supporting }
-      - { id: character-thanos, type: mentioned }
+      - { id: character-thanos/616, type: mentioned }
     filming:
       unknown: true
       note: >-

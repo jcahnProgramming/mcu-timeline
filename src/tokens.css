@@ -29,9 +29,9 @@
 :root,.mt{--fs-d1:4rem;--fs-d2:2.75rem;--fs-d3:2rem;--fs-h:1.375rem;--fs-lg:1.125rem;--fs-md:1rem;--fs-sm:.875rem;--fs-xs:.8125rem;--fs-mono:.8125rem;--sp-1:.25rem;--sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.5rem;--sp-6:2rem;--sp-7:3rem;--sp-8:4rem;--r-1:.1875rem;--r-2:.5rem;--ink-hair:.0625rem;--ink-line:.125rem;--ink-panel:.1875rem;--ink-heavy:.25rem;--sh-panel:.25rem .25rem 0 var(--rule);--sh-pop:.375rem .375rem 0 var(--rule);--sh-reg:.25rem .25rem 0 var(--rule),.4375rem .5rem 0 var(--reg)}
 .caption{padding:.25rem .625rem}
 :root,.mt{--on-reg: #151412}
-/* Lanes added after the design (0.10.0): the Spider-Verse films and the comics. 5:1 or more on paper, panel and sunk, and under --on-lane, in every theme. */
-.t-newsprint{--lane-spiderverse:#A8173F;--lane-comics:#5A4A00}
-.t-golden{--lane-spiderverse:#9A1239;--lane-comics:#4E4000}
-.t-silver{--lane-spiderverse:#B0174A;--lane-comics:#5C4C00}
-.t-midnight{--lane-spiderverse:#FF8AAE;--lane-comics:#D8C25A}
-.t-neon{--lane-spiderverse:#FF8FB8;--lane-comics:#E6CF55}
+/* Lanes added after the design: the Spider-Verse films and the comics (0.10.0), other branches of time (0.11.2). 5:1 or more on paper, panel and sunk, and under --on-lane, in every theme. */
+.t-newsprint{--lane-spiderverse:#A8173F;--lane-comics:#5A4A00;--lane-branch:#2B5566}
+.t-golden{--lane-spiderverse:#9A1239;--lane-comics:#4E4000;--lane-branch:#264A58}
+.t-silver{--lane-spiderverse:#B0174A;--lane-comics:#5C4C00;--lane-branch:#2A5668}
+.t-midnight{--lane-spiderverse:#FF8AAE;--lane-comics:#D8C25A;--lane-branch:#8CC4D8}
+.t-neon{--lane-spiderverse:#FF8FB8;--lane-comics:#E6CF55;--lane-branch:#93D0E6}

@@ -1,0 +1,15 @@
+id: concept-2014-branch
+type: concept
+subtype: time
+universe: universe-2014-branch
+name: The 2014 branch
+description: A timeline that split off from the main one in 2014.
+emblem: { monogram: B14 }
+source: { ref: source-wikipedia-mcu-multiverse, locator: "Avengers: Endgame" }
+bio:
+  - revealed_by: film-avengers-endgame-2019
+    text: >-
+      It splits off when a {Thanos|character-thanos/2014} of 2014 learns what his future holds, and leaves his own
+      time to stop it. Nothing shows what becomes of the timeline he leaves behind.
+    source: { ref: source-wikipedia-mcu-multiverse, locator: "Avengers: Endgame" }
+related: [concept-branch, concept-the-sacred-timeline, concept-loki-2012-branch]

@@ -89,7 +89,7 @@ test('every universe in the data has a lane in the design', () => {
 
 test('lanes follow the data, and every segment is in exactly one', () => {
   const lanes = buildLanes(universes, segments)
-  assert.deepEqual(lanes.map(({ code }) => code), ['616', 'LOKI', '10005', '∞', 'SV', 'C616', '?'])
+  assert.deepEqual(lanes.map(({ code }) => code), ['616', 'LOKI', 'BR', '10005', '∞', 'SV', 'C616', '?'])
   assert.equal(lanes.reduce((sum, lane) => sum + lane.segments.length, 0), segments.length)
   const unknown = buildLanes([...universes, { ...universes[0]!, id: 'universe-new', name: 'Some New Place', description: 'A test' }], segments)
   assert.ok(unknown.some(({ code, token }) => code === 'SNP' && token === '--ink'))
@@ -107,13 +107,14 @@ test('a year holds what covers it, and entries with no year are in none', () => 
   assert.equal(segmentsFor(segments, 'undated').length, 2 + 2 + 1 + 1)
   assert.deepEqual(segmentsFor(segments, 'sliding').map(({ id }) => id), ['comic-amazing-fantasy-1962-15/spider-man'])
   assert.equal(segmentsFor(firstView, 'sliding').length + segmentsFor(firstView, 'undated').length, 4)
-  assert.equal(nearestYear(edgeYears(segments), 2021), 2018)
+  // Endgame's 2023 is now nearer 2021 than Infinity War's 2018.
+  assert.equal(nearestYear(edgeYears(segments), 2021), 2023)
 })
 
 test('a count of nothing is a word, because a slashed zero reads as a 6', () => {
   assert.equal(countLabel(0), 'No segments')
-  assert.equal(yearContents(segments, universes, 2023).summary, 'No segments')
-  assert.doesNotMatch(yearContents(segments, universes, 2023).summary, /\d/)
+  assert.equal(yearContents(segments, universes, 1996).summary, 'No segments')
+  assert.doesNotMatch(yearContents(segments, universes, 1996).summary, /\d/)
   assert.equal(countLabel(1), '1 segment')
 })
 
@@ -151,8 +152,8 @@ test('a range is in every year it covers, marked as continuing after its first',
 })
 
 test('an approximate window says possible, never continuing, in every year it spans', () => {
-  // 2015 also has the window from 2015 to 2018 when Groot is a teenager.
-  for (const [year, all, possible] of [[2014, 26, 1], [2015, 19, 2]] as const) {
+  // 2015 also has the window from 2015 to 2018 when Groot is a teenager. 2014 has Endgame's three trips there.
+  for (const [year, all, possible] of [[2014, 29, 1], [2015, 19, 2]] as const) {
     assert.equal(yearContents(segments, universes, year).summary, `${all} segments · ${possible} possible`)
   }
   // Approximate, but within one year.

@@ -581,3 +581,74 @@
   name: "Wikipedia: Ant-Man and the Wasp"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp
+
+- id: source-wikipedia-avengers-endgame
+  name: "Wikipedia: Avengers: Endgame"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Avengers:_Endgame
+
+- id: source-movie-locations-avengers-endgame
+  name: "The Worldwide Guide to Movie Locations: Avengers: Endgame"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/a/Avengers-Endgame.php
+  note: The page turned automated readers away in December 2026. Nothing in the data rests on it yet.
+
+- id: source-wikipedia-far-from-home
+  name: "Wikipedia: Spider-Man: Far From Home"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Spider-Man:_Far_From_Home
+
+- id: source-movie-locations-far-from-home
+  name: "The Worldwide Guide to Movie Locations: Spider-Man: Far From Home"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/s/Spider-Man-Far-From-Home.php
+
+- id: source-wikipedia-bruce-banner
+  name: "Wikipedia: Bruce Banner (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Bruce_Banner_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-natasha-romanoff
+  name: "Wikipedia: Natasha Romanoff (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Natasha_Romanoff_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-clint-barton
+  name: "Wikipedia: Clint Barton (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Clint_Barton_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-carol-danvers
+  name: "Wikipedia: Carol Danvers (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Carol_Danvers_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-nebula
+  name: "Wikipedia: Nebula (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Nebula_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-thanos
+  name: "Wikipedia: Thanos (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Thanos_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-rocket
+  name: "Wikipedia: Rocket Raccoon (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Rocket_Raccoon_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-pepper-potts
+  name: "Wikipedia: Pepper Potts"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Pepper_Potts
+
+- id: source-wikipedia-nick-fury
+  name: "Wikipedia: Nick Fury (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Nick_Fury_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-mysterio
+  name: "Wikipedia: Mysterio"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Mysterio

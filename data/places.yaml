@@ -2510,3 +2510,14 @@
     latitude: 16.9
     longitude: 121.05
     source: { ref: source-wikipedia-coordinates, locator: Banaue Rice Terraces }
+
+- id: place-durham-cathedral
+  name: Durham Cathedral
+  kind: on-location
+  city: Durham
+  region: County Durham
+  country: United Kingdom
+  coordinates:
+    latitude: 54.77361
+    longitude: -1.57611
+    source: { ref: source-wikipedia-coordinates, locator: Durham Cathedral }
