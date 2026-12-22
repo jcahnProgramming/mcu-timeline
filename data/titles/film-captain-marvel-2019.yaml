@@ -121,7 +121,7 @@ segments:
       - { id: character-officer-ficke, type: guest, source: { ref: source-mcu-wiki, locator: Ficke } }
       - { id: character-officer-good, type: guest, source: { ref: source-mcu-wiki, locator: Good } }
       - { id: group-torfans, type: unknown }
-      - { id: group-flerkens, type: unknown }
+      - { id: group-flerkens, type: supporting, source: { ref: source-wikipedia-captain-marvel, locator: Plot } }
       - { id: item-starforce-uniform, type: guest, source: { ref: source-mcu-wiki, locator: Starforce Uniform } }
       - { id: item-korath-swords, type: guest, source: { ref: source-mcu-wiki, locator: Kree Energy Swords } }
       - { id: item-yon-rogg-gauntlets, type: guest, source: { ref: source-mcu-wiki, locator: Magnitron Gauntlets } }
