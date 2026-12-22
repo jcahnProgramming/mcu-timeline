@@ -281,6 +281,8 @@ file. Checklist progress and share links key on them.
 - Never rename, renumber or reuse an id. Never generate one from a row number, array index or hash.
 - If one truly must change, add the old id to `data/aliases.yaml`, pointing at the new one. The build cannot
   detect a rename, so this is on you.
+- `tests/old-ids.test.ts` checks that every title, entry, variant and place id of each shipped release still opens. When a
+  release ships, add its list with `node tests/fixtures/write-id-snapshot.ts <its data> <version>`. Never edit an old list.
 - Shapes: `place-pinewood-studios`, `film-iron-man-2008`, `series-loki`, `series-loki/s01`, `series-loki/s01/e01`. Segments and recaps add to
   their owner's id: `film-eternals-2021/arrival`, `series-loki/s01/recap-some-name`.
 - Compendium: `character-loki`, `item-tesseract`, `group-tva`, `concept-branch`, `story-place-the-void` (`place-` is a real filming
