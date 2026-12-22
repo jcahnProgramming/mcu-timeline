@@ -159,13 +159,19 @@ async function openBrowser() {
     unsettled.push(await evaluate<string>('location.pathname + location.search'))
   }
   const go = async (path: string) => {
+    const heading = await evaluate<string>(`document.querySelector('h1')?.textContent ?? ''`)
     await evaluate(`history.pushState(null, '', ${JSON.stringify(path)}); dispatchEvent(new PopStateEvent('popstate')); window.scrollTo(0, 0)`)
-    // The old page stays up until the new one is ready, so wait for the new one's own open tab. Pages without tabs have none.
+    // The old page stays up until the new one is ready, so wait for the new one's own open tab. A comic run's page and the
+    // page of an entry a title introduces have no tabs at all: for those, wait until a page without tabs has a heading of its own.
     if (/^\/(title|compendium)\//.test(path)) {
       for (let i = 0; i < 100; i++) {
         if (await evaluate<boolean>(`(() => {
           const path = ${JSON.stringify(path.split('&')[0])}
           const links = [...document.querySelectorAll('.page-tabs a')]
+          if (links.length === 0) {
+            const heading = document.querySelector('h1')?.textContent ?? ''
+            return heading !== '' && heading !== ${JSON.stringify(heading)}
+          }
           const own = links.find((a) => a.getAttribute('href') === path) ?? links.find((a) => a.getAttribute('href') === path.split('?')[0])
           return own?.getAttribute('aria-current') === 'page'
         })()`)) break
