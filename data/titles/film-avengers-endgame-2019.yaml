@@ -625,8 +625,8 @@ segments:
       - { who: character-nebula/2014, kind: dies, text: "Her older self kills her, to stop her killing Gamora." }
     custody:
       - { item: item-sanctuary-ii/2014, holder: character-thanos/2014, how: held, text: He brings it with him from 2014., source: { ref: source-wikipedia-mcu-multiverse, locator: 2014 branch } }
-      - { item: item-nano-gauntlet, holder: character-hawkeye, how: unknown, text: "Clint has it in the ruins. Nothing we read says how it came to him." }
-      - { item: item-nano-gauntlet, holder: character-nebula/2014, how: taken, from: character-hawkeye, text: She tricks him into giving it up. }
+      - { item: item-nano-gauntlet, holder: character-hawkeye, how: found, text: "Fallen into the tunnels under the ruins, Clint finds it and keeps it from the Outriders.", source: { ref: source-wikipedia-clint-barton, locator: Ronin and avenging the fallen } }
+      - { item: item-nano-gauntlet, holder: character-nebula/2014, how: taken, from: character-hawkeye, text: She finds him in the tunnels and tricks him into giving it up., source: { ref: source-wikipedia-nebula, locator: 2014 variant } }
     locations:
       - { who: character-thanos/2014, place: story-place-avengers-compound }
       - { who: item-sanctuary-ii/2014, place: story-place-avengers-compound }
@@ -734,6 +734,7 @@ segments:
       - { item: item-power-stone, travelled_from: { item: film-avengers-endgame-2019/2014-morag }, holder: item-iron-man-armour, how: taken, from: item-nano-gauntlet, text: Tony pulls the stones out of the gauntlet into his armour., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
       - { item: item-time-stone, travelled_from: { item: film-avengers-endgame-2019/2012-sanctum }, holder: item-iron-man-armour, how: taken, from: item-nano-gauntlet, text: Tony pulls the stones out of the gauntlet into his armour., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
       - { item: item-soul-stone, travelled_from: { item: film-avengers-endgame-2019/2014-vormir }, holder: item-iron-man-armour, how: taken, from: item-nano-gauntlet, text: Tony pulls the stones out of the gauntlet into his armour., source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
+      - { item: item-nano-gauntlet, holder: nobody, how: destroyed, from: character-thanos/2014, text: "Tony's snap wipes it out, with Thanos and his army.", source: { ref: source-wikipedia-infinity-stones, locator: Infinity Gauntlet } }
     locations:
       - { who: character-thanos/2014, place: story-place-avengers-compound }
       - { who: character-iron-man, place: story-place-avengers-compound }
