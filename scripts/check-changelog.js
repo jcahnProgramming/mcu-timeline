@@ -88,8 +88,8 @@ const fold = (text) => text.normalize('NFKC').replace(/[‘’]/g, "'").replace(
  * The names the shield can hide, from the Compendium's source files. The changelog is shown to everyone, with nothing
  * ticked, so it may name none of them. A name is hidden when the shield takes it out before a title is ticked:
  *
- * - the name and aliases of an entry with `introduced_by`, and of all its variants (the whole entry is hidden),
- * - the name and aliases of a variant with `introduced_by` (the whole variant is hidden), and
+ * - the name, aliases and actor of an entry with `introduced_by`, and of all its variants (the whole entry is hidden),
+ * - the name, aliases and actor of a variant with `introduced_by` (the whole variant is hidden), and
  * - an alias with `revealed_by`.
  *
  * Other entries' own names are never hidden, and neither is a public alias, a variant with `introduced_by: none`, or the name of
@@ -98,7 +98,7 @@ const fold = (text) => text.normalize('NFKC').replace(/[‘’]/g, "'").replace(
 export function hiddenNames(entries, titles = []) {
   const hidden = new Map()
   const hideWhole = (one, why) => {
-    for (const name of [one.name, ...(one.aliases ?? []).map(nameOf)].filter(Boolean)) hidden.set(fold(name), { name, why })
+    for (const name of [one.name, ...(one.aliases ?? []).map(nameOf), one.played_by].filter(Boolean)) hidden.set(fold(name), { name, why })
   }
   for (const entry of entries) {
     if (introducers(entry).length > 0) {
@@ -120,7 +120,8 @@ export function hiddenNames(entries, titles = []) {
 }
 
 /**
- * Every name that anyone may read with nothing ticked: entries' names, public aliases, public variants, and the names of
+ * Every name that anyone may read with nothing ticked: entries' names and actors, public aliases, public variants and their
+ * actors, and the names of
  * titles, seasons and episodes. A hidden name may be part of one ("The Winter Soldier" in "Captain America: The Winter
  * Soldier"), and the changelog may still use the public name whole.
  */
@@ -129,10 +130,11 @@ export function publicNames(entries, titles = []) {
   for (const entry of entries) {
     if (introducers(entry).length > 0) continue
     shown.add(entry.name)
+    if (entry.played_by) shown.add(entry.played_by)
     for (const alias of entry.aliases ?? []) if (!(typeof alias === 'object' && alias.revealed_by)) shown.add(nameOf(alias))
     for (const variant of entry.variants ?? []) {
       if (introducers(variant).length > 0) continue
-      for (const name of [variant.name, ...(variant.aliases ?? []).map(nameOf)]) shown.add(name)
+      for (const name of [variant.name, ...(variant.aliases ?? []).map(nameOf), variant.played_by].filter(Boolean)) shown.add(name)
     }
   }
   for (const title of titles) {

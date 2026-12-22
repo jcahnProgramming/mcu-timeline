@@ -64,6 +64,18 @@ test('the changelog check fails on a hidden name, whatever its case or quotes, a
   assert.equal(checkSpoilers(log('Deadpool and Wade Wilson. Dogpoolish is not a name.'), hidden).length, 0)
 })
 
+test('a hidden variant’s actor is hidden too, unless they play someone shown', () => {
+  const cast = [
+    { id: 'character-proxima-midnight', name: 'Proxima Midnight', played_by: 'Carrie Coon', variants: [
+      { id: 'character-proxima-midnight/616', name: 'Proxima Midnight of the Sacred Timeline', played_by: 'Carrie Coon', introduced_by: 'none' },
+      { id: 'character-proxima-midnight/2014', name: 'Proxima Midnight from 2014', played_by: 'Monique Ganderton', introduced_by: 'film-avengers-endgame-2019' },
+    ] },
+  ]
+  const hidden = hiddenNames(cast)
+  assert.match(checkSpoilers(log('The Compendium named Monique Ganderton.'), hidden, publicNames(cast)).join(), /Monique Ganderton/)
+  assert.equal(checkSpoilers(log('Carrie Coon plays her.'), hidden, publicNames(cast)).length, 0)
+})
+
 // A hidden alias can be part of a public name: a film's title, or another entry's name.
 const bucky = [
   { id: 'character-bucky-barnes', name: 'Bucky Barnes', aliases: [{ name: 'The Winter Soldier', revealed_by: 'film-captain-america-the-winter-soldier-2014' }] },
