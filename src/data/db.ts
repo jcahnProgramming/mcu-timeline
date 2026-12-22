@@ -64,10 +64,36 @@ async function download(url: string, what: string, init?: RequestInit): Promise<
   return response
 }
 
+/**
+ * What index.html asked for before this script arrived: the manifest, and the core file it names. Each is taken once, and
+ * only an answer that came back whole is used: anything else, and every retry, asks the server here.
+ */
+type Early = {
+  manifest: Promise<Response> | null
+  core: Promise<{ file: string; response: Promise<Response> } | null> | null
+}
+const early: Early | null = typeof window === 'undefined' ? null : ((window as { __earlyData?: Early }).__earlyData ?? null)
+
+function takeEarly<K extends keyof Early>(key: K): Early[K] {
+  if (!early) return null
+  const taken = early[key]
+  early[key] = null
+  return taken
+}
+
+/** The early answer for `file`, if it arrived and is fine. */
+async function earlyCore(file: string): Promise<Response | null> {
+  const asked = await takeEarly('core')?.catch(() => null)
+  if (asked?.file !== file) return null
+  const response = await asked.response.catch(() => null)
+  return response?.ok ? response : null
+}
+
 async function fetchManifest(): Promise<Manifest> {
   const url = `${DATA_URL}manifest.json`
-  // Always revalidate, so a new deploy's data is picked up straight away.
-  const response = await download(url, 'data manifest', { cache: 'no-cache' })
+  const asked = await takeEarly('manifest')?.catch(() => null)
+  // Always revalidated, so a new deploy's data is picked up straight away. The early one was too.
+  const response = asked?.ok ? asked : await download(url, 'data manifest', { cache: 'no-cache' })
   let manifest: Manifest
   try {
     manifest = (await response.json()) as Manifest
@@ -103,9 +129,11 @@ async function persist<T>(get: (cache: RequestCache) => Promise<T>): Promise<T> 
 }
 
 /** A data file, read as it arrives so that `report` can count it. */
-async function fetchJson<T>(path: string, what: string, cache: RequestCache, report?: (received: number) => void): Promise<T> {
+async function fetchJson<T>(
+  path: string, what: string, cache: RequestCache, report?: (received: number) => void, asked: Response | null = null,
+): Promise<T> {
   const url = DATA_URL + path
-  const response = await download(url, what, { cache })
+  const response = asked ?? await download(url, what, { cache })
   let text: string
   try {
     if (!report) text = await response.text()
@@ -185,7 +213,10 @@ const fetchers: { [K in PieceKind]: (id: string, report: (progress: Progress) =>
       // Asked for again as well, in case the first one was from before a deploy.
       if (cache === 'reload') manifest = null
       const loaded = await loadManifest()
-      const file = await fetchJson<CoreFile>(loaded.core.file, 'timeline data', cache, (received) => report({ received, total: loaded.core.bytes }))
+      const asked = cache === 'default' ? await earlyCore(loaded.core.file) : null
+      const file = await fetchJson<CoreFile>(
+        loaded.core.file, 'timeline data', cache, (received) => report({ received, total: loaded.core.bytes }), asked,
+      )
       coreManifest = loaded
       return readCore(file)
     }),

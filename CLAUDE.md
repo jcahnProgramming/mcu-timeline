@@ -40,9 +40,12 @@ Compendium entry in the same change, or else a line in [docs/compendium-terms.md
 | `t/<title id>.<hash>.json` | Each segment's note, its filming places, and who is in it | On that title's page, or when a year panel or a segment shows them |
 | `e/<entry id>.<hash>.json` | One entry with all its variants: story, links, related, appearances, and every event, handover, place and membership its timeline needs | On that entry's page. Pointing at or focusing a link to it fetches it early, quietly |
 | `p/<place id>.<hash>.json` | A filming place's note, where its coordinates are from, and every scene shot there | On that place's page |
-| `manifest.json` | The data's version, and core's and the index's names and sizes | Before core, past the cache |
+| `manifest.json` | The data's version, and core's and the index's names and sizes | Before core, past the cache. `index.html` asks for both before the app's script arrives |
 
 - A piece that is slow or fails says so where it is shown, with Try again, and leaves the rest of the page drawn. Use `DatabaseResult` with `what`.
+- A small script in `index.html` asks for the manifest, then the core it names, while the app's own script is still downloading: that was
+  most of the first view's wait. `db.ts` takes each answer once (`takeEarly`), only if it came back whole and names the same file; anything
+  else, and every retry, goes through its own requests as before.
 - Core holds only what the first screens draw. A segment's note is shown only in its details, so it is in its title's file:
   draw it with `noteOf` in `shield.ts`, which hands out nothing for a hidden segment.
 - Anything worked out across entries is worked out in `split.ts`, over the whole database: a segment's cast, an entry's appearances, every

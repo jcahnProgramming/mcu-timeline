@@ -92,6 +92,29 @@
         true,
       )
     </script>
+    <script>
+      // Asks for the data while the app's own script is still on its way: the manifest, then the core file it names. Every page
+      // reads core first. src/data/db.ts takes each answer once, with the same cache rules, and asks again itself if one failed.
+      ;(function () {
+        try {
+          var manifest = fetch('/data/manifest.json', { cache: 'no-cache' })
+          window.__earlyData = {
+            manifest: manifest,
+            core: manifest
+              .then(function (response) {
+                return response.ok ? response.clone().json() : null
+              })
+              .then(function (data) {
+                var file = data && data.core && data.core.file
+                return typeof file === 'string' ? { file: file, response: fetch('/data/' + file) } : null
+              })
+              .catch(function () {
+                return null
+              }),
+          }
+        } catch (error) {}
+      })()
+    </script>
     <link rel="preload" href="/src/fonts/bangers-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
