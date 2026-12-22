@@ -5,7 +5,7 @@ import { formatPrecision, formatYears, type SegmentDate } from '../src/data/form
 import { listSegments, listUniverses, type Segment } from '../src/data/queries.ts'
 import { eraAxis, lensAxis, logAxis, nextYear, previousYear, ticksFor, yearAt, yearWidth } from '../src/timeline/axis.ts'
 import { buildLanes, DESIGN_LANES } from '../src/timeline/lanes.ts'
-import { labelLimits, layOut, rowTop } from '../src/timeline/layout.ts'
+import { groupWidth, labelLimits, layOut, rowTop } from '../src/timeline/layout.ts'
 import { countLabel, edgeYears, nearestYear, relationTo, segmentsFor, spineRows, stepYear, yearContents } from '../src/timeline/years.ts'
 import { syntheticSegments } from './fixtures/synthetic-segments.ts'
 import { CALM_VIEW, segmentInView, setsInView, universesInView } from '../src/timeline/view.ts'
@@ -201,8 +201,9 @@ function checkLayout(all: Segment[], axis: typeof axes.eras, width: number, room
     const rows = new Map<number, [number, number][]>()
     for (const mark of lane.marks) {
       const span = (mark.right - mark.left) * width
-      const centred = mark.shape === 'single' || mark.shape === 'short-range'
-      const size = mark.shape === 'single' ? 20 : mark.shape === 'short-range' ? Math.max(5, span) + 3 : Math.max(22, span)
+      const centred = mark.shape === 'single' || mark.shape === 'short-range' || mark.shape === 'group'
+      const size = mark.shape === 'group' ? groupWidth(mark.group!.length, measure)
+        : mark.shape === 'single' ? 20 : mark.shape === 'short-range' ? Math.max(5, span) + 3 : Math.max(22, span)
       const wanted = centred ? ((mark.left + mark.right) * width - size) / 2 : mark.left * width
       const left = Math.max(0, Math.min(width - size, wanted))
       const label = mark.labelWidth + 10
@@ -220,9 +221,19 @@ function checkLayout(all: Segment[], axis: typeof axes.eras, width: number, room
     for (const boxes of rows.values()) {
       boxes.sort((a, b) => a[0] - b[0]).forEach((box, i) => i > 0 && assert.ok(boxes[i - 1]![1] <= box[0], 'two marks overlap'))
     }
-    const shown = lane.marks.length + lane.more.reduce((sum, { count }) => sum + count, 0) + (lane.beyond?.count ?? 0)
+    const shown = lane.marks.reduce((sum, { group }) => sum + (group?.length ?? 1), 0) + lane.more.reduce((sum, { count }) => sum + count, 0) +
+      (lane.beyond?.count ?? 0)
     const dated = lane.lane.segments.filter(({ date }) => date.kind === 'dated').length
     assert.equal(shown, dated, 'every dated segment is drawn or counted')
+    const drawn = lane.marks.flatMap(({ segment, group }) => group ?? [segment])
+    assert.equal(new Set(drawn).size, drawn.length, 'no segment is drawn twice')
+    for (const { group, shape, from, to } of lane.marks) {
+      if (!group) continue
+      assert.ok(group.length > 1 && group.every(({ titleId }) => titleId === group[0]!.titleId), 'a group is two or more parts of one title')
+      assert.ok(group.every(({ crossovers }) => crossovers.length === 0), 'a part with a crossover line is drawn by itself')
+      assert.equal(shape === 'group', from === to && group.every(({ date }) => date.kind === 'dated' && !date.approximate), 'a group in one exact year is a count')
+      if (group.some(({ date }) => date.kind === 'dated' && date.approximate)) assert.equal(shape, 'approximate', 'a group with an approximate part looks approximate')
+    }
   }
   return layout
 }
@@ -265,4 +276,21 @@ test('a single year left over alone is drawn in the row of the "+N" chips, as it
     const { lanes } = checkLayout(firstView, axes.eras, width)
     for (const { more } of lanes) assert.ok(more.every(({ count, from, to }) => count > 1 || from !== to))
   }
+})
+
+// 0.11.2 hid 93 parts at 1440 px with every universe shown. A crowded year now draws a title's parts as one mark instead.
+test('at desktop width, with every universe shown, nothing in the real data is counted in a "+N" at first', () => {
+  for (const width of [944, 1030, 1500]) {
+    for (const { lane, more } of checkLayout(segments, axes.eras, width).lanes) {
+      assert.deepEqual(more, [], `${lane.name} at ${width}px`)
+    }
+  }
+})
+
+test('parts are grouped only where a lane would otherwise count some in a "+N"', () => {
+  // Zoomed in, each has room, so none is grouped.
+  for (const { marks } of checkLayout(segments, axes.eras, 1030 * 32).lanes) assert.ok(marks.every(({ group }) => group === null))
+  // A lane with room to spare draws each part by itself.
+  const quiet = segments.filter(({ titleId }) => titleId === 'film-iron-man-2008')
+  for (const { marks } of checkLayout(quiet, axes.eras, 1030).lanes) assert.ok(marks.every(({ group }) => group === null))
 })

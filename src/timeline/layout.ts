@@ -22,10 +22,10 @@ const MAX_ROWS = 16
 const ALL_LABELLED_ROWS = 20
 const SPARE_ROWS = 4
 
-/** The most segments in any one year of the lane, counting a range or window in every year it covers. */
-function busiestYear(segments: Segment[]): number {
+/** The most marks in any one year of the lane, counting a range or window in every year it covers, and a group once. */
+function busiestYear(items: Item[]): number {
   const counts = new Map<number, number>()
-  for (const segment of segments) {
+  for (const { segment } of items) {
     const span = spanOf(segment)
     if (!span) continue
     // A long range shares each year with others, but only its own row: one count is enough past a few years.
@@ -34,6 +34,8 @@ function busiestYear(segments: Segment[]): number {
   }
   return Math.max(0, ...counts.values())
 }
+/** A group's frame, wide enough for its count. */
+export const groupWidth = (count: number, measure: (text: string) => number) => Math.max(GROUP_MIN, measure(String(count)) + GROUP_PADDING)
 const DIAMOND_WIDTH = 20
 const MIN_WIDTH = 22
 /**
@@ -51,12 +53,22 @@ const BESIDE_PADDING = 10
 /** Clear space between neighbours in a row. */
 const SPACING = 4
 const MORE_WIDTH = 46
+/** A group's count, with the edges of its frame and the offset copy behind it. timeline.css repeats it. */
+const GROUP_PADDING = 16
+const GROUP_MIN = 26
+
 /** How far into the other lane a crossover line reaches. */
 const LINE_END = 7
 
 export type Mark = {
+  /** For a group, its first part. */
   segment: Segment
-  shape: 'range' | 'short-range' | 'single' | 'approximate'
+  /**
+   * Parts of one title with the same years, drawn as one mark when the lane has no room for each. In one year it is a 'group':
+   * its count, with the title beside it. Over several, it keeps the shape of its years, with the title and the count.
+   */
+  group: Segment[] | null
+  shape: 'range' | 'short-range' | 'single' | 'approximate' | 'group'
   /** Edges of a range or approximate window. For a single year, both are its centre. */
   left: number
   right: number
@@ -113,17 +125,60 @@ type Interval = [left: number, right: number]
 /** Where crossover lines leave a lane, and where other lanes' lines pass through it, in pixels. */
 type Lines = { down: Set<Segment>; through: number[] }
 
+/**
+ * Parts of one title drawn as one mark, over the whole of the years from the first's start to the last's end. Approximate
+ * when any of them is, so it never looks more exact than its parts.
+ */
+type Group = { from: number; to: number; approximate: boolean; segments: Segment[] }
+
+/** A segment to draw, or a group of them drawn as one. */
+type Item = { segment: Segment; group: Group | null }
+
+/**
+ * The parts that could be drawn as one, two or more of one title with no crossover line, before the end of the axis. Close
+ * ones have the same first and last year and are all exact or all approximate. Loose ones only start in the same year.
+ */
+function groupable(lane: Lane, axis: Axis, loose: boolean): Group[] {
+  const groups = new Map<string, Group>()
+  for (const segment of lane.segments) {
+    const span = spanOf(segment)
+    if (!span || span.start.year >= axis.end || segment.crossovers.length > 0) continue
+    const approximate = segment.date.kind === 'dated' && segment.date.approximate
+    const key = loose ? `${segment.titleId}|${span.start.year}` : `${segment.titleId}|${span.start.year}|${span.end.year}|${approximate}`
+    const group = groups.get(key) ?? { from: span.start.year, to: span.end.year, approximate, segments: [] }
+    group.to = Math.max(group.to, span.end.year)
+    group.approximate ||= approximate
+    group.segments.push(segment)
+    groups.set(key, group)
+  }
+  return [...groups.values()].filter(({ segments }) => segments.length > 1)
+}
+
+/** The lane's segments, with those in a group gathered into one item, where its first part was. An earlier group wins. */
+function itemsOf(lane: Lane, groups: Group[]): Item[] {
+  const inGroup = new Map<Segment, Group>()
+  for (const group of groups) {
+    if (group.segments.some((segment) => inGroup.has(segment))) continue
+    for (const segment of group.segments) inGroup.set(segment, group)
+  }
+  return lane.segments.flatMap((segment): Item[] => {
+    const group = inGroup.get(segment)
+    if (!group) return [{ segment, group: null }]
+    return group.segments[0] === segment ? [{ segment, group }] : []
+  })
+}
+
 function layOutLane(
-  lane: Lane, axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number,
+  lane: Lane, items: Item[], axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number,
 ): Omit<LaneLayout, 'top'>
 /** With `labelAll`, null as soon as one shape would have to go without its label. */
 function layOutLane(
-  lane: Lane, axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number, labelAll: boolean,
+  lane: Lane, items: Item[], axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number, labelAll: boolean,
 ): Omit<LaneLayout, 'top'> | null
 function layOutLane(
-  lane: Lane, axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number, labelAll = false,
+  lane: Lane, items: Item[], axis: Axis, width: number, measure: (text: string) => number, lines: Lines, limit: number, labelAll = false,
 ): Omit<LaneLayout, 'top'> | null {
-  const allLabelled = Math.max(ALL_LABELLED_ROWS, busiestYear(lane.segments) + SPARE_ROWS)
+  const allLabelled = Math.max(ALL_LABELLED_ROWS, busiestYear(items) + SPARE_ROWS)
   const rows: Interval[][] = Array.from({ length: labelAll ? allLabelled : MAX_ROWS }, () => [])
   const isFree = (row: number, left: number, right: number) =>
     !rows[row]!.some(([l, r]) => l < right + SPACING && left < r + SPACING)
@@ -144,18 +199,20 @@ function layOutLane(
 
   const marks: Mark[] = []
   const cut: { mark: Mark; box: Interval; full: number }[] = []
-  const leftOver: { from: number; to: number; x: number; mark: Omit<Mark, 'row'> }[] = []
+  const leftOver: { from: number; to: number; x: number; weight: number; mark: Omit<Mark, 'row'> }[] = []
   let beyond = null as Beyond | null
 
   // Segments whose crossover drops to a lane below go last, so they can go under whatever else is in that year.
   const ordered = [
-    ...lane.segments.filter((segment) => !lines.down.has(segment)),
-    ...lane.segments.filter((segment) => lines.down.has(segment)),
+    ...items.filter(({ segment }) => !lines.down.has(segment)),
+    ...items.filter(({ segment }) => lines.down.has(segment)),
   ]
-  for (const segment of ordered) {
+  for (const { segment, group } of ordered) {
     const span = spanOf(segment)
     if (!span) continue
-    const { start, end } = span
+    // A group covers the whole of its years.
+    const start = group ? { year: group.from, month: null, day: null } : span.start
+    const end = group ? { year: group.to, month: null, day: null } : span.end
     if (start.year >= axis.end) {
       beyond = {
         from: Math.min(beyond?.from ?? start.year, start.year),
@@ -167,23 +224,26 @@ function layOutLane(
       continue
     }
 
-    const approximate = segment.date.kind === 'dated' && segment.date.approximate
+    const approximate = group ? group.approximate : segment.date.kind === 'dated' && segment.date.approximate
     const single = !approximate && start.year === end.year
     const continues = end.year >= axis.end
     const left = within(axis, start, single ? 0.5 : 0)
     const right = single ? left : continues ? 1 : within(axis, end, 1)
-    const shape = approximate ? 'approximate' : single ? 'single' : (right - left) * width < BAR_WIDTH ? 'short-range' : 'range'
+    const shape = approximate ? 'approximate' : single ? (group ? 'group' : 'single') : (right - left) * width < BAR_WIDTH ? 'short-range' : 'range'
 
     // The shape's box in pixels. One too narrow to see is widened, and one at the right edge is pulled inside.
-    const size = shape === 'single' ? DIAMOND_WIDTH
+    const size = shape === 'group' ? groupWidth(group!.segments.length, measure)
+      : shape === 'single' ? DIAMOND_WIDTH
       : shape === 'short-range' ? Math.max(CAPS_WIDTH, (right - left) * width) + CAP
       : Math.max(MIN_WIDTH, (right - left) * width)
-    const wanted = shape === 'single' || shape === 'short-range' ? ((left + right) * width - size) / 2 : left * width
+    const wanted = shape === 'single' || shape === 'short-range' || shape === 'group' ? ((left + right) * width - size) / 2 : left * width
     const boxLeft = Math.max(0, Math.min(width - size, wanted))
     const boxRight = boxLeft + size
 
     const years = formatYears(start.year, end.year)
-    const text = `${shape === 'short-range' ? `${years} · ` : ''}${approximate ? '≈ ' : ''}${segment.name}${continues ? ' →' : ''}`
+    // A group's count is in its frame. Over several years it is said in words, after the title.
+    const name = !group ? segment.name : shape === 'group' ? segment.titleName : `${segment.titleName} · ${group.segments.length} parts`
+    const text = `${shape === 'short-range' ? `${years} · ` : ''}${approximate ? '≈ ' : ''}${name}${continues ? ' →' : ''}`
     const whole = measure(text)
     const beside = Math.min(whole, limit) + BESIDE_PADDING
 
@@ -217,14 +277,16 @@ function layOutLane(
     }
     if (labelAll && (row === null || bare.includes(chosen))) return null
     if (row === null) {
-      const mark: Omit<Mark, 'row'> = { segment, shape, left, right, label: 'none', text, labelWidth: 0, from: start.year, to: end.year }
-      leftOver.push({ from: start.year, to: end.year, x: (boxLeft + boxRight) / 2, mark })
+      const mark: Omit<Mark, 'row'> = {
+        segment, group: group?.segments ?? null, shape, left, right, label: 'none', text, labelWidth: 0, from: start.year, to: end.year,
+      }
+      leftOver.push({ from: start.year, to: end.year, x: (boxLeft + boxRight) / 2, weight: group?.segments.length ?? 1, mark })
     }
     else {
       const { label, text } = chosen
       const full = measure(text)
       const mark: Mark = {
-        segment, shape, left, right, row, label, text, labelWidth: Math.min(full, limit), from: start.year, to: end.year,
+        segment, group: group?.segments ?? null, shape, left, right, row, label, text, labelWidth: Math.min(full, limit), from: start.year, to: end.year,
       }
       marks.push(mark)
       if ((label === 'left' || label === 'right') && full > limit) cut.push({ mark, box: rows[row]!.at(-1)!, full })
@@ -247,21 +309,22 @@ function layOutLane(
   }
 
   const gathered: (More & { edge: number; only: Omit<Mark, 'row'> })[] = []
-  for (const { from, to, x, mark } of leftOver.sort((a, b) => a.x - b.x)) {
+  for (const { from, to, x, weight, mark } of leftOver.sort((a, b) => a.x - b.x)) {
     const last = gathered.at(-1)
     if (last && x - MORE_WIDTH / 2 < last.edge) {
-      last.count++
+      last.count += weight
       last.from = Math.min(last.from, from)
       last.to = Math.max(last.to, to)
     } else {
       const centre = Math.max(MORE_WIDTH / 2, Math.min(width - MORE_WIDTH / 2, x))
-      gathered.push({ from, to, count: 1, x: centre / width, edge: centre + MORE_WIDTH / 2 + SPACING, only: mark })
+      gathered.push({ from, to, count: weight, x: centre / width, edge: centre + MORE_WIDTH / 2 + SPACING, only: mark })
     }
   }
 
   const used = rows.findLastIndex((row) => row.length > 0) + 1
   // The chips have a row of their own. A single year left over alone is drawn there itself: it takes less room than a "+1".
-  const alone = ({ count, only }: (typeof gathered)[number]) => count === 1 && only.shape === 'single'
+  const alone = ({ count, only }: (typeof gathered)[number]) =>
+    (count === 1 && only.shape === 'single') || (only.shape === 'group' && only.group!.length === count)
   for (const chip of gathered) if (alone(chip)) marks.push({ ...chip.only, row: used })
   const more = gathered.filter((chip) => !alone(chip))
   const rowCount = Math.max(1, used) + (gathered.length > 0 ? 1 : 0)
@@ -317,10 +380,29 @@ export function layOut(
 
   let height = 0
   const laid = lanes.map((lane, i) => {
-    const fits = (limit: number) => layOutLane(lane, axis, width, measure, lines[i]!, limit, true)
-    let layout: Omit<LaneLayout, 'top'> | null = null
-    for (const limit of limits) layout ??= fits(limit)
-    layout ??= layOutLane(lane, axis, width, measure, lines[i]!, limits.at(-1)!)
+    const fit = (items: Item[]) => {
+      let layout: Omit<LaneLayout, 'top'> | null = null
+      for (const limit of limits) layout ??= layOutLane(lane, items, axis, width, measure, lines[i]!, limit, true)
+      return layout ?? layOutLane(lane, items, axis, width, measure, lines[i]!, limits.at(-1)!)
+    }
+    let layout = fit(lane.segments.map((segment) => ({ segment, group: null })))
+    // A lane that would count parts in a "+N" draws parts of one title as one mark instead, a step at a time, as long as
+    // something is still counted: those with the same years where the lane is full, then anywhere, then, where it is still
+    // full, all that start in the same year.
+    const full = ({ from, to }: Group) => layout.more.some((more) => more.from <= to && from <= more.to)
+    let chosen: Group[] = []
+    const close = layout.more.length > 0 ? groupable(lane, axis, false) : []
+    for (const next of [() => close.filter(full), () => close]) {
+      if (layout.more.length === 0) break
+      const groups = next().filter((group) => !chosen.includes(group))
+      if (groups.length === 0) continue
+      chosen = [...chosen, ...groups]
+      layout = fit(itemsOf(lane, chosen))
+    }
+    if (layout.more.length > 0) {
+      const loose = groupable(lane, axis, true).filter(full)
+      if (loose.length > 0) layout = fit(itemsOf(lane, [...loose, ...chosen]))
+    }
     const placed = { ...layout, top: height, height: Math.max(minimumHeight, layout.height) }
     height += placed.height
     return placed

@@ -10,7 +10,7 @@ import { useScale, type Screen } from '../useScreen.ts'
 import { erasOf, nextYear, ticksFor, yearAt, yearWidth, type Axis } from './axis.ts'
 import { LaneCode, laneColour } from './LaneCode.tsx'
 import { shortName, type Lane } from './lanes.ts'
-import { labelLimits, layOut, rowTop, scaleLayout, type LaneLayout, type Mark, type TimelineLayout } from './layout.ts'
+import { groupWidth, labelLimits, layOut, rowTop, scaleLayout, type LaneLayout, type Mark, type TimelineLayout } from './layout.ts'
 import { measureLabel, useFontsReady } from './measureLabel.ts'
 import { pointOf, type Point } from './yearPanelState.tsx'
 import { countLabel, nearestYear, type Selection, type YearContents } from './years.ts'
@@ -80,17 +80,23 @@ const percent = (fraction: number) => `${fraction * 100}%`
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function MarkShape({ mark, top }: { mark: Mark; top: number }) {
-  const { segment, shape, label, text } = mark
+  const { segment, group, shape, label, text } = mark
+  const across = group ? groupWidth(group.length, measureLabel) : 0
   const style: CSSProperties =
-    shape === 'single'
+    shape === 'group'
+      ? { top, left: `clamp(0px, calc(${percent(mark.left)} - ${rem(across / 2)}), calc(100% - ${rem(across)}))`, width: rem(across) }
+      : shape === 'single'
       ? { top, left: `clamp(0px, calc(${percent(mark.left)} - ${rem(10)}), calc(100% - ${rem(20)}))` }
       : shape === 'short-range'
         // To scale and centred on its real middle, down to the width where its two ends would meet.
         ? { top, left: `calc(${percent((mark.left + mark.right) / 2)} - max(${rem(5)}, ${percent(mark.right - mark.left)}) / 2)`, width: `max(${rem(5)}, ${percent(mark.right - mark.left)})` }
         : { top, left: `min(${percent(mark.left)}, calc(100% - ${rem(22)}))`, width: `max(${rem(22)}, ${percent(mark.right - mark.left)})` }
   return (
-    <div className={`mark mark-${shape} mark-${placementLook(segment.placement)}`} data-from={mark.from} data-to={mark.to} style={style}>
-      <span className="shape">{label === 'inside' ? text : shape === 'approximate' && '≈'}</span>
+    <div
+      className={`mark mark-${shape} mark-${placementLook(group?.every(({ placement }) => placement === 'official') === false ? 'fan-placed' : segment.placement)}${group && shape !== 'group' ? ' mark-stacked' : ''}`}
+      data-from={mark.from} data-to={mark.to} style={style}
+    >
+      <span className="shape">{shape === 'group' ? group!.length : label === 'inside' ? text : shape === 'approximate' && '≈'}</span>
       {(label === 'left' || label === 'right') && (
         <span className={`mark-label mark-label-${label}`} style={{ maxWidth: `calc(${mark.labelWidth}px + ${rem(6)})` }}>{text}</span>
       )}

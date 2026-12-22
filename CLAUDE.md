@@ -103,7 +103,9 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 - Every count or list for a year comes from `yearContents` in `years.ts`. Don't count segments anywhere else.
 - A count of none is a word ("No segments"), and counts use `--f-mono`. The body font's slashed 0 reads as a 6.
 - A range under 44 px wide is drawn as end caps at its real dates and always keeps its years beside it.
-- Marks never overlap. When a lane is full, labels are cut short, then go, then segments are counted in a "+N". A test checks this.
+- Marks never overlap. When a lane is full, labels are cut short, then go, then parts of one title are drawn as one mark: a count
+  in a frame for one exact year, or a bar or window over several, approximate if any part is. Only then is anything counted in a
+  "+N". A part with a crossover line is never grouped. Zooming in lays it out again, so a group opens into its parts. A test checks this.
 - The year's highlight is drawn under the marks. Over them it takes text below 4.5:1. Dimmed text is never fainter than `--ink2`.
 - `layout.ts` and `Plot.tsx` repeat sizes from `timeline.css`. Change both together.
 - Made-up data is for tests only. `tests/fixtures/write-synthetic-data.ts` writes a large set outside the repo to measure with.

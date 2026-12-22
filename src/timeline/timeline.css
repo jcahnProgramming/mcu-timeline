@@ -420,6 +420,25 @@
   padding: 0;
   transform: rotate(45deg);
 }
+/* A title's parts in one year, as one mark: its count in a frame, with a copy of the frame behind, like a stack. 16px and 26px are
+   GROUP_PADDING and GROUP_MIN in layout.ts. */
+.mark-group .shape {
+  position: relative;
+  padding: 0 0.375rem;
+  border: 0.125rem solid var(--lane);
+  background: var(--panel);
+  box-shadow: 0.1875rem -0.1875rem 0 -0.0625rem var(--panel), 0.1875rem -0.1875rem 0 0 var(--lane);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  text-align: center;
+}
+.mark-group.mark-fan-placed .shape {
+  border-style: dashed;
+}
+/* Parts of one title over the same years, as one bar or window: a copy of its frame behind it. */
+.mark-stacked .shape {
+  box-shadow: 0.1875rem -0.1875rem 0 -0.0625rem var(--panel), 0.1875rem -0.1875rem 0 0 var(--lane);
+}
 .mark-label {
   position: absolute;
   top: 0.125rem;
@@ -697,6 +716,16 @@
 }
 .key-break {
   font-weight: 600;
+}
+.key-group {
+  min-width: 1.625rem;
+  padding: 0 0.375rem;
+  border: 0.125rem solid var(--lane);
+  background: var(--panel);
+  box-shadow: 0.1875rem -0.1875rem 0 -0.0625rem var(--panel), 0.1875rem -0.1875rem 0 0 var(--lane);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
 }
 .key-beyond {
   padding: 0 0.25rem;

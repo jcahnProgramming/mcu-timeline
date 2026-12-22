@@ -11,6 +11,7 @@ export function Key({ present }: { present: number }) {
         <li><span className="key-single" />Single year</li>
         <li><span className="key-fan" /><span className="key-single key-single-fan" />Fan-placed or disputed: not Marvel’s date</li>
         <li><span className="key-approximate">≈</span>Approximate: somewhere in this window</li>
+        <li><span className="key-group mono">3</span>Parts of one title, where a lane is full. Zoom in or open the year to see each</li>
         <li><span className="key-crossover" />Crossover between universes, from the dot to the ring</li>
         <li><span className="key-break mono">//</span>The scale changes</li>
         <li><span className="key-beyond mono">{present + 1} →</span>Set after {present}</li>
