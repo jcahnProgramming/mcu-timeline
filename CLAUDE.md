@@ -632,7 +632,8 @@ bio:
 
 ### A variant
 
-Under `variants` on its entry, for a character or an item. There are always at least two, the main one included. Adding the first
+Under `variants` on its entry, for a character or an item. There are always at least two, the main one included, or else exactly one with
+its `universe`: the only version known of someone from another world, such as a visitor whose own films aren't placed yet. Adding the first
 two means going through the segments that list the entry and naming a variant in each. The build lists them.
 
 ```yaml

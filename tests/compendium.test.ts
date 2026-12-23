@@ -377,3 +377,12 @@ test('a picture is hidden with the variant, or with the line that says what its 
     assert.equal(shieldEntry(one, shield({ on: false }), names).image, picture, id)
   }
 })
+
+test('an entry may have one variant only when it says which world that version is from', async () => {
+  const { entrySchema } = await import('../scripts/lib/schema.ts')
+  const variant = { id: 'character-test/home', name: 'Test', description: 'Test only.', introduced_by: 'none', source: { ref: 'source-in-title' } }
+  const entry = { id: 'character-test', type: 'character', name: 'Test', description: 'Test only.', source: { ref: 'source-in-title' } }
+  assert.ok(entrySchema.safeParse({ ...entry, variants: [{ ...variant, universe: 'universe-test-home' }] }).success)
+  const lone = entrySchema.safeParse({ ...entry, variants: [variant] })
+  assert.ok(!lone.success && /one with its/.test(lone.error.message))
+})

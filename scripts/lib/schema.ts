@@ -632,9 +632,16 @@ export const entrySchema = z
      */
     introduced_by: introducedBy.default([]),
     related: z.array(entryId).default([]),
-    variants: z.array(variantSchema).min(2, 'must list at least two, or be left out').default([]),
+    /**
+     * At least two, the main one included. Or exactly one, with its universe: the only version known of someone from another
+     * world, such as a visitor whose own films aren't placed yet. It says where they are from, and a second version can join it later.
+     */
+    variants: z.array(variantSchema).default([]),
   })
   .superRefine((e, ctx) => {
+    if (e.variants.length === 1 && e.variants[0]!.universe === undefined) {
+      ctx.addIssue({ code: 'custom', path: ['variants'], message: 'must list at least two, or one with its "universe": the home world of the only version known' })
+    }
     if (!e.id.startsWith(`${ENTRY_PREFIXES[e.type]}-`)) {
       ctx.addIssue({ code: 'custom', path: ['id'], message: `must start with "${ENTRY_PREFIXES[e.type]}-" for type "${e.type}"` })
     }
