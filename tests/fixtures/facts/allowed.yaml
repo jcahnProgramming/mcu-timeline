@@ -58,6 +58,19 @@
 
 # 0.11.5, decision 3 audit: these entries from 0.11.4 and earlier are first seen in a cameo or a credits scene, and now have
 # introduced_by, naming every title whose text links to them. Adding a field is no loss, so the guard needs no allowance; they
-# are listed here so the audit is on record: character-blade, character-gary, character-j-jonah-jameson, character-lyla,
+# are listed here so the audit is on record: character-blade, character-j-jonah-jameson, character-lyla,
 # character-mister-fantastic, character-mr-harrington, character-stan, character-theo-broussard, character-william-ginter-riva,
-# item-ebony-blade, item-furys-pager.
+# item-ebony-blade, item-furys-pager. Gary stays shown: his player is a real man who is credited elsewhere, as a writer.
+
+- facts:
+    - entry character-lyla description
+  reason: >-
+    0.11.5: it named Miguel O'Hara, a variant hidden until Into the Spider-Verse is watched, to anyone. It now says what he is
+    without his name. The leak check found it once Lyla's own name was hidden too.
+
+- facts:
+    - universe universe-spider-verse-earth-928 description
+  reason: >-
+    0.11.5: a universe's description is always shown, and this one named Miguel O'Hara, a variant hidden until Into the
+    Spider-Verse is watched. The leak check found it. It now says the world has a Spider-Man of its own, without his name.
+

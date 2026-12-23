@@ -262,7 +262,7 @@
     source: { ref: source-in-title, locator: "Spider-Man: Across the Spider-Verse (2023)", via: source-wikipedia-across-the-spider-verse }
     note: Named in Across the Spider-Verse. Into the Spider-Verse shows it without a number.
   lane_order: 70
-  description: A New York of the far future, home of Miguel O’Hara.
+  description: A New York of the far future, with a Spider-Man of its own.
 
 - id: universe-spider-verse-earth-67
   name: The 1967 cartoon’s world

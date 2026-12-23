@@ -2,7 +2,7 @@ id: character-lyla
 type: character
 introduced_by: film-spider-man-into-the-spider-verse-2018
 name: Lyla
-description: A computer helper with a face, who works with Miguel O’Hara.
+description: A computer helper with a face, who works for a Spider-Man of the future.
 played_by: Greta Lee
 source: { ref: source-wikipedia-itsv, locator: Voice cast }
 related: [character-spider-man]

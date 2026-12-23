@@ -780,9 +780,10 @@
   url: https://en.wikipedia.org/wiki/Black_Panther:_Wakanda_Forever
 
 - id: source-wikipedia-namor
-  name: "Wikipedia: Namor"
+  name: "Wikipedia: the Sub-Mariner, the comics character, and his film version"
   authority: secondary
-  url: https://en.wikipedia.org/wiki/Namor
+  url: https://en.wikipedia.org/wiki/Sub-Mariner
+  note: The address is Wikipedia's other name for the article, which leads to it. Its own address names a character the shield hides.
 
 - id: source-wikipedia-holiday-special
   name: "Wikipedia: The Guardians of the Galaxy Holiday Special"

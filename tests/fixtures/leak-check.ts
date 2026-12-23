@@ -25,6 +25,25 @@ const jobs = Number(flag('jobs') ?? 12)
 const listFile = flag('list')
 const [dist] = args as [string]
 
+/**
+ * In the page: the address the router last drew, as path and query, read from React's committed tree, or null if it can't be
+ * found. The app shows no address of its own on a page without tabs, so this is what changes between two that look alike.
+ */
+const ROUTED = `(() => {
+  const root = document.getElementById('root')
+  const key = root && Object.keys(root).find((name) => name.startsWith('__reactContainer$'))
+  let fiber = key ? root[key].stateNode?.current : null
+  const stack = fiber ? [fiber] : []
+  for (let seen = 0; stack.length > 0 && seen < 5000; seen++) {
+    const one = stack.pop()
+    const location = one.memoizedProps?.value?.location
+    if (location && typeof location.pathname === 'string' && 'search' in location) return location.pathname + location.search
+    if (one.sibling) stack.push(one.sibling)
+    if (one.child) stack.push(one.child)
+  }
+  return null
+})()`
+
 // What the shield hides with nothing watched, and what is shown anyway.
 const { db } = await loadSplit(dataDir)
 const plain = (text: string) => text.replace(/\{([^|}]+)\|[^}]+\}/g, '$1').replace(/\s+/g, ' ').trim()
@@ -172,15 +191,17 @@ async function openBrowser() {
     const heading = await evaluate<string>(`document.querySelector('h1')?.textContent ?? ''`)
     await evaluate(`history.pushState(null, '', ${JSON.stringify(path)}); dispatchEvent(new PopStateEvent('popstate')); window.scrollTo(0, 0)`)
     // The old page stays up until the new one is ready, so wait for the new one's own open tab. A comic run's page and the
-    // page of an entry a title introduces have no tabs at all: for those, wait until a page without tabs has a heading of its own.
+    // page of an entry a title introduces have no tabs at all, and two of them in a row can have the same heading: for those,
+    // wait until the router has drawn the new address, which React keeps in the location it last committed (ROUTED).
     if (/^\/(title|compendium)\//.test(path)) {
       for (let i = 0; i < 100; i++) {
         if (await evaluate<boolean>(`(() => {
           const path = ${JSON.stringify(path.split('&')[0])}
           const links = [...document.querySelectorAll('.page-tabs a')]
           if (links.length === 0) {
+            const routed = ${ROUTED}
             const heading = document.querySelector('h1')?.textContent ?? ''
-            return heading !== '' && heading !== ${JSON.stringify(heading)}
+            return heading !== '' && (routed === null ? heading !== ${JSON.stringify(heading)} : routed === ${JSON.stringify(path)})
           }
           const own = links.find((a) => a.getAttribute('href') === path) ?? links.find((a) => a.getAttribute('href') === path.split('?')[0])
           return own?.getAttribute('aria-current') === 'page'
