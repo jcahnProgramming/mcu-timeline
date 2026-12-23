@@ -1,6 +1,7 @@
 id: character-jane-foster
 type: character
 name: Jane Foster
+aliases: [{ name: Mighty Thor, revealed_by: film-thor-love-and-thunder-2022 }]
 description: A scientist who studies the sky, and finds Thor in the desert.
 played_by: Natalie Portman
 source: { ref: source-mcu-wiki, locator: Jane Foster }
@@ -12,3 +13,14 @@ bio:
       {his hammer|item-mjolnir}, and he promises to come back to her. The bridge between their worlds is broken, so she
       starts to look for another way.
     source: { ref: source-wikipedia-thor }
+  - revealed_by: film-thor-love-and-thunder-2022
+    text: >-
+      Years later she has cancer, and treatment isn't working. She goes to {New Asgard|story-place-new-asgard}, hoping the
+      broken {Mjolnir|item-mjolnir} can help, and it mends itself for her: Thor once asked it, without knowing what he did, to
+      protect her. Each time she becomes the Mighty Thor, though, her body stops fighting the illness.
+    source: { ref: source-wikipedia-jane-foster, locator: Cancer and Mighty Thor }
+  - revealed_by: film-thor-love-and-thunder-2022
+    text: >-
+      Told that one more fight will likely kill her, she joins Thor against {Gorr|character-gorr} anyway, and dies in his
+      arms. At the gates of {Valhalla|story-place-valhalla}, {Heimdall|character-heimdall} welcomes her.
+    source: { ref: source-wikipedia-jane-foster, locator: Death }

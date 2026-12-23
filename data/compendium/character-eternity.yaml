@@ -1,0 +1,6 @@
+id: character-eternity
+type: character
+introduced_by: film-thor-love-and-thunder-2022
+name: Eternity
+description: A being that grants a wish to whoever reaches it.
+source: { ref: source-wikipedia-love-and-thunder, locator: Plot }

@@ -1,0 +1,7 @@
+id: story-place-eternitys-realm
+type: place
+introduced_by: film-thor-love-and-thunder-2022
+name: The realm of Eternity
+aliases: [Eternity's altar]
+description: The place where Eternity is, reached through a door at its altar.
+source: { ref: source-wikipedia-love-and-thunder, locator: Plot }

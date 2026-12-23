@@ -1,0 +1,6 @@
+id: story-place-valhalla
+type: place
+introduced_by: film-thor-love-and-thunder-2022
+name: Valhalla
+description: Where Asgardians who die in battle are said to go.
+source: { ref: source-wikipedia-jane-foster, locator: Death }

@@ -1,0 +1,6 @@
+id: item-necrosword
+type: item
+introduced_by: film-thor-love-and-thunder-2022
+name: The Necrosword
+description: A sword that can kill gods, and slowly kills whoever holds it.
+source: { ref: source-wikipedia-love-and-thunder, locator: Plot }

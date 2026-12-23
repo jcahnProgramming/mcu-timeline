@@ -1,0 +1,7 @@
+id: character-zeus
+type: character
+introduced_by: film-thor-love-and-thunder-2022
+name: Zeus
+description: The king of the Greek gods, who rules over the gods' gathering place.
+played_by: Russell Crowe
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Zeus }

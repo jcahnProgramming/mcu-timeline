@@ -42,7 +42,7 @@ test('story order and release order on the real data', () => {
     'Item 47', 'Thor: The Dark World',
     'Iron Man 3', 'All Hail the King', 'Captain America: The Winter Soldier', 'Guardians of the Galaxy',
     'Guardians of the Galaxy Vol. 2', 'Daredevil', 'Avengers: Age of Ultron', 'Ant-Man', 'Captain America: Civil War',
-    'Black Widow', 'Black Panther', 'Spider-Man: Homecoming', 'Doctor Strange', 'Thor: Ragnarok', 'Ant-Man and the Wasp', 'Avengers: Infinity War', 'Avengers: Endgame', 'Loki', 'Shang-Chi and the Legend of the Ten Rings', 'Spider-Man: Far From Home', 'Eternals', 'Spider-Man: No Way Home', 'Doctor Strange in the Multiverse of Madness', 'Werewolf by Night', 'Deadpool & Wolverine',
+    'Black Widow', 'Black Panther', 'Spider-Man: Homecoming', 'Doctor Strange', 'Thor: Ragnarok', 'Ant-Man and the Wasp', 'Avengers: Infinity War', 'Avengers: Endgame', 'Loki', 'Shang-Chi and the Legend of the Ten Rings', 'Spider-Man: Far From Home', 'Eternals', 'Spider-Man: No Way Home', 'Doctor Strange in the Multiverse of Madness', 'Thor: Love and Thunder', 'Werewolf by Night', 'Deadpool & Wolverine',
     // Nothing places these in story order, so they come last, by release date.
     'Amazing Fantasy #15', 'Marvel’s Spider-Man: Homecoming Prelude #1', 'Spider-Man: Into the Spider-Verse',
     ...Array<string>(6).fill('The Daily Bugle'),
@@ -54,7 +54,7 @@ test('story order and release order on the real data', () => {
     'All Hail the King', 'Captain America: The Winter Soldier', 'Guardians of the Galaxy', 'Daredevil',
     'Avengers: Age of Ultron', 'Ant-Man', 'Captain America: Civil War', 'Doctor Strange',
     'Guardians of the Galaxy Vol. 2', 'Spider-Man: Homecoming', 'Thor: Ragnarok', 'Black Panther', 'Avengers: Infinity War', 'Ant-Man and the Wasp',
-    'Captain Marvel', 'Avengers: Endgame', 'Spider-Man: Far From Home', 'Loki', 'Black Widow', 'Shang-Chi and the Legend of the Ten Rings', 'Eternals', 'Spider-Man: No Way Home', 'Doctor Strange in the Multiverse of Madness', 'Werewolf by Night', 'Deadpool & Wolverine',
+    'Captain Marvel', 'Avengers: Endgame', 'Spider-Man: Far From Home', 'Loki', 'Black Widow', 'Shang-Chi and the Legend of the Ten Rings', 'Eternals', 'Spider-Man: No Way Home', 'Doctor Strange in the Multiverse of Madness', 'Thor: Love and Thunder', 'Werewolf by Night', 'Deadpool & Wolverine',
   ])
 })
 
@@ -91,8 +91,8 @@ test('a series is one row with its seasons, unless another title comes in the mi
 test('totals for everything count the unknown runtime instead of guessing it', () => {
   assert.equal(find(DAREDEVIL).runtimeMinutes, null)
   const totals = totalsOf(mcu)
-  assert.deepEqual(totals, { titles: 37, episodes: 2, runtime: { minutes: 3976, unknown: 1, pages: 0, unpaged: 0, games: 0 } })
-  assert.equal(formatRuntime(totals.runtime), '66 h 16 m + 1 runtime unknown')
+  assert.deepEqual(totals, { titles: 38, episodes: 2, runtime: { minutes: 4095, unknown: 1, pages: 0, unpaged: 0, games: 0 } })
+  assert.equal(formatRuntime(totals.runtime), '68 h 15 m + 1 runtime unknown')
 })
 
 test('only the MCU is in a list before a canon set is chosen; other sets come in when asked for', () => {
@@ -111,8 +111,8 @@ test('only the MCU is in a list before a canon set is chosen; other sets come in
 
 test('totals keep minutes, pages and games apart, and never guess', () => {
   const all = totalsOf(watchables)
-  assert.deepEqual({ ...all, runtime: { ...all.runtime, minutes: Math.round(all.runtime.minutes * 60) } }, { titles: 41, episodes: 8, runtime: { minutes: 4096 * 60 + 35, unknown: 1, pages: 11, unpaged: 1, games: 0 } })
-  assert.equal(formatRuntime(all.runtime), '68 h 17 m + 1 runtime unknown + 11 pages + 1 page count unknown')
+  assert.deepEqual({ ...all, runtime: { ...all.runtime, minutes: Math.round(all.runtime.minutes * 60) } }, { titles: 42, episodes: 8, runtime: { minutes: 4215 * 60 + 35, unknown: 1, pages: 11, unpaged: 1, games: 0 } })
+  assert.equal(formatRuntime(all.runtime), '70 h 16 m + 1 runtime unknown + 11 pages + 1 page count unknown')
   assert.equal(formatMinutes(24 / 60), '24 s')
   assert.equal(formatMinutes(72 / 60), '1 m 12 s')
 })
@@ -137,9 +137,9 @@ test('a chip goes include, exclude, any', () => {
 
 test('includes add up within a group, and groups narrow each other', () => {
   const pick = (filters: Partial<Filters>) => ids(matching(watchables, { ...EVERYTHING, ...filters }, catalog.canonSets))
-  assert.equal(pick({}).length, 37)
+  assert.equal(pick({}).length, 38)
   assert.deepEqual(pick({ types: { series: 'in' } }), [DAREDEVIL, LOKI])
-  assert.equal(pick({ types: { series: 'in', film: 'in' } }).length, 31)
+  assert.equal(pick({ types: { series: 'in', film: 'in' } }).length, 32)
   assert.deepEqual(pick({ types: { series: 'in' }, scopes: { 'marvel-tv': 'in' } }), [DAREDEVIL])
   assert.deepEqual(pick({ universes: { 'universe-tva': 'in' } }), [LOKI, DEADPOOL])
   assert.deepEqual(pick({ universes: { 'universe-tva': 'in', 'universe-earth-10005': 'out' } }), [LOKI, DEADPOOL])
@@ -201,7 +201,7 @@ test('what each universe leaves out on the real data', () => {
     }
   }
   // Endgame stays: one of its scenes is in the 2014 branch. Multiverse of Madness has parts in other worlds and between them.
-  assert.deepEqual(result(SACRED), { removed: 33, noted: ['film-avengers-endgame-2019', DEADPOOL, 'film-doctor-strange-in-the-multiverse-of-madness-2022', LOKI] })
+  assert.deepEqual(result(SACRED), { removed: 34, noted: ['film-avengers-endgame-2019', DEADPOOL, 'film-doctor-strange-in-the-multiverse-of-madness-2022', LOKI] })
   assert.deepEqual(result('universe-loki-2012-branch'), { removed: 0, noted: [LOKI] })
   assert.deepEqual(result(FOX), { removed: 0, noted: [DEADPOOL] })
   assert.deepEqual(result(TVA), { removed: 0, noted: [DEADPOOL, LOKI] })
@@ -266,6 +266,6 @@ test('filters and progress survive a trip through JSON, as a share link will nee
 
 test('the data summary is counted from the database', () => {
   const summary = summarizeData(db)
-  assert.deepEqual([summary.titles, summary.episodes, summary.segments, summary.places], [43, 8, 298, 252])
+  assert.deepEqual([summary.titles, summary.episodes, summary.segments, summary.places], [44, 8, 309, 252])
   assert.equal(summary.official + summary.fanPlaced + summary.disputed, summary.segments)
 })

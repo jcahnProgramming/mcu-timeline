@@ -1,0 +1,7 @@
+id: character-axl
+type: character
+introduced_by: film-thor-love-and-thunder-2022
+name: Axl
+description: Heimdall's son, a boy in New Asgard.
+played_by: Kieron L. Dyer
+source: { ref: source-wikipedia-love-and-thunder, locator: Cast }

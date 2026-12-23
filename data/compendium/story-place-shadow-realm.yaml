@@ -1,0 +1,6 @@
+id: story-place-shadow-realm
+type: place
+introduced_by: film-thor-love-and-thunder-2022
+name: The Shadow Realm
+description: A dark place where Gorr hides the children he takes.
+source: { ref: source-wikipedia-love-and-thunder, locator: Plot }

@@ -763,3 +763,13 @@
   authority: secondary
   note: >-
     Not heard by us. Wikipedia's page on the MCU's multiverse says Raimi gives the opening's world the number Earth-617 on it.
+
+- id: source-wikipedia-love-and-thunder
+  name: "Wikipedia: Thor: Love and Thunder"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Thor:_Love_and_Thunder
+
+- id: source-wikipedia-jane-foster
+  name: "Wikipedia: Jane Foster (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Jane_Foster_(Marvel_Cinematic_Universe)

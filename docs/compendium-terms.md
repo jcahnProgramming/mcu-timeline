@@ -169,6 +169,20 @@ Left out when Doctor Strange in the Multiverse of Madness was tagged (0.11.5):
 - **Not shown by any source we read**: how the Darkhold of the Sacred Timeline came to Wanda before this film. Its first record
   here is `held`, and WandaVision will bring the rest.
 
+Left out when Thor: Love and Thunder was tagged (0.11.5):
+
+- **Named in a cast list, and placed by no source we could read**: Yakan, the ruler of Indigarr; Dwayne, a Kronan; Elaine Foster in a
+  flashback; Erik Selvig; Darryl Jacobson, the tour guide; Miek; and the gods of Omnipotence City other than Zeus (Bast, Jademurai,
+  Minerva, the Fur God, Dionysus and Ninny of the Nonny). Wikipedia lists them; its plot names none of them in a scene. The Guardians
+  of the Galaxy are in the cast too, and the plot says only "the team", so each of them is `unknown` in `film-thor-love-and-thunder-2022/indigarr`.
+- **People made up inside the story**: the actors of New Asgard's play, whose parts are Loki, Odin, Thor and Hela.
+- **Nameless here**: Gorr's people and his world, the army on Indigarr, the children Gorr takes (but Axl, who is named in the scene at
+  Valhalla), and the monsters he makes.
+- **Not shown by any source we read**: how Zeus's thunderbolt came back to Thor from Valkyrie, how Mjolnir came to Thor after Jane's
+  death, and where Mjolnir's pieces were between Thor: Ragnarok and this film. Those records say `unknown`, or leave the gap.
+- **The Necrosword's first record**: Gorr gets it in the opening, which no source dates, and an undated part can't come first in a
+  chain, so its record starts at Eternity's altar with `held`. The note of `film-thor-love-and-thunder-2022/gorr` says how he got it.
+
 ## Backfill through a real browser
 
 The guide to filming locations we use, and the MCU wiki, turn automated readers away. These wait for someone to read them in a
@@ -214,8 +228,11 @@ broadcast, and the Midtown Assistance Center in Atlanta, for the shelter.
 the Illuminati and their fall: `film-doctor-strange-in-the-multiverse-of-madness-2022/opening`, `film-doctor-strange-in-the-multiverse-of-madness-2022/kamar-taj`, `film-doctor-strange-in-the-multiverse-of-madness-2022/dreamwalk`, `film-doctor-strange-in-the-multiverse-of-madness-2022/sara`, `film-doctor-strange-in-the-multiverse-of-madness-2022/vishanti`, `film-doctor-strange-in-the-multiverse-of-madness-2022/ruined-world`, `film-doctor-strange-in-the-multiverse-of-madness-2022/corpse`, `film-doctor-strange-in-the-multiverse-of-madness-2022/wundagore`, `film-doctor-strange-in-the-multiverse-of-madness-2022/third-eye`, `film-doctor-strange-in-the-multiverse-of-madness-2022/clea` and `film-doctor-strange-in-the-multiverse-of-madness-2022/pizza-poppa`. The MCU location guide lists Kamar-Taj, Wundagore and other New Yorks for the film, and we
 haven't read those pages; movie-locations.com's page for it answers "not found".
 
+**Filming**, too: every part of Thor: Love and Thunder. Wikipedia says it was made at Fox Studios Australia in Sydney, with some
+filming in Centennial Park, and ties no scene to either. movie-locations.com has no page for it.
+
 **Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles), for
-Far From Home (11 roles), for Black Widow (6 roles), for Shang-Chi (8 roles), for No Way Home (7 roles) and for Multiverse of Madness (4 roles).
+Far From Home (11 roles), for Black Widow (6 roles), for Shang-Chi (8 roles), for No Way Home (7 roles), for Multiverse of Madness (4 roles) and for Love and Thunder (12 roles).
 
 ## Verify first-hand
 

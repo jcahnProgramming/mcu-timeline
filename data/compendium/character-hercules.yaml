@@ -1,0 +1,8 @@
+id: character-hercules
+type: character
+introduced_by: film-thor-love-and-thunder-2022
+name: Hercules
+description: A son of Zeus.
+emblem: { monogram: HRC }
+played_by: Brett Goldstein
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Hercules }

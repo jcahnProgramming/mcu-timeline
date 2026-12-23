@@ -1,0 +1,20 @@
+id: character-gorr
+type: character
+introduced_by: film-thor-love-and-thunder-2022
+name: Gorr
+aliases: [Gorr the God Butcher]
+description: A man from a dying people who swears to kill every god.
+played_by: Christian Bale
+source: { ref: source-wikipedia-love-and-thunder, locator: Cast }
+bio:
+  - revealed_by: film-thor-love-and-thunder-2022
+    text: >-
+      Gorr and his daughter {Love|character-love} are the last of their people, starving in a desert. She dies while
+      the god he prays to, {Rapu|character-rapu}, does nothing. When Rapu mocks him, Gorr kills him with
+      {the Necrosword|item-necrosword}, and the sword's power comes with a curse that is slowly killing him.
+    source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+  - revealed_by: film-thor-love-and-thunder-2022
+    text: >-
+      At the end, in {the realm of Eternity|story-place-eternitys-realm}, he wishes for his daughter back instead of the
+      death of the gods. He dies of the curse, and asks Thor to look after her.
+    source: { ref: source-wikipedia-love-and-thunder, locator: Plot }

@@ -1,0 +1,7 @@
+id: item-zeuss-thunderbolt
+type: item
+introduced_by: film-thor-love-and-thunder-2022
+name: Zeus's thunderbolt
+aliases: [Thunderbolt]
+description: The god Zeus's weapon, a bolt of lightning he can throw.
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Zeus }

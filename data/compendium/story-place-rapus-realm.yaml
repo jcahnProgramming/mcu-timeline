@@ -1,0 +1,6 @@
+id: story-place-rapus-realm
+type: place
+introduced_by: film-thor-love-and-thunder-2022
+name: Rapu's realm
+description: The lush land where the god Rapu lives, beside the desert where his people starve.
+source: { ref: source-wikipedia-love-and-thunder, locator: Plot }

@@ -1,0 +1,326 @@
+id: film-thor-love-and-thunder-2022
+name: "Thor: Love and Thunder"
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2022-07-08
+runtime_minutes: 119
+where_to_stream: [Disney+]
+story_order:
+  key: 61000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+note: >-
+  Marvel's timeline book puts the film in fall 2025. Wikipedia's article on the film says it is set "around 2024", eight years
+  after Thor and Jane parted, and its article on Thor dates the fight on Indigarr to 2024. The book is Marvel's own, so we use it.
+  Gorr's story at the start has no year in any source we read.
+segments:
+  - id: film-thor-love-and-thunder-2022/gorr
+    name: '{Gorr|character-gorr} kills his god with {the Necrosword|item-necrosword}'
+    universe: universe-earth-616
+    when: { undated: true }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-love-and-thunder }
+    note: >-
+      Gorr and his daughter {Love|character-love}, the last of their people, are starving in a desert, and she dies. The sword
+      leads him to the lush home of their god, {Rapu|character-rapu}, who mocks him. When Gorr turns on him, the sword offers
+      itself, and Gorr kills Rapu with it and swears to kill every god. Its power brings a curse that is slowly killing him.
+      No source we read says when this is, or names his world. Wikipedia's list of the MCU's features says Gorr took the sword
+      from its dead owner; the plot says it offered itself, and we follow the plot. The sword's record starts at the altar of
+      Eternity: an undated part can't come before a dated one in its chain.
+    facts_source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    appears:
+      - { id: character-gorr, type: lead }
+      - { id: character-love, type: supporting }
+      - { id: character-rapu, type: supporting }
+      - { id: item-necrosword, type: supporting }
+      - { id: story-place-rapus-realm, type: supporting }
+    events:
+      - { who: character-love, kind: dies, text: She dies of hunger and thirst in the desert. }
+      - { who: character-rapu, kind: dies, text: Gorr kills him with the sword. }
+      - { who: character-gorr, kind: becomes, text: "He swears to kill every god, and the sword's curse starts to kill him." }
+    locations:
+      - { who: character-gorr, place: story-place-rapus-realm }
+      - { who: character-rapu, place: story-place-rapus-realm }
+    filming: &unfound { unknown: true, note: "Wikipedia says the film was made at Fox Studios Australia in Sydney, and ties no scene to it. movie-locations.com has no page for it." }
+
+  - id: film-thor-love-and-thunder-2022/indigarr
+    name: '{Thor|character-thor} leaves {the Guardians|group-guardians-of-the-galaxy}'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 319–323, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Thor has been travelling with the Guardians of the Galaxy since the war with Thanos, and they fight an army on
+      {Indigarr|story-place-indigarr}. When a call for help comes from {Sif|character-sif}, he parts from them.
+      Wikipedia's list of teams says instead that he leaves to find out who is killing gods; we follow the plot.
+      The Guardians' actors are in the cast list, and the plot names none of them, so their parts are unknown.
+    facts_source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: group-guardians-of-the-galaxy, type: supporting }
+      - { id: story-place-indigarr, type: supporting, source: { ref: source-wikipedia-mcu-thor, locator: Fighting Gorr the God Butcher and beyond } }
+      - { id: character-sif, type: mentioned }
+      - { id: character-star-lord, type: unknown, source: { ref: source-wikipedia-love-and-thunder, locator: Cast } }
+      - { id: character-nebula/616, type: unknown, source: { ref: source-wikipedia-love-and-thunder, locator: Cast } }
+      - { id: character-drax, type: unknown, source: { ref: source-wikipedia-love-and-thunder, locator: Cast } }
+      - { id: character-mantis, type: unknown, source: { ref: source-wikipedia-love-and-thunder, locator: Cast } }
+      - { id: character-kraglin, type: unknown, source: { ref: source-wikipedia-love-and-thunder, locator: Cast } }
+      - { id: character-baby-groot, type: unknown, source: { ref: source-wikipedia-love-and-thunder, locator: Cast } }
+      - { id: character-rocket, type: unknown, source: { ref: source-wikipedia-love-and-thunder, locator: Cast } }
+    membership:
+      - { who: character-thor, group: group-guardians-of-the-galaxy, how: left }
+    locations:
+      - { who: character-thor, place: story-place-indigarr, source: { ref: source-wikipedia-mcu-thor, locator: Fighting Gorr the God Butcher and beyond } }
+    filming: *unfound
+
+  - id: film-thor-love-and-thunder-2022/sif
+    name: '{Thor|character-thor} finds {Sif|character-sif} wounded'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 319–323, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Sif is badly hurt. She warns him that {Gorr|character-gorr}, who is killing gods, means to strike
+      {New Asgard|story-place-new-asgard} next.
+    facts_source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-sif, type: supporting }
+      - { id: character-gorr, type: mentioned }
+      - { id: story-place-new-asgard, type: mentioned }
+    filming: *unfound
+
+  - id: film-thor-love-and-thunder-2022/jane
+    name: '{Mjolnir|item-mjolnir} mends itself for {Jane Foster|character-jane-foster}'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 319–323, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Jane has cancer, and treatment has failed. {Darcy Lewis|character-darcy-lewis} suggests
+      {New Asgard|story-place-new-asgard}, and Jane goes there hoping the hammer, broken years ago by Hela, can heal her. Its
+      pieces come back together and bond to her: long ago Thor asked it, without knowing what he did, to protect her.
+    facts_source: { ref: source-wikipedia-jane-foster, locator: Cancer and Mighty Thor }
+    appears:
+      - { id: character-jane-foster, type: lead }
+      - { id: item-mjolnir, type: supporting }
+      - { id: character-darcy-lewis, type: unknown, source: { ref: source-wikipedia-jane-foster, locator: Cancer and Mighty Thor } }
+      - { id: story-place-new-asgard, type: supporting }
+    events:
+      - { who: character-jane-foster, kind: becomes, text: "With the hammer she becomes the Mighty Thor, though it stops her body fighting the cancer." }
+    custody:
+      - { item: item-mjolnir, holder: character-jane-foster, how: restored, from: nobody, text: "Its pieces, in New Asgard, join together again for her.", source: { ref: source-wikipedia-mcu-thor, locator: Mjolnir and Stormbreaker } }
+    locations:
+      - { who: character-jane-foster, place: story-place-new-asgard }
+      - { who: item-mjolnir, place: story-place-new-asgard }
+    filming: *unfound
+
+  - id: film-thor-love-and-thunder-2022/new-asgard
+    name: '{Gorr|character-gorr} takes the children of {New Asgard|story-place-new-asgard}'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 319–323, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Thor|character-thor} arrives as Gorr attacks, and is startled to find {Jane|character-jane-foster} fighting with
+      {Mjolnir|item-mjolnir}. With {Valkyrie|character-valkyrie}, the town's ruler, and {Korg|character-korg} they fight him off,
+      but he gets away with many of its children and shuts them in {the Shadow Realm|story-place-shadow-realm}.
+    facts_source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    appears:
+      - { id: character-gorr, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-jane-foster, type: lead }
+      - { id: character-valkyrie, type: supporting }
+      - { id: character-korg, type: supporting }
+      - { id: item-mjolnir, type: supporting }
+      - { id: story-place-shadow-realm, type: mentioned }
+      - { id: story-place-new-asgard, type: supporting }
+    custody:
+      - { item: item-mjolnir, holder: character-jane-foster, how: kept, text: She fights Gorr with it. }
+    locations:
+      - { who: character-thor, place: story-place-new-asgard }
+      - { who: character-jane-foster, place: story-place-new-asgard }
+      - { who: character-valkyrie, place: story-place-new-asgard }
+      - { who: character-korg, place: story-place-new-asgard }
+      - { who: character-gorr, place: story-place-new-asgard }
+    filming: *unfound
+
+  - id: film-thor-love-and-thunder-2022/omnipotence-city
+    name: '{Zeus|character-zeus} refuses to help against Gorr'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 319–323, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Thor|character-thor}, {Jane|character-jane-foster}, {Valkyrie|character-valkyrie} and {Korg|character-korg} go to
+      {Omnipotence City|story-place-omnipotence-city} to ask the gods for an army. Zeus thinks they are safe there, and has the
+      four seized. When he breaks Korg's body, Thor throws {Zeus's thunderbolt|item-zeuss-thunderbolt} back through him, and
+      Valkyrie takes it as they escape. On the way, Jane tells Thor she is ill. Zeus seems to be killed; he isn't, as the
+      mid-credits scene shows.
+    facts_source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    appears:
+      - { id: character-zeus, type: cameo, source: { ref: source-wikipedia-love-and-thunder, locator: Production } }
+      - { id: character-thor, type: lead }
+      - { id: character-jane-foster, type: lead }
+      - { id: character-valkyrie, type: supporting }
+      - { id: character-korg, type: supporting }
+      - { id: item-zeuss-thunderbolt, type: supporting }
+      - { id: story-place-omnipotence-city, type: supporting }
+      - { id: item-mjolnir, type: supporting, source: { ref: source-wikipedia-mcu-thor, locator: Fighting Gorr the God Butcher and beyond } }
+    custody:
+      - { item: item-zeuss-thunderbolt, holder: character-zeus, how: held, text: He turns it on them. }
+      - { item: item-zeuss-thunderbolt, holder: character-valkyrie, how: taken, from: character-zeus, text: "Thor throws it back through Zeus, and Valkyrie takes it as they flee.", source: { ref: source-wikipedia-mcu-characters-m-z, locator: Zeus } }
+    locations:
+      - { who: character-thor, place: story-place-omnipotence-city }
+      - { who: character-jane-foster, place: story-place-omnipotence-city }
+      - { who: character-valkyrie, place: story-place-omnipotence-city }
+      - { who: character-korg, place: story-place-omnipotence-city }
+      - { who: character-zeus, place: story-place-omnipotence-city }
+    filming: *unfound
+
+  - id: film-thor-love-and-thunder-2022/shadow-realm
+    name: '{Gorr|character-gorr} takes {Stormbreaker|item-stormbreaker} from Thor'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 319–323, via: source-wikipedia-mcu-timeline }
+    note: >-
+      In {the Shadow Realm|story-place-shadow-realm} the children are nowhere to be found. {Jane|character-jane-foster} reads
+      old drawings that show the axe can open the way to {Eternity|character-eternity}, a being who grants one wish, and she
+      throws it far away. When Gorr threatens her, {Thor|character-thor} calls the axe back to his hand, and Gorr takes it,
+      wounding {Valkyrie|character-valkyrie}. Jane collapses.
+    facts_source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    appears:
+      - { id: character-gorr, type: lead }
+      - { id: character-thor, type: lead }
+      - { id: character-jane-foster, type: lead }
+      - { id: character-valkyrie, type: supporting }
+      - { id: item-stormbreaker, type: supporting }
+      - { id: story-place-shadow-realm, type: supporting }
+      - { id: character-eternity, type: mentioned }
+    custody:
+      - { item: item-stormbreaker, holder: nobody, how: lost, from: character-jane-foster, text: She throws it away so that Gorr can't use it. }
+      - { item: item-stormbreaker, holder: character-thor, how: found, from: nobody, text: He calls it back to his hand. }
+      - { item: item-stormbreaker, holder: character-gorr, how: taken, from: character-thor, text: Gorr seizes it. }
+    locations:
+      - { who: character-thor, place: story-place-shadow-realm }
+      - { who: character-jane-foster, place: story-place-shadow-realm }
+      - { who: character-valkyrie, place: story-place-shadow-realm }
+      - { who: character-gorr, place: story-place-shadow-realm }
+    filming: *unfound
+
+  - id: film-thor-love-and-thunder-2022/eternity
+    name: '{Gorr|character-gorr} reaches {Eternity|character-eternity}'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 319–323, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Back in New Asgard, {Thor|character-thor} learns that each time {Jane|character-jane-foster} becomes the Mighty Thor her
+      body stops fighting the cancer. He goes alone to Eternity's altar, uses {Zeus's thunderbolt|item-zeuss-thunderbolt} to lend
+      the captive children his power, and fights Gorr. Jane comes with {Mjolnir|item-mjolnir} as Gorr is about to kill him, and
+      together they destroy {the Necrosword|item-necrosword}. In {the realm of Eternity|story-place-eternitys-realm} Thor begs
+      Gorr to wish for his daughter back instead of the gods' deaths. Jane dies in Thor's arms, Gorr wishes for
+      {Love|character-love}, and he dies of the curse, asking Thor to take care of her.
+    facts_source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-gorr, type: lead }
+      - { id: character-jane-foster, type: lead }
+      - { id: character-eternity, type: supporting }
+      - { id: character-love, type: supporting }
+      - { id: item-necrosword, type: supporting }
+      - { id: item-mjolnir, type: supporting }
+      - { id: item-stormbreaker, type: supporting, source: { ref: source-wikipedia-mcu-thor, locator: Mjolnir and Stormbreaker } }
+      - { id: item-zeuss-thunderbolt, type: supporting }
+      - { id: story-place-eternitys-realm, type: supporting }
+    events:
+      - { who: character-jane-foster, kind: dies, text: She dies in Thor's arms. }
+      - { who: character-love, kind: returns, text: Eternity grants Gorr's wish and brings her back. }
+      - { who: character-gorr, kind: dies, text: "The curse kills him, once he has his daughter back." }
+    custody:
+      - { item: item-zeuss-thunderbolt, holder: character-thor, how: unknown, text: "He uses it at the altar. No source we read says how it came back to him from Valkyrie." }
+      - { item: item-mjolnir, holder: character-jane-foster, how: held, text: She comes to save Thor with it. }
+      - { item: item-necrosword, holder: character-gorr, how: held, text: He has had it since he killed his god. }
+      - { item: item-necrosword, holder: nobody, how: destroyed, from: character-gorr, text: Thor and Jane break it together. }
+      - { item: item-stormbreaker, holder: character-love, how: given, from: character-gorr, text: "Gorr gives it to his daughter.", source: { ref: source-wikipedia-mcu-thor, locator: Mjolnir and Stormbreaker } }
+    locations:
+      - { who: character-thor, place: story-place-eternitys-realm }
+      - { who: character-gorr, place: story-place-eternitys-realm }
+      - { who: character-jane-foster, place: story-place-eternitys-realm }
+      - { who: character-love, place: story-place-eternitys-realm }
+    filming: *unfound
+
+  - id: film-thor-love-and-thunder-2022/love
+    name: '{Thor|character-thor} brings up {Love|character-love}'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 319–323, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The children come home to {New Asgard|story-place-new-asgard}, where {Valkyrie|character-valkyrie} and
+      {Sif|character-sif} train them, and a monument goes up to {Jane Foster|character-jane-foster}. Thor adopts Gorr's
+      daughter. He fights with {Mjolnir|item-mjolnir} again, and she with {Stormbreaker|item-stormbreaker}.
+    facts_source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    appears:
+      - { id: character-thor, type: lead }
+      - { id: character-love, type: supporting }
+      - { id: character-valkyrie, type: supporting }
+      - { id: character-sif, type: supporting }
+      - { id: character-jane-foster, type: mentioned }
+      - { id: item-mjolnir, type: supporting }
+      - { id: item-stormbreaker, type: supporting }
+      - { id: story-place-new-asgard, type: supporting }
+    custody:
+      - { item: item-mjolnir, holder: character-thor, how: unknown, text: "He wields it again. No source we read says how it came to him." }
+      - { item: item-stormbreaker, holder: character-love, how: kept, text: She wields it. }
+    locations:
+      - { who: character-thor, place: story-place-new-asgard }
+      - { who: character-love, place: story-place-new-asgard }
+    filming: *unfound
+
+  - id: film-thor-love-and-thunder-2022/hercules
+    name: '{Zeus|character-zeus} sends {Hercules|character-hercules} after Thor (mid-credits)'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    note: >-
+      Zeus is alive, recovering in {Omnipotence City|story-place-omnipotence-city}. He sends his son to kill
+      {Thor|character-thor} in revenge. No source we read dates the scene. Zeus is healing from the fight, so we put it in the
+      film's own year, as the timeline book gives it.
+    facts_source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    appears:
+      - { id: character-zeus, type: cameo, source: { ref: source-wikipedia-love-and-thunder, locator: Production } }
+      - { id: character-hercules, type: cameo, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Hercules } }
+      - { id: character-thor, type: mentioned }
+      - { id: story-place-omnipotence-city, type: supporting }
+    locations:
+      - { who: character-zeus, place: story-place-omnipotence-city }
+      - { who: character-hercules, place: story-place-omnipotence-city }
+    filming: *unfound
+
+  - id: film-thor-love-and-thunder-2022/valhalla
+    name: '{Jane Foster|character-jane-foster} at the gates of {Valhalla|story-place-valhalla} (post-credits)'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-love-and-thunder, locator: Plot }
+    note: >-
+      After her death, Jane arrives at Valhalla, where {Heimdall|character-heimdall} welcomes her and thanks her for helping
+      to save {his son|character-axl}. No source we read dates the scene. It follows her death, so we put it in the film's own
+      year, as the timeline book gives it.
+    facts_source: { ref: source-wikipedia-jane-foster, locator: Death }
+    appears:
+      - { id: character-jane-foster, type: lead }
+      - { id: character-heimdall, type: guest, source: { ref: source-wikipedia-love-and-thunder, locator: Cast } }
+      - { id: character-axl, type: mentioned }
+      - { id: story-place-valhalla, type: supporting }
+    locations:
+      - { who: character-jane-foster, place: story-place-valhalla }
+      - { who: character-heimdall, place: story-place-valhalla }
+    filming: *unfound

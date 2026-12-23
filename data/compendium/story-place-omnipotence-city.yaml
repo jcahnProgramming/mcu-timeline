@@ -1,0 +1,6 @@
+id: story-place-omnipotence-city
+type: place
+introduced_by: film-thor-love-and-thunder-2022
+name: Omnipotence City
+description: A golden city where gods from across the universe gather, by invitation only.
+source: { ref: source-wikipedia-mcu-features, locator: Omnipotence City }

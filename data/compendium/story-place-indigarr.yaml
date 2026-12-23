@@ -1,0 +1,6 @@
+id: story-place-indigarr
+type: place
+introduced_by: film-thor-love-and-thunder-2022
+name: Indigarr
+description: A planet ruled by Yakan, where the Guardians of the Galaxy fight an army.
+source: { ref: source-wikipedia-mcu-thor, locator: Fighting Gorr the God Butcher and beyond }

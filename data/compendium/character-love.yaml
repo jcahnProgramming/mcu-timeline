@@ -1,0 +1,7 @@
+id: character-love
+type: character
+introduced_by: film-thor-love-and-thunder-2022
+name: Love
+description: Gorr's young daughter.
+played_by: India Rose Hemsworth
+source: { ref: source-wikipedia-love-and-thunder, locator: Cast }

@@ -1,0 +1,7 @@
+id: character-rapu
+type: character
+introduced_by: film-thor-love-and-thunder-2022
+name: Rapu
+description: The god of Gorr's people, who lives in a green land of his own.
+played_by: Jonathan Brugh
+source: { ref: source-wikipedia-love-and-thunder, locator: Cast }
