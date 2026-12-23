@@ -135,6 +135,14 @@ Left out when Shang-Chi and the Legend of the Ten Rings was tagged (0.11.5):
 - **Not shown by any source we read**: Razor Fist and Death Dealer after the battle at Ta Lo, and where the mid-credits scene is: Wikipedia
   says Wong calls them to Kamar-Taj; other accounts say the Sanctum in New York.
 
+Left out when Werewolf by Night was tagged (0.11.5):
+
+- **Nameless roles**: the narrator, the flaming tuba player and Verussa's guards.
+- **Not shown by any source we read**: which hunter dies when. Wikipedia's plot says Elsa kills one in the maze, Ted another, and Elsa
+  the last two, without naming them, so Jovan, Azarel, Liorn and Barasso have no `dies`. How the Bloodstone came to be set in Ted, and
+  how Verussa got it back from Elsa, are not told either: those records say `unknown`.
+- **Ulysses Bloodstone and Billy Swan** are `unknown`: the cast list puts them there, and the plot doesn't say in which scene.
+
 ## Backfill through a real browser
 
 The guide to filming locations we use, and the MCU wiki, turn automated readers away. These wait for someone to read them in a
@@ -165,6 +173,9 @@ other Black Widow scene rests on Wikipedia or on Screen Rant's list of locations
 Wikipedia says the film was made at Fox Studios Australia, now Disney Studios Australia, in Sydney and around New South Wales, that Ta Lo
 was a set by a reservoir outside Sydney, and that the crew filmed in Russian Hill, Noe Valley, Nob Hill, Fisherman's Wharf and
 Ghirardelli Square in San Francisco, but ties none of these to a scene. An aggregator names Prospect Reservoir for Ta Lo, unchecked.
+
+**Filming**, too: every part of Werewolf by Night. Wikipedia says it was made at Trilith Studios in Atlanta (`place-trilith-studios`)
+and ties no scene to it.
 
 **Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles), for
 Far From Home (11 roles), for Black Widow (6 roles) and for Shang-Chi (8 roles).

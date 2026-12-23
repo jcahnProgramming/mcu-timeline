@@ -1,0 +1,7 @@
+id: item-bloodstone
+type: item
+name: The Bloodstone
+description: A red gem that the Bloodstone family owns, which gives whoever wields it more strength and a longer life.
+introduced_by: special-werewolf-by-night-2022
+source: { ref: source-wikipedia-mcu-features, locator: Bloodstone }
+related: [character-ulysses-bloodstone, character-elsa-bloodstone]

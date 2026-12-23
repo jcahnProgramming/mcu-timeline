@@ -1,0 +1,8 @@
+id: character-billy-swan
+type: character
+name: Billy Swan
+description: The Bloodstone family's servant.
+played_by: Al Hamacher
+introduced_by: special-werewolf-by-night-2022
+source: { ref: source-wikipedia-werewolf-by-night, locator: Cast }
+related: [story-place-bloodstone-manor]

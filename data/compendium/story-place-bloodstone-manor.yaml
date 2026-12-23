@@ -1,0 +1,7 @@
+id: story-place-bloodstone-manor
+type: place
+name: Bloodstone Manor
+description: The Bloodstone family's house, with a maze in its grounds for hunting monsters.
+introduced_by: special-werewolf-by-night-2022
+source: { ref: source-wikipedia-werewolf-by-night, locator: Plot }
+related: [character-verussa-bloodstone, character-elsa-bloodstone]

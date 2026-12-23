@@ -1,0 +1,9 @@
+id: character-elsa-bloodstone
+type: character
+name: Elsa Bloodstone
+description: The estranged daughter of a family of monster hunters, who dislikes its ways.
+played_by: Laura Donnelly
+emblem: { monogram: ELB }
+introduced_by: special-werewolf-by-night-2022
+source: { ref: source-wikipedia-werewolf-by-night, locator: Cast }
+related: [character-ulysses-bloodstone, character-verussa-bloodstone, item-bloodstone, story-place-bloodstone-manor]

@@ -1,0 +1,8 @@
+id: character-liorn
+type: character
+name: Liorn
+description: One of the monster hunters called to Bloodstone Manor for the hunt.
+played_by: Leonardo Nam
+introduced_by: special-werewolf-by-night-2022
+source: { ref: source-wikipedia-werewolf-by-night, locator: Cast }
+related: [story-place-bloodstone-manor]

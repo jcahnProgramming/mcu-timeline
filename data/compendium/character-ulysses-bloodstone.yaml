@@ -1,0 +1,8 @@
+id: character-ulysses-bloodstone
+type: character
+name: Ulysses Bloodstone
+description: A great monster hunter, Elsa's father, the first to wield the Bloodstone.
+played_by: Richard Dixon (voice)
+introduced_by: special-werewolf-by-night-2022
+source: { ref: source-wikipedia-werewolf-by-night, locator: Cast }
+related: [character-elsa-bloodstone, character-verussa-bloodstone, item-bloodstone]

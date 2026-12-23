@@ -1,0 +1,9 @@
+id: character-barasso
+type: character
+name: Barasso
+description: One of the monster hunters called to Bloodstone Manor for the hunt.
+played_by: Daniel J. Watts
+emblem: { monogram: BS }
+introduced_by: special-werewolf-by-night-2022
+source: { ref: source-wikipedia-werewolf-by-night, locator: Cast }
+related: [story-place-bloodstone-manor]

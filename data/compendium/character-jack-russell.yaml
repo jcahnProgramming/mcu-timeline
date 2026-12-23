@@ -1,0 +1,9 @@
+id: character-jack-russell
+type: character
+name: Jack Russell
+aliases: [Werewolf by Night]
+description: A monster hunter with a curse that turns him into a werewolf.
+played_by: Gael García Bernal
+introduced_by: special-werewolf-by-night-2022
+source: { ref: source-wikipedia-werewolf-by-night, locator: Cast }
+related: [character-man-thing, character-elsa-bloodstone]

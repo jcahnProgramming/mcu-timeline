@@ -717,3 +717,8 @@
   name: "Wikipedia: Ten Rings (organization)"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Ten_Rings_(organization)
+
+- id: source-wikipedia-werewolf-by-night
+  name: "Wikipedia: Werewolf by Night (TV special)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Werewolf_by_Night_(TV_special)

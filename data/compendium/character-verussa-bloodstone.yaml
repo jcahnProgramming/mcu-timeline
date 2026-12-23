@@ -1,0 +1,8 @@
+id: character-verussa-bloodstone
+type: character
+name: Verussa Bloodstone
+description: Ulysses Bloodstone's widow and Elsa's stepmother, who leads a secret circle of monster hunters.
+played_by: Harriet Sansom Harris
+introduced_by: special-werewolf-by-night-2022
+source: { ref: source-wikipedia-werewolf-by-night, locator: Cast }
+related: [character-ulysses-bloodstone, character-elsa-bloodstone, story-place-bloodstone-manor]

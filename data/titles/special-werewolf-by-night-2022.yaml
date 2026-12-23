@@ -1,0 +1,144 @@
+id: special-werewolf-by-night-2022
+name: Werewolf by Night
+kind: special
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2022-10-07
+runtime_minutes: 53
+where_to_stream: [Disney+]
+story_order:
+  key: 63000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+note: >-
+  Wikipedia says it shares continuity with the films and series, and its makers say it happens "around the time" of the other
+  characters, without saying where. It is set in the Sacred Timeline because the timeline book and Disney+ both place it among
+  them.
+segments:
+  - id: special-werewolf-by-night-2022/gathering
+    name: Monster hunters gather at Bloodstone Manor
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 324, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Ulysses Bloodstone|character-ulysses-bloodstone}, a great hunter of monsters, is dead. His widow
+      {Verussa|character-verussa-bloodstone} calls five hunters, {Jack Russell|character-jack-russell} among them, to
+      {Bloodstone Manor|story-place-bloodstone-manor} for a hunt: whoever wins will wield {the Bloodstone|item-bloodstone}.
+      His daughter {Elsa|character-elsa-bloodstone}, long gone from the family, comes to take part, though Verussa warns her
+      off. Ulysses is now a corpse that talks. A picture of {the Avengers|group-avengers} is in the narration at the start.
+    facts_source: { ref: source-wikipedia-werewolf-by-night, locator: Plot }
+    appears:
+      - { id: character-jack-russell, type: lead }
+      - { id: character-elsa-bloodstone, type: lead }
+      - { id: character-verussa-bloodstone, type: supporting }
+      - { id: story-place-bloodstone-manor, type: supporting }
+      - { id: item-bloodstone, type: supporting }
+      - { id: character-ulysses-bloodstone, type: unknown, source: { ref: source-wikipedia-werewolf-by-night, locator: Cast } }
+      - { id: character-billy-swan, type: unknown, source: { ref: source-wikipedia-werewolf-by-night, locator: Cast } }
+      - { id: character-jovan, type: guest, source: { ref: source-wikipedia-werewolf-by-night, locator: Cast } }
+      - { id: character-azarel, type: guest, source: { ref: source-wikipedia-werewolf-by-night, locator: Cast } }
+      - { id: character-liorn, type: guest, source: { ref: source-wikipedia-werewolf-by-night, locator: Cast } }
+      - { id: character-barasso, type: guest, source: { ref: source-wikipedia-werewolf-by-night, locator: Cast } }
+      - { id: group-avengers, type: mentioned, source: { ref: source-wikipedia-werewolf-by-night, locator: Production } }
+    locations:
+      - { who: character-jack-russell, place: story-place-bloodstone-manor }
+      - { who: character-elsa-bloodstone, place: story-place-bloodstone-manor }
+      - { who: character-verussa-bloodstone, place: story-place-bloodstone-manor }
+    filming: { unknown: true, note: "Wikipedia says the special was made at Trilith Studios in Atlanta, and ties no scene to it." }
+
+  - id: special-werewolf-by-night-2022/maze
+    name: The hunt in the maze
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 324, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The quarry in the maze is a captured monster with {the Bloodstone|item-bloodstone} set in its body: {Ted|character-man-thing},
+      a friend {Jack|character-jack-russell} came to rescue. {Elsa|character-elsa-bloodstone} kills one of the other hunters.
+      Jack finds her hiding in a mausoleum, and they agree to free Ted together and get her the Bloodstone. Wikipedia doesn't
+      say which hunter dies.
+    facts_source: { ref: source-wikipedia-werewolf-by-night, locator: Plot }
+    appears:
+      - { id: character-jack-russell, type: lead }
+      - { id: character-elsa-bloodstone, type: lead }
+      - { id: character-man-thing, type: supporting }
+      - { id: item-bloodstone, type: supporting }
+      - { id: story-place-bloodstone-manor, type: supporting }
+      - { id: character-jovan, type: guest, source: { ref: source-wikipedia-werewolf-by-night, locator: Cast } }
+      - { id: character-azarel, type: guest, source: { ref: source-wikipedia-werewolf-by-night, locator: Cast } }
+      - { id: character-liorn, type: guest, source: { ref: source-wikipedia-werewolf-by-night, locator: Cast } }
+      - { id: character-barasso, type: guest, source: { ref: source-wikipedia-werewolf-by-night, locator: Cast } }
+    custody:
+      - { item: item-bloodstone, holder: character-man-thing, how: unknown, text: It has been set in Ted's body for the hunt. }
+    filming: { unknown: true, note: "Wikipedia says the special was made at Trilith Studios in Atlanta, and ties no scene to it." }
+
+  - id: special-werewolf-by-night-2022/escape
+    name: Ted gets out of the maze
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 324, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Ted|character-man-thing} kills another hunter. {Jack|character-jack-russell} breaks through the maze's outer wall, and
+      {Elsa|character-elsa-bloodstone} takes {the Bloodstone|item-bloodstone} out of Ted, who runs into the forest. The stone
+      reacts violently when Jack touches it: he is a monster too. {Verussa|character-verussa-bloodstone} and the hunters
+      left arrive.
+    facts_source: { ref: source-wikipedia-werewolf-by-night, locator: Plot }
+    appears:
+      - { id: character-jack-russell, type: lead }
+      - { id: character-elsa-bloodstone, type: lead }
+      - { id: character-man-thing, type: supporting }
+      - { id: character-verussa-bloodstone, type: supporting }
+      - { id: item-bloodstone, type: supporting }
+    custody:
+      - { item: item-bloodstone, holder: character-elsa-bloodstone, how: taken, from: character-man-thing, text: Elsa takes the stone out of Ted. }
+    filming: { unknown: true, note: "Wikipedia says the special was made at Trilith Studios in Atlanta, and ties no scene to it." }
+
+  - id: special-werewolf-by-night-2022/werewolf
+    name: Verussa turns the Bloodstone on Jack
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 324, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Verussa|character-verussa-bloodstone} cages {Jack|character-jack-russell} and {Elsa|character-elsa-bloodstone}, and uses
+      {the Bloodstone|item-bloodstone} to turn Jack into a werewolf, meaning him to kill Elsa. He breaks out and kills her guards.
+      Elsa gets free, kills the last two hunters and stops Verussa killing the werewolf, who spares Elsa when he knows her, and
+      leaves. Verussa tries to shoot Elsa and is burned to death by {Ted|character-man-thing}. Elsa takes over
+      {the manor|story-place-bloodstone-manor} and the stone. Wikipedia's plot says Ted kills Verussa; its page on the MCU's
+      artifacts says the werewolf does. We follow the plot.
+    facts_source: { ref: source-wikipedia-werewolf-by-night, locator: Plot }
+    appears:
+      - { id: character-jack-russell, type: lead }
+      - { id: character-elsa-bloodstone, type: lead }
+      - { id: character-verussa-bloodstone, type: supporting }
+      - { id: character-man-thing, type: supporting }
+      - { id: item-bloodstone, type: supporting }
+      - { id: story-place-bloodstone-manor, type: supporting }
+    events:
+      - { who: character-jack-russell, kind: becomes, text: The Bloodstone forces him into his werewolf form. }
+      - { who: character-verussa-bloodstone, kind: dies, text: Ted burns her to death as she tries to shoot Elsa. }
+    custody:
+      - { item: item-bloodstone, holder: character-verussa-bloodstone, how: unknown, text: Verussa has the stone when she turns it on Jack. }
+      - { item: item-bloodstone, holder: character-elsa-bloodstone, how: taken, from: character-verussa-bloodstone, text: "With Verussa dead, Elsa takes the stone, and the manor." }
+    filming: { unknown: true, note: "Wikipedia says the special was made at Trilith Studios in Atlanta, and ties no scene to it." }
+
+  - id: special-werewolf-by-night-2022/morning
+    name: Jack wakes in the forest
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Fall 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 324, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The next day {Jack|character-jack-russell} wakes in the forest as a man, with {Ted|character-man-thing} watching over him,
+      and is glad to hear {Elsa|character-elsa-bloodstone} is safe.
+    facts_source: { ref: source-wikipedia-werewolf-by-night, locator: Plot }
+    appears:
+      - { id: character-jack-russell, type: lead }
+      - { id: character-man-thing, type: supporting }
+      - { id: character-elsa-bloodstone, type: mentioned }
+    filming: { unknown: true, note: "Wikipedia says the special was made at Trilith Studios in Atlanta, and ties no scene to it." }

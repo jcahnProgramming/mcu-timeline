@@ -1,0 +1,9 @@
+id: character-man-thing
+type: character
+name: Man-Thing
+aliases: [Ted]
+description: A huge creature of the swamp, and Jack Russell's friend.
+played_by: Carey Jones (motion capture)
+introduced_by: special-werewolf-by-night-2022
+source: { ref: source-wikipedia-werewolf-by-night, locator: Cast }
+related: [character-jack-russell]
