@@ -24,3 +24,15 @@ type Placement = 'official' | 'fan-placed' | 'disputed'
 export const placementName = (placement: Placement) => TERMS[placement][0]
 /** How a placement is drawn. A disputed one looks fan-placed: it is not Marvel's date either. Its word says which it is. */
 export const placementLook = (placement: Placement): 'official' | 'fan-placed' => (placement === 'official' ? 'official' : 'fan-placed')
+/**
+ * For parts drawn as one: their word when they share it, or else how many are official, such as "3 of 9 official". Drawn
+ * fan-placed unless every one is official, so it never looks surer than its parts.
+ */
+export function placementOfMany(placements: Placement[]): { name: string; look: 'official' | 'fan-placed' } {
+  const official = placements.filter((placement) => placement === 'official').length
+  const same = placements.every((placement) => placement === placements[0])
+  return {
+    name: same ? placementName(placements[0]!) : `${official} of ${placements.length} official`,
+    look: official === placements.length ? 'official' : 'fan-placed',
+  }
+}

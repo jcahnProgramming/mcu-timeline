@@ -33,6 +33,7 @@ export function CalmKey({ spine }: { spine: boolean }) {
             <li><span className="calm-bar" />One segment. The number under a year is how many it has</li>
             <li><span className="calm-bar calm-fan-placed" />Fan-placed or disputed: not Marvel’s date</li>
             <li><span className="calm-bar calm-approximate" />Approximate: somewhere in this window</li>
+            <li><span className="calm-bar calm-bar-group"><span className="mono">3</span></span>Parts of one title, where a year is full. Open the year to see each</li>
             <li><span className="calm-band">1943–1945</span>A long story, over every year it is in</li>
           </>
         )}

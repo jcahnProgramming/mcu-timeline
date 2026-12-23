@@ -107,8 +107,13 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 - A count of none is a word ("No segments"), and counts use `--f-mono`. The body font's slashed 0 reads as a 6.
 - A range under 44 px wide is drawn as end caps at its real dates and always keeps its years beside it.
 - Marks never overlap. When a lane is full, labels are cut short, then go, then parts of one title are drawn as one mark: a count
-  in a frame for one exact year, or a bar or window over several, approximate if any part is. Only then is anything counted in a
-  "+N". A part with a crossover line is never grouped. Zooming in lays it out again, so a group opens into its parts. A test checks this.
+  in a frame for one exact year, or a bar or window over several, approximate if any part is. Where it is still full, every part of
+  a title that starts in that stretch is one mark, then labels there give way, single parts' first. Only then is anything counted in
+  a "+N". A part with a crossover line is never grouped. Zooming in lays it out again, so a group opens into its parts.
+- **The calm view groups the same way** (`gatherByTitle` in `calm.ts`): a closed year's bars, and the open year's rows, which go to the
+  lanes that have something. A title's parts are one bar or row, the biggest title first, only until they fit.
+- `tests/density.test.ts` counts what each era and scale hides behind a "+N" at first, at every width and with any universes, and
+  fails past 3 in a year. `node tests/fixtures/hidden-parts.ts` prints the table. Measure a new view there too.
 - The year's highlight is drawn under the marks. Over them it takes text below 4.5:1. Dimmed text is never fainter than `--ink2`.
 - `layout.ts` and `Plot.tsx` repeat sizes from `timeline.css`. Change both together.
 - Made-up data is for tests only. `tests/fixtures/write-synthetic-data.ts` writes a large set outside the repo to measure with.

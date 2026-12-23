@@ -67,3 +67,70 @@ export const countInEra = (segments: Segment[], era: Era, isLast: boolean) =>
     return span !== null && (isLast || span.start.year < era.to) && span.end.year >= era.from
   }).length
 export const withoutYear = (segments: Segment[]) => segments.filter((segment) => spanOf(segment) === null)
+
+/** One bar or row: a part by itself, or two or more parts of one title drawn as one. */
+export type Gathered = Segment[]
+
+/**
+ * The parts in a year, with those of one title drawn as one where there is no room for each: the title with most parts first,
+ * one at a time, only until they fit in `room`. Each stays where its title's first part was. Whatever still has no room is
+ * counted, never left out without a word.
+ */
+export function gatherByTitle(segments: Segment[], room: number): { shown: Gathered[]; hidden: number } {
+  const byTitle = new Map<string, Segment[]>()
+  for (const segment of segments) byTitle.set(segment.titleId, [...(byTitle.get(segment.titleId) ?? []), segment])
+  const together = new Set<string>()
+  let count = segments.length
+  for (const [titleId, parts] of [...byTitle].sort(([, a], [, b]) => b.length - a.length)) {
+    if (count <= room || parts.length < 2) break
+    together.add(titleId)
+    count -= parts.length - 1
+  }
+  const items = segments.flatMap((segment): Gathered[] => {
+    if (!together.has(segment.titleId)) return [[segment]]
+    const parts = byTitle.get(segment.titleId)!
+    return parts[0] === segment ? [parts] : []
+  })
+  const shown = items.slice(0, Math.max(0, room))
+  return { shown, hidden: items.slice(shown.length).reduce((sum, item) => sum + item.length, 0) }
+}
+
+/** The fewest bars a closed year shows before it gathers, alone and beside other lanes, and the most it may grow to. */
+export const STACK = { alone: 8, together: 4 }
+
+/** A closed year's bars in one lane. Beside other lanes a full one may grow to the height it would have alone, never further. */
+export function stackOf(segments: Segment[], alone: boolean) {
+  const first = gatherByTitle(segments, alone ? STACK.alone : STACK.together)
+  return first.hidden > 0 && !alone ? gatherByTitle(segments, STACK.alone) : first
+}
+
+/** The rows of the open year, shared between its lanes. */
+export const OPEN_ROWS = 8
+
+/**
+ * How many rows each lane of the open year gets. A lane with nothing set then needs none, so the others have its share. Each
+ * part has a row if all fit; failing that each title, with what is left going to the fullest lanes; failing that, the rows
+ * are shared out by how many titles each lane has.
+ */
+export function shareRows(lanes: Segment[][], rows = OPEN_ROWS): number[] {
+  const parts = lanes.map((segments) => segments.length)
+  if (parts.reduce((a, b) => a + b, 0) <= rows) return parts
+  const titles = lanes.map((segments) => new Set(segments.map(({ titleId }) => titleId)).size)
+  const everyTitle = titles.reduce((a, b) => a + b, 0) <= rows
+  const share = everyTitle ? [...titles] : titles.map(() => 0)
+  const wants = everyTitle ? parts : titles
+  let left = rows - share.reduce((a, b) => a + b, 0)
+  while (left > 0) {
+    let most = -1
+    for (let i = 0; i < lanes.length; i++) {
+      // Every lane with something in it gets a row before any gets a second.
+      const need = wants[i]! - share[i]!
+      if (need <= 0) continue
+      if (most === -1 || (share[i] === 0) > (share[most] === 0) || ((share[i] === 0) === (share[most] === 0) && need > wants[most]! - share[most]!)) most = i
+    }
+    if (most === -1) break
+    share[most]!++
+    left--
+  }
+  return share
+}

@@ -9,17 +9,14 @@ import { formatYear, formatYears } from '../data/formatDate.ts'
 import { KIND_NAMES } from '../data/names.ts'
 import type { Segment } from '../data/queries.ts'
 import { watchableName } from '../shield/shield.ts'
-import { bandsOf, type Column } from './calm.ts'
+import { bandsOf, gatherByTitle, OPEN_ROWS, shareRows, stackOf, type Column, type Gathered } from './calm.ts'
 import { LaneCode, laneColour } from './LaneCode.tsx'
 import type { Lane } from './lanes.ts'
 import type { YearKey } from './Plot.tsx'
 import { countLabel, relationTo } from './years.ts'
 import './calm.css'
-import { placementLook, placementName } from '../components/terms.ts'
+import { placementLook, placementName, placementOfMany } from '../components/terms.ts'
 
-const MOST_BARS = { alone: 8, together: 4 }
-/** Rows in the open year, shared between the lanes. */
-const MOST_ROWS = 8
 const BAND_ROWS = 3
 const LANE_LABEL = 64
 /** Least width of a year, and of a stretch of them, whose name is longer. */
@@ -33,17 +30,52 @@ export const canZoom = (level: number) => ({ in: level < LARGEST_ZOOM, out: leve
 
 const isApproximate = ({ date }: Segment) => date.kind === 'dated' && date.approximate
 const look = (segment: Segment) => `calm-${placementLook(segment.placement)}${isApproximate(segment) ? ' calm-approximate' : ''}`
+/** Parts drawn as one look approximate if any is, and fan-placed unless all are official. */
+const lookOfMany = (parts: Gathered) =>
+  `calm-${placementOfMany(parts.map(({ placement }) => placement)).look}${parts.some(isApproximate) ? ' calm-approximate' : ''}`
 const inLane = (segments: Segment[], lane: Lane) =>
   segments.filter(({ universeId }) => lane.universes.some(({ id }) => id === universeId))
 
-/** One small bar for each segment, up to a point, and how many there are. */
-function Stack({ lane, segments, most }: { lane: Lane; segments: Segment[]; most: number }) {
+/**
+ * One small bar for each segment, and how many there are. Where there is no room for each, the parts of one title are one
+ * taller bar with their count in it. Only what still has no room is counted in a "+N".
+ */
+function Stack({ lane, segments, alone }: { lane: Lane; segments: Segment[]; alone: boolean }) {
+  const { shown, hidden } = stackOf(segments, alone)
   return (
     <span className="calm-stack" style={laneColour(lane.token)}>
-      {segments.length > most && <span className="calm-extra mono">+{segments.length - most}</span>}
-      {segments.slice(0, most).map((segment) => <span key={segment.id} className={`calm-bar ${look(segment)}`} />)}
+      {hidden > 0 && <span className="calm-extra mono">+{hidden}</span>}
+      {shown.map((parts) => parts.length === 1
+        ? <span key={parts[0]!.id} className={`calm-bar ${look(parts[0]!)}`} />
+        : <span key={parts[0]!.id} className={`calm-bar calm-bar-group ${lookOfMany(parts)}`}><span className="mono">{parts.length}</span></span>)}
       {segments.length > 0 && <span className="calm-count mono">{segments.length}</span>}
     </span>
+  )
+}
+
+/** Parts of one title in the open year, as one row, where the year has no room for a row each. The year panel lists each. */
+function TitleRow({ parts, year }: { parts: Gathered; year: number }) {
+  const first = parts[0]!
+  const placement = placementOfMany(parts.map(({ placement }) => placement))
+  const relations = new Set(parts.map((segment) => relationTo(segment, year)))
+  return (
+    <li>
+      <Link to={`/title/${first.titleId}`} className="calm-row">
+        <span className={`calm-bar calm-bar-group ${lookOfMany(parts)}`} />
+        <span className="calm-what">
+          <b>{first.titleName}</b>
+          <span className="sr">. </span>
+          <span>{KIND_NAMES[first.titleKind]} · {countLabel(parts.length, 'part')} in this year</span>
+          {relations.has('possible') && <span className="calm-relation">≈ {relations.size === 1 ? 'Possibly' : 'Some possibly'} this year</span>}
+          {!relations.has('possible') && relations.has('continuing') && (
+            <span className="calm-relation">
+              {relations.size === 1 ? 'Continuing' : 'Some continuing'} since {formatYear(Math.min(...parts.map(({ date }) => (date.kind === 'dated' ? date.start.year : year))))}
+            </span>
+          )}
+        </span>
+        <span className={`placement placement-${placement.look}`}>{placement.name}</span>
+      </Link>
+    </li>
   )
 }
 
@@ -155,9 +187,10 @@ export function CalmPlot({
     onStep(step)
   }
 
-  const rowsEach = Math.max(1, Math.floor(MOST_ROWS / lanes.length))
+  const shares = shareRows(lanes.map((lane) => inLane(column.segments, lane)), OPEN_ROWS)
   const openLane = (lane: Lane, i: number) => {
     const inside = inLane(column.segments, lane)
+    const { shown, hidden } = gatherByTitle(inside, shares[i]!)
     const first = i === 0
     return (
       <div key={lane.id} className="calm-lane-open" style={laneColour(lane.token)}>
@@ -167,10 +200,14 @@ export function CalmPlot({
           </p>
         )}
         {inside.length > 0 && !alone && <p className="sr">{lane.name}</p>}
-        {inside.length > 0 && (
-          <ul>{inside.slice(0, rowsEach).map((segment) => <Row key={segment.id} segment={segment} year={year} />)}</ul>
+        {shown.length > 0 && (
+          <ul>
+            {shown.map((parts) => parts.length === 1
+              ? <Row key={parts[0]!.id} segment={parts[0]!} year={year} />
+              : <TitleRow key={parts[0]!.id} parts={parts} year={year} />)}
+          </ul>
         )}
-        {inside.length > rowsEach && <p className="calm-note">+{inside.length - rowsEach} more in this year</p>}
+        {hidden > 0 && <p className="calm-note">+{hidden} more in this year</p>}
         {inside.length === 0 && count > 0 && lane.kind === 'dated' && <p className="calm-note">Nothing entered in this lane</p>}
         {first && count === 0 && (
           <>
@@ -270,7 +307,7 @@ export function CalmPlot({
                   <span className="calm-name mono">{formatYears(from, to)}</span>
                   {!isOpen && lanes.map((lane, row) => (
                     <span key={lane.id} className="calm-cell" style={{ gridRow: laneRow(row) }}>
-                      <Stack lane={lane} segments={inLane(segments, lane)} most={alone ? MOST_BARS.alone : MOST_BARS.together} />
+                      <Stack lane={lane} segments={inLane(segments, lane)} alone={alone} />
                     </span>
                   ))}
                 </button>
