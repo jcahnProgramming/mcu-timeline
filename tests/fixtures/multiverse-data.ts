@@ -46,7 +46,7 @@ const UNIVERSES = `
     status: fan
     source: { ref: source-wikipedia-mcu-multiverse }
     note: Test only. A made-up number, fan-assigned.
-  lane_order: 10
+  lane_order: 90
   description: Test only. A world from a canon set nobody has placed yet.
 
 - id: ${WORLD_838}
@@ -261,7 +261,7 @@ export function writeMultiverseData(from: string, dir: string, { homeFilm = fals
   copyData(from, dir)
   append(dir, 'universes.yaml', UNIVERSES)
   const spiderMan = read(dir, 'compendium/character-spider-man.yaml')
-  assert.ok(spiderMan.trimEnd().endsWith('source: { ref: source-wikipedia-amazing-fantasy }'), 'Spider-Man’s variants are no longer last in his file')
+  assert.ok(spiderMan.trimEnd().endsWith('source: { ref: source-wikipedia-no-way-home, locator: Cast }'), 'Spider-Man’s variants are no longer last in his file')
   append(dir, 'compendium/character-spider-man.yaml', VISITOR_VARIANT)
   append(dir, `compendium/${PEGGY}.yaml`, PEGGY_VARIANTS)
   append(dir, `compendium/${MARIA}.yaml`, MARIA_VARIANTS)

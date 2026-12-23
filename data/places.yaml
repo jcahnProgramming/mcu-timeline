@@ -2798,3 +2798,26 @@
     latitude: 37.7775
     longitude: -122.41639
     source: { ref: source-wikipedia-coordinates, locator: San Francisco }
+
+- id: place-alexander-hamilton-bridge
+  name: Alexander Hamilton Bridge
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.8456
+    longitude: -73.9287
+    source: { ref: source-wikipedia-coordinates, locator: Alexander Hamilton Bridge }
+
+- id: place-peter-pan-donut-and-pastry-shop
+  name: Peter Pan Donut & Pastry Shop
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.7260665
+    longitude: -73.9522298
+    source: { ref: source-openstreetmap, locator: node 2842886515 }
+  note: A bakery in Greenpoint, Brooklyn.

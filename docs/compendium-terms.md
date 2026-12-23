@@ -143,6 +143,20 @@ Left out when Werewolf by Night was tagged (0.11.5):
   how Verussa got it back from Elsa, are not told either: those records say `unknown`.
 - **Ulysses Bloodstone and Billy Swan** are `unknown`: the cast list puts them there, and the plot doesn't say in which scene.
 
+Left out when Spider-Man: No Way Home was tagged (0.11.5):
+
+- **Named in a cast list, and placed by no source we could read**: Flash Thompson, Betty Brant, Coach Wilson, Mr. Harrington, Julius Dell,
+  Agent Foster and Agent Cleary of Damage Control. Wikipedia lists them; its plot names none of them.
+- **Only told of**: the Ben Parker and the Gwen Stacy of the other two Peters' worlds. A variant needs a title that shows it, and the
+  plots we read have them only spoken of. The note of `film-spider-man-no-way-home-2021/three-peters` says they lost people.
+- **Nameless here**: the person from MIT, Ned's grandmother, the bartender, the military research site, the shelter where May works
+  (named only by a guide to filming locations), and the many others the loose spell draws in at `film-spider-man-no-way-home-2021/statue`.
+- **The Goblin's mask**, which Osborn breaks: one line in the plot, so it is in the note and has no entry.
+- **Real places**: MIT, the Statue of Liberty, New York.
+- **Not shown by any source we read**: how Ned came to have the sling ring, and whether MJ and Ned forget Peter. The plot says the
+  whole world does, and Happy doesn't know him at the grave, so only Peter's and Happy's lines say so. Strange getting out of the
+  Mirror Dimension has no event: nothing in the model is for it, and the note says it.
+
 ## Backfill through a real browser
 
 The guide to filming locations we use, and the MCU wiki, turn automated readers away. These wait for someone to read them in a
@@ -177,5 +191,12 @@ Ghirardelli Square in San Francisco, but ties none of these to a scene. An aggre
 **Filming**, too: every part of Werewolf by Night. Wikipedia says it was made at Trilith Studios in Atlanta (`place-trilith-studios`)
 and ties no scene to it.
 
+**Filming**, too: every part of Spider-Man: No Way Home but `film-spider-man-no-way-home-2021/mit`, `film-spider-man-no-way-home-2021/bridge`, `film-spider-man-no-way-home-2021/may`, `film-spider-man-no-way-home-2021/statue`,
+`film-spider-man-no-way-home-2021/forgotten` and `film-spider-man-no-way-home-2021/alone`: `film-spider-man-no-way-home-2021/unmasked`, `film-spider-man-no-way-home-2021/spell`,
+`film-spider-man-no-way-home-2021/cells`, `film-spider-man-no-way-home-2021/research-site`, `film-spider-man-no-way-home-2021/osborn`,
+`film-spider-man-no-way-home-2021/mirror`, `film-spider-man-no-way-home-2021/three-peters`, `film-spider-man-no-way-home-2021/cures`
+and `film-spider-man-no-way-home-2021/venom`. Two wait only for coordinates we can cite: Penn Station, for the crowd watching the
+broadcast, and the Midtown Assistance Center in Atlanta, for the shelter.
+
 **Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles), for
-Far From Home (11 roles), for Black Widow (6 roles) and for Shang-Chi (8 roles).
+Far From Home (11 roles), for Black Widow (6 roles), for Shang-Chi (8 roles) and for No Way Home (7 roles).

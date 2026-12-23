@@ -19,9 +19,9 @@ export const DESIGN_LANES: DesignLane[] = [
   { code: '838', name: 'Earth-838', token: '--lane-e838', universes: [] },
   // Worlds seen in only a scene or two share a lane, as the Spider-Verse worlds do.
   { code: 'OTHER', name: 'Other worlds', token: '--lane-other', universes: [] },
-  { code: 'SONY', name: 'Sony’s universe', token: '--lane-ssu', universes: [] },
-  { code: 'RAIMI', name: 'Raimi Spider-Man', token: '--lane-raimi', universes: [] },
-  { code: 'WEBB', name: 'Webb Spider-Man', token: '--lane-webb', universes: [] },
+  { code: 'SONY', name: 'Sony’s universe', token: '--lane-ssu', universes: ['universe-venom'] },
+  { code: 'RAIMI', name: 'Raimi Spider-Man', token: '--lane-raimi', universes: ['universe-raimi-spider-man'] },
+  { code: 'WEBB', name: 'Webb Spider-Man', token: '--lane-webb', universes: ['universe-webb-spider-man'] },
   { code: 'WHAT', name: 'What If…', token: '--lane-whatif', universes: [] },
   { code: 'TV', name: 'Marvel TV era', token: '--lane-tv', universes: [] },
   { code: '828', name: 'Earth-828', token: '--lane-e828', universes: [] },

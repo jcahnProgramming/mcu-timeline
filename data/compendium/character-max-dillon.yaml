@@ -1,0 +1,16 @@
+id: character-max-dillon
+type: character
+introduced_by: film-spider-man-no-way-home-2021
+name: Max Dillon
+emblem: { monogram: MX }
+aliases: [Electro]
+description: An engineer who can take in and throw electricity.
+source: { ref: source-wikipedia-no-way-home, locator: Cast }
+variants:
+  - id: character-max-dillon/webb
+    universe: universe-webb-spider-man
+    introduced_by: film-spider-man-no-way-home-2021
+    name: Max Dillon of Webb’s world
+    description: The Max Dillon of Marc Webb’s Amazing Spider-Man films, once an engineer at Oscorp.
+    played_by: Jamie Foxx
+    source: { ref: source-wikipedia-no-way-home, locator: Cast }

@@ -1,0 +1,16 @@
+id: character-curt-connors
+type: character
+introduced_by: film-spider-man-no-way-home-2021
+name: Curt Connors
+emblem: { monogram: CN }
+aliases: [Lizard, The Lizard]
+description: A scientist who can turn into a huge lizard.
+source: { ref: source-wikipedia-no-way-home, locator: Cast }
+variants:
+  - id: character-curt-connors/webb
+    universe: universe-webb-spider-man
+    introduced_by: film-spider-man-no-way-home-2021
+    name: Curt Connors of Webb’s world
+    description: The Curt Connors of Marc Webb’s Amazing Spider-Man films.
+    played_by: Rhys Ifans
+    source: { ref: source-wikipedia-no-way-home, locator: Cast }

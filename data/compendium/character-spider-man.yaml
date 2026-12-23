@@ -138,3 +138,19 @@ variants:
     description: The first Spider-Man, a shy teenager in Queens, as Marvel’s comics have told him since 1962.
     emblem: { monogram: CP }
     source: { ref: source-wikipedia-amazing-fantasy }
+  - id: character-spider-man/raimi
+    universe: universe-raimi-spider-man
+    introduced_by: film-spider-man-no-way-home-2021
+    name: Peter Parker of Raimi’s world
+    description: The Peter Parker of Sam Raimi’s Spider-Man films, whose webs come from his own body.
+    played_by: Tobey Maguire
+    emblem: { monogram: P2 }
+    source: { ref: source-wikipedia-no-way-home, locator: Cast }
+  - id: character-spider-man/webb
+    universe: universe-webb-spider-man
+    introduced_by: film-spider-man-no-way-home-2021
+    name: Peter Parker of Webb’s world
+    description: The Peter Parker of Marc Webb’s Amazing Spider-Man films.
+    played_by: Andrew Garfield
+    emblem: { monogram: P3 }
+    source: { ref: source-wikipedia-no-way-home, locator: Cast }

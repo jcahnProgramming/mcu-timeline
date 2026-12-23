@@ -1,0 +1,29 @@
+id: character-venom
+type: character
+introduced_by: film-spider-man-no-way-home-2021
+name: Venom
+aliases: [the symbiote]
+description: An alien that lives bonded to a host, sharing their body.
+source: { ref: source-wikipedia-no-way-home, locator: Cast }
+related: [character-eddie-brock]
+variants:
+  - id: character-venom/home
+    universe: universe-venom
+    introduced_by: film-spider-man-no-way-home-2021
+    name: Venom of Eddie Brock’s world
+    description: The alien bonded to Eddie Brock in Sony’s Venom films.
+    played_by: Tom Hardy
+    emblem: { monogram: V }
+    source: { ref: source-wikipedia-no-way-home, locator: Cast }
+  - id: character-venom/fragment
+    universe: universe-earth-616
+    introduced_by: film-spider-man-no-way-home-2021
+    name: The piece of Venom left behind
+    description: A small piece of the alien, left in the Sacred Timeline when Eddie Brock goes home.
+    emblem: { monogram: VF }
+    source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    comes_from:
+      variant: character-venom/home
+      segment: film-spider-man-no-way-home-2021/venom
+      kind: branch
+      source: { ref: source-wikipedia-no-way-home, locator: Plot }

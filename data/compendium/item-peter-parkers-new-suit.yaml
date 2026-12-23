@@ -1,0 +1,6 @@
+id: item-peter-parkers-new-suit
+type: item
+introduced_by: film-spider-man-no-way-home-2021
+name: Peter Parker’s new homemade suit
+description: A red-and-blue Spider-Man suit that Peter makes for himself.
+source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: No Way Home" }

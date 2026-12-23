@@ -89,6 +89,38 @@
   lane_order: 92
   description: Places that are in no one world of the multiverse and outside its time, other than the TVA and the Void.
 
+# ---- Sony live-action ----
+# Worlds people come to the MCU from, in No Way Home, before their own films are placed. Nothing is set in them yet.
+- id: universe-raimi-spider-man
+  name: Sam Raimi’s Spider-Man world
+  kind: universe
+  canon_set: canon-sony-live-action
+  designation: null
+  lane_order: 10
+  description: The world of Sam Raimi’s three Spider-Man films (2002–2007), with Tobey Maguire as Peter Parker.
+
+- id: universe-webb-spider-man
+  name: Marc Webb’s Spider-Man world
+  kind: universe
+  canon_set: canon-sony-live-action
+  designation: null
+  lane_order: 20
+  description: The world of Marc Webb’s two Amazing Spider-Man films (2012–2014), with Andrew Garfield as Peter Parker.
+
+- id: universe-venom
+  name: Venom’s world
+  kind: universe
+  canon_set: canon-sony-live-action
+  designation:
+    name: Earth-688
+    status: official
+    source: { ref: source-in-title, locator: "Spider-Man: Across the Spider-Verse (2023)", via: source-wikipedia-mcu-multiverse }
+    note: >-
+      Wikipedia’s page on the MCU’s multiverse says Across the Spider-Verse gives Eddie Brock’s world this number, and cites
+      nothing for it. We haven’t checked the film.
+  lane_order: 30
+  description: The world of Sony’s Venom films, home of the reporter Eddie Brock.
+
 # ---- Spider-Verse animation ----
 # Into the Spider-Verse numbers hardly any of its worlds. Most numbers below come from its sequel, Across the Spider-Verse
 # (2023), which isn't in the data yet, or from the comics. Each says which.

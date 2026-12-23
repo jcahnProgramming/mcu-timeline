@@ -1,0 +1,6 @@
+id: item-visitors-cures
+type: item
+introduced_by: film-spider-man-no-way-home-2021
+name: The visitors’ cures
+description: Treatments the Peter Parkers make to take away what makes each visitor dangerous.
+source: { ref: source-wikipedia-no-way-home, locator: Plot }

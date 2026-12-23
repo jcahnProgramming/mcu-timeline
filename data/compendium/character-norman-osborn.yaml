@@ -2,7 +2,22 @@ id: character-norman-osborn
 type: character
 name: Norman Osborn
 aliases: [Green Goblin]
-description: A huge green fighter who works for the Kingpin in Miles Morales’s world.
-played_by: Jorma Taccone
+description: A rich and ruthless man who fights as the Green Goblin, in more than one world.
 source: { ref: source-wikipedia-itsv, locator: Voice cast }
 related: [character-wilson-fisk]
+variants:
+  - id: character-norman-osborn/1610
+    universe: universe-spider-verse-earth-1610
+    introduced_by: none
+    name: Norman Osborn of Miles Morales’s world
+    description: A huge green fighter who works for the Kingpin in Miles Morales’s world.
+    played_by: Jorma Taccone
+    source: { ref: source-wikipedia-itsv, locator: Voice cast }
+  - id: character-norman-osborn/raimi
+    universe: universe-raimi-spider-man
+    introduced_by: film-spider-man-no-way-home-2021
+    name: Norman Osborn of Raimi’s world
+    description: The head of Oscorp in Sam Raimi’s Spider-Man films, whose second self is the Green Goblin.
+    played_by: Willem Dafoe
+    emblem: { monogram: NO }
+    source: { ref: source-wikipedia-no-way-home, locator: Cast }

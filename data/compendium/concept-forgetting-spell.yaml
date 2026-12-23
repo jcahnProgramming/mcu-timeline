@@ -1,0 +1,9 @@
+id: concept-forgetting-spell
+type: concept
+subtype: event
+introduced_by: film-spider-man-no-way-home-2021
+name: The forgetting spell
+aliases: [Runes of Kof-Kol]
+description: A spell of Doctor Strange’s to make the whole world forget one thing.
+source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" }
+related: [character-doctor-strange]

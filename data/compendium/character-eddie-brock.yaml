@@ -1,0 +1,15 @@
+id: character-eddie-brock
+type: character
+introduced_by: film-spider-man-no-way-home-2021
+name: Eddie Brock
+emblem: { monogram: EB }
+description: A reporter who shares his body with an alien called Venom.
+source: { ref: source-wikipedia-no-way-home, locator: Cast }
+variants:
+  - id: character-eddie-brock/venom
+    universe: universe-venom
+    introduced_by: film-spider-man-no-way-home-2021
+    name: Eddie Brock of Venom’s world
+    description: The Eddie Brock of Sony’s Venom films.
+    played_by: Tom Hardy
+    source: { ref: source-wikipedia-no-way-home, locator: Cast }

@@ -1,0 +1,16 @@
+id: character-otto-octavius
+type: character
+introduced_by: film-spider-man-no-way-home-2021
+name: Otto Octavius
+emblem: { monogram: OT }
+aliases: [Doctor Octopus, Doc Ock]
+description: A scientist with four mechanical arms that have a mind of their own.
+source: { ref: source-wikipedia-no-way-home, locator: Cast }
+variants:
+  - id: character-otto-octavius/raimi
+    universe: universe-raimi-spider-man
+    introduced_by: film-spider-man-no-way-home-2021
+    name: Otto Octavius of Raimi’s world
+    description: The Otto Octavius of Sam Raimi’s Spider-Man films.
+    played_by: Alfred Molina
+    source: { ref: source-wikipedia-no-way-home, locator: Cast }

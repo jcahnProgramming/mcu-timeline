@@ -16,3 +16,14 @@
   reason: >-
     0.11.5 (decision 2 of docs/proposals/phase-4-multiverse.md): Eternals' mid- and post-credits scenes left the main story's part
     for parts of their own, film-eternals-2021/eros and film-eternals-2021/ebony-blade, and these lines went with them.
+
+- moved: { from: character-norman-osborn, to: character-norman-osborn/1610 }
+  reason: >-
+    0.11.5: No Way Home brings the Norman Osborn of Raimi's films, so the entry gains variants, and Into the Spider-Verse's
+    mention of him moves to the variant of Miles Morales's world.
+- facts:
+    - entry character-norman-osborn description
+    - entry character-norman-osborn played_by
+  reason: >-
+    0.11.5: with two variants, the description of Miles Morales's Osborn and who voices him moved to his variant,
+    character-norman-osborn/1610, word for word. The entry's own line now speaks of both.

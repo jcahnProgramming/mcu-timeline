@@ -55,7 +55,7 @@ segments:
       - { id: character-olivia-octavius, type: supporting }
       - { id: character-mary-jane-watson/1610, type: guest }
       - { id: character-mary-jane-watson/616b, type: unknown }
-      - { id: character-norman-osborn, type: guest }
+      - { id: character-norman-osborn/1610, type: guest }
       - { id: character-tombstone, type: guest }
       - { id: character-mac-gargan/1610, type: guest }
       - { id: character-vanessa-fisk, type: guest }

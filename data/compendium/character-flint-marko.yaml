@@ -1,0 +1,16 @@
+id: character-flint-marko
+type: character
+introduced_by: film-spider-man-no-way-home-2021
+name: Flint Marko
+emblem: { monogram: FM }
+aliases: [Sandman]
+description: A man whose body is made of sand.
+source: { ref: source-wikipedia-no-way-home, locator: Cast }
+variants:
+  - id: character-flint-marko/raimi
+    universe: universe-raimi-spider-man
+    introduced_by: film-spider-man-no-way-home-2021
+    name: Flint Marko of Raimi’s world
+    description: The Flint Marko of Sam Raimi’s Spider-Man films.
+    played_by: Thomas Haden Church
+    source: { ref: source-wikipedia-no-way-home, locator: Cast }

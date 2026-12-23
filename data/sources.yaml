@@ -722,3 +722,28 @@
   name: "Wikipedia: Werewolf by Night (TV special)"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Werewolf_by_Night_(TV_special)
+
+- id: source-wikipedia-no-way-home
+  name: "Wikipedia: Spider-Man: No Way Home"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home
+
+- id: source-movie-locations-no-way-home
+  name: "The Worldwide Guide to Movie Locations: Spider-Man: No Way Home"
+  authority: secondary
+  url: https://www.movie-locations.com/movies/s/Spider-Man-No-Way-Home.php
+
+- id: source-wikipedia-stephen-strange
+  name: "Wikipedia: Stephen Strange (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Stephen_Strange_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-matt-murdock
+  name: "Wikipedia: Matt Murdock (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Matt_Murdock_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-multiverse-of-madness
+  name: "Wikipedia: Doctor Strange in the Multiverse of Madness"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness

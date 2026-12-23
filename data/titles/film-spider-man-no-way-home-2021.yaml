@@ -1,0 +1,467 @@
+id: film-spider-man-no-way-home-2021
+name: "Spider-Man: No Way Home"
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2021-12-17
+runtime_minutes: 148
+where_to_stream: [Disney+]
+story_order:
+  key: 53000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+note: >-
+  People from the worlds of Sony's earlier Spider-Man and Venom films come to the Sacred Timeline here. Their own films aren't
+  placed yet, so each is entered as their own world's version, and their worlds have no parts of their own so far. The teaser
+  for Doctor Strange in the Multiverse of Madness after the credits is a trailer, not a scene, so it has no part.
+segments:
+  - id: film-spider-man-no-way-home-2021/unmasked
+    name: '{Peter Parker|character-spider-man/616} is arrested once the world knows'
+    universe: universe-earth-616
+    when: { same_time_as: film-spider-man-far-from-home-2019/jameson }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      It picks up straight after {The Daily Bugle|group-daily-bugle}'s broadcast at the end of Spider-Man: Far From Home, in which
+      {J. Jonah Jameson|character-j-jonah-jameson} shows footage of {Quentin Beck|character-mysterio} that blames Peter for his
+      death and names him as Spider-Man. {Damage Control|group-damage-control} arrests Peter, {MJ|character-mj},
+      {Ned|character-ned-leeds} and {May|character-may-parker/616}. A lawyer, {Matt Murdock|character-daredevil/616}, gets the
+      charges dropped, but the bad press goes on, and Peter and May move into {Happy Hogan|character-happy-hogan}'s flat.
+      Wikipedia's page on the MCU timeline says the film begins right after Far From Home, so this part takes that scene's date.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-mj, type: supporting }
+      - { id: character-ned-leeds, type: supporting }
+      - { id: character-may-parker/616, type: supporting }
+      - { id: group-damage-control, type: supporting }
+      - { id: character-daredevil/616, type: guest, source: { ref: source-wikipedia-matt-murdock, locator: "Spider-Man: No Way Home" } }
+      - { id: character-j-jonah-jameson, type: guest, source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: No Way Home" } }
+      - { id: group-daily-bugle, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: No Way Home" } }
+      - { id: character-mysterio, type: flashback, source: { ref: source-wikipedia-no-way-home, locator: Cast } }
+      - { id: character-happy-hogan, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: No Way Home" } }
+    filming:
+      unknown: true
+      note: >-
+        The guide to filming locations we read says the crowd watching the broadcast on a big screen was filmed by Penn Station in
+        Manhattan. It waits for coordinates we can cite.
+
+  - id: film-spider-man-no-way-home-2021/mit
+    name: MIT turns down Peter, MJ and Ned
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Peter|character-spider-man/616}, {MJ|character-mj} and {Ned|character-ned-leeds} have all applied to MIT, a university near
+      Boston, and all three are rejected because of what is being said about Peter.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-mj, type: supporting }
+      - { id: character-ned-leeds, type: supporting }
+    filming:
+      - place: place-franklin-k-lane-high-school
+        depicts: The roof of their school, where they talk of getting into MIT
+        source: { ref: source-movie-locations-no-way-home }
+      - place: place-peter-pan-donut-and-pastry-shop
+        depicts: The bakery where MJ works, where the letters from MIT come
+        source: { ref: source-movie-locations-no-way-home }
+        note: The guide says the inside was built again in the studio.
+
+  - id: film-spider-man-no-way-home-2021/spell
+    name: '{Doctor Strange|character-doctor-strange}''s spell goes wrong'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      At {the Sanctum|story-place-new-york-sanctum} in New York, {Peter|character-spider-man/616} asks Strange to help.
+      {Wong|character-wong} warns against it, but Strange starts {a spell|concept-forgetting-spell} to make everyone forget that
+      Peter is Spider-Man. Peter keeps asking for changes so that the people he loves will remember, and the spell is spoiled.
+      Strange holds it back.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    crossovers:
+      - { universe: universe-raimi-spider-man, note: "The spoiled spell pulls in people from Raimi's world, as the next parts show." }
+      - { universe: universe-webb-spider-man, note: "The spoiled spell pulls in people from Webb's world, as the next parts show." }
+      - { universe: universe-venom, note: "Eddie Brock is pulled in too, as the mid-credits scene shows." }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-doctor-strange, type: supporting }
+      - { id: character-wong, type: supporting, source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { id: concept-forgetting-spell, type: supporting }
+      - { id: story-place-new-york-sanctum, type: supporting }
+    locations:
+      - { who: character-spider-man/616, place: story-place-new-york-sanctum }
+      - { who: character-doctor-strange, place: story-place-new-york-sanctum }
+    filming:
+      unknown: true
+      note: >-
+        The guide to filming locations we read says the Sanctum's front was added by computer to a street corner in the West
+        Village, and says nothing of where the inside was filmed.
+
+  - id: film-spider-man-no-way-home-2021/bridge
+    name: '{Otto Octavius|character-otto-octavius/raimi} attacks Peter on a bridge'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      At Strange's suggestion, {Peter|character-spider-man/616} goes after someone from MIT to ask that MJ and Ned be let in after
+      all. On a bridge, Otto Octavius, a scientist with four mechanical arms from another world, attacks him and tears the
+      nanotech out of {the Iron Spider suit|item-iron-spider}. It bonds with Otto's arms, and Peter can work them.
+      {Norman Osborn|character-norman-osborn/raimi}, as the Green Goblin, attacks too, and
+      {Doctor Strange|character-doctor-strange} brings Peter back to the Sanctum.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-otto-octavius/raimi, type: supporting }
+      - { id: character-norman-osborn/raimi, type: supporting }
+      - { id: character-doctor-strange, type: supporting }
+      - { id: item-iron-spider, type: supporting }
+    events:
+      - { who: character-otto-octavius/raimi, kind: crosses, to: universe-earth-616, text: "The spoiled spell has pulled him out of his own world and into this one." }
+      - { who: character-norman-osborn/raimi, kind: crosses, to: universe-earth-616, text: "The spoiled spell has pulled him out of his own world and into this one." }
+    custody:
+      - { item: item-iron-spider, holder: character-spider-man/616, how: held, text: Peter is wearing it. }
+      - { item: item-iron-spider, holder: character-otto-octavius/raimi, how: taken, from: character-spider-man/616, text: "Otto tears the nanotech out of the suit, and it bonds with his arms." }
+    filming:
+      - place: place-alexander-hamilton-bridge
+        depicts: The bridge where Otto Octavius attacks
+        source: { ref: source-movie-locations-no-way-home }
+      - place: place-trilith-studios
+        depicts: Most of the fight, against blue screens
+        source: { ref: source-movie-locations-no-way-home }
+
+  - id: film-spider-man-no-way-home-2021/cells
+    name: Strange locks the visitors from other worlds away
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Doctor Strange|character-doctor-strange} shuts {Otto Octavius|character-otto-octavius/raimi} in a cell at
+      {the Sanctum|story-place-new-york-sanctum}, next to {Curt Connors|character-curt-connors/webb}, a scientist who turns into a
+      lizard. He tells {Peter|character-spider-man/616} that the spoiled {spell|concept-forgetting-spell} has drawn in people from
+      other worlds who know who Spider-Man is, and sends Peter, {MJ|character-mj} and {Ned|character-ned-leeds} to catch the rest.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-doctor-strange, type: supporting }
+      - { id: character-otto-octavius/raimi, type: supporting }
+      - { id: character-curt-connors/webb, type: supporting }
+      - { id: character-mj, type: supporting }
+      - { id: character-ned-leeds, type: supporting }
+      - { id: concept-forgetting-spell, type: mentioned }
+      - { id: story-place-new-york-sanctum, type: supporting }
+    events:
+      - { who: character-curt-connors/webb, kind: crosses, to: universe-earth-616, text: "The spoiled spell has pulled him into this world. His arrival isn't shown." }
+    locations:
+      - { who: character-otto-octavius/raimi, place: story-place-new-york-sanctum }
+      - { who: character-curt-connors/webb, place: story-place-new-york-sanctum }
+    filming: { unknown: true, note: "The guides we read tie no place to the Sanctum's cells." }
+
+  - id: film-spider-man-no-way-home-2021/research-site
+    name: Peter catches Electro and the Sandman
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Peter|character-spider-man/616}, {MJ|character-mj} and {Ned|character-ned-leeds} bring in
+      {Max Dillon|character-max-dillon/webb}, called Electro, and {Flint Marko|character-flint-marko/raimi}, the Sandman, from a
+      military research site. The plot we read doesn't name it.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-max-dillon/webb, type: supporting }
+      - { id: character-flint-marko/raimi, type: supporting }
+      - { id: character-mj, type: supporting }
+      - { id: character-ned-leeds, type: supporting }
+    events:
+      - { who: character-max-dillon/webb, kind: crosses, to: universe-earth-616, text: "The spoiled spell has pulled him into this world. His arrival isn't shown." }
+      - { who: character-flint-marko/raimi, kind: crosses, to: universe-earth-616, text: "The spoiled spell has pulled him into this world. His arrival isn't shown." }
+    filming:
+      unknown: true
+      note: A fan guide to MCU locations lists a forest with electricity pylons for this scene, without saying where it is.
+
+  - id: film-spider-man-no-way-home-2021/osborn
+    name: '{Norman Osborn|character-norman-osborn/raimi} breaks the Goblin''s mask'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Osborn wins back his mind from his other self, the Green Goblin, and breaks the Goblin's mask. {May|character-may-parker/616}
+      helps him at a shelter, until {Peter|character-spider-man/616} comes for him.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-norman-osborn/raimi, type: supporting }
+      - { id: character-may-parker/616, type: supporting }
+      - { id: character-spider-man/616, type: lead }
+    events:
+      - { who: character-norman-osborn/raimi, kind: becomes, text: "He takes back control of his mind from the Goblin, and breaks the mask." }
+    filming:
+      unknown: true
+      note: >-
+        The guide to filming locations we read says the shelter's kitchen was filmed at the Midtown Assistance Center in Atlanta.
+        It waits for coordinates we can cite.
+
+  - id: film-spider-man-no-way-home-2021/mirror
+    name: Peter traps {Doctor Strange|character-doctor-strange} in a mirror world
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Osborn|character-norman-osborn/raimi}, {Octavius|character-otto-octavius/raimi} and {Dillon|character-max-dillon/webb} work
+      out that each was taken from his world just before he died. Strange gets ready to send them all home with the spell held in
+      {a relic|item-macchina-de-kadavus}. {Peter|character-spider-man/616} wants to help them first. When Strange refuses, Peter
+      takes the relic and {Strange's sling ring|item-sling-ring}, leaves him trapped in {the Mirror Dimension|story-place-mirror-dimension},
+      and takes the visitors to {Happy Hogan|character-happy-hogan}'s flat.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-doctor-strange, type: supporting }
+      - { id: character-norman-osborn/raimi, type: supporting }
+      - { id: character-otto-octavius/raimi, type: supporting }
+      - { id: character-max-dillon/webb, type: supporting }
+      - { id: character-flint-marko/raimi, type: supporting }
+      - { id: character-curt-connors/webb, type: supporting }
+      - { id: item-macchina-de-kadavus, type: supporting, source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { id: item-sling-ring, type: supporting, source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { id: story-place-mirror-dimension, type: supporting }
+      - { id: character-happy-hogan, type: mentioned }
+    custody:
+      - { item: item-macchina-de-kadavus, holder: character-doctor-strange, how: held, text: "It holds the spell that would send the visitors home.", source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { item: item-macchina-de-kadavus, holder: character-spider-man/616, how: taken, from: character-doctor-strange, text: Peter makes off with it., source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { item: item-sling-ring, holder: character-doctor-strange, how: held, text: It is Strange's way out of the Mirror Dimension., source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { item: item-sling-ring, holder: character-spider-man/616, how: taken, from: character-doctor-strange, text: "Peter takes it, and Strange is trapped.", source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+    locations:
+      - { who: character-doctor-strange, place: story-place-mirror-dimension }
+    filming: { unknown: true, note: "The Mirror Dimension is made by computer. The guides we read tie no place to it." }
+
+  - id: film-spider-man-no-way-home-2021/may
+    name: The Green Goblin kills {May Parker|character-may-parker/616}
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      In {Happy Hogan|character-happy-hogan}'s flat, {Peter|character-spider-man/616} cures
+      {Otto Octavius|character-otto-octavius/raimi} with Stark Industries machines. Before he can cure anyone else, the Goblin takes
+      {Norman Osborn|character-norman-osborn/raimi} over again and turns the others against Peter. {Dillon|character-max-dillon/webb},
+      {Marko|character-flint-marko/raimi} and {Connors|character-curt-connors/webb} get away, and the Goblin wounds May. Before she
+      dies she tells Peter that with great power must come great responsibility.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-may-parker/616, type: supporting }
+      - { id: character-norman-osborn/raimi, type: supporting }
+      - { id: character-otto-octavius/raimi, type: supporting }
+      - { id: character-max-dillon/webb, type: supporting }
+      - { id: character-flint-marko/raimi, type: supporting }
+      - { id: character-curt-connors/webb, type: supporting }
+      - { id: character-happy-hogan, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: No Way Home" } }
+    events:
+      - { who: character-otto-octavius/raimi, kind: becomes, text: Peter's cure frees his mind from the arms. }
+      - { who: character-norman-osborn/raimi, kind: becomes, text: The Goblin takes over his mind again. }
+      - { who: character-may-parker/616, kind: dies, text: The Goblin wounds her badly; she dies of it soon after. }
+    filming:
+      - place: place-trilith-studios
+        source: { ref: source-wikipedia-no-way-home, locator: Production }
+        note: >-
+          Wikipedia says the film was made at Trilith Studios. The guide to filming locations we read says the outside of the
+          building was filmed on Center Boulevard in Long Island City, Queens, without an address we can place.
+
+  - id: film-spider-man-no-way-home-2021/three-peters
+    name: Ned and MJ find two more Peter Parkers
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Ned|character-ned-leeds} finds he can open doorways with {Strange's sling ring|item-sling-ring}, and he and {MJ|character-mj}
+      use them to look for Peter. They find two other Peter Parkers, from the worlds of Sam
+      Raimi's and Marc Webb's Spider-Man films, whom the spell drew in too. Then they find
+      this world's {Peter|character-spider-man/616}, grieving for May and ready to send the visitors home to die. The other two
+      tell him of the people they lost, and urge him to keep fighting for her sake.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-spider-man/raimi, type: supporting }
+      - { id: character-spider-man/webb, type: supporting }
+      - { id: character-ned-leeds, type: supporting }
+      - { id: character-mj, type: supporting }
+      - { id: item-sling-ring, type: supporting }
+    events:
+      - { who: character-spider-man/raimi, kind: crosses, to: universe-earth-616, text: "The spoiled spell has pulled him into this world. His arrival isn't shown." }
+      - { who: character-spider-man/webb, kind: crosses, to: universe-earth-616, text: "The spoiled spell has pulled him into this world. His arrival isn't shown." }
+    custody:
+      - { item: item-sling-ring, holder: character-ned-leeds, how: unknown, text: "Ned has it now, and finds he can open doorways with it. How he got it isn't told." }
+    filming: { unknown: true, note: "The guides we read tie no place to this scene." }
+
+  - id: film-spider-man-no-way-home-2021/cures
+    name: Three Peter Parkers make cures for the visitors
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The Peter from Sam Raimi's films works out {the cures|item-visitors-cures}, with
+      {this world's Peter|character-spider-man/616} and the one from Marc Webb's. Then they draw the visitors to the
+      Statue of Liberty.
+    facts_source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: No Way Home" }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-spider-man/raimi, type: supporting }
+      - { id: character-spider-man/webb, type: supporting }
+      - { id: item-visitors-cures, type: supporting }
+    custody:
+      - { item: item-visitors-cures, holder: character-spider-man/raimi, how: created, text: He works out the cures with the other two. }
+    filming:
+      unknown: true
+      note: >-
+        The guide to filming locations we read says the school's insides were filmed at two high schools in Atlanta, and doesn't
+        say whether this scene was one of them.
+
+  - id: film-spider-man-no-way-home-2021/statue
+    name: Three Spider-Men fight at the Statue of Liberty
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The three Peters, {this world's|character-spider-man/616} and those from Raimi's and Webb's films, use {the cures|item-visitors-cures} on {Connors|character-curt-connors/webb} and
+      {Marko|character-flint-marko/raimi}, and {Octavius|character-otto-octavius/raimi} helps them cure
+      {Dillon|character-max-dillon/webb}. {Ned|character-ned-leeds} lets {Doctor Strange|character-doctor-strange} out of the
+      Mirror Dimension by mistake. {Osborn|character-norman-osborn/raimi}, still the Goblin, breaks
+      {the relic|item-macchina-de-kadavus}, and {the spell|concept-forgetting-spell} it held tears open the walls between worlds,
+      drawing in many more people who know who Peter is. Strange holds them back. Webb's Peter catches {MJ|character-mj} as she
+      falls. This world's Peter tries to kill the Goblin; Raimi's Peter stops him and is stabbed. Then Webb's Peter helps him give
+      Osborn the cure.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-spider-man/raimi, type: supporting }
+      - { id: character-spider-man/webb, type: supporting }
+      - { id: character-norman-osborn/raimi, type: supporting }
+      - { id: character-otto-octavius/raimi, type: supporting }
+      - { id: character-max-dillon/webb, type: supporting }
+      - { id: character-flint-marko/raimi, type: supporting }
+      - { id: character-curt-connors/webb, type: supporting }
+      - { id: character-doctor-strange, type: supporting }
+      - { id: character-ned-leeds, type: supporting }
+      - { id: character-mj, type: supporting }
+      - { id: item-visitors-cures, type: supporting }
+      - { id: item-macchina-de-kadavus, type: supporting, source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { id: concept-forgetting-spell, type: supporting }
+    events:
+      - { who: character-curt-connors/webb, kind: becomes, text: The cure turns him back into a man. }
+      - { who: character-flint-marko/raimi, kind: becomes, text: The cure takes away his powers. }
+      - { who: character-max-dillon/webb, kind: becomes, text: "With Octavius's help, the cure takes away his powers." }
+      - { who: character-norman-osborn/raimi, kind: becomes, text: The cure gives him back his own mind. }
+    custody:
+      - { item: item-macchina-de-kadavus, holder: nobody, how: destroyed, text: "Osborn breaks it, and the spell inside gets loose.", source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+    filming:
+      - place: place-trilith-studios
+        depicts: The fight at the Statue of Liberty, in the studio
+        source: { ref: source-movie-locations-no-way-home }
+
+  - id: film-spider-man-no-way-home-2021/forgotten
+    name: The world forgets {Peter Parker|character-spider-man/616}
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      To keep the worlds apart, Peter asks {Doctor Strange|character-doctor-strange} to cast {a spell|concept-forgetting-spell}
+      that makes everyone forget him, and promises {MJ|character-mj} and {Ned|character-ned-leeds} that he will find them and
+      remind them. Strange casts it, and everyone goes back to their own world: the other two Peters
+      and the visitors,
+      {Osborn|character-norman-osborn/raimi}, {Octavius|character-otto-octavius/raimi}, {Marko|character-flint-marko/raimi},
+      {Connors|character-curt-connors/webb} and {Dillon|character-max-dillon/webb}.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    crossovers:
+      - { universe: universe-raimi-spider-man, note: The spell sends Raimi's Peter and the visitors from his world home. }
+      - { universe: universe-webb-spider-man, note: The spell sends Webb's Peter and the visitors from his world home. }
+      - { universe: universe-venom, note: "The same spell sends Eddie Brock home, as the mid-credits scene shows." }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-doctor-strange, type: supporting }
+      - { id: concept-forgetting-spell, type: supporting }
+      - { id: character-mj, type: supporting }
+      - { id: character-ned-leeds, type: supporting }
+      - { id: character-spider-man/raimi, type: supporting }
+      - { id: character-spider-man/webb, type: supporting }
+      - { id: character-norman-osborn/raimi, type: supporting }
+      - { id: character-otto-octavius/raimi, type: supporting }
+      - { id: character-flint-marko/raimi, type: supporting }
+      - { id: character-curt-connors/webb, type: supporting }
+      - { id: character-max-dillon/webb, type: supporting }
+    events:
+      - { who: character-spider-man/616, kind: becomes, text: Everyone forgets who he is. }
+      - { who: character-spider-man/raimi, kind: crosses, to: universe-raimi-spider-man, text: The spell sends him back to his own world. }
+      - { who: character-spider-man/webb, kind: crosses, to: universe-webb-spider-man, text: The spell sends him back to his own world. }
+      - { who: character-norman-osborn/raimi, kind: crosses, to: universe-raimi-spider-man, text: The spell sends him back to his own world. }
+      - { who: character-otto-octavius/raimi, kind: crosses, to: universe-raimi-spider-man, text: The spell sends him back to his own world. }
+      - { who: character-flint-marko/raimi, kind: crosses, to: universe-raimi-spider-man, text: The spell sends him back to his own world. }
+      - { who: character-curt-connors/webb, kind: crosses, to: universe-webb-spider-man, text: The spell sends him back to his own world. }
+      - { who: character-max-dillon/webb, kind: crosses, to: universe-webb-spider-man, text: The spell sends him back to his own world. }
+    filming:
+      - place: place-trilith-studios
+        depicts: The Statue of Liberty, in the studio
+        source: { ref: source-movie-locations-no-way-home }
+
+  - id: film-spider-man-no-way-home-2021/alone
+    name: '{Peter Parker|character-spider-man/616} starts again on his own'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Two weeks later, Peter goes to see {MJ|character-mj} and {Ned|character-ned-leeds} to tell them who he is, and decides not
+      to. At {May|character-may-parker/616}'s grave he talks with {Happy Hogan|character-happy-hogan}, who doesn't know him, and
+      takes heart. He makes {a new suit|item-peter-parkers-new-suit} and goes back to fighting crime.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-spider-man/616, type: lead }
+      - { id: character-mj, type: supporting }
+      - { id: character-ned-leeds, type: supporting }
+      - { id: character-happy-hogan, type: supporting }
+      - { id: character-may-parker/616, type: mentioned }
+      - { id: item-peter-parkers-new-suit, type: supporting }
+    events:
+      - { who: character-happy-hogan, kind: becomes, text: He no longer knows who Peter is. }
+    custody:
+      - { item: item-peter-parkers-new-suit, holder: character-spider-man/616, how: created, text: He makes it himself., source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: No Way Home" } }
+    filming:
+      - place: place-peter-pan-donut-and-pastry-shop
+        depicts: The bakery where MJ works, at the end
+        source: { ref: source-movie-locations-no-way-home }
+
+  - id: film-spider-man-no-way-home-2021/venom
+    name: '{Eddie Brock|character-eddie-brock/venom} goes home from a bar (mid-credits)'
+    universe: universe-earth-616
+    when: { same_time_as: film-spider-man-no-way-home-2021/forgotten }
+    placement: fan-placed
+    source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    note: >-
+      Eddie Brock, from the world of Sony's Venom films, has been drawn into this world with {Venom|character-venom/home}, the
+      alien that shares his body. In a bar, the second spell sends him home, and without knowing it he leaves behind
+      a small piece of the alien. No source we read dates the scene. Wikipedia's plot says he goes home
+      when everyone does, so it takes the date of the spell.
+    facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
+    appears:
+      - { id: character-eddie-brock/venom, type: cameo, source: { ref: source-wikipedia-no-way-home, locator: Cast } }
+      - { id: character-venom/home, type: cameo, source: { ref: source-wikipedia-no-way-home, locator: Cast } }
+      - { id: character-venom/fragment, type: supporting }
+    events:
+      - { who: character-eddie-brock/venom, kind: crosses, to: universe-earth-616, text: "The first, spoiled spell has pulled him into this world, as Wikipedia's page on Doctor Strange says.", source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { who: character-venom/home, kind: crosses, to: universe-earth-616, text: "It came into this world with Eddie.", source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { who: character-eddie-brock/venom, kind: crosses, to: universe-venom, text: The second spell sends him home. }
+      - { who: character-venom/home, kind: crosses, to: universe-venom, text: "It goes home with Eddie, all but a small piece." }
+    filming: { unknown: true, note: "The guides we read tie no place to this scene." }

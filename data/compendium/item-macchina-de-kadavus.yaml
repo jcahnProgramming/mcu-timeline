@@ -1,0 +1,7 @@
+id: item-macchina-de-kadavus
+type: item
+introduced_by: film-spider-man-no-way-home-2021
+name: The Macchina de Kadavus
+description: A relic that can hold a spell, ready to be cast.
+source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" }
+related: [character-doctor-strange]

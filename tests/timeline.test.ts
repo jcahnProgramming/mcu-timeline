@@ -89,7 +89,7 @@ test('every universe in the data has a lane in the design', () => {
 
 test('lanes follow the data, and every segment is in exactly one', () => {
   const lanes = buildLanes(universes, segments)
-  assert.deepEqual(lanes.map(({ code }) => code), ['616', 'LOKI', 'BR', '10005', '∞', 'SV', 'C616', '?'])
+  assert.deepEqual(lanes.map(({ code }) => code), ['616', 'LOKI', 'BR', '10005', '∞', 'RAIMI', 'WEBB', 'SONY', 'SV', 'C616', '?'])
   assert.equal(lanes.reduce((sum, lane) => sum + lane.segments.length, 0), segments.length)
   const unknown = buildLanes([...universes, { ...universes[0]!, id: 'universe-new', name: 'Some New Place', description: 'A test' }], segments)
   assert.ok(unknown.some(({ code, token }) => code === 'SNP' && token === '--ink'))
@@ -100,8 +100,10 @@ test('a year holds what covers it, and entries with no year are in none', () => 
     'film-black-widow-2021/grave', 'film-deadpool-and-wolverine-2024/wades-world', 'film-eternals-2021/ebony-blade', 'film-eternals-2021/emergence', 'film-eternals-2021/eros',
     ...['beacon', 'bus', 'compound', 'macau', 'new-leader', 'ta-lo'].map((part) => `film-shang-chi-and-the-legend-of-the-ten-rings-2021/${part}`),
     ...['beck', 'berlin', 'home', 'ixtenco', 'jameson', 'london', 'prague', 'school', 'skrulls', 'venice'].map((part) => `film-spider-man-far-from-home-2019/${part}`),
+    ...['alone', 'bridge', 'cells', 'cures', 'forgotten', 'may', 'mirror', 'mit', 'osborn', 'research-site', 'spell', 'statue', 'three-peters', 'unmasked', 'venom']
+      .map((part) => `film-spider-man-no-way-home-2021/${part}`),
   ])
-  assert.equal(segmentsFor(segments, 2024).length, 5 + 6 + 10 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
+  assert.equal(segmentsFor(segments, 2024).length, 5 + 6 + 10 + 15 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
   assert.equal(segmentsFor(segments, 1997).length, 0)
   assert.equal(segmentsFor(segments, 'outside-time').length, 3)
   // Then the founding of Wakanda, thousands of years ago, which Black Panther gives no year, and the accident that kills
