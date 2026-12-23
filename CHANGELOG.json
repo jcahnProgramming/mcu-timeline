@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.11.4",
+      "date": "2026-12-22",
+      "title": "Room in every view",
+      "sections": {
+        "Fixed": [
+          "0.11.3’s fix for crowded years covered only one view: the Everything view, measured at two widths. The timeline everyone sees first, with its era tabs, still counted up to 34 parts of a single year in a “+N”, and the Everything view’s log scale counted up to 109. Now every era and every scale draws the parts of one title as one bar or mark, with how many there are, wherever a year has no room for each. At every width from 360 to 1920 pixels, with any universes shown, nothing is counted in a “+N” at first, except on the log scale in a window about 1024 pixels wide, where at most 2 parts of a year are. A test now checks every view at every width."
+        ],
+        "Improved": [
+          "In the open year, the rows now go to the universes that have something then, instead of an equal share each. A title with several parts there can be one row that says how many, and links to the title. Open the year to see every part.",
+          "A group on the Everything view shows its title cut short where the whole one has no room: the words after its colon, or its first word. On a phone or a tablet, and on the focus lens, every group now has a title. The year panel always has it whole."
+        ]
+      }
+    },
+    {
       "version": "0.11.3",
       "date": "2026-12-22",
       "title": "Room for every part",
