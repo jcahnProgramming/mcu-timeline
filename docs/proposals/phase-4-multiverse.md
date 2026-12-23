@@ -415,6 +415,11 @@ timeline in about 1.8 s on a slow phone connection, with `core` at 35 KB.
 first thing to move is places' names, now 11 KB of `core` packed, which only filming panels draw. The heaviest `t/` files are
 fetched only on their title's page.
 
+**Measured at 0.11.5 (2026-12-23)**, with `measure.ts`, 3 runs, beside 0.11.4's build. Packed by the browser's own compression:
+`core` 35.9 KB → 44.2 KB (+8.3, a little past the estimate), `index` 60.2 KB → 69.0 KB (+8.8, under it: 95 entries and 37 variants
+came in, not 220 to 280). The first view of the timeline on slow 4G with a 4× slower CPU: 2113 ms → 2142 ms; the Compendium's home:
+2715 ms → 2799 ms. New segments 92, new filming places 13. The largest `t/` file is still Endgame's, 34.8 KB raw.
+
 ---
 
 ## Changes the model needs

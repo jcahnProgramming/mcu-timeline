@@ -13,7 +13,7 @@
           "An entry may now have just one variant, when it says which world that version is from."
         ],
         "Improved": [
-          "An entry a title brings in, cameos included, is left out of the Compendium’s list, its search and its counts until you have watched that title. That covers every entry new in this release, and 11 older ones first seen in a cameo or in a scene during the credits.",
+          "An entry a title brings in, cameos included, is left out of the Compendium’s list, its search and its counts until you have watched that title. That covers every entry new in this release, and 10 older ones first seen in a cameo or in a scene during the credits.",
           "In the open year, each universe shown now has at least one row of its own, so one busy lane can no longer take them all, and a crowded lane keeps the titles with the most parts as groups.",
           "The data that shipped is now guarded: a test checks that nothing a past release held has been lost or quietly changed, from who is in a part to who holds what. A change that is meant has to say why.",
           "Every push to the repository now runs the tests automatically."
