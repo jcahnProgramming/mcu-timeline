@@ -4,6 +4,7 @@
 #     reason: why: a sourced correction (name the source), a record moved to a new segment, a mention moved to a variant…
 #   - moved: { from: <id>, to: <id> }  every mention of one id became another, such as an entry's mentions moving to its
 #     reason: …                        /616 variant when it gains variants. The test undoes the move before it compares.
+#   release: <version>                the release that made the change. It covers only snapshots of earlier releases.
 # An allowance that matches nothing that changed fails too, so take it out if the change is undone.
 
 - facts:
@@ -13,17 +14,20 @@
     - appears film-eternals-2021/emergence character-blade/616
     - appears film-eternals-2021/emergence item-ebony-blade
     - custody film-eternals-2021/emergence item-ebony-blade character-dane-whitman held ed2a761fde89
+  release: 0.11.5
   reason: >-
     0.11.5 (decision 2 of docs/proposals/phase-4-multiverse.md): Eternals' mid- and post-credits scenes left the main story's part
     for parts of their own, film-eternals-2021/eros and film-eternals-2021/ebony-blade, and these lines went with them.
 
 - moved: { from: character-norman-osborn, to: character-norman-osborn/1610 }
+  release: 0.11.5
   reason: >-
     0.11.5: No Way Home brings the Norman Osborn of Raimi's films, so the entry gains variants, and Into the Spider-Verse's
     mention of him moves to the variant of Miles Morales's world.
 - facts:
     - entry character-norman-osborn description
     - entry character-norman-osborn played_by
+  release: 0.11.5
   reason: >-
     0.11.5: with two variants, the description of Miles Morales's Osborn and who voices him moved to his variant,
     character-norman-osborn/1610, word for word. The entry's own line now speaks of both.
@@ -31,27 +35,36 @@
 # 0.11.5, Doctor Strange in the Multiverse of Madness (decision 4 of docs/proposals/phase-4-multiverse.md): each of these entries
 # gains a variant in another world, so every earlier mention names the version it was all along.
 - moved: { from: character-doctor-strange, to: character-doctor-strange/616 }
+  release: 0.11.5
   reason: Multiverse of Madness brings three other Doctor Stranges; every earlier mention is the Sacred Timeline's.
 - moved: { from: character-scarlet-witch, to: character-scarlet-witch/616 }
+  release: 0.11.5
   reason: Multiverse of Madness brings Earth-838's Wanda; every earlier mention is the Sacred Timeline's.
 - moved: { from: character-mordo, to: character-mordo/616 }
+  release: 0.11.5
   reason: Multiverse of Madness brings Earth-838's Mordo; every earlier mention is the Sacred Timeline's.
 - moved: { from: character-christine-palmer, to: character-christine-palmer/616 }
+  release: 0.11.5
   reason: Multiverse of Madness brings Earth-838's Christine Palmer; every earlier mention is the Sacred Timeline's.
 - moved: { from: character-peggy-carter, to: character-peggy-carter/616 }
+  release: 0.11.5
   reason: Multiverse of Madness brings Earth-838's Peggy Carter; every earlier mention is the Sacred Timeline's.
 - moved: { from: character-maria-rambeau, to: character-maria-rambeau/616 }
+  release: 0.11.5
   reason: Multiverse of Madness brings Earth-838's Maria Rambeau; every earlier mention is the Sacred Timeline's.
 - moved: { from: character-charles-xavier, to: character-charles-xavier/10005 }
+  release: 0.11.5
   reason: >-
     Multiverse of Madness brings Earth-838's Charles Xavier. The earlier mentions, in Deadpool & Wolverine, are of the Fox
     X-Men's Xavier, whose world that film names.
 - moved: { from: character-mister-fantastic, to: character-mister-fantastic/void }
+  release: 0.11.5
   reason: >-
     Multiverse of Madness brings Earth-838's Reed Richards. The one earlier mention, in Deadpool & Wolverine's Void, is of a
     Mister Fantastic no source places in a world, so his variant has no universe.
 - facts:
     - appears film-deadpool-and-wolverine-2024/void character-doctor-strange
+  release: 0.11.5
   reason: >-
     The sling ring in the Void "belonged to a Doctor Strange", and no source says which. Once Doctor Strange has variants a mention
     must name one, and naming the Sacred Timeline's would be a guess, so the mention goes. The custody line still says it.
@@ -64,12 +77,14 @@
 
 - facts:
     - entry character-lyla description
+  release: 0.11.5
   reason: >-
     0.11.5: it named Miguel O'Hara, a variant hidden until Into the Spider-Verse is watched, to anyone. It now says what he is
     without his name. The leak check found it once Lyla's own name was hidden too.
 
 - facts:
     - universe universe-spider-verse-earth-928 description
+  release: 0.11.5
   reason: >-
     0.11.5: a universe's description is always shown, and this one named Miguel O'Hara, a variant hidden until Into the
     Spider-Verse is watched. The leak check found it. It now says the world has a Spider-Man of its own, without his name.

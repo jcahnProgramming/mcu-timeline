@@ -6,6 +6,8 @@
 // tests/fixtures/facts/allowed.yaml lists the losses and changes that are meant, each with its reason:
 //   - facts: [<key>, <key prefix>*, …]          named facts that may go or change
 //   - moved: { from: <id>, to: <id> }           every mention of an id moved to another, such as an entry's to its /616 variant
+// Each says the release that made the change (`release: 0.11.5`), and covers only the snapshots of releases before it: the
+// snapshot of that release, and every later one, already holds the change.
 import assert from 'node:assert/strict'
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -17,18 +19,29 @@ import { differences, factsOf, type Facts, type Finding, type Move } from './fix
 const DATA = join(import.meta.dirname, '..', 'data')
 const FOLDER = join(import.meta.dirname, 'fixtures', 'facts')
 
-type Allowance = { facts?: string[]; moved?: Move; reason: string }
+type Allowance = { facts?: string[]; moved?: Move; release: string; reason: string }
 const allowed = parse(readFileSync(join(FOLDER, 'allowed.yaml'), 'utf8')) as Allowance[]
 const snapshots = readdirSync(FOLDER).filter((file) => file.endsWith('.json'))
   .map((file) => JSON.parse(readFileSync(join(FOLDER, file), 'utf8')) as { version: string; facts: Facts })
 
 const matches = (pattern: string, key: string) => (pattern.endsWith('*') ? key.startsWith(pattern.slice(0, -1)) : key === pattern)
+/** Whether version a comes before version b, as 0.11.4 before 0.11.5. */
+const before = (a: string, b: string) => {
+  const [x, y] = [a, b].map((v) => v.split('.').map(Number))
+  for (let i = 0; i < Math.max(x!.length, y!.length); i++) if ((x![i] ?? 0) !== (y![i] ?? 0)) return (x![i] ?? 0) < (y![i] ?? 0)
+  return false
+}
+/** The allowances that cover a snapshot: those made by a later release. */
+const covering = (version: string) => allowed.filter(({ release }) => before(version, String(release)))
+const movesFor = (version: string) => covering(version).flatMap(({ moved }) => (moved ? [moved] : []))
+const patternsFor = (version: string) => covering(version).flatMap(({ facts }) => facts ?? [])
 const moves = allowed.flatMap(({ moved }) => (moved ? [moved] : []))
 const patterns = allowed.flatMap(({ facts }) => facts ?? [])
 
-/** What the guard reports: every loss or change that no allowance names. */
-function unexplained(old: Facts, dataDir: string): Finding[] {
-  return differences(old, factsOf(dataDir, moves)).filter(({ key }) => !patterns.some((p) => matches(p, key)))
+/** What the guard reports: every loss or change since `version` that no allowance made after it names. */
+function unexplained(old: Facts, version: string, dataDir: string): Finding[] {
+  const named = patternsFor(version)
+  return differences(old, factsOf(dataDir, movesFor(version))).filter(({ key }) => !named.some((p) => matches(p, key)))
 }
 
 const explain = (found: Finding[]) => found.map(({ key, was }) => `  ${was}: ${key}`).join('\n')
@@ -41,22 +54,23 @@ test('every allowance says why', () => {
   for (const allowance of allowed) {
     assert.ok(typeof allowance.reason === 'string' && allowance.reason.trim().length > 10, `no reason given: ${JSON.stringify(allowance)}`)
     assert.ok((allowance.facts === undefined) !== (allowance.moved === undefined), `name facts or a move, not both: ${allowance.reason}`)
+    assert.match(String(allowance.release), /^\d+\.\d+\.\d+$/, `say which release made the change: ${allowance.reason}`)
   }
 })
 
 for (const { version, facts } of snapshots) {
   test(`nothing ${version} held is lost or changed, but what allowed.yaml lists`, () => {
-    const found = unexplained(facts, DATA)
+    const found = unexplained(facts, version, DATA)
     assert.equal(found.length, 0, `${found.length} facts from ${version} are lost or changed. Put them back, or list each in ` +
       `tests/fixtures/facts/allowed.yaml with the reason:\n${explain(found)}`)
   })
 }
 
 test('every allowance is still needed', () => {
-  const now = factsOf(DATA, moves)
   const needed = new Set<string>()
-  for (const { facts } of snapshots) {
-    for (const { key } of differences(facts, now)) for (const p of patterns) if (matches(p, key)) needed.add(p)
+  for (const { version, facts } of snapshots) {
+    const named = patternsFor(version)
+    for (const { key } of differences(facts, factsOf(DATA, movesFor(version)))) for (const p of named) if (matches(p, key)) needed.add(p)
   }
   assert.deepEqual(patterns.filter((p) => !needed.has(p)), [], 'these allowances match nothing that changed: take them out')
   const titles = readdirSync(join(DATA, 'titles')).map((file) => readFileSync(join(DATA, 'titles', file), 'utf8')).join('\n')
