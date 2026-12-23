@@ -1,0 +1,8 @@
+id: character-katy
+type: character
+name: Katy
+description: A parking valet in San Francisco and Shang-Chi's best friend, who knows nothing of his past.
+played_by: Awkwafina
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Cast }
+related: [character-shang-chi]

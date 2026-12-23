@@ -1,0 +1,294 @@
+id: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+name: Shang-Chi and the Legend of the Ten Rings
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2021-09-03
+runtime_minutes: 132
+where_to_stream: [Disney+]
+story_order:
+  key: 49000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+segments:
+  - id: film-shang-chi-and-the-legend-of-the-ten-rings-2021/rings-found
+    name: A warlord finds ten iron rings of great power
+    universe: universe-earth-616
+    when: { start: 1024, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    note: >-
+      {Xu Wenwu|character-wenwu} finds {the ten rings|item-ten-rings}, which make him all but a god and keep him from growing
+      old, and builds an army, {the Ten Rings|group-ten-rings}. The film says only "a thousand years ago". The timeline book
+      gives no year for it, so this is a best guess counted back a thousand years from the film's own year, 2024. Wikipedia's
+      article on the army gives "c. 1000 AD".
+    facts_source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    appears:
+      - { id: character-wenwu, type: lead }
+      - { id: item-ten-rings, type: lead }
+      - { id: group-ten-rings, type: supporting }
+    events:
+      - { who: group-ten-rings, kind: formed, text: Wenwu builds an army with the power of the rings. }
+    custody:
+      - { item: item-ten-rings, holder: character-wenwu, how: found, text: Wenwu finds the rings. }
+    membership:
+      - { who: character-wenwu, group: group-ten-rings, how: member }
+    filming: { unknown: true, note: Wikipedia ties no filming place to this scene. }
+
+  - id: film-shang-chi-and-the-legend-of-the-ten-rings-2021/ta-lo-1996
+    name: Wenwu seeks a hidden village, and meets its guardian
+    universe: universe-earth-616
+    when: { start: 1996, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-shang-chi }
+    note: >-
+      {Wenwu|character-wenwu} looks for {Ta Lo|story-place-ta-lo}, said to be home to beasts out of legend.
+      {Ying Li|character-ying-li}, its guardian, stops him at the way in. They fall in love; the village won't have him, and
+      she leaves with him. They marry and have two children, and he gives up {the Ten Rings|group-ten-rings} and locks
+      {the rings|item-ten-rings} away. Wikipedia gives the year 1996; we haven't checked the film's own caption.
+    facts_source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    appears:
+      - { id: character-wenwu, type: lead }
+      - { id: character-ying-li, type: lead }
+      - { id: story-place-ta-lo, type: supporting }
+      - { id: item-ten-rings, type: supporting }
+      - { id: group-ten-rings, type: mentioned }
+    events:
+      - { who: group-ten-rings, kind: disbanded, text: Wenwu stands his army down to live with his family, source: { ref: source-wikipedia-ten-rings-organization } }
+    custody:
+      - { item: item-ten-rings, holder: character-wenwu, how: held, text: "He locks the rings away, but they are still his." }
+    locations:
+      - { who: character-ying-li, place: story-place-ta-lo }
+      - { who: character-wenwu, place: story-place-ta-lo }
+    filming: { unknown: true, note: "Wikipedia says the village of Ta Lo was a set built by a reservoir outside Sydney, but doesn't name the reservoir." }
+
+  - id: film-shang-chi-and-the-legend-of-the-ten-rings-2021/li-killed
+    name: Wenwu takes up the rings again
+    universe: universe-earth-616
+    when: { start: 2007, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-wikipedia-ten-rings-organization }
+    note: >-
+      {The Iron Gang|group-iron-gang} kill {Ying Li|character-ying-li} when {Shang-Chi|character-shang-chi} is seven.
+      {Wenwu|character-wenwu} puts {the rings|item-ten-rings} back on, wipes out the gang and takes back
+      {the Ten Rings|group-ten-rings}. He trains Shang-Chi hard, under {Death Dealer|character-death-dealer}, and won't let
+      {Xialing|character-xialing} train, so she teaches herself. The film gives Shang-Chi's age, not a year. Wikipedia's
+      article on the army has it out of use from 1996 to 2007, without saying where 2007 comes from: it is the one year a source
+      gives, so it is used here as a best guess.
+    facts_source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    appears:
+      - { id: character-wenwu, type: lead }
+      - { id: character-shang-chi, type: supporting }
+      - { id: character-xialing, type: supporting }
+      - { id: character-ying-li, type: supporting }
+      - { id: group-iron-gang, type: supporting }
+      - { id: item-ten-rings, type: supporting }
+      - { id: group-ten-rings, type: supporting }
+      - { id: character-death-dealer, type: supporting }
+    events:
+      - { who: character-ying-li, kind: dies, text: The Iron Gang kill her. }
+      - { who: group-ten-rings, kind: reformed, text: Wenwu takes back his army. }
+    custody:
+      - { item: item-ten-rings, holder: character-wenwu, how: kept, text: He takes up the rings again. }
+    membership:
+      - { who: character-death-dealer, group: group-ten-rings, how: member, source: { ref: source-wikipedia-ten-rings-organization } }
+      - { who: character-shang-chi, group: group-ten-rings, how: member, source: { ref: source-wikipedia-ten-rings-organization } }
+    filming: { unknown: true, note: Wikipedia ties no filming place to this scene. }
+
+  - id: film-shang-chi-and-the-legend-of-the-ten-rings-2021/sent-to-kill
+    name: Shang-Chi is sent to kill a man, and runs away
+    universe: universe-earth-616
+    when: { start: 2014, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    note: >-
+      At fourteen, {Shang-Chi|character-shang-chi} is sent to kill the leader of {the Iron Gang|group-iron-gang}. Shaken, he
+      runs away to San Francisco and calls himself Shaun. He was seven when the part before happened, so this is seven years
+      after it: a best guess resting on that one.
+    facts_source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    appears:
+      - { id: character-shang-chi, type: lead }
+      - { id: character-wenwu, type: supporting }
+      - { id: group-iron-gang, type: supporting }
+      - { id: group-ten-rings, type: mentioned }
+    membership:
+      - { who: character-shang-chi, group: group-ten-rings, how: left, source: { ref: source-wikipedia-ten-rings-organization } }
+    filming: { unknown: true, note: Wikipedia ties no filming place to this scene. }
+
+  - id: film-shang-chi-and-the-legend-of-the-ten-rings-2021/bus
+    name: The Ten Rings attack a bus in San Francisco
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Spring 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 248–255, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Shang-Chi|character-shang-chi} parks cars for a living, with his best friend {Katy|character-katy}.
+      {Razor Fist|character-razor-fist} and other fighters of {the Ten Rings|group-ten-rings} attack them on a bus and take
+      {the pendant|item-shang-chi-pendant} his mother gave him. {Klev|character-klev}, on the bus, streams the fight live.
+    facts_source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    appears:
+      - { id: character-shang-chi, type: lead }
+      - { id: character-katy, type: lead }
+      - { id: character-razor-fist, type: supporting }
+      - { id: group-ten-rings, type: supporting }
+      - { id: item-shang-chi-pendant, type: supporting }
+      - { id: character-klev, type: guest }
+    custody:
+      - { item: item-shang-chi-pendant, holder: group-ten-rings, how: taken, from: character-shang-chi, text: The Ten Rings take it from him on the bus. }
+    membership:
+      - { who: character-razor-fist, group: group-ten-rings, how: member, source: { ref: source-wikipedia-shang-chi, locator: Cast } }
+    filming:
+      - place: place-san-francisco
+        depicts: The bus, from outside
+        source: { ref: source-wikipedia-shang-chi, locator: Filming }
+        note: Wikipedia says the outside of the bus was filmed in San Francisco, and the inside on buses shipped to Sydney, without naming the studio.
+
+  - id: film-shang-chi-and-the-legend-of-the-ten-rings-2021/macau
+    name: Shang-Chi finds his sister's fight club in Macau
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Spring 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 248–255, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Shang-Chi|character-shang-chi} and {Katy|character-katy} go to find his sister {Xialing|character-xialing}, who runs a
+      secret fight club she set up after getting away from their father at sixteen. {Jon Jon|character-jon-jon} is its
+      announcer. {Wong|character-wong} and {Emil Blonsky|character-emil-blonsky} fight in its cage. {The Ten
+      Rings|group-ten-rings} attack the club, and {Wenwu|character-wenwu} takes all three, and
+      {Xialing's pendant|item-xialing-pendant}.
+    facts_source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    appears:
+      - { id: character-shang-chi, type: lead }
+      - { id: character-katy, type: lead }
+      - { id: character-xialing, type: lead }
+      - { id: character-wenwu, type: supporting }
+      - { id: group-ten-rings, type: supporting }
+      - { id: item-xialing-pendant, type: supporting }
+      - { id: character-jon-jon, type: guest }
+      - { id: character-wong, type: guest, source: { ref: source-wikipedia-shang-chi, locator: Cast } }
+      - { id: character-emil-blonsky, type: cameo, source: { ref: source-wikipedia-shang-chi, locator: Cast } }
+    custody:
+      - { item: item-xialing-pendant, holder: character-wenwu, how: taken, from: character-xialing, text: Wenwu takes her pendant too. }
+    filming: { unknown: true, note: "Wikipedia says the fight on the scaffolding outside the club was shot against a blue screen, and doesn't say where." }
+
+  - id: film-shang-chi-and-the-legend-of-the-ten-rings-2021/compound
+    name: Wenwu shows them a map to Ta Lo
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Spring 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 248–255, via: source-wikipedia-mcu-timeline }
+    note: >-
+      At the Ten Rings' home, {Wenwu|character-wenwu} uses both pendants to show a map to {Ta Lo|story-place-ta-lo}. He believes
+      {Ying Li|character-ying-li} is held there behind a sealed gate, and means to break it open. He locks his children and
+      {Katy|character-katy} up with {Trevor Slattery|character-trevor-slattery}, the actor who once played the Mandarin, and
+      {Morris|character-morris}, a hundun. They get out, and Morris leads them to Ta Lo.
+    facts_source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    appears:
+      - { id: character-wenwu, type: lead }
+      - { id: character-shang-chi, type: lead }
+      - { id: character-katy, type: lead }
+      - { id: character-xialing, type: lead }
+      - { id: character-trevor-slattery, type: supporting }
+      - { id: character-morris, type: supporting }
+      - { id: item-shang-chi-pendant, type: supporting }
+      - { id: item-xialing-pendant, type: supporting }
+      - { id: group-ten-rings, type: supporting }
+      - { id: story-place-ta-lo, type: mentioned }
+      - { id: character-ying-li, type: mentioned }
+    custody:
+      - { item: item-shang-chi-pendant, holder: character-wenwu, how: unknown, text: Wenwu has both pendants for the map. }
+      - { item: item-xialing-pendant, holder: character-wenwu, how: held, text: Wenwu has both pendants for the map. }
+    filming: { unknown: true, note: Wikipedia ties no filming place to this scene. }
+
+  - id: film-shang-chi-and-the-legend-of-the-ten-rings-2021/ta-lo
+    name: The battle for Ta Lo
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Spring 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 248–255, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Ta Lo is in a dimension of its own. {Ying Nan|character-ying-nan}, Li's sister, tells them what is behind
+      {the Dark Gate|story-place-dark-gate}: {the Dweller-in-Darkness|character-dweller-in-darkness}, sealed there by the
+      dragon {the Great Protector|character-great-protector}, which has been speaking to {Wenwu|character-wenwu} in Li's voice
+      so that he will open it with {the rings|item-ten-rings}. Wenwu attacks, and {soul eaters|group-soul-eaters} get out.
+      {Shang-Chi|character-shang-chi} beats his father and spares him. When the Dweller breaks free, Wenwu saves his son and is
+      killed, and leaves him the rings. Shang-Chi, the Great Protector, {Xialing|character-xialing} and
+      {Katy|character-katy} kill the Dweller. Back in San Francisco, {Wong|character-wong} calls Shang-Chi and Katy to
+      {Kamar-Taj|story-place-kamar-taj}.
+    facts_source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    appears:
+      - { id: character-shang-chi, type: lead }
+      - { id: character-wenwu, type: lead }
+      - { id: character-katy, type: lead }
+      - { id: character-xialing, type: lead }
+      - { id: character-ying-nan, type: supporting }
+      - { id: character-trevor-slattery, type: supporting }
+      - { id: character-morris, type: supporting }
+      - { id: character-great-protector, type: supporting }
+      - { id: character-dweller-in-darkness, type: supporting }
+      - { id: group-soul-eaters, type: supporting }
+      - { id: item-ten-rings, type: lead }
+      - { id: group-ten-rings, type: supporting }
+      - { id: story-place-ta-lo, type: supporting }
+      - { id: story-place-dark-gate, type: supporting }
+      - { id: character-guang-bo, type: unknown, source: { ref: source-wikipedia-shang-chi, locator: Cast } }
+      - { id: character-wong, type: guest }
+      - { id: character-ying-li, type: mentioned }
+      - { id: story-place-kamar-taj, type: mentioned }
+    events:
+      - { who: character-wenwu, kind: dies, text: The Dweller-in-Darkness kills him as he saves his son. }
+      - { who: character-dweller-in-darkness, kind: dies, text: "Shang-Chi, the Great Protector, Xialing and Katy kill it." }
+    custody:
+      - { item: item-ten-rings, holder: character-wenwu, how: kept, text: Wenwu strikes the gate with the rings. }
+      - { item: item-ten-rings, holder: character-shang-chi, how: given, from: character-wenwu, text: "Dying, Wenwu leaves the rings to his son." }
+    locations:
+      - { who: character-shang-chi, place: story-place-ta-lo }
+      - { who: character-wenwu, place: story-place-ta-lo }
+      - { who: character-ying-nan, place: story-place-ta-lo }
+      - { who: character-dweller-in-darkness, place: story-place-dark-gate }
+    filming: { unknown: true, note: "Wikipedia says the village of Ta Lo was a set built by a reservoir outside Sydney, but doesn't name the reservoir." }
+
+  - id: film-shang-chi-and-the-legend-of-the-ten-rings-2021/beacon
+    name: Wong shows the rings to two Avengers
+    universe: universe-earth-616
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    note: >-
+      In the scene in the middle of the credits, {Wong|character-wong} brings {Shang-Chi|character-shang-chi} and
+      {Katy|character-katy} to {Bruce Banner|character-hulk} and {Carol Danvers|character-captain-marvel}. They talk about where
+      {the rings|item-ten-rings} came from, and find that they are sending out a signal to something. It follows straight on
+      from the end of the film, which the timeline book puts in spring 2024; we don't know whether the book's pages cover the
+      credits scenes, so it is fan-placed. Wikipedia says Wong calls them to Kamar-Taj; other accounts set the scene in the
+      Sanctum in New York, so no place is recorded for it.
+    facts_source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    appears:
+      - { id: character-wong, type: supporting }
+      - { id: character-shang-chi, type: supporting }
+      - { id: character-katy, type: supporting }
+      - { id: item-ten-rings, type: supporting }
+      - { id: character-hulk, type: cameo, source: { ref: source-wikipedia-shang-chi, locator: Cast } }
+      - { id: character-captain-marvel, type: cameo, source: { ref: source-wikipedia-shang-chi, locator: Cast } }
+    filming: { unknown: true, note: Wikipedia ties no filming place to this scene. }
+
+  - id: film-shang-chi-and-the-legend-of-the-ten-rings-2021/new-leader
+    name: The Ten Rings have a new leader
+    universe: universe-earth-616
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    note: >-
+      In the scene after the credits, {Xialing|character-xialing} takes charge of {the Ten Rings|group-ten-rings}, though she
+      had said she would break it up, and trains women beside the men. Fan-placed in the film's year, for the same reason as
+      the scene before.
+    facts_source: { ref: source-wikipedia-shang-chi, locator: Plot }
+    appears:
+      - { id: character-xialing, type: lead }
+      - { id: group-ten-rings, type: supporting }
+    events:
+      - { who: character-xialing, kind: becomes, text: She takes charge of the Ten Rings. }
+    membership:
+      - { who: character-xialing, group: group-ten-rings, how: joined, source: { ref: source-wikipedia-ten-rings-organization } }
+    filming: { unknown: true, note: Wikipedia ties no filming place to this scene. }

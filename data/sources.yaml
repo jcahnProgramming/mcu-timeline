@@ -707,3 +707,13 @@
   name: "Screen Rant: where Black Widow was filmed"
   authority: secondary
   url: https://screenrant.com/black-widow-movie-locations-settings-where-filmed/
+
+- id: source-wikipedia-shang-chi
+  name: "Wikipedia: Shang-Chi and the Legend of the Ten Rings"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings
+
+- id: source-wikipedia-ten-rings-organization
+  name: "Wikipedia: Ten Rings (organization)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Ten_Rings_(organization)

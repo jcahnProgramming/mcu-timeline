@@ -98,10 +98,11 @@ test('lanes follow the data, and every segment is in exactly one', () => {
 test('a year holds what covers it, and entries with no year are in none', () => {
   assert.deepEqual(segmentsFor(firstView, 2024).map(({ id }) => id).sort(), [
     'film-black-widow-2021/grave', 'film-deadpool-and-wolverine-2024/wades-world', 'film-eternals-2021/ebony-blade', 'film-eternals-2021/emergence', 'film-eternals-2021/eros',
+    ...['beacon', 'bus', 'compound', 'macau', 'new-leader', 'ta-lo'].map((part) => `film-shang-chi-and-the-legend-of-the-ten-rings-2021/${part}`),
     ...['beck', 'berlin', 'home', 'ixtenco', 'jameson', 'london', 'prague', 'school', 'skrulls', 'venice'].map((part) => `film-spider-man-far-from-home-2019/${part}`),
   ])
-  assert.equal(segmentsFor(segments, 2024).length, 5 + 10 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
-  assert.equal(segmentsFor(segments, 1996).length, 0)
+  assert.equal(segmentsFor(segments, 2024).length, 5 + 6 + 10 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
+  assert.equal(segmentsFor(segments, 1997).length, 0)
   assert.equal(segmentsFor(segments, 'outside-time').length, 3)
   // Then the founding of Wakanda, thousands of years ago, which Black Panther gives no year, and the accident that kills
   // Ava Starr's parents, which Ant-Man and the Wasp doesn't date either.
@@ -114,8 +115,8 @@ test('a year holds what covers it, and entries with no year are in none', () => 
 
 test('a count of nothing is a word, because a slashed zero reads as a 6', () => {
   assert.equal(countLabel(0), 'No segments')
-  assert.equal(yearContents(segments, universes, 1996).summary, 'No segments')
-  assert.doesNotMatch(yearContents(segments, universes, 1996).summary, /\d/)
+  assert.equal(yearContents(segments, universes, 1997).summary, 'No segments')
+  assert.doesNotMatch(yearContents(segments, universes, 1997).summary, /\d/)
   assert.equal(countLabel(1), '1 segment')
 })
 
@@ -153,8 +154,8 @@ test('a range is in every year it covers, marked as continuing after its first',
 })
 
 test('an approximate window says possible, never continuing, in every year it spans', () => {
-  // 2015 also has the window from 2015 to 2018 when Groot is a teenager. 2014 has Endgame's three trips there.
-  for (const [year, all, possible] of [[2014, 29, 1], [2015, 19, 2]] as const) {
+  // 2015 also has the window from 2015 to 2018 when Groot is a teenager. 2014 has Endgame's three trips there. Shang-Chi's mission is placed about 2014, a single year, so it isn't a window.
+  for (const [year, all, possible] of [[2014, 30, 1], [2015, 19, 2]] as const) {
     assert.equal(yearContents(segments, universes, year).summary, `${all} segments · ${possible} possible`)
   }
   // Approximate, but within one year.

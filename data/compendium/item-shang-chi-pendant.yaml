@@ -1,0 +1,7 @@
+id: item-shang-chi-pendant
+type: item
+name: Shang-Chi's pendant
+description: A pendant his mother gave him, one of a pair.
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Plot }
+related: [character-shang-chi, item-xialing-pendant, character-ying-li]

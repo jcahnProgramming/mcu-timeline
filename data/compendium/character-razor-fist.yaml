@@ -1,0 +1,8 @@
+id: character-razor-fist
+type: character
+name: Razor Fist
+description: A fighter of the Ten Rings with a machete blade for a right hand.
+played_by: Florian Munteanu
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Cast }
+related: [group-ten-rings]

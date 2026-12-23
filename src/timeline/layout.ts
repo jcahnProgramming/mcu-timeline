@@ -13,7 +13,9 @@ export const MARK_HEIGHT = 22
 const LANE_PADDING = 20
 /** Labels stop at the first; bare shapes may go on to the second before anything is counted in a "+N". */
 const LABEL_ROWS = 8
-const MAX_ROWS = 16
+// 17 from 0.11.5: on the log scale at its narrowest, 2012 to 2018 have about 50 px between them, and with Shang-Chi's
+// flashbacks one more row is what keeps a year from counting more than three parts in a "+N" (tests/density.test.ts).
+const MAX_ROWS = 17
 /**
  * A lane where every shape gets its label may be taller than that: then none is waiting for the room. The parts of one year
  * need a row each, however far you zoom in, so a lane whose busiest year has more than this may have a row for each, and a

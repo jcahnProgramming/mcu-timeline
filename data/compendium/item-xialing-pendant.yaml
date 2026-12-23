@@ -1,0 +1,7 @@
+id: item-xialing-pendant
+type: item
+name: Xialing's pendant
+description: A pendant from her mother, the other of a pair.
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Plot }
+related: [character-xialing, item-shang-chi-pendant, character-ying-li]

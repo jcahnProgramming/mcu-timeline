@@ -1,0 +1,8 @@
+id: character-morris
+type: character
+name: Morris
+description: A small, faceless, winged creature, a hundun, who befriends Trevor Slattery.
+played_by: Dee Bradley Baker (voice)
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Cast }
+related: [character-trevor-slattery, story-place-ta-lo]

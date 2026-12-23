@@ -1,0 +1,8 @@
+id: group-iron-gang
+type: group
+subtype: organisation
+name: The Iron Gang
+description: A criminal gang, the enemy of Wenwu's family.
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-ten-rings-organization }
+related: [character-wenwu]

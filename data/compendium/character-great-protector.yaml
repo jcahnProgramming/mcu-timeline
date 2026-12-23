@@ -1,0 +1,7 @@
+id: character-great-protector
+type: character
+name: The Great Protector
+description: A dragon who guards Ta Lo, and who sealed a creature of darkness behind its gate.
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Plot }
+related: [story-place-ta-lo, story-place-dark-gate, character-dweller-in-darkness]

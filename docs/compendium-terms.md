@@ -124,6 +124,17 @@ Left out when Black Widow was tagged (0.11.5):
 - **Nameless roles**: the Widow Yelena kills in `film-black-widow-2021/morocco`, and Dreykov's men.
 - **Not shown by any source we read**: Taskmaster's shield and Alexei's suit, and who has the list of the Widows after Yelena.
 
+Left out when Shang-Chi and the Legend of the Ten Rings was tagged (0.11.5):
+
+- **Named in a cast list, and placed by no source we could read**: Katy's mother Mrs. Chen, her brother Ruihua and her grandmother,
+  Soo and John, Chancellor Hui, and Helen, the Widow from Black Widow. Wikipedia lists them; its plot names none of them.
+- **Nameless here**: Xialing's fight club in Macau and the Ten Rings' home, which the plots we read don't name, and the villagers of Ta Lo.
+- **The Mandarin**: Trevor Slattery's old act is spoken of in the note of `film-shang-chi-and-the-legend-of-the-ten-rings-2021/compound`,
+  without a link: the film's Mandarin is Wenwu, and `character-the-mandarin` is the act.
+- **Real places**: San Francisco, Macau.
+- **Not shown by any source we read**: Razor Fist and Death Dealer after the battle at Ta Lo, and where the mid-credits scene is: Wikipedia
+  says Wong calls them to Kamar-Taj; other accounts say the Sanctum in New York.
+
 ## Backfill through a real browser
 
 The guide to filming locations we use, and the MCU wiki, turn automated readers away. These wait for someone to read them in a
@@ -150,5 +161,10 @@ film on movie-locations.com, and the MCU location guide lists nothing for them.
 **Filming**, too: `film-black-widow-2021/quinjet` and `film-black-widow-2021/grave`, which the guides we could read give nothing for. Every
 other Black Widow scene rests on Wikipedia or on Screen Rant's list of locations; movie-locations.com has no page for the film that we found.
 
+**Filming**, too: every part of Shang-Chi and the Legend of the Ten Rings but `film-shang-chi-and-the-legend-of-the-ten-rings-2021/bus`.
+Wikipedia says the film was made at Fox Studios Australia, now Disney Studios Australia, in Sydney and around New South Wales, that Ta Lo
+was a set by a reservoir outside Sydney, and that the crew filmed in Russian Hill, Noe Valley, Nob Hill, Fisherman's Wharf and
+Ghirardelli Square in San Francisco, but ties none of these to a scene. An aggregator names Prospect Reservoir for Ta Lo, unchecked.
+
 **Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles), for
-Far From Home (11 roles) and for Black Widow (6 roles).
+Far From Home (11 roles), for Black Widow (6 roles) and for Shang-Chi (8 roles).

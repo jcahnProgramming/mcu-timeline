@@ -1,0 +1,8 @@
+id: character-ying-nan
+type: character
+name: Ying Nan
+description: A guardian of Ta Lo, and Shang-Chi and Xialing's aunt.
+played_by: Michelle Yeoh
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Cast }
+related: [character-ying-li, story-place-ta-lo]

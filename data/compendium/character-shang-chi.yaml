@@ -1,0 +1,9 @@
+id: character-shang-chi
+type: character
+name: Shang-Chi
+aliases: [Xu Shang-Chi, Shaun]
+description: A martial artist raised by his father to be an assassin, who ran away to San Francisco and a quiet life.
+played_by: Simu Liu
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Cast }
+related: [character-wenwu, character-xialing, character-katy, item-ten-rings]

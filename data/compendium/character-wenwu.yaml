@@ -1,0 +1,9 @@
+id: character-wenwu
+type: character
+name: Xu Wenwu
+aliases: [Wenwu]
+description: A warlord who has lived for a thousand years, and who founded the Ten Rings.
+played_by: Tony Leung
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-ten-rings-organization }
+related: [item-ten-rings, group-ten-rings, character-ying-li, character-shang-chi, character-xialing]

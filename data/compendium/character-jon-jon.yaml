@@ -1,0 +1,8 @@
+id: character-jon-jon
+type: character
+name: Jon Jon
+description: Xialing's right-hand man, and the announcer at her fight club in Macau.
+played_by: Ronny Chieng
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Cast }
+related: [character-xialing]

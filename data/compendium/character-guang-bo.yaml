@@ -1,0 +1,8 @@
+id: character-guang-bo
+type: character
+name: Guang Bo
+description: One of the leaders of the village of Ta Lo.
+played_by: Yuen Wah
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Cast }
+related: [story-place-ta-lo]

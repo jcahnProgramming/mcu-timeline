@@ -1,0 +1,7 @@
+id: story-place-ta-lo
+type: place
+name: Ta Lo
+description: A hidden village in a dimension of its own, home to creatures out of legend.
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Plot }
+related: [character-ying-li, character-ying-nan, character-great-protector]

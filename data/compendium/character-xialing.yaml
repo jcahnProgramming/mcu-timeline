@@ -1,0 +1,9 @@
+id: character-xialing
+type: character
+name: Xu Xialing
+aliases: [Xialing]
+description: Shang-Chi's younger sister, kept out of their father's army, who taught herself to fight.
+played_by: Meng'er Zhang
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Cast }
+related: [character-shang-chi, character-wenwu, group-ten-rings]

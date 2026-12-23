@@ -1,0 +1,7 @@
+id: character-dweller-in-darkness
+type: character
+name: The Dweller-in-Darkness
+description: A being that feeds on souls, held behind a sealed gate at Ta Lo.
+introduced_by: film-shang-chi-and-the-legend-of-the-ten-rings-2021
+source: { ref: source-wikipedia-shang-chi, locator: Plot }
+related: [story-place-dark-gate, group-soul-eaters]

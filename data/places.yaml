@@ -2787,3 +2787,14 @@
     latitude: 51.164
     longitude: -0.734
     source: { ref: source-wikipedia-coordinates, locator: Hankley Common }
+
+- id: place-san-francisco
+  name: San Francisco
+  kind: on-location
+  city: San Francisco
+  region: California
+  country: United States
+  coordinates:
+    latitude: 37.7775
+    longitude: -122.41639
+    source: { ref: source-wikipedia-coordinates, locator: San Francisco }
