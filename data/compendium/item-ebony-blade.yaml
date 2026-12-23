@@ -1,5 +1,6 @@
 id: item-ebony-blade
 type: item
+introduced_by: film-eternals-2021
 name: The Ebony Blade
 description: An ancient, cursed black sword that belongs to Dane Whitman’s family.
 source: { ref: source-mcu-wiki, locator: Ebony Blade }

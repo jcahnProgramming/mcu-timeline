@@ -1,5 +1,6 @@
 id: item-furys-pager
 type: item
+introduced_by: [film-avengers-infinity-war-2018, film-captain-marvel-2019]
 name: Nick Fury’s pager
 description: A pager changed to send a call for help across space.
 source: { ref: source-mcu-wiki, locator: Transmitter Pager }

@@ -55,3 +55,9 @@
   reason: >-
     The sling ring in the Void "belonged to a Doctor Strange", and no source says which. Once Doctor Strange has variants a mention
     must name one, and naming the Sacred Timeline's would be a guess, so the mention goes. The custody line still says it.
+
+# 0.11.5, decision 3 audit: these entries from 0.11.4 and earlier are first seen in a cameo or a credits scene, and now have
+# introduced_by, naming every title whose text links to them. Adding a field is no loss, so the guard needs no allowance; they
+# are listed here so the audit is on record: character-blade, character-gary, character-j-jonah-jameson, character-lyla,
+# character-mister-fantastic, character-mr-harrington, character-stan, character-theo-broussard, character-william-ginter-riva,
+# item-ebony-blade, item-furys-pager.

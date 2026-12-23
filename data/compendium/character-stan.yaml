@@ -1,5 +1,6 @@
 id: character-stan
 type: character
+introduced_by: film-spider-man-into-the-spider-verse-2018
 name: Stan
 description: The owner of a shop that sells Spider-Man costumes in Miles Morales’s world.
 source: { ref: source-wikipedia-itsv, locator: Voice cast }

@@ -1,5 +1,6 @@
 id: character-blade
 type: character
+introduced_by: [film-eternals-2021, film-deadpool-and-wolverine-2024]
 name: Blade
 description: A hunter of vampires who is half vampire himself.
 source: { ref: source-mcu-wiki, locator: Blade }
