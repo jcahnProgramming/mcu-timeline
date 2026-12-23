@@ -35,3 +35,9 @@
 .t-silver{--lane-spiderverse:#B0174A;--lane-comics:#5C4C00;--lane-branch:#2A5668}
 .t-midnight{--lane-spiderverse:#FF8AAE;--lane-comics:#D8C25A;--lane-branch:#8CC4D8}
 .t-neon{--lane-spiderverse:#FF8FB8;--lane-comics:#E6CF55;--lane-branch:#93D0E6}
+/* Earth-838, and the other worlds seen in a scene or two (0.11.5). The same floor: 5.3:1 or more on paper, panel and sunk, and under --on-lane. */
+.t-newsprint{--lane-e838:#8B3589;--lane-other:#35623B}
+.t-golden{--lane-e838:#7B2F78;--lane-other:#2E5634}
+.t-silver{--lane-e838:#8E368B;--lane-other:#36643C}
+.t-midnight{--lane-e838:#C971C6;--lane-other:#57A160}
+.t-neon{--lane-e838:#C566C2;--lane-other:#52995C}

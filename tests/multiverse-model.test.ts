@@ -15,7 +15,7 @@ import { designationText } from '../src/data/names.ts'
 import { laneStyle } from '../src/timeline/lanes.ts'
 import { CALM_VIEW, pickableLanes, segmentInView, setsInView, universesInView, withSets } from '../src/timeline/view.ts'
 import {
-  ARRIVAL, BOOK, FILM, HOME, HOME_LIFE, IN_838, MARIA, PEGGY, PETER, SENT_HOME, SPELL, VISITOR, WHAT_IF, WHAT_IF_WORLD, WORLD_838,
+  ARRIVAL, BEYOND, BETWEEN, BOOK, FILM, NOWHERE, HOME, HOME_LIFE, IN_838, MARIA, PEGGY, PETER, SENT_HOME, SPELL, VISITOR, WHAT_IF, WHAT_IF_WORLD, WORLD_838,
   writeMultiverseData,
 } from './fixtures/multiverse-data.ts'
 import { castOfAll, loadSplit, type Loaded } from './fixtures/split-data.ts'
@@ -155,6 +155,22 @@ test('"creator": a number its makers gave, never on screen, cites where and says
   assert.equal(designationText(universes.find(({ id }) => id === HOME)!), 'Earth-TEST (from its makers)')
   assert.match(problems(as(fan.replace('status: fan', 'status: creator').replace('source-wikipedia-mcu-multiverse', 'source-in-title'))), /can't be "source-in-title" for "creator"/)
   assert.match(problems(as(fan.replace('status: fan', 'status: creator').replace(/\n    note: .*/, ''))), /note: is required for "creator"/)
+})
+
+// b. Places in no world (decisions 8, 9 and 11)
+test('a place in no world is a place entry, set in the outside-time setting, and drawn in the Outside time lane', () => {
+  const { universes } = loadCatalog(loaded.core)
+  const lane = pickableLanes(universes, listSegments(loaded.core)).find((one) => one.universes.some(({ id }) => id === BEYOND))!
+  assert.equal(lane.code, '∞')
+  assert.ok(lane.universes.some(({ id }) => id === 'universe-tva'), 'it shares the lane with the TVA and the Void')
+  assert.deepEqual(lane.segments.filter(({ universeId }) => universeId === BEYOND).map(({ id }) => id), [BETWEEN])
+  // The place's name comes with its title, as any entry a title introduces.
+  const place = compendium.byId.get(NOWHERE)!
+  assert.ok(!listable(compendium.entries, shield()).includes(place))
+  assert.ok(listable(compendium.entries, shield([FILM])).includes(place))
+  // Who is there is on its timeline, outside time.
+  const there = timeline(NOWHERE).rows.find(({ key }) => key === PETER)!
+  assert.deepEqual(there.items.filter(({ segment }) => segment !== null).map(({ when }) => when), ['outside-time'])
 })
 
 // c. Possession and projection (change M3)

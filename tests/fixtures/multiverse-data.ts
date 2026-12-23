@@ -18,6 +18,7 @@ export const ARRIVAL = `${FILM}/arrival`
 export const IN_838 = `${FILM}/in-838`
 export const SENT_HOME = `${FILM}/sent-home`
 export const WHAT_IF = `${FILM}/what-if`
+export const BETWEEN = `${FILM}/between`
 export const HOME_LIFE = `${HOME_FILM}/home-life`
 
 export const HOME = 'universe-test-home'
@@ -29,6 +30,9 @@ export const PEGGY = 'character-peggy-carter'
 export const MARIA = 'character-maria-rambeau'
 export const BOOK = 'item-test-darkhold'
 export const SPELL = 'concept-test-forgetting'
+/** A place in no world, set in the outside-time setting that holds such places (decisions 8, 9 and 11). */
+export const NOWHERE = 'story-place-test-between-worlds'
+export const BEYOND = 'universe-beyond-the-worlds'
 export const PETER = 'character-spider-man/616'
 
 const UNIVERSES = `
@@ -147,6 +151,14 @@ introduced_by: ${FILM}
 source: { ref: source-wikipedia-mcu-multiverse }
 `
 
+const PLACE_ENTRY = `id: ${NOWHERE}
+type: place
+name: The Test Space Between
+description: Test only. A place between the worlds, belonging to none of them.
+introduced_by: ${FILM}
+source: { ref: source-wikipedia-mcu-multiverse }
+`
+
 const FACTS = '    facts_source: { ref: source-wikipedia-mcu-multiverse }\n'
 const PLACED = (universe: string, when: string) => `    universe: ${universe}
     when: ${when}
@@ -208,6 +220,13 @@ ${PLACED('universe-earth-616', '{ start: 2024, precision: year }')}    appears:
     name: Test only. In a branch, Peggy takes the serum
 ${PLACED(WHAT_IF_WORLD, '{ start: 1943, precision: year }')}    appears:
       - { id: ${PEGGY}/test-what-if, type: lead }
+  - id: ${BETWEEN}
+    name: Test only. Peter runs through the space between worlds
+${PLACED(BEYOND, '{ outside_time: true }')}    appears:
+      - { id: ${PETER}, type: lead }
+      - { id: ${NOWHERE}, type: supporting }
+    locations:
+      - { who: ${PETER}, place: ${NOWHERE} }
 `
 }
 
@@ -250,6 +269,7 @@ export function writeMultiverseData(from: string, dir: string, { homeFilm = fals
   toVariant(dir, MARIA, `${MARIA}/616`)
   write(dir, `compendium/${BOOK}.yaml`, BOOK_ENTRY)
   write(dir, `compendium/${SPELL}.yaml`, SPELL_ENTRY)
+  write(dir, `compendium/${NOWHERE}.yaml`, PLACE_ENTRY)
   write(dir, `titles/${FILM}.yaml`, multiverseFilm(homeFilm ? HOME_LIFE : null))
   if (homeFilm) write(dir, `titles/${HOME_FILM}.yaml`, HOME_WORLD_FILM)
   return dir

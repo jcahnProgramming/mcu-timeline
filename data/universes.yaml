@@ -78,6 +78,17 @@
   lane_order: 91
   description: A wasteland at the end of time, where the TVA dumps what it removes.
 
+# Not a world: where the places that are in none of them are set, such as the space between universes. The places themselves are
+# Compendium entries (type: place), each introduced by the title that shows it. Decisions 8, 9 and 11 in
+# docs/proposals/phase-4-multiverse.md.
+- id: universe-beyond-the-worlds
+  name: Beyond the worlds
+  kind: outside-time
+  canon_set: canon-mcu
+  designation: null
+  lane_order: 92
+  description: Places that are in no one world of the multiverse and outside its time, other than the TVA and the Void.
+
 # ---- Spider-Verse animation ----
 # Into the Spider-Verse numbers hardly any of its worlds. Most numbers below come from its sequel, Across the Spider-Verse
 # (2023), which isn't in the data yet, or from the comics. Each says which.

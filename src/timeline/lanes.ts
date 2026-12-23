@@ -16,6 +16,9 @@ export const DESIGN_LANES: DesignLane[] = [
   { code: 'LOKI', name: 'Loki’s branches', token: '--lane-loki', universes: ['universe-loki-2012-branch'] },
   { code: 'BR', name: 'Other branches', token: '--lane-branch', universes: ['universe-2014-branch'] },
   { code: '10005', name: 'Fox X-Men universe', token: '--lane-x10005', universes: ['universe-earth-10005'] },
+  { code: '838', name: 'Earth-838', token: '--lane-e838', universes: [] },
+  // Worlds seen in only a scene or two share a lane, as the Spider-Verse worlds do.
+  { code: 'OTHER', name: 'Other worlds', token: '--lane-other', universes: [] },
   { code: 'SONY', name: 'Sony’s universe', token: '--lane-ssu', universes: [] },
   { code: 'RAIMI', name: 'Raimi Spider-Man', token: '--lane-raimi', universes: [] },
   { code: 'WEBB', name: 'Webb Spider-Man', token: '--lane-webb', universes: [] },
@@ -32,14 +35,14 @@ export const DESIGN_LANES: DesignLane[] = [
   },
   // A sliding-time universe: its lane holds stories in the order they were published, in the No-year column.
   { code: 'C616', name: 'Main comics universe', token: '--lane-comics', universes: ['universe-comics-earth-616'] },
-  { code: '∞', name: 'Outside time', token: '--lane-outside', universes: ['universe-tva', 'universe-the-void'] },
+  { code: '∞', name: 'Outside time', token: '--lane-outside', universes: ['universe-tva', 'universe-the-void', 'universe-beyond-the-worlds'] },
 ]
 const DATE_UNKNOWN = { code: '?', name: 'Date unknown', token: '--lane-unknown' }
 
 const designLaneOf = (id: string) => DESIGN_LANES.find(({ universes }) => universes.includes(id))
 
 /** Names too long for the No-year column. */
-const SHORT_NAMES: Record<string, string> = { 'universe-tva': 'TVA', 'universe-the-void': 'The Void' }
+const SHORT_NAMES: Record<string, string> = { 'universe-tva': 'TVA', 'universe-the-void': 'The Void', 'universe-beyond-the-worlds': 'Beyond' }
 export const shortName = ({ id, name }: { id: string; name: string }) => SHORT_NAMES[id] ?? name
 
 export type LaneStyle = { code: string; token: string }
