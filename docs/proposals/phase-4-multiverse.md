@@ -1,6 +1,6 @@
 # Proposal: Phase 4 and the multiverse
 
-Status: **proposal, for the owner to decide on.** Nothing here is entered as title data yet. Written 2026-12-23 on
+Status: **decided** on 2026-12-23: see Decisions, below. Until then, nothing here was entered as title data. Written 2026-12-23 on
 `data/0.11.5-phase-4-films`, before the Phase 4 films are entered (0.11.5) and before the Phase 4 series (0.11.6).
 
 Phase 4 opens the multiverse. People come to the Sacred Timeline from worlds whose own films aren't placed yet, and are sent
@@ -468,7 +468,35 @@ Data changes these need, each in the commit of the title that needs it, as in Ph
 
 ## Decisions
 
-The owner's answers. Empty until they are given.
+The owner's answers, on 2026-12-23. Every recommendation in a to j is accepted as written: visitors are their home world's
+variant with a `crosses` each way, and gain `travelled_from` when their own film is placed; counterparts are variants, shared
+names are aliases; the forgetting spell is a concept entry with `introduced_by` and a `becomes` on Peter; the Ten Rings' date is
+the book's, or else approximate from "a thousand years ago"; a death told of at no moment in the data gets no `dies`; What If…?
+has a universe per world, `default: false`, `branch` only with a source; pruning is `missing` where it is seen, with a told-later
+`crosses` to the Void; M1 and M2 are accepted; **`through:` is schema change M3**; **`pruned` (G8) is deferred to 0.11.6**. The
+answers to the questions:
+
+1. **I Am Groot season 1** joins 0.11.6.
+2. **Eternals' credits scenes** become segments of their own, fan-placed in the film's year like other credits scenes. The old
+   id stays, on the main story.
+3. **Every entry introduced in a title gets `introduced_by`**, cameo-only ones included: Reed Richards, Black Bolt, Hercules,
+   Toussaint, Clea, Eros, Pip, and any others.
+4. **A fourth designation, `creator`**: a universe's number (or another fact) from a director, a writer, a commentary or a script,
+   never on screen nor in Marvel's own publications. It always cites its source. `official` stays "on screen, or published by
+   Marvel". Earth-617 and Earth-1127 take it where they come from such sources.
+5. **Earth-838 gets a lane of its own.** Defender Strange's world, the incursion world and other worlds seen in only one or two
+   scenes share an **"Other worlds"** lane. None of them is offered at first unless `data/canon-sets.yaml` says its set is on
+   by default.
+6. **No Way Home's Matt Murdock** is `character-daredevil`'s MCU-616 variant, the same one as in later MCU titles.
+7. **America Chavez's home world** is a universe of its own, with its designation left unknown.
+8. **The space between universes** is a place entry, not a universe. Its parts go in the "Outside time" lane.
+9. **The Watcher**, when he acts outside any world, is in a place "outside the multiverse", in the "Outside time" lane.
+10. **Of the Loki variants, only Sylvie gets a page**, with the 2012 Loki's page that is already there. The others stay variants
+    on Loki's page.
+11. **The Citadel at the End of Time** is a place of its own, in the "Outside time" lane, not the TVA's universe.
+12. **Venom's world** is in `canon-sony-live-action`, in the SONY lane.
+13. **Three sessions, not five.** The first records these answers, makes the model changes, and enters Eternals' completion,
+    Black Widow, Shang-Chi and Werewolf by Night.
 
 ---
 
