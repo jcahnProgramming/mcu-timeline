@@ -76,7 +76,7 @@ segments:
       - { id: character-supreme-intelligence, type: supporting }
       - { id: character-korath, type: supporting }
       - { id: character-ronan, type: supporting }
-      - { id: character-maria-rambeau, type: supporting }
+      - { id: character-maria-rambeau/616, type: supporting }
       - { id: character-minn-erva, type: supporting }
       - { id: character-phil-coulson, type: supporting }
       - { id: character-keller, type: supporting }
@@ -154,7 +154,7 @@ segments:
       - { who: character-phil-coulson, place: story-place-project-pegasus }
       - { who: character-captain-marvel, place: story-place-lawsons-laboratory }
       - { who: character-nick-fury, place: story-place-lawsons-laboratory }
-      - { who: character-maria-rambeau, place: story-place-lawsons-laboratory }
+      - { who: character-maria-rambeau/616, place: story-place-lawsons-laboratory }
       - { who: character-talos, place: story-place-lawsons-laboratory }
       - { who: character-goose, place: story-place-lawsons-laboratory }
       - { who: character-soren, place: story-place-lawsons-laboratory }

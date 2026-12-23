@@ -18,3 +18,18 @@ bio:
       She helps {Ultron|character-ultron} until she sees that he means to kill everyone. Then she changes sides,
       loses her brother in the battle, and joins {the Avengers|group-avengers}.
     source: { ref: source-wikipedia-avengers-age-of-ultron }
+variants:
+  - id: character-scarlet-witch/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Wanda Maximoff of the Sacred Timeline
+    description: The Wanda Maximoff most of the films follow.
+    played_by: Elizabeth Olsen
+    source: { ref: source-wikipedia-wanda }
+  - id: character-scarlet-witch/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Wanda Maximoff of Earth-838
+    description: Earth-838’s own Wanda, who lives a quiet life with her two sons.
+    played_by: Elizabeth Olsen
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

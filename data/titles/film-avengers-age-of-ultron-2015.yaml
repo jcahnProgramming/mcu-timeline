@@ -24,7 +24,7 @@ segments:
     note: >-
       They storm {Baron Strucker|character-baron-strucker}’s castle in {Sokovia|story-place-sokovia}, the last big nest
       of {Hydra|group-hydra}. His two volunteers are there: {Pietro|character-quicksilver/616}, who is too fast to hit,
-      and his sister {Wanda|character-scarlet-witch}, who gets into people’s heads. She shows
+      and his sister {Wanda|character-scarlet-witch/616}, who gets into people’s heads. She shows
       {Tony Stark|character-iron-man} his friends dead and an army in the sky. Then she lets him walk off with the
       sceptre.
     facts_source: { ref: source-mcu-wiki, locator: Attack on the Hydra Research Base }
@@ -36,7 +36,7 @@ segments:
       - { id: character-black-widow, type: lead }
       - { id: character-hawkeye, type: lead }
       - { id: character-baron-strucker, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-quicksilver/616, type: supporting }
       - { id: item-lokis-sceptre, type: supporting }
       - { id: group-hydra, type: supporting }
@@ -78,7 +78,7 @@ segments:
     locations:
       - { who: character-baron-strucker, place: story-place-hydra-research-base }
       - { who: character-doctor-list, place: story-place-hydra-research-base }
-      - { who: character-scarlet-witch, place: story-place-hydra-research-base }
+      - { who: character-scarlet-witch/616, place: story-place-hydra-research-base }
       - { who: character-quicksilver/616, place: story-place-hydra-research-base }
       - { who: character-iron-man, place: story-place-hydra-research-base }
       - { who: character-captain-america, place: story-place-hydra-research-base }
@@ -91,7 +91,7 @@ segments:
       - { who: character-hawkeye, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
       - { who: character-baron-strucker, group: group-hydra, how: member }
       - { who: character-doctor-list, group: group-hydra, how: member }
-      - { who: character-scarlet-witch, group: group-hydra, how: left }
+      - { who: character-scarlet-witch/616, group: group-hydra, how: left }
       - { who: character-quicksilver/616, group: group-hydra, how: left }
     filming:
       - place: place-fort-bard
@@ -186,15 +186,15 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
     note: >-
-      Ultron finds {Wanda|character-scarlet-witch} and {Pietro|character-quicksilver/616}, whose parents were killed by
+      Ultron finds {Wanda|character-scarlet-witch/616} and {Pietro|character-quicksilver/616}, whose parents were killed by
       a bomb with Stark’s name on it. They go to {Ulysses Klaue|character-ulysses-klaue}, who has
       {vibranium|item-vibranium} from {Wakanda|story-place-wakanda}. {The Avengers|group-avengers} try to stop them.
       Wanda makes {Thor|character-thor}, {Steve|character-captain-america} and {Natasha|character-black-widow} see
-      things: a doomed Asgard, a dance with {Peggy|character-peggy-carter}, and the school that made Natasha a killer.
+      things: a doomed Asgard, a dance with {Peggy|character-peggy-carter/616}, and the school that made Natasha a killer.
     facts_source: { ref: source-mcu-wiki, locator: Battle at the Salvage Yard }
     appears:
       - { id: character-ultron, type: lead }
-      - { id: character-scarlet-witch, type: lead }
+      - { id: character-scarlet-witch/616, type: lead }
       - { id: character-quicksilver/616, type: lead }
       - { id: character-iron-man, type: supporting }
       - { id: character-captain-america, type: supporting }
@@ -221,7 +221,7 @@ segments:
       - { id: character-madame-b, type: flashback }
       - { id: group-red-room, type: flashback }
       - { id: story-place-red-room-academy, type: flashback }
-      - { id: character-peggy-carter, type: mentioned }
+      - { id: character-peggy-carter/616, type: mentioned }
       - { id: character-heimdall, type: mentioned }
       - { id: story-place-asgard, type: mentioned }
       - { id: story-place-wakanda, type: mentioned }
@@ -238,7 +238,7 @@ segments:
       - { item: item-iron-man-mark-43, holder: character-iron-man, how: kept, text: He fights Ultron in the air in it., source: { ref: source-mcu-wiki, locator: "Iron Man Armor: Mark XLIII" } }
     locations:
       - { who: character-ultron, place: story-place-salvage-yard }
-      - { who: character-scarlet-witch, place: story-place-salvage-yard }
+      - { who: character-scarlet-witch/616, place: story-place-salvage-yard }
       - { who: character-quicksilver/616, place: story-place-salvage-yard }
       - { who: character-ulysses-klaue, place: story-place-salvage-yard }
       - { who: character-iron-man, place: story-place-salvage-yard }
@@ -279,7 +279,7 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 138–143, via: source-wikipedia-mcu-timeline }
     note: >-
-      {Wanda|character-scarlet-witch} gets into Bruce Banner’s head too. He turns into the Hulk and tears through
+      {Wanda|character-scarlet-witch/616} gets into Bruce Banner’s head too. He turns into the Hulk and tears through
       Johannesburg, in South Africa. Tony calls down {the giant armour|item-hulkbuster} that the two of them built for
       exactly this. He stops him, but half a street is in ruins. The world has seen it, and
       {the Avengers|group-avengers} have to hide.
@@ -289,7 +289,7 @@ segments:
       - { id: character-hulk, type: lead }
       - { id: item-hulkbuster, type: supporting }
       - { id: item-veronica, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-friday, type: guest }
       - { id: character-jarvis, type: guest }
       - { id: item-iron-man-mark-43, type: guest }
@@ -383,7 +383,7 @@ segments:
     note: >-
       Ultron uses {the sceptre|item-lokis-sceptre} to make {Helen Cho|character-helen-cho} obey him. Her
       {machine|item-regeneration-cradle} builds him a body of living metal, with the sceptre’s yellow stone in its
-      forehead. {Wanda|character-scarlet-witch} looks into his mind and sees that he means to kill everyone. She and
+      forehead. {Wanda|character-scarlet-witch/616} looks into his mind and sees that he means to kill everyone. She and
       {Pietro|character-quicksilver/616} change sides. {Steve|character-captain-america} fights Ultron on a lorry, and
       {Hawkeye|character-hawkeye} gets the body away. But Ultron takes {Natasha|character-black-widow}.
     facts_source: { ref: source-mcu-wiki, locator: Battle of Seoul }
@@ -392,7 +392,7 @@ segments:
       - { id: character-captain-america, type: lead }
       - { id: character-black-widow, type: supporting }
       - { id: character-hawkeye, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-quicksilver/616, type: supporting }
       - { id: character-helen-cho, type: supporting }
       - { id: item-regeneration-cradle, type: supporting }
@@ -419,7 +419,7 @@ segments:
     locations:
       - { who: character-ultron, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
       - { who: character-helen-cho, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
-      - { who: character-scarlet-witch, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
+      - { who: character-scarlet-witch/616, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
       - { who: character-quicksilver/616, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
       - { who: character-captain-america, place: story-place-u-gin-laboratory, source: { ref: source-mcu-wiki, locator: U-GIN Genetic Research Facility } }
     membership:
@@ -449,7 +449,7 @@ segments:
       - { id: character-thor, type: lead }
       - { id: character-hulk, type: supporting }
       - { id: character-captain-america, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-quicksilver/616, type: supporting }
       - { id: item-mind-stone, type: supporting }
       - { id: character-jarvis, type: supporting }
@@ -483,7 +483,7 @@ segments:
       - { who: character-thor, place: story-place-stark-tower }
       - { who: character-hulk, place: story-place-stark-tower }
       - { who: character-captain-america, place: story-place-stark-tower }
-      - { who: character-scarlet-witch, place: story-place-stark-tower }
+      - { who: character-scarlet-witch/616, place: story-place-stark-tower }
       - { who: character-quicksilver/616, place: story-place-stark-tower }
       - { who: character-hawkeye, place: story-place-stark-tower }
     filming:
@@ -511,7 +511,7 @@ segments:
       - { id: character-hawkeye, type: lead }
       - { id: character-hulk, type: lead }
       - { id: character-ultron, type: lead }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-quicksilver/616, type: supporting }
       - { id: character-vision, type: supporting }
       - { id: character-nick-fury, type: supporting }
@@ -561,7 +561,7 @@ segments:
       - { who: character-hawkeye, place: story-place-novi-grad }
       - { who: character-hulk, place: story-place-novi-grad }
       - { who: character-ultron, place: story-place-novi-grad }
-      - { who: character-scarlet-witch, place: story-place-novi-grad }
+      - { who: character-scarlet-witch/616, place: story-place-novi-grad }
       - { who: character-quicksilver/616, place: story-place-novi-grad }
       - { who: character-vision, place: story-place-novi-grad }
       - { who: character-nick-fury, place: story-place-novi-grad }
@@ -576,7 +576,7 @@ segments:
       - { who: character-hulk, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
       - { who: character-black-widow, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
       - { who: character-hawkeye, group: group-avengers, how: member, source: { ref: source-mcu-wiki, locator: Avengers } }
-      - { who: character-scarlet-witch, group: group-avengers, how: joined }
+      - { who: character-scarlet-witch/616, group: group-avengers, how: joined }
       - { who: character-quicksilver/616, group: group-avengers, how: joined }
       - { who: character-vision, group: group-avengers, how: joined }
     filming:
@@ -601,7 +601,7 @@ segments:
       {Thor|character-thor} leaves to find out who is behind {the Infinity Stones|item-infinity-stones}.
       {Tony|character-iron-man} goes home, and {Hawkeye|character-hawkeye} has a new baby,
       {Nathaniel Pietro|character-nathaniel-barton}. Nobody can find {the Hulk|character-hulk}. Steve and
-      {Natasha|character-black-widow} stand in front of the new team: {Wanda|character-scarlet-witch},
+      {Natasha|character-black-widow} stand in front of the new team: {Wanda|character-scarlet-witch/616},
       {Vision|character-vision}, {Falcon|character-falcon} and {War Machine|character-war-machine}.
     facts_source: { ref: source-mcu-wiki, locator: Avengers }
     appears:
@@ -610,7 +610,7 @@ segments:
       - { id: character-iron-man, type: supporting }
       - { id: character-thor, type: supporting }
       - { id: character-nick-fury, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-vision, type: supporting }
       - { id: character-falcon, type: supporting }
       - { id: character-war-machine, type: supporting }
@@ -644,7 +644,7 @@ segments:
       - { who: character-iron-man, place: story-place-avengers-compound }
       - { who: character-thor, place: story-place-avengers-compound }
       - { who: character-nick-fury, place: story-place-avengers-compound }
-      - { who: character-scarlet-witch, place: story-place-avengers-compound }
+      - { who: character-scarlet-witch/616, place: story-place-avengers-compound }
       - { who: character-vision, place: story-place-avengers-compound }
       - { who: character-falcon, place: story-place-avengers-compound }
       - { who: character-war-machine, place: story-place-avengers-compound }
@@ -657,7 +657,7 @@ segments:
     membership:
       - { who: character-captain-america, group: group-avengers, how: member }
       - { who: character-black-widow, group: group-avengers, how: member }
-      - { who: character-scarlet-witch, group: group-avengers, how: member }
+      - { who: character-scarlet-witch/616, group: group-avengers, how: member }
       - { who: character-vision, group: group-avengers, how: member }
       - { who: character-falcon, group: group-avengers, how: joined }
       - { who: character-war-machine, group: group-avengers, how: joined }

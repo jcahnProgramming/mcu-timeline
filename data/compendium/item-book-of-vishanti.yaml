@@ -1,0 +1,8 @@
+id: item-book-of-vishanti
+type: item
+subtype: book
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: The Book of Vishanti
+aliases: [the Book of the Vishanti]
+description: A book of magic for good, the opposite of the Darkhold.
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }

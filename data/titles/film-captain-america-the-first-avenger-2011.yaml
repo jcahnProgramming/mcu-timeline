@@ -67,7 +67,7 @@ segments:
       - { id: group-hydra, type: lead }
       - { id: item-tesseract/616, type: lead }
       - { id: item-super-soldier-serum, type: lead }
-      - { id: character-peggy-carter, type: supporting }
+      - { id: character-peggy-carter/616, type: supporting }
       - { id: character-bucky-barnes, type: supporting }
       - { id: character-chester-phillips, type: supporting }
       - { id: character-howard-stark, type: supporting }
@@ -147,8 +147,8 @@ segments:
       - { item: item-captain-americas-shield, holder: character-howard-stark, how: created, text: He makes it out of vibranium. }
       - { item: item-captain-americas-shield, holder: character-captain-america, how: given, from: character-howard-stark, text: Steve picks it out of Howard’s workshop. }
       - { item: item-uso-shield, holder: character-captain-america, how: held, text: "He carries it on stage, and then into the Hydra factory.", source: { ref: source-mcu-wiki, locator: "Captain America's USO Shield" } }
-      - { item: item-stark-transponder, holder: character-peggy-carter, how: held, text: She brings it on the flight over the front line., source: { ref: source-mcu-wiki, locator: "Stark Transponder" } }
-      - { item: item-stark-transponder, holder: character-captain-america, how: given, from: character-peggy-carter, text: Peggy gives it to him so that he can call for the plane., source: { ref: source-mcu-wiki, locator: "Stark Transponder" } }
+      - { item: item-stark-transponder, holder: character-peggy-carter/616, how: held, text: She brings it on the flight over the front line., source: { ref: source-mcu-wiki, locator: "Stark Transponder" } }
+      - { item: item-stark-transponder, holder: character-captain-america, how: given, from: character-peggy-carter/616, text: Peggy gives it to him so that he can call for the plane., source: { ref: source-mcu-wiki, locator: "Stark Transponder" } }
       - { item: item-stark-transponder, holder: nobody, how: destroyed, from: character-captain-america, text: "It breaks during the rescue, so everyone has to walk back.", source: { ref: source-mcu-wiki, locator: "Stark Transponder" } }
       - { item: item-steves-compass, holder: character-captain-america, how: held, text: A newsreel shows him using it to find his way on a map., source: { ref: source-mcu-wiki, locator: "Steve Rogers' Compass" } }
       - { item: item-steves-motorcycle, holder: character-captain-america, how: held, text: He rides it straight at Hydra’s headquarters., source: { ref: source-mcu-wiki, locator: "Steve Rogers' Motorcycle" } }
@@ -162,13 +162,13 @@ segments:
       - { who: item-tesseract/616, place: story-place-hydra-headquarters }
       - { who: character-captain-america, place: story-place-camp-lehigh }
       - { who: character-abraham-erskine, place: story-place-camp-lehigh }
-      - { who: character-peggy-carter, place: story-place-camp-lehigh }
+      - { who: character-peggy-carter/616, place: story-place-camp-lehigh }
       - { who: character-chester-phillips, place: story-place-camp-lehigh }
       - { who: character-gilmore-hodge, place: story-place-camp-lehigh }
       - { who: character-michael-duffy, place: story-place-camp-lehigh }
       - { who: character-captain-america, place: story-place-ssr-brooklyn-lab }
       - { who: character-abraham-erskine, place: story-place-ssr-brooklyn-lab }
-      - { who: character-peggy-carter, place: story-place-ssr-brooklyn-lab }
+      - { who: character-peggy-carter/616, place: story-place-ssr-brooklyn-lab }
       - { who: character-howard-stark, place: story-place-ssr-brooklyn-lab }
       - { who: character-heinz-kruger, place: story-place-ssr-brooklyn-lab }
       - { who: character-captain-america, place: story-place-krausberg }
@@ -186,7 +186,7 @@ segments:
       - { who: character-captain-america, place: story-place-hydra-headquarters }
       - { who: character-captain-america, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
       - { who: character-bucky-barnes, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
-      - { who: character-peggy-carter, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
+      - { who: character-peggy-carter/616, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
       - { who: character-dum-dum-dugan, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
       - { who: character-gabe-jones, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
       - { who: character-jim-morita, place: story-place-whip-and-fiddle, source: { ref: source-mcu-wiki, locator: "Whip & Fiddle" } }
@@ -202,7 +202,7 @@ segments:
       - { who: character-jim-morita, group: group-howling-commandos, how: joined }
       - { who: character-montgomery-falsworth, group: group-howling-commandos, how: joined }
       - { who: character-jacques-dernier, group: group-howling-commandos, how: joined }
-      - { who: character-peggy-carter, group: group-ssr, how: member }
+      - { who: character-peggy-carter/616, group: group-ssr, how: member }
       - { who: character-chester-phillips, group: group-ssr, how: member }
       - { who: character-abraham-erskine, group: group-ssr, how: member }
       - { who: character-arnim-zola, group: group-hydra, how: member }
@@ -328,7 +328,7 @@ segments:
       - { id: character-captain-america, type: lead }
       - { id: character-nick-fury, type: supporting }
       - { id: group-shield, type: supporting }
-      - { id: character-peggy-carter, type: mentioned }
+      - { id: character-peggy-carter/616, type: mentioned }
     events:
       - { who: character-captain-america, kind: returns, text: He wakes after almost 70 years frozen in the ice. }
     filming:

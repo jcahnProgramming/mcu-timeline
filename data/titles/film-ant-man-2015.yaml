@@ -55,14 +55,14 @@ segments:
     note: >-
       He has found out that {Howard Stark|character-howard-stark} and {Mitchell Carson|character-mitchell-carson} tried
       to copy {the particles|item-pym-particles} that make him shrink. He puts Carson’s face into a desk and says that
-      nobody will ever get them while he lives. {Peggy Carter|character-peggy-carter} watches him go.
+      nobody will ever get them while he lives. {Peggy Carter|character-peggy-carter/616} watches him go.
       {Their headquarters|story-place-triskelion} is still being built.
     facts_source: { ref: source-mcu-wiki, locator: Hank Pym }
     appears:
       - { id: character-hank-pym, type: lead }
       - { id: character-mitchell-carson, type: supporting }
       - { id: character-howard-stark, type: supporting }
-      - { id: character-peggy-carter, type: cameo, source: { ref: source-wikipedia-ant-man, locator: Cast } }
+      - { id: character-peggy-carter/616, type: cameo, source: { ref: source-wikipedia-ant-man, locator: Cast } }
       - { id: group-shield, type: guest }
       - { id: story-place-triskelion, type: guest }
       - { id: item-pym-particles, type: guest }
@@ -73,12 +73,12 @@ segments:
     locations:
       - { who: character-hank-pym, place: story-place-triskelion }
       - { who: character-howard-stark, place: story-place-triskelion }
-      - { who: character-peggy-carter, place: story-place-triskelion }
+      - { who: character-peggy-carter/616, place: story-place-triskelion }
       - { who: character-mitchell-carson, place: story-place-triskelion }
     membership:
       - { who: character-hank-pym, group: group-shield, how: left }
       - { who: character-howard-stark, group: group-shield, how: member, source: { ref: source-mcu-wiki, locator: Mitchell Carson } }
-      - { who: character-peggy-carter, group: group-shield, how: member, source: { ref: source-mcu-wiki, locator: Mitchell Carson } }
+      - { who: character-peggy-carter/616, group: group-shield, how: member, source: { ref: source-mcu-wiki, locator: Mitchell Carson } }
       - { who: character-mitchell-carson, group: group-shield, how: member, source: { ref: source-mcu-wiki, locator: Mitchell Carson } }
     filming:
       unknown: true

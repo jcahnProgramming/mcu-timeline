@@ -6,3 +6,19 @@ description: A British officer who helps run the Allies’ super-soldier project
 played_by: Hayley Atwell
 source: { ref: source-mcu-wiki, locator: Peggy Carter }
 related: [character-captain-america, group-ssr]
+variants:
+  - id: character-peggy-carter/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Peggy Carter of the Sacred Timeline
+    description: The Peggy Carter most of the films follow.
+    played_by: Hayley Atwell
+    source: { ref: source-wikipedia-peggy-carter }
+  - id: character-peggy-carter/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Peggy Carter of Earth-838
+    aliases: [Captain Carter]
+    description: Earth-838’s own Peggy Carter, who fights in a shield-bearing suit of her own.
+    played_by: Hayley Atwell
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

@@ -1,0 +1,14 @@
+id: character-pizza-poppa
+type: character
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: Pizza Poppa
+description: A man who sells pizza balls from a street stall.
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }
+variants:
+  - id: character-pizza-poppa/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Pizza Poppa of Earth-838
+    description: The pizza-ball seller of Earth-838.
+    played_by: Bruce Campbell
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

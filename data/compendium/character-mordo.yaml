@@ -6,3 +6,18 @@ description: A sorcerer at Kamar-Taj who trains new students, and holds hard to 
 played_by: Chiwetel Ejiofor
 source: { ref: source-wikipedia-mcu-characters-a-l, locator: Karl Mordo }
 related: [group-masters-of-the-mystic-arts, character-ancient-one, item-staff-of-the-living-tribunal]
+variants:
+  - id: character-mordo/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Karl Mordo of the Sacred Timeline
+    description: The Mordo of Doctor Strange (2016).
+    played_by: Chiwetel Ejiofor
+    source: { ref: source-wikipedia-doctor-strange, locator: Cast }
+  - id: character-mordo/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Karl Mordo of Earth-838
+    description: Earth-838’s own Mordo, its Sorcerer Supreme.
+    played_by: Chiwetel Ejiofor
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

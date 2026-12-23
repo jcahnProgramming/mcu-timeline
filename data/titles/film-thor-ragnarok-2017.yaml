@@ -86,7 +86,7 @@ segments:
 
 
   - id: film-thor-ragnarok-2017/new-york
-    name: '{Doctor Strange|character-doctor-strange} sends the brothers to Odin'
+    name: '{Doctor Strange|character-doctor-strange/616} sends the brothers to Odin'
     universe: universe-earth-616
     when: { start: 2017, precision: year, as_stated: Fall 2017 }
     placement: official
@@ -100,12 +100,12 @@ segments:
     appears:
       - { id: character-thor, type: lead }
       - { id: character-loki/616, type: supporting }
-      - { id: character-doctor-strange, type: supporting }
+      - { id: character-doctor-strange/616, type: supporting }
       - { id: story-place-new-york-sanctum, type: supporting }
       - { id: character-odin, type: mentioned }
     locations:
       - { who: character-loki/616, place: story-place-new-york-sanctum }
-      - { who: character-doctor-strange, place: story-place-new-york-sanctum }
+      - { who: character-doctor-strange/616, place: story-place-new-york-sanctum }
     filming:
       - place: place-brisbane-cbd
         depicts: New York, where the brothers look for Odin

@@ -117,14 +117,24 @@ const PAGE = `(() => {
 })()`
 
 type Found = { page: string; secret: string; why: string; where: 'page' | 'accessibility tree' }
+// A secret counts where it stands as words of its own: “Clea” is a name, and not the start of “Clear”.
+const LETTER = /[\p{L}\p{N}]/u
+const holds = (text: string, secret: string) => {
+  for (let at = text.indexOf(secret); at >= 0; at = text.indexOf(secret, at + 1)) {
+    const before = text[at - 1] ?? ' '
+    const after = text[at + secret.length] ?? ' '
+    if (!(LETTER.test(secret[0]!) && LETTER.test(before)) && !(LETTER.test(secret.at(-1)!) && LETTER.test(after))) return true
+  }
+  return false
+}
 const found: Found[] = []
 async function look(page: Cdp, where: string) {
   const { result } = await page.send<{ result: { value: string } }>('Runtime.evaluate', { expression: PAGE, returnByValue: true })
   const { nodes } = await page.send<{ nodes: { name?: { value?: unknown }; description?: { value?: unknown }; value?: { value?: unknown } }[] }>('Accessibility.getFullAXTree')
   const tree = nodes.flatMap(({ name, description, value }) => [name?.value, description?.value, value?.value]).filter((one) => typeof one === 'string').join('\n').replace(/\s+/g, ' ')
   for (const [secret, why] of secrets) {
-    if (result.value.includes(secret)) found.push({ page: where, secret, why, where: 'page' })
-    else if (tree.includes(secret)) found.push({ page: where, secret, why, where: 'accessibility tree' })
+    if (holds(result.value, secret)) found.push({ page: where, secret, why, where: 'page' })
+    else if (holds(tree, secret)) found.push({ page: where, secret, why, where: 'accessibility tree' })
   }
 }
 

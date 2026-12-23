@@ -16,7 +16,7 @@ story_order:
 
 segments:
   - id: one-shot-agent-carter/zodiac
-    name: '{Peggy Carter|character-peggy-carter} takes a mission nobody gave her'
+    name: '{Peggy Carter|character-peggy-carter/616} takes a mission nobody gave her'
     universe: universe-earth-616
     when: { start: 1946, precision: year }
     placement: official
@@ -30,7 +30,7 @@ segments:
       {Dum Dum Dugan|character-dum-dum-dugan}, an old friend from the war.
     facts_source: { ref: source-mcu-wiki, locator: Infiltration into the Zodiac Storage Facility }
     appears:
-      - { id: character-peggy-carter, type: lead }
+      - { id: character-peggy-carter/616, type: lead }
       - { id: character-john-flynn, type: supporting }
       - { id: character-howard-stark, type: supporting }
       - { id: item-zodiac, type: supporting }
@@ -47,10 +47,10 @@ segments:
       - { id: character-chester-phillips, type: mentioned, source: { ref: source-mcu-wiki, locator: Agent Carter (One-Shot) } }
     custody:
       - { item: item-zodiac, holder: unknown, how: held, text: A gang guards it in a vault in Brooklyn. Nothing we read says who they are., source: { ref: source-mcu-wiki, locator: Zodiac } }
-      - { item: item-zodiac, holder: character-peggy-carter, how: taken, from: unknown, text: "She fights her way in, and out again with it.", source: { ref: source-mcu-wiki, locator: Infiltration into the Zodiac Storage Facility } }
-      - { item: item-zodiac, holder: group-ssr, how: given, from: character-peggy-carter, text: She brings it back to the office., source: { ref: source-mcu-wiki, locator: Zodiac } }
+      - { item: item-zodiac, holder: character-peggy-carter/616, how: taken, from: unknown, text: "She fights her way in, and out again with it.", source: { ref: source-mcu-wiki, locator: Infiltration into the Zodiac Storage Facility } }
+      - { item: item-zodiac, holder: group-ssr, how: given, from: character-peggy-carter/616, text: She brings it back to the office., source: { ref: source-mcu-wiki, locator: Zodiac } }
     locations:
-      - { who: character-peggy-carter, place: story-place-ssr-new-york-office }
+      - { who: character-peggy-carter/616, place: story-place-ssr-new-york-office }
       - { who: character-john-flynn, place: story-place-ssr-new-york-office }
       - { who: character-johnson-ssr, place: story-place-ssr-new-york-office }
       - { who: character-miller-ssr, place: story-place-ssr-new-york-office }
@@ -60,9 +60,9 @@ segments:
       - { who: character-johnson-ssr, group: group-ssr, how: member }
       - { who: character-miller-ssr, group: group-ssr, how: member }
       - { who: character-wilkes-ssr, group: group-ssr, how: member }
-      - { who: character-peggy-carter, group: group-ssr, how: member }
-      - { who: character-peggy-carter, group: group-ssr, how: left, source: { ref: source-mcu-wiki, locator: John Flynn } }
-      - { who: character-peggy-carter, group: group-shield, how: joined, source: { ref: source-mcu-wiki, locator: John Flynn } }
+      - { who: character-peggy-carter/616, group: group-ssr, how: member }
+      - { who: character-peggy-carter/616, group: group-ssr, how: left, source: { ref: source-mcu-wiki, locator: John Flynn } }
+      - { who: character-peggy-carter/616, group: group-shield, how: joined, source: { ref: source-mcu-wiki, locator: John Flynn } }
     filming:
       - place: place-635-mateo-street
         depicts: The SSR’s office, and the building where the Zodiac is kept

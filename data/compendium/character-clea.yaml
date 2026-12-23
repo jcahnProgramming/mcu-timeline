@@ -1,0 +1,8 @@
+id: character-clea
+type: character
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: Clea
+description: A sorceress from the Dark Dimension.
+played_by: Charlize Theron
+emblem: { monogram: CE }
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

@@ -16,9 +16,9 @@ export const DESIGN_LANES: DesignLane[] = [
   { code: 'LOKI', name: 'Loki’s branches', token: '--lane-loki', universes: ['universe-loki-2012-branch'] },
   { code: 'BR', name: 'Other branches', token: '--lane-branch', universes: ['universe-2014-branch'] },
   { code: '10005', name: 'Fox X-Men universe', token: '--lane-x10005', universes: ['universe-earth-10005'] },
-  { code: '838', name: 'Earth-838', token: '--lane-e838', universes: [] },
+  { code: '838', name: 'Earth-838', token: '--lane-e838', universes: ['universe-earth-838'] },
   // Worlds seen in only a scene or two share a lane, as the Spider-Verse worlds do.
-  { code: 'OTHER', name: 'Other worlds', token: '--lane-other', universes: [] },
+  { code: 'OTHER', name: 'Other worlds', token: '--lane-other', universes: ['universe-earth-617', 'universe-incursion-world', 'universe-utopian-parallel'] },
   { code: 'SONY', name: 'Sony’s universe', token: '--lane-ssu', universes: ['universe-venom'] },
   { code: 'RAIMI', name: 'Raimi Spider-Man', token: '--lane-raimi', universes: ['universe-raimi-spider-man'] },
   { code: 'WEBB', name: 'Webb Spider-Man', token: '--lane-webb', universes: ['universe-webb-spider-man'] },

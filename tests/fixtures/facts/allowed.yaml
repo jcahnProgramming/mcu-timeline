@@ -27,3 +27,31 @@
   reason: >-
     0.11.5: with two variants, the description of Miles Morales's Osborn and who voices him moved to his variant,
     character-norman-osborn/1610, word for word. The entry's own line now speaks of both.
+
+# 0.11.5, Doctor Strange in the Multiverse of Madness (decision 4 of docs/proposals/phase-4-multiverse.md): each of these entries
+# gains a variant in another world, so every earlier mention names the version it was all along.
+- moved: { from: character-doctor-strange, to: character-doctor-strange/616 }
+  reason: Multiverse of Madness brings three other Doctor Stranges; every earlier mention is the Sacred Timeline's.
+- moved: { from: character-scarlet-witch, to: character-scarlet-witch/616 }
+  reason: Multiverse of Madness brings Earth-838's Wanda; every earlier mention is the Sacred Timeline's.
+- moved: { from: character-mordo, to: character-mordo/616 }
+  reason: Multiverse of Madness brings Earth-838's Mordo; every earlier mention is the Sacred Timeline's.
+- moved: { from: character-christine-palmer, to: character-christine-palmer/616 }
+  reason: Multiverse of Madness brings Earth-838's Christine Palmer; every earlier mention is the Sacred Timeline's.
+- moved: { from: character-peggy-carter, to: character-peggy-carter/616 }
+  reason: Multiverse of Madness brings Earth-838's Peggy Carter; every earlier mention is the Sacred Timeline's.
+- moved: { from: character-maria-rambeau, to: character-maria-rambeau/616 }
+  reason: Multiverse of Madness brings Earth-838's Maria Rambeau; every earlier mention is the Sacred Timeline's.
+- moved: { from: character-charles-xavier, to: character-charles-xavier/10005 }
+  reason: >-
+    Multiverse of Madness brings Earth-838's Charles Xavier. The earlier mentions, in Deadpool & Wolverine, are of the Fox
+    X-Men's Xavier, whose world that film names.
+- moved: { from: character-mister-fantastic, to: character-mister-fantastic/void }
+  reason: >-
+    Multiverse of Madness brings Earth-838's Reed Richards. The one earlier mention, in Deadpool & Wolverine's Void, is of a
+    Mister Fantastic no source places in a world, so his variant has no universe.
+- facts:
+    - appears film-deadpool-and-wolverine-2024/void character-doctor-strange
+  reason: >-
+    The sling ring in the Void "belonged to a Doctor Strange", and no source says which. Once Doctor Strange has variants a mention
+    must name one, and naming the Sacred Timeline's would be a guess, so the mention goes. The custody line still says it.

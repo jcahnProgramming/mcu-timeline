@@ -4,7 +4,7 @@
 // worlds, both destroyed in a third; a spell that everyone forgets; and a death that isn't shown. Written outside the repo.
 // Everything that isn't real data says "Test only". No real title, date or number is claimed by it.
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { copyData } from './heist-data.ts'
 
@@ -54,7 +54,7 @@ const UNIVERSES = `
   kind: universe
   canon_set: canon-mcu
   designation: null
-  lane_order: 40
+  lane_order: 93
   description: Test only. A world with its own versions of people from the main one.
 
 - id: ${WHAT_IF_WORLD}
@@ -64,7 +64,7 @@ const UNIVERSES = `
   canon_set: canon-mcu
   default: false
   designation: null
-  lane_order: 50
+  lane_order: 94
   description: Test only. A world that split off from the main one, waiting to be asked for.
 `
 
@@ -77,14 +77,8 @@ const VISITOR_VARIANT = `  - id: ${VISITOR}
     source: { ref: source-wikipedia-mcu-multiverse }
 `
 
-const PEGGY_VARIANTS = `variants:
-  - id: ${PEGGY}/616
-    universe: universe-earth-616
-    introduced_by: none
-    name: Peggy Carter of the Sacred Timeline
-    description: Test only. The Peggy Carter most of the films follow.
-    source: { ref: source-mcu-wiki, locator: Peggy Carter }
-  - id: ${PEGGY}/test-838
+// Peggy and Maria already have a /616 variant in the real data (since 0.11.5); these join them.
+const PEGGY_VARIANTS = `  - id: ${PEGGY}/test-838
     universe: ${WORLD_838}
     introduced_by: ${FILM}
     name: Test counterpart Peggy
@@ -105,14 +99,7 @@ const PEGGY_VARIANTS = `variants:
 `
 
 // Captain Marvel is someone else's name. Here it is an alias of a counterpart, never a variant of Carol Danvers.
-const MARIA_VARIANTS = `variants:
-  - id: ${MARIA}/616
-    universe: universe-earth-616
-    introduced_by: none
-    name: Maria Rambeau of the Sacred Timeline
-    description: Test only. The Maria Rambeau of Captain Marvel.
-    source: { ref: source-mcu-wiki, locator: Maria Rambeau }
-  - id: ${MARIA}/test-838
+const MARIA_VARIANTS = `  - id: ${MARIA}/test-838
     universe: ${WORLD_838}
     introduced_by: ${FILM}
     name: Test counterpart Maria
@@ -244,15 +231,6 @@ ${PLACED(HOME, '{ start: 2004, precision: year }')}    appears:
       - { id: ${VISITOR}, type: lead }
 `
 
-/** Every mention of an entry in the title files, as one of its variants: what the build asks for when an entry gains variants. */
-function toVariant(dir: string, id: string, variant: string) {
-  const mention = new RegExp(`${id}(?![a-z0-9/-])`, 'g')
-  for (const file of readdirSync(join(dir, 'titles'))) {
-    const text = read(dir, `titles/${file}`)
-    if (mention.test(text)) write(dir, `titles/${file}`, text.replace(mention, variant))
-  }
-}
-
 /**
  * The multiverse fixture, written into `dir`. With `homeFilm`, the visitor's own film is in the data too, as it will be when its
  * canon set is placed, and his visit says where he set off from. Nothing else changes.
@@ -265,8 +243,6 @@ export function writeMultiverseData(from: string, dir: string, { homeFilm = fals
   append(dir, 'compendium/character-spider-man.yaml', VISITOR_VARIANT)
   append(dir, `compendium/${PEGGY}.yaml`, PEGGY_VARIANTS)
   append(dir, `compendium/${MARIA}.yaml`, MARIA_VARIANTS)
-  toVariant(dir, PEGGY, `${PEGGY}/616`)
-  toVariant(dir, MARIA, `${MARIA}/616`)
   write(dir, `compendium/${BOOK}.yaml`, BOOK_ENTRY)
   write(dir, `compendium/${SPELL}.yaml`, SPELL_ENTRY)
   write(dir, `compendium/${NOWHERE}.yaml`, PLACE_ENTRY)

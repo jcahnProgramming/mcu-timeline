@@ -1,0 +1,7 @@
+id: character-gargantos
+type: character
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: Gargantos
+emblem: { monogram: GT }
+description: A giant one-eyed demon with tentacles.
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

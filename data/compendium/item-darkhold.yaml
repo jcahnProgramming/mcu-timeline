@@ -1,0 +1,30 @@
+id: item-darkhold
+type: item
+subtype: book
+emblem: { monogram: DH }
+name: The Darkhold
+description: A book of dark magic, with a copy in more than one world.
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+related: [character-scarlet-witch, story-place-mount-wundagore]
+variants:
+  - id: item-darkhold/616
+    universe: universe-earth-616
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: The Darkhold of the Sacred Timeline
+    description: The copy of the Darkhold that Wanda Maximoff of the Sacred Timeline reads.
+    emblem: { monogram: D6 }
+    source: { ref: source-wikipedia-wanda, locator: "Doctor Strange in the Multiverse of Madness" }
+  - id: item-darkhold/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: The Darkhold of Earth-838
+    description: Earth-838’s copy of the Darkhold.
+    emblem: { monogram: D8 }
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+  - id: item-darkhold/sinister
+    universe: universe-incursion-world
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: The Darkhold of the ruined world
+    description: The copy of the Darkhold in a world broken by an incursion.
+    emblem: { monogram: DR }
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }

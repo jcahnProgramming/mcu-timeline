@@ -1,0 +1,6 @@
+id: story-place-mount-wundagore
+type: place
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: Mount Wundagore
+description: A mountain where the spells of the Darkhold were first written, the source of its power.
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }

@@ -73,7 +73,7 @@ segments:
         note: The guide says the inside was built again in the studio.
 
   - id: film-spider-man-no-way-home-2021/spell
-    name: '{Doctor Strange|character-doctor-strange}''s spell goes wrong'
+    name: '{Doctor Strange|character-doctor-strange/616}''s spell goes wrong'
     universe: universe-earth-616
     when: { start: 2024, precision: year, as_stated: Fall 2024 }
     placement: official
@@ -90,13 +90,13 @@ segments:
       - { universe: universe-venom, note: "Eddie Brock is pulled in too, as the mid-credits scene shows." }
     appears:
       - { id: character-spider-man/616, type: lead }
-      - { id: character-doctor-strange, type: supporting }
+      - { id: character-doctor-strange/616, type: supporting }
       - { id: character-wong, type: supporting, source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
       - { id: concept-forgetting-spell, type: supporting }
       - { id: story-place-new-york-sanctum, type: supporting }
     locations:
       - { who: character-spider-man/616, place: story-place-new-york-sanctum }
-      - { who: character-doctor-strange, place: story-place-new-york-sanctum }
+      - { who: character-doctor-strange/616, place: story-place-new-york-sanctum }
     filming:
       unknown: true
       note: >-
@@ -114,13 +114,13 @@ segments:
       all. On a bridge, Otto Octavius, a scientist with four mechanical arms from another world, attacks him and tears the
       nanotech out of {the Iron Spider suit|item-iron-spider}. It bonds with Otto's arms, and Peter can work them.
       {Norman Osborn|character-norman-osborn/raimi}, as the Green Goblin, attacks too, and
-      {Doctor Strange|character-doctor-strange} brings Peter back to the Sanctum.
+      {Doctor Strange|character-doctor-strange/616} brings Peter back to the Sanctum.
     facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
     appears:
       - { id: character-spider-man/616, type: lead }
       - { id: character-otto-octavius/raimi, type: supporting }
       - { id: character-norman-osborn/raimi, type: supporting }
-      - { id: character-doctor-strange, type: supporting }
+      - { id: character-doctor-strange/616, type: supporting }
       - { id: item-iron-spider, type: supporting }
     events:
       - { who: character-otto-octavius/raimi, kind: crosses, to: universe-earth-616, text: "The spoiled spell has pulled him out of his own world and into this one." }
@@ -143,14 +143,14 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
     note: >-
-      {Doctor Strange|character-doctor-strange} shuts {Otto Octavius|character-otto-octavius/raimi} in a cell at
+      {Doctor Strange|character-doctor-strange/616} shuts {Otto Octavius|character-otto-octavius/raimi} in a cell at
       {the Sanctum|story-place-new-york-sanctum}, next to {Curt Connors|character-curt-connors/webb}, a scientist who turns into a
       lizard. He tells {Peter|character-spider-man/616} that the spoiled {spell|concept-forgetting-spell} has drawn in people from
       other worlds who know who Spider-Man is, and sends Peter, {MJ|character-mj} and {Ned|character-ned-leeds} to catch the rest.
     facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
     appears:
       - { id: character-spider-man/616, type: lead }
-      - { id: character-doctor-strange, type: supporting }
+      - { id: character-doctor-strange/616, type: supporting }
       - { id: character-otto-octavius/raimi, type: supporting }
       - { id: character-curt-connors/webb, type: supporting }
       - { id: character-mj, type: supporting }
@@ -211,7 +211,7 @@ segments:
         It waits for coordinates we can cite.
 
   - id: film-spider-man-no-way-home-2021/mirror
-    name: Peter traps {Doctor Strange|character-doctor-strange} in a mirror world
+    name: Peter traps {Doctor Strange|character-doctor-strange/616} in a mirror world
     universe: universe-earth-616
     when: { start: 2024, precision: year, as_stated: Fall 2024 }
     placement: official
@@ -225,7 +225,7 @@ segments:
     facts_source: { ref: source-wikipedia-no-way-home, locator: Plot }
     appears:
       - { id: character-spider-man/616, type: lead }
-      - { id: character-doctor-strange, type: supporting }
+      - { id: character-doctor-strange/616, type: supporting }
       - { id: character-norman-osborn/raimi, type: supporting }
       - { id: character-otto-octavius/raimi, type: supporting }
       - { id: character-max-dillon/webb, type: supporting }
@@ -236,12 +236,12 @@ segments:
       - { id: story-place-mirror-dimension, type: supporting }
       - { id: character-happy-hogan, type: mentioned }
     custody:
-      - { item: item-macchina-de-kadavus, holder: character-doctor-strange, how: held, text: "It holds the spell that would send the visitors home.", source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
-      - { item: item-macchina-de-kadavus, holder: character-spider-man/616, how: taken, from: character-doctor-strange, text: Peter makes off with it., source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
-      - { item: item-sling-ring, holder: character-doctor-strange, how: held, text: It is Strange's way out of the Mirror Dimension., source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
-      - { item: item-sling-ring, holder: character-spider-man/616, how: taken, from: character-doctor-strange, text: "Peter takes it, and Strange is trapped.", source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { item: item-macchina-de-kadavus, holder: character-doctor-strange/616, how: held, text: "It holds the spell that would send the visitors home.", source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { item: item-macchina-de-kadavus, holder: character-spider-man/616, how: taken, from: character-doctor-strange/616, text: Peter makes off with it., source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { item: item-sling-ring, holder: character-doctor-strange/616, how: held, text: It is Strange's way out of the Mirror Dimension., source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
+      - { item: item-sling-ring, holder: character-spider-man/616, how: taken, from: character-doctor-strange/616, text: "Peter takes it, and Strange is trapped.", source: { ref: source-wikipedia-stephen-strange, locator: "Spider-Man: No Way Home" } }
     locations:
-      - { who: character-doctor-strange, place: story-place-mirror-dimension }
+      - { who: character-doctor-strange/616, place: story-place-mirror-dimension }
     filming: { unknown: true, note: "The Mirror Dimension is made by computer. The guides we read tie no place to it." }
 
   - id: film-spider-man-no-way-home-2021/may
@@ -337,7 +337,7 @@ segments:
     note: >-
       The three Peters, {this world's|character-spider-man/616} and those from Raimi's and Webb's films, use {the cures|item-visitors-cures} on {Connors|character-curt-connors/webb} and
       {Marko|character-flint-marko/raimi}, and {Octavius|character-otto-octavius/raimi} helps them cure
-      {Dillon|character-max-dillon/webb}. {Ned|character-ned-leeds} lets {Doctor Strange|character-doctor-strange} out of the
+      {Dillon|character-max-dillon/webb}. {Ned|character-ned-leeds} lets {Doctor Strange|character-doctor-strange/616} out of the
       Mirror Dimension by mistake. {Osborn|character-norman-osborn/raimi}, still the Goblin, breaks
       {the relic|item-macchina-de-kadavus}, and {the spell|concept-forgetting-spell} it held tears open the walls between worlds,
       drawing in many more people who know who Peter is. Strange holds them back. Webb's Peter catches {MJ|character-mj} as she
@@ -353,7 +353,7 @@ segments:
       - { id: character-max-dillon/webb, type: supporting }
       - { id: character-flint-marko/raimi, type: supporting }
       - { id: character-curt-connors/webb, type: supporting }
-      - { id: character-doctor-strange, type: supporting }
+      - { id: character-doctor-strange/616, type: supporting }
       - { id: character-ned-leeds, type: supporting }
       - { id: character-mj, type: supporting }
       - { id: item-visitors-cures, type: supporting }
@@ -378,7 +378,7 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 272–278, via: source-wikipedia-mcu-timeline }
     note: >-
-      To keep the worlds apart, Peter asks {Doctor Strange|character-doctor-strange} to cast {a spell|concept-forgetting-spell}
+      To keep the worlds apart, Peter asks {Doctor Strange|character-doctor-strange/616} to cast {a spell|concept-forgetting-spell}
       that makes everyone forget him, and promises {MJ|character-mj} and {Ned|character-ned-leeds} that he will find them and
       remind them. Strange casts it, and everyone goes back to their own world: the other two Peters
       and the visitors,
@@ -391,7 +391,7 @@ segments:
       - { universe: universe-venom, note: "The same spell sends Eddie Brock home, as the mid-credits scene shows." }
     appears:
       - { id: character-spider-man/616, type: lead }
-      - { id: character-doctor-strange, type: supporting }
+      - { id: character-doctor-strange/616, type: supporting }
       - { id: concept-forgetting-spell, type: supporting }
       - { id: character-mj, type: supporting }
       - { id: character-ned-leeds, type: supporting }

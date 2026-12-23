@@ -5,3 +5,18 @@ description: An emergency surgeon in New York who works with Stephen Strange, an
 played_by: Rachel McAdams
 source: { ref: source-wikipedia-mcu-characters-a-l, locator: Christine Palmer }
 related: [character-doctor-strange]
+variants:
+  - id: character-christine-palmer/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Christine Palmer of the Sacred Timeline
+    description: The Christine Palmer of Doctor Strange (2016), a surgeon in New York.
+    played_by: Rachel McAdams
+    source: { ref: source-wikipedia-doctor-strange, locator: Cast }
+  - id: character-christine-palmer/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Christine Palmer of Earth-838
+    description: A scientist of Earth-838 who studies dangers from other worlds.
+    played_by: Rachel McAdams
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

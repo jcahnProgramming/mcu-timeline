@@ -157,6 +157,17 @@ Left out when Spider-Man: No Way Home was tagged (0.11.5):
   whole world does, and Happy doesn't know him at the grave, so only Peter's and Happy's lines say so. Strange getting out of the
   Mirror Dimension has no event: nothing in the model is for it, and the note says it.
 
+Left out when Doctor Strange in the Multiverse of Madness was tagged (0.11.5):
+
+- **Named in a cast list, and placed by no source we could read**: Nicodemus West, Rintrah (a voice), Hamir, and the Ultron sentries
+  of the Illuminati's world. Wikipedia lists them; its plot names none of them in a scene.
+- **Only told of**: the Thanos of the Illuminati's world, and the Billy and Tommy of the Sacred Timeline, whom Wanda speaks of and
+  who come with WandaVision. A variant needs a title that shows it.
+- **Nameless here**: America Chavez's two mothers (their names are from the comics, not the film), the worlds Strange and America
+  fall through on the way to the Illuminati's, and the souls of the damned.
+- **Not shown by any source we read**: how the Darkhold of the Sacred Timeline came to Wanda before this film. Its first record
+  here is `held`, and WandaVision will bring the rest.
+
 ## Backfill through a real browser
 
 The guide to filming locations we use, and the MCU wiki, turn automated readers away. These wait for someone to read them in a
@@ -198,5 +209,9 @@ and ties no scene to it.
 and `film-spider-man-no-way-home-2021/venom`. Two wait only for coordinates we can cite: Penn Station, for the crowd watching the
 broadcast, and the Midtown Assistance Center in Atlanta, for the shelter.
 
+**Filming**, too: every part of Doctor Strange in the Multiverse of Madness but the wedding, the fight with Gargantos, the orchard,
+the Illuminati and their fall: `film-doctor-strange-in-the-multiverse-of-madness-2022/opening`, `film-doctor-strange-in-the-multiverse-of-madness-2022/kamar-taj`, `film-doctor-strange-in-the-multiverse-of-madness-2022/dreamwalk`, `film-doctor-strange-in-the-multiverse-of-madness-2022/sara`, `film-doctor-strange-in-the-multiverse-of-madness-2022/vishanti`, `film-doctor-strange-in-the-multiverse-of-madness-2022/ruined-world`, `film-doctor-strange-in-the-multiverse-of-madness-2022/corpse`, `film-doctor-strange-in-the-multiverse-of-madness-2022/wundagore`, `film-doctor-strange-in-the-multiverse-of-madness-2022/third-eye`, `film-doctor-strange-in-the-multiverse-of-madness-2022/clea` and `film-doctor-strange-in-the-multiverse-of-madness-2022/pizza-poppa`. The MCU location guide lists Kamar-Taj, Wundagore and other New Yorks for the film, and we
+haven't read those pages; movie-locations.com's page for it answers "not found".
+
 **Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles), for
-Far From Home (11 roles), for Black Widow (6 roles), for Shang-Chi (8 roles) and for No Way Home (7 roles).
+Far From Home (11 roles), for Black Widow (6 roles), for Shang-Chi (8 roles), for No Way Home (7 roles) and for Multiverse of Madness (4 roles).

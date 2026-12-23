@@ -1,0 +1,450 @@
+id: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: Doctor Strange in the Multiverse of Madness
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2022-05-06
+runtime_minutes: 126
+where_to_stream: [Disney+]
+story_order:
+  key: 54000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+note: >-
+  Marvel's timeline book covers the Sacred Timeline only, so the parts set in other worlds take the year of the part around them,
+  fan-placed. The montage of worlds that Strange and America fall through on the way to Earth-838 is part of their journey and has
+  no part of its own: Wikipedia's page on the MCU's multiverse describes about twenty, and names none.
+segments:
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/opening
+    name: '{America Chavez|character-america-chavez/utopian} and a Strange flee a demon'
+    universe: universe-beyond-the-worlds
+    when: { outside_time: true }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-multiverse-of-madness }
+    note: >-
+      In {the space between universes|story-place-space-between-universes}, a demon chases America, a teenager who can cross
+      between worlds, and {a Doctor Strange from another world|character-doctor-strange/617}, as they look for
+      {the Book of Vishanti|item-book-of-vishanti}. Strange is killed. America opens a doorway by accident, and it carries her and
+      his body to the Sacred Timeline. Wikipedia's article on the film says he dies here; its article on Strange says he dies once
+      they arrive. We follow the film's.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: character-america-chavez/utopian, type: lead }
+      - { id: character-doctor-strange/617, type: supporting }
+      - { id: item-book-of-vishanti, type: supporting }
+      - { id: story-place-space-between-universes, type: supporting }
+    events:
+      - { who: character-doctor-strange/617, kind: dies, text: The demon kills him as they look for the book. }
+      - { who: character-america-chavez/utopian, kind: crosses, to: universe-earth-616, text: "A doorway she opens by accident carries her, and his body, to the Sacred Timeline." }
+    custody:
+      - { item: item-book-of-vishanti, holder: nobody, how: held, text: "It is somewhere in the space between universes, and they are looking for it." }
+    locations:
+      - { who: character-america-chavez/utopian, place: story-place-space-between-universes }
+      - { who: character-doctor-strange/617, place: story-place-space-between-universes }
+    filming: { unknown: true, note: "The guides we read tie no place to this scene." }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/wedding
+    name: '{Christine Palmer|character-christine-palmer/616} marries someone else'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 278–286, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Stephen Strange|character-doctor-strange/616} goes to the wedding of Christine, the surgeon he once loved, in New York.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }
+    appears:
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: character-christine-palmer/616, type: supporting }
+    filming:
+      - place: place-st-francis-xavier-church-brooklyn
+        depicts: The church, from outside
+        source: { ref: source-mcu-location-scout, locator: "Church, New York" }
+      - place: place-old-royal-naval-college
+        depicts: The church, inside, which is the college's chapel
+        source: { ref: source-mcu-location-scout, locator: "Church, New York" }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/gargantos
+    name: Strange and {Wong|character-wong} save America from a demon
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 278–286, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Strange|character-doctor-strange/616} and Wong, now the Sorcerer Supreme, rescue {America Chavez|character-america-chavez/utopian}
+      from a second demon, {Gargantos|character-gargantos}, as the credits call it. She tells them she is hunted because she can
+      cross between worlds, but can't control it. Strange buries the body of the Strange who died with her.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: character-wong, type: supporting }
+      - { id: character-america-chavez/utopian, type: lead }
+      - { id: character-gargantos, type: supporting }
+      - { id: character-doctor-strange/617, type: supporting, source: { ref: source-wikipedia-stephen-strange, locator: "Doctor Strange in the Multiverse of Madness" } }
+    filming:
+      - place: place-longcross-studios
+        depicts: The street in New York where they fight the demon, on the backlot
+        source: { ref: source-mcu-location-scout, locator: SoHo Street Battle }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/orchard
+    name: '{Wanda Maximoff|character-scarlet-witch/616} wants America''s power'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 278–286, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Strange|character-doctor-strange/616} sees witchcraft runes on the demon and goes to Wanda for help, then realises she sent
+      it. She has {the Darkhold|item-darkhold/616}, a book of dark magic, and has become the Scarlet Witch. She wants
+      {America|character-america-chavez/utopian}'s power so she can reach the sons she made in Westview, in WandaVision.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: character-scarlet-witch/616, type: lead }
+      - { id: item-darkhold/616, type: supporting }
+      - { id: character-america-chavez/utopian, type: mentioned }
+      - { id: character-gargantos, type: mentioned }
+    custody:
+      - { item: item-darkhold/616, holder: character-scarlet-witch/616, how: held, text: She has had it since the end of WandaVision., source: { ref: source-wikipedia-wanda, locator: "Doctor Strange in the Multiverse of Madness" } }
+    filming:
+      - place: place-burrow-hill-cider-farm
+        depicts: The orchard where Strange finds Wanda
+        source: { ref: source-mcu-location-scout, locator: Wanda's Apple Orchard }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/kamar-taj
+    name: '{Wanda|character-scarlet-witch/616} attacks {Kamar-Taj|story-place-kamar-taj}'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 278–286, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Strange|character-doctor-strange/616} won't hand {America|character-america-chavez/utopian} over. Wanda attacks the school
+      of sorcery, kills many of {its sorcerers|group-masters-of-the-mystic-arts} and takes {Wong|character-wong} prisoner. America
+      opens a doorway by accident, and she and Strange fall through world after world to Earth-838.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: character-scarlet-witch/616, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: character-america-chavez/utopian, type: lead }
+      - { id: character-wong, type: supporting }
+      - { id: group-masters-of-the-mystic-arts, type: supporting }
+      - { id: story-place-kamar-taj, type: supporting }
+    events:
+      - { who: character-doctor-strange/616, kind: crosses, to: universe-earth-838, text: "America's doorway takes them through many worlds to Earth-838." }
+      - { who: character-america-chavez/utopian, kind: crosses, to: universe-earth-838, text: "Her doorway takes them through many worlds to Earth-838." }
+    locations:
+      - { who: character-scarlet-witch/616, place: story-place-kamar-taj }
+      - { who: character-wong, place: story-place-kamar-taj }
+    filming: { unknown: true, note: "A fan guide to MCU locations lists Kamar-Taj for the film, and we haven't read its page." }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/dreamwalk
+    name: '{Wanda|character-scarlet-witch/616} takes over her Earth-838 self'
+    universe: universe-earth-838
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    note: >-
+      With {the Darkhold|item-darkhold/616}, Wanda dreamwalks: she takes control of the Wanda of Earth-838,
+      who lives a quiet life in the suburbs with her own sons, {Billy|character-billy-maximoff/838} and
+      {Tommy|character-tommy-maximoff/838}. Marvel's timeline book covers the Sacred Timeline only. This happens while Wanda
+      attacks Kamar-Taj, which the book puts in fall 2024, so we put it in 2024.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: character-scarlet-witch/616, type: lead, through: character-scarlet-witch/838 }
+      - { id: character-scarlet-witch/838, type: supporting }
+      - { id: character-billy-maximoff/838, type: supporting }
+      - { id: character-tommy-maximoff/838, type: supporting }
+      - { id: item-darkhold/616, type: mentioned }
+    filming: { unknown: true, note: "The guides we read tie no place to this scene." }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/sara
+    name: '{Sara|character-sara} destroys {the Darkhold|item-darkhold/616}'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 278–286, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Sara, a sorceress who lived through the attack, gives her life to destroy the book and break
+      {Wanda|character-scarlet-witch/616}'s hold on her other self. In a rage, Wanda makes {Wong|character-wong} take her to
+      {Mount Wundagore|story-place-mount-wundagore}, where the Darkhold's power comes from, to take hold again. The plot we read
+      doesn't say where Sara is when she does it.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: character-sara, type: supporting }
+      - { id: group-masters-of-the-mystic-arts, type: mentioned, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: item-darkhold/616, type: supporting }
+      - { id: character-scarlet-witch/616, type: lead }
+      - { id: character-wong, type: supporting }
+      - { id: story-place-mount-wundagore, type: supporting }
+    events:
+      - { who: character-sara, kind: dies, text: She gives her life to destroy the book. }
+    custody:
+      - { item: item-darkhold/616, holder: nobody, how: destroyed, from: character-scarlet-witch/616, text: Sara destroys the copy Wanda is using. }
+    membership:
+      - { who: character-sara, group: group-masters-of-the-mystic-arts, how: member, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+    locations:
+      - { who: character-scarlet-witch/616, place: story-place-mount-wundagore }
+      - { who: character-wong, place: story-place-mount-wundagore }
+    filming: { unknown: true, note: "A fan guide to MCU locations lists Wundagore for the film, and we haven't read its page." }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/illuminati
+    name: '{The Illuminati|group-illuminati} put Strange on trial'
+    universe: universe-earth-838
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    note: >-
+      {Karl Mordo|character-mordo/838}, Earth-838's Sorcerer Supreme, catches {Strange|character-doctor-strange/616} and
+      {America|character-america-chavez/utopian} and brings them before his world's council of heroes: Mordo,
+      {Peggy Carter|character-peggy-carter/838}, {Black Bolt|character-black-bolt/838}, {Maria Rambeau|character-maria-rambeau/838},
+      {Reed Richards|character-mister-fantastic/838} and {Charles Xavier|character-charles-xavier/838}. They tell how
+      their own Strange used {their world's Darkhold|item-darkhold/838} recklessly against Thanos
+      and set off an incursion, a collision of universes that destroys them, and how they put him to death once Thanos was beaten.
+      Mordo thinks this Strange is just as dangerous. Marvel's timeline book covers the Sacred Timeline only; this happens in the
+      middle of a story the book puts in fall 2024, so we put it in 2024.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: group-illuminati, type: supporting }
+      - { id: character-mordo/838, type: supporting }
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: character-america-chavez/utopian, type: lead }
+      - { id: character-peggy-carter/838, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-black-bolt/838, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-maria-rambeau/838, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-mister-fantastic/838, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-charles-xavier/838, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-doctor-strange/838, type: mentioned }
+      - { id: item-darkhold/838, type: mentioned }
+    custody:
+      - { item: item-darkhold/838, holder: character-doctor-strange/838, how: held, text: "He used it against Thanos, the Illuminati say. Who has had it since isn't told." }
+    membership:
+      - { who: character-mordo/838, group: group-illuminati, how: member }
+      - { who: character-peggy-carter/838, group: group-illuminati, how: member }
+      - { who: character-black-bolt/838, group: group-illuminati, how: member }
+      - { who: character-maria-rambeau/838, group: group-illuminati, how: member }
+      - { who: character-mister-fantastic/838, group: group-illuminati, how: member }
+      - { who: character-charles-xavier/838, group: group-illuminati, how: member }
+      - { who: character-doctor-strange/838, group: group-illuminati, how: member, source: { ref: source-wikipedia-mcu-multiverse, locator: Notable universes } }
+    filming:
+      - place: place-freemasons-hall-london
+        depicts: The Illuminati's headquarters, outside and in its labs
+        source: { ref: source-mcu-location-scout, locator: "Illuminati Headquarters, Central Park" }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/illuminati-fall
+    name: '{Wanda|character-scarlet-witch/616} kills Earth-838''s Illuminati'
+    universe: universe-earth-838
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    note: >-
+      From {Mount Wundagore|story-place-mount-wundagore}, Wanda takes hold of her Earth-838 self again
+      and comes to the council before it can judge Strange. She kills every one of {its members|group-illuminati} but
+      {Mordo|character-mordo/838}: {Peggy Carter|character-peggy-carter/838}, {Black Bolt|character-black-bolt/838},
+      {Maria Rambeau|character-maria-rambeau/838}, {Reed Richards|character-mister-fantastic/838} and
+      {Charles Xavier|character-charles-xavier/838}. {Strange|character-doctor-strange/616} beats Mordo and runs with
+      {America|character-america-chavez/utopian}, helped by {Christine Palmer|character-christine-palmer/838}, a scientist who
+      worked with the council and once loved that world's Strange. The plot we read doesn't say how each of them dies. Dated as
+      the part before.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: character-scarlet-witch/616, type: lead, through: character-scarlet-witch/838 }
+      - { id: character-scarlet-witch/838, type: supporting }
+      - { id: group-illuminati, type: supporting }
+      - { id: character-mordo/838, type: supporting }
+      - { id: character-peggy-carter/838, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-black-bolt/838, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-maria-rambeau/838, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-mister-fantastic/838, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-charles-xavier/838, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: character-america-chavez/utopian, type: lead }
+      - { id: character-christine-palmer/838, type: supporting }
+      - { id: story-place-mount-wundagore, type: mentioned }
+    events:
+      - { who: character-peggy-carter/838, kind: dies, text: Wanda kills her. }
+      - { who: character-black-bolt/838, kind: dies, text: Wanda kills him. }
+      - { who: character-maria-rambeau/838, kind: dies, text: Wanda kills her. }
+      - { who: character-mister-fantastic/838, kind: dies, text: Wanda kills him. }
+      - { who: character-charles-xavier/838, kind: dies, text: Wanda kills him. }
+    filming:
+      - place: place-freemasons-hall-london
+        depicts: The Illuminati's headquarters
+        source: { ref: source-mcu-location-scout, locator: "Illuminati Headquarters, Central Park" }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/vishanti
+    name: '{Wanda|character-scarlet-witch/616} destroys {the Book of Vishanti|item-book-of-vishanti}'
+    universe: universe-beyond-the-worlds
+    when: { outside_time: true }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-multiverse-of-madness }
+    note: >-
+      {Strange|character-doctor-strange/616}, {America|character-america-chavez/utopian} and
+      {Christine|character-christine-palmer/838} go into {the space between universes|story-place-space-between-universes} for the
+      book, which is the Darkhold's opposite. Wanda comes and destroys it, takes over America's mind, and uses her power to throw
+      Strange and Christine into a world destroyed by an incursion. The plots we read don't say whether Wanda is there in her own
+      body, so no place is recorded for her.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: character-scarlet-witch/616, type: lead }
+      - { id: item-book-of-vishanti, type: supporting }
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: character-america-chavez/utopian, type: lead }
+      - { id: character-christine-palmer/838, type: supporting }
+      - { id: story-place-space-between-universes, type: supporting }
+    events:
+      - { who: character-doctor-strange/616, kind: crosses, to: universe-beyond-the-worlds, text: He goes into the space between universes. }
+      - { who: character-christine-palmer/838, kind: crosses, to: universe-beyond-the-worlds, text: She goes into the space between universes. }
+      - { who: character-america-chavez/utopian, kind: crosses, to: universe-beyond-the-worlds, text: She goes into the space between universes. }
+      - { who: character-doctor-strange/616, kind: crosses, to: universe-incursion-world, text: Wanda throws him into a world an incursion destroyed. }
+      - { who: character-christine-palmer/838, kind: crosses, to: universe-incursion-world, text: Wanda throws her into a world an incursion destroyed. }
+    custody:
+      - { item: item-book-of-vishanti, holder: nobody, how: destroyed, text: Wanda destroys it. }
+    locations:
+      - { who: character-doctor-strange/616, place: story-place-space-between-universes }
+      - { who: character-america-chavez/utopian, place: story-place-space-between-universes }
+      - { who: character-christine-palmer/838, place: story-place-space-between-universes }
+    filming: { unknown: true, note: "The guides we read tie no place to this scene." }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/ruined-world
+    name: '{Strange|character-doctor-strange/616} fights the Strange of a ruined world'
+    universe: universe-incursion-world
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    note: >-
+      In the world an incursion destroyed, Strange beats that world's Strange, whom
+      {his Darkhold|item-darkhold/sinister} has corrupted, and throws him out of a window. Then he uses the book to dreamwalk, and
+      {Christine|character-christine-palmer/838} guards his body. When it is over, {America Chavez|character-america-chavez/utopian}
+      sends them both home. Dated as the parts around it.
+    facts_source: { ref: source-wikipedia-stephen-strange, locator: "Doctor Strange in the Multiverse of Madness" }
+    appears:
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: character-doctor-strange/sinister, type: supporting }
+      - { id: item-darkhold/sinister, type: supporting }
+      - { id: character-christine-palmer/838, type: supporting }
+      - { id: character-america-chavez/utopian, type: mentioned }
+    events:
+      - { who: character-doctor-strange/616, kind: crosses, to: universe-earth-616, text: America sends him home once it is over., source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot } }
+      - { who: character-christine-palmer/838, kind: crosses, to: universe-earth-838, text: America sends her home once it is over., source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot } }
+    custody:
+      - { item: item-darkhold/sinister, holder: character-doctor-strange/sinister, how: held, text: It is the book that has corrupted him. }
+      - { item: item-darkhold/sinister, holder: character-doctor-strange/616, how: taken, from: character-doctor-strange/sinister, text: "Strange beats him, and uses the book to dreamwalk." }
+    filming: { unknown: true, note: "A fan guide to MCU locations lists other New Yorks for the film, and we haven't read its page." }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/corpse
+    name: Strange dreamwalks into a dead Strange's body
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 278–286, via: source-wikipedia-mcu-timeline }
+    note: >-
+      From the ruined world, {Strange|character-doctor-strange/616} takes over the body he buried: that of
+      the Strange who died at the start. Cloaked in the souls of the damned, he flies to
+      {Mount Wundagore|story-place-mount-wundagore}, and with {Wong|character-wong}'s help saves
+      {America|character-america-chavez/utopian} from {Wanda|character-scarlet-witch/616} and tells her to trust her power.
+      Wikipedia's article on the film calls the body that of his dead counterpart; its article on Strange says it is the one he
+      buried, from Earth-617.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: character-doctor-strange/616, type: lead, through: character-doctor-strange/617 }
+      - { id: character-doctor-strange/617, type: supporting, source: { ref: source-wikipedia-stephen-strange, locator: "Doctor Strange in the Multiverse of Madness" } }
+      - { id: character-wong, type: supporting }
+      - { id: character-america-chavez/utopian, type: lead }
+      - { id: character-scarlet-witch/616, type: lead }
+      - { id: story-place-mount-wundagore, type: supporting, source: { ref: source-wikipedia-stephen-strange, locator: "Doctor Strange in the Multiverse of Madness" } }
+    locations:
+      - { who: character-america-chavez/utopian, place: story-place-mount-wundagore }
+      - { who: character-scarlet-witch/616, place: story-place-mount-wundagore }
+    filming: { unknown: true, note: "A fan guide to MCU locations lists Wundagore for the film, and we haven't read its page." }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/wundagore
+    name: '{Wanda|character-scarlet-witch/616} brings down {Mount Wundagore|story-place-mount-wundagore}'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 278–286, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {America|character-america-chavez/utopian} sends Wanda to Earth-838, where that world's Wanda's
+      sons, {Billy|character-billy-maximoff/838} and {Tommy|character-tommy-maximoff/838}, shrink from her and cry for their own
+      mother. She gives up. She brings the mountain down and with it destroys every copy of {the Darkhold|item-darkhold/838} in
+      every world, giving her own life. Wikipedia's article on Wanda says she seemingly dies, so she is recorded as missing. The
+      plot we read doesn't say how she comes back to the mountain, or whether the copies of the ruined world and Earth-838 were
+      still where they were last seen.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    crossovers:
+      - { universe: universe-earth-838, note: "America sends Wanda to Earth-838, to her counterpart's sons." }
+    appears:
+      - { id: character-scarlet-witch/616, type: lead }
+      - { id: character-america-chavez/utopian, type: lead }
+      - { id: character-scarlet-witch/838, type: supporting }
+      - { id: character-billy-maximoff/838, type: supporting }
+      - { id: character-tommy-maximoff/838, type: supporting }
+      - { id: story-place-mount-wundagore, type: supporting }
+      - { id: item-darkhold/838, type: supporting }
+      - { id: item-darkhold/sinister, type: mentioned }
+    events:
+      - { who: character-scarlet-witch/616, kind: crosses, to: universe-earth-838, text: "America sends her to Earth-838, to see her counterpart's sons." }
+      - { who: story-place-mount-wundagore, kind: destroyed, text: Wanda brings the mountain down. }
+      - { who: character-scarlet-witch/616, kind: missing, text: "She gives her life to bring the mountain down; she seemingly dies.", source: { ref: source-wikipedia-wanda, locator: "Doctor Strange in the Multiverse of Madness" } }
+    custody:
+      - { item: item-darkhold/838, holder: nobody, how: destroyed, text: "As Wundagore falls, every copy of the book in every world is destroyed." }
+      - { item: item-darkhold/sinister, holder: nobody, how: destroyed, text: "As Wundagore falls, every copy of the book in every world is destroyed." }
+    filming: { unknown: true, note: "A fan guide to MCU locations lists Wundagore for the film, and we haven't read its page." }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/third-eye
+    name: '{Kamar-Taj|story-place-kamar-taj} is rebuilt, and America trains there'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year, as_stated: Fall 2024 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 278–286, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The sorcerers who lived, {America Chavez|character-america-chavez/utopian} among them, go on training. Strange has grown a
+      third eye in his forehead, from using {the Darkhold|item-darkhold/sinister} and dreamwalking into a dead body.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: story-place-kamar-taj, type: supporting }
+      - { id: character-america-chavez/utopian, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: item-darkhold/sinister, type: mentioned }
+      - { id: group-masters-of-the-mystic-arts, type: supporting }
+    events:
+      - { who: character-doctor-strange/616, kind: becomes, text: "He has grown a third eye, from the Darkhold and from dreamwalking into a dead body." }
+    locations:
+      - { who: character-america-chavez/utopian, place: story-place-kamar-taj }
+    filming: { unknown: true, note: "A fan guide to MCU locations lists Kamar-Taj for the film, and we haven't read its page." }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/clea
+    name: '{Clea|character-clea} calls Strange to help (mid-credits)'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    note: >-
+      Clea, a sorceress, tells {Strange|character-doctor-strange/616} that what he has done has set off an incursion, and that he
+      must help her mend it. He follows her into {the Dark Dimension|story-place-dark-dimension}. She is named only off-screen.
+      No source we read dates the scene, so it is in the film's own year, as other credits scenes are.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }
+    appears:
+      - { id: character-clea, type: cameo, source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast } }
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: story-place-dark-dimension, type: supporting }
+    locations:
+      - { who: character-doctor-strange/616, place: story-place-dark-dimension }
+      - { who: character-clea, place: story-place-dark-dimension }
+    filming: { unknown: true, note: "The guides we read tie no place to this scene." }
+
+  - id: film-doctor-strange-in-the-multiverse-of-madness-2022/pizza-poppa
+    name: Earth-838's pizza-ball seller again (post-credits)
+    universe: universe-earth-838
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }
+    note: >-
+      The cast list says {Pizza Poppa|character-pizza-poppa/838}, who sells pizza balls from a stall on Earth-838, is in this scene.
+      None of the plots we read describes it. No source we read dates it either, so it is in the film's own year, as other credits
+      scenes are.
+    facts_source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }
+    appears:
+      - { id: character-pizza-poppa/838, type: cameo }
+    filming: { unknown: true, note: "The guides we read tie no place to this scene." }

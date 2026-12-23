@@ -186,7 +186,7 @@ segments:
       - { id: character-hulk, type: mentioned }
       - { id: character-black-widow, type: mentioned }
       - { id: character-hawkeye, type: mentioned }
-      - { id: character-scarlet-witch, type: mentioned }
+      - { id: character-scarlet-witch/616, type: mentioned }
       - { id: character-ant-man, type: mentioned }
       - { id: character-black-panther, type: mentioned }
       - { id: character-falcon, type: mentioned }
@@ -224,7 +224,7 @@ segments:
     source: { ref: source-in-title, via: source-wikipedia-deadpool-wolverine }
     note: >-
       The ruler is {Cassandra Nova|character-cassandra-nova}, twin sister of
-      {Charles Xavier|character-charles-xavier}, who leads {the X-Men|group-x-men}. This Wolverine isn't the
+      {Charles Xavier|character-charles-xavier/10005}, who leads {the X-Men|group-x-men}. This Wolverine isn't the
       one from the X-Men films. He comes from another universe, and is also called Logan.
     facts_source: { ref: source-mcu-wiki, locator: Deadpool & Wolverine }
     appears:
@@ -251,18 +251,17 @@ segments:
       - { id: character-juggernaut, type: guest }
       - { id: character-toad, type: guest }
       - { id: character-blob, type: guest }
-      - { id: character-charles-xavier, type: mentioned }
+      - { id: character-charles-xavier/10005, type: mentioned }
       - { id: group-x-men, type: mentioned }
       - { id: group-tva, type: mentioned }
       - { id: character-magneto, type: mentioned }
       - { id: character-punisher, type: mentioned }
       - { id: character-quicksilver/10005, type: mentioned }
-      - { id: character-mister-fantastic, type: mentioned }
+      - { id: character-mister-fantastic/void, type: mentioned }
       - { id: character-cyclops, type: mentioned }
       - { id: character-jean-grey, type: mentioned }
       - { id: character-storm, type: mentioned }
       - { id: character-beast, type: mentioned }
-      - { id: character-doctor-strange, type: mentioned }
       - { id: item-magnetos-helmet, type: mentioned }
       - { id: character-lady-deathstrike, type: guest, source: { ref: source-mcu-wiki, locator: Lady Deathstrike } }
       - { id: character-bullseye, type: guest, source: { ref: source-mcu-wiki, locator: Bullseye/Forehead Scar Bullseye } }

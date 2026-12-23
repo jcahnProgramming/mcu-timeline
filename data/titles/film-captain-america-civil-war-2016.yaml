@@ -69,7 +69,7 @@ segments:
     note: >-
       It is about a year after the fight with {Ultron|character-ultron} in {Sokovia|story-place-sokovia}.
       {Black Widow|character-black-widow}, {the Falcon|character-falcon} and
-      {Wanda Maximoff|character-scarlet-witch} are with him. {Brock Rumlow|character-brock-rumlow}, once of
+      {Wanda Maximoff|character-scarlet-witch/616} are with him. {Brock Rumlow|character-brock-rumlow}, once of
       {Hydra|group-hydra}, tries to steal a germ weapon from a laboratory in the Nigerian city, then blows himself up
       next to Steve. Wanda lifts the blast away, and it hits a building instead. Aid workers from Wakanda, a small
       African country, are among the dead.
@@ -78,7 +78,7 @@ segments:
       - { id: character-captain-america, type: lead }
       - { id: character-black-widow, type: supporting }
       - { id: character-falcon, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-brock-rumlow, type: supporting }
       - { id: group-avengers, type: supporting }
       - { id: item-captain-americas-shield, type: guest, source: { ref: source-wikipedia-steve-rogers } }
@@ -97,7 +97,7 @@ segments:
       - { who: character-captain-america, group: group-avengers, how: member }
       - { who: character-black-widow, group: group-avengers, how: member }
       - { who: character-falcon, group: group-avengers, how: member }
-      - { who: character-scarlet-witch, group: group-avengers, how: member }
+      - { who: character-scarlet-witch/616, group: group-avengers, how: member }
     filming:
       - place: place-atlanta-civic-center
         depicts: The laboratory in Lagos
@@ -132,7 +132,7 @@ segments:
       - { id: character-thaddeus-ross, type: supporting }
       - { id: character-black-widow, type: supporting }
       - { id: character-falcon, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-vision, type: supporting }
       - { id: character-war-machine, type: supporting }
       - { id: story-place-avengers-compound, type: supporting, source: { ref: source-mcu-location-scout, locator: "Avengers Compound, Upstate New York" } }
@@ -145,7 +145,7 @@ segments:
     locations:
       - { who: character-captain-america, place: story-place-avengers-compound }
       - { who: character-black-widow, place: story-place-avengers-compound }
-      - { who: character-scarlet-witch, place: story-place-avengers-compound }
+      - { who: character-scarlet-witch/616, place: story-place-avengers-compound }
       - { who: character-vision, place: story-place-avengers-compound }
       - { who: character-thaddeus-ross, place: story-place-avengers-compound }
     membership:
@@ -161,7 +161,7 @@ segments:
         source: { ref: source-mcu-location-scout, locator: MIT Auditorium }
 
   - id: film-captain-america-civil-war-2016/funeral
-    name: '{Steve Rogers|character-captain-america} goes to {Peggy Carter|character-peggy-carter}’s funeral'
+    name: '{Steve Rogers|character-captain-america} goes to {Peggy Carter|character-peggy-carter/616}’s funeral'
     universe: universe-earth-616
     when: { start: 2016, precision: year, as_stated: Spring 2016 }
     placement: official
@@ -175,9 +175,9 @@ segments:
       - { id: character-captain-america, type: lead }
       - { id: character-agent-13, type: supporting }
       - { id: character-falcon, type: supporting }
-      - { id: character-peggy-carter, type: mentioned, source: { ref: source-wikipedia-peggy-carter } }
+      - { id: character-peggy-carter/616, type: mentioned, source: { ref: source-wikipedia-peggy-carter } }
     events:
-      - { who: character-peggy-carter, kind: dies, text: She dies in her sleep in London., source: { ref: source-wikipedia-peggy-carter } }
+      - { who: character-peggy-carter/616, kind: dies, text: She dies in her sleep in London., source: { ref: source-wikipedia-peggy-carter } }
     filming:
       - place: place-peachtree-christian-church
         depicts: A church in London
@@ -341,7 +341,7 @@ segments:
     source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
     note: >-
       Steve and {Sam|character-falcon} go after {Zemo|character-helmut-zemo} without leave, and bring in
-      {Wanda Maximoff|character-scarlet-witch}, {Clint Barton|character-hawkeye} and {Scott Lang|character-ant-man}.
+      {Wanda Maximoff|character-scarlet-witch/616}, {Clint Barton|character-hawkeye} and {Scott Lang|character-ant-man}.
       {Thaddeus Ross|character-thaddeus-ross} lets Tony put together a team to stop them:
       {Black Widow|character-black-widow}, {T’Challa|character-black-panther}, {James Rhodes|character-war-machine},
       {the Vision|character-vision} and a teenager from Queens, {Peter Parker|character-spider-man/616}. Tony makes him
@@ -354,7 +354,7 @@ segments:
       - { id: character-may-parker/616, type: supporting, source: { ref: source-wikipedia-civil-war, locator: Cast } }
       - { id: character-falcon, type: supporting }
       - { id: character-bucky-barnes, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-hawkeye, type: supporting }
       - { id: character-ant-man, type: supporting }
       - { id: character-thaddeus-ross, type: supporting }
@@ -392,7 +392,7 @@ segments:
       - { id: character-iron-man, type: lead }
       - { id: character-bucky-barnes, type: supporting }
       - { id: character-falcon, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-hawkeye, type: supporting }
       - { id: character-ant-man, type: supporting }
       - { id: character-black-widow, type: supporting }
@@ -429,7 +429,7 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 150–159, via: source-wikipedia-mcu-timeline }
     note: >-
-      {Sam Wilson|character-falcon}, {Wanda Maximoff|character-scarlet-witch}, {Clint Barton|character-hawkeye} and
+      {Sam Wilson|character-falcon}, {Wanda Maximoff|character-scarlet-witch/616}, {Clint Barton|character-hawkeye} and
       {Scott Lang|character-ant-man} are held in the prison at sea. Tony has found out that
       {Zemo|character-helmut-zemo} set {Bucky|character-bucky-barnes} up, and he gets Sam to say where
       {Steve|character-captain-america} has gone. {Black Widow|character-black-widow} goes into hiding.
@@ -438,7 +438,7 @@ segments:
       - { id: character-iron-man, type: lead }
       - { id: character-falcon, type: supporting }
       - { id: story-place-the-raft, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-hawkeye, type: supporting }
       - { id: character-ant-man, type: supporting }
       - { id: character-black-widow, type: guest }
@@ -449,7 +449,7 @@ segments:
       - { who: character-black-widow, kind: missing, text: She is wanted for letting Steve go and disappears., source: { ref: source-wikipedia-civil-war, locator: Plot } }
     locations:
       - { who: character-falcon, place: story-place-the-raft }
-      - { who: character-scarlet-witch, place: story-place-the-raft }
+      - { who: character-scarlet-witch/616, place: story-place-the-raft }
       - { who: character-hawkeye, place: story-place-the-raft }
       - { who: character-ant-man, place: story-place-the-raft }
       - { who: character-iron-man, place: story-place-the-raft }
@@ -510,7 +510,7 @@ segments:
     note: >-
       {Tony Stark|character-iron-man} builds {braces|item-rhodes-leg-braces} that let
       {James Rhodes|character-war-machine} walk again. A letter comes from Steve, with {a phone|item-steves-phone} to
-      call if Tony ever needs him. Then Steve frees {Sam|character-falcon}, {Wanda|character-scarlet-witch},
+      call if Tony ever needs him. Then Steve frees {Sam|character-falcon}, {Wanda|character-scarlet-witch/616},
       {Clint|character-hawkeye} and {Scott|character-ant-man}. Wikipedia’s copy of Marvel’s timeline book puts these
       last scenes in the summer, after the rest of the film.
     facts_source: { ref: source-wikipedia-tony-stark, locator: "Captain America: Civil War" }
@@ -522,7 +522,7 @@ segments:
       - { id: item-steves-phone, type: supporting }
       - { id: story-place-the-raft, type: supporting }
       - { id: character-falcon, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-hawkeye, type: supporting }
       - { id: character-ant-man, type: supporting }
       - { id: character-thaddeus-ross, type: guest, source: { ref: source-wikipedia-tony-stark, locator: "Captain America: Civil War" } }

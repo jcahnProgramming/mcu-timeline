@@ -102,7 +102,7 @@ segments:
       - { id: character-jasper-sitwell, type: guest }
       - { id: character-maria-hill, type: guest }
       - { id: character-jack-rollins, type: guest }
-      - { id: character-peggy-carter, type: guest }
+      - { id: character-peggy-carter/616, type: guest }
       - { id: character-gerald-durand, type: guest }
       - { id: character-ferdinand-lopez, type: guest }
       - { id: character-garcia, type: guest }
@@ -288,7 +288,7 @@ segments:
       - { id: group-project-insight, type: mentioned }
       - { id: character-howard-stark, type: mentioned }
       - { id: character-maria-stark, type: mentioned }
-      - { id: character-peggy-carter, type: mentioned }
+      - { id: character-peggy-carter/616, type: mentioned }
       - { id: character-chester-phillips, type: mentioned }
       - { id: group-winter-soldier-program, type: mentioned }
       - { id: group-ssr, type: mentioned }
@@ -381,7 +381,7 @@ segments:
       - { id: group-project-insight, type: guest }
       - { id: character-hulk, type: mentioned }
       - { id: character-iron-man, type: mentioned }
-      - { id: character-doctor-strange, type: mentioned }
+      - { id: character-doctor-strange/616, type: mentioned }
       - { id: character-lillian, type: mentioned }
       - { id: character-arnim-zola, type: mentioned }
       - { id: character-ronald-riley, type: mentioned }
@@ -582,13 +582,13 @@ segments:
       {Hydra|group-hydra} has lost {S.H.I.E.L.D.|group-shield}, but it has other branches. In
       {a castle in Sokovia|story-place-hydra-research-base}, Strucker has used the sceptre on volunteers. Only two
       lived, and they are in cells: {a boy who runs too fast to see|character-quicksilver/616} and
-      {a girl who moves things with her mind|character-scarlet-witch}.
+      {a girl who moves things with her mind|character-scarlet-witch/616}.
     facts_source: { ref: source-mcu-wiki, locator: Scepter }
     appears:
       - { id: character-baron-strucker, type: lead }
       - { id: item-lokis-sceptre, type: supporting }
       - { id: character-quicksilver/616, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: group-hydra, type: supporting }
       - { id: character-doctor-list, type: guest }
       - { id: story-place-hydra-research-base, type: guest }
@@ -596,14 +596,14 @@ segments:
       - { id: story-place-sokovia, type: mentioned }
     events:
       - { who: character-quicksilver/616, kind: becomes, text: The sceptre has made him faster than anyone can see., source: { ref: source-mcu-wiki, locator: Quicksilver } }
-      - { who: character-scarlet-witch, kind: becomes, text: The sceptre has woken a power in her. She can lift things without touching them., source: { ref: source-mcu-wiki, locator: Scarlet Witch } }
+      - { who: character-scarlet-witch/616, kind: becomes, text: The sceptre has woken a power in her. She can lift things without touching them., source: { ref: source-mcu-wiki, locator: Scarlet Witch } }
     custody:
       - { item: item-lokis-sceptre, holder: character-baron-strucker, how: unknown, text: He has it in Sokovia. The film doesn’t show how Hydra got it., source: { ref: source-mcu-wiki, locator: Scepter } }
     locations:
       - { who: character-baron-strucker, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
       - { who: character-doctor-list, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
       - { who: character-quicksilver/616, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
-      - { who: character-scarlet-witch, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
+      - { who: character-scarlet-witch/616, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
       - { who: item-lokis-sceptre, place: story-place-hydra-research-base, source: { ref: source-mcu-wiki, locator: Hydra Research Base } }
     membership:
       - { who: character-baron-strucker, group: group-hydra, how: member }

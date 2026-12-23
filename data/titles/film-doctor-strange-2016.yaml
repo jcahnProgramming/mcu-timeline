@@ -59,24 +59,24 @@ segments:
         source: { ref: source-movie-locations-doctor-strange }
 
   - id: film-doctor-strange-2016/crash
-    name: Surgeon {Stephen Strange|character-doctor-strange} wrecks his hands
+    name: Surgeon {Stephen Strange|character-doctor-strange/616} wrecks his hands
     universe: universe-earth-616
     when: { start: 2016-02-02, precision: day }
     placement: official
     source: { ref: source-official-timeline-book, locator: p. 150, via: source-wikipedia-mcu-timeline }
     note: >-
       He is a brilliant, proud brain surgeon in New York. On the way to give a talk he crashes his car, and his hands
-      are left too damaged to operate. {Christine Palmer|character-christine-palmer} tries to help him move on, but he
+      are left too damaged to operate. {Christine Palmer|character-christine-palmer/616} tries to help him move on, but he
       spends everything on operations that might mend them. Wikipedia’s copy of Marvel’s timeline book gives the
       crash this date, before the rest of the film. One of the film’s writers said the story ends in late 2016,
       which the book doesn’t follow.
     facts_source: { ref: source-wikipedia-doctor-strange, locator: Plot }
     appears:
-      - { id: character-doctor-strange, type: lead }
-      - { id: character-christine-palmer, type: supporting }
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: character-christine-palmer/616, type: supporting }
       - { id: character-nicodemus-west, type: supporting, source: { ref: source-wikipedia-doctor-strange, locator: Cast } }
     events:
-      - { who: character-doctor-strange, kind: becomes, text: "He survives the crash, but his hands shake, and he can never operate again.", source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
+      - { who: character-doctor-strange/616, kind: becomes, text: "He survives the crash, but his hands shake, and he can never operate again.", source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
     filming:
       unknown: true
       note: >-
@@ -85,22 +85,22 @@ segments:
         outside of Strange’s home is a block of flats, so it isn’t listed.
 
   - id: film-doctor-strange-2016/kathmandu
-    name: '{Strange|character-doctor-strange} looks for a cure in Kathmandu'
+    name: '{Strange|character-doctor-strange/616} looks for a cure in Kathmandu'
     universe: universe-earth-616
     when: { start: 2016, precision: year, as_stated: Fall 2016 }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 176–180, via: source-wikipedia-mcu-timeline }
     note: >-
       He hears of {Jonathan Pangborn|character-jonathan-pangborn}, who couldn’t walk and now can. Pangborn sends him to
-      {Kamar-Taj|story-place-kamar-taj}, and {Karl Mordo|character-mordo} takes him in. {The Ancient One|character-ancient-one}
+      {Kamar-Taj|story-place-kamar-taj}, and {Karl Mordo|character-mordo/616} takes him in. {The Ancient One|character-ancient-one}
       throws his mind out of his body into {the astral plane|concept-astral-plane} and shows him other dimensions,
       {the Mirror Dimension|story-place-mirror-dimension} among them. She agrees to teach him, though he reminds her
       of {Kaecilius|character-kaecilius}.
     facts_source: { ref: source-wikipedia-doctor-strange, locator: Plot }
     appears:
-      - { id: character-doctor-strange, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
       - { id: character-ancient-one, type: supporting }
-      - { id: character-mordo, type: supporting }
+      - { id: character-mordo/616, type: supporting }
       - { id: character-jonathan-pangborn, type: supporting }
       - { id: story-place-kamar-taj, type: supporting }
       - { id: concept-astral-plane, type: supporting }
@@ -108,12 +108,12 @@ segments:
       - { id: group-masters-of-the-mystic-arts, type: guest }
       - { id: character-kaecilius, type: mentioned }
     locations:
-      - { who: character-doctor-strange, place: story-place-kamar-taj }
+      - { who: character-doctor-strange/616, place: story-place-kamar-taj }
       - { who: character-ancient-one, place: story-place-kamar-taj }
-      - { who: character-mordo, place: story-place-kamar-taj }
+      - { who: character-mordo/616, place: story-place-kamar-taj }
     membership:
       - { who: character-ancient-one, group: group-masters-of-the-mystic-arts, how: member, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ancient One } }
-      - { who: character-mordo, group: group-masters-of-the-mystic-arts, how: member, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Karl Mordo } }
+      - { who: character-mordo/616, group: group-masters-of-the-mystic-arts, how: member, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Karl Mordo } }
     filming:
       - place: place-pashupatinath-temple
         depicts: Where Strange asks the way to Kamar-Taj
@@ -133,13 +133,13 @@ segments:
         source: { ref: source-wikipedia-doctor-strange, locator: Filming }
 
   - id: film-doctor-strange-2016/training
-    name: '{Strange|character-doctor-strange} learns magic at {Kamar-Taj|story-place-kamar-taj}'
+    name: '{Strange|character-doctor-strange/616} learns magic at {Kamar-Taj|story-place-kamar-taj}'
     universe: universe-earth-616
     when: { start: 2016, end: 2017, precision: year, as_stated: Fall 2016 to 2017 }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 176–180, via: source-wikipedia-mcu-timeline }
     note: >-
-      He studies with {the Ancient One|character-ancient-one} and {Karl Mordo|character-mordo}, and reads in the
+      He studies with {the Ancient One|character-ancient-one} and {Karl Mordo|character-mordo/616}, and reads in the
       library that {Wong|character-wong} guards. Three Sanctums, in {New York|story-place-new-york-sanctum},
       {London|story-place-london-sanctum} and {Hong Kong|story-place-hong-kong-sanctum}, shield Earth from other
       dimensions. Strange learns fast. In secret he reads {the book|item-ancient-ones-book} that Kaecilius robbed, and
@@ -147,9 +147,9 @@ segments:
       laws of nature.
     facts_source: { ref: source-wikipedia-doctor-strange, locator: Plot }
     appears:
-      - { id: character-doctor-strange, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
       - { id: character-ancient-one, type: supporting }
-      - { id: character-mordo, type: supporting }
+      - { id: character-mordo/616, type: supporting }
       - { id: character-wong, type: supporting }
       - { id: item-eye-of-agamotto, type: supporting }
       - { id: item-time-stone, type: supporting, source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
@@ -165,15 +165,15 @@ segments:
     custody:
       - { item: item-eye-of-agamotto, holder: group-masters-of-the-mystic-arts, how: held, text: It is kept at Kamar-Taj., source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
       - { item: item-time-stone, holder: group-masters-of-the-mystic-arts, how: held, text: "It is inside the Eye, at Kamar-Taj.", source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
-      - { item: item-eye-of-agamotto, holder: character-doctor-strange, how: taken, from: group-masters-of-the-mystic-arts, text: He tries it without asking., source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
-      - { item: item-time-stone, holder: character-doctor-strange, how: taken, from: group-masters-of-the-mystic-arts, text: He doesn’t yet know what is inside the Eye., source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
-      - { item: item-staff-of-the-living-tribunal, holder: character-mordo, how: held, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Karl Mordo } }
+      - { item: item-eye-of-agamotto, holder: character-doctor-strange/616, how: taken, from: group-masters-of-the-mystic-arts, text: He tries it without asking., source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
+      - { item: item-time-stone, holder: character-doctor-strange/616, how: taken, from: group-masters-of-the-mystic-arts, text: He doesn’t yet know what is inside the Eye., source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
+      - { item: item-staff-of-the-living-tribunal, holder: character-mordo/616, how: held, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Karl Mordo } }
     locations:
-      - { who: character-doctor-strange, place: story-place-kamar-taj }
+      - { who: character-doctor-strange/616, place: story-place-kamar-taj }
       - { who: character-wong, place: story-place-kamar-taj }
       - { who: item-eye-of-agamotto, place: story-place-kamar-taj }
     membership:
-      - { who: character-doctor-strange, group: group-masters-of-the-mystic-arts, how: joined, source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
+      - { who: character-doctor-strange/616, group: group-masters-of-the-mystic-arts, how: joined, source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
       - { who: character-wong, group: group-masters-of-the-mystic-arts, how: member, source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
     filming:
       - place: place-longcross-studios
@@ -208,7 +208,7 @@ segments:
         note: One guide titles this “Church, London”, though its text names the chapel in Oxford.
 
   - id: film-doctor-strange-2016/new-york-sanctum
-    name: '{Strange|character-doctor-strange} defends {the New York Sanctum|story-place-new-york-sanctum}'
+    name: '{Strange|character-doctor-strange/616} defends {the New York Sanctum|story-place-new-york-sanctum}'
     universe: universe-earth-616
     when: { start: 2016, end: 2017, precision: approximate }
     placement: official
@@ -216,17 +216,17 @@ segments:
     note: >-
       {Kaecilius|character-kaecilius}’s {followers|group-zealots} kill {its guardian|character-daniel-drumm}. Strange
       holds them off, helped by {a cloak|item-cloak-of-levitation} that flies to him, but he is badly hurt. He opens a
-      way to his old hospital, where {Christine Palmer|character-christine-palmer} saves his life. Back at the Sanctum
-      he tells {Mordo|character-mordo} that {the Ancient One|character-ancient-one} has lived so long on power from
+      way to his old hospital, where {Christine Palmer|character-christine-palmer/616} saves his life. Back at the Sanctum
+      he tells {Mordo|character-mordo/616} that {the Ancient One|character-ancient-one} has lived so long on power from
       {the Dark Dimension|story-place-dark-dimension}, and Mordo’s faith in her breaks.
     facts_source: { ref: source-wikipedia-doctor-strange, locator: Plot }
     appears:
-      - { id: character-doctor-strange, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
       - { id: character-kaecilius, type: supporting }
       - { id: group-zealots, type: supporting }
       - { id: item-cloak-of-levitation, type: supporting }
-      - { id: character-christine-palmer, type: supporting }
-      - { id: character-mordo, type: supporting }
+      - { id: character-christine-palmer/616, type: supporting }
+      - { id: character-mordo/616, type: supporting }
       - { id: story-place-new-york-sanctum, type: lead }
       - { id: character-daniel-drumm, type: guest, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Daniel Drumm } }
       - { id: group-masters-of-the-mystic-arts, type: guest }
@@ -235,12 +235,12 @@ segments:
     events:
       - { who: character-daniel-drumm, kind: dies, text: Kaecilius kills him at the door of the Sanctum., source: { ref: source-wikipedia-mcu-characters-a-l, locator: Daniel Drumm } }
     custody:
-      - { item: item-cloak-of-levitation, holder: character-doctor-strange, how: found, text: "It comes to him in the fight, and stays with him.", source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
+      - { item: item-cloak-of-levitation, holder: character-doctor-strange/616, how: found, text: "It comes to him in the fight, and stays with him.", source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
     locations:
-      - { who: character-doctor-strange, place: story-place-new-york-sanctum }
+      - { who: character-doctor-strange/616, place: story-place-new-york-sanctum }
       - { who: character-kaecilius, place: story-place-new-york-sanctum }
       - { who: character-daniel-drumm, place: story-place-new-york-sanctum }
-      - { who: character-mordo, place: story-place-new-york-sanctum }
+      - { who: character-mordo/616, place: story-place-new-york-sanctum }
       - { who: item-cloak-of-levitation, place: story-place-new-york-sanctum }
     membership:
       - { who: character-daniel-drumm, group: group-masters-of-the-mystic-arts, how: member, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Daniel Drumm } }
@@ -259,43 +259,43 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 176–180, via: source-wikipedia-mcu-timeline }
     note: >-
-      {Kaecilius|character-kaecilius} fights {Strange|character-doctor-strange} and {Mordo|character-mordo} through a
+      {Kaecilius|character-kaecilius} fights {Strange|character-doctor-strange/616} and {Mordo|character-mordo/616} through a
       folding copy of the city in {the Mirror Dimension|story-place-mirror-dimension}. He wounds the Ancient One, who
       falls back into the real world, and he gets away to Hong Kong. Before she dies, she tells Strange that he and
       Mordo must work together.
     facts_source: { ref: source-wikipedia-doctor-strange, locator: Plot }
     appears:
       - { id: character-ancient-one, type: lead }
-      - { id: character-doctor-strange, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
       - { id: character-kaecilius, type: supporting }
-      - { id: character-mordo, type: supporting }
+      - { id: character-mordo/616, type: supporting }
       - { id: group-zealots, type: supporting }
       - { id: story-place-mirror-dimension, type: supporting }
       - { id: item-cloak-of-levitation, type: guest }
     events:
       - { who: character-ancient-one, kind: dies, text: Kaecilius wounds her and she dies in hospital., source: { ref: source-wikipedia-mcu-characters-a-l, locator: Ancient One } }
     custody:
-      - { item: item-cloak-of-levitation, holder: character-doctor-strange, how: kept, text: He wears it into the fight., source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
+      - { item: item-cloak-of-levitation, holder: character-doctor-strange/616, how: kept, text: He wears it into the fight., source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
     filming:
       - place: place-citypoint-london
         depicts: The Manhattan tower she falls from, and the pavement she lands on
         source: { ref: source-movie-locations-doctor-strange }
 
   - id: film-doctor-strange-2016/hong-kong
-    name: '{Strange|character-doctor-strange} turns back time in Hong Kong'
+    name: '{Strange|character-doctor-strange/616} turns back time in Hong Kong'
     universe: universe-earth-616
     when: { start: 2016, end: 2017, precision: approximate }
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 176–180, via: source-wikipedia-mcu-timeline }
     note: >-
-      He and {Mordo|character-mordo} come too late. {Wong|character-wong} is dead,
+      He and {Mordo|character-mordo/616} come too late. {Wong|character-wong} is dead,
       {the Sanctum|story-place-hong-kong-sanctum} is down, and {the Dark Dimension|story-place-dark-dimension} is
       pouring in over Earth. Strange uses {the Eye|item-eye-of-agamotto} to make time run backwards, and Wong lives
       again.
     facts_source: { ref: source-wikipedia-doctor-strange, locator: Plot }
     appears:
-      - { id: character-doctor-strange, type: lead }
-      - { id: character-mordo, type: supporting }
+      - { id: character-doctor-strange/616, type: lead }
+      - { id: character-mordo/616, type: supporting }
       - { id: character-wong, type: supporting }
       - { id: character-kaecilius, type: supporting }
       - { id: group-zealots, type: supporting }
@@ -309,11 +309,11 @@ segments:
       - { who: story-place-hong-kong-sanctum, kind: destroyed, text: It is destroyed before Strange arrives., source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
       - { who: character-wong, kind: returns, text: Strange turns back time and he is alive again., source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
     custody:
-      - { item: item-eye-of-agamotto, holder: character-doctor-strange, how: kept, text: He turns time backwards with it., source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
-      - { item: item-time-stone, holder: character-doctor-strange, how: kept, source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
-      - { item: item-cloak-of-levitation, holder: character-doctor-strange, how: kept, source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
+      - { item: item-eye-of-agamotto, holder: character-doctor-strange/616, how: kept, text: He turns time backwards with it., source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
+      - { item: item-time-stone, holder: character-doctor-strange/616, how: kept, source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
+      - { item: item-cloak-of-levitation, holder: character-doctor-strange/616, how: kept, source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
     locations:
-      - { who: character-doctor-strange, place: story-place-hong-kong-sanctum }
+      - { who: character-doctor-strange/616, place: story-place-hong-kong-sanctum }
       - { who: character-wong, place: story-place-hong-kong-sanctum }
     filming:
       - place: place-longcross-studios
@@ -322,7 +322,7 @@ segments:
         note: The views of the real city were filmed from the air over Tsim Sha Tsui, in Kowloon.
 
   - id: film-doctor-strange-2016/dark-dimension
-    name: '{Strange|character-doctor-strange} makes a bargain with {Dormammu|character-dormammu}'
+    name: '{Strange|character-doctor-strange/616} makes a bargain with {Dormammu|character-dormammu}'
     universe: universe-earth-616
     when: { start: 2016, end: 2017, precision: approximate }
     placement: official
@@ -334,7 +334,7 @@ segments:
       {his followers|group-zealots} with him.
     facts_source: { ref: source-wikipedia-doctor-strange, locator: Plot }
     appears:
-      - { id: character-doctor-strange, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
       - { id: character-dormammu, type: lead, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Dormammu } }
       - { id: story-place-dark-dimension, type: supporting }
       - { id: item-eye-of-agamotto, type: supporting }
@@ -345,9 +345,9 @@ segments:
     events:
       - { who: character-kaecilius, kind: missing, text: Dormammu takes him into the Dark Dimension., source: { ref: source-wikipedia-doctor-strange, locator: Plot } }
     custody:
-      - { item: item-time-stone, holder: character-doctor-strange, how: kept, text: The loop runs on its power., source: { ref: source-wikipedia-mcu-characters-a-l, locator: Dormammu } }
+      - { item: item-time-stone, holder: character-doctor-strange/616, how: kept, text: The loop runs on its power., source: { ref: source-wikipedia-mcu-characters-a-l, locator: Dormammu } }
     locations:
-      - { who: character-doctor-strange, place: story-place-dark-dimension }
+      - { who: character-doctor-strange/616, place: story-place-dark-dimension }
       - { who: character-dormammu, place: story-place-dark-dimension }
       - { who: character-kaecilius, place: story-place-dark-dimension }
     filming:
@@ -355,7 +355,7 @@ segments:
       note: The Dark Dimension was made on computers. The guides we read name no place for this part.
 
   - id: film-doctor-strange-2016/aftermath
-    name: '{Mordo|character-mordo} leaves, and {Strange|character-doctor-strange} keeps the Sanctum'
+    name: '{Mordo|character-mordo/616} leaves, and {Strange|character-doctor-strange/616} keeps the Sanctum'
     universe: universe-earth-616
     when: { start: 2017, precision: year }
     placement: official
@@ -368,8 +368,8 @@ segments:
       put the end of the film in 2017.
     facts_source: { ref: source-wikipedia-doctor-strange, locator: Plot }
     appears:
-      - { id: character-mordo, type: lead }
-      - { id: character-doctor-strange, type: lead }
+      - { id: character-mordo/616, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
       - { id: character-wong, type: supporting }
       - { id: item-eye-of-agamotto, type: supporting }
       - { id: item-time-stone, type: supporting }
@@ -379,20 +379,20 @@ segments:
       - { id: item-cloak-of-levitation, type: guest }
       - { id: character-ancient-one, type: mentioned }
     custody:
-      - { item: item-eye-of-agamotto, holder: group-masters-of-the-mystic-arts, how: given, from: character-doctor-strange, text: He puts it back at Kamar-Taj., source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
-      - { item: item-time-stone, holder: group-masters-of-the-mystic-arts, how: given, from: character-doctor-strange, text: "It goes back with the Eye.", source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
+      - { item: item-eye-of-agamotto, holder: group-masters-of-the-mystic-arts, how: given, from: character-doctor-strange/616, text: He puts it back at Kamar-Taj., source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
+      - { item: item-time-stone, holder: group-masters-of-the-mystic-arts, how: given, from: character-doctor-strange/616, text: "It goes back with the Eye.", source: { ref: source-wikipedia-infinity-stones, locator: Time Stone } }
     locations:
-      - { who: character-doctor-strange, place: story-place-new-york-sanctum }
+      - { who: character-doctor-strange/616, place: story-place-new-york-sanctum }
       - { who: character-wong, place: story-place-new-york-sanctum }
       - { who: item-eye-of-agamotto, place: story-place-kamar-taj }
     membership:
-      - { who: character-mordo, group: group-masters-of-the-mystic-arts, how: left, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Karl Mordo } }
+      - { who: character-mordo/616, group: group-masters-of-the-mystic-arts, how: left, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Karl Mordo } }
     filming:
       unknown: true
       note: The guides we read don’t say where these scenes were filmed.
 
   - id: film-doctor-strange-2016/thor
-    name: '{Strange|character-doctor-strange} agrees to help {Thor|character-thor} (mid-credits)'
+    name: '{Strange|character-doctor-strange/616} agrees to help {Thor|character-thor} (mid-credits)'
     universe: universe-earth-616
     when: { start: 2017, precision: year, as_stated: Fall 2017 }
     placement: official
@@ -403,21 +403,21 @@ segments:
       book gives that film.
     facts_source: { ref: source-wikipedia-doctor-strange, locator: Plot }
     appears:
-      - { id: character-doctor-strange, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
       - { id: character-thor, type: cameo, source: { ref: source-wikipedia-doctor-strange, locator: Cast } }
       - { id: story-place-new-york-sanctum, type: supporting, source: { ref: source-wikipedia-doctor-strange, locator: Production } }
       - { id: item-cloak-of-levitation, type: guest }
       - { id: character-loki/616, type: mentioned }
       - { id: character-odin, type: mentioned }
     locations:
-      - { who: character-doctor-strange, place: story-place-new-york-sanctum }
+      - { who: character-doctor-strange/616, place: story-place-new-york-sanctum }
       - { who: character-thor, place: story-place-new-york-sanctum }
     filming:
       unknown: true
       note: "The director of Thor: Ragnarok filmed it on this film’s sets. The guides don’t say which studio they were at."
 
   - id: film-doctor-strange-2016/pangborn
-    name: '{Mordo|character-mordo} takes {Pangborn|character-jonathan-pangborn}’s magic (post-credits)'
+    name: '{Mordo|character-mordo/616} takes {Pangborn|character-jonathan-pangborn}’s magic (post-credits)'
     universe: universe-earth-616
     when: { start: 2017, precision: year }
     placement: fan-placed
@@ -428,7 +428,7 @@ segments:
       book puts in 2017, so we place it there.
     facts_source: { ref: source-wikipedia-doctor-strange, locator: Plot }
     appears:
-      - { id: character-mordo, type: lead }
+      - { id: character-mordo/616, type: lead }
       - { id: character-jonathan-pangborn, type: lead }
     events:
       - { who: character-jonathan-pangborn, kind: becomes, text: Mordo takes away the power that lets him walk., source: { ref: source-wikipedia-doctor-strange, locator: Plot } }

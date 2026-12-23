@@ -27,3 +27,17 @@ links:
     url: https://en.wikipedia.org/wiki/Charles_Xavier_(film_character)
     checked_on: 2026-12-19
 related: [group-x-men, character-wolverine]
+variants:
+  - id: character-charles-xavier/10005
+    universe: universe-earth-10005
+    introduced_by: none
+    name: Charles Xavier of the Fox X-Men universe
+    description: The Charles Xavier of Fox’s X-Men films.
+    played_by: Patrick Stewart and James McAvoy, in Fox’s X-Men films
+    source: { ref: source-wikipedia-charles-xavier }
+  - id: character-charles-xavier/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Charles Xavier of Earth-838
+    description: Earth-838’s own Charles Xavier, who can read and reach other minds.
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

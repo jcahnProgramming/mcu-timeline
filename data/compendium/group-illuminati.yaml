@@ -1,0 +1,7 @@
+id: group-illuminati
+type: group
+subtype: organisation
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: The Illuminati
+description: A secret council of Earth-838’s heroes, who watch over their world.
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }

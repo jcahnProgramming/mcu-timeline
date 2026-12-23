@@ -1,0 +1,7 @@
+id: story-place-space-between-universes
+type: place
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: The space between universes
+aliases: [the Gap Junction]
+description: A place between the worlds of the multiverse, belonging to none of them.
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Plot }

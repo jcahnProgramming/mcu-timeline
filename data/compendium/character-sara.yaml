@@ -1,0 +1,7 @@
+id: character-sara
+type: character
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: Sara
+description: A sorceress of Kamar-Taj, one of the Masters of the Mystic Arts.
+played_by: Sheila Atim
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

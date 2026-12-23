@@ -6,3 +6,19 @@ description: A former US Air Force pilot, and Carol Danvers’s best friend.
 played_by: Lashana Lynch
 source: { ref: source-mcu-wiki, locator: Maria Rambeau }
 related: [character-captain-marvel, character-monica-rambeau]
+variants:
+  - id: character-maria-rambeau/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Maria Rambeau of the Sacred Timeline
+    description: The Maria Rambeau of Captain Marvel, a pilot and Carol Danvers’s friend.
+    played_by: Lashana Lynch
+    source: { ref: source-wikipedia-captain-marvel, locator: Cast }
+  - id: character-maria-rambeau/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Maria Rambeau of Earth-838
+    aliases: [Captain Marvel]
+    description: Earth-838’s own Maria Rambeau, who has powers of her own.
+    played_by: Lashana Lynch
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

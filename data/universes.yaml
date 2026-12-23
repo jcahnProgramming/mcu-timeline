@@ -78,6 +78,49 @@
   lane_order: 91
   description: A wasteland at the end of time, where the TVA dumps what it removes.
 
+- id: universe-earth-838
+  name: Earth-838
+  kind: universe
+  canon_set: canon-mcu
+  designation:
+    name: Earth-838
+    status: official
+    source: { ref: source-in-title, locator: "Doctor Strange in the Multiverse of Madness (2022)", via: source-inverse-earth-616-838 }
+    note: Inverse, a news site, says the film's Illuminati call it Earth-838.
+  lane_order: 40
+  description: A world of the MCU’s multiverse with its own versions of people from the Sacred Timeline.
+
+# Worlds seen in only a scene or two. They share the "Other worlds" lane.
+- id: universe-earth-617
+  name: Earth-617
+  kind: universe
+  canon_set: canon-mcu
+  designation:
+    name: Earth-617
+    status: creator
+    source: { ref: source-raimi-mom-commentary, via: source-wikipedia-mcu-multiverse }
+    note: >-
+      Sam Raimi, the film's director, gives this number on his audio commentary, Wikipedia's page on the MCU's multiverse says.
+      We haven't heard the commentary.
+  lane_order: 50
+  description: The world of the Doctor Strange seen at the start of Multiverse of Madness.
+
+- id: universe-incursion-world
+  name: The ruined world
+  kind: universe
+  canon_set: canon-mcu
+  designation: null
+  lane_order: 51
+  description: A world of the multiverse broken by an incursion, the collision of two universes, and left in ruins.
+
+- id: universe-utopian-parallel
+  name: The Utopian Parallel
+  kind: universe
+  canon_set: canon-mcu
+  designation: null
+  lane_order: 52
+  description: A world of the multiverse that Multiverse of Madness speaks of, and doesn’t show.
+
 # Not a world: where the places that are in none of them are set, such as the space between universes. The places themselves are
 # Compendium entries (type: place), each introduced by the title that shows it. Decisions 8, 9 and 11 in
 # docs/proposals/phase-4-multiverse.md.

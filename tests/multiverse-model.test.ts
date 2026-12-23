@@ -163,7 +163,7 @@ test('a place in no world is a place entry, set in the outside-time setting, and
   const lane = pickableLanes(universes, listSegments(loaded.core)).find((one) => one.universes.some(({ id }) => id === BEYOND))!
   assert.equal(lane.code, '∞')
   assert.ok(lane.universes.some(({ id }) => id === 'universe-tva'), 'it shares the lane with the TVA and the Void')
-  assert.deepEqual(lane.segments.filter(({ universeId }) => universeId === BEYOND).map(({ id }) => id), [BETWEEN])
+  assert.deepEqual(lane.segments.filter(({ universeId }) => universeId === BEYOND).map(({ id }) => id).filter((id) => id.startsWith('film-test-')), [BETWEEN])
   // The place's name comes with its title, as any entry a title introduces.
   const place = compendium.byId.get(NOWHERE)!
   assert.ok(!listable(compendium.entries, shield()).includes(place))
@@ -217,7 +217,7 @@ test('"through" must name someone else, there as themselves', () => {
 // d. Counterparts
 test('a counterpart is a variant in its own world; a branch’s is one that split off; a shared name is only an alias', () => {
   const peggy = compendium.byId.get(PEGGY)!
-  assert.deepEqual(peggy.variants.map(({ id }) => id), [`${PEGGY}/616`, `${PEGGY}/test-838`, `${PEGGY}/test-what-if`])
+  assert.deepEqual(peggy.variants.map(({ id }) => id), [`${PEGGY}/616`, `${PEGGY}/838`, `${PEGGY}/test-838`, `${PEGGY}/test-what-if`])
   assert.deepEqual(compendium.byId.get(`${PEGGY}/test-838`)!.homes, [WORLD_838])
   const model = timeline(PEGGY)
   // The branch's Peggy split off from the main one; the counterpart world's Peggy has no link to her: their worlds never shared a past.

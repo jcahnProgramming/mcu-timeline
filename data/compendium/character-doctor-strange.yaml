@@ -18,3 +18,38 @@ bio:
       {Dormammu|character-dormammu} into leaving Earth alone. Then he settles in
       {the New York Sanctum|story-place-new-york-sanctum} to guard it.
     source: { ref: source-wikipedia-doctor-strange, locator: Plot }
+variants:
+  - id: character-doctor-strange/616
+    universe: universe-earth-616
+    introduced_by: none
+    name: Stephen Strange of the Sacred Timeline
+    description: The Doctor Strange most of the films follow.
+    played_by: Benedict Cumberbatch
+    source: { ref: source-wikipedia-stephen-strange }
+  - id: character-doctor-strange/617
+    universe: universe-earth-617
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Stephen Strange of Earth-617
+    aliases: [Defender Strange]
+    description: A Doctor Strange from another world, who travels with America Chavez.
+    played_by: Benedict Cumberbatch
+    emblem: { monogram: S7 }
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }
+  - id: character-doctor-strange/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Stephen Strange of Earth-838
+    aliases: [Supreme Strange]
+    description: Earth-838’s own Doctor Strange, who was once its Sorcerer Supreme.
+    played_by: Benedict Cumberbatch
+    emblem: { monogram: S8 }
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }
+  - id: character-doctor-strange/sinister
+    universe: universe-incursion-world
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Stephen Strange of the ruined world
+    aliases: [Sinister Strange]
+    description: A Doctor Strange from a world broken by an incursion, the collision of two universes.
+    played_by: Benedict Cumberbatch
+    emblem: { monogram: SS }
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

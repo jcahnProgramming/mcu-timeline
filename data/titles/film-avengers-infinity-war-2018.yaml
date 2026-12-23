@@ -72,7 +72,7 @@ segments:
         where this scene was shot.
 
   - id: film-avengers-infinity-war-2018/sanctum
-    name: The {Hulk|character-hulk} crashes into {Doctor Strange|character-doctor-strange}'s house
+    name: The {Hulk|character-hulk} crashes into {Doctor Strange|character-doctor-strange/616}'s house
     universe: universe-earth-616
     when: { start: 2018, precision: year, as_stated: Spring 2018 }
     placement: official
@@ -87,7 +87,7 @@ segments:
     facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
     appears:
       - { id: character-hulk, type: lead }
-      - { id: character-doctor-strange, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
       - { id: character-iron-man, type: lead }
       - { id: character-wong, type: supporting }
       - { id: character-spider-man/616, type: supporting }
@@ -97,11 +97,11 @@ segments:
       - { id: story-place-new-york-sanctum, type: supporting }
       - { id: character-thanos/616, type: mentioned }
     custody:
-      - { item: item-time-stone, holder: character-doctor-strange, how: unknown, text: "He wears it again, at the Sanctum. Nothing we read says how he came to have it back." }
-      - { item: item-time-stone, holder: character-doctor-strange, how: kept, text: "Maw takes him prisoner, but can't take the stone from him.", source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" } }
+      - { item: item-time-stone, holder: character-doctor-strange/616, how: unknown, text: "He wears it again, at the Sanctum. Nothing we read says how he came to have it back." }
+      - { item: item-time-stone, holder: character-doctor-strange/616, how: kept, text: "Maw takes him prisoner, but can't take the stone from him.", source: { ref: source-wikipedia-infinity-stones, locator: "Avengers: Infinity War" } }
     locations:
       - { who: character-hulk, place: story-place-new-york-sanctum }
-      - { who: character-doctor-strange, place: story-place-new-york-sanctum }
+      - { who: character-doctor-strange/616, place: story-place-new-york-sanctum }
       - { who: character-wong, place: story-place-new-york-sanctum }
       - { who: character-iron-man, place: story-place-new-york-sanctum }
       - { who: item-time-stone, place: story-place-new-york-sanctum }
@@ -219,13 +219,13 @@ segments:
     source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
     note: >-
       {Proxima Midnight|character-proxima-midnight/616} and {Corvus Glaive|character-corvus-glaive/616}, who serve
-      {Thanos|character-thanos/616}, catch Vision with {Wanda Maximoff|character-scarlet-witch} in Edinburgh, Scotland. They
+      {Thanos|character-thanos/616}, catch Vision with {Wanda Maximoff|character-scarlet-witch/616} in Edinburgh, Scotland. They
       want {the Mind Stone|item-mind-stone} in his forehead, and Glaive wounds him badly. {Steve Rogers|character-captain-america},
       {Natasha Romanoff|character-black-widow} and {Sam Wilson|character-falcon} come to their rescue.
     facts_source: { ref: source-wikipedia-vision, locator: Infinity War and death }
     appears:
       - { id: character-vision, type: lead }
-      - { id: character-scarlet-witch, type: lead }
+      - { id: character-scarlet-witch/616, type: lead }
       - { id: character-proxima-midnight/616, type: supporting }
       - { id: character-corvus-glaive/616, type: supporting }
       - { id: character-captain-america, type: supporting }
@@ -249,14 +249,14 @@ segments:
     source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
     note: >-
       At {the Avengers' base|story-place-avengers-compound}, {Steve Rogers|character-captain-america},
-      {Natasha Romanoff|character-black-widow}, {Sam Wilson|character-falcon}, {Wanda Maximoff|character-scarlet-witch}
+      {Natasha Romanoff|character-black-widow}, {Sam Wilson|character-falcon}, {Wanda Maximoff|character-scarlet-witch/616}
       and Vision meet {James Rhodes|character-war-machine} and {Bruce Banner|character-hulk}. Vision asks Wanda to destroy
       {the Mind Stone|item-mind-stone} and him with it, so that Thanos can never have it. She won't. Steve thinks
       {Wakanda|story-place-wakanda} may be able to take the stone out without killing him, so they go there.
     facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
     appears:
       - { id: character-vision, type: lead }
-      - { id: character-scarlet-witch, type: lead }
+      - { id: character-scarlet-witch/616, type: lead }
       - { id: character-captain-america, type: supporting }
       - { id: character-black-widow, type: supporting }
       - { id: character-falcon, type: supporting }
@@ -267,7 +267,7 @@ segments:
       - { id: story-place-wakanda, type: mentioned }
     locations:
       - { who: character-vision, place: story-place-avengers-compound }
-      - { who: character-scarlet-witch, place: story-place-avengers-compound }
+      - { who: character-scarlet-witch/616, place: story-place-avengers-compound }
       - { who: character-captain-america, place: story-place-avengers-compound }
       - { who: character-black-widow, place: story-place-avengers-compound }
       - { who: character-falcon, place: story-place-avengers-compound }
@@ -348,7 +348,7 @@ segments:
         where this scene was shot.
 
   - id: film-avengers-infinity-war-2018/maw
-    name: '{Tony Stark|character-iron-man} and {Peter Parker|character-spider-man/616} free {Strange|character-doctor-strange}'
+    name: '{Tony Stark|character-iron-man} and {Peter Parker|character-spider-man/616} free {Strange|character-doctor-strange/616}'
     universe: universe-earth-616
     when: { start: 2018, precision: year, as_stated: Spring 2018 }
     placement: official
@@ -360,7 +360,7 @@ segments:
     appears:
       - { id: character-iron-man, type: lead }
       - { id: character-spider-man/616, type: lead }
-      - { id: character-doctor-strange, type: supporting }
+      - { id: character-doctor-strange/616, type: supporting }
       - { id: character-ebony-maw/616, type: supporting }
       - { id: story-place-titan, type: mentioned }
     events:
@@ -379,7 +379,7 @@ segments:
     source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
     note: >-
       {Tony Stark|character-iron-man}, {Peter Parker|character-spider-man/616} and
-      {Doctor Strange|character-doctor-strange} meet {Peter Quill|character-star-lord}, {Drax|character-drax} and
+      {Doctor Strange|character-doctor-strange/616} meet {Peter Quill|character-star-lord}, {Drax|character-drax} and
       {Mantis|character-mantis}, who came at {Nebula|character-nebula/616}'s call after she got away from Thanos. With
       {the Time Stone|item-time-stone}, Strange looks at millions of futures, and sees them win in only one. They hold
       Thanos down to pull off {the gauntlet|item-infinity-gauntlet}, until Nebula works out that he has killed
@@ -389,7 +389,7 @@ segments:
     appears:
       - { id: character-thanos/616, type: lead }
       - { id: character-iron-man, type: lead }
-      - { id: character-doctor-strange, type: lead }
+      - { id: character-doctor-strange/616, type: lead }
       - { id: character-spider-man/616, type: supporting }
       - { id: character-star-lord, type: supporting }
       - { id: character-drax, type: supporting }
@@ -400,11 +400,11 @@ segments:
       - { id: story-place-titan, type: supporting }
       - { id: character-gamora/616, type: mentioned }
     custody:
-      - { item: item-time-stone, holder: item-infinity-gauntlet, how: given, from: character-doctor-strange, text: Strange hands it over so that Thanos will spare Tony. }
+      - { item: item-time-stone, holder: item-infinity-gauntlet, how: given, from: character-doctor-strange/616, text: Strange hands it over so that Thanos will spare Tony. }
     locations:
       - { who: character-thanos/616, place: story-place-titan }
       - { who: character-iron-man, place: story-place-titan }
-      - { who: character-doctor-strange, place: story-place-titan }
+      - { who: character-doctor-strange/616, place: story-place-titan }
       - { who: character-spider-man/616, place: story-place-titan }
       - { who: character-star-lord, place: story-place-titan }
       - { who: character-drax, place: story-place-titan }
@@ -431,7 +431,7 @@ segments:
       {Groot|character-baby-groot}, and the battle turns. {Proxima Midnight|character-proxima-midnight/616},
       {Cull Obsidian|character-cull-obsidian/616} and {Corvus Glaive|character-corvus-glaive/616} are killed, and
       {the Outriders|group-outriders} are driven back. {Natasha Romanoff|character-black-widow},
-      {Sam Wilson|character-falcon}, {James Rhodes|character-war-machine} and {Wanda Maximoff|character-scarlet-witch}
+      {Sam Wilson|character-falcon}, {James Rhodes|character-war-machine} and {Wanda Maximoff|character-scarlet-witch/616}
       are there too.
     facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
     appears:
@@ -449,7 +449,7 @@ segments:
       - { id: character-black-widow, type: supporting }
       - { id: character-falcon, type: supporting }
       - { id: character-war-machine, type: supporting }
-      - { id: character-scarlet-witch, type: supporting }
+      - { id: character-scarlet-witch/616, type: supporting }
       - { id: character-proxima-midnight/616, type: supporting }
       - { id: character-cull-obsidian/616, type: supporting }
       - { id: character-corvus-glaive/616, type: supporting }
@@ -479,7 +479,7 @@ segments:
       - { who: character-black-widow, place: story-place-wakanda }
       - { who: character-falcon, place: story-place-wakanda }
       - { who: character-war-machine, place: story-place-wakanda }
-      - { who: character-scarlet-witch, place: story-place-wakanda }
+      - { who: character-scarlet-witch/616, place: story-place-wakanda }
       - { who: item-mind-stone, place: story-place-wakanda }
     filming:
       unknown: true
@@ -494,7 +494,7 @@ segments:
     placement: official
     source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
     note: >-
-      Thanos reaches {Vision|character-vision}. Vision talks {Wanda Maximoff|character-scarlet-witch} into destroying
+      Thanos reaches {Vision|character-vision}. Vision talks {Wanda Maximoff|character-scarlet-witch/616} into destroying
       {the Mind Stone|item-mind-stone}, and him with it, but Thanos turns time back with
       {the Time Stone|item-time-stone} and tears the stone out of Vision's head. {Thor|character-thor} wounds him badly
       with {Stormbreaker|item-stormbreaker}, but Thanos snaps the fingers of {the gauntlet|item-infinity-gauntlet}, and
@@ -508,7 +508,7 @@ segments:
     appears:
       - { id: character-thanos/616, type: lead }
       - { id: character-vision, type: lead }
-      - { id: character-scarlet-witch, type: lead }
+      - { id: character-scarlet-witch/616, type: lead }
       - { id: character-thor, type: supporting }
       - { id: character-bucky-barnes, type: supporting }
       - { id: character-black-panther, type: supporting }
@@ -533,7 +533,7 @@ segments:
       - { who: character-bucky-barnes, kind: blip, text: He turns to dust in Wakanda. }
       - { who: character-black-panther, kind: blip, text: He turns to dust in Wakanda. }
       - { who: character-baby-groot, kind: blip, text: He turns to dust in Wakanda. }
-      - { who: character-scarlet-witch, kind: blip, text: She turns to dust in Wakanda. }
+      - { who: character-scarlet-witch/616, kind: blip, text: She turns to dust in Wakanda. }
       - { who: character-falcon, kind: blip, text: He turns to dust in Wakanda. }
     custody:
       - { item: item-mind-stone, holder: nobody, how: destroyed, from: character-vision, text: "Wanda destroys it, and Vision with it.", source: { ref: source-wikipedia-vision, locator: Infinity War and death } }
@@ -543,7 +543,7 @@ segments:
     locations:
       - { who: character-thanos/616, place: story-place-wakanda }
       - { who: character-vision, place: story-place-wakanda }
-      - { who: character-scarlet-witch, place: story-place-wakanda }
+      - { who: character-scarlet-witch/616, place: story-place-wakanda }
       - { who: character-thor, place: story-place-wakanda }
     filming:
       unknown: true
@@ -559,7 +559,7 @@ segments:
     source: { ref: source-official-timeline-book, locator: pp. 192–205, via: source-wikipedia-mcu-timeline }
     note: >-
       The moment the fingers are snapped in Wakanda, the others on Titan turn to dust: {Peter Quill|character-star-lord},
-      {Drax|character-drax}, {Mantis|character-mantis}, {Doctor Strange|character-doctor-strange} and
+      {Drax|character-drax}, {Mantis|character-mantis}, {Doctor Strange|character-doctor-strange/616} and
       {Peter Parker|character-spider-man/616}.
     facts_source: { ref: source-wikipedia-infinity-war, locator: Plot }
     appears:
@@ -568,14 +568,14 @@ segments:
       - { id: character-star-lord, type: supporting }
       - { id: character-drax, type: supporting }
       - { id: character-mantis, type: supporting }
-      - { id: character-doctor-strange, type: supporting }
+      - { id: character-doctor-strange/616, type: supporting }
       - { id: character-spider-man/616, type: supporting }
       - { id: story-place-titan, type: supporting }
     events:
       - { who: character-star-lord, kind: blip, text: He turns to dust on Titan. }
       - { who: character-drax, kind: blip, text: He turns to dust on Titan. }
       - { who: character-mantis, kind: blip, text: She turns to dust on Titan. }
-      - { who: character-doctor-strange, kind: blip, text: He turns to dust on Titan. }
+      - { who: character-doctor-strange/616, kind: blip, text: He turns to dust on Titan. }
       - { who: character-spider-man/616, kind: blip, text: He turns to dust on Titan. }
     locations:
       - { who: character-iron-man, place: story-place-titan }

@@ -1,0 +1,16 @@
+id: character-black-bolt
+type: character
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: Black Bolt
+emblem: { monogram: BL }
+aliases: [Blackagar Boltagon]
+description: The king of the Inhumans, whose voice can destroy whatever it touches.
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }
+variants:
+  - id: character-black-bolt/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Black Bolt of Earth-838
+    description: Earth-838’s own Black Bolt, a member of its Illuminati.
+    played_by: Anson Mount
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

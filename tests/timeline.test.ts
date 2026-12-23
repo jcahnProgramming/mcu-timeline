@@ -89,7 +89,7 @@ test('every universe in the data has a lane in the design', () => {
 
 test('lanes follow the data, and every segment is in exactly one', () => {
   const lanes = buildLanes(universes, segments)
-  assert.deepEqual(lanes.map(({ code }) => code), ['616', 'LOKI', 'BR', '10005', '∞', 'RAIMI', 'WEBB', 'SONY', 'SV', 'C616', '?'])
+  assert.deepEqual(lanes.map(({ code }) => code), ['616', 'LOKI', 'BR', '10005', '838', 'OTHER', '∞', 'RAIMI', 'WEBB', 'SONY', 'SV', 'C616', '?'])
   assert.equal(lanes.reduce((sum, lane) => sum + lane.segments.length, 0), segments.length)
   const unknown = buildLanes([...universes, { ...universes[0]!, id: 'universe-new', name: 'Some New Place', description: 'A test' }], segments)
   assert.ok(unknown.some(({ code, token }) => code === 'SNP' && token === '--ink'))
@@ -97,15 +97,18 @@ test('lanes follow the data, and every segment is in exactly one', () => {
 
 test('a year holds what covers it, and entries with no year are in none', () => {
   assert.deepEqual(segmentsFor(firstView, 2024).map(({ id }) => id).sort(), [
-    'film-black-widow-2021/grave', 'film-deadpool-and-wolverine-2024/wades-world', 'film-eternals-2021/ebony-blade', 'film-eternals-2021/emergence', 'film-eternals-2021/eros',
+    'film-black-widow-2021/grave', 'film-deadpool-and-wolverine-2024/wades-world',
+    ...['clea', 'corpse', 'dreamwalk', 'gargantos', 'illuminati', 'illuminati-fall', 'kamar-taj', 'orchard', 'pizza-poppa', 'ruined-world', 'sara', 'third-eye', 'wedding', 'wundagore']
+      .map((part) => `film-doctor-strange-in-the-multiverse-of-madness-2022/${part}`),
+    'film-eternals-2021/ebony-blade', 'film-eternals-2021/emergence', 'film-eternals-2021/eros',
     ...['beacon', 'bus', 'compound', 'macau', 'new-leader', 'ta-lo'].map((part) => `film-shang-chi-and-the-legend-of-the-ten-rings-2021/${part}`),
     ...['beck', 'berlin', 'home', 'ixtenco', 'jameson', 'london', 'prague', 'school', 'skrulls', 'venice'].map((part) => `film-spider-man-far-from-home-2019/${part}`),
     ...['alone', 'bridge', 'cells', 'cures', 'forgotten', 'may', 'mirror', 'mit', 'osborn', 'research-site', 'spell', 'statue', 'three-peters', 'unmasked', 'venom']
       .map((part) => `film-spider-man-no-way-home-2021/${part}`),
   ])
-  assert.equal(segmentsFor(segments, 2024).length, 5 + 6 + 10 + 15 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
+  assert.equal(segmentsFor(segments, 2024).length, 5 + 6 + 10 + 15 + 14 + 6, 'and the six Daily Bugle videos, once tie-ins are added')
   assert.equal(segmentsFor(segments, 1997).length, 0)
-  assert.equal(segmentsFor(segments, 'outside-time').length, 3)
+  assert.equal(segmentsFor(segments, 'outside-time').length, 3 + 2)
   // Then the founding of Wakanda, thousands of years ago, which Black Panther gives no year, and the accident that kills
   // Ava Starr's parents, which Ant-Man and the Wasp doesn't date either.
   assert.equal(segmentsFor(segments, 'undated').length, 2 + 2 + 1 + 1)

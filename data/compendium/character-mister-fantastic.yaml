@@ -5,3 +5,16 @@ aliases: [Reed Richards]
 description: The leader of the Fantastic Four, who can stretch his body.
 source: { ref: source-mcu-wiki, locator: Mister Fantastic/Void-Analyzing Fantastic Four }
 related: [group-fantastic-four]
+variants:
+  - id: character-mister-fantastic/void
+    introduced_by: none
+    name: The Mister Fantastic talked of in the Void
+    description: A Reed Richards spoken of in the Void. No source we read says which world he is from.
+    source: { ref: source-mcu-wiki, locator: Mister Fantastic/Void-Analyzing Fantastic Four }
+  - id: character-mister-fantastic/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Reed Richards of Earth-838
+    description: Earth-838’s own Reed Richards, a scientist who can stretch his body.
+    played_by: John Krasinski
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

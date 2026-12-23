@@ -7,7 +7,7 @@ source: { ref: source-wikipedia-logan }
 bio:
   - revealed_by: none
     text: >-
-      The X-Men are mutants, people born with powers. {Charles Xavier|character-charles-xavier} leads them.
+      The X-Men are mutants, people born with powers. {Charles Xavier|character-charles-xavier/10005} leads them.
     source: { ref: source-wikipedia-logan }
   - revealed_by: film-deadpool-and-wolverine-2024
     text: >-

@@ -400,7 +400,7 @@ segments:
       1970, to {S.H.I.E.L.D.|group-shield}'s base at {Camp Lehigh|story-place-camp-lehigh} in New Jersey. Tony smuggles
       the cube out in a case, and talks with his father, {Howard Stark|character-howard-stark}, who doesn't know who he
       is. Steve steals {Pym Particles|item-pym-particles} from {Hank Pym|character-hank-pym}, so that they can get home,
-      and sees {Peggy Carter|character-peggy-carter}, who runs S.H.I.E.L.D. now. Inside the cube is
+      and sees {Peggy Carter|character-peggy-carter/616}, who runs S.H.I.E.L.D. now. Inside the cube is
       {the Space Stone|item-space-stone}.
     facts_source: { ref: source-wikipedia-infinity-stones, locator: Time heist }
     appears:
@@ -413,7 +413,7 @@ segments:
       - { id: character-howard-stark, type: supporting, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
       - { id: item-pym-particles, type: supporting, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
       - { id: character-hank-pym, type: guest, source: { ref: source-wikipedia-avengers-endgame, locator: Plot } }
-      - { id: character-peggy-carter, type: guest, source: { ref: source-wikipedia-peggy-carter } }
+      - { id: character-peggy-carter/616, type: guest, source: { ref: source-wikipedia-peggy-carter } }
     custody:
       - { item: item-tesseract/616, holder: group-shield, how: unknown, text: "It is kept at the base. Nothing we read says how it got there from Howard Stark." }
       - { item: item-tesseract/616, holder: character-iron-man, how: taken, from: group-shield, travelled_from: { holder: film-avengers-endgame-2019/2012-tesseract }, text: He smuggles it out in a case. }
@@ -423,7 +423,7 @@ segments:
       - { who: character-iron-man, travelled_from: film-avengers-endgame-2019/2012-tesseract, place: story-place-camp-lehigh }
       - { who: character-captain-america, travelled_from: film-avengers-endgame-2019/2012-sceptre, place: story-place-camp-lehigh }
       - { who: character-howard-stark, place: story-place-camp-lehigh, source: { ref: source-wikipedia-tony-stark, locator: Avenging the fallen } }
-      - { who: character-peggy-carter, place: story-place-camp-lehigh, source: { ref: source-wikipedia-peggy-carter } }
+      - { who: character-peggy-carter/616, place: story-place-camp-lehigh, source: { ref: source-wikipedia-peggy-carter } }
       - { who: item-tesseract/616, place: story-place-camp-lehigh }
     filming: *unfound
 
@@ -644,7 +644,7 @@ segments:
       In the ruins of {the base|story-place-avengers-compound}, {Thanos|character-thanos/2014} beats
       {Tony Stark|character-iron-man} and {Thor|character-thor}, and {Steve Rogers|character-captain-america} faces him
       alone, wielding {Mjolnir|item-mjolnir}, with {his shield|item-captain-americas-shield} in pieces. Then portals open.
-      {Doctor Strange|character-doctor-strange} and {the sorcerers|group-masters-of-the-mystic-arts} bring everyone who
+      {Doctor Strange|character-doctor-strange/616} and {the sorcerers|group-masters-of-the-mystic-arts} bring everyone who
       came back: {Sam Wilson|character-falcon}, {Peter Parker|character-spider-man/616}, {Groot|character-baby-groot},
       {Hope van Dyne|character-hope-van-dyne}, {the Guardians|group-guardians-of-the-galaxy},
       {the Ravagers|group-ravagers} and the armies of Wakanda and {Asgard|group-asgardians}.
@@ -662,7 +662,7 @@ segments:
       - { id: item-mjolnir, type: supporting, travelled_from: film-avengers-endgame-2019/2013-asgard }
       - { id: item-captain-americas-shield, type: supporting, source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen } }
       - { id: story-place-avengers-compound, type: supporting }
-      - { id: character-doctor-strange, type: supporting }
+      - { id: character-doctor-strange/616, type: supporting }
       - { id: group-masters-of-the-mystic-arts, type: supporting }
       - { id: character-falcon, type: supporting, source: { ref: source-wikipedia-sam-wilson, locator: "Avengers: Endgame" } }
       - { id: character-spider-man/616, type: supporting, source: { ref: source-wikipedia-peter-parker, locator: "Avengers: Endgame" } }
@@ -693,7 +693,7 @@ segments:
       - { id: character-cull-obsidian/2014, type: unknown, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Cull Obsidian } }
       - { id: character-corvus-glaive/2014, type: unknown, source: { ref: source-wikipedia-mcu-characters-a-l, locator: Corvus Glaive } }
       - { id: character-okoye, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Okoye } }
-      - { id: character-scarlet-witch, type: supporting, source: { ref: source-wikipedia-wanda, locator: Infinity War and resurrection } }
+      - { id: character-scarlet-witch/616, type: supporting, source: { ref: source-wikipedia-wanda, locator: Infinity War and resurrection } }
       - { id: character-black-panther, type: supporting, source: { ref: source-wikipedia-tchalla, locator: Conflict against Thanos } }
       - { id: character-shuri, type: supporting, source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
       - { id: character-star-lord, type: supporting, source: { ref: source-wikipedia-peter-quill, locator: Infinity War and resurrection } }
@@ -702,7 +702,7 @@ segments:
       - { id: character-wong, type: supporting, source: { ref: source-wikipedia-wong, locator: Infinity War and becoming Sorcerer Supreme } }
       - { id: character-valkyrie, type: supporting, source: { ref: source-wikipedia-mcu-characters-m-z, locator: Valkyrie } }
     events:
-      - { who: character-scarlet-witch, kind: unblip, text: "Back from the dust, she comes to the battle and nearly beats Thanos.", source: { ref: source-wikipedia-wanda, locator: Infinity War and resurrection } }
+      - { who: character-scarlet-witch/616, kind: unblip, text: "Back from the dust, she comes to the battle and nearly beats Thanos.", source: { ref: source-wikipedia-wanda, locator: Infinity War and resurrection } }
       - { who: character-black-panther, kind: unblip, text: "Back from the dust, he comes to the battle.", source: { ref: source-wikipedia-tchalla, locator: Conflict against Thanos } }
       - { who: character-shuri, kind: blip, at: film-avengers-infinity-war-2018/snap, text: "She turned to dust in 2018, while she worked on Vision in Wakanda.", source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
       - { who: character-shuri, kind: unblip, text: "Back from the dust, she comes through a portal to the battle.", source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
@@ -715,7 +715,7 @@ segments:
       - { who: character-proxima-midnight/2014, kind: dies, text: She turns to dust with the rest of Thanos's army when Tony uses the stones., source: { ref: source-wikipedia-mcu-characters-m-z, locator: Proxima Midnight } }
       - { who: character-falcon, kind: unblip, text: "He comes through a portal to the battle, back from the dust.", source: { ref: source-wikipedia-sam-wilson, locator: "Avengers: Endgame" } }
       - { who: character-spider-man/616, kind: unblip, text: "He comes through a portal to the battle, back from the dust.", source: { ref: source-wikipedia-peter-parker, locator: "Avengers: Endgame" } }
-      - { who: character-doctor-strange, kind: unblip, text: "Back from the dust, he brings the others to the battle." }
+      - { who: character-doctor-strange/616, kind: unblip, text: "Back from the dust, he brings the others to the battle." }
       - { who: character-baby-groot, kind: unblip, text: "He is back, and Rocket finds him in the battle.", source: { ref: source-wikipedia-rocket, locator: Avenging the fallen } }
       - { who: character-hope-van-dyne, kind: unblip, text: "She is back, and fights beside Scott.", source: { ref: source-wikipedia-scott-lang, locator: "Avengers: Endgame" } }
       - { who: character-thanos/2014, kind: dies, text: He turns to dust when Tony snaps his fingers., source: { ref: source-wikipedia-thanos, locator: Battle at the Avengers Compound } }
@@ -770,7 +770,7 @@ segments:
       - { id: character-nick-fury, type: cameo, source: { ref: source-wikipedia-nick-fury } }
       - { id: character-may-parker/616, type: guest, source: { ref: source-wikipedia-mcu-characters-m-z, locator: May Parker } }
       - { id: character-captain-marvel, type: supporting, source: { ref: source-wikipedia-nick-fury } }
-      - { id: character-scarlet-witch, type: supporting, source: { ref: source-wikipedia-wanda, locator: Infinity War and resurrection } }
+      - { id: character-scarlet-witch/616, type: supporting, source: { ref: source-wikipedia-wanda, locator: Infinity War and resurrection } }
       - { id: character-black-panther, type: supporting, source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
       - { id: character-shuri, type: supporting, source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
       - { id: character-okoye, type: supporting, source: { ref: source-wikipedia-shuri, locator: Infinity War and resurrection } }
@@ -897,7 +897,7 @@ segments:
     filming: *unfound
 
   - id: film-avengers-endgame-2019/peggy
-    name: '{Steve Rogers|character-captain-america} gets his dance with {Peggy|character-peggy-carter}'
+    name: '{Steve Rogers|character-captain-america} gets his dance with {Peggy|character-peggy-carter/616}'
     universe: universe-earth-616
     when: { start: 1948, end: 1949, precision: approximate }
     placement: disputed
@@ -914,7 +914,7 @@ segments:
     facts_source: { ref: source-wikipedia-steve-rogers, locator: Avenging the fallen }
     appears:
       - { id: character-captain-america, type: lead, travelled_from: film-avengers-endgame-2019/steve-leaves }
-      - { id: character-peggy-carter, type: lead }
+      - { id: character-peggy-carter/616, type: lead }
     filming: *unfound
 
   - id: film-avengers-endgame-2019/bench

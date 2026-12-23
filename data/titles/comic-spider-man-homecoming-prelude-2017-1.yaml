@@ -34,6 +34,6 @@ segments:
       - { id: character-iron-man, type: supporting }
       - { id: character-may-parker/616, type: supporting }
       - { id: character-captain-america, type: unknown }
-      - { id: character-scarlet-witch, type: unknown }
+      - { id: character-scarlet-witch/616, type: unknown }
       - { id: group-avengers, type: unknown }
       - { id: item-homemade-spider-suit, type: unknown, source: { ref: source-atomic-empire-homecoming-prelude } }

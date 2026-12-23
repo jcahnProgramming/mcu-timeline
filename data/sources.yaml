@@ -747,3 +747,9 @@
   name: "Wikipedia: Doctor Strange in the Multiverse of Madness"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness
+
+- id: source-raimi-mom-commentary
+  name: Sam Raimi, director's audio commentary on Doctor Strange in the Multiverse of Madness (home release, 2022)
+  authority: secondary
+  note: >-
+    Not heard by us. Wikipedia's page on the MCU's multiverse says Raimi gives the opening's world the number Earth-617 on it.

@@ -133,7 +133,7 @@ segments:
       - { id: item-captain-america-cards, type: guest }
       - { id: group-chitauri, type: guest }
       - { id: character-jarvis, type: voice, source: { ref: source-wikipedia-the-avengers, locator: Cast } }
-      - { id: character-peggy-carter, type: flashback, source: { ref: source-mcu-wiki, locator: Attack on Hydra Facilities } }
+      - { id: character-peggy-carter/616, type: flashback, source: { ref: source-mcu-wiki, locator: Attack on Hydra Facilities } }
       - { id: character-johann-schmidt, type: flashback, source: { ref: source-mcu-wiki, locator: Attack on Hydra Facilities } }
       - { id: character-dum-dum-dugan, type: flashback, source: { ref: source-mcu-wiki, locator: Attack on Hydra Facilities } }
       - { id: item-hydra-bomber, type: flashback, source: { ref: source-mcu-wiki, locator: Attack on Hydra Facilities } }

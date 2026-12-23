@@ -1,0 +1,13 @@
+id: character-billy-maximoff
+type: character
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: Billy Maximoff
+description: One of Wanda Maximoff’s twin sons.
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }
+variants:
+  - id: character-billy-maximoff/838
+    universe: universe-earth-838
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: Billy of Earth-838
+    description: The Billy of Earth-838, son of that world’s Wanda.
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }

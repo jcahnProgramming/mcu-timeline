@@ -2821,3 +2821,37 @@
     longitude: -73.9522298
     source: { ref: source-openstreetmap, locator: node 2842886515 }
   note: A bakery in Greenpoint, Brooklyn.
+
+- id: place-st-francis-xavier-church-brooklyn
+  name: St. Francis Xavier Church
+  kind: on-location
+  city: New York City
+  region: New York
+  country: United States
+  coordinates:
+    latitude: 40.674321
+    longitude: -73.9782045
+    source: { ref: source-openstreetmap, locator: way 685093420 }
+  note: A church in Park Slope, Brooklyn.
+
+- id: place-burrow-hill-cider-farm
+  name: Burrow Hill Cider Farm
+  kind: on-location
+  city: Kingsbury Episcopi
+  region: Somerset
+  country: United Kingdom
+  coordinates:
+    latitude: 50.976284
+    longitude: -2.834221
+    source: { ref: source-wikipedia-coordinates, locator: Burrow Hill Cider Farm }
+
+- id: place-freemasons-hall-london
+  name: Freemasons' Hall
+  kind: on-location
+  city: London
+  region: England
+  country: United Kingdom
+  coordinates:
+    latitude: 51.5151
+    longitude: -0.121
+    source: { ref: source-wikipedia-coordinates, locator: "Freemasons' Hall, London" }

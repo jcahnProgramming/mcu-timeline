@@ -1,0 +1,14 @@
+id: character-america-chavez
+type: character
+introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+name: America Chavez
+description: A teenager who can open star-shaped doorways between universes.
+source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }
+variants:
+  - id: character-america-chavez/utopian
+    universe: universe-utopian-parallel
+    introduced_by: film-doctor-strange-in-the-multiverse-of-madness-2022
+    name: America Chavez of the Utopian Parallel
+    description: The America Chavez of Multiverse of Madness, from a world called the Utopian Parallel.
+    played_by: Xochitl Gomez
+    source: { ref: source-wikipedia-multiverse-of-madness, locator: Cast }
