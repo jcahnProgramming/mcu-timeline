@@ -1,0 +1,7 @@
+id: character-kevin-bacon
+type: character
+introduced_by: special-the-guardians-of-the-galaxy-holiday-special-2022
+name: Kevin Bacon
+description: An actor on Earth, as the special shows him, and Peter Quill's hero when he was a boy.
+played_by: Kevin Bacon
+source: { ref: source-wikipedia-holiday-special, locator: Cast }

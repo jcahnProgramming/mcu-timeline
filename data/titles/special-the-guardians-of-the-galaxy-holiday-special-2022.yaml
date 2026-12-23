@@ -1,0 +1,148 @@
+id: special-the-guardians-of-the-galaxy-holiday-special-2022
+name: The Guardians of the Galaxy Holiday Special
+kind: special
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2022-11-25
+where_to_stream: [Disney+]
+story_order:
+  key: 64000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+note: >-
+  Marvel's timeline book puts the special in December 2025 (p. 325), "a fairly long time" after Love and Thunder, as Wikipedia's
+  article on the MCU's timeline says. Its runtime is left out: Wikipedia gives 42 minutes in one place and 44 in another.
+segments:
+  - id: special-the-guardians-of-the-galaxy-holiday-special-2022/knowhere
+    name: '{The Guardians|group-guardians-of-the-galaxy} settle in {Knowhere|story-place-knowhere}'
+    universe: universe-earth-616
+    when: { start: 2025-12, precision: month, as_stated: December 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 325, via: source-wikipedia-mcu-timeline }
+    note: >-
+      The Guardians of the Galaxy have bought Knowhere from {the Collector|character-the-collector}, and taken in
+      {Cosmo|character-cosmo}, a dog from Earth with powers of the mind. {Kraglin|character-kraglin} tells how
+      {Yondu|character-yondu} once spoiled Christmas for {Peter Quill|character-star-lord}, who is still low after losing
+      {Gamora|character-gamora/616}. {Mantis|character-mantis} and {Drax|character-drax} decide to give Peter his boyhood hero
+      for Christmas, {Kevin Bacon|character-kevin-bacon}, and set off for Earth.
+    facts_source: { ref: source-wikipedia-holiday-special, locator: Plot }
+    appears:
+      - { id: group-guardians-of-the-galaxy, type: supporting }
+      - { id: story-place-knowhere, type: supporting }
+      - { id: character-the-collector, type: mentioned }
+      - { id: character-cosmo, type: unknown, source: { ref: source-wikipedia-holiday-special, locator: Cast } }
+      - { id: character-kraglin, type: supporting }
+      - { id: character-yondu, type: mentioned }
+      - { id: character-star-lord, type: mentioned }
+      - { id: character-gamora/616, type: mentioned }
+      - { id: character-mantis, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-kevin-bacon, type: mentioned }
+    membership:
+      - { who: character-cosmo, group: group-guardians-of-the-galaxy, how: joined }
+      - { who: character-kraglin, group: group-guardians-of-the-galaxy, how: member, source: { ref: source-wikipedia-holiday-special, locator: Cast } }
+    locations:
+      - { who: character-kraglin, place: story-place-knowhere }
+    filming: &unfound { unknown: true, note: "Wikipedia says the special was made at Trilith Studios in Atlanta, with some filming around the Atlanta Country Club, and ties no scene to either." }
+
+  - id: special-the-guardians-of-the-galaxy-holiday-special-2022/flashback
+    name: '{Yondu|character-yondu} spoils a boy''s Christmas (flashback)'
+    universe: universe-earth-616
+    when: { undated: true }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-holiday-special }
+    note: >-
+      In Kraglin's story, drawn as a cartoon, Yondu, the captain of space pirates who raised
+      {Peter Quill|character-star-lord}, ruins Christmas for him when he is a boy. No source we read says what year it is.
+    facts_source: { ref: source-wikipedia-holiday-special, locator: Plot }
+    appears:
+      - { id: character-yondu, type: flashback }
+      - { id: character-star-lord, type: flashback }
+    filming: { unknown: true, note: "It is animation. Wikipedia says the actors were filmed for it, and doesn't say where." }
+
+  - id: special-the-guardians-of-the-galaxy-holiday-special-2022/hollywood
+    name: '{Mantis|character-mantis} and {Drax|character-drax} hunt for a star in Hollywood'
+    universe: universe-earth-616
+    when: { start: 2025-12, precision: month, as_stated: December 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 325, via: source-wikipedia-mcu-timeline }
+    note: >-
+      In Hollywood, they spend time at the Chinese Theatre, on the Walk of Fame and in a bar, then get a map of the stars'
+      homes and find {Kevin Bacon|character-kevin-bacon}'s, in Beverly Hills.
+    facts_source: { ref: source-wikipedia-holiday-special, locator: Plot }
+    appears:
+      - { id: character-mantis, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-kevin-bacon, type: mentioned }
+    filming:
+      - place: place-grauman-chinese-theatre
+        source: { ref: source-wikipedia-holiday-special, locator: Filming and animation }
+
+  - id: special-the-guardians-of-the-galaxy-holiday-special-2022/bacon
+    name: '{Mantis|character-mantis} and {Drax|character-drax} carry off an actor'
+    universe: universe-earth-616
+    when: { start: 2025-12, precision: month, as_stated: December 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 325, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Kevin Bacon|character-kevin-bacon} is at home, waiting for his family. The two of them terrify him, and he tries to get
+      away. When the police come, Mantis puts them and Bacon in a trance, and they take him.
+    facts_source: { ref: source-wikipedia-holiday-special, locator: Plot }
+    appears:
+      - { id: character-mantis, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-kevin-bacon, type: supporting }
+    filming: *unfound
+
+  - id: special-the-guardians-of-the-galaxy-holiday-special-2022/party
+    name: '{Peter Quill|character-star-lord} gets a Christmas he didn''t want'
+    universe: universe-earth-616
+    when: { start: 2025-12, precision: month, as_stated: December 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 325, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Back in {Knowhere|story-place-knowhere}, {Mantis|character-mantis} and {Drax|character-drax} learn that
+      {Kevin Bacon|character-kevin-bacon} is an actor, not a real hero. {The Guardians|group-guardians-of-the-galaxy} surprise
+      Peter with a Christmas party, and he is horrified to hear Bacon was kidnapped, and wants him sent home. On the Guardians'
+      new ship, {the Bowie|item-the-bowie}, {Kraglin|character-kraglin} tells Bacon how he inspired Peter, and Bacon stays for
+      Christmas before he goes.
+    facts_source: { ref: source-wikipedia-holiday-special, locator: Plot }
+    appears:
+      - { id: character-star-lord, type: lead }
+      - { id: character-mantis, type: lead }
+      - { id: character-drax, type: lead }
+      - { id: character-kevin-bacon, type: supporting }
+      - { id: group-guardians-of-the-galaxy, type: supporting }
+      - { id: character-kraglin, type: supporting }
+      - { id: item-the-bowie, type: supporting }
+      - { id: story-place-knowhere, type: supporting }
+    locations:
+      - { who: character-star-lord, place: story-place-knowhere }
+      - { who: character-mantis, place: story-place-knowhere }
+      - { who: character-drax, place: story-place-knowhere }
+      - { who: character-kevin-bacon, place: story-place-knowhere }
+    filming: *unfound
+
+  - id: special-the-guardians-of-the-galaxy-holiday-special-2022/secret
+    name: '{Mantis|character-mantis} tells {Peter Quill|character-star-lord} a secret'
+    universe: universe-earth-616
+    when: { start: 2025-12, precision: month, as_stated: December 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: p. 325, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Peter tells Mantis that {Yondu|character-yondu} came round to Christmas in the end, and gave him the
+      {blasters|item-quad-blasters} he still fights with. Mantis tells him she is his half-sister: they are both children of
+      {Ego|character-ego}. She kept it from him for years, afraid it would remind him of his father. He is surprised, and glad.
+    facts_source: { ref: source-wikipedia-holiday-special, locator: Plot }
+    appears:
+      - { id: character-mantis, type: lead }
+      - { id: character-star-lord, type: lead }
+      - { id: character-yondu, type: mentioned }
+      - { id: item-quad-blasters, type: mentioned }
+      - { id: character-ego, type: mentioned }
+    custody:
+      - { item: item-quad-blasters, holder: character-star-lord, how: held, text: "He says Yondu gave them to him one Christmas." }
+    filming: *unfound

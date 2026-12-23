@@ -200,6 +200,17 @@ Left out when Black Panther: Wakanda Forever was tagged (0.11.5):
   `mentioned`, as the proposal's rule for a death in the part's own time says. Fen's death, in the 1600s, is told of at no moment
   in the data, so it has no `dies`.
 
+Left out when The Guardians of the Galaxy Holiday Special was tagged (0.11.5):
+
+- **Named in a cast list, and placed by no source we could read**: Rocket, Groot and Nebula; Bzermikitokolok and the Knowheremen, the
+  band (Kortolbookalia, Sliyavastojoo and Phloko); and Steemie. Wikipedia lists them; its plot names none of them. Cosmo is
+  only said to have joined, so her part is `unknown`.
+- **Nameless roles**: the bartender in Hollywood and the police in Beverly Hills.
+- **Real people and places**: the actor's wife, a voice playing herself; Hollywood, the Walk of Fame and Beverly Hills.
+  The actor himself has an entry for the man the special shows, `character-kevin-bacon`, and nothing more.
+- **The post-credits scene** is a joke that Wikipedia's editors say has nothing to do with the story, and no source we read
+  describes it, so it has no part.
+
 ## Backfill through a real browser
 
 The guide to filming locations we use, and the MCU wiki, turn automated readers away. These wait for someone to read them in a
@@ -252,8 +263,12 @@ filming in Centennial Park, and ties no scene to either. movie-locations.com has
 MIT, Worcester, Boston, Brunswick in Georgia and Puerto Rico, and ties a scene only to the Ernest A. Johnson Tunnel in Worcester ("a
 chase scene", without saying which), which waits for coordinates we can cite. movie-locations.com has no page for it.
 
+**Filming**, too: every part of The Guardians of the Galaxy Holiday Special but
+`special-the-guardians-of-the-galaxy-holiday-special-2022/hollywood`. Wikipedia names Trilith Studios and the Atlanta Country Club
+and ties no scene to either. movie-locations.com has no page for it.
+
 **Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles), for
-Far From Home (11 roles), for Black Widow (6 roles), for Shang-Chi (8 roles), for No Way Home (7 roles), for Multiverse of Madness (4 roles) for Love and Thunder (12 roles) and for Wakanda Forever (8 roles).
+Far From Home (11 roles), for Black Widow (6 roles), for Shang-Chi (8 roles), for No Way Home (7 roles), for Multiverse of Madness (4 roles) for Love and Thunder (12 roles), for Wakanda Forever (8 roles) and for the Holiday Special (8 roles).
 
 ## Verify first-hand
 

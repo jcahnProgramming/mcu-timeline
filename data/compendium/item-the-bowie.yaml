@@ -1,0 +1,6 @@
+id: item-the-bowie
+type: item
+introduced_by: special-the-guardians-of-the-galaxy-holiday-special-2022
+name: The Bowie
+description: The Guardians of the Galaxy's new spaceship.
+source: { ref: source-wikipedia-holiday-special, locator: Plot }

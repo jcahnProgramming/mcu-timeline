@@ -11,4 +11,9 @@ bio:
       She grew up as {Ego|character-ego}'s servant, and tries to warn {Drax|character-drax} about him. When Ego is
       gone, she joins {the Guardians|group-guardians-of-the-galaxy}.
     source: { ref: source-wikipedia-guardians-of-the-galaxy-vol-2 }
+  - revealed_by: special-the-guardians-of-the-galaxy-holiday-special-2022
+    text: >-
+      She is {Peter Quill|character-star-lord}'s half-sister: both are children of Ego. She kept it from him for years, afraid
+      it would remind him of his father, and tells him at Christmas on {Knowhere|story-place-knowhere}.
+    source: { ref: source-wikipedia-holiday-special, locator: Plot }
 related: [character-ego, group-guardians-of-the-galaxy]
