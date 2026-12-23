@@ -1,0 +1,9 @@
+id: character-red-guardian
+type: character
+name: Alexei Shostakov
+aliases: [Red Guardian]
+description: A Russian super soldier, the Red Guardian, who once posed as Natasha and Yelena's father.
+played_by: David Harbour
+introduced_by: film-black-widow-2021
+source: { ref: source-wikipedia-black-widow }
+related: [character-black-widow, character-yelena-belova, character-melina-vostokoff]

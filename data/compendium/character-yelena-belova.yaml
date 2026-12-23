@@ -1,0 +1,8 @@
+id: character-yelena-belova
+type: character
+name: Yelena Belova
+description: A Black Widow trained by the Red Room, who grew up with Natasha Romanoff as her younger sister.
+played_by: Florence Pugh
+introduced_by: film-black-widow-2021
+source: { ref: source-wikipedia-yelena-belova }
+related: [character-black-widow, group-red-room]

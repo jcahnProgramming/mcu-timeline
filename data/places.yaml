@@ -2710,3 +2710,80 @@
     latitude: 51.885
     longitude: 0.235
     source: { ref: source-wikipedia-coordinates, locator: London Stansted Airport }
+
+- id: place-embry-hills
+  name: Embry Hills
+  kind: on-location
+  city: Embry Hills
+  region: Georgia
+  country: United States
+  coordinates:
+    latitude: 33.88139
+    longitude: -84.25583
+    source: { ref: source-wikipedia-coordinates, locator: "Embry Hills, Georgia" }
+
+- id: place-raf-upper-heyford
+  name: RAF Upper Heyford
+  kind: on-location
+  city: Upper Heyford
+  region: Oxfordshire
+  country: United Kingdom
+  coordinates:
+    latitude: 51.93694
+    longitude: -1.25333
+    source: { ref: source-wikipedia-coordinates, locator: RAF Upper Heyford }
+
+- id: place-tangier
+  name: Tangier
+  kind: on-location
+  city: Tangier
+  region: Tanger-Tetouan-Al Hoceima
+  country: Morocco
+  coordinates:
+    latitude: 35.77667
+    longitude: -5.80389
+    source: { ref: source-wikipedia-coordinates, locator: Tangier }
+
+- id: place-hjorundfjorden
+  name: Hjørundfjorden
+  kind: on-location
+  city: Ørsta
+  region: Møre og Romsdal
+  country: Norway
+  coordinates:
+    latitude: 62.3479
+    longitude: 6.3951
+    source: { ref: source-wikipedia-coordinates, locator: Hjørundfjorden }
+
+- id: place-saebo
+  name: Sæbø
+  kind: on-location
+  city: Sæbø
+  region: Møre og Romsdal
+  country: Norway
+  coordinates:
+    latitude: 62.2076
+    longitude: 6.4759
+    source: { ref: source-wikipedia-coordinates, locator: "Sæbø, Møre og Romsdal" }
+
+- id: place-budapest
+  name: Budapest
+  kind: on-location
+  city: Budapest
+  region: Budapest
+  country: Hungary
+  coordinates:
+    latitude: 47.4925
+    longitude: 19.05139
+    source: { ref: source-wikipedia-coordinates, locator: Budapest }
+
+- id: place-hankley-common
+  name: Hankley Common
+  kind: on-location
+  city: Elstead
+  region: Surrey
+  country: United Kingdom
+  coordinates:
+    latitude: 51.164
+    longitude: -0.734
+    source: { ref: source-wikipedia-coordinates, locator: Hankley Common }

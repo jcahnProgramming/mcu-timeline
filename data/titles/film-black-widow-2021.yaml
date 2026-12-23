@@ -1,0 +1,264 @@
+id: film-black-widow-2021
+name: Black Widow
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2021-07-09
+runtime_minutes: 134
+where_to_stream: [Disney+]
+story_order:
+  key: 30000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+segments:
+  - id: film-black-widow-2021/ohio
+    name: Spies posing as a family flee Ohio for Cuba
+    universe: universe-earth-616
+    when: { start: 1995, precision: year }
+    placement: official
+    source: { ref: source-in-title, via: source-wikipedia-black-widow }
+    note: >-
+      The parents are {Alexei|character-red-guardian} and {Melina|character-melina-vostokoff}, Russian agents. The girls are
+      young {Natasha|character-black-widow} and {Yelena|character-yelena-belova}. They steal secrets from
+      {S.H.I.E.L.D.|group-shield} and escape to Cuba, where {Dreykov|character-dreykov} sends the girls to
+      {the Red Room|group-red-room}. The opening credits then show their training over the years that follow. Wikipedia
+      gives the year 1995; we haven't checked the film's own caption.
+    facts_source: { ref: source-wikipedia-black-widow }
+    appears:
+      - { id: character-black-widow, type: lead }
+      - { id: character-yelena-belova, type: lead }
+      - { id: character-red-guardian, type: supporting }
+      - { id: character-melina-vostokoff, type: supporting }
+      - { id: character-dreykov, type: supporting }
+      - { id: group-red-room, type: supporting }
+      - { id: group-shield, type: mentioned }
+    membership:
+      - { who: character-black-widow, group: group-red-room, how: joined }
+      - { who: character-yelena-belova, group: group-red-room, how: joined }
+    filming:
+      - place: place-embry-hills
+        depicts: The family's street in Ohio, 1995
+        source: { ref: source-screen-rant-black-widow-locations }
+      - place: place-raf-upper-heyford
+        depicts: The airfield in Cuba
+        source: { ref: source-screen-rant-black-widow-locations }
+
+  - id: film-black-widow-2021/morocco
+    name: '{Yelena Belova|character-yelena-belova} breaks free of the Red Room’s control'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring–Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      On a mission for {the Red Room|group-red-room}, Yelena kills a Widow who has left it, and breathes in a red gas that
+      frees her mind: {the antidote|item-red-room-antidote}. She cuts out her tracker and goes into hiding. Wikipedia doesn't
+      say where this is; Screen Rant, an entertainment site, says Morocco. The timeline book puts the whole film in spring and
+      summer 2016.
+    facts_source: { ref: source-wikipedia-black-widow }
+    appears:
+      - { id: character-yelena-belova, type: lead }
+      - { id: group-red-room, type: supporting }
+      - { id: item-red-room-antidote, type: supporting }
+    events:
+      - { who: character-yelena-belova, kind: becomes, text: The gas frees her from the Red Room’s control of her mind. }
+    custody:
+      - { item: item-red-room-antidote, holder: character-yelena-belova, how: found, text: "She keeps the last of it, in vials.", source: { ref: source-wikipedia-yelena-belova } }
+    membership:
+      - { who: character-yelena-belova, group: group-red-room, how: left, source: { ref: source-wikipedia-yelena-belova } }
+    filming:
+      - place: place-tangier
+        depicts: Yelena's mission, on the rooftops
+        source: { ref: source-screen-rant-black-widow-locations }
+
+  - id: film-black-widow-2021/norway
+    name: '{Natasha Romanoff|character-black-widow} goes into hiding in Norway'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring–Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      She is wanted for breaking {the Sokovia Accords|concept-sokovia-accords}, and slips away from
+      {Thaddeus Ross|character-thaddeus-ross}. {Rick Mason|character-rick-mason}, who finds things for her, gives her a safe
+      house. A car sent by her sister {Yelena|character-yelena-belova} holds vials of {the antidote|item-red-room-antidote},
+      and {Taskmaster|character-taskmaster}, a masked fighter, attacks her to get them. Wikipedia and the timeline book put this
+      between the main story of Captain America: Civil War and its last scene.
+    facts_source: { ref: source-wikipedia-black-widow }
+    appears:
+      - { id: character-black-widow, type: lead }
+      - { id: character-thaddeus-ross, type: supporting }
+      - { id: character-rick-mason, type: supporting }
+      - { id: character-taskmaster, type: supporting }
+      - { id: item-red-room-antidote, type: supporting }
+      - { id: character-yelena-belova, type: mentioned }
+      - { id: concept-sokovia-accords, type: mentioned }
+    custody:
+      - { item: item-red-room-antidote, holder: character-black-widow, how: given, text: Yelena has sent the vials to her in a car. }
+    filming:
+      - place: place-hjorundfjorden
+        depicts: The ferry to Natasha's hideout
+        source: { ref: source-screen-rant-black-widow-locations }
+      - place: place-saebo
+        depicts: Where Natasha buys supplies
+        source: { ref: source-screen-rant-black-widow-locations }
+
+  - id: film-black-widow-2021/budapest
+    name: '{Natasha|character-black-widow} finds her sister {Yelena|character-yelena-belova} in Budapest'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring–Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Yelena tells her that {Dreykov|character-dreykov}, the man who runs {the Red Room|group-red-room}, is still alive, and so
+      is the Red Room. Natasha thought she had killed him there, years ago. {Taskmaster|character-taskmaster} attacks them
+      again, and {Rick Mason|character-rick-mason} sends a helicopter to get them out.
+    facts_source: { ref: source-wikipedia-black-widow }
+    appears:
+      - { id: character-black-widow, type: lead }
+      - { id: character-yelena-belova, type: lead }
+      - { id: character-taskmaster, type: supporting }
+      - { id: character-rick-mason, type: supporting }
+      - { id: character-dreykov, type: mentioned }
+      - { id: group-red-room, type: mentioned }
+      - { id: item-red-room-antidote, type: supporting }
+    filming:
+      - place: place-budapest
+        source: { ref: source-wikipedia-black-widow }
+        note: Wikipedia says the car chase was shot on the city's streets.
+
+  - id: film-black-widow-2021/prison
+    name: The sisters break {Alexei|character-red-guardian} out of a Russian prison
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring–Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Alexei, the Red Guardian, was the girls' pretend father in Ohio. {Natasha|character-black-widow} and
+      {Yelena|character-yelena-belova} need him to find the Red Room. {Ursa Major|character-ursa-major} is a fellow prisoner.
+    facts_source: { ref: source-wikipedia-black-widow }
+    appears:
+      - { id: character-black-widow, type: lead }
+      - { id: character-yelena-belova, type: lead }
+      - { id: character-red-guardian, type: supporting }
+      - { id: character-ursa-major, type: guest }
+    filming:
+      - place: place-pinewood-studios
+        depicts: The Russian prison
+        source: { ref: source-screen-rant-black-widow-locations }
+
+  - id: film-black-widow-2021/farm
+    name: The old spy family meets again on a farm in Russia
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring–Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Melina|character-melina-vostokoff}, the girls' pretend mother, lives outside Saint Petersburg and still works on
+      {the Red Room|group-red-room}'s control of minds. {Dreykov|character-dreykov}'s men come for the family.
+      {Natasha|character-black-widow} wins Melina over, and the two swap places, each wearing a mask of the other's face.
+      {Yelena|character-yelena-belova} and {Alexei|character-red-guardian} are taken.
+    facts_source: { ref: source-wikipedia-black-widow }
+    appears:
+      - { id: character-black-widow, type: lead }
+      - { id: character-yelena-belova, type: lead }
+      - { id: character-melina-vostokoff, type: supporting }
+      - { id: character-red-guardian, type: supporting }
+      - { id: character-dreykov, type: mentioned }
+      - { id: group-red-room, type: mentioned }
+    membership:
+      - { who: character-melina-vostokoff, group: group-red-room, how: member }
+    filming:
+      - place: place-hankley-common
+        depicts: Melina's farm in Russia
+        source: { ref: source-wikipedia-black-widow }
+        note: Wikipedia says it was made to look like a Russian farmstead, with places where helicopters had crashed.
+
+  - id: film-black-widow-2021/red-room
+    name: The family brings down {the Red Room|story-place-red-room-base} in the sky
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring–Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      It is the hidden base of {the Red Room|group-red-room}. {Dreykov|character-dreykov} reveals that
+      {Taskmaster|character-taskmaster} is his daughter Antonia, whose mind he controls. {Natasha|character-black-widow} breaks
+      his hold on herself, and {Yelena|character-yelena-belova} frees the other Widows with
+      {the antidote|item-red-room-antidote}. {Melina|character-melina-vostokoff} and {Alexei|character-red-guardian} escape as
+      the base falls. On the ground Natasha frees Antonia too, and gives Yelena the last vial and a list of where the Widows are.
+    facts_source: { ref: source-wikipedia-black-widow }
+    appears:
+      - { id: character-black-widow, type: lead }
+      - { id: character-yelena-belova, type: lead }
+      - { id: character-red-guardian, type: supporting }
+      - { id: character-melina-vostokoff, type: supporting }
+      - { id: character-dreykov, type: supporting }
+      - { id: character-taskmaster, type: supporting }
+      - { id: group-red-room, type: supporting }
+      - { id: story-place-red-room-base, type: supporting }
+      - { id: item-red-room-antidote, type: supporting }
+    events:
+      - { who: character-dreykov, kind: dies, text: Yelena destroys the plane he escapes in. }
+      - { who: character-taskmaster, kind: becomes, text: Natasha frees her from her father’s control with the antidote. }
+      - { who: story-place-red-room-base, kind: destroyed, text: It explodes and falls from the sky. }
+    custody:
+      - { item: item-red-room-antidote, holder: character-black-widow, how: found, text: "She takes the last two vials as the base falls." }
+      - { item: item-red-room-antidote, holder: character-yelena-belova, how: given, from: character-black-widow, text: "She uses one on Antonia, and gives Yelena the other." }
+    locations:
+      - { who: character-black-widow, place: story-place-red-room-base }
+      - { who: character-yelena-belova, place: story-place-red-room-base }
+      - { who: character-red-guardian, place: story-place-red-room-base }
+      - { who: character-melina-vostokoff, place: story-place-red-room-base }
+      - { who: character-dreykov, place: story-place-red-room-base }
+      - { who: character-taskmaster, place: story-place-red-room-base }
+    membership:
+      - { who: character-melina-vostokoff, group: group-red-room, how: left }
+      - { who: character-taskmaster, group: group-red-room, how: left }
+    filming:
+      - place: place-pinewood-studios
+        depicts: Inside the Red Room's base
+        source: { ref: source-screen-rant-black-widow-locations }
+
+  - id: film-black-widow-2021/quinjet
+    name: '{Rick Mason|character-rick-mason} gives {Natasha|character-black-widow} a jet to free her friends'
+    universe: universe-earth-616
+    when: { start: 2016, precision: year, as_stated: Spring–Summer 2016 }
+    placement: official
+    source: { ref: source-official-timeline-book, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Two weeks later, she sets off in {a Quinjet|item-quinjet} to free {the Avengers|group-avengers} who were locked up at
+      the end of Captain America: Civil War. Wikipedia says this scene leads into that film's last
+      scene.
+    facts_source: { ref: source-wikipedia-black-widow }
+    appears:
+      - { id: character-black-widow, type: lead }
+      - { id: character-rick-mason, type: supporting }
+      - { id: item-quinjet, type: supporting }
+      - { id: group-avengers, type: mentioned }
+    custody:
+      - { item: item-quinjet, holder: character-black-widow, how: given, from: character-rick-mason }
+    filming:
+      unknown: true
+      note: No source we read says where this scene was shot. We found no page for the film on movie-locations.com.
+
+  - id: film-black-widow-2021/grave
+    name: A stranger gives {Yelena|character-yelena-belova} a new target (post-credits)
+    universe: universe-earth-616
+    when: { start: 2023, end: 2024, precision: approximate }
+    placement: fan-placed
+    source: { ref: source-wikipedia-black-widow }
+    note: >-
+      Yelena is at {Natasha|character-black-widow}'s grave. {Valentina Allegra de Fontaine|character-valentina-allegra-de-fontaine}
+      tells her that {Clint Barton|character-hawkeye} is to blame for Natasha's death, and names him as her next target. No
+      official date was found. The grave puts it after Natasha's death in 2023, in Avengers: Endgame. Wikipedia's article on
+      Natasha says December 2024, and cites nothing for it.
+    facts_source: { ref: source-wikipedia-black-widow }
+    appears:
+      - { id: character-yelena-belova, type: lead }
+      - { id: character-valentina-allegra-de-fontaine, type: cameo }
+      - { id: character-black-widow, type: mentioned }
+      - { id: character-hawkeye, type: mentioned }
+    filming:
+      unknown: true
+      note: No source we read says where the post-credits scene was shot. We found no page for the film on movie-locations.com.

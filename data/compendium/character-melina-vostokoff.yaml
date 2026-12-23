@@ -1,0 +1,8 @@
+id: character-melina-vostokoff
+type: character
+name: Melina Vostokoff
+description: A Black Widow and Red Room scientist, who once posed as Natasha and Yelena's mother.
+played_by: Rachel Weisz
+introduced_by: film-black-widow-2021
+source: { ref: source-wikipedia-black-widow }
+related: [character-red-guardian, group-red-room]

@@ -692,3 +692,18 @@
   name: "Den of Geek: Eternals' post-credits scenes explained"
   authority: secondary
   url: https://www.denofgeek.com/movies/marvel-eternals-post-credits-scenes-explained-marvel-mcu/
+
+- id: source-wikipedia-black-widow
+  name: "Wikipedia: Black Widow (2021 film)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Black_Widow_(2021_film)
+
+- id: source-wikipedia-yelena-belova
+  name: "Wikipedia: Yelena Belova (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Yelena_Belova_(Marvel_Cinematic_Universe)
+
+- id: source-screen-rant-black-widow-locations
+  name: "Screen Rant: where Black Widow was filmed"
+  authority: secondary
+  url: https://screenrant.com/black-widow-movie-locations-settings-where-filmed/

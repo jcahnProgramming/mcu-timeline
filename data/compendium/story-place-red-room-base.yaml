@@ -1,0 +1,7 @@
+id: story-place-red-room-base
+type: place
+name: The Red Room’s base in the sky
+description: A hidden base that flies high above the ground, where the Red Room trains its Widows.
+introduced_by: film-black-widow-2021
+source: { ref: source-wikipedia-black-widow }
+related: [group-red-room, character-dreykov]

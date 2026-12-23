@@ -1,0 +1,9 @@
+id: character-taskmaster
+type: character
+name: Taskmaster
+aliases: [{ name: Antonia Dreykov, revealed_by: film-black-widow-2021 }]
+description: A masked fighter who can copy the moves of anyone they watch.
+played_by: Olga Kurylenko
+introduced_by: film-black-widow-2021
+source: { ref: source-wikipedia-black-widow }
+related: [character-dreykov, group-red-room]

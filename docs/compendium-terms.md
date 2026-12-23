@@ -115,6 +115,15 @@ Left out when Spider-Man: Far From Home was tagged (0.11.2):
   orbit have no name in the plots we read.
 - **Not shown by any source we read**: where E.D.I.T.H. goes after the fight in London, and who has the drones' recording.
 
+Left out when Black Widow was tagged (0.11.5):
+
+- **Named in a cast list, and placed by no source we could read**: Lerato, Oksana and Ingrid of the Red Room, the Widow later named Helen,
+  young Antonia, and Clint Barton's voice. Wikipedia lists them; none of the plots we read says which scene.
+- **The bombing in Budapest** that Natasha and Clint carried out years before. The plots we read tell of it, and say nothing of when, so it has
+  no part of its own. The notes of `film-black-widow-2021/budapest` and `film-black-widow-2021/red-room` say what it was.
+- **Nameless roles**: the Widow Yelena kills in `film-black-widow-2021/morocco`, and Dreykov's men.
+- **Not shown by any source we read**: Taskmaster's shield and Alexei's suit, and who has the list of the Widows after Yelena.
+
 ## Backfill through a real browser
 
 The guide to filming locations we use, and the MCU wiki, turn automated readers away. These wait for someone to read them in a
@@ -138,5 +147,8 @@ Liberec, which waits for coordinates.
 **Filming**, too: Eternals' credits scenes, `film-eternals-2021/eros` and `film-eternals-2021/ebony-blade`. We found no page for the
 film on movie-locations.com, and the MCU location guide lists nothing for them.
 
-**Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles) and for
-Far From Home (11 roles).
+**Filming**, too: `film-black-widow-2021/quinjet` and `film-black-widow-2021/grave`, which the guides we could read give nothing for. Every
+other Black Widow scene rests on Wikipedia or on Screen Rant's list of locations; movie-locations.com has no page for the film that we found.
+
+**Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles), for
+Far From Home (11 roles) and for Black Widow (6 roles).

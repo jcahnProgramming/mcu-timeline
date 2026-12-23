@@ -1,0 +1,8 @@
+id: character-rick-mason
+type: character
+name: Rick Mason
+description: A man who gets Natasha Romanoff whatever she needs, from papers to aircraft.
+played_by: O-T Fagbenle
+introduced_by: film-black-widow-2021
+source: { ref: source-wikipedia-black-widow }
+related: [character-black-widow]

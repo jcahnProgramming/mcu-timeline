@@ -1,0 +1,9 @@
+id: character-valentina-allegra-de-fontaine
+type: character
+name: Valentina Allegra de Fontaine
+aliases: [Val]
+description: A government official who hires people for work done in secret.
+played_by: Julia Louis-Dreyfus
+introduced_by: film-black-widow-2021
+source: { ref: source-wikipedia-black-widow }
+related: [character-yelena-belova]

@@ -1,0 +1,7 @@
+id: item-red-room-antidote
+type: item
+name: The Red Room antidote
+description: A red gas that frees a Black Widow from the Red Room’s control of her mind.
+introduced_by: film-black-widow-2021
+source: { ref: source-wikipedia-black-widow }
+related: [group-red-room, character-yelena-belova]

@@ -1,0 +1,8 @@
+id: character-ursa-major
+type: character
+name: Ursa Major
+description: A huge man held in the same Russian prison as Alexei Shostakov.
+played_by: Olivier Richters
+introduced_by: film-black-widow-2021
+source: { ref: source-wikipedia-black-widow }
+related: [character-red-guardian]
