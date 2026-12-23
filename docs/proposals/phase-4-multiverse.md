@@ -498,6 +498,21 @@ answers to the questions:
 13. **Three sessions, not five.** The first records these answers, makes the model changes, and enters Eternals' completion,
     Black Widow, Shang-Chi and Werewolf by Night.
 
+### M1 and M2: carried to 0.11.6 (session 3, 2026-12-23)
+
+Both were accepted, and neither is built in 0.11.5, because nothing in 0.11.5's data needs them.
+
+- **M1, a visit's words.** It changes the words only where a visit sets off from a segment in another universe. Of the 21 visits
+  in the data, one does: Nebula going from the Sacred Timeline in 2023 into the 2014 branch, in Endgame, which shipped in 0.11.2
+  and reads "from 2023", which is true. No 0.11.5 title has one: the visitors of No Way Home and Multiverse of Madness have no
+  `travelled_from` until their own films are placed (a). It is needed once a visitor's film is placed, or a What If…? world sends
+  someone across, so it goes to 0.11.6's model session, with a test on the Endgame case.
+- **M2, grouping with crossovers.** At first, with the universes shown at first and with every one, no view hides more than two
+  parts in a year behind a "+N" (`node tests/fixtures/hidden-parts.ts`; the test allows three). The only parts with a crossover
+  that are hidden anywhere are `film-avengers-endgame-2019/2012-tesseract` and `film-deadpool-and-wolverine-2024/avengers-interview`,
+  in the Everything view's log scale at 1024 px, and both shipped before 0.11.5. 0.11.5's own crossover parts are all drawn. It
+  goes to 0.11.6, whose series bring many more crossovers, and `tests/density.test.ts` will say when it is needed.
+
 ---
 
 ## Questions for the owner
