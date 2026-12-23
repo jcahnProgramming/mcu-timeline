@@ -1,6 +1,37 @@
 {
   "releases": [
     {
+      "version": "0.11.5",
+      "date": "2026-12-23",
+      "title": "Phase 4’s films",
+      "sections": {
+        "New": [
+          "Three film series from Sony that aren’t placed yet now have a universe each, with a lane of its own under “Show other universes”. Nothing is entered in them yet, and their lanes say so.",
+          "Earth-838 has a lane of its own. Worlds seen in only a scene or two share a new lane, “Other worlds”, and places that are in no one world are in the “Outside time” lane.",
+          "A part where someone acts through another’s body has a “Through” tag on their Compendium timeline. It counts as a part they play, never as somewhere they are in person.",
+          "A universe’s number can now come from the people who made a title, such as a director or a script, and says “From its makers”. Before, a number had to be Marvel’s, a handbook’s or fans’.",
+          "An entry may now have just one variant, when it says which world that version is from."
+        ],
+        "Improved": [
+          "An entry a title brings in, cameos included, is left out of the Compendium’s list, its search and its counts until you have watched that title. That covers every entry new in this release, and 11 older ones first seen in a cameo or in a scene during the credits.",
+          "In the open year, each universe shown now has at least one row of its own, so one busy lane can no longer take them all, and a crowded lane keeps the titles with the most parts as groups.",
+          "The data that shipped is now guarded: a test checks that nothing a past release held has been lost or quietly changed, from who is in a part to who holds what. A change that is meant has to say why.",
+          "Every push to the repository now runs the tests automatically."
+        ],
+        "Fixed": [
+          "Two descriptions shown to everyone, and the web address of one source, named something that stays hidden until its film is watched. They no longer do.",
+          "One universe’s number has gone: it rested on a single line with nothing behind it. It is on a list to check against the film itself."
+        ],
+        "Data": [
+          "Marvel Studios’ Phase 4 films are placed: Black Widow, Shang-Chi and the Legend of the Ten Rings, Spider-Man: No Way Home, Thor: Love and Thunder and Black Panther: Wakanda Forever are new, and Eternals is complete, with its scenes during the credits as parts of their own. Doctor Strange in the Multiverse of Madness is new too. So are the two specials, Werewolf by Night and The Guardians of the Galaxy Holiday Special. Each has its dates, its place in Disney+’s order, and everyone and everything named in it, with the part they play.",
+          "92 new parts on the timeline. 71 have a date from Marvel’s timeline book or from the title itself. 21 are fan-placed, each with its reason: most are scenes during the credits, or parts set outside the Sacred Timeline, put in the year of their film.",
+          "95 new Compendium entries, each hidden until you have watched the title that brings it in, and 37 new variants, hidden the same way, except the Sacred Timeline’s own version of an entry that was already shown.",
+          "Who holds each item, the turning points in each life and who belongs to which group, in every new title, as far as the sources tell it. Where they don’t say, the step is marked unknown.",
+          "13 new filming places. Where no source could say where a part was filmed, the part says so. Most of Phase 4 waits for a guide that we couldn’t read automatically."
+        ]
+      }
+    },
+    {
       "version": "0.11.4",
       "date": "2026-12-22",
       "title": "Room in every view",
