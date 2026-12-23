@@ -447,10 +447,24 @@ export function layOut(
     }
     // Still full, as on a log scale where a few years have only a few pixels: in each stretch that is, every part of a
     // title that starts there, as one mark over all their years. Gathering may move what is full, so it looks again.
+    // A title gathered in one pass and again in the next is one mark over both, not two that each take a row.
+    const order = new Map(lane.segments.map((segment, at) => [segment, at]))
+    const stretched = new Map<string, Group>()
+    const before = chosen
     for (let again = 0; again < 3 && layout.more.length > 0; again++) {
       const stretches = layout.more.flatMap((more) => groupable(lane, axis, { from: more.from, to: more.to }))
       if (stretches.length === 0) break
-      chosen = [...stretches, ...chosen]
+      for (const group of stretches) {
+        const titleId = group.segments[0]!.titleId
+        const earlier = stretched.get(titleId)
+        stretched.set(titleId, !earlier ? group : {
+          from: Math.min(earlier.from, group.from),
+          to: Math.max(earlier.to, group.to),
+          approximate: earlier.approximate || group.approximate,
+          segments: [...new Set([...earlier.segments, ...group.segments])].sort((a, b) => order.get(a)! - order.get(b)!),
+        })
+      }
+      chosen = [...stretched.values(), ...before]
       layout = fit(itemsOf(lane, chosen))
     }
     // Last, before anything is counted: where it is still full, labels there go, those of single parts first, so a group
@@ -472,7 +486,9 @@ export function layOut(
         const span = spanOf(segment)
         return group ? 0 : span && span.start.year === span.end.year && !(segment.date.kind === 'dated' && segment.date.approximate) ? 2 : 1
       }
-      const groupsFirst = [...itemsOf(lane, chosen)].sort((a, b) => rank(a) - rank(b))
+      // Among groups, the biggest first: one left out counts all its parts.
+      const groupsFirst = [...itemsOf(lane, chosen)]
+        .sort((a, b) => rank(a) - rank(b) || (b.group?.segments.length ?? 0) - (a.group?.segments.length ?? 0))
       const rows = Math.min(MAX_ROWS, layout.rows)
       // Groups are only where the lane was full, so that is where single parts give way.
       const hush = [...quiet, ...chosen].map(({ from, to }) => ({ from, to, groupsToo: false }))
