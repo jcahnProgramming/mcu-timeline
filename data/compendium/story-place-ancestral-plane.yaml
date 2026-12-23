@@ -1,0 +1,6 @@
+id: story-place-ancestral-plane
+type: place
+introduced_by: [film-black-panther-2018, film-black-panther-wakanda-forever-2022]
+name: The Ancestral Plane
+description: A place of spirits that a new Black Panther visits, where the dead of Wakanda wait.
+source: { ref: source-wikipedia-wakanda-forever, locator: Plot }

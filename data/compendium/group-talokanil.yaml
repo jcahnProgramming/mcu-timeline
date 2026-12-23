@@ -1,0 +1,6 @@
+id: group-talokanil
+type: group
+introduced_by: film-black-panther-wakanda-forever-2022
+name: The Talokanil
+description: The blue-skinned people of Talokan, who breathe under water.
+source: { ref: source-wikipedia-mcu-features, locator: Talokan }

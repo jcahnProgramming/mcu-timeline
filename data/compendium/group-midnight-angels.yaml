@@ -1,0 +1,6 @@
+id: group-midnight-angels
+type: group
+introduced_by: film-black-panther-wakanda-forever-2022
+name: The Midnight Angels
+description: Warriors of Wakanda in armour of their own.
+source: { ref: source-wikipedia-wakanda-forever, locator: Cast }

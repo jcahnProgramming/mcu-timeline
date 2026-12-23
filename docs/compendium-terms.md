@@ -183,6 +183,23 @@ Left out when Thor: Love and Thunder was tagged (0.11.5):
 - **The Necrosword's first record**: Gorr gets it in the opening, which no source dates, and an undated part can't come first in a
   chain, so its record starts at Eternity's altar with `held`. The note of `film-thor-love-and-thunder-2022/gorr` says how he got it.
 
+Left out when Black Panther: Wakanda Forever was tagged (0.11.5):
+
+- **Named in a cast list, and placed by no source we could read**: Attuma of Talokan, Griot (Shuri's machine, a voice), Zawavari the
+  elder statesman, the elders of the River, Border and Merchant tribes, and Dr. Graham and Smitty of the CIA. Wikipedia lists them;
+  its plot names none of them in a scene.
+- **Nameless roles**: the American team in the Atlantic, the two guards Nakia kills, the Secretary of State, a naval officer and
+  an elder Mayan woman.
+- **Real people, places and bodies**: the CIA and the FBI, MIT, Haiti, the Yucatán, and a newsreader who plays himself.
+- **The herb of Talokan**, from which Shuri grows the heart-shaped herb again, and the armour Shuri gives Okoye: the plots we read
+  name neither, so each is in a note.
+- **Not shown by any source we read**: who sent the American team with the vibranium detector (Wikipedia's list of characters says
+  the CIA took it from Riri, and its plot doesn't), whether the detector Wakanda uses later is the same one, who made Shuri's suit,
+  who has Riri's armour once she leaves it, and where the mid-credits scene is.
+- **T'Challa's death is not shown.** His death is recorded in `film-black-panther-wakanda-forever-2022/illness`, where he is
+  `mentioned`, as the proposal's rule for a death in the part's own time says. Fen's death, in the 1600s, is told of at no moment
+  in the data, so it has no `dies`.
+
 ## Backfill through a real browser
 
 The guide to filming locations we use, and the MCU wiki, turn automated readers away. These wait for someone to read them in a
@@ -231,8 +248,12 @@ haven't read those pages; movie-locations.com's page for it answers "not found".
 **Filming**, too: every part of Thor: Love and Thunder. Wikipedia says it was made at Fox Studios Australia in Sydney, with some
 filming in Centennial Park, and ties no scene to either. movie-locations.com has no page for it.
 
+**Filming**, too: every part of Black Panther: Wakanda Forever. Wikipedia names Trilith Studios and Tyler Perry Studios in Atlanta,
+MIT, Worcester, Boston, Brunswick in Georgia and Puerto Rico, and ties a scene only to the Ernest A. Johnson Tunnel in Worcester ("a
+chase scene", without saying which), which waits for coordinates we can cite. movie-locations.com has no page for it.
+
 **Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles), for
-Far From Home (11 roles), for Black Widow (6 roles), for Shang-Chi (8 roles), for No Way Home (7 roles), for Multiverse of Madness (4 roles) and for Love and Thunder (12 roles).
+Far From Home (11 roles), for Black Widow (6 roles), for Shang-Chi (8 roles), for No Way Home (7 roles), for Multiverse of Madness (4 roles) for Love and Thunder (12 roles) and for Wakanda Forever (8 roles).
 
 ## Verify first-hand
 

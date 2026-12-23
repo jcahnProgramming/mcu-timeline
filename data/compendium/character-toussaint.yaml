@@ -1,0 +1,15 @@
+id: character-toussaint
+type: character
+introduced_by: film-black-panther-wakanda-forever-2022
+name: Toussaint
+aliases: [{ name: T'Challa, revealed_by: film-black-panther-wakanda-forever-2022 }]
+description: A boy whom Nakia has raised in secret.
+emblem: { monogram: TS }
+played_by: Divine Love Konadu-Sun
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: T'Challa II / Toussaint }
+bio:
+  - revealed_by: film-black-panther-wakanda-forever-2022
+    text: >-
+      He is the son of {Nakia|character-nakia} and {T'Challa|character-black-panther}, whom Nakia has raised in secret.
+      His Wakandan name is T'Challa, after his father.
+    source: { ref: source-wikipedia-wakanda-forever, locator: Plot }

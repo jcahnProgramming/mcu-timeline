@@ -1,0 +1,413 @@
+id: film-black-panther-wakanda-forever-2022
+name: "Black Panther: Wakanda Forever"
+kind: film
+scope: marvel-studios
+canon_set: canon-mcu
+canon:
+  status: core
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+release_date: 2022-11-11
+runtime_minutes: 161
+where_to_stream: [Disney+]
+story_order:
+  key: 57000
+  placement: official
+  source: { ref: source-disney-plus-timeline, via: source-wikipedia-mcu-timeline }
+note: >-
+  Chadwick Boseman, who played T'Challa, died before it was made; Wikipedia says Shuri's part grew after his death. Marvel's timeline book puts the film in spring 2025 (pp. 301–307), and says it goes on until late 2025. A caption puts
+  a year between the opening and the rest. Wikipedia's article on the MCU's timeline quotes a producer saying it may happen at
+  the same time as Love and Thunder; we follow the book.
+segments:
+  - id: film-black-panther-wakanda-forever-2022/illness
+    name: '{Shuri|character-shuri} can''t save her brother'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-mcu-characters-m-z, locator: Ramonda }
+    note: >-
+      {T'Challa|character-black-panther}, the king of {Wakanda|story-place-wakanda}, is gravely ill. Shuri tries to make
+      {the heart-shaped herb|item-heart-shaped-herb} again, which could cure him, since Killmonger had it burned, and he
+      dies before she can. His death isn't shown: the only footage of him in the film is at the end. She and her mother,
+      {Ramonda|character-ramonda}, lead his funeral. No official year was found for this part: the book's spring 2025 is for
+      what follows the caption "a year later". Wikipedia's list of the MCU's characters, in its entry on Ramonda, and its
+      article on Shuri both date his death to 2024, so we use that.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-shuri, type: lead }
+      - { id: character-ramonda, type: supporting, source: { ref: source-wikipedia-shuri, locator: Becoming Black Panther and facing Namor } }
+      - { id: character-black-panther, type: mentioned, source: { ref: source-wikipedia-wakanda-forever, locator: Cast } }
+      - { id: item-heart-shaped-herb, type: mentioned }
+      - { id: story-place-wakanda, type: supporting }
+    events:
+      - { who: character-black-panther, kind: dies, text: "He dies of an illness, before Shuri can make the herb that could save him. It isn't shown." }
+    locations:
+      - { who: character-shuri, place: story-place-wakanda }
+    filming: &unfound { unknown: true, note: "Wikipedia says the film was made at Trilith Studios and Tyler Perry Studios in Atlanta, and on location in Massachusetts, Georgia and Puerto Rico, and ties no scene we could place to any of them." }
+
+  - id: film-black-panther-wakanda-forever-2022/year-later
+    name: '{Ramonda|character-ramonda} keeps the world from Wakanda''s metal'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      A year later, other countries press {Wakanda|story-place-wakanda} for its {vibranium|item-vibranium}, and some try to
+      steal it by force. Ramonda, now queen, asks {Shuri|character-shuri} to go on with her work on
+      {the herb|item-heart-shaped-herb}, so that there can be a new Black Panther. Shuri refuses.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-ramonda, type: supporting }
+      - { id: character-shuri, type: lead }
+      - { id: item-vibranium, type: supporting }
+      - { id: item-heart-shaped-herb, type: mentioned }
+      - { id: story-place-wakanda, type: supporting }
+    events:
+      - { who: character-ramonda, kind: becomes, text: She rules Wakanda as queen., source: { ref: source-wikipedia-wakanda-forever, locator: Cast } }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/atlantic
+    name: '{Namor|character-namor}''s warriors sink a hunt for vibranium'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      In the Atlantic, an American team uses {a vibranium detector|item-vibranium-detector} to find a seam of
+      {vibranium|item-vibranium} under the sea. Blue-skinned people who breathe water, {the Talokanil|group-talokanil}, led by
+      Namor, kill them all. The CIA, the American spy service, suspects Wakanda.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-namor, type: supporting }
+      - { id: group-talokanil, type: supporting }
+      - { id: item-vibranium-detector, type: supporting }
+      - { id: item-vibranium, type: supporting }
+    custody:
+      - { item: item-vibranium-detector, holder: unknown, how: held, text: "The American team has it. Who sent them, no source we read says." }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/namor
+    name: '{Namor|character-namor} comes to the queen of Wakanda'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Namor gets past {Wakanda|story-place-wakanda}'s defences to face {Ramonda|character-ramonda} and
+      {Shuri|character-shuri}. He blames Wakanda for the hunt for vibranium, and demands whoever made
+      {the detector|item-vibranium-detector}, or he will attack.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-namor, type: supporting }
+      - { id: character-ramonda, type: supporting }
+      - { id: character-shuri, type: lead }
+      - { id: item-vibranium-detector, type: mentioned }
+      - { id: story-place-wakanda, type: supporting }
+    locations:
+      - { who: character-namor, place: story-place-wakanda }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/ross
+    name: '{Everett Ross|character-everett-ross} names the detector''s maker'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Shuri|character-shuri} and {Okoye|character-okoye}, the general of the king's guard, find Ross, a CIA agent and an old
+      friend of Wakanda, in Virginia. He tells them the maker of {the detector|item-vibranium-detector} is a student at MIT,
+      {Riri Williams|character-riri-williams}.
+    facts_source: { ref: source-wikipedia-shuri, locator: Becoming Black Panther and facing Namor }
+    appears:
+      - { id: character-shuri, type: lead }
+      - { id: character-okoye, type: supporting }
+      - { id: character-everett-ross, type: supporting }
+      - { id: item-vibranium-detector, type: mentioned }
+      - { id: character-riri-williams, type: mentioned }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/mit
+    name: '{Shuri|character-shuri} finds {Riri Williams|character-riri-williams}'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      At MIT, in Cambridge, Massachusetts, Shuri and {Okoye|character-okoye} find Riri. The FBI and Namor's warriors,
+      {the Talokanil|group-talokanil}, chase them. The Talokanil beat Okoye and carry Shuri and Riri away under the sea, to Namor.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-shuri, type: lead }
+      - { id: character-riri-williams, type: supporting }
+      - { id: character-okoye, type: supporting }
+      - { id: group-talokanil, type: supporting }
+    filming: { unknown: true, note: "Wikipedia says a chase was filmed in the Ernest A. Johnson Tunnel in Worcester, Massachusetts, without saying which. We have no coordinates we can cite for it." }
+
+  - id: film-black-panther-wakanda-forever-2022/talokan
+    name: '{Namor|character-namor} shows {Shuri|character-shuri} his kingdom'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Under the sea he takes her through {Talokan|story-place-talokan}, rich in {vibranium|item-vibranium} and hidden for
+      centuries, and tells her how the world above once enslaved and killed his people. He offers
+      Wakanda an alliance against the surface world, and destruction if it refuses.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-namor, type: supporting }
+      - { id: character-shuri, type: lead }
+      - { id: story-place-talokan, type: supporting }
+      - { id: item-vibranium, type: supporting }
+    locations:
+      - { who: character-namor, place: story-place-talokan }
+      - { who: character-shuri, place: story-place-talokan }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/1571
+    name: A herb changes {Namor|character-namor}'s people (flashback)
+    universe: universe-earth-616
+    when: { start: 1571, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-namor, locator: Marvel Cinematic Universe }
+    note: >-
+      In the Yucatán, {Fen|character-fen}, pregnant with Namor, eats a herb laced with vibranium so as to survive smallpox.
+      She and her people gain blue skin and gills that make air hard to breathe, and go to
+      live under the sea, where they found {Talokan|story-place-talokan}. Namor is born with pointed ears, wings on his ankles
+      and able to breathe both air and water. No official date was found. Wikipedia's article on Namor gives 1571 for this, so we use it.
+    facts_source: { ref: source-wikipedia-namor, locator: Marvel Cinematic Universe }
+    appears:
+      - { id: character-fen, type: flashback }
+      - { id: character-namor, type: flashback }
+      - { id: story-place-talokan, type: flashback }
+    events:
+      - { who: story-place-talokan, kind: built, text: "Fen's people build it under the sea." }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/okoye
+    name: '{Ramonda|character-ramonda} strips {Okoye|character-okoye} of her rank'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      For failing to protect {Shuri|character-shuri}, Okoye is no longer general of {the Dora Milaje|group-dora-milaje}. Ramonda
+      goes to find {Nakia|character-nakia}, who has lived in Haiti since the Blip.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-ramonda, type: supporting }
+      - { id: character-okoye, type: supporting }
+      - { id: group-dora-milaje, type: supporting }
+      - { id: character-nakia, type: supporting }
+      - { id: character-shuri, type: mentioned }
+    events:
+      - { who: character-okoye, kind: becomes, text: Ramonda takes away her rank as general. }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/escape
+    name: '{Nakia|character-nakia} gets Shuri and Riri out of Talokan'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Nakia, a spy for Wakanda, frees {Shuri|character-shuri} and {Riri Williams|character-riri-williams} from
+      {Talokan|story-place-talokan}, killing two of {the Talokanil|group-talokanil} who guard them.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-nakia, type: supporting }
+      - { id: character-shuri, type: lead }
+      - { id: character-riri-williams, type: supporting }
+      - { id: group-talokanil, type: supporting }
+      - { id: story-place-talokan, type: supporting }
+    locations:
+      - { who: character-nakia, place: story-place-talokan }
+      - { who: character-shuri, place: story-place-talokan }
+      - { who: character-riri-williams, place: story-place-talokan }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/attack
+    name: '{Namor|character-namor} floods {Wakanda|story-place-wakanda}'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Namor and {the Talokanil|group-talokanil} attack Wakanda and flood its capital. {Ramonda|character-ramonda} drowns saving
+      {Riri Williams|character-riri-williams}. Namor says he will be back in a week, and the people flee to the lands of
+      {the Jabari|group-jabari-tribe} in the mountains.
+    facts_source: { ref: source-wikipedia-shuri, locator: Becoming Black Panther and facing Namor }
+    appears:
+      - { id: character-namor, type: supporting }
+      - { id: group-talokanil, type: supporting }
+      - { id: character-ramonda, type: supporting }
+      - { id: character-riri-williams, type: supporting }
+      - { id: group-jabari-tribe, type: supporting }
+      - { id: story-place-wakanda, type: supporting }
+    events:
+      - { who: character-ramonda, kind: dies, text: She drowns saving Riri., source: { ref: source-wikipedia-wakanda-forever, locator: Plot } }
+    locations:
+      - { who: character-namor, place: story-place-wakanda }
+      - { who: character-ramonda, place: story-place-wakanda }
+      - { who: character-riri-williams, place: story-place-wakanda }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/arrest
+    name: '{Valentina|character-valentina-allegra-de-fontaine} arrests {Everett Ross|character-everett-ross}'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Valentina Allegra de Fontaine, now head of the CIA and Ross's former wife, has him arrested for secretly passing what he
+      knows to Wakanda.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-valentina-allegra-de-fontaine, type: supporting }
+      - { id: character-everett-ross, type: supporting }
+    events:
+      - { who: character-everett-ross, kind: becomes, text: He is arrested for helping Wakanda in secret. }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/herb
+    name: '{Shuri|character-shuri} becomes the Black Panther'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      After {Ramonda|character-ramonda}'s funeral, Shuri makes {the heart-shaped herb|item-heart-shaped-herb} again from what
+      is left of the herb that changed Namor's people, and eats it. In {the Ancestral Plane|story-place-ancestral-plane}
+      she meets her cousin {Killmonger|character-killmonger}, who asks if she will take revenge. She takes up
+      {the Black Panther's suit|item-black-panther-habit}, made new, and the tribes accept her. {M'Baku|character-mbaku}, the
+      Jabari's leader, urges peace; she orders an attack on {Talokan|story-place-talokan}.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-shuri, type: lead }
+      - { id: item-heart-shaped-herb, type: supporting }
+      - { id: story-place-ancestral-plane, type: supporting }
+      - { id: character-killmonger, type: cameo, source: { ref: source-wikipedia-wakanda-forever, locator: Cast } }
+      - { id: item-black-panther-habit, type: supporting }
+      - { id: character-mbaku, type: supporting }
+      - { id: character-ramonda, type: mentioned }
+      - { id: story-place-talokan, type: mentioned }
+    events:
+      - { who: character-shuri, kind: becomes, text: "She eats the herb she has made, gains its strength, and becomes the Black Panther." }
+    custody:
+      - { item: item-heart-shaped-herb, holder: character-shuri, how: created, text: "She grows it again, from a herb of Talokan's, and eats it." }
+      - { item: item-black-panther-habit, holder: character-shuri, how: unknown, text: "She wears a new one. No source we read says who made it." }
+    locations:
+      - { who: character-shuri, place: story-place-ancestral-plane }
+      - { who: character-killmonger, place: story-place-ancestral-plane }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/ready
+    name: Wakanda readies for war with {Talokan|story-place-talokan}
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      {Ayo|character-ayo} becomes general of {the Dora Milaje|group-dora-milaje}. {Shuri|character-shuri} gives
+      {Okoye|character-okoye} armour of her own, and Okoye brings in {Aneka|character-aneka}: they are
+      {the Midnight Angels|group-midnight-angels}. {Riri Williams|character-riri-williams} builds
+      {a suit of armour|item-riri-williamss-armour} like Iron Man's, to fight beside them.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-ayo, type: supporting }
+      - { id: group-dora-milaje, type: supporting }
+      - { id: character-shuri, type: lead }
+      - { id: character-okoye, type: supporting }
+      - { id: character-aneka, type: supporting }
+      - { id: group-midnight-angels, type: supporting }
+      - { id: character-riri-williams, type: supporting }
+      - { id: item-riri-williamss-armour, type: supporting }
+      - { id: story-place-talokan, type: mentioned }
+    events:
+      - { who: character-ayo, kind: becomes, text: She is made general of the Dora Milaje. }
+    custody:
+      - { item: item-riri-williamss-armour, holder: character-riri-williams, how: created, text: She builds it to help Wakanda. }
+    membership:
+      - { who: character-ayo, group: group-dora-milaje, how: member }
+      - { who: character-okoye, group: group-midnight-angels, how: joined, source: { ref: source-wikipedia-wakanda-forever, locator: Cast } }
+      - { who: character-aneka, group: group-midnight-angels, how: joined, source: { ref: source-wikipedia-wakanda-forever, locator: Cast } }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/battle
+    name: '{Shuri|character-shuri} defeats {Namor|character-namor}, and spares him'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      From a ship at sea, {the Sea Leopard|item-sea-leopard}, Wakanda uses a vibranium detector to draw Namor and
+      {the Talokanil|group-talokanil} to the surface. Shuri traps Namor in an aircraft, which crashes on a desert beach, and
+      they fight. She gains the upper hand, sees a vision of her mother asking for peace, and spares him. He agrees to an
+      alliance, which angers his cousin {Namora|character-namora}.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-shuri, type: lead }
+      - { id: character-namor, type: supporting }
+      - { id: group-talokanil, type: supporting }
+      - { id: item-sea-leopard, type: supporting, source: { ref: source-wikipedia-shuri, locator: Becoming Black Panther and facing Namor } }
+      - { id: character-namora, type: supporting }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/after
+    name: '{Shuri|character-shuri} plants the herb for those to come'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year, as_stated: Spring 2025 }
+    placement: official
+    source: { ref: source-official-timeline-book, locator: pp. 301–307, via: source-wikipedia-mcu-timeline }
+    note: >-
+      Shuri plants more of {the heart-shaped herb|item-heart-shaped-herb}, so that there will be other Black Panthers. While
+      she is away, {M'Baku|character-mbaku} makes a claim to the throne. {Riri Williams|character-riri-williams} goes back to MIT
+      and leaves {her armour|item-riri-williamss-armour} behind, and {Okoye|character-okoye} frees
+      {Everett Ross|character-everett-ross}.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-shuri, type: lead }
+      - { id: item-heart-shaped-herb, type: supporting }
+      - { id: character-mbaku, type: supporting }
+      - { id: character-riri-williams, type: supporting }
+      - { id: item-riri-williamss-armour, type: mentioned }
+      - { id: character-okoye, type: supporting }
+      - { id: character-everett-ross, type: supporting }
+    custody:
+      - { item: item-heart-shaped-herb, holder: character-shuri, how: kept, text: "She plants more of it." }
+      - { item: item-riri-williamss-armour, holder: unknown, how: unknown, text: "Riri leaves it behind. No source we read says with whom." }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/haiti
+    name: '{Shuri|character-shuri} mourns her mother in Haiti'
+    universe: universe-earth-616
+    when: { start: 2025, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-shuri, locator: Becoming Black Panther and facing Namor }
+    note: >-
+      At {Nakia|character-nakia}'s home in Haiti, Shuri burns her mourning robe, as {Ramonda|character-ramonda} wished. The book
+      says the film runs on until late 2025 without saying which part, and Wikipedia's article on Shuri puts this in 2025, so
+      we give it that year.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-shuri, type: lead }
+      - { id: character-nakia, type: supporting }
+      - { id: character-ramonda, type: mentioned }
+    filming: *unfound
+
+  - id: film-black-panther-wakanda-forever-2022/toussaint
+    name: '{Shuri|character-shuri} meets her brother''s son (mid-credits)'
+    universe: universe-earth-616
+    when: { same_time_as: film-black-panther-wakanda-forever-2022/haiti }
+    placement: fan-placed
+    source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    note: >-
+      {Nakia|character-nakia} tells Shuri that she and {T'Challa|character-black-panther} had a son, whom she has raised in
+      secret: {Toussaint|character-toussaint}. His Wakandan name, he says, is T'Challa. No source we read dates the scene or says
+      where it is. It follows Shuri's visit to Nakia, so it takes that part's date.
+    facts_source: { ref: source-wikipedia-wakanda-forever, locator: Plot }
+    appears:
+      - { id: character-shuri, type: lead }
+      - { id: character-nakia, type: supporting }
+      - { id: character-toussaint, type: guest, source: { ref: source-wikipedia-wakanda-forever, locator: Cast } }
+      - { id: character-black-panther, type: mentioned, source: { ref: source-wikipedia-wakanda-forever, locator: Cast } }
+    filming: *unfound

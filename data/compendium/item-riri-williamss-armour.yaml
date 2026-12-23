@@ -1,0 +1,6 @@
+id: item-riri-williamss-armour
+type: item
+introduced_by: film-black-panther-wakanda-forever-2022
+name: Riri Williams's armour
+description: A flying suit of armour that Riri Williams builds herself.
+source: { ref: source-wikipedia-wakanda-forever, locator: Plot }

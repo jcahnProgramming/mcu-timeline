@@ -1,0 +1,7 @@
+id: character-aneka
+type: character
+introduced_by: film-black-panther-wakanda-forever-2022
+name: Aneka
+description: A warrior of the Dora Milaje, Wakanda's guard.
+played_by: Michaela Coel
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Aneka }

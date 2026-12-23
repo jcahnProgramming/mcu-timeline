@@ -773,3 +773,13 @@
   name: "Wikipedia: Jane Foster (Marvel Cinematic Universe)"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Jane_Foster_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-wakanda-forever
+  name: "Wikipedia: Black Panther: Wakanda Forever"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Black_Panther:_Wakanda_Forever
+
+- id: source-wikipedia-namor
+  name: "Wikipedia: Namor"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Namor

@@ -147,6 +147,9 @@ export function fullScale(real: Dataset, films = 120, episodes = 600, atLeast = 
         : isSegment.has(one) ? segmentIds[Math.floor(next() * segmentIds.length)]!
         : isEntry.has(one.split('/')[0]!) ? entryId(one, n) : one)
       made.related = [...new Set(made.related)]
+      // A list of titles can draw the same copy twice; it names each once.
+      made.introduced_by = [...new Set(made.introduced_by)]
+      made.variants?.forEach((variant) => { variant.introduced_by = [...new Set(variant.introduced_by)] })
       // Only one entry is about each universe.
       if (n > 0) delete made.universe
       return made

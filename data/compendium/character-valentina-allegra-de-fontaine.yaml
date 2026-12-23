@@ -4,6 +4,12 @@ name: Valentina Allegra de Fontaine
 aliases: [Val]
 description: A government official who hires people for work done in secret.
 played_by: Julia Louis-Dreyfus
-introduced_by: film-black-widow-2021
+introduced_by: [film-black-widow-2021, film-black-panther-wakanda-forever-2022]
 source: { ref: source-wikipedia-black-widow }
-related: [character-yelena-belova]
+related: [character-yelena-belova, character-everett-ross]
+bio:
+  - revealed_by: film-black-panther-wakanda-forever-2022
+    text: >-
+      She is now the director of the CIA, and was once married to {Everett Ross|character-everett-ross}. She arrests him for
+      passing secrets to Wakanda.
+    source: { ref: source-wikipedia-wakanda-forever, locator: Plot }

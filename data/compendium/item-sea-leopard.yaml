@@ -1,0 +1,6 @@
+id: item-sea-leopard
+type: item
+introduced_by: film-black-panther-wakanda-forever-2022
+name: The Sea Leopard
+description: A Wakandan ship of war.
+source: { ref: source-wikipedia-shuri, locator: Becoming Black Panther and facing Namor }

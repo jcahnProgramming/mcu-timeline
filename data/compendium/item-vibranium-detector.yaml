@@ -1,0 +1,7 @@
+id: item-vibranium-detector
+type: item
+subtype: tool
+introduced_by: film-black-panther-wakanda-forever-2022
+name: The vibranium detector
+description: A machine Riri Williams built that can find vibranium from far away.
+source: { ref: source-wikipedia-wakanda-forever, locator: Plot }

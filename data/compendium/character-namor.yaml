@@ -1,0 +1,16 @@
+id: character-namor
+type: character
+introduced_by: film-black-panther-wakanda-forever-2022
+name: Namor
+aliases: [K'uk'ulkan]
+description: The king of Talokan, a hidden people under the sea, who can breathe air and water and fly on winged ankles.
+played_by: Tenoch Huerta Mejía
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Namor }
+related: [story-place-talokan, character-namora]
+bio:
+  - revealed_by: film-black-panther-wakanda-forever-2022
+    text: >-
+      He was born in 1571 to {Fen|character-fen}, who had eaten a herb laced with vibranium to survive smallpox. Her people
+      gained blue skin and gills and went to live under the sea, where they built {Talokan|story-place-talokan}. He was born
+      different from them: he can live on land as well as in water, and he ages slowly.
+    source: { ref: source-wikipedia-namor, locator: Marvel Cinematic Universe }

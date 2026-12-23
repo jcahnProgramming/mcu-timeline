@@ -1,0 +1,7 @@
+id: character-namora
+type: character
+introduced_by: film-black-panther-wakanda-forever-2022
+name: Namora
+description: A warrior of Talokan, cousin of its king, Namor, and his right hand.
+played_by: Mabel Cadena
+source: { ref: source-wikipedia-mcu-characters-m-z, locator: Namora }

@@ -1,0 +1,7 @@
+id: character-fen
+type: character
+introduced_by: film-black-panther-wakanda-forever-2022
+name: Fen
+description: Namor's mother, a woman of the Yucatán in the 1500s.
+played_by: María Mercedes Coroy
+source: { ref: source-wikipedia-mcu-characters-a-l, locator: Fen }

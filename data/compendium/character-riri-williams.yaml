@@ -1,0 +1,7 @@
+id: character-riri-williams
+type: character
+introduced_by: film-black-panther-wakanda-forever-2022
+name: Riri Williams
+description: A student and inventor at MIT, from Chicago, who builds armour to rival Iron Man's.
+played_by: Dominique Thorne
+source: { ref: source-wikipedia-wakanda-forever, locator: Cast }

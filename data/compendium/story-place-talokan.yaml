@@ -1,0 +1,6 @@
+id: story-place-talokan
+type: place
+introduced_by: film-black-panther-wakanda-forever-2022
+name: Talokan
+description: A kingdom deep under the sea, rich in vibranium, hidden for centuries.
+source: { ref: source-wikipedia-mcu-features, locator: Talokan }
