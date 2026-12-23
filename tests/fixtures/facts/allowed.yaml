@@ -1,0 +1,18 @@
+# Losses and changes the data guard (tests/data-guard.test.ts) lets through, each with its reason. Anything else that a shipped
+# release held and this data has lost or changed fails the tests.
+#   - facts: [<key>, <key prefix>*]   the facts named may go or change. A key is as the test prints it.
+#     reason: why: a sourced correction (name the source), a record moved to a new segment, a mention moved to a variant…
+#   - moved: { from: <id>, to: <id> }  every mention of one id became another, such as an entry's mentions moving to its
+#     reason: …                        /616 variant when it gains variants. The test undoes the move before it compares.
+# An allowance that matches nothing that changed fails too, so take it out if the change is undone.
+
+- facts:
+    - appears film-eternals-2021/emergence character-eros
+    - appears film-eternals-2021/emergence character-pip
+    - appears film-eternals-2021/emergence character-black-roger
+    - appears film-eternals-2021/emergence character-blade/616
+    - appears film-eternals-2021/emergence item-ebony-blade
+    - custody film-eternals-2021/emergence item-ebony-blade character-dane-whitman held ed2a761fde89
+  reason: >-
+    0.11.5 (decision 2 of docs/proposals/phase-4-multiverse.md): Eternals' mid- and post-credits scenes left the main story's part
+    for parts of their own, film-eternals-2021/eros and film-eternals-2021/ebony-blade, and these lines went with them.

@@ -300,6 +300,12 @@ file. Checklist progress and share links key on them.
   detect a rename, so this is on you.
 - `tests/old-ids.test.ts` checks that every title, entry, variant and place id of each shipped release still opens. When a
   release ships, add its list with `node tests/fixtures/write-id-snapshot.ts <its data> <version>`. Never edit an old list.
+- **The data guard** (`tests/data-guard.test.ts`) checks that nothing a shipped release held is lost or quietly changed: an appearance,
+  event, custody record, membership, alias, bio part, `introduced_by` or any other field of a title, segment, entry, variant, place,
+  universe or source. Adding is always fine. A change that is meant goes in `tests/fixtures/facts/allowed.yaml` with its reason: a
+  sourced correction, records moved to a new segment, or `moved:` for an entry's mentions moving to its `/616` variant. When a
+  release ships, add its facts with `node tests/fixtures/write-facts-snapshot.ts <its data> <version>`. Never edit an old one.
+  **Before you create an entry, look for one with that id or name**: writing a file over an existing entry is what this catches.
 - Shapes: `place-pinewood-studios`, `film-iron-man-2008`, `series-loki`, `series-loki/s01`, `series-loki/s01/e01`. Segments and recaps add to
   their owner's id: `film-eternals-2021/arrival`, `series-loki/s01/recap-some-name`.
 - Compendium: `character-loki`, `item-tesseract`, `group-tva`, `concept-branch`, `story-place-the-void` (`place-` is a real filming
