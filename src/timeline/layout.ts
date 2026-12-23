@@ -34,6 +34,20 @@ function busiestYear(items: Item[]): number {
   }
   return Math.max(0, ...counts.values())
 }
+/**
+ * A title cut short for a group's label where the whole one has no room: what comes after its colon ("Endgame"), or else its
+ * first word and "…". Null when the title is short already. The year panel always has it whole.
+ */
+export function shortTitle(name: string): string | null {
+  if (name.length <= 12) return null
+  const colon = name.indexOf(': ')
+  if (colon > 0) return name.slice(colon + 2)
+  // "The" alone says nothing, so it keeps the next word too.
+  const words = name.split(' ')
+  const first = words.slice(0, /^(the|a|an)$/i.test(words[0]!) ? 2 : 1).join(' ')
+  return first.length < name.length ? `${first}…` : null
+}
+
 /** A group's frame, wide enough for its count. */
 export const groupWidth = (count: number, measure: (text: string) => number) => Math.max(GROUP_MIN, measure(String(count)) + GROUP_PADDING)
 const DIAMOND_WIDTH = 20
@@ -254,6 +268,7 @@ function layOutLane(
     const named = (title: string) => (shape === 'group' ? title : `${title} · ${group!.segments.length} parts`)
     const textOf = (name: string) => `${shape === 'short-range' ? `${years} · ` : ''}${approximate ? '≈ ' : ''}${name}${continues ? ' →' : ''}`
     const text = textOf(group ? named(segment.titleName) : segment.name)
+    const short = group && shortTitle(segment.titleName)
     const whole = measure(text)
     const beside = Math.min(whole, limit) + BESIDE_PADDING
     // Where the lane is full even with parts gathered, no label takes room there, whoever's it is.
@@ -272,8 +287,14 @@ function layOutLane(
       ].filter(({ left, right }) => left >= 0 && right <= width)
     const labelled: Option[] = (shape === 'range' || shape === 'approximate') && whole + INSIDE_PADDING <= size
         ? [{ ...box, label: 'inside' }]
-        // In a lane taller than its labelled rows, a group's title may go further down it.
-        : besideBox(text, beside).map((option) => (group ? { ...option, rows: groupRows } : option))
+        : (() => {
+          const whole = besideBox(text, beside).map((option) => ({ ...option, rows: groupRows }))
+          // A group's title cut short, before it goes without one. Short, it may go further down a lane that is that tall
+          // already, and there it comes first.
+          const cut = (short ? besideBox(textOf(named(short)), measure(textOf(named(short))) + BESIDE_PADDING) : [])
+            .map((option) => ({ ...option, rows: groupRows }))
+          return groupRows > LABEL_ROWS ? [...cut, ...whole] : [...whole, ...cut]
+        })()
     // A short range keeps its years whatever happens.
     const bare: Option[] = shape === 'short-range' ? besideBox(years, measure(years) + BESIDE_PADDING) : [{ ...box, label: 'none' }]
     const options = [
