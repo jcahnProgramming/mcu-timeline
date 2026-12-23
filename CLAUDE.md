@@ -112,7 +112,8 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
   a "+N". A part with a crossover line is never grouped. Zooming in lays it out again, so a group opens into its parts.
   A group with no room for its title takes a short one (`shortTitle`: after the colon, or the first word and "…"). The year panel has it whole.
 - **The calm view groups the same way** (`gatherByTitle` in `calm.ts`): a closed year's bars, and the open year's rows, which go to the
-  lanes that have something. A title's parts are one bar or row, the biggest title first, only until they fit.
+  lanes that have something. A title's parts are one bar or row, the biggest title first, only until they fit. Each lane after the
+  first brings an open-year row of its own (`openRows`), and if titles still don't fit, single parts give way before groups.
 - `tests/density.test.ts` counts what each era and scale hides behind a "+N" at first, at every width and with any universes, and
   fails past 3 in a year. `node tests/fixtures/hidden-parts.ts` prints the table. Measure a new view there too.
 - The year's highlight is drawn under the marks. Over them it takes text below 4.5:1. Dimmed text is never fainter than `--ink2`.

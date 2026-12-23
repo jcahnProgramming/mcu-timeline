@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Segment } from '../src/data/queries.ts'
-import { gatherByTitle, shareRows, stackOf, STACK } from '../src/timeline/calm.ts'
+import { gatherByTitle, OPEN_ROWS, openRows, shareRows, stackOf, STACK } from '../src/timeline/calm.ts'
 import { shortTitle } from '../src/timeline/layout.ts'
 import { AXES, everything, loadData, table, touchPlot } from './fixtures/hidden-parts.ts'
 
@@ -72,6 +72,9 @@ test('the open year’s rows go to the lanes that have something, each before an
   // More titles than rows: one each first.
   const lots = (n: number) => Array.from({ length: n }, (_, i) => part(`${n}-${i}`, `${n}-${i}`))
   assert.deepEqual(shareRows([lots(6), lots(6), lots(1)], 4), [2, 1, 1])
+  // Each lane after the first brings a row of its own to the open year.
+  assert.equal(openRows([parts('a', 3)]), OPEN_ROWS)
+  assert.equal(openRows([parts('a', 3), [], parts('b', 2), parts('c', 1)]), OPEN_ROWS + 2)
 })
 
 test('a group’s title is cut short to what comes after its colon, or else its first word', () => {

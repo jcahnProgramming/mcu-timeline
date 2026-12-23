@@ -4,7 +4,7 @@
 import { join } from 'node:path'
 import { listSegments, listUniverses, type Segment, type Universe } from '../../src/data/queries.ts'
 import { eraAxis, erasOf, lensAxis, logAxis, nextYear, yearWidth, type Axis, type Era } from '../../src/timeline/axis.ts'
-import { columnsOf, gatherByTitle, OPEN_ROWS, shareRows, stackOf } from '../../src/timeline/calm.ts'
+import { columnsOf, gatherByTitle, openRows, shareRows, stackOf } from '../../src/timeline/calm.ts'
 import { buildLanes, type Lane } from '../../src/timeline/lanes.ts'
 import { labelLimits, layOut } from '../../src/timeline/layout.ts'
 import { CALM_VIEW, pickableLanes, segmentInView, setsInView, universesInView } from '../../src/timeline/view.ts'
@@ -70,7 +70,7 @@ export function calmEra(lanes: Lane[], all: Segment[], era: Era, isLast: boolean
   for (const column of columns) {
     const each = lanes.map((lane) => inLane(column.segments, lane))
     const closed = each.reduce((sum, segments) => sum + stackOf(segments, alone).hidden, 0)
-    const shares = shareRows(each, OPEN_ROWS)
+    const shares = shareRows(each, openRows(each))
     const open = each.reduce((sum, segments, i) => sum + gatherByTitle(segments, shares[i]!).hidden, 0)
     hidden += closed
     const most = Math.max(closed, open)

@@ -91,8 +91,10 @@ export function gatherByTitle(segments: Segment[], room: number): { shown: Gathe
     const parts = byTitle.get(segment.titleId)!
     return parts[0] === segment ? [parts] : []
   })
-  const shown = items.slice(0, Math.max(0, room))
-  return { shown, hidden: items.slice(shown.length).reduce((sum, item) => sum + item.length, 0) }
+  // Still too many: the biggest marks stay, in their order, and single parts give way first, since one left out counts all its parts.
+  const kept = new Set([...items.keys()].sort((a, b) => items[b]!.length - items[a]!.length || a - b).slice(0, Math.max(0, room)))
+  const shown = items.filter((_, i) => kept.has(i))
+  return { shown, hidden: items.filter((_, i) => !kept.has(i)).reduce((sum, item) => sum + item.length, 0) }
 }
 
 /** The fewest bars a closed year shows before it gathers, alone and beside other lanes, and the most it may grow to. */
@@ -106,6 +108,12 @@ export function stackOf(segments: Segment[], alone: boolean) {
 
 /** The rows of the open year, shared between its lanes. */
 export const OPEN_ROWS = 8
+
+/**
+ * The open year's rows when several lanes have something in it. Each lane after the first brings a row of its own, so showing
+ * another universe never takes room from the lanes already there. With one lane it is OPEN_ROWS, as at first.
+ */
+export const openRows = (lanes: Segment[][]) => OPEN_ROWS + Math.max(0, lanes.filter((segments) => segments.length > 0).length - 1)
 
 /**
  * How many rows each lane of the open year gets. A lane with nothing set then needs none, so the others have its share. Each

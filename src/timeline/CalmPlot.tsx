@@ -9,7 +9,7 @@ import { formatYear, formatYears } from '../data/formatDate.ts'
 import { KIND_NAMES } from '../data/names.ts'
 import type { Segment } from '../data/queries.ts'
 import { watchableName } from '../shield/shield.ts'
-import { bandsOf, gatherByTitle, OPEN_ROWS, shareRows, stackOf, type Column, type Gathered } from './calm.ts'
+import { bandsOf, gatherByTitle, openRows, shareRows, stackOf, type Column, type Gathered } from './calm.ts'
 import { LaneCode, laneColour } from './LaneCode.tsx'
 import type { Lane } from './lanes.ts'
 import type { YearKey } from './Plot.tsx'
@@ -187,7 +187,8 @@ export function CalmPlot({
     onStep(step)
   }
 
-  const shares = shareRows(lanes.map((lane) => inLane(column.segments, lane)), OPEN_ROWS)
+  const each = lanes.map((lane) => inLane(column.segments, lane))
+  const shares = shareRows(each, openRows(each))
   const openLane = (lane: Lane, i: number) => {
     const inside = inLane(column.segments, lane)
     const { shown, hidden } = gatherByTitle(inside, shares[i]!)
