@@ -154,13 +154,10 @@
   name: Venom’s world
   kind: universe
   canon_set: canon-sony-live-action
-  designation:
-    name: Earth-688
-    status: official
-    source: { ref: source-in-title, locator: "Spider-Man: Across the Spider-Verse (2023)", via: source-wikipedia-mcu-multiverse }
-    note: >-
-      Wikipedia’s page on the MCU’s multiverse says Across the Spider-Verse gives Eddie Brock’s world this number, and cites
-      nothing for it. We haven’t checked the film.
+  # Earth-688: Wikipedia's page on the MCU's multiverse says Across the Spider-Verse gives this world that number, with no
+  # footnote, and neither that film's page nor any other we read says where it is shown. Unconfirmed, so left out until
+  # someone checks the film. See "Verify first-hand" in docs/compendium-terms.md.
+  designation: null
   lane_order: 30
   description: The world of Sony’s Venom films, home of the reporter Eddie Brock.
 

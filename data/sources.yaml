@@ -738,6 +738,16 @@
   authority: secondary
   url: https://en.wikipedia.org/wiki/Stephen_Strange_(Marvel_Cinematic_Universe)
 
+- id: source-wikipedia-mj
+  name: "Wikipedia: MJ (Marvel Cinematic Universe)"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/MJ_(Marvel_Cinematic_Universe)
+
+- id: source-wikipedia-ned-leeds
+  name: "Wikipedia: Ned Leeds"
+  authority: secondary
+  url: https://en.wikipedia.org/wiki/Ned_Leeds
+
 - id: source-wikipedia-matt-murdock
   name: "Wikipedia: Matt Murdock (Marvel Cinematic Universe)"
   authority: secondary

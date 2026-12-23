@@ -153,9 +153,10 @@ Left out when Spider-Man: No Way Home was tagged (0.11.5):
   (named only by a guide to filming locations), and the many others the loose spell draws in at `film-spider-man-no-way-home-2021/statue`.
 - **The Goblin's mask**, which Osborn breaks: one line in the plot, so it is in the note and has no entry.
 - **Real places**: MIT, the Statue of Liberty, New York.
-- **Not shown by any source we read**: how Ned came to have the sling ring, and whether MJ and Ned forget Peter. The plot says the
-  whole world does, and Happy doesn't know him at the grave, so only Peter's and Happy's lines say so. Strange getting out of the
-  Mirror Dimension has no event: nothing in the model is for it, and the note says it.
+- **Not shown by any source we read**: how Ned came to have the sling ring, and whether Strange forgets Peter. The plot says the
+  whole world does; Wikipedia's articles on MJ and on Ned say each of them forgets him, and its plot calls Happy "unknowing" at the
+  grave, so those three have a line. Only a machine summary of the article on Strange says he forgets too, so he has none. Strange
+  getting out of the Mirror Dimension has no event: nothing in the model is for it, and the note says it.
 
 Left out when Doctor Strange in the Multiverse of Madness was tagged (0.11.5):
 
@@ -215,3 +216,11 @@ haven't read those pages; movie-locations.com's page for it answers "not found".
 
 **Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles), for
 Far From Home (11 roles), for Black Widow (6 roles), for Shang-Chi (8 roles), for No Way Home (7 roles) and for Multiverse of Madness (4 roles).
+
+## Verify first-hand
+
+Facts that one secondary source gives without saying where it read them, left out of the data until someone checks the original.
+
+- **Earth-688 for Venom's world** (`universe-venom`). Wikipedia's page on the MCU's multiverse says Spider-Man: Across the
+  Spider-Verse gives Eddie Brock's world this number, with no footnote, and its page on that film says nothing of it. Check the film
+  (or a Sony or Marvel publication). If it is on screen, it is `official`; if it comes only from a filmmaker, `creator`.

@@ -435,6 +435,8 @@ segments:
       - { id: character-may-parker/616, type: mentioned }
       - { id: item-peter-parkers-new-suit, type: supporting }
     events:
+      - { who: character-mj, kind: becomes, text: "She no longer remembers Peter, and he doesn't tell her.", source: { ref: source-wikipedia-mj, locator: "Introduction; Multiversal invasion" } }
+      - { who: character-ned-leeds, kind: becomes, text: He no longer remembers Peter or that he is Spider-Man., source: { ref: source-wikipedia-ned-leeds, locator: "In other media: Marvel Cinematic Universe" } }
       - { who: character-happy-hogan, kind: becomes, text: He no longer knows who Peter is. }
     custody:
       - { item: item-peter-parkers-new-suit, holder: character-spider-man/616, how: created, text: He makes it himself., source: { ref: source-wikipedia-peter-parker, locator: "Spider-Man: No Way Home" } }
