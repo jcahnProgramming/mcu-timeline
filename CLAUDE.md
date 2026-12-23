@@ -378,7 +378,7 @@ A segment has one home universe. List others it touches under `crossovers`. Neve
   description: The world of Gwen Stacy, where the spider bit her instead of Peter Parker.
   designation:                                 # leave out when no source numbers it. Never work one out
     name: Earth-65
-    status: official                           # official | handbook | fan
+    status: official                           # official | handbook | creator | fan
     source: { ref: source-in-title, via: source-wikipedia-across-the-spider-verse }
     aliases: []                                # other numbers, each with its own status and source
   distinct_from: []                            # universes with the same number that are other histories, both ways
@@ -533,6 +533,9 @@ membership:                                               # who is in which grou
    from, and must be in it. List them again under `appears` with it, beside themselves, and give it on every event, location and
    membership of the visit. Custody takes `travelled_from: { item, holder, from }`, for whichever of the three is visiting; a visiting
    item's records are a chain of their own. A variant is someone with a future of their own, never a visitor.
+8. Someone seen only acting through another's body (a spell that works a counterpart, a mind in a corpse) gets `through: <the body>`
+   on their own line under `appears`, with the part they play. The body is listed too, as itself, and not as `mentioned`. It is drawn
+   as a "Through" tag, hidden until the body may be named, and is never a place they are in person.
 
 What gets no entry is listed in [docs/compendium-terms.md](docs/compendium-terms.md): real people and places, nameless roles, crew names on props.
 

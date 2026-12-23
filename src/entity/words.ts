@@ -16,8 +16,8 @@ export const SHAPE_WORDS: Record<AppearanceType, string> = {
   mentioned: 'Talked about, or seen in a photo or old footage. Not there.',
 }
 
-/** `first`, `hidden` and `visit` are worked out by the app. Everything else is in the data. */
-export type TagKind = EventKind | Exclude<HandoverKind, 'held' | 'kept'> | 'first' | 'hidden' | 'visit'
+/** `first`, `hidden`, `visit` and `through` are worked out by the app. Everything else is in the data. */
+export type TagKind = EventKind | Exclude<HandoverKind, 'held' | 'kept'> | 'first' | 'hidden' | 'visit' | 'through'
 
 export const EVENT_WORDS = {
   first: { name: '1st', meaning: 'The earliest part entered so far that they are in.' },
@@ -33,6 +33,7 @@ export const EVENT_WORDS = {
   reformed: { name: 'Reunited', meaning: 'The group gets back together.' },
   built: { name: 'Built', meaning: 'The place is made.' },
   visit: { name: 'Visit', meaning: 'Here from another year: they set off from the time this row says, and this part is not in their own time.' },
+  through: { name: 'Through', meaning: 'Acting through another’s body: they aren’t there in person.' },
 } as const satisfies Partial<Record<TagKind, Words>>
 
 export const HANDOVER_WORDS = {

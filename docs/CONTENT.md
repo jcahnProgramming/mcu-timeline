@@ -93,7 +93,9 @@ A lore term is any person, group, place, object or event that exists only in the
   `unstated` (we found nobody with standing who says). The last three need a note saying who says what. Never guess one:
   `unstated` is a finding.
 - **A universe's number** (`designation`, "Earth-616") is written only when a source gives it, and says whose number it is:
-  `official` (Marvel used it in a title, book or on its site), `handbook` (a Marvel handbook or reference book), or `fan`
+  `official` (on screen, or published by Marvel: a title, a book, its site), `handbook` (a Marvel handbook or reference book),
+  `creator` (someone who made the title, such as a director on a commentary or a writer in a script, but never on screen nor in
+  Marvel's own publications; its note says who and where, and it never cites the title itself), or `fan`
   (fans or the press; the app shows "fan-assigned"). A universe nobody numbers has none. Other numbers it has had go under `aliases`.
 - **The MCU's Sacred Timeline and the main comics universe are two universes**, though both are called Earth-616. So is
   Peter B. Parker's world, which the film itself calls Earth-616. Universes that share a number list each other in `distinct_from`,

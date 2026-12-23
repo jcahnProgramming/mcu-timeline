@@ -172,6 +172,12 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
     return all.some(toldHidden) ? [...tags, HIDDEN_TAG] : tags
   }
   const HIDDEN_TAG: Tag = { kind: 'hidden', text: null }
+  /** Acting through another's body. Whose body it is stays hidden until that one may be named, as well as the part. */
+  const throughTags = (through: string | null): Tag[] => {
+    if (through === null) return []
+    const body = shown(through)
+    return body.hidden ? [HIDDEN_TAG] : [{ kind: 'through', text: `Through ${body.name}.` }]
+  }
   /**
    * The fourth thing that closes a gap: a part shows them vanish, and the next part on the row shows them back. Hidden when the
    * part that tells either is. Only those two parts: a blip somewhere between leaves the gap unknown.
@@ -194,9 +200,9 @@ export function buildTimeline(entry: FullEntry, world: World): EntityTimeline {
     const own = shieldEntry(owner, shield, names)
     const parts = owner.appearances.filter((one) => one.travelledFrom === travelledFrom)
     const visit: Tag[] = travelledFrom === null ? [] : [{ kind: 'visit', text: `From ${yearOf(travelledFrom)}.` }]
-    const items = parts.map(({ segmentId, type }): Item => {
+    const items = parts.map(({ segmentId, type, through }): Item => {
       const base = common(segmentId, owner)
-      const events = eventTags(owner.id, segmentId, travelledFrom)
+      const events = [...throughTags(through), ...eventTags(owner.id, segmentId, travelledFrom)]
       const source = lives.appearanceSources.get(appearanceKey(segmentId, owner.id, travelledFrom))
       return {
         ...base,

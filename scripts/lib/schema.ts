@@ -89,6 +89,17 @@ const citation = z
     }
   })
 
+/**
+ * "creator" is never on screen, so it can't cite the title itself, and its note says who gave the number and where: a director on
+ * a commentary, a writer in a script.
+ */
+const creatorCited = (d: { status: string; source: { ref: string }; note?: string | undefined }, ctx: z.RefinementCtx) => {
+  if (d.status !== 'creator') return
+  if (d.source.ref === 'source-in-title') {
+    ctx.addIssue({ code: 'custom', path: ['source', 'ref'], message: 'can\'t be "source-in-title" for "creator": cite the commentary, script or interview it was given in' })
+  }
+  if (d.note === undefined) ctx.addIssue({ code: 'custom', path: ['note'], message: 'is required for "creator": say who gave the number, and where' })
+}
 /** A universe's number, such as Earth-1610, how sure we are of it, and who says so. Never invent one: leave it null. */
 const designationSchema = z.strictObject({
   name: z.string().trim().regex(/^Earth-[0-9A-Z]+$/, 'must look like "Earth-1610"'),
@@ -101,8 +112,8 @@ const designationSchema = z.strictObject({
     status: z.enum(Object.keys(DESIGNATION_STATUSES) as [keyof typeof DESIGNATION_STATUSES]),
     source: citation,
     note: text.optional(),
-  })).default([]),
-})
+  }).superRefine(creatorCited)).default([]),
+}).superRefine(creatorCited)
 
 export const universeSchema = z
   .strictObject({
@@ -264,7 +275,13 @@ const factText = text.max(140, 'must be 140 characters or fewer: it is one line'
 const travelledFrom = segmentRef.optional()
 
 const appearanceSchema = z.strictObject({
-  id: entryRef, type: z.enum(APPEARANCE_TYPES), travelled_from: travelledFrom, source: citation.optional(),
+  id: entryRef, type: z.enum(APPEARANCE_TYPES), travelled_from: travelledFrom,
+  /**
+   * Seen only acting through another's body, such as someone using a spell to work a counterpart. The body is listed in the same
+   * segment as itself. Still a part played, but never a place they are in person.
+   */
+  through: entryRef.optional(),
+  source: citation.optional(),
 })
 const eventSchema = z
   .strictObject({

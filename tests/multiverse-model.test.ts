@@ -1,6 +1,6 @@
 // What Phase 4's multiverse films need from the model, as docs/proposals/phase-4-multiverse.md recommends it. Each shape is tried
 // on a copy of the data, outside the repo (tests/fixtures/multiverse-data.ts). Almost all of it works with the model as it is.
-// The tests marked "gap" show what the build refuses today, so that the change the proposal names is what turns each one round.
+// `through` (change M3) went in in 0.11.5. The test marked "deferred" shows what the build still refuses: `pruned` waits for 0.11.6.
 import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -11,6 +11,7 @@ import { checkStories } from '../scripts/check-changelog.js'
 import { listable, shieldEntry, shownInSegment, type Shield } from '../src/shield/shield.ts'
 import { listSegments, loadCatalog } from '../src/data/queries.ts'
 import { buildTimeline, type EntityTimeline, type Row, type World } from '../src/entity/model.ts'
+import { designationText } from '../src/data/names.ts'
 import { laneStyle } from '../src/timeline/lanes.ts'
 import { CALM_VIEW, pickableLanes, segmentInView, setsInView, universesInView, withSets } from '../src/timeline/view.ts'
 import {
@@ -132,13 +133,69 @@ test('when the visitor’s own film lands later, nothing is renamed: his visit g
   assert.ok(visit.items[0]!.tags.some(({ kind, text }) => kind === 'visit' && text === 'From 2004.'))
 })
 
-// c. Possession and projection
-test('gap: acting through another body has no field yet (change M3), so both are listed as they are seen', () => {
-  const text = readFileSync(join(dir, `titles/${FILM}.yaml`), 'utf8')
+// b. A number from the people who made a title (decision 4)
+test('"creator": a number its makers gave, never on screen, cites where and says who', async () => {
+  const fan = `  designation:
+    name: Earth-TEST
+    status: fan
+    source: { ref: source-wikipedia-mcu-multiverse }
+    note: Test only. A made-up number, fan-assigned.`
+  const as = (designation: string) => {
+    const copy = join(temp, `data-${copies++}`)
+    writeMultiverseData(realData, copy)
+    const file = join(copy, 'universes.yaml')
+    const text = readFileSync(file, 'utf8')
+    assert.ok(text.includes(fan))
+    writeFileSync(file, text.replace(fan, designation))
+    return copy
+  }
+  const creator = as(fan.replace('status: fan', 'status: creator').replace('fan-assigned', 'given on a commentary'))
+  assert.equal(problems(creator), '')
+  const { universes } = loadCatalog((await loadSplit(creator)).core)
+  assert.equal(designationText(universes.find(({ id }) => id === HOME)!), 'Earth-TEST (from its makers)')
+  assert.match(problems(as(fan.replace('status: fan', 'status: creator').replace('source-wikipedia-mcu-multiverse', 'source-in-title'))), /can't be "source-in-title" for "creator"/)
+  assert.match(problems(as(fan.replace('status: fan', 'status: creator').replace(/\n    note: .*/, ''))), /note: is required for "creator"/)
+})
+
+// c. Possession and projection (change M3)
+/** The fixture with Peter acting through the counterpart world's Peggy in `IN_838`, or with `line` in place of his line there. */
+const withThrough = (line = `{ id: ${PETER}, type: lead, through: ${PEGGY}/test-838 }`) => {
   const through = join(temp, `data-${copies++}`)
   writeMultiverseData(realData, through)
-  writeFileSync(join(through, `titles/${FILM}.yaml`), text.replace(`{ id: ${PEGGY}/test-838, type: supporting }`, `{ id: ${PEGGY}/test-838, type: supporting, through: ${PETER} }`))
-  assert.match(problems(through), /through/)
+  const file = join(through, `titles/${FILM}.yaml`)
+  const text = readFileSync(file, 'utf8')
+  const mine = `    universe: ${WORLD_838}`
+  const at = text.indexOf(`      - { id: ${PETER}, type: lead }`, text.indexOf(mine))
+  assert.ok(at > 0)
+  writeFileSync(file, `${text.slice(0, at)}      - ${line}${text.slice(at + `      - { id: ${PETER}, type: lead }`.length)}`)
+  return through
+}
+
+test('acting through another body: both are listed, the one acting with "through", and the tag waits for both to be known', async () => {
+  const dir = withThrough()
+  assert.equal(problems(dir), '')
+  const split = await loadSplit(dir)
+  const cast = castOfAll(split).get(IN_838)!
+  assert.equal(cast.find(({ id }) => id === PETER)!.through, `${PEGGY}/test-838`)
+  assert.equal(cast.find(({ id }) => id === `${PEGGY}/test-838`)!.through, null)
+  const part = (with_?: Shield) => rowOf(open(split)('character-spider-man', with_), PETER).items.find(({ segment }) => segment?.id === IN_838)!
+  // Still the part he plays, with a tag naming the body.
+  assert.equal(part().shape, 'lead')
+  assert.deepEqual(part().tags.filter(({ kind }) => kind === 'through').map(({ text }) => text), ['Through Test counterpart Peggy.'])
+  // With nothing watched the part is hidden. Watching the film shows it, and the body's name with it, since the film introduces her.
+  assert.ok(!JSON.stringify(part(shield())).includes('counterpart Peggy'))
+  assert.ok(part(shield([FILM])).tags.some(({ kind }) => kind === 'through'))
+  // The part revealed by itself, and the body not yet introduced: the tag is a "hidden" one, never her name.
+  const revealed = part({ on: true, watched: new Set(), revealed: new Set([IN_838]) })
+  assert.equal(revealed.hidden, false)
+  assert.ok(revealed.tags.some(({ kind }) => kind === 'hidden') && !revealed.tags.some(({ kind }) => kind === 'through'))
+  assert.ok(!JSON.stringify(revealed).includes('counterpart Peggy'))
+})
+
+test('"through" must name someone else, there as themselves', () => {
+  assert.match(problems(withThrough(`{ id: ${PETER}, type: lead, through: ${PETER} }`)), /through: is this same one/)
+  assert.match(problems(withThrough(`{ id: ${PETER}, type: lead, through: ${MARIA}/616 }`)), /through: "character-maria-rambeau\/616" is not in this segment/)
+  assert.match(problems(withThrough(`{ id: ${PETER}, type: mentioned, through: ${PEGGY}/test-838 }`)), /only "mentioned"/)
 })
 
 // d. Counterparts
@@ -217,7 +274,7 @@ test('a death the part tells of but doesn’t show is a "dies" on a mention, whi
 })
 
 // h. What If…? and the TVA
-test('gap: a branch can’t be pruned yet (change G8), and a concept has no events', () => {
+test('deferred to 0.11.6: a branch can’t be pruned yet (change G8), and a concept has no events', () => {
   const text = readFileSync(join(dir, `titles/${FILM}.yaml`), 'utf8')
   const pruned = join(temp, `data-${copies++}`)
   writeMultiverseData(realData, pruned)

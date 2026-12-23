@@ -47,7 +47,7 @@ CREATE TABLE universes (
   description        TEXT NOT NULL,
   -- All NULL = no number: neither Marvel nor anyone we read gives one.
   designation        TEXT,
-  designation_status TEXT CHECK (designation_status IN ('official', 'handbook', 'fan')),
+  designation_status TEXT CHECK (designation_status IN ('official', 'handbook', 'creator', 'fan')),
   designation_note   TEXT,
   source_id          TEXT REFERENCES sources (id),
   source_locator     TEXT,
@@ -65,7 +65,7 @@ CREATE TABLE designation_aliases (
   universe_id    TEXT NOT NULL REFERENCES universes (id),
   position       INTEGER NOT NULL,
   designation    TEXT NOT NULL,
-  status         TEXT NOT NULL CHECK (status IN ('official', 'handbook', 'fan')),
+  status         TEXT NOT NULL CHECK (status IN ('official', 'handbook', 'creator', 'fan')),
   note           TEXT,
   source_id      TEXT NOT NULL REFERENCES sources (id),
   source_locator TEXT,
@@ -370,6 +370,8 @@ CREATE TABLE appearances (
   position   INTEGER NOT NULL,
   travelled_from TEXT REFERENCES segments (id) DEFERRABLE INITIALLY DEFERRED,
   type       TEXT NOT NULL CHECK (type IN ('lead', 'supporting', 'guest', 'cameo', 'voice', 'flashback', 'mentioned', 'unknown', 'setting')),
+  -- through_id: seen only acting through this one's body, which is in the same segment as itself.
+  through_id TEXT REFERENCES entries (id),
   -- All NULL for a setting: nobody wrote it down.
   source_id      TEXT REFERENCES sources (id),
   source_locator TEXT,

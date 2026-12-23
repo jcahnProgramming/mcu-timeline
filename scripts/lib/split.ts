@@ -122,12 +122,12 @@ export function splitDatabase(db: Database): Split {
   )
   const appearances = all(
     db,
-    `SELECT a.segment_id, a.entry_id, a.type, a.travelled_from
+    `SELECT a.segment_id, a.entry_id, a.type, a.travelled_from, a.through_id
        FROM appearances a JOIN segments g ON g.id = a.segment_id JOIN watchables w ON w.id = g.watchable_id
       ORDER BY ${STORY_ORDER}, a.segment_id, a.position`,
   ).map((row) => ({
     segmentId: text(row, 'segment_id'), entryId: text(row, 'entry_id'), type: text(row, 'type') as AppearanceType,
-    from: optional(textOrNull(row, 'travelled_from')),
+    from: optional(textOrNull(row, 'travelled_from')), through: optional(textOrNull(row, 'through_id')),
   }))
   const castOf = Map.groupBy(appearances, ({ segmentId }) => segmentId)
 
@@ -141,7 +141,7 @@ export function splitDatabase(db: Database): Split {
     if (status === 'unknown') file.filming[id] = { unknown: text(row, 'filming_note') }
     if (status === 'known') file.filming[id] = { known: locations.get(id) ?? [] }
     const cast = castOf.get(id)
-    if (cast) file.cast[id] = cast.map(({ entryId, type, from }) => trimmed<TitleFile['cast'][string][number]>([entryId, type, from]))
+    if (cast) file.cast[id] = cast.map(({ entryId, type, from, through }) => trimmed<TitleFile['cast'][string][number]>([entryId, type, from ?? null, through]))
     const note = textOrNull(row, 'note')
     if (note !== null) (file.notes ??= {})[id] = note
   }
@@ -280,7 +280,7 @@ export function splitDatabase(db: Database): Split {
       const row = rowById.get(id)!
       own[id] = {
         by: optional(textOrNull(row, 'played_by')), bio: bios.get(id), links: links.get(id), rel: related.get(id), cite: cite(row),
-        app: listOrNone((appearancesOf.get(id) ?? []).map(({ segmentId, type, from }) => trimmed<[string, AppearanceType, string?]>([segmentId, type, from]))),
+        app: listOrNone((appearancesOf.get(id) ?? []).map(({ segmentId, type, from, through }) => trimmed<NonNullable<EntryFile['own'][string]['app']>[number]>([segmentId, type, from ?? null, through]))),
       }
     }
     const every = <T>(map: Map<string, T[]>) => ids.flatMap((id) => map.get(id) ?? [])
@@ -302,7 +302,7 @@ export function splitDatabase(db: Database): Split {
         sources: every(sourcesOf),
       },
       cast: [...people].flatMap((who) => (appearancesOf.get(who) ?? []).filter(({ segmentId }) => there.has(segmentId))
-        .map(({ segmentId, type, from }) => trimmed<EntryFile['cast'][number]>([who, segmentId, type, from]))),
+        .map(({ segmentId, type, from, through }) => trimmed<EntryFile['cast'][number]>([who, segmentId, type, from ?? null, through]))),
     }
     entry.h = detail((hash) => entryFile(entry.id, hash), file)
   }

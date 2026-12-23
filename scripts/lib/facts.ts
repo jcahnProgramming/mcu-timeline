@@ -77,6 +77,16 @@ export function checkFacts(
     inIt.add(key)
   })
   if (setting) inIt.add(setting)
+  // Acting through another's body: that body is in this segment too, as itself, and is someone else.
+  s.appears.forEach(({ id, type, through }, i) => {
+    if (through === undefined) return
+    const where = `${at}.appears[${i}].through`
+    if (through === id) fail(file, where, 'is this same one; "through" names the other body they act through')
+    else if (type === 'mentioned') fail(file, where, 'makes no sense for someone only "mentioned": they don\'t act here')
+    else if (!s.appears.some((other) => other.id === through && other.type !== 'mentioned')) {
+      fail(file, where, `"${through}" is not in this segment; list the body they act through under "appears" as itself, and not as "mentioned"`)
+    }
+  })
 
   /** A fact has to be about something in this segment, and about the same one: the visitor or the one who lives here. */
   const present = (id: string, where: string, from?: string) => {

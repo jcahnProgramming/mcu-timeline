@@ -85,7 +85,7 @@ export type IndexFile = { entries: IndexEntry[] }
 /** What a title's file holds, by segment id. A segment nobody has researched the filming of isn't in `filming`. */
 export type TitleFile = {
   filming: Record<string, { unknown: string } | { known: [place: string, depicts: string | null, note: string | null, cite: Cite][] }>
-  cast: Record<string, [entry: string, type: AppearanceType, travelledFrom?: string][]>
+  cast: Record<string, [entry: string, type: AppearanceType, travelledFrom?: string | null, through?: string][]>
   /** Each segment's note, with its {text|id} links. Only a detail page shows it, so it isn't in core. */
   notes?: Record<string, string>
 }
@@ -94,7 +94,7 @@ export type TitleFile = {
 export type EntryFile = {
   own: Record<string, {
     by?: string; bio?: [revealedBy: string | null, text: string, cite: Cite][]; links?: SeeThemLink[]; rel?: string[]; cite: Cite
-    app?: [segment: string, type: AppearanceType, travelledFrom?: string][]
+    app?: [segment: string, type: AppearanceType, travelledFrom?: string | null, through?: string][]
   }>
   /** Each list's last fields are left off when they are empty (`trimmed`). */
   lives: {
@@ -106,7 +106,7 @@ export type EntryFile = {
     sources: [segment: string, entry: string, cite: Cite, travelledFrom?: string][]
   }
   /** Who else is in this entry's segments, for those its timeline has a row for. */
-  cast: [entry: string, segment: string, type: AppearanceType, travelledFrom?: string][]
+  cast: [entry: string, segment: string, type: AppearanceType, travelledFrom?: string | null, through?: string][]
 }
 
 export type PlaceFile = {
@@ -269,7 +269,7 @@ export function readTitle(file: TitleFile, core: Core): TitleDetails {
             }),
           },
     ])),
-    cast: new Map(Object.entries(file.cast).map(([id, list]) => [id, list.map(([entry, type, from]): CastMember => ({ id: entry, type, travelledFrom: from ?? null }))])),
+    cast: new Map(Object.entries(file.cast).map(([id, list]) => [id, list.map(([entry, type, from, through]): CastMember => ({ id: entry, type, travelledFrom: from ?? null, through: through ?? null }))])),
     notes: new Map(Object.entries(file.notes ?? {})),
   }
 }
@@ -289,8 +289,8 @@ export function readPlace(file: PlaceFile, id: string, core: Core): PlaceDetails
 
 function castOf(rows: EntryFile['cast']) {
   const cast = new Map<string, EntryAppearance[]>()
-  for (const [entry, segmentId, type, from] of rows) {
-    const one: EntryAppearance = { segmentId, type, travelledFrom: from ?? null }
+  for (const [entry, segmentId, type, from, through] of rows) {
+    const one: EntryAppearance = { segmentId, type, travelledFrom: from ?? null, through: through ?? null }
     const list = cast.get(entry)
     if (list) list.push(one)
     else cast.set(entry, [one])
@@ -319,7 +319,7 @@ export function readEntry(file: EntryFile, summary: Entry, core: Core): EntryDet
       bio: (own.bio ?? []).map(([revealedBy, text, cite]): BioChunk => ({ revealedBy, text, ...cited(cite) })),
       links: own.links ?? [],
       related: own.rel ?? [],
-      appearances: (own.app ?? []).map(([segmentId, type, from]): EntryAppearance => ({ segmentId, type, travelledFrom: from ?? null })),
+      appearances: (own.app ?? []).map(([segmentId, type, from, through]): EntryAppearance => ({ segmentId, type, travelledFrom: from ?? null, through: through ?? null })),
       ...cited(own.cite),
       variants: entry.variants.map(full),
     }

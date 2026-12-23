@@ -1,7 +1,7 @@
 // Contract between scripts/build-db.ts and the browser loader.
 
 /** Bump whenever a data file's shape changes (src/data/files.ts), or the manifest or the files it names do. */
-export const SCHEMA_VERSION = 10
+export const SCHEMA_VERSION = 11
 
 /** A file the manifest names, relative to it. The name holds a hash of what is in it. */
 export type DataFile = {

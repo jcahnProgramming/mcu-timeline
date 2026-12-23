@@ -105,7 +105,7 @@ export async function createDatabase(data: Dataset, images: ReadonlyMap<string, 
     const setting = data.entries.find((entry) => entry.universe === s.universe)
     const cited = (line: { source?: Citation | undefined }) => cite('', line.source ?? s.facts_source)
     s.appears.forEach((line, i) => {
-      insert('appearances', { segment_id: s.id, entry_id: line.id, position: i, type: line.type, travelled_from: line.travelled_from, ...cited(line) })
+      insert('appearances', { segment_id: s.id, entry_id: line.id, position: i, type: line.type, travelled_from: line.travelled_from, through_id: line.through, ...cited(line) })
     })
     if (setting) insert('appearances', { segment_id: s.id, entry_id: setting.id, position: s.appears.length, type: 'setting' })
     s.events.forEach((line, i) => {

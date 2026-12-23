@@ -293,9 +293,10 @@ export type FullEntry = Omit<Entry, 'variants'> & {
   appearances: EntryAppearance[]
 } & Citation
 
-export type EntryAppearance = { segmentId: string; type: AppearanceType; travelledFrom: string | null }
+/** `through`: seen only acting through that one's body, which is in the same part as itself. */
+export type EntryAppearance = { segmentId: string; type: AppearanceType; travelledFrom: string | null; through: string | null }
 /** Someone or something in a segment, from its title's file. */
-export type CastMember = { id: string; type: AppearanceType; travelledFrom: string | null }
+export type CastMember = { id: string; type: AppearanceType; travelledFrom: string | null; through: string | null }
 
 /** Everything a saved list or saved progress is read against. */
 export type Catalog = {

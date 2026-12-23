@@ -84,12 +84,14 @@ export const SCOPES = {
 export type Scope = keyof typeof SCOPES
 
 /**
- * How sure we are of a universe's number. official: stated on screen, on the page, or by Marvel or the studio. handbook: given
- * by a reference book, such as Marvel's own handbooks, but never in the story. fan: given by fans or a fan wiki.
+ * How sure we are of a universe's number. official: on screen, on the page, or published by Marvel. handbook: given by a reference
+ * book, such as Marvel's own handbooks, but never in the story. creator: given by someone who made the title, such as a director
+ * on a commentary or a writer in a script, and never on screen nor in Marvel's own publications. fan: given by fans or a fan wiki.
  */
 export const DESIGNATION_STATUSES = {
   official: 'Official',
   handbook: 'From a handbook',
+  creator: 'From its makers',
   fan: 'Fan-assigned',
 } as const
 export type DesignationStatus = keyof typeof DESIGNATION_STATUSES

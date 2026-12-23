@@ -251,7 +251,7 @@ export type Entry = {
   homes: string[]
   canonSets: string[]
   /** Its own. An entry with variants has none: see `appearancesOf`. */
-  appearances: { segmentId: string; type: AppearanceType; travelledFrom: string | null }[]
+  appearances: { segmentId: string; type: AppearanceType; travelledFrom: string | null; through: string | null }[]
 } & Citation
 
 type Row = Record<string, SqlValue>
@@ -735,7 +735,7 @@ export type Compendium = {
   /** Every entry and every variant. */
   byId: Map<string, Entry>
   /** Who and what is in each segment, in the order it was entered. */
-  inSegment: Map<string, { id: string; type: AppearanceType; travelledFrom: string | null }[]>
+  inSegment: Map<string, { id: string; type: AppearanceType; travelledFrom: string | null; through: string | null }[]>
   /** What to call the film or episode that gives something away: "Loki S1 E1". */
   watchableNames: Map<string, string>
 }
@@ -778,11 +778,11 @@ export function loadCompendium(db: Database): Compendium {
   )
   const appearances = all(
     db,
-    `SELECT a.segment_id, a.entry_id, a.type, a.travelled_from
+    `SELECT a.segment_id, a.entry_id, a.type, a.travelled_from, a.through_id
        FROM appearances a JOIN segments g ON g.id = a.segment_id JOIN watchables w ON w.id = g.watchable_id
       ORDER BY w.story_order IS NULL, w.story_order, g.position, a.segment_id, a.position`,
   ).map((row) => ({
-    segmentId: text(row, 'segment_id'), id: text(row, 'entry_id'), type: text(row, 'type') as AppearanceType, travelledFrom: textOrNull(row, 'travelled_from'),
+    segmentId: text(row, 'segment_id'), id: text(row, 'entry_id'), type: text(row, 'type') as AppearanceType, travelledFrom: textOrNull(row, 'travelled_from'), through: textOrNull(row, 'through_id'),
   }))
   const introductions = groupByOwner(
     all(db, 'SELECT entry_id AS owner, watchable_id FROM entry_introductions ORDER BY entry_id, position'),
@@ -856,7 +856,7 @@ export function loadCompendium(db: Database): Compendium {
       variants: [],
       homes: (homesOf.get(id) ?? []).map((one) => text(one, 'universe_id')),
       canonSets: (setsOf.get(id) ?? []).map((one) => text(one, 'canon_set_id')),
-      appearances: (appearancesOfEntry.get(id) ?? []).map(({ segmentId, type, travelledFrom }) => ({ segmentId, type, travelledFrom })),
+      appearances: (appearancesOfEntry.get(id) ?? []).map(({ segmentId, type, travelledFrom, through }) => ({ segmentId, type, travelledFrom, through })),
       ...citation(row),
     }
   })
@@ -864,10 +864,10 @@ export function loadCompendium(db: Database): Compendium {
   for (const entry of everyone) if (entry.parentId !== null) byId.get(entry.parentId)!.variants.push(entry)
 
   const inSegment: Compendium['inSegment'] = new Map()
-  for (const { segmentId, id, type, travelledFrom } of appearances) {
+  for (const { segmentId, id, type, travelledFrom, through } of appearances) {
     const inside = inSegment.get(segmentId)
-    if (inside) inside.push({ id, type, travelledFrom })
-    else inSegment.set(segmentId, [{ id, type, travelledFrom }])
+    if (inside) inside.push({ id, type, travelledFrom, through })
+    else inSegment.set(segmentId, [{ id, type, travelledFrom, through }])
   }
 
   const compendium = {

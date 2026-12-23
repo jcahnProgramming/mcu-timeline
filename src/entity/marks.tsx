@@ -52,6 +52,7 @@ const ICONS: Record<TagKind, ReactNode> = {
   lost: <path d="M12 4v10M12 19v1" />,
   returned: <path d="M20 12H7M11 7l-5 5 5 5M4 5v14" />,
   visit: <><circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" /></>,
+  through: <><circle cx="8" cy="12" r="5" /><circle cx="16" cy="12" r="5" strokeDasharray="2 2" /></>,
   unknown: <path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15M12 19v.5" />,
   hidden: null,
 }
