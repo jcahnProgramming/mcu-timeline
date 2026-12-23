@@ -200,6 +200,13 @@ export const STORY_WORDS = [
   ['time travel', /\b((time )?heist|time[- ]travel\w*|travel(s|led|ling)? (to|back|through|forward)|trips? to|back in time)\b/u],
   ['a version from another year', /\b((versions?|variants?|ones?)\b[^.;]{0,30}\bfrom \d{3,4}(?! ?bce)\b|\d{3,4}(’s|'s)? (versions?|variants?))\b/u],
   ['how a story ends', /\b(last years|ending|ends with|(by|at) the end of|final battle)\b/u],
+  // The multiverse films (0.11.5 on): a spell everyone forgets, worlds destroyed, one body worked through another, visitors sent
+  // back, and the TVA's branches cut off.
+  ['a memory taken', /\b(forget(s|ting)?|forgot(ten)?|memor(y|ies) (is |are )?(erased|wiped|taken|lost)|(erase[sd]?|wipe[sd]?) \w+ from (every|the world))\b/u],
+  ['an incursion', /\bincursions?\b/u],
+  ['a possession', /\b(dream ?walk(s|ed|ing|er|ers)?|possess(es|ed|ing)|possession of (a|another|her|his|their) (body|counterpart|corpse)|takes? (control|over) of (a|another|her|his|their) (body|counterpart|corpse))\b/u],
+  ['a sending home', /\b(sent|sends?|sending) (back|home)\b/u],
+  ['a pruning', /\bprun(e|es|ed|ing)\b/u],
 ]
 
 /**
@@ -213,6 +220,8 @@ export const NEAR_WORDS = [
   ['a theft or an attack', /\b(steals?|stole|stolen|attacks?|attacked)\b/u],
   ['a waking', /\b(wakes? up|woke up|frozen)\b/u],
   ['another year', /\b(from|of) (the year )?\d{3,4}(?! ?bce)\b/u],
+  // A feature may speak of the multiverse. Beside someone's name it says where they go: "Peter Parker crosses the multiverse".
+  ['another universe', /\b(multiverse|portals?|(an)?other (universe|world)s?|counterparts?)\b/u],
 ]
 
 /**
