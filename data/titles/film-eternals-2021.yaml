@@ -232,17 +232,13 @@ segments:
       - { id: item-uni-mind-bracelets, type: supporting }
       - { id: item-the-domo, type: supporting }
       - { id: item-sprites-dagger, type: supporting }
-      - { id: item-ebony-blade, type: supporting }
       - { id: character-ben, type: guest }
       - { id: character-jack, type: guest }
       - { id: character-patrick, type: guest }
       - { id: character-sandra, type: guest }
       - { id: character-diego, type: guest }
       - { id: character-jano, type: guest }
-      - { id: character-eros, type: cameo }
-      - { id: character-pip, type: cameo }
       - { id: character-arishem, type: voice }
-      - { id: character-blade/616, type: voice }
       - { id: character-thanos/616, type: mentioned }
       - { id: character-doctor-strange, type: mentioned }
       - { id: character-captain-america, type: mentioned }
@@ -251,7 +247,6 @@ segments:
       - { id: character-odin, type: mentioned }
       - { id: character-laufey, type: mentioned }
       - { id: character-nathan-garrett, type: mentioned }
-      - { id: character-black-roger, type: mentioned }
       - { id: group-avengers, type: mentioned }
       - { id: group-frost-giants, type: mentioned }
       - { id: character-ted, type: guest, source: { ref: source-mcu-wiki, locator: Ted (London) } }
@@ -283,7 +278,6 @@ segments:
       - { item: item-the-domo, holder: group-eternals, how: restored, from: nobody, text: "Phastos repairs it, and three of the team leave Earth in it." }
       - { item: item-excalibur, holder: character-makkari, how: held, text: It is part of her collection. }
       - { item: item-excalibur, holder: character-thena, how: given, from: character-makkari, text: Makkari lets her fight with it. }
-      - { item: item-ebony-blade, holder: character-dane-whitman, how: held, text: It has come down through his family. }
     membership:
       - { who: character-sersi, group: group-eternals, how: joined }
       - { who: character-ikaris, group: group-eternals, how: joined }
@@ -317,3 +311,57 @@ segments:
       - place: place-swinley-forest
         depicts: Alaska
         source: { ref: source-scmp-eternals }
+
+  - id: film-eternals-2021/eros
+    name: '{Eros|character-eros} and {Pip|character-pip} find three {Eternals|group-eternals} (mid-credits)'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-eternals }
+    note: >-
+      {Thena|character-thena}, {Makkari|character-makkari} and {Druig|character-druig} are travelling in
+      {the Domo|item-the-domo}, their ship. Eros, another Eternal, comes aboard with Pip, a troll, and tells them their friends
+      are in trouble. No source dates the scene. We put it in the year of the main story, which Marvel's timeline book gives as
+      fall 2024, as for other credits scenes. Den of Geek, an entertainment site, says it is several weeks after they left Earth.
+    facts_source: { ref: source-wikipedia-eternals }
+    appears:
+      - { id: character-thena, type: supporting }
+      - { id: character-makkari, type: supporting }
+      - { id: character-druig, type: supporting }
+      - { id: group-eternals, type: supporting }
+      - { id: character-eros, type: cameo }
+      - { id: character-pip, type: cameo }
+      - { id: item-the-domo, type: supporting, source: { ref: source-etonline-eternals-credits } }
+      - { id: character-black-roger, type: mentioned, source: { ref: source-den-of-geek-eternals-credits } }
+    custody:
+      - { item: item-the-domo, holder: group-eternals, how: kept, text: "Thena, Makkari and Druig are still aboard, out in space.", source: { ref: source-etonline-eternals-credits } }
+    filming:
+      unknown: true
+      note: >-
+        No source we read says where the credits scenes were shot. We found no page for the film on movie-locations.com,
+        and the MCU location guide lists none for them.
+
+  - id: film-eternals-2021/ebony-blade
+    name: '{Dane Whitman|character-dane-whitman} reaches for {the Ebony Blade|item-ebony-blade} (post-credits)'
+    universe: universe-earth-616
+    when: { start: 2024, precision: year }
+    placement: fan-placed
+    source: { ref: source-wikipedia-eternals }
+    note: >-
+      Dane opens a box that holds the sword, which has come down through his family. As he reaches for it, an unseen voice
+      asks if he is ready. Wikipedia says the voice is {Blade|character-blade/616}'s, an uncredited part for Mahershala Ali.
+      Sources disagree on where Dane is: Time, a news magazine, says his classroom; CinemaBlend, an entertainment site, his
+      home. No source dates the scene. We put it in the year of the main story, which Marvel's timeline book gives as fall
+      2024, as for other credits scenes.
+    facts_source: { ref: source-wikipedia-eternals }
+    appears:
+      - { id: character-dane-whitman, type: lead }
+      - { id: item-ebony-blade, type: supporting }
+      - { id: character-blade/616, type: voice }
+    custody:
+      - { item: item-ebony-blade, holder: character-dane-whitman, how: held, text: It has come down through his family., source: { ref: source-mcu-wiki, locator: Ebony Blade } }
+    filming:
+      unknown: true
+      note: >-
+        No source we read says where the credits scenes were shot. We found no page for the film on movie-locations.com,
+        and the MCU location guide lists none for them.

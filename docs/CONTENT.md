@@ -74,7 +74,9 @@ A lore term is any person, group, place, object or event that exists only in the
 ## Spoilers
 
 - A name or note may say what happens. The spoiler shield hides both until the title is ticked as watched.
-- **An entry's name and id are never hidden**, and nor are its links to other sites. A variant's are, until its title is watched.
+- **An entry's name and id are hidden only until the title that brings it in is watched** (`introduced_by`). Every entry new from
+  0.11.5 on has one, cameos included; older entries mostly don't, and are always shown. Its links to other sites follow its name.
+  A variant's name is hidden until its title is watched.
 - Still, keep a title's big twist out of the **name** when a plainer one works. It can wait for the film itself: don't put
   it in the note unless the segment makes no sense without it.
 - **A universe's `description` is never hidden.** It says what the universe is, never what happens in it.

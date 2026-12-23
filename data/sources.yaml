@@ -682,3 +682,13 @@
   name: "Wikipedia: Wong (Marvel Cinematic Universe)"
   authority: secondary
   url: https://en.wikipedia.org/wiki/Wong_(Marvel_Cinematic_Universe)
+
+- id: source-etonline-eternals-credits
+  name: "ET Online: Eternals' post-credits scenes"
+  authority: secondary
+  url: https://www.etonline.com/eternals-post-credits-scene-harry-styles-blade-eros-starfox-black-knight
+
+- id: source-den-of-geek-eternals-credits
+  name: "Den of Geek: Eternals' post-credits scenes explained"
+  authority: secondary
+  url: https://www.denofgeek.com/movies/marvel-eternals-post-credits-scenes-explained-marvel-mcu/

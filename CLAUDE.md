@@ -223,7 +223,7 @@ doesn't get it for as long as the app stays open. It never covers anything or ta
 - **A variant whose `introduced_by` is unwatched is hidden whole**: "A variant from <title>" and the count are all that is left.
   Its name must not be in a link's address, a tab title or an attribute either. `hrefOf` sees to the address. With several titles in
   `introduced_by`, any one of them ticked shows it.
-- **So is an entry with `introduced_by`** (The Blip): its id says what it is. It is left out of the Compendium's list, search, counts,
+- **So is an entry with `introduced_by`** (The Blip, and from 0.11.5 every entry a title brings in, cameos too): its id can say what it is. It is left out of the Compendium's list, search, counts,
   casts and related entries (`listable`), and a link to it is plain words. Its page says only which title it is from. Only text that
   one of its titles reveals may link to it, and the build checks that.
 - Who is in a segment is hidden with the segment.
@@ -598,7 +598,7 @@ id: group-tva                         # permanent
 type: group                           # character | item | group | concept | place
 subtype: organisation                 # optional. item: book, tool · group: organisation · concept: universe, time, event
 universe: universe-tva                # only for an entry that is itself one of the universes
-introduced_by: film-…                 # rarely: when even its name gives a title away. Hidden whole until one is ticked
+introduced_by: film-…                 # the title that first shows it, for every entry new from 0.11.5 on, cameos too. Hidden whole until one is ticked
 name: The TVA
 aliases: [Time Variance Authority]    # one that is a spoiler: { name: Red Skull, revealed_by: film-… }
 description: A bureaucracy outside time that polices the timeline.    # one line. A spoiler: { text: …, revealed_by: … }

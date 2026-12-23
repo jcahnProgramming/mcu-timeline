@@ -2,5 +2,6 @@ id: character-black-roger
 type: character
 name: Black Roger
 description: Someone Eros is said to have defeated.
+introduced_by: film-eternals-2021
 source: { ref: source-mcu-wiki, locator: Black Roger }
 related: [character-eros]

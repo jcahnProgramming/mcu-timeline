@@ -135,5 +135,8 @@ browser.
 `film-spider-man-far-from-home-2019/skrulls`, which the guide gives nothing for, and the fight in Prague, shot in the main square of
 Liberec, which waits for coordinates.
 
+**Filming**, too: Eternals' credits scenes, `film-eternals-2021/eros` and `film-eternals-2021/ebony-blade`. We found no page for the
+film on movie-locations.com, and the MCU location guide lists nothing for them.
+
 **Cast**: the roles named in a cast list and placed by no source we could read, listed above for Endgame (16 roles) and for
 Far From Home (11 roles).

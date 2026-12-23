@@ -4,5 +4,6 @@ name: Eros
 aliases: [Starfox]
 description: A charming Eternal from another world, and the brother of Thanos.
 played_by: Harry Styles
+introduced_by: film-eternals-2021
 source: { ref: source-mcu-wiki, locator: Starfox }
 related: [group-eternals, character-thanos, character-pip]

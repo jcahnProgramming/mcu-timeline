@@ -3,5 +3,6 @@ type: character
 name: Pip the Troll
 description: A short, talkative troll who travels with Eros.
 played_by: Patton Oswalt
+introduced_by: film-eternals-2021
 source: { ref: source-mcu-wiki, locator: Pip the Troll }
 related: [character-eros]
