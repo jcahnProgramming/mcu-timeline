@@ -1,0 +1,43 @@
+# Runs the tests on every push and pull request. Vercel's build is separate and unchanged: this only checks.
+#
+# What runs: the changelog check, TypeScript, and every tests/*.test.ts (npm test). None of those needs a browser.
+# What doesn't: the scripts in tests/fixtures/ that drive Chrome or Edge (leak-check, visual, targets, size-check,
+# scroll-check, measure, deploy-check). They need a built site and, for deploy-check, three builds, so they stay
+# something to run by hand before a release, as CLAUDE.md says.
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes an older run pointless.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      # The Node version Vercel uses: package.json's "engines".
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Changelog
+        run: npm run check-changelog
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm test
